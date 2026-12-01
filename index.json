@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -3585,7 +3585,7 @@
         "vi": "Bộ skill của Matt Pocock: thiết kế codebase, chẩn đoán lỗi, TDD, viết spec và chia ticket, review code, nguyên mẫu nhanh, cùng các skill làm việc như hỏi vặn ý tưởng (grill-me), bàn giao, viết cho AI agent.",
         "en": "Matt Pocock's skills: codebase design, diagnosing bugs, TDD, writing specs and splitting tickets, code review, quick prototypes, plus working skills such as grill-me, handoffs and writing for agents."
       },
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Matt Pocock",
         "url": "https://github.com/mattpocock/skills"
@@ -3597,15 +3597,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.mattpocock",
       "source": "https://github.com/mattpocock/skills",
       "license": "MIT",
       "upstream": {
         "repo": "mattpocock/skills",
         "ref": "main",
-        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
-        "synced": "2026-11-30"
+        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "synced": "2026-12-01"
       },
       "provides": {
         "skills": [
@@ -3639,9 +3639,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-mattpocock-1.0.5.zip",
-        "sha256": "e5a2a31aa8599a7cfa3565f3239733aa0314295b4bbd60809122ca20c2145760",
-        "size": 113738
+        "url": "dist/naota-mattpocock-1.0.6.zip",
+        "sha256": "711ae37f7f7a4eb0d580b86389a5e9964c6dc7a6e0964d839b2c3fb9b04f82bd",
+        "size": 113759
       }
     },
     {
@@ -3655,7 +3655,7 @@
         "vi": "Skill của REA (Reverse Engineer Anything), repo AI đang nổi nhất GitHub: phân tích app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh phiên bản, dịch ngược. Cần cài công cụ rea (npm rea-agents).",
         "en": "The REA (Reverse Engineer Anything) skill, GitHub's top trending AI repo: analyse Electron/JavaScript apps, binaries, firmware and web apps without their source, compare versions, decompile. Needs the rea tool (npm rea-agents)."
       },
-      "version": "1.0.27",
+      "version": "1.0.28",
       "author": {
         "name": "morluto",
         "url": "https://github.com/morluto/rea"
@@ -3667,15 +3667,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.rea",
       "source": "https://github.com/morluto/rea",
       "license": "MIT",
       "upstream": {
         "repo": "morluto/rea",
         "ref": "main",
-        "commit": "b0a910b8f4d2483528e382d54f9742af7c7ec28d",
-        "synced": "2026-11-30"
+        "commit": "82eebbcb1e42abf2283a6a3c102c05ceb1dbe26f",
+        "synced": "2026-12-01"
       },
       "provides": {
         "skills": [
@@ -3683,9 +3683,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-rea-1.0.27.zip",
-        "sha256": "9f3d27995da35e1be902bfdcd9bbc0bde8abdb82d20c2d353202626ad089dbe9",
-        "size": 99363
+        "url": "dist/naota-rea-1.0.28.zip",
+        "sha256": "49e2e9b1e80a62d16bcab9521612ffba24c557f3a6605df4408ebf5ecc2d893e",
+        "size": 99492
       }
     },
     {
