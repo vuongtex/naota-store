@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -3585,7 +3585,7 @@
         "vi": "Bộ skill của Matt Pocock: thiết kế codebase, chẩn đoán lỗi, TDD, viết spec và chia ticket, review code, nguyên mẫu nhanh, cùng các skill làm việc như hỏi vặn ý tưởng (grill-me), bàn giao, viết cho AI agent.",
         "en": "Matt Pocock's skills: codebase design, diagnosing bugs, TDD, writing specs and splitting tickets, code review, quick prototypes, plus working skills such as grill-me, handoffs and writing for agents."
       },
-      "version": "1.0.6",
+      "version": "1.0.7",
       "author": {
         "name": "Matt Pocock",
         "url": "https://github.com/mattpocock/skills"
@@ -3597,15 +3597,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-01",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.mattpocock",
       "source": "https://github.com/mattpocock/skills",
       "license": "MIT",
       "upstream": {
         "repo": "mattpocock/skills",
         "ref": "main",
-        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-        "synced": "2026-12-01"
+        "commit": "58af1d77d729302e277e034758973e42561a63f8",
+        "synced": "2026-12-04"
       },
       "provides": {
         "skills": [
@@ -3639,9 +3639,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-mattpocock-1.0.6.zip",
-        "sha256": "711ae37f7f7a4eb0d580b86389a5e9964c6dc7a6e0964d839b2c3fb9b04f82bd",
-        "size": 113759
+        "url": "dist/naota-mattpocock-1.0.7.zip",
+        "sha256": "e81a4071a4686dc7f0bf9cdc717f0aae76417549c25d799addd80dddd10ffbce",
+        "size": 113775
       }
     },
     {
@@ -3655,7 +3655,7 @@
         "vi": "Skill của REA (Reverse Engineer Anything), repo AI đang nổi nhất GitHub: phân tích app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh phiên bản, dịch ngược. Cần cài công cụ rea (npm rea-agents).",
         "en": "The REA (Reverse Engineer Anything) skill, GitHub's top trending AI repo: analyse Electron/JavaScript apps, binaries, firmware and web apps without their source, compare versions, decompile. Needs the rea tool (npm rea-agents)."
       },
-      "version": "1.0.28",
+      "version": "1.0.29",
       "author": {
         "name": "morluto",
         "url": "https://github.com/morluto/rea"
@@ -3667,15 +3667,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-01",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.rea",
       "source": "https://github.com/morluto/rea",
       "license": "MIT",
       "upstream": {
         "repo": "morluto/rea",
         "ref": "main",
-        "commit": "82eebbcb1e42abf2283a6a3c102c05ceb1dbe26f",
-        "synced": "2026-12-01"
+        "commit": "1f6575b15e9cb76f0c4f74e160127b4f08874568",
+        "synced": "2026-12-04"
       },
       "provides": {
         "skills": [
@@ -3683,9 +3683,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-rea-1.0.28.zip",
-        "sha256": "49e2e9b1e80a62d16bcab9521612ffba24c557f3a6605df4408ebf5ecc2d893e",
-        "size": 99492
+        "url": "dist/naota-rea-1.0.29.zip",
+        "sha256": "04920736f0c23eaade67a47bdd661adfeda2ec2e7551839435d18023d3c8482a",
+        "size": 101199
       }
     },
     {
@@ -4013,7 +4013,7 @@
         "vi": "Trọn bộ agency-agents, hơn 280 agent chuyên gia theo 18 nhóm: lập trình, thiết kế, marketing, quảng cáo, bán hàng, tài chính, bảo mật, làm game, bản đồ GIS, chuyên gia ngành. Mỗi agent có tính cách, quy trình và đầu ra rõ ràng. Muốn cài lẻ từng agent thì tìm ở tab Agent.",
         "en": "The full agency-agents set, 280+ expert agents in 18 divisions: engineering, design, marketing, paid media, sales, finance, security, game development, GIS, industry specialists. Each has a personality, process and clear deliverables. To install one at a time, see the Agents tab."
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": {
         "name": "msitarzewski",
         "url": "https://github.com/msitarzewski/agency-agents"
@@ -4025,15 +4025,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-09",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency-agents",
       "source": "https://github.com/msitarzewski/agency-agents",
       "license": "MIT",
       "upstream": {
         "repo": "msitarzewski/agency-agents",
         "ref": "main",
-        "commit": "8ae6164602c95ca78828b148b9052460ee426885",
-        "synced": "2026-11-09"
+        "commit": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+        "synced": "2026-12-04"
       },
       "provides": {
         "agents": [
@@ -4323,9 +4323,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-agency-agents-1.0.2.zip",
-        "sha256": "b8f0f2755ea1e7fa5387daf8b0c297b54c3ced9be848c3698ea65e31d9e3cf65",
-        "size": 1768150
+        "url": "dist/naota-agency-agents-1.0.3.zip",
+        "sha256": "7fc210576bd136e48e856d33a27812ebecfbc93801394fd2f3da024d5669d1b5",
+        "size": 1768506
       }
     },
     {
@@ -5977,7 +5977,7 @@
         "vi": "Thiết kế schema, tối ưu truy vấn, chiến lược index và tinh chỉnh hiệu năng cho PostgreSQL, MySQL và các nền tảng mới như Supabase, PlanetScale.",
         "en": "Expert database specialist focusing on schema design, query optimization, indexing strategies, and performance tuning for PostgreSQL, MySQL, and modern databases like Supabase and PlanetScale."
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "msitarzewski",
         "url": "https://github.com/msitarzewski/agency-agents"
@@ -5989,7 +5989,7 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-10-29",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency.engineering-database-optimizer",
       "source": "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-database-optimizer.md",
       "license": "MIT",
@@ -6000,9 +6000,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-agency-engineering-database-optimizer-1.0.0.zip",
-        "sha256": "b09a28bf38edfe5adbdf18b714e2d70997c833fb78b59e2b6523904afebf58bb",
-        "size": 5059
+        "url": "dist/naota-agency-engineering-database-optimizer-1.0.1.zip",
+        "sha256": "dfa4cb361b9612d1f74f7fe9927c7a6a4e900998279444c569e9761cd87e7ef9",
+        "size": 5385
       }
     },
     {
@@ -13348,7 +13348,7 @@
         "vi": "Bảo mật phòng thủ: quét mọi lần nộp code tìm khoá bí mật và dữ liệu nhạy cảm trước tiên, rồi triển khai hoặc soát các lớp kiểm soát bảo mật theo chuẩn của tổ chức.",
         "en": "Defensive application security specialist who scans every code submission for secrets and sensitive data exposure before anything else, then implements or audits security controls following the organization's security standard - covering authentication, authorization, tokens, cookies, HTTP..."
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "msitarzewski",
         "url": "https://github.com/msitarzewski/agency-agents"
@@ -13360,7 +13360,7 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-06",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency.security-senior-secops",
       "source": "https://github.com/msitarzewski/agency-agents/blob/main/security/security-senior-secops.md",
       "license": "MIT",
@@ -13371,9 +13371,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-agency-security-senior-secops-1.0.1.zip",
-        "sha256": "0452f8b9c143a02e5f8afd65da0f49d6105f975fce50c3c7b4c2df8b3c4ac42f",
-        "size": 14860
+        "url": "dist/naota-agency-security-senior-secops-1.0.2.zip",
+        "sha256": "f8b13eb01a32c496f0865155960c25068bd0374cda0472f337be05567893bdde",
+        "size": 14892
       }
     },
     {
