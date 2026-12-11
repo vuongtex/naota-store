@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -3749,7 +3749,7 @@
         "vi": "Skill chính chủ của Vercel: thực hành tốt nhất cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết nội dung rõ ràng, và triển khai lên Vercel.",
         "en": "Vercel's official skills: React and Next.js best practices, React Native, view transitions, web interface design guidelines, clear writing, and deploying to Vercel."
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Vercel",
         "url": "https://github.com/vercel-labs/agent-skills"
@@ -3761,15 +3761,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-21",
+      "updated": "2026-12-11",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.vercel-skills",
       "source": "https://github.com/vercel-labs/agent-skills",
       "license": "MIT",
       "upstream": {
         "repo": "vercel-labs/agent-skills",
         "ref": "main",
-        "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-        "synced": "2026-11-21"
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "synced": "2026-12-11"
       },
       "provides": {
         "skills": [
@@ -3785,9 +3785,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-vercel-skills-1.0.1.zip",
-        "sha256": "76415fd41f8b3ddd2267bcd5e2ad680b0593abc529b34c403bec506dca7ac432",
-        "size": 558709
+        "url": "dist/naota-vercel-skills-1.0.2.zip",
+        "sha256": "c93b39d6c6c720494e8a2194225257bb46992ebb33d361449302e5c31dbab462",
+        "size": 558765
       }
     },
     {
