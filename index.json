@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -3254,7 +3254,7 @@
         "vi": "44 skill chính chủ Anthropic cho chủ doanh nghiệp nhỏ: tình hình kinh doanh, dòng tiền, đòi công nợ, trả hoá đơn, quảng cáo, nội dung mạng xã hội, tìm khách, tuyển người, tồn kho, chốt sổ tháng và thuế.",
         "en": "44 official Anthropic skills for small business owners: business pulse, cash flow, invoice chasing, paying bills, ads, social content, finding leads, hiring, inventory, month-end close and taxes."
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Anthropic",
         "url": "https://github.com/anthropics/knowledge-work-plugins"
@@ -3266,15 +3266,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-13",
+      "updated": "2026-12-18",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.anthropic-small-business",
       "source": "https://github.com/anthropics/knowledge-work-plugins",
       "license": "Apache-2.0",
       "upstream": {
         "repo": "anthropics/knowledge-work-plugins",
         "ref": "main",
-        "commit": "02717ef04446b6ef5aa4b8af15bb536d79f42ed0",
-        "synced": "2026-11-13"
+        "commit": "8c4d3998a134409430a7596fff7167de6260ed16",
+        "synced": "2026-12-18"
       },
       "provides": {
         "skills": [
@@ -3325,9 +3325,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-anthropic-small-business-1.0.1.zip",
-        "sha256": "514270e869b75474ba666f81c60605516a06bc674937523822e33cbf09f725ef",
-        "size": 574452
+        "url": "dist/naota-anthropic-small-business-1.0.2.zip",
+        "sha256": "50f43f52166d68300e3e037196322c3761f3826c5e13f888d48df50899c32fac",
+        "size": 573564
       }
     },
     {
@@ -3655,7 +3655,7 @@
         "vi": "Skill của REA (Reverse Engineer Anything), repo AI đang nổi nhất GitHub: phân tích app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh phiên bản, dịch ngược. Cần cài công cụ rea (npm rea-agents).",
         "en": "The REA (Reverse Engineer Anything) skill, GitHub's top trending AI repo: analyse Electron/JavaScript apps, binaries, firmware and web apps without their source, compare versions, decompile. Needs the rea tool (npm rea-agents)."
       },
-      "version": "1.0.36",
+      "version": "1.0.37",
       "author": {
         "name": "morluto",
         "url": "https://github.com/morluto/rea"
@@ -3667,15 +3667,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.rea",
       "source": "https://github.com/morluto/rea",
       "license": "MIT",
       "upstream": {
         "repo": "morluto/rea",
         "ref": "main",
-        "commit": "4c552f6070fa80aff053c34ff0b1f6c48c967581",
-        "synced": "2026-12-17"
+        "commit": "640776d8a4802ceaeb8b15946ba508cfc5412eb7",
+        "synced": "2026-12-18"
       },
       "provides": {
         "skills": [
@@ -3683,8 +3683,8 @@
         ]
       },
       "download": {
-        "url": "dist/naota-rea-1.0.36.zip",
-        "sha256": "68d49d3a7c6db9612f0001bccc120ae8e7fd2e4f79d34ed0b430a57fe54a8c0d",
+        "url": "dist/naota-rea-1.0.37.zip",
+        "sha256": "ab9b97b9225380e694a5ef7110c80b2488711ed297da8d35064861c6ce5f9532",
         "size": 111441
       }
     },
