@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -3655,7 +3655,7 @@
         "vi": "Skill của REA (Reverse Engineer Anything), repo AI đang nổi nhất GitHub: phân tích app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh phiên bản, dịch ngược. Cần cài công cụ rea (npm rea-agents).",
         "en": "The REA (Reverse Engineer Anything) skill, GitHub's top trending AI repo: analyse Electron/JavaScript apps, binaries, firmware and web apps without their source, compare versions, decompile. Needs the rea tool (npm rea-agents)."
       },
-      "version": "1.0.38",
+      "version": "1.0.39",
       "author": {
         "name": "morluto",
         "url": "https://github.com/morluto/rea"
@@ -3667,15 +3667,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.rea",
       "source": "https://github.com/morluto/rea",
       "license": "MIT",
       "upstream": {
         "repo": "morluto/rea",
         "ref": "main",
-        "commit": "252711629f45d20fd55dc4e62ae026d754b30a3a",
-        "synced": "2026-12-19"
+        "commit": "5980e0f71a388f4791418a03c6f115a11e47604e",
+        "synced": "2026-12-20"
       },
       "provides": {
         "skills": [
@@ -3683,9 +3683,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-rea-1.0.38.zip",
-        "sha256": "f1727d058597a8dd407043e720753d97331c919fde3fc68981a91438e10fb364",
-        "size": 111819
+        "url": "dist/naota-rea-1.0.39.zip",
+        "sha256": "d8dcac0c207f9146a57b2ad56c81f821db303199a0be6136bd48331898792302",
+        "size": 112202
       }
     },
     {
