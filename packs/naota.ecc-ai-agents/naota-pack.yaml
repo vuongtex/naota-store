@@ -3,14 +3,14 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-ai-agents
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [agentic-os, continuous-agent-loop, loop-design-check, agent-introspection-debugging, agent-harness-construction, agent-security-hardening, cost-aware-llm-pipeline, prompt-caching-strategy, eval-harness, santa-method, iterative-retrieval, token-budget-advisor]
 name:
   vi: "ECC: Dựng và chạy agent AI"
   en: "ECC: Build and run AI agents"
 description:
-  vi: "12 skill từ ECC cho người làm hệ thống agent AI: nhiều agent cùng chạy, vòng lặp tự chạy có chốt kiểm, soát thiết kế vòng lặp, agent tự tìm lỗi, thiết kế bộ tool, giữ an toàn, giảm tiền gọi mô hình, bộ nhớ đệm prompt, chấm điểm, hai người duyệt chéo, tìm ngữ cảnh nhiều lượt, và chọn độ dài câu trả lời."
+  vi: "12 skill từ ECC cho người làm hệ thống agent AI: chạy nhiều agent, vòng lặp có chốt kiểm, agent tự tìm lỗi, thiết kế bộ tool, giữ an toàn, giảm tiền gọi mô hình, chấm điểm, duyệt chéo, tìm ngữ cảnh và chọn độ dài câu trả lời."
   en: "12 ECC skills for people building AI agent systems: multi-agent setups, autonomous loops with checkpoints, loop design review, agent self-debugging, tool design, security, cutting model costs, prompt caching, evals, two-reviewer checks, multi-pass retrieval, and answer-depth budgets."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}

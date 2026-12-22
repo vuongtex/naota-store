@@ -83,7 +83,8 @@ class FakeStore:
             "description: {vi: \"Mô tả thử\"}\n"
             + manifest_extra + provides, encoding="utf-8")
         entry = {"id": pid, "kind": kind or ("connector" if con is not None else "skill"),
-                 "name": {"vi": "Gói thử"}, "version": version}
+                 "name": {"vi": "Gói thử", "en": "Test pack"}, "description": {"vi": "Mô tả thử"},
+                 "version": version}
         if con is not None:
             entry["icon"] = f"packs/{pid}/assets/logo.png"
         entry.update(entry_extra or {})

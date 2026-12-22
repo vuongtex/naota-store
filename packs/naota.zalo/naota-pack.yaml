@@ -15,14 +15,14 @@ format: naota-pack
 spec: 1
 
 id: naota.zalo
-version: 2.0.2
+version: 2.0.3
 
 name:
   vi: Zalo mở rộng
   en: Zalo extras
 description:
-  vi: Đi cùng kết nối Zalo. Gửi ảnh và file, tag đúng người trong nhóm, tạo ghi chú, đọc và sửa ghi chú đã ghim (ghim vẫn giữ), nhắc hẹn, bình chọn, đọc ảnh người khác gửi trong nhóm, và kết bạn (tìm người theo số điện thoại hoặc theo tên trong danh sách bạn, xem lời mời đang chờ và đã gửi, gửi, nhận, từ chối, rút lại lời mời, đặt tên gợi nhớ cho khách). Cần Naota 1.0.0 trở lên và đã quét QR Zalo ở trang Kết nối.
-  en: Works with the Zalo connection. Send photos and files, tag the right people in a group, create notes, read and edit pinned notes (the pin stays), reminders and polls, read the photos people post in a group, and manage friends (find people by phone number or by a friend's name, see pending and sent requests, send, accept, reject and withdraw requests, give a contact a nickname). Needs Naota 1.0.0 or newer, with Zalo scanned on the Connections page.
+  vi: "Đi cùng kết nối Zalo: gửi ảnh và file, tag người trong nhóm, ghi chú, nhắc hẹn, bình chọn, đọc ảnh trong nhóm. Kết bạn: tìm theo số hoặc tên, gửi, nhận, từ chối, rút lời mời, đặt tên gợi nhớ. Cần Naota 1.0.0 trở lên và đã quét QR Zalo."
+  en: "Works with the Zalo connection: send photos and files, tag people, notes, reminders and polls, read group photos. Friends: find by phone or name, send, accept, reject and withdraw requests, set nicknames. Needs Naota 1.0.0 or newer and Zalo already scanned."
 
 author:
   name: Naota

@@ -10,7 +10,9 @@ For each pack it:
    `plugins/*/plugin.yaml` that carried the same number, because tests require the two to match);
 2. builds `dist/<id>-<new version>.zip` with `dong-goi.py`, keeping every older zip;
 3. updates the pack's entry in `index.json`: `version`, `updated`, `download` (url, sha256,
-   size), and `name` / `description` from the manifest (languages the manifest lacks are kept).
+   size), and `name` / `description` / `license` exactly as the manifest has them.
+
+`--danh-muc` only copies those texts for every pack: no new version, no new zip.
 
 Everything is checked before anything is written: an unknown id, an id missing from
 `index.json`, a version that is not X.Y.Z, or a target zip that already exists stops the whole
@@ -65,15 +67,18 @@ def packs_out_of_date(root: Path, index: dict) -> list:
     return stale
 
 
-def _merged_text(old, new):
-    """Manifest text wins per language; languages only the index has are kept."""
-    if not isinstance(new, dict) or not new:
-        return old
-    if not isinstance(old, dict):
-        return dict(new)
-    merged = dict(old)
-    merged.update(new)
-    return merged
+def mirror_text(root: Path, index: dict) -> list:
+    """Copy name, description and licence of every manifest into the index. Returns changed ids."""
+    changed = []
+    for entry in index.get("packs") or []:
+        manifest = manifest_goi.doc_manifest(root / "packs" / str(entry.get("id")))
+        if manifest is None:
+            raise ValueError(f"{entry.get('id')}: không đọc được {manifest_goi.MANIFEST}")
+        wanted = manifest_goi.store_text(manifest)
+        if any(entry.get(k) != v for k, v in wanted.items()):
+            entry.update(wanted)
+            changed.append(entry["id"])
+    return changed
 
 
 def plan_release(root: Path, index: dict, pid: str, bump: bool, packer) -> dict:
@@ -85,6 +90,10 @@ def plan_release(root: Path, index: dict, pid: str, bump: bool, packer) -> dict:
     entries = [e for e in index.get("packs") or [] if e.get("id") == pid]
     if len(entries) != 1:
         raise ValueError(f"{pid}: cần đúng một mục trong index.json, thấy {len(entries)}")
+    manifest = manifest_goi.doc_manifest(folder)
+    if manifest is None:
+        raise ValueError(f"{pid}: không đọc được {manifest_goi.MANIFEST}")
+    text_fields = manifest_goi.store_text(manifest)
     old = packer.phien_ban(folder)
     new = manifest_goi.bump_patch(old) if bump else old
     target = root / "dist" / packer.ten_zip(pid, new)
@@ -98,7 +107,8 @@ def plan_release(root: Path, index: dict, pid: str, bump: bool, packer) -> dict:
             ptext = plugin_file.read_text(encoding="utf-8")
             if manifest_goi.parse_manifest_text(ptext).get("version") == old:
                 edits[plugin_file] = manifest_goi.bump_version_line(ptext, old, new)
-    return {"id": pid, "folder": folder, "old": old, "new": new, "edits": edits, "entry": entries[0]}
+    return {"id": pid, "folder": folder, "old": old, "new": new, "edits": edits, "entry": entries[0],
+            "text": text_fields}
 
 
 def apply_release(root: Path, plan: dict, packer, today: str) -> None:
@@ -107,12 +117,10 @@ def apply_release(root: Path, plan: dict, packer, today: str) -> None:
     with contextlib.redirect_stdout(io.StringIO()):
         built = packer.dong(plan["id"])
     blob = built.read_bytes()
-    manifest = manifest_goi.doc_manifest(plan["folder"]) or {}
     entry = plan["entry"]
     entry["version"] = plan["new"]
     entry["updated"] = today
-    entry["name"] = _merged_text(entry.get("name"), manifest.get("name"))
-    entry["description"] = _merged_text(entry.get("description"), manifest.get("description"))
+    entry.update(plan["text"])
     entry["download"] = {
         "url": "dist/" + built.name,
         "sha256": hashlib.sha256(blob).hexdigest(),
@@ -125,6 +133,8 @@ def main(argv=None) -> int:
     ap.add_argument("ids", nargs="*", help="mã gói, ví dụ naota.pricing")
     ap.add_argument("--lech", action="store_true", help="thêm mọi gói có thư mục khác tệp zip")
     ap.add_argument("--khong-tang", action="store_true", help="giữ nguyên số bản trong manifest")
+    ap.add_argument("--danh-muc", action="store_true",
+                    help="chỉ chép tên, mô tả, giấy phép từ manifest sang index.json, không ra bản")
     ap.add_argument("--thu", action="store_true", help="chỉ in việc sẽ làm, không ghi gì")
     ap.add_argument("--ngay", default=datetime.date.today().isoformat(), help="ngày ghi vào `updated`")
     ap.add_argument("--goc", default=str(GOC), help=argparse.SUPPRESS)
@@ -135,6 +145,17 @@ def main(argv=None) -> int:
     index = json.loads(index_path.read_text(encoding="utf-8"))
     packer = _load_packer()
     packer.GOC, packer.NGUON, packer.RA = root, root / "packs", root / "dist"
+
+    if args.danh_muc:
+        try:
+            changed = mirror_text(root, index)
+        except ValueError as exc:
+            print(f"DỪNG, chưa ghi gì: {exc}")
+            return 1
+        if changed and not args.thu:
+            index_path.write_text(manifest_goi.dump_index(index), encoding="utf-8", newline="\n")
+        print(f"Danh mục: {len(changed)} gói có chữ khác manifest" + (", chưa ghi gì." if args.thu else ", đã sửa."))
+        return 0
 
     wanted = list(dict.fromkeys(args.ids + (packs_out_of_date(root, index) if args.lech else [])))
     if not wanted:

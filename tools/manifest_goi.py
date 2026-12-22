@@ -1,121 +1,62 @@
-"""Small reader for `naota-pack.yaml`, so the checker and the release tool need no PyYAML.
+"""Reads and rewrites `naota-pack.yaml` for the checker and the release tools.
 
-It understands exactly the shapes that occur in this repo, and nothing more:
-
-    key: value                      plain string (quotes dropped)
-    key: {vi: "A", en: "B"}         one-line map (what tu-catalog.py writes)
-    key:                            followed by indented lines, which are either
-      - item                          a flat list
-      vi: text                        a flat map of strings
-      plugins: [a, b]                 a map holding a one-line list
-      skills:                         a map holding an indented list
-        - skills/x
-
-Lines that are blank or start with `#` are skipped everywhere. Anything stranger is ignored,
-which shows up as a missing field in the checker rather than as a silent misreading.
+Parsing is done by PyYAML, never by hand: an earlier home-made reader split maps on every comma,
+and the store published cut-off descriptions for most packs while every check stayed green.
+`BaseLoader` keeps each value as the text that was written, so version `1.10` stays "1.10".
 
 `bump_version_line` rewrites only the top-level `version:` line, so comments and layout of a
-hand-written manifest survive a release.
+hand-written manifest survive a release. `store_text` is what the Store card must say; the checker
+compares index.json with it.
 """
 import json
 import re
 from pathlib import Path
 
+import yaml
+
 MANIFEST = "naota-pack.yaml"
 
-_TOP = re.compile(r"([a-zA-Z_]+):\s*(.*)$")
-_SUB = re.compile(r"\s+([a-zA-Z_]+):\s*(.*)$")
 _VERSION_LINE = re.compile(r"^(version:[ \t]*)(['\"]?)([^'\"\s#]+)(['\"]?)(.*)$")
 
 
-def _unquote(text: str) -> str:
-    return text.strip().strip('"').strip("'")
-
-
-def _item(line: str) -> str:
-    """The text of a `- item` line."""
-    return _unquote(line.lstrip()[2:])
-
-
-def _is_item(line: str) -> bool:
-    return line.lstrip().startswith("- ")
-
-
-def _inline_map(text: str) -> dict:
-    out = {}
-    for part in text[1:-1].split(","):
-        if ":" in part:
-            key, val = part.split(":", 1)
-            out[key.strip()] = _unquote(val)
-    return out
-
-
-def _inline_list(text: str) -> list:
-    return [_unquote(x) for x in text[1:-1].split(",") if x.strip()]
-
-
-def _block_value(lines: list):
-    """Turn the indented lines under a key into a list or a map (None if nothing usable)."""
-    if all(_is_item(x) or not x.strip() for x in lines):
-        return [_item(x) for x in lines if x.strip()]
-    result, current = {}, None
-    for line in lines:
-        if _is_item(line):
-            if current is not None:
-                bucket = result.setdefault(current, [])
-                if isinstance(bucket, list):
-                    bucket.append(_item(line))
-            continue
-        match = _SUB.match(line)
-        if not match:
-            continue
-        current, raw = match.group(1), match.group(2).strip()
-        if raw.startswith("[") and raw.endswith("]"):
-            result[current] = _inline_list(raw)
-        elif raw:
-            result[current] = _unquote(raw)
-        else:
-            result[current] = []
-    return result or None
+# NAOTA cuts longer card text in the middle of a word (packs_store.MAX_TEN, MAX_MO_TA).
+TEXT_LIMITS = {"name": 120, "description": 300}
 
 
 def parse_manifest_text(text: str) -> dict:
-    data = {}
-    key, pending = None, []
-
-    def flush():
-        if key is not None and pending:
-            value = _block_value(pending)
-            if value is not None:
-                data[key] = value
-
-    for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        if line[0] in " \t":
-            pending.append(line)
-            continue
-        flush()
-        pending = []
-        match = _TOP.match(line)
-        if not match:
-            key = None
-            continue
-        key, raw = match.group(1), match.group(2).strip()
-        if raw.startswith("{") and raw.endswith("}"):
-            data[key] = _inline_map(raw)
-        elif raw:
-            data[key] = _unquote(raw)
-    flush()
+    """The manifest as a dict of strings, lists and maps. Raises ValueError when it is not one."""
+    try:
+        data = yaml.load(text, Loader=yaml.BaseLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"YAML không đọc được: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError("manifest phải là một map YAML")
     return data
 
 
 def doc_manifest(folder: Path):
-    """The parsed manifest of a pack folder, or None when the folder has none."""
+    """The parsed manifest of a pack folder, or None when it is missing or unreadable."""
     path = Path(folder) / MANIFEST
     if not path.exists():
         return None
-    return parse_manifest_text(path.read_text(encoding="utf-8"))
+    try:
+        return parse_manifest_text(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+
+
+def store_text(manifest: dict) -> dict:
+    """{name, description[, license]} exactly as index.json has to carry them."""
+    out = {}
+    for field in TEXT_LIMITS:
+        value = manifest.get(field)
+        if not isinstance(value, dict) or not value or not all(
+                isinstance(v, str) and v.strip() for v in value.values()):
+            raise ValueError(f"`{field}` phải là map ngôn ngữ, ví dụ {{vi: \"...\", en: \"...\"}}")
+        out[field] = dict(value)
+    if manifest.get("license"):
+        out["license"] = manifest["license"]
+    return out
 
 
 def bump_patch(version: str) -> str:

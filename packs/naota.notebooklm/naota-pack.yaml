@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.notebooklm
-version: 1.0.4
+version: 1.0.5
 name: {vi: "Google NotebookLM"}
-description: {vi: "Làm việc với notebook trên Google NotebookLM: xem danh sách notebook, đọc nguồn, hỏi đáp trong notebook, thêm nguồn, lưu ghi chú, tạo bản tóm tắt hay audio ở Studio. CHÚ Ý: NotebookLM chưa có API chính thức, nên kết nối này dùng PHIÊN ĐĂNG NHẬP của trình duyệt (cookie Google), không phải OAuth có giới hạn quyền như Gmail hay Lịch."}
+description:
+  vi: "Làm việc với Google NotebookLM: xem notebook, đọc nguồn, hỏi đáp, thêm nguồn, lưu ghi chú, tạo bản tóm tắt hay audio. Chú ý: NotebookLM chưa có API chính thức nên kết nối này dùng phiên đăng nhập Google trong trình duyệt của bạn."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

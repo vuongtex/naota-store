@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.higgsfield
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Higgsfield"}
-description: {vi: "Làm và sửa ảnh, video bằng AI của Higgsfield qua máy chủ MCP do chính Higgsfield làm: tạo ảnh, tạo video, làm ảnh nét hơn (upscale), nới rộng khung hình, xoá nền, tách nhân vật, điều khiển chuyển động. Đăng nhập Higgsfield một lần bấm, không cần tạo app hay dán key. Cần biết: mỗi lần tạo hay sửa sẽ trừ credit Higgsfield của bạn."}
+description:
+  vi: "Làm và sửa ảnh, video bằng AI của Higgsfield: tạo ảnh, tạo video, làm nét, nới khung hình, xoá nền, tách nhân vật. Chạy qua MCP của chính Higgsfield, bấm đăng nhập là xong. Mỗi lần tạo hay sửa sẽ trừ credit Higgsfield của bạn."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

@@ -44,6 +44,7 @@ import mcp_dong_goi  # noqa: E402
 import ten_goi  # noqa: E402
 from ban_chinh_thuc import loi_ban  # noqa: E402
 from luat_ten_tool import PHA, TIEN, _khop  # noqa: E402
+import manifest_goi  # noqa: E402
 from manifest_goi import doc_manifest  # noqa: E402
 
 GOC = TOOLS.parent
@@ -306,6 +307,45 @@ def kiem_icon_danh_muc(root, entry, r):
     r.can((root / icon).is_file(), f"danh mục: {gid} không thấy tệp icon", icon)
 
 
+def _provides_ids(value) -> dict:
+    """provides as {kind: sorted ids}: the index lists ids, a manifest may list paths."""
+    out = {}
+    for kind, items in (value or {}).items():
+        names = [str(x).rsplit("/", 1)[-1] for x in items or []]
+        if names:
+            out[kind] = sorted(x[:-5] if x.endswith(".json") else x for x in names)
+    return out
+
+
+def kiem_chu_danh_muc(root, entry, r):
+    # The Store card is drawn from index.json, the installed pack from its manifest. When the two
+    # disagree the owner reads one thing and gets another, and nobody notices.
+    gid = entry.get("id") or "?"
+    man = doc_manifest(root / "packs" / gid)
+    if man is None:
+        return  # already reported by the pack checks
+    try:
+        wanted = manifest_goi.store_text(man)
+    except ValueError as exc:
+        r.them(f"{gid}: manifest sai", exc)
+        return
+    fix = "chạy python tools/ra-ban.py --danh-muc"
+    for field, value in wanted.items():
+        r.can(entry.get(field) == value, f"danh mục: {gid} có `{field}` khác manifest ({fix})", entry.get(field))
+    for field, limit in manifest_goi.TEXT_LIMITS.items():
+        for lang, text in wanted[field].items():
+            r.can(len(text) <= limit, f"{gid}: `{field}.{lang}` dài {len(text)} ký tự, app cắt ở {limit}")
+    r.can(entry.get("version") == man.get("version"), f"danh mục: {gid} có `version` khác manifest",
+          entry.get("version"))
+    author = man.get("author")
+    if isinstance(author, dict) and author.get("name"):
+        r.can((entry.get("author") or {}).get("name") == author["name"], f"danh mục: {gid} có tác giả khác manifest",
+              entry.get("author"))
+    listed, real = _provides_ids(entry.get("provides")), _provides_ids(man.get("provides"))
+    for kind, names in listed.items():
+        r.can(names == real.get(kind), f"danh mục: {gid} khai provides.{kind} khác manifest", names)
+
+
 def kiem_danh_muc(root, index, folders, r):
     r.can(index.get("format") == "naota-pack-index", "index.json: `format` sai", index.get("format"))
     r.can(int(index.get("format_version") or 0) == 1, "index.json: `format_version` phải là 1")
@@ -315,6 +355,7 @@ def kiem_danh_muc(root, index, folders, r):
     for entry in entries:
         kiem_zip(root, entry, r)
         kiem_icon_danh_muc(root, entry, r)
+        kiem_chu_danh_muc(root, entry, r)
     # A pack folder with no catalog entry is invisible to everyone: the quietest failure here.
     listed = set(ids)
     for folder in folders:
