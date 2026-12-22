@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 
 TOOL_NAME = "naota_tinh_gia_ban"
 DEFAULT_MARGIN = 30.0   # percent of the selling price
@@ -31,35 +32,81 @@ class _BadInput(Exception):
     """Raised internally and turned into an `ERROR:` string at the handler boundary."""
 
 
-def _number(args, key, default=None):
-    """Parse args[key] as a float. Empty or missing gives `default`.
+_MONEY = ("gia_von", "lam_tron")
+_UNIT = re.compile(r"\s*(đồng|vnđ|vnd|đ|₫|%)$", re.IGNORECASE)
+_ONE_MARK = re.compile(r"(\d+)([.,])(\d+)")
+_GROUPED = re.compile(r"[1-9]\d{0,2}(?:([., ])\d{3})(?:\1\d{3})*(?:([.,])(\d+))?")
 
-    Strings are read the Vietnamese way: '.' groups thousands and ',' marks decimals, so a value
-    pasted from a price list such as "1.200.000" or "12,5" works as typed.
+
+def read_number(text, money):
+    """(value, ambiguous) for a number typed as text; ValueError when it cannot be read.
+
+    The marks decide, not one fixed rule: "1500.50" and "1.500,50" can only be read one way. Three
+    digits after a single mark ("1.500", "1,500") could be either. An amount in dong has no
+    fraction, so for money both mean one thousand five hundred. For a percentage the Vietnamese
+    writing applies: a dot groups thousands, a comma starts the decimals.
     """
+    body = _UNIT.sub("", text.strip()).replace("\u00a0", " ")
+    sign = -1 if body.startswith("-") else 1
+    body = body.lstrip("+-") if body[:1] in "+-" else body
+    if body.isascii() and body.isdigit():
+        return sign * float(body), False
+    single = _ONE_MARK.fullmatch(body)
+    if single:
+        whole, mark, rest = single.groups()
+        could_group = len(rest) == 3 and len(whole) <= 3 and whole[0] != "0"
+        if could_group and (money or mark == "."):
+            return sign * float(whole + rest), True
+        return sign * float(f"{whole}.{rest}"), could_group
+    grouped = _GROUPED.fullmatch(body)
+    if grouped and grouped.group(1) != grouped.group(2):
+        whole = body[:grouped.start(2)] if grouped.group(2) else body
+        digits = re.sub(r"[., ]", "", whole)
+        return sign * float(f"{digits}.{grouped.group(3) or 0}"), False
+    raise ValueError(text)
+
+
+def _number(args, key, default=None, understood=None):
+    """args[key] as a finite float; empty or missing gives `default`. An ambiguous text adds the
+    number it was read as to `understood`, so the owner can see and correct it."""
     raw = args.get(key)
     if raw is None or raw == "":
         return default
-    if isinstance(raw, str):
-        raw = raw.strip().replace(".", "").replace(",", ".")
     try:
-        return float(raw)
-    except (TypeError, ValueError):
-        raise _BadInput(f"ERROR: '{key}' cần là một con số.") from None
+        if isinstance(raw, str):
+            value, ambiguous = read_number(raw, key in _MONEY)
+            if ambiguous and understood is not None:
+                understood[key] = f"'{raw.strip()}' được hiểu là {_show(value)}"
+        elif isinstance(raw, bool):
+            raise ValueError(raw)
+        else:
+            value = float(raw)
+        if not math.isfinite(value):
+            raise ValueError(raw)
+    except (TypeError, ValueError, OverflowError):
+        raise _BadInput(f"ERROR: không đọc được '{key}' = {str(raw)[:40]!r}. Hãy ghi số rõ ràng, ví dụ "
+                        "1500000 hoặc 1.500.000, phần lẻ ghi 12,5.") from None
+    return value
+
+
+def _show(value):
+    """A number the Vietnamese way: 1500.5 -> 1.500,5."""
+    text = f"{value:,.2f}".rstrip("0").rstrip(".")
+    return text.translate(str.maketrans(",.", ".,"))
 
 
 def _round_up(value, step):
     return math.ceil(value / step) * step if step > 0 else value
 
 
-def _read_inputs(args):
-    cost = _number(args, "gia_von")
+def _read_inputs(args, understood):
+    cost = _number(args, "gia_von", None, understood)
     if cost is None:
         raise _BadInput("ERROR: chưa có 'gia_von' (giá vốn của một sản phẩm).")
     if cost <= 0:
         raise _BadInput("ERROR: 'gia_von' phải lớn hơn 0.")
 
-    margin = _number(args, "bien_loi_nhuan", DEFAULT_MARGIN)
+    margin = _number(args, "bien_loi_nhuan", DEFAULT_MARGIN, understood)
     if margin >= 100:
         # A 100% margin means cost is zero percent of the price, i.e. an infinite price. That is
         # nearly always margin confused with markup, so the message names the mix-up.
@@ -68,13 +115,17 @@ def _read_inputs(args):
             "Nếu bạn muốn cộng thêm phần trăm lên giá vốn thì đó là markup, hãy truyền 'ty_le_markup'."
         )
 
-    markup = _number(args, "ty_le_markup")
+    markup = _number(args, "ty_le_markup", None, understood)
+    if markup is not None and markup < -100:
+        raise _BadInput("ERROR: 'ty_le_markup' không được dưới -100, nếu không giá bán sẽ âm.")
 
-    vat = _number(args, "vat", DEFAULT_VAT)
+    vat = _number(args, "vat", DEFAULT_VAT, understood)
     if vat < 0:
         raise _BadInput("ERROR: 'vat' không được là số âm.")
+    if vat > 100:
+        raise _BadInput(f"ERROR: 'vat' là phần trăm, không thể là {_show(vat)}%.")
 
-    step = _number(args, "lam_tron", DEFAULT_STEP)
+    step = _number(args, "lam_tron", DEFAULT_STEP, understood)
     if step < 0:
         raise _BadInput("ERROR: 'lam_tron' không được là số âm (để 0 nếu không muốn làm tròn).")
     return cost, margin, markup, vat, step
@@ -111,21 +162,27 @@ def quote(cost, margin=DEFAULT_MARGIN, markup=None, vat=DEFAULT_VAT, step=DEFAUL
 
 
 def _summary(result):
-    text = f"Giá vốn {result['gia_von']:,.0f}, giá niêm yết {result['gia_niem_yet']:,.0f}"
+    text = f"Giá vốn {_show(result['gia_von'])}, giá niêm yết {_show(result['gia_niem_yet'])}"
     if result["vat"]:
-        text += f" (đã có VAT {result['vat']:g}%)"
-    text += (f". Mỗi sản phẩm lãi {result['lai_moi_don_vi']:,.0f}, "
-             f"biên lợi nhuận thật {result['bien_loi_nhuan_thuc']:g}%.")
+        text += f" (đã có VAT {_show(result['vat'])}%)"
+    text += (f". Mỗi sản phẩm lãi {_show(result['lai_moi_don_vi'])}, "
+             f"biên lợi nhuận thật {_show(result['bien_loi_nhuan_thuc'])}%.")
     return text
 
 
 def handle(args, ctx):
     try:
-        cost, margin, markup, vat, step = _read_inputs(args or {})
+        understood = {}
+        cost, margin, markup, vat, step = _read_inputs(args or {}, understood)
     except _BadInput as problem:
         return str(problem)
     result = quote(cost, margin, markup, vat, step)
     result["tom_tat"] = _summary(result)
+    if understood:
+        # Said first: a wrong reading here is a price wrong by a thousand times.
+        result["da_hieu"] = understood
+        result["tom_tat"] = ("Hãy đọc lại cho người dùng xác nhận: " + "; ".join(understood.values()) + ". "
+                             + result["tom_tat"])
     return json.dumps(result, ensure_ascii=False)
 
 
