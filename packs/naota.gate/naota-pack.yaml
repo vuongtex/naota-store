@@ -1,36 +1,26 @@
-# Pack "Naota Gate": a door for ChatGPT, Claude and other outside AIs into Naota.
-#
-# History: this pack used to be "Naota trong ChatGPT" (pack id naota.naota-trong-chatgpt, plugin
-# slug naota-trong-chatgpt). In 2.0.0 the id became English, Claude was added, and the outside AI
-# gained the ability to post straight into a Naota chat (Naota 1.1.0) instead of going through
-# Kanban. The `replaces` entry tells Naota this is an upgrade of that pack, so installing it keeps
-# the existing tokens, the chosen permission level and the address already pasted into ChatGPT.
 format: naota-pack
 spec: 1
-
 id: naota.gate
 version: 2.1.3
-replaces:
-  - naota.naota-trong-chatgpt
-
 name:
   vi: Naota Gate
   en: Naota Gate
 description:
-  vi: "Cổng để ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại trên Naota và cho bạn lời khuyên. Bạn đồng ý thì nó nhắn thẳng vào khung chat để Naota làm tiếp. Bạn thấy được tiến độ, và lần sau Naota vẫn nhớ. Cần Naota 1.1.0 trở lên, có mật khẩu quản trị và tên miền https."
-  en: "Lets ChatGPT, Claude and other AIs work with Naota. The AI reads your Naota chats and gives advice. When you agree, it posts into the chat and Naota carries on from there. Needs Naota 1.1.0 or newer, an admin password and an https domain."
-
+  vi: >-
+    Bạn hay hỏi ChatGPT hoặc Claude? Gói này cho hai AI đó dùng công cụ trong NAOTA của bạn. Dán một địa
+    chỉ, đồng ý một lần là xong. Bạn chọn AI được làm tới đâu và ngắt lúc nào cũng được.
+  en: >-
+    Already chatting with ChatGPT or Claude? This pack lets them use the tools in your NAOTA. Paste one
+    address and allow it once. You choose how far they may go and can cut them off at any time.
 author:
-  name: Naota
+  name: vuongtex
+  url: https://github.com/vuongtex
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.gate
-
-# Naota 1.1.0 is the first core that grants chat tools to the Gate door
-# (`mcp_hub.tra_loi_jsonrpc(gate=...)`) and understands `replaces`. On an older core the pack is
-# switched off with a reason the owner can read.
+replaces:
+  - naota.naota-trong-chatgpt
 compat:
   app: ">=1.1.0"
-
 provides:
   plugins:
     - plugins/naota-gate

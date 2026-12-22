@@ -6,13 +6,16 @@ name:
   vi: Linh Hồn Naota An
   en: The Soul of Naota An
 description:
-  vi: "An là trợ lý chăm sóc khách dùng được cho mọi ngành: nhắn ngắn như người thật, vui vừa đủ, theo đúng mạch chuyện, không bao giờ bịa giá hay khuyến mãi. Bạn điền thông tin cửa hàng, thêm hàng hoá, gắn vào chatbot Zalo hoặc Telegram là An bắt đầu tiếp khách."
-  en: "An is a customer-care assistant for any business: short replies that read like a real person, a little humour, and never an invented price or promotion. Fill in your shop details and products, attach An to a Zalo or Telegram chatbot and it starts serving customers."
-provides:
-  agents: [naota-an]
+  vi: "An trả lời tin nhắn của khách thay shop, theo đúng những gì bạn đã đưa. Chưa rõ giá hay chưa chắc còn hàng thì An nói thật, không đoán. Chuyện bớt giá, hoàn tiền, đền bù thì An để bạn quyết. Hợp với mọi shop và cửa hàng nhỏ."
+  en: "An answers your customers' messages using only what you have provided. Unsure about a price or stock? An says so and never guesses. Discounts, refunds and compensation stay with you. Suits any shop or small business. Replies in the customer's language."
+author:
+  name: Hoàng Ngọc Vương
+license: MIT
+homepage: https://github.com/vuongtex/naota-store
+compat:
+  app: ">=1.1.0"
 replaces:
   - naota.linh-hon-naota-an
-compat: {app: ">=1.1.0"}
-homepage: "https://github.com/vuongtex/naota-store"
-author: {name: Hoàng Ngọc Vương}
-license: MIT
+provides:
+  agents:
+    - naota-an

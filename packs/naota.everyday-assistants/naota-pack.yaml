@@ -3,20 +3,23 @@ spec: 1
 id: naota.everyday-assistants
 version: 1.1.1
 name:
-  vi: Trợ lý hàng ngày
-  en: Everyday assistants
+  vi: Trợ lý việc hằng ngày
+  en: Everyday helpers
 description:
-  vi: '3 trợ lý dùng hằng ngày, gọi thẳng là làm, không cần quy trình: thư ký dọn hộp thư và xếp việc
-    trong ngày, người tóm tắt biến tài liệu dài thành việc cần làm, người phản biện tìm chỗ yếu của kế
-    hoạch trước khi bạn bắt tay vào.'
-  en: '3 everyday agents you call directly, no workflow needed: a secretary who sorts the inbox and
-    plans the day, a summariser who turns long documents into decisions and tasks, and a critic who
-    finds the weak spots of a plan before you start.'
+  vi: >-
+    Dành cho lúc thư dồn đầy hộp, file dài chưa kịp đọc, hay sắp chuyển cọc mà còn lấn cấn. Kể việc đang vướng, anh chị nhận lại thứ đọc được trên điện thoại giữa hai lượt khách. Gửi thư, nhận hẹn, xóa hay trả tiền vẫn do anh chị bấm.
+  en: >-
+    For the days when mail piles up, a long file waits unread, or you are about to pay a deposit and feel unsure. Say what is stuck and get back something you can read on your phone between customers. Sending, accepting, deleting and paying stay in your hands.
 provides:
-  agents: [tl-thu-ky, tl-tom-tat, tl-phan-bien]
+  agents:
+    - tl-thu-ky
+    - tl-tom-tat
+    - tl-phan-bien
 replaces:
   - naota.tro-ly-hang-ngay
-compat: {app: ">=1.1.0"}
-homepage: "https://github.com/vuongtex/naota-store"
-author: {name: Naota}
+compat:
+  app: ">=1.1.0"
+homepage: https://github.com/vuongtex/naota-store
+author:
+  name: Naota
 license: MIT

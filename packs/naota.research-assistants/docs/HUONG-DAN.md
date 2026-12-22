@@ -1,22 +1,32 @@
-# Trợ lý nghiên cứu & ngôn ngữ (`naota.research-assistants`)
+# Trợ lý tìm hiểu và dịch
 
-Ba trợ lý cho việc tìm hiểu và viết hai thứ tiếng. Gói không có quy trình. Bạn gọi trợ lý ngay trong chat, hoặc mở trang Trợ lý.
+## Chọn người theo câu hỏi trong đầu
 
-## Ba trợ lý
+**"Chuyện này thật ra thế nào?"** Gọi `tl-nghien-cuu`.
+Hỏi càng gần việc sắp quyết càng tốt. Ví dụ: "Bán đồ ăn nhà làm qua mạng cần giấy tờ gì?" Câu trả lời chia thành bốn nhóm: đã đọc tận nơi, mới nghe kể, tự tính, chưa biết. Nhìn nhóm nào dài là biết nên tin tới đâu. Nguồn nào cũng có đường dẫn để bấm vào xem.
 
-| Trợ lý | Nhờ khi | Skill đi kèm |
+**"Trang tiếng Anh này viết gì?"** hoặc **"Nói sao cho khách Tây hiểu?"** Gọi `tl-dich-ban-dia`.
+Dán chữ, gửi ảnh chụp hoặc đường dẫn. Trang của nhà cung cấp thì trợ lý dịch sát, chỉ ra chỗ mập mờ, viết sẵn câu tiếng Anh để hỏi lại. Bài của shop thì trợ lý viết lại cho hợp tai người đọc bên kia, kèm một cột tiếng Việt cho biết khách sẽ hiểu từng câu ra sao. Anh chị đọc cột đó là kiểm được, không cần giỏi tiếng Anh.
+
+**"Chữ này là gì mà ai cũng nói?"** Gọi `tl-giai-thich`.
+Nói luôn anh chị gặp chữ đó ở đâu: ai vừa nói, màn hình nào, giấy nào. Ví dụ: "Bên giao hàng hỏi tôi có dùng đối soát tuần không, trả lời sao?" Anh chị nhận câu để đáp lại hoặc việc cần làm, rồi mới tới nghĩa của chữ.
+
+## Nên biết trước
+
+- Tìm hiểu trên mạng cần bộ não của NAOTA vào được mạng. Không vào được, trợ lý sẽ báo và chỉ nói điều nó vốn biết.
+- Nguồn trên mạng có thể cũ hoặc sai. Trước khi xuống tiền, anh chị bấm vào nguồn xem lại điều quan trọng nhất.
+- Bản dịch dùng để hiểu và để bán hàng. Nơi nhận giấy tờ có đòi bản dịch công chứng thì anh chị làm ở phòng công chứng.
+- Chuyện luật, thuế, sức khỏe: trợ lý giúp anh chị hiểu để hỏi đúng người, không thay người có chuyên môn.
+- Trợ lý không đặt hàng, không nhắn nhà cung cấp, không đăng bài. Mọi thứ soạn xong đều nằm trong chat chờ anh chị.
+
+## Phần cài thêm cho kỹ hơn
+
+Ba trợ lý vẫn chạy khi không có các skill dưới đây.
+
+| Skill | Giúp gì | Lấy ở đâu |
 |---|---|---|
-| `tl-nghien-cuu` (Trợ lý nghiên cứu) | Cần hiểu kỹ một chủ đề để ra quyết định | `grounded-citations` (gói `naota.hermes-research`), `ingest-source`, `query-wiki` và `notes` (có sẵn) |
-| `tl-dich-ban-dia` (Dịch và bản địa hoá) | Cần đưa bài bán hàng từ tiếng Anh sang tiếng Việt hoặc ngược lại | `humanizer` (gói `naota.hermes-creative`), `notes` (có sẵn) |
-| `tl-giai-thich` (Người giải thích) | Gặp một khái niệm khó mà sắp phải dùng | `grounded-citations` (gói `naota.hermes-research`), `query-wiki` (có sẵn) |
-
-Người nghiên cứu tra trong brain trước, câu nào cũng ghi nguồn, và luôn có mục "Điều còn chưa biết". Người dịch kèm danh sách chỗ đã cố ý viết khác bản gốc. Người giải thích kết bằng vài câu hỏi để bạn tự kiểm xem mình hiểu chưa.
-
-## Skill đi kèm
-
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
-
-## Vài điều nên biết
-
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Trợ lý nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+| `query-wiki` | Tra ghi chép của anh chị trước khi tìm bên ngoài | NAOTA có sẵn |
+| `ingest-source` | Cất lại tài liệu hay trang web khi anh chị bảo lưu | NAOTA có sẵn |
+| `notes` | Ghi chú điều vừa học | NAOTA có sẵn |
+| `grounded-citations` | Ghi nguồn chặt chẽ hơn | Gói `naota.hermes-research` trong Kho |
+| `humanizer` | Làm câu bán hàng tự nhiên hơn | Gói `naota.humanizer` hoặc `naota.hermes-creative` trong Kho |

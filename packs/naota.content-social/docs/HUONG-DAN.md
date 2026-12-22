@@ -1,44 +1,43 @@
-# Nội dung & mạng xã hội (`naota.content-social`)
+# Viết bài đăng cho shop
 
-Gói này giúp bạn làm bài đăng mạng xã hội từ đầu tới cuối. Có 4 trợ lý và 3 quy trình. Trước khi viết luôn có bước chọn góc tiếp cận. Sau khi viết luôn có bước cắt chữ thừa.
+Gói này lo phần chữ cho Zalo, fanpage, TikTok và Shopee. Anh chị kể chuyện, trợ lý viết. Anh chị đọc lại rồi tự bấm đăng.
 
-## Ba quy trình dùng khi nào
+## Muốn gì thì gọi cái đó
 
-| Quy trình | Dùng khi | Các bước |
-|---|---|---|
-| `y-tuong-thanh-bai-dang` (Từ ý tưởng ra bài đăng) | Có một ý tưởng, cần một bài đăng xong xuôi | nd-goc-nhin, nd-viet-bai, nd-bien-tap |
-| `bai-dai-thanh-chuoi-post` (Bẻ bài dài thành chuỗi post) | Có một bài dài hay một tài liệu, muốn đăng dần thành nhiều bài | nd-goc-nhin, nd-viet-bai |
-| `lich-noi-dung-thang` (Lịch nội dung một tháng) | Đầu tháng, cần biết mỗi tuần đăng gì | nd-goc-nhin, nd-bien-tap |
+**Muốn có luôn thành phẩm, chạy quy trình:**
 
-Lúc chạy, bạn gõ ý tưởng, dán bài dài, hoặc ghi chủ đề và sản phẩm. Thứ bạn gõ vào chỗ `{{input}}` của bước đầu. Bước sau nhận kết quả bước trước qua `{{prev}}`. Bước cuối có `nd-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
+- `y-tuong-thanh-bai-dang`: có một chuyện trong đầu, cần một bài.
+- `bai-dai-thanh-chuoi-post`: có bài dài, bản chữ của video hay livestream, muốn tách ra đăng nhiều lần.
+- `lich-noi-dung-thang`: đầu tháng ngồi nghĩ không ra đăng gì.
 
-## Bốn trợ lý
+Cả ba đều có một lượt soát trước khi tới tay anh chị. Soát chưa đạt thì trợ lý sửa lại, tối đa hai lần. Vẫn chưa đạt thì quy trình dừng và nói lý do. Lúc đó anh chị bổ sung thông tin bị thiếu rồi chạy lại.
 
-- `nd-goc-nhin` (Người tìm góc tiếp cận): chốt bài nói với ai, hứa gì, vào bài bằng cách nào. Chưa viết bài.
-- `nd-viet-bai` (Người viết nội dung): viết bài cho người đọc trên điện thoại, câu ngắn, chuyện cụ thể.
-- `nd-bien-tap` (Biên tập viên): cắt chữ thừa, thay câu sáo, giữ giọng người viết, kèm danh sách chỗ đã sửa.
-- `nd-kiem-chung` (Kiểm chứng độc lập, nội dung): soát bài cuối. Không viết thêm gì.
+**Chỉ cần một việc nhỏ, gọi thẳng trợ lý:**
 
-Bốn trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
+- `nd-goc-nhin`: "Hàng về rồi mà không biết nói gì về nó."
+- `nd-viet-bai`: "Viết giúp phần mô tả Shopee cho cái kệ trong ảnh. Gỗ thông, cao 60 cm."
+- `nd-bien-tap`: "Bài này chị viết rồi, sửa cho gọn, đừng đổi ý."
+- `nd-kiem-chung`: "Xem bài này có câu nào nói quá không."
 
-## Skill đi kèm
+Các câu trên là ví dụ. Anh chị cứ nói theo cách của mình.
 
-| Trợ lý | Skill | Lấy ở đâu |
-|---|---|---|
-| `nd-goc-nhin` | `brainstorming` | gói `naota.superpowers` |
-| | `query-wiki`, `notes` | có sẵn |
-| `nd-viet-bai` | `humanizer` | gói `naota.hermes-creative` |
-| | `query-wiki` | có sẵn |
-| `nd-bien-tap` | `humanizer` | gói `naota.hermes-creative` |
-| | `dsh-prose-standard` | gói `naota.deepseek-review` |
-| `nd-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
-| | `verification-before-completion` | gói `naota.superpowers` |
+## Kể thế nào để bài hay
 
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
+Kể một chuyện đã xảy ra, dù nhỏ. Ai mua, họ hỏi gì, họ nói gì. Có giá hay ưu đãi thì nói luôn. Thứ gì anh chị không nói, trợ lý sẽ không tự thêm vào, mà ghi lại để hỏi.
 
-## Vài điều nên biết
+Gửi ảnh thì kèm vài chữ về chất liệu và kích thước, vì nhìn ảnh không biết được.
 
-- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
-- Tên trợ lý có tiền tố `nd-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+## Gói này không làm
+
+- Không đăng bài, không trả lời bình luận, không nhắn tin cho khách.
+- Không nghĩ ra lời khen của khách, không báo "sắp hết hàng" khi shop còn hàng.
+- Không thay người am hiểu luật. Bán thực phẩm chức năng, mỹ phẩm, thuốc, đồ y tế thì anh chị nhờ người biết quy định xem lại trước khi đăng.
+
+## Skill đi kèm (không bắt buộc)
+
+Skill là phần kỹ năng cài thêm. Thiếu skill nào, trợ lý vẫn làm và báo một câu.
+
+- `query-wiki`: tra ghi chép của shop. NAOTA có sẵn.
+- `humanizer`: làm câu văn bớt giống máy. Lấy trong gói `naota.humanizer` hoặc `naota.hermes-creative` ở Kho.
+- `dsh-prose-standard`: soi lỗi câu văn. Lấy trong gói `naota.deepseek-review`.
+- `brainstorming` và `verification-before-completion`: giúp nghĩ thêm ý và soát kỹ hơn. Cả hai nằm trong gói `naota.superpowers`.

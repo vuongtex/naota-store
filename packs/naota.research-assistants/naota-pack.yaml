@@ -3,20 +3,23 @@ spec: 1
 id: naota.research-assistants
 version: 1.1.1
 name:
-  vi: Trợ lý nghiên cứu & ngôn ngữ
-  en: Research & language assistants
+  vi: Trợ lý tìm hiểu và dịch
+  en: Research and translation helpers
 description:
-  vi: '3 trợ lý cho việc học và viết hai thứ tiếng: người nghiên cứu trả lời có ghi nguồn rồi lưu phần
-    đáng giữ vào Second Brain, người dịch chuyển bài marketing Việt Anh mà vẫn giữ sức bán, người giải
-    thích gỡ khái niệm khó cho dễ hiểu trước khi bạn dùng tới.'
-  en: '3 agents for learning and bilingual writing: a researcher who answers with sources and files what
-    is worth keeping into the Second Brain, a translator who moves marketing copy between Vietnamese and
-    English without losing its pull, and an explainer who makes a hard idea clear before you rely on it.'
+  vi: >-
+    Nghe một tin trong nhóm bán hàng mà chưa dám tin, mở trang nhà cung cấp toàn tiếng Anh, hay vướng một chữ lạ trong giấy tờ: hỏi ở đây. Câu trả lời viết bằng lời thường, cho biết chỗ nào chắc, chỗ nào chưa, để anh chị tự quyết.
+  en: >-
+    Heard a claim in a sellers' group, opened a supplier page in English, or met a strange word in a contract? Ask here. Answers come in plain words and show what is certain and what is not, so you can decide for yourself.
 provides:
-  agents: [tl-nghien-cuu, tl-dich-ban-dia, tl-giai-thich]
+  agents:
+    - tl-nghien-cuu
+    - tl-dich-ban-dia
+    - tl-giai-thich
 replaces:
   - naota.tro-ly-nghien-cuu
-compat: {app: ">=1.1.0"}
-homepage: "https://github.com/vuongtex/naota-store"
-author: {name: Naota}
+compat:
+  app: ">=1.1.0"
+homepage: https://github.com/vuongtex/naota-store
+author:
+  name: Naota
 license: MIT

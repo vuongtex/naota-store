@@ -1,22 +1,39 @@
-# Trợ lý hàng ngày (`naota.everyday-assistants`)
+# Trợ lý việc hằng ngày
 
-Ba trợ lý cho việc vặt mỗi ngày. Gói không có quy trình. Bạn gọi trợ lý ngay trong chat, hoặc mở trang Trợ lý.
+Ba trợ lý, ba lúc khác nhau trong ngày. Cứ mở chat với đúng người rồi nói như nói với nhân viên.
 
-## Ba trợ lý
-
-| Trợ lý | Nhờ khi | Skill đi kèm |
+| Lúc nào | Gọi ai | Anh chị nhận được |
 |---|---|---|
-| `tl-thu-ky` (Thư ký) | Hộp thư đầy, cần biết hôm nay làm gì trước | `email-inbox-triage` (gói `naota.hermes-inbox-web`), `weekly-review-planning` (gói `naota.hermes-productivity`), `query-wiki` và `notes` (có sẵn) |
-| `tl-tom-tat` (Người tóm tắt) | Có tài liệu dài, biên bản họp hay chuỗi tin nhắn | `document-to-action-items` và `meeting-action-items` (gói `naota.hermes-office`), `notes` (có sẵn) |
-| `tl-phan-bien` (Người phản biện) | Sắp bỏ tiền hay thời gian vào một kế hoạch | `grounded-citations` (gói `naota.hermes-research`), `verification-before-completion` (gói `naota.superpowers`), `query-wiki` (có sẵn) |
+| Sáng mở máy, hoặc thư dồn quá nhiều | `tl-thu-ky` | Việc xếp theo giờ trong ngày, thư không được sót, thư trả lời soạn sẵn |
+| Có thứ dài mà không có giờ đọc | `tl-tom-tat` | Bản ngắn đọc trên điện thoại, ai phải làm gì |
+| Sắp quyết một việc tốn tiền | `tl-phan-bien` | Tối đa ba việc cần làm trước khi xuống tiền |
 
-Thư ký chỉ chuẩn bị. Nó không tự gửi thư, không tự nhận lời hẹn. Người tóm tắt trả về bốn phần cố định: một câu, điều đã quyết, việc cần làm, câu hỏi còn bỏ ngỏ. Người phản biện kết bằng một trong ba lời: làm, sửa rồi làm, hoặc bỏ.
+## Vài câu để bắt đầu
 
-## Skill đi kèm
+Các câu này là ví dụ:
 
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
+- Với `tl-thu-ky`: "Xem giúp hôm nay có gì gấp." Hoặc: "Soạn thư trả lời anh Tâm bên giao hàng, hẹn sang tuần."
+- Với `tl-tom-tat`: "Đây là bản chép buổi họp sáng nay, ai nhận việc gì?" rồi dán chữ hoặc gửi file.
+- Với `tl-phan-bien`: "Tôi tính nhập một lô lớn để được giá rẻ. Trước khi chuyển tiền tôi cần làm gì?"
 
-## Vài điều nên biết
+## Trước khi dùng
 
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Trợ lý nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+- Muốn thư ký tự xem được thư và lịch, anh chị cần nối email và lịch vào NAOTA. Chưa nối thì dán nội dung vào chat vẫn dùng được.
+- File ghi âm cần được chép ra chữ trước. Nếu máy của anh chị chưa chép được, trợ lý sẽ nói.
+
+## Những việc trợ lý để anh chị tự làm
+
+Gửi thư, nhận lời hẹn, dời lịch, xóa thư, chuyển tiền, ký giấy tờ. Trợ lý chỉ soạn sẵn và nhắc.
+
+Thư nào bảo trợ lý gửi danh sách khách đi nơi khác, trợ lý sẽ báo cho anh chị chứ không làm theo.
+
+Tóm tắt hợp đồng không thay được luật sư. Lời của `tl-phan-bien` cũng chỉ là góp ý, người quyết vẫn là anh chị.
+
+## Kỹ năng cài thêm
+
+Không có vẫn dùng được. Có thì trợ lý làm kỹ hơn.
+
+- NAOTA có sẵn: `notes` để ghi chú, `query-wiki` để tra ghi chép cũ, `ingest-source` để lưu tài liệu gốc.
+- Gói `naota.hermes-inbox-web` trong Kho có `email-inbox-triage`, dùng để phân loại thư.
+- Gói `naota.hermes-productivity` có `weekly-review-planning`, dùng để nhìn lại tuần.
+- Gói `naota.hermes-office` có `meeting-action-items` và `document-to-action-items`, dùng để nhặt việc phải làm.

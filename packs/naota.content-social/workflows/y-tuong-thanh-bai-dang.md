@@ -1,33 +1,40 @@
 ---
 type: workflow
-name: Từ ý tưởng ra bài đăng
+name: Một ý thành một bài đăng
 slug: y-tuong-thanh-bai-dang
 group: Nội dung
-description: Chọn góc tiếp cận, viết bài, biên tập cho gọn, rồi soát lại trước khi đăng.
+description: Kể một chuyện ở shop, nhận lại một bài đã soát, chép ra là đăng được.
 status: active
+updated: "2026-12-23"
 steps:
-- agent: nd-goc-nhin
-  task: |
-    Ý tưởng cần làm thành bài: {{input}}
+  - agent: nd-goc-nhin
+    task: |
+      Chủ shop vừa kể:
 
-    Chốt góc tiếp cận cho ý tưởng này.
-- agent: nd-viet-bai
-  task: |
-    Góc tiếp cận đã chốt:
+      {{input}}
 
-    {{prev}}
+      Chọn một góc để viết ngay thành một bài đăng. Trả ra:
+      - góc đã chọn, một câu;
+      - nơi đăng, theo lời chủ; chủ không nói thì ghi là fanpage;
+      - các chi tiết thật được dùng, chép đúng lời chủ;
+      - điều còn thiếu, nếu có.
+      Không viết bài ở bước này.
+  - agent: nd-viet-bai
+    task: |
+      Viết một bài đăng hoàn chỉnh.
 
-    Viết thành một bài đăng hoàn chỉnh theo đúng góc này.
-- agent: nd-bien-tap
-  task: |
-    Bài cần biên tập:
+      Lời gốc của chủ shop, đây là chỗ dựa cho mọi chi tiết:
+      {{input}}
 
-    {{prev}}
+      Góc đã chọn:
+      {{prev}}
 
-    Sửa cho gọn hơn và chắc hơn.
-  verify_agent: nd-kiem-chung
-  max_retries: 2
-updated: '2026-12-22'
+      Góc có điều gì khác lời gốc thì theo lời gốc.
+      Giao một bài chép ra đăng được, một dòng gợi ý ảnh, và mục "Cần anh chị xem lại" nếu có điều chưa chắc.
+      Trong bài không để chỗ trống. Không đăng thay chủ.
+    verify_agent: nd-kiem-chung
+    max_retries: 2
 ---
+Gõ như đang kể cho nhân viên nghe. Ví dụ: "Sáng nay có chị khách quay lại mua thêm hai hũ sữa hạt vì con chị chịu uống. Viết bài cho Zalo."
 
-Đưa vào một ý tưởng, nhận về một bài đăng đã biên tập và đã được soát lại.
+Nói luôn nơi đăng, giá và ưu đãi nếu muốn có trong bài. Bài về tới tay anh chị là bản soạn sẵn, chưa đăng ở đâu.

@@ -3,21 +3,28 @@ spec: 1
 id: naota.content-social
 version: 1.1.1
 name:
-  vi: Nội dung & mạng xã hội
-  en: Content & social
+  vi: Viết bài đăng cho shop
+  en: Social posts for your shop
 description:
-  vi: 'Làm bài đăng mạng xã hội từ đầu tới cuối: biến một ý tưởng thành bài hoàn chỉnh, chia bài dài
-    thành chuỗi bài đăng dần, lên lịch nội dung cả tháng. Có 4 trợ lý và 3 quy trình. Chọn góc tiếp cận
-    trước khi viết, cắt chữ thừa sau khi viết.'
-  en: 'Social posts from start to finish: turn an idea into a finished post, cut a long piece into a
-    series, and plan a month of content. 4 agents and 3 workflows; the angle is chosen before writing
-    and an editor trims the draft afterwards.'
+  vi: >-
+    Bốn trợ lý giúp chủ shop có bài đăng Zalo, fanpage, TikTok, Shopee từ chuyện thật ở shop. Có sẵn ba quy trình: một ý thành một bài, một bài dài thành nhiều bài ngắn, và lịch đăng cả tháng. Trợ lý chỉ soạn sẵn, anh chị đọc rồi tự đăng.
+  en: >-
+    Four helpers that turn real shop stories into posts for Zalo, Facebook pages, TikTok and Shopee. Three workflows: one idea into one post, one long piece into short posts, and a monthly calendar. They only draft. You read and post yourself.
 provides:
-  workflows: [y-tuong-thanh-bai-dang, bai-dai-thanh-chuoi-post, lich-noi-dung-thang]
-  agents: [nd-goc-nhin, nd-viet-bai, nd-bien-tap, nd-kiem-chung]
+  agents:
+    - nd-goc-nhin
+    - nd-viet-bai
+    - nd-bien-tap
+    - nd-kiem-chung
+  workflows:
+    - y-tuong-thanh-bai-dang
+    - bai-dai-thanh-chuoi-post
+    - lich-noi-dung-thang
 replaces:
   - naota.noi-dung-social
-compat: {app: ">=1.1.0"}
-homepage: "https://github.com/vuongtex/naota-store"
-author: {name: Naota}
+compat:
+  app: ">=1.1.0"
+homepage: https://github.com/vuongtex/naota-store
+author:
+  name: Naota
 license: MIT

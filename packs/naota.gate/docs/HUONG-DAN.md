@@ -1,148 +1,132 @@
-# Naota Gate (gói `naota.gate`)
+# Cho ChatGPT và Claude dùng NAOTA của bạn
 
-Gói này mở một cổng để **ChatGPT, Claude và các AI khác** làm việc cùng Naota.
+Bạn đang hỏi ChatGPT cách trả lời một khách khó tính. Nó viết hay, nhưng nó không biết khách đó đã mua gì của bạn. NAOTA thì biết.
 
-Bạn vẫn chat trên chatgpt.com hay claude.ai như mọi ngày. Khi cần, AI bên đó tự gọi sang Naota: xem số liệu bán hàng, đọc brain, đặt nhắc lịch, gửi tin Zalo...
+Naota Gate nối hai bên lại. Bạn vẫn ngồi trong ChatGPT hoặc Claude như mọi ngày, còn AI thì dùng được những công cụ có trong NAOTA. NAOTA đã nối với đâu thì AI dùng được tới đó.
 
-AI bên đó còn **đọc được hội thoại trên Naota và nhắn vào khung chat** giống như bạn gõ (có từ bản 2.0.0). Ví dụ bạn nói với ChatGPT:
+Bạn không phải mua khoá hay chép mã bí mật nào. Chỉ có một địa chỉ để dán và một lần bấm đồng ý.
 
-> "Đọc hội thoại Viết Web trên Naota, rồi khuyên anh nên làm gì tiếp."
+## Xem trước khi nối: máy bạn đủ hai thứ này chưa?
 
-ChatGPT đọc rồi cho bạn lời khuyên. Bạn gật đầu ngay trong ChatGPT, nó nhắn vào đúng hội thoại "Viết Web" để Naota làm tiếp. Mở Naota ra, bạn thấy tin đó có nhãn **từ ChatGPT**. Bạn xem Naota trả lời từng chữ, muốn dừng thì bấm **Dừng**. Lần sau Naota vẫn nhớ việc này.
+**Mật khẩu cho NAOTA.** Nhờ mật khẩu, NAOTA biết người bấm đồng ý đúng là bạn. Chưa có thì mở NAOTA, vào trang **Tài khoản của bạn** để đặt.
 
-> Gói này trước đây tên là **Naota trong ChatGPT** (`naota.naota-trong-chatgpt`). Máy nào đang có gói cũ sẽ thấy Naota Gate là bản cập nhật. Kết nối cũ, mức quyền và địa chỉ đã dán vào ChatGPT vẫn giữ nguyên, bạn không phải nối lại.
+**Địa chỉ web bắt đầu bằng `https://`.** ChatGPT và Claude ở trên mạng, nên chúng cần một địa chỉ an toàn để tìm tới NAOTA. Bạn gắn tên miền ở trang **Tuỳ chỉnh**. Địa chỉ kiểu `http://localhost` chỉ máy bạn mở được, hai bên kia thì không.
 
----
+Thiếu thứ nào, trang Naota Gate sẽ báo ngay ở đầu trang.
 
-## Gói gồm những gì
+## Lấy địa chỉ
 
-Gói có một plugin tên `naota-gate`. Plugin này lo phần đăng nhập OAuth, cấp địa chỉ MCP cho ChatGPT và Claude, và có một trang cài đặt riêng.
+1. Trong NAOTA, mở trang **Kết nối dữ liệu**, tìm thẻ Naota Gate, bấm **Mở trang Naota Gate**.
+2. Bấm **Chép địa chỉ**.
 
-AI bên ngoài dùng được mọi công cụ Naota đang có (các kết nối, brain, nhắc lịch, việc trên bảng Kanban, plugin). Ngoài ra nó có thêm năm công cụ chỉ cổng này mới có:
+Địa chỉ có dạng như sau, chỉ khác phần tên miền:
 
-| Công cụ | Dùng để | Mức quyền cần có |
+```
+https://ten-mien-cua-ban/ext/naota-gate/mcp
+```
+
+Biết địa chỉ thôi thì chưa vào được. Phải có bạn đăng nhập và đồng ý.
+
+## Nối với Claude
+
+Theo trang trợ giúp của Claude, tính năng này có ở mọi gói. Gói miễn phí thêm được một kết nối.
+
+1. Mở [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+2. Bấm **Add**, rồi **Add custom connector**.
+3. Dán địa chỉ, bấm **Continue**. Phần đăng nhập để nguyên là **OAuth**, rồi bấm **Add**.
+4. Bấm **Connect**. Trang của NAOTA hiện ra. Bạn đăng nhập nếu được hỏi, đọc kỹ, rồi bấm **Đồng ý cho vào**.
+
+Trong khung chat, bấm dấu **+** ở góc dưới, chọn **Connectors** và bật NAOTA lên.
+
+Bạn dùng gói Team hoặc Enterprise? Người quản lý phải thêm địa chỉ trong **Organization settings**, mục **Connectors**. Sau đó từng người mới bấm **Connect**.
+
+## Nối với ChatGPT
+
+Bạn làm trên máy tính, không làm trên điện thoại.
+
+1. Mở [chatgpt.com/plugins](https://chatgpt.com/plugins).
+2. Bấm dấu cộng, chọn **Add custom MCP server**.
+3. Gõ tên, ví dụ NAOTA. Dán địa chỉ vào ô **Server URL**.
+4. Phần đăng nhập chọn **OAuth**.
+5. Đọc cảnh báo của ChatGPT, đánh dấu **I understand and want to continue**, rồi bấm **Create as a plugin**.
+6. Khi trang NAOTA hiện ra, bấm **Đồng ý cho vào**. Nếu ChatGPT bảo cài thì bạn bấm cài.
+
+Trong khung chat, gõ `@` rồi chọn NAOTA.
+
+**Không thấy nút Add custom MCP server?** Trang trợ giúp của OpenAI ghi tính năng này dành cho gói Business, Enterprise và Edu. Với các gói cá nhân như Plus hay Pro, chúng tôi chưa chắc, vì OpenAI đã đổi nhiều lần. Trước khi nâng gói, bạn hãy đọc [trang trợ giúp của OpenAI](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt-beta).
+
+*Tên nút và gói ở hai phần trên được xem lại ngày 23/12/2026. Hai bên có thể đổi sau đó.*
+
+## Nối với Claude Code
+
+Phần này cho người viết phần mềm. Chạy lệnh dưới đây với địa chỉ của bạn:
+
+```
+claude mcp add --transport http naota https://ten-mien-cua-ban/ext/naota-gate/mcp
+```
+
+Mở Claude Code, gõ `/mcp`, chọn naota rồi đăng nhập trên trình duyệt. Nối xong, Claude Code có thể hỏi bạn có muốn bật Naota Sync không. Bật lên thì các cuộc trò chuyện ở đó tự lưu về NAOTA. Muốn bật được, mức quyền phải là **Viết nháp** hoặc **Được làm hết**. Đang để **Chỉ xem** thì bạn nâng mức trước (xem phần dưới).
+
+## Quyết định AI được làm tới đâu
+
+Đây là phần quan trọng nhất. Lúc mới cài, mức đang bật là **Được làm hết**.
+
+| Mức | AI làm được gì | Hợp với ai |
 |---|---|---|
-| `naota_chat_find` | Tìm hội thoại theo tên hay theo nội dung | Mức nào cũng được |
-| `naota_chat_read` | Đọc mấy tin mới nhất của một hội thoại | Mức nào cũng được |
-| `naota_chat_send` | Nhắn vào hội thoại cho Naota làm, rồi chờ Naota trả lời | Chỉ Toàn quyền |
-| `naota_chat_result` | Lấy câu trả lời khi Naota làm lâu | Mức nào cũng được |
-| `naota_chat_note` | Ghi vào Naota những gì bạn vừa hỏi và vừa chốt bên ChatGPT hay Claude | Tự làm có giới hạn, hoặc Toàn quyền |
+| **Được làm hết** | Làm việc thật: gửi tin cho khách, đăng bài, sửa, xoá | Bạn đã quen và muốn giao hẳn việc |
+| **Viết nháp** | Xem dữ liệu, ghi chép, soạn sẵn. Không gửi ra ngoài | Bạn muốn tự tay bấm gửi |
+| **Chỉ xem** | Đọc rồi trả lời bạn | Bạn mới dùng thử |
 
-## Trước khi bắt đầu, bạn cần
+Tin đã gửi cho khách thì không lấy lại được. Nếu còn lo, hãy chọn **Chỉ xem** vài hôm rồi nâng lên.
 
-- **Naota bản 1.1.0 trở lên.** Bản cũ hơn sẽ tự tắt gói và ghi rõ lý do lúc cài.
-- **Gói trả tiền** của ChatGPT (Plus, Pro, Business, Enterprise, Edu) hoặc của Claude (Pro, Max, Team, Enterprise).
-- **Một máy tính** để cài lần đầu.
-- **Địa chỉ https cho Naota.** ChatGPT và Claude không nhận địa chỉ dạng `http://12.34.56.78:7777`. Bạn gắn tên miền riêng trước, ở Cài đặt, mục Giọng nói, thương hiệu và truy cập.
-- **Mật khẩu quản trị cho Naota.** Bước cho phép cần bạn đăng nhập. Chưa đặt mật khẩu thì cổng này đóng.
+Bạn đổi mức ngay trên trang Naota Gate. Mức mới áp dụng từ lần AI gọi tiếp theo và áp dụng cho mọi AI đã nối.
 
----
+## Bạn có thể nhờ những gì?
 
-## Bước 1: Cài gói và chép địa chỉ
+Vài câu mẫu, bạn sửa theo việc của mình:
 
-1. Mở **Naota Store**, tìm **Naota Gate**, bấm cài và đồng ý cho chạy mã.
-2. Vào trang **Plugin**, tìm thẻ **Naota Gate**, bấm **Mở trang**.
-3. Bấm **Chép** để chép địa chỉ. Địa chỉ trông như `https://ten-mien-cua-ban/ext/naota-gate/mcp`.
+- "Dùng NAOTA tìm cuộc trò chuyện về đổi hàng, rồi tóm tắt ba ý chính cho tôi."
+- "Dùng NAOTA lưu lại những gì mình vừa chốt: đổi hàng trong 7 ngày, khách chịu phí gửi." Câu này cần mức **Viết nháp** trở lên.
+- "Nhắn vào NAOTA nhờ nó soạn lịch đăng bài tuần tới." Câu này cần mức **Được làm hết**.
 
-## Bước 2a: Nối với ChatGPT
+**Việc nào tốn hạn mức của NAOTA?** Khi AI nhắn vào khung chat, NAOTA phải suy nghĩ và trả lời, nên tốn hạn mức AI của NAOTA giống như chính bạn nhắn. Lưu ghi chép hay đọc lại cuộc trò chuyện thì không tốn.
 
-1. Nếu dùng gói **Business**: người quản trị vào **Workspace settings, Permissions & roles, Connected data** và bật **Create custom MCP connectors**.
-2. Trên chatgpt.com (dùng máy tính), vào **Settings, Apps & Connectors, Advanced settings** và bật **Developer mode**.
-3. Quay lại **Apps & Connectors**, bấm **Create**, rồi điền:
+**ChatGPT và Claude có tự gửi mọi cuộc chat sang NAOTA không?** Không. NAOTA chỉ nhận những gì AI chủ động gửi qua công cụ. Muốn giữ điều gì, bạn hãy bảo nó lưu.
 
-| Ô | Bạn điền |
+**Bạn có nhiều bộ não?** Ở thẻ Naota Gate trong trang **Kết nối dữ liệu**, hãy chọn bộ não mặc định. Bạn cũng có thể nói luôn tên bộ não trong câu nhờ.
+
+## Trước khi bấm Đồng ý
+
+Người lạ biết địa chỉ cũng có thể gửi lời xin phép. Vì vậy:
+
+- Chỉ đồng ý khi **chính bạn** vừa bấm kết nối. Ai gửi đường dẫn xin phép cho bạn thì hãy từ chối.
+- Đừng chỉ nhìn tên ứng dụng, vì tên do nó tự khai. Hãy nhìn dòng **Quyền sẽ gửi tới**. ChatGPT thì phải là địa chỉ của chatgpt.com hoặc openai.com. Claude thì là claude.ai hoặc claude.com.
+- Dòng đó ghi `localhost` nghĩa là một phần mềm trên chính máy bạn đang xin. Không mở phần mềm nào như Claude Code thì hãy từ chối.
+
+## Đóng cửa với mọi AI, chỉ hai lần bấm
+
+Mở trang Naota Gate, bấm **Ngắt tất cả**, rồi **Ngắt hết**. Sau đó:
+
+- ChatGPT, Claude và mọi AI đã nối không xem hay làm được gì trong NAOTA nữa, kể cả khi chúng đang mở ở máy khác.
+- Lời xin phép nào còn đang chờ cũng bị bỏ.
+- NAOTA của bạn vẫn chạy như thường. Dữ liệu còn nguyên, mức quyền bạn chọn cũng còn nguyên.
+- Việc AI đã làm trước đó, như tin đã gửi, thì không tự rút lại.
+
+Hãy ngắt khi bạn mất điện thoại, bán máy cũ, có người nghỉ việc từng dùng chung tài khoản, hoặc thấy có gì lạ. Muốn dùng lại, bạn xoá kết nối cũ bên ChatGPT hoặc Claude rồi thêm lại.
+
+## Đang bị kẹt? Tìm đúng câu của bạn
+
+| Chuyện đang gặp | Làm ngay việc này |
 |---|---|
-| Name | `Naota` |
-| MCP Server URL | địa chỉ vừa chép ở bước 1 |
-| Authentication | chọn **OAuth** |
+| ChatGPT hoặc Claude báo không gọi được địa chỉ | Mở NAOTA bằng tên miền trên điện thoại, tắt wifi. Không mở được thì tên miền hoặc máy chủ đang có lỗi |
+| Trang báo **Cửa đang đóng vì NAOTA chưa có mật khẩu** | Đặt mật khẩu ở trang **Tài khoản của bạn** |
+| **NAOTA không nhận ra ứng dụng này** | Bạn đã ngắt hết trước đó. Xoá kết nối cũ bên AI rồi thêm lại |
+| **Lượt xin phép này đã hết hạn** | Mỗi lượt có hạn 10 phút và dùng một lần. Quay lại ChatGPT hoặc Claude bấm kết nối lại |
+| AI đòi kết nối lại | Hơn 30 ngày không dùng thì kết nối tự hết hạn. Bạn bấm kết nối và đồng ý lần nữa |
+| AI nói không có công cụ để gửi hay để ghi | Xem lại mức quyền trên trang Naota Gate |
+| AI trả lời mà không đụng tới NAOTA | Bật NAOTA trong cuộc chat đó và viết rõ "dùng NAOTA" trong câu nhờ |
+| Vừa đổi tên miền | Kết nối đã lưu còn giữ địa chỉ cũ. Thêm lại bằng địa chỉ mới |
 
-4. Tích ô xác nhận bạn tin connector này, rồi bấm **Create**.
+## Bạn đang dùng bản cũ "Naota trong ChatGPT"?
 
-## Bước 2b: Nối với Claude
-
-1. Trên claude.ai hoặc app Claude Desktop, vào **Settings, Connectors**, bấm **Add custom connector**.
-2. Đặt tên là `Naota`, dán địa chỉ đã chép ở bước 1, bấm **Add**.
-3. Bấm **Connect** ở connector vừa tạo.
-
-Với gói Team hoặc Enterprise, chủ tổ chức thêm connector trong phần quản trị trước. Sau đó mỗi thành viên chỉ cần bấm Connect.
-
-> Tên các mục có thể khác một chút tùy bản ChatGPT hay Claude. Bạn cứ tìm chữ "Connectors" trong Settings.
-
-## Bước 3: Bấm Cho phép
-
-ChatGPT hoặc Claude sẽ mở một trang của Naota.
-
-- Nếu trình duyệt chưa đăng nhập Naota, trang đó hiện ô đăng nhập luôn. Bạn đã bật mã 2 lớp thì có thêm ô nhập mã.
-- Trang tiếp theo ghi rõ AI đó được làm gì và đang ở mức quyền nào. Bạn bấm **Cho phép**.
-
-## Bước 4: Bắt đầu dùng
-
-Bật connector Naota trong khung chat:
-
-- ChatGPT: bấm dấu **+**, chọn **Developer mode**, bật **Naota**.
-- Claude: bấm nút công cụ, bật **Naota**.
-
-Rồi thử nói:
-
-- "Trên Naota mấy hôm nay có những hội thoại nào?"
-- "Đọc hội thoại Viết Web trên Naota, rồi khuyên anh nên làm gì tiếp."
-- "Được, bảo Naota làm theo phương án 2."
-- "Ghi lại vào Naota những gì mình vừa chốt."
-
-### Để Naota biết bạn đã bàn gì bên ChatGPT, Claude (cần Naota 1.2.0)
-
-Naota không xem được lịch sử chat trên chatgpt.com hay claude.ai. Vì vậy AI bên đó **tự ghi lại** phần quan trọng: bạn hỏi gì, đã chốt gì, vì sao chốt. Nó chỉ ghi khi bạn vừa quyết một việc, không ghi sau từng câu.
-
-- Mỗi cuộc chat bên đó có một hội thoại riêng trong Lịch sử của Naota, ví dụ **Từ ChatGPT: Kế hoạch Tết**.
-- Phần ghi này **không tốn hạn mức** bộ não của Naota, nhưng vẫn vào trí nhớ của Naota. Lần sau bạn hỏi, Naota nhớ bạn đã quyết gì.
-- Muốn ghi vào một hội thoại đã có trên Naota (ví dụ "Viết Web"), bạn bảo AI đó: "ghi vào hội thoại Viết Web trên Naota".
-- Muốn có đủ lịch sử chat nguyên văn thì xuất dữ liệu ra: ChatGPT ở Settings, Data controls, Export; Claude ở Settings, Privacy, Export data. Rồi đưa tệp đó cho Naota đọc.
-
-Khi Naota làm lâu, AI bên kia sẽ báo là kết quả hiện trên khung chat của Naota. Lúc nào muốn nó đọc lại, bạn nhắn nó **"xem tiếp"**.
-
----
-
-## Mức quyền
-
-Bạn chọn mức quyền trên trang của gói (trang Plugin, bấm **Mở trang**). Đổi xong là có hiệu lực ngay, không cần nối lại.
-
-| Mức | AI bên ngoài được làm gì |
-|---|---|
-| **Toàn quyền** (mặc định) | Đọc dữ liệu, nhắn vào khung chat cho Naota làm, và làm việc thật như gửi tin, tạo đơn, đăng bài |
-| **Tự làm có giới hạn** | Đọc dữ liệu, đọc hội thoại, ghi lại và viết bản nháp. Không nhắn vào khung chat, không làm việc gì ra bên ngoài |
-| **Chỉ đọc và gợi ý** | Chỉ đọc, kể cả đọc hội thoại. Không ghi file, không ghi lại, không nhắn vào khung chat |
-
-Naota tự chặn theo mức bạn chọn. AI bên ngoài không tự nâng quyền lên được.
-
-## Ngắt kết nối
-
-- **Tạm nghỉ:** tắt gói **Naota Gate** trong Naota Store. Kết nối vẫn còn đó, bật lại là dùng tiếp.
-- **Ngắt hẳn:** bấm **Ngắt mọi kết nối** trên trang của gói. Muốn dùng lại thì làm lại từ bước 2.
-- **Gỡ gói:** gỡ trong Naota Store. Mọi địa chỉ của gói mất luôn cùng lúc.
-
----
-
-## Nên biết trước
-
-- **AI bên ngoài không tự quay lại tìm bạn.** Nó chỉ đọc được câu trả lời của Naota trong lúc nó đang trả lời bạn. Việc dài thì kết quả luôn nằm trên khung chat của Naota. Khi cần, bạn nhắn AI kia "xem tiếp".
-- **Tin nhắn vào khung chat tốn hạn mức bộ não của Naota.** Lượt đó chạy bằng model bạn đã chọn cho Naota (Claude Code, Codex...), giống như khi bạn tự gõ. Phần trò chuyện, tư vấn bên ChatGPT hay Claude thì tính vào gói bên đó.
-- **AI chỉ nhắn được vào hội thoại của chính bạn** (khung Trò chuyện, chat với Cộng sự). Hội thoại với khách và nhóm chat thì AI bên ngoài không đọc được, không nhắn được.
-- **Các công cụ khác (ngoài khung chat) làm trên brain bạn mở gần nhất.** Kết quả mỗi lần đều ghi rõ là brain nào. Còn tin nhắn vào khung chat thì chạy trên brain của chính hội thoại đó.
-
-## Khi gặp trục trặc
-
-| Bạn thấy gì | Vì sao | Cách xử lý |
-|---|---|---|
-| Không thấy mục Developer mode (ChatGPT) | Đang dùng gói miễn phí, hoặc đang ở app điện thoại | Dùng gói trả tiền, mở chatgpt.com trên máy tính |
-| Không thấy nút Add custom connector (Claude) | Đang dùng gói miễn phí, hoặc tổ chức chưa cho phép | Dùng gói trả tiền, hoặc hỏi chủ tổ chức |
-| Báo không kết nối được server | Địa chỉ chưa phải https, gói đang tắt, hoặc Naota chưa có mật khẩu | Xem lại mục "Trước khi bắt đầu" và bước 1 |
-| AI báo cần Toàn quyền khi nhắn vào khung chat | Gói đang ở mức thấp hơn | Nâng mức quyền trên trang của gói |
-| Trang Naota báo "Yêu cầu này đã quá hạn" | Trang Cho phép để mở quá 10 phút | Nối lại từ ChatGPT hoặc Claude |
-| Đang dùng tốt, tự nhiên bắt nối lại | 30 ngày không dùng, hoặc đã bấm Ngắt mọi kết nối | Nối lại |
-
-## An toàn
-
-- Mã đăng nhập (token) chỉ lưu ở dạng đã băm, trong thư mục riêng của gói, không nằm trong brain. Ai lấy được tệp đó cũng không dùng được.
-- Cổng chỉ gửi mã cho đúng máy của OpenAI (`chatgpt.com`, `*.openai.com`), của Anthropic (`claude.ai`, `claude.com`), hoặc máy của chính bạn (`localhost`, cho Claude Code và Claude Desktop). Kẻ gian tự đăng ký một kết nối trỏ về máy của họ thì không nhận được mã.
-- Token của gói này khác hẳn token mà Claude Code và Codex dùng. Ngắt bên này không ảnh hưởng bên kia.
-- Token làm mới được đổi sau mỗi lần dùng. Nếu một token cũ bị dùng lại, Naota thu hồi cả chuỗi và bắt bạn cho phép lại.
+Bạn không phải nối lại. Địa chỉ cũ, các kết nối đang có và mức quyền đều được giữ nguyên khi lên bản này. Chỉ lần sau thêm một AI mới thì bạn mới cần địa chỉ mới.

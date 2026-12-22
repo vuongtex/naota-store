@@ -1,22 +1,23 @@
-# CRM plugin manifest. The plugin reads the core inbox store and never touches the network.
 slug: crm
-name: Quản lý khách hàng (CRM)
-description: Sổ khách gom từ mọi kênh chat (Telegram, Zalo Bot, Zalo cá nhân). Có danh sách khách, hồ sơ và lịch sử từng người, gắn tag và ghi chú, hội thoại đang chờ trả lời, số liệu, xuất CSV. Chỉ đọc hộp thư của Naota, không ra mạng.
-author: Naota
+name: Sổ khách hàng
+name_en: Customer book
 version: 1.0.0
+author: Naota
 enabled: true
-# Read-only by default. The two writing tools (tags, CSV export) declare min_mode safe in the code:
-# they write only into the customer store and into the brain's exports/ folder, nothing goes out.
 min_mode: readonly
-hooks: []
+description: >-
+  Tra khách trong hộp thư chung của Naota: ai đang chờ, họ đã nói gì, đang mang nhãn nào. Có thể ghi
+  nhãn, ghi chú và lưu danh sách ra Excel. Không gửi tin cho khách.
+description_en: >-
+  Looks up customers in Naota's shared inbox: who is waiting, what they said, which labels they carry.
+  Can set labels and a note, and save the list for Excel. Sends nothing to customers.
 tools:
-  # read only
   - crm_cho_tra_loi
   - crm_ho_so_khach
   - crm_hoi_thoai
   - crm_khach_hang
   - crm_thong_ke
   - crm_tim_tin
-  # light writes (safe)
   - crm_gan_tag
   - crm_xuat_csv
+hooks: []
