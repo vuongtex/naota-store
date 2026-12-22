@@ -13,8 +13,17 @@
   "lenh_cu": [{"command": "uvx", "args": ["mcp-google-sheets@latest"]}],
   "default_perm": "safe",
   "tool_meta": {
-    "danger": ["*share*"],
-    "write": ["*copy*", "*batch*", "*write*", "*add*", "*update*", "*create*"]
+    "danger": [
+      "*share*", "*delete*"
+    ],
+    "write": [
+      "*copy*", "*batch*", "*write*", "*add*", "*update*", "*create*",
+      "*"
+    ],
+    "read": [
+      "get_sheet_data", "get_sheet_formulas", "list_sheets", "get_multiple_sheet_data", "get_multiple_spreadsheet_summary", "list_spreadsheets",
+      "list_folders", "search_spreadsheets", "find_in_spreadsheet"
+    ]
   },
   "risk": "Mức Ghi nháp là mặc định. Ở mức này Naota được TẠO MỚI và SỬA bảng tính thật trong Drive, kể cả viết đè lên số liệu đang có.\n\nMức Toàn quyền cho Naota CHIA SẺ bảng tính cho người khác. Chia sẻ là đưa số liệu kinh doanh ra ngoài, nên được xếp vào nhóm nguy hiểm, giống như chia sẻ ghi chú trong Google Keep.\n\nNaota chỉ chạm được vào thư mục Drive mà bạn đã chia sẻ cho service account.",
   "auth": {

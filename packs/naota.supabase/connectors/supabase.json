@@ -6,43 +6,22 @@
   "status": "beta",
   "default_perm": "readonly",
   "description": "Hỏi \"bảng khách có bao nhiêu dòng\", \"vì sao app báo lỗi\", nhờ soát lỗ hổng bảo mật. Naota tra trong Supabase của bạn bằng token sbp_. Muốn nó chạy SQL hay đổi bảng thì mở Toàn quyền, và cẩn thận: xoá nhầm là mất dữ liệu, tạo nhánh có tính tiền.",
-  "risk": "Chỉ đọc: xem tổ chức, dự án, danh sách bảng, migration, Edge Function, log, cảnh báo bảo mật, tra tài liệu. Không đổi gì.\n\nGhi nháp: thêm việc sửa cấu hình storage (giới hạn cỡ tệp, bật tắt tính năng xử lý ảnh).\n\nToàn quyền mở các việc nguy hiểm: CHẠY SQL bất kỳ và áp migration lên cơ sở dữ liệu thật (một câu DELETE hay DROP là mất dữ liệu khách), đưa Edge Function lên, TẠO nhánh cơ sở dữ liệu (mỗi nhánh tính tiền theo giờ chạy), gộp và reset nhánh, tạm dừng hay khôi phục dự án, và TẠO DỰ ÁN MỚI (TỐN TIỀN theo gói Supabase của bạn).\n\nSupabase khuyên chỉ nối MCP vào dự án đang phát triển, đừng nối vào dữ liệu thật đang chạy. Dữ liệu trong bảng có thể chứa câu lệnh cài sẵn để lừa AI làm việc khác, nên đừng để Naota ở Toàn quyền với dự án có dữ liệu do người lạ nhập.",
+  "risk": "Chỉ đọc: xem tổ chức, dự án, danh sách bảng, migration, Edge Function, log, cảnh báo bảo mật, tra tài liệu. Không đổi gì.\n\nGhi nháp: thêm việc sửa cấu hình storage (giới hạn cỡ tệp, bật tắt tính năng xử lý ảnh).\n\nToàn quyền mở các việc nguy hiểm: CHẠY SQL bất kỳ và áp migration lên cơ sở dữ liệu thật (một câu DELETE hay DROP là mất dữ liệu khách), đưa Edge Function lên, ghi mã bí mật của Edge Function, TẠO nhánh cơ sở dữ liệu (mỗi nhánh tính tiền theo giờ chạy), gộp và reset nhánh, tạm dừng hay khôi phục dự án, và TẠO DỰ ÁN MỚI (TỐN TIỀN theo gói Supabase của bạn).\n\nSupabase khuyên chỉ nối MCP vào dự án đang phát triển, đừng nối vào dữ liệu thật đang chạy. Dữ liệu trong bảng có thể chứa câu lệnh cài sẵn để lừa AI làm việc khác, nên đừng để Naota ở Toàn quyền với dự án có dữ liệu do người lạ nhập.",
   "transport": "http",
   "url": "https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching,storage",
   "tool_meta": {
     "danger": [
-      "create_branch",
-      "delete_branch",
-      "merge_branch",
-      "rebase_branch",
-      "reset_branch",
-      "confirm_cost",
-      "*delete*",
-      "*drop*",
-      "deploy_edge_function",
-      "apply_migration",
-      "create_project",
-      "pause_project",
-      "restore_project",
-      "execute_sql"
+      "create_branch", "delete_branch", "merge_branch", "rebase_branch", "reset_branch", "confirm_cost",
+      "*delete*", "*drop*", "deploy_edge_function", "apply_migration", "create_project", "pause_project",
+      "restore_project", "execute_sql", "*secret*"
     ],
-    "write": ["update_storage_config"],
+    "write": [
+      "update_storage_config", "*"
+    ],
     "read": [
-      "list_*",
-      "get_advisors",
-      "get_storage_config",
-      "get_cost",
-      "search_docs",
-      "get_edge_function",
-      "get_anon_key",
-      "get_publishable_keys",
-      "get_logs",
-      "query_logs",
-      "get_notebook",
-      "get_organization",
-      "get_project",
-      "generate_typescript_types",
-      "get_project_url"
+      "list_*", "get_advisors", "get_storage_config", "get_cost", "search_docs", "get_edge_function",
+      "get_anon_key", "get_publishable_keys", "get_logs", "query_logs", "get_notebook", "get_organization",
+      "get_project", "generate_typescript_types", "get_project_url", "get_issues"
     ]
   },
   "ghi_da_can_nhac": ["get_publishable_keys"],

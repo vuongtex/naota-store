@@ -43,7 +43,7 @@ def connector(**extra):
     base = {
         "id": "demo", "name": "Demo", "category": "Khác", "description": "Kết nối thử",
         "transport": "http", "url": "https://api.example.com/mcp", "icon": "assets/logo.png",
-        "tool_meta": {"read": ["get_item", "list_items"], "write": ["create_item"]},
+        "tool_meta": {"read": ["get_item", "list_items"], "write": ["create_item", "*"]},
     }
     base.update(extra)
     return base
@@ -223,7 +223,7 @@ class ConnectorSafety(Base):
         self.assertFlags(self._problems(tool_meta={"read": ["delete_item"]}), "'delete_item' có tên kiểu xoá")
 
     def test_destructive_tool_waived_when_reviewed(self):
-        self.assertClean(self._problems(tool_meta={"write": ["delete_note_line"]},
+        self.assertClean(self._problems(tool_meta={"write": ["delete_note_line", "*"]},
                                         ghi_da_can_nhac=["delete_note_line"]))
 
     def test_short_words_match_only_as_whole_words(self):
@@ -236,17 +236,22 @@ class ConnectorSafety(Base):
             self.assertNotIn(f"'{spared}'", text)
 
     def test_known_read_only_names_pass(self):
-        self.assertClean(self._problems(tool_meta={"read": ["get_order", "list_invoices", "list_refunds"]}))
+        self.assertClean(self._problems(tool_meta={"read": ["get_order", "list_invoices", "list_refunds"], "write": ["*"]}))
 
     def test_wildcards_are_not_tool_names(self):
-        self.assertClean(self._problems(tool_meta={"read": ["delete_*"]}))
+        self.assertClean(self._problems(tool_meta={"read": ["delete_*"], "write": ["*"]}))
 
     def test_danger_needs_risk_text(self):
         self.assertFlags(self._problems(tool_meta={"danger": ["delete_item"]}), "câu `risk`")
+
+    def test_unknown_tools_need_a_catch_all(self):
+        self.assertFlags(self._problems(tool_meta={"read": ["get_item"], "write": ["create_item"]}), "tool lạ")
+        self.assertFlags(self._problems(tool_meta={"read": ["*get_*"], "write": ["*"]}), "khớp ở giữa tên")
+        self.assertClean(self._problems(tool_meta={"read": ["get_*", "*_list"], "write": ["*"]}))
         shutil.rmtree(self._tmp)
         Path(self._tmp).mkdir()
         self.store = FakeStore(Path(self._tmp))
-        self.assertClean(self._problems(tool_meta={"danger": ["delete_item"]}, risk="Xoá là mất."))
+        self.assertClean(self._problems(tool_meta={"danger": ["delete_item", "*"]}, risk="Xoá là mất."))
 
     def test_default_perm_full_rejected(self):
         self.assertFlags(self._problems(default_perm="full"), "`default_perm` không được là full")

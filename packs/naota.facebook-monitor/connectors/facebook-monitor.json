@@ -6,7 +6,14 @@
   "icon": "assets/meta-ads.webp",
   "description": "Theo dõi các Trang và Nhóm CÔNG KHAI trên Facebook để tìm bài đang lan mạnh (được chia sẻ nhiều), nhờ dịch vụ quét dữ liệu Apify. Cách này KHÔNG dùng tài khoản Facebook của bạn, nên không sợ bị khoá, và chạy ổn trên VPS cả ngày lẫn đêm. Mỗi bài có kèm số chia sẻ, cảm xúc, bình luận để lọc bài hot. Cần token Apify (đăng ký không mất tiền, trả theo lượt quét, khoảng 2.6 USD cho 1000 bài). Nhóm KÍN sẽ làm sau (cần thêm cookie).",
   "default_perm": "readonly",
-  "tool_meta": {"read": ["fb_monitor"]},
+  "tool_meta": {
+    "write": [
+      "*"
+    ],
+    "read": [
+      "fb_monitor"
+    ]
+  },
   "risk": "Kết nối này chỉ ĐỌC. Nó quét dữ liệu CÔNG KHAI qua dịch vụ Apify và KHÔNG chạm vào tài khoản Facebook của bạn.\n\nNó không đăng bài, không bình luận, nên không có nguy cơ bị khoá tài khoản.\n\nCần biết: mỗi lần quét tốn một ít phí Apify, tính theo số bài.",
   "transport": "http",
   "url": "",

@@ -62,6 +62,34 @@ class ConsentText(unittest.TestCase):
         self.assertIn("chatbot trả lời khách cũng tạo được đơn thật", card)
 
 
+class EveryConnector(unittest.TestCase):
+    """muc-quyen.json: tool names read from each vendor's own source or documents, with their level."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.all = {p.stem: json.loads(p.read_text(encoding="utf-8"))
+                   for p in (STORE / "packs").glob("*/connectors/*.json")}
+        cls.levels = json.loads((Path(__file__).parent / "muc-quyen.json").read_text(encoding="utf-8"))
+
+    def test_known_tools_have_their_level(self):
+        self.assertGreater(sum(map(len, self.levels.values())), 450)
+        for name, tools in self.levels.items():
+            got = {tool: mcp_catalog.classify(self.all[name], tool) for tool in tools}
+            self.assertEqual(got, tools, name)
+
+    def test_a_tool_nobody_listed_is_never_a_read(self):
+        for name, con in self.all.items():
+            for tool in ("brand_new_tool", "send_thing", "reply_to_all", "forwardMail", "trash_it", "delete_all",
+                         "pay_invoice", "publish_now", "call_anything", "run_code", "mark_as_seen"):
+                self.assertNotEqual(mcp_catalog.classify(con, tool), "read", f"{name}: {tool}")
+
+    def test_sending_mail_needs_full_access(self):
+        for level, mode in (("readonly", "full"), ("safe", "full"), ("full", "auto")):
+            for tool in ("send_message", "reply", "forward", "trash_thread", "create_filter"):
+                self.assertFalse(mcp_catalog.allowed(self.all["gmail"], level, mode, tool, {})[0], (level, mode, tool))
+        self.assertTrue(mcp_catalog.allowed(self.all["gmail"], "safe", "full", "create_draft", {})[0])
+
+
 class XLevels(unittest.TestCase):
     def test_only_reads_are_reads(self):
         con = template("x-twitter")

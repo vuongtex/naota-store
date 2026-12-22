@@ -9,9 +9,18 @@
   "url": "https://api.x.com/mcp",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["*delete*", "*remove*", "*mute*", "*block*", "*message*", "*dm*", "*send*", "createpost*", "*repost*", "*retweet*", "*reply*"],
-    "write": ["*"],
-    "read": ["get*", "search*", "find*", "list_*", "lookup*", "count*", "read_*", "show*"]
+    "danger": [
+      "*delete*", "*remove*", "*mute*", "*block*", "*message*", "*dm*",
+      "*send*", "createpost*", "*repost*", "*retweet*", "*reply*", "*publish*",
+      "create_post*", "*go_live*"
+    ],
+    "write": [
+      "*"
+    ],
+    "read": [
+      "get*", "search*", "find*", "list_*", "lookup*", "count*",
+      "read_*", "show*"
+    ]
   },
   "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai trên X. Nó không đăng bài, không nhắn tin, nên để ở mức Chỉ đọc (mặc định) là rất an toàn.\n\nX chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo chữ đầu của tên lệnh: get, search, find... là đọc. Lệnh nào không rõ thì coi là ghi. Lệnh xoá, chặn, nhắn tin và đăng công khai cần mức cao nhất.\n\nNếu sau này nối OAuth để đăng bài, hãy cân nhắc mức quyền cẩn thận hơn.",
   "auth": {

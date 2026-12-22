@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-ads
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Google Ads"}
 description:
   vi: "Hỏi tiền Google Ads tháng này đi đâu, từ khoá nào ra khách, từ khoá nào phí tiền. Naota xem rồi trả lời, không sửa quảng cáo. Phần cài lần đầu hơi khó: phải xin mã developer token và mở một dự án Google Cloud, có hướng dẫn kèm theo."

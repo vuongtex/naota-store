@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.meta-ads-graph
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Meta Ads (Facebook & Instagram)"}
 description:
   vi: "Hỏi \"chiến dịch nào tốn tiền mà ít đơn\" là có câu trả lời từ tài khoản quảng cáo Facebook, Instagram của bạn. Naota không bật, tắt hay chi đồng nào. Bạn cần có một app trên Meta, lấy App ID cùng App Secret, và phải là quản trị viên tài khoản đó."

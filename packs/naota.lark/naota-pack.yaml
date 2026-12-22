@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.lark
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Lark"}
 description:
   vi: "Công ty dùng Lark thì nhờ Naota tìm một đoạn trong wiki, thêm dòng vào bảng Base, hay viết tài liệu Docs. Gửi tin vào nhóm phải mở Toàn quyền. Máy cần Node.js 18. Bạn lập một app trên Lark, chọn quyền cho nó, có khi phải chờ quản trị viên duyệt."

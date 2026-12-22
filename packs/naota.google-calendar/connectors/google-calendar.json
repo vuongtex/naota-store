@@ -12,9 +12,15 @@
   "transport": "http",
   "url": "https://calendarmcp.googleapis.com/mcp/v1",
   "tool_meta": {
-    "danger": ["delete_event"],
-    "write": ["create_event", "respond_to_event", "update_event"],
-    "read": ["list_calendars", "get_event", "list_events", "suggest_time"]
+    "danger": [
+      "delete_event", "*delete*"
+    ],
+    "write": [
+      "create_event", "respond_to_event", "update_event", "*"
+    ],
+    "read": [
+      "list_calendars", "get_event", "list_events", "suggest_time"
+    ]
   },
   "auth": {
     "type": "oauth",

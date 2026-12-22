@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-calendar
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Google Calendar"}
 description:
   vi: "Hỏi \"chiều mai tôi trống lúc nào\" hay nhờ \"dời buổi gặp anh Nam sang thứ Tư\" (cần mức Ghi nháp). Lần đầu mất khoảng 10 phút: xin vào chương trình dùng thử Developer Preview của Google và lập OAuth client. Naota đặt trên máy chủ thuê vẫn nối được."

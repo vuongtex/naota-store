@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-sheets
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Google Sheets"}
 description:
   vi: "Nhờ Naota \"ghi doanh thu hôm nay vào file tháng 12\" là nó điền giúp. Nó chỉ chạm tới thư mục Drive bạn đã chia sẻ cho nó, và có thể viết đè số cũ. Lần đầu phải tạo tài khoản máy (service account) trên Google Cloud rồi dán tệp khoá vào."

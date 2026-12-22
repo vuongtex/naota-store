@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.composio
-version: 1.0.4
+version: 1.0.5
 name: {vi: "Composio"}
 description:
   vi: "Bảo Naota \"nối Notion giúp tôi\", nó gửi link để bạn tự đăng nhập, rồi làm việc luôn với app đó. Lấy key ck_ ở Composio, dán một lần, dùng cho hơn 500 app. Muốn đọc hay sửa thật phải mở mức Toàn quyền: Naota không tách được lệnh đọc với lệnh ghi ở đây."

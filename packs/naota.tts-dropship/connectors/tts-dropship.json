@@ -9,31 +9,16 @@
   "url": "",
   "default_perm": "readonly",
   "tool_meta": {
-    "read": [
-      "tts_cart",
-      "tts_customers",
-      "tts_finance",
-      "tts_health_check",
-      "tts_listings",
-      "tts_orders",
-      "tts_products",
-      "tts_shipping_rates",
-      "tts_suppliers",
-      "tts_wishlist"
+    "danger": [
+      "tts_cancel_order", "tts_create_order", "tts_listing_delete", "tts_order_action"
     ],
     "write": [
-      "tts_cart_update",
-      "tts_customer_write",
-      "tts_graphql",
-      "tts_listing_write",
-      "tts_supplier_follow",
-      "tts_wishlist_write"
+      "tts_cart_update", "tts_customer_write", "tts_graphql", "tts_listing_write", "tts_supplier_follow", "tts_wishlist_write",
+      "*"
     ],
-    "danger": [
-      "tts_cancel_order",
-      "tts_create_order",
-      "tts_listing_delete",
-      "tts_order_action"
+    "read": [
+      "tts_cart", "tts_customers", "tts_finance", "tts_health_check", "tts_listings", "tts_orders",
+      "tts_products", "tts_shipping_rates", "tts_suppliers", "tts_wishlist"
     ]
   },
   "ghi_da_can_nhac": [

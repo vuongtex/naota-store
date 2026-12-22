@@ -9,9 +9,15 @@
   "url": "https://connect.composio.dev/mcp",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["COMPOSIO_REMOTE_WORKBENCH", "COMPOSIO_REMOTE_BASH_TOOL", "COMPOSIO_MULTI_EXECUTE_TOOL"],
-    "write": ["COMPOSIO_MANAGE_CONNECTIONS"],
-    "read": ["COMPOSIO_WAIT_FOR_CONNECTIONS", "COMPOSIO_GET_TOOL_SCHEMAS", "COMPOSIO_SEARCH_TOOLS"]
+    "danger": [
+      "COMPOSIO_REMOTE_WORKBENCH", "COMPOSIO_REMOTE_BASH_TOOL", "COMPOSIO_MULTI_EXECUTE_TOOL"
+    ],
+    "write": [
+      "COMPOSIO_MANAGE_CONNECTIONS", "*"
+    ],
+    "read": [
+      "COMPOSIO_WAIT_FOR_CONNECTIONS", "COMPOSIO_GET_TOOL_SCHEMAS", "COMPOSIO_SEARCH_TOOLS"
+    ]
   },
   "risk": "Composio là cổng nối nhiều app. Mọi việc làm trên app thật (đọc thư, gửi thư, sửa bảng tính, tạo issue...) đều đi qua MỘT lệnh chung, nên Naota KHÔNG phân biệt được đâu là đọc, đâu là ghi ở bên trong.\n\nMức Chỉ đọc: Naota chỉ tìm và xem mô tả các lệnh, chưa làm được việc gì.\n\nMức Ghi nháp: Naota nối thêm được app mới. Composio gửi link đăng nhập, bạn tự đăng nhập, Naota không thấy mật khẩu.\n\nMức Toàn quyền: Naota làm được MỌI việc trên các app bạn đã nối qua Composio, kể cả gửi tin, sửa và xoá dữ liệu thật.\nChỉ nâng lên khi thật cần. Naota làm được tới đâu là đúng bằng quyền bạn đã cho từng app bên Composio.",
   "auth": {

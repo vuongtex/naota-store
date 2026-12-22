@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-keep
-version: 1.0.6
+version: 1.0.7
 name: {vi: "Google Keep"}
 description:
   vi: "Nhờ Naota \"ghi lại ý này vào Keep\" hoặc tìm mẩu ghi chú tháng trước. Cân nhắc trước khi nối: Google không mở cửa chính thức cho Keep, nên phải đưa master token. Ai lấy được chuỗi này là vào được cả Gmail, Drive, ảnh của bạn. Nên dùng tài khoản phụ."

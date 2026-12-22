@@ -16,11 +16,20 @@
     "args": {}
   },
   "tool_meta": {
-    "danger": ["publish_page"],
-    "write": ["upload_images", "ingest_url", "ingest_html", "layout", "new_page_skeleton", "new_element",
-              "add_section", "patch_page", "update_page", "create_page"]
+    "danger": [
+      "publish_*", "api_call", "*publish*", "*delete*", "*domain*"
+    ],
+    "write": [
+      "new_element", "ingest_html", "ingest_url", "upload_images", "layout", "create_page",
+      "patch_page", "update_page", "add_section", "new_page_skeleton", "clone_page", "*"
+    ],
+    "read": [
+      "api_find", "api_get", "find_pages", "get_element", "get_generation_guide", "get_icon_svg",
+      "get_page", "get_page_schema", "list_elements", "list_organizations", "list_pages", "search_images",
+      "validate_page", "render_preview", "review_clone"
+    ]
   },
-  "risk": "Mức Ghi nháp là mặc định. Ở mức này Naota được TẠO MỚI và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang chạy.\n\nMức Toàn quyền cho Naota ĐĂNG trang ra công khai. Trang đã đăng thì người ngoài xem được ngay.\n\nRiêng đường nối này đi qua máy chủ trung gian mcp.toolvn.io.vn của người làm ra công cụ. Quyền vào tài khoản Webcake của bạn được giữ ở máy chủ đó, không nằm trên máy bạn.\n\nMuốn chắc chắn token không rời khỏi máy mình, hãy dùng cách Chạy trên máy.",
+  "risk": "Mức Ghi nháp là mặc định. Ở mức này Naota được TẠO MỚI và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang chạy.\n\nMức Toàn quyền cho Naota ĐĂNG trang ra công khai, và dùng lệnh api_call: lệnh này gọi được gần như mọi chức năng của tài khoản Webcake. Trang đã đăng thì người ngoài xem được ngay.\n\nRiêng đường nối này đi qua máy chủ trung gian mcp.toolvn.io.vn của người làm ra công cụ. Quyền vào tài khoản Webcake của bạn được giữ ở máy chủ đó, không nằm trên máy bạn.\n\nMuốn chắc chắn token không rời khỏi máy mình, hãy dùng cách Chạy trên máy.",
   "auth": {
     "type": "oauth",
     "fields": [],

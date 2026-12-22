@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.x-twitter
-version: 1.0.2
+version: 1.0.3
 name: {vi: "X (Twitter)"}
 description:
   vi: "Hỏi \"mọi người đang nói gì về thương hiệu của tôi trên X\" hay xem một tài khoản có bao nhiêu người theo dõi. Naota chỉ đọc, không đăng bài hay nhắn tin thay bạn. Cần tài khoản nhà phát triển X để lấy mã Bearer Token (App-only)."

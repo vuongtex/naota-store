@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.facebook-monitor
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Theo dõi Facebook (Apify)"}
 description:
   vi: "Muốn biết đối thủ đăng bài nào được nhiều người share? Đưa link Trang hay Nhóm mở cho mọi người, Naota nhờ Apify quét và xếp bài theo lượt chia sẻ. Không đụng tới nick Facebook của bạn. Cần token Apify, bên đó thu phí theo lượt. Nhóm kín thì chưa xem được."

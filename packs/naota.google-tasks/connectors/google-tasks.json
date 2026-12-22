@@ -26,9 +26,15 @@
   },
   "needs_local_browser": true,
   "tool_meta": {
-    "danger": ["manage_task_list"],
-    "write": ["manage_task"],
-    "read": ["get_*", "list_*"]
+    "danger": [
+      "manage_task_list", "*delete*"
+    ],
+    "write": [
+      "manage_task", "*"
+    ],
+    "read": [
+      "get_*", "list_*", "start_google_auth"
+    ]
   },
   "auth": {
     "type": "apikey",

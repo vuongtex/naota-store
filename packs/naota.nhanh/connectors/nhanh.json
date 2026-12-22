@@ -24,13 +24,11 @@
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/nhanh-mcp), vì chưa có MCP Nhanh.vn nào có giấy phép rõ ràng để phân phối, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
   "tool_meta": {
+    "write": [
+      "*"
+    ],
     "read": [
-      "get_customers",
-      "get_inventory",
-      "get_orders",
-      "get_top_products",
-      "get_revenue_report",
-      "check_token"
+      "get_customers", "get_inventory", "get_orders", "get_top_products", "get_revenue_report", "check_token"
     ]
   },
   "ghi_da_can_nhac": ["get_orders"],

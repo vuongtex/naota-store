@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.webcake-landing
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Webcake Landing"}
 description:
   vi: "Tả trang bạn muốn, ví dụ \"trang bán nồi chiên, có nút đặt hàng\", Naota dựng lên Webcake rồi sửa theo lời bạn. Đăng cho khách xem thì phải mở Toàn quyền. Cần Node.js và mã JWT lấy ở webcake.io. Giữ mã đó kín như mật khẩu."

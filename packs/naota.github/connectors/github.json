@@ -41,31 +41,23 @@
   "validate": {"tool": "get_me", "args": {}, "label_paths": ["login"]},
   "default_perm": "readonly",
   "tool_meta": {
-    "read": [
-      "find_duplicate", "get_*", "list_*", "search_*", "ui_get",
-      "actions_get", "actions_list", "projects_get", "projects_list",
-      "issue_read", "issue_artifact_read", "issue_dependency_read", "pull_request_read",
-      "repository_ruleset_read", "custom_properties_read", "github_support_docs_search",
-      "pull_request_artifact_read"
+    "danger": [
+      "delete_*", "*delete*", "*merge*", "merge_pull_request", "*auto_merge*", "*_trigger",
+      "actions_run_trigger", "create_repository_ruleset", "custom_properties_write", "assign_copilot_to_issue*", "create_pull_request_with_copilot", "discussion_comment_write",
+      "issue_artifact_write", "label_write", "projects_write", "pull_request_artifact_write", "*automation*", "run_automation",
+      "update_code_scanning_alert", "update_dependabot_alert", "update_secret_scanning_alert"
     ],
     "write": [
-      "add_*", "create_*", "update_*", "set_*", "submit_*", "manage_*", "hide_*", "unhide_*",
-      "remove_*", "reprioritize_*", "*_write",
-      "create_branch", "create_or_update_file", "push_files", "fork_repository",
-      "star_repository", "unstar_repository",
-      "request_copilot_review", "request_pull_request_reviewers",
-      "resolve_review_thread", "unresolve_review_thread",
-      "dismiss_notification", "mark_all_notifications_read", "run_secret_scanning"
+      "add_*", "create_*", "update_*", "set_*", "submit_*", "manage_*",
+      "hide_*", "unhide_*", "remove_*", "reprioritize_*", "*_write", "create_branch",
+      "create_or_update_file", "push_files", "fork_repository", "star_repository", "unstar_repository", "request_copilot_review",
+      "request_pull_request_reviewers", "resolve_review_thread", "unresolve_review_thread", "dismiss_notification", "mark_all_notifications_read", "run_secret_scanning",
+      "*"
     ],
-    "danger": [
-      "delete_*", "*delete*", "*merge*", "merge_pull_request", "*auto_merge*",
-      "*_trigger", "actions_run_trigger",
-      "create_repository_ruleset", "custom_properties_write",
-      "assign_copilot_to_issue*", "create_pull_request_with_copilot",
-      "discussion_comment_write", "issue_artifact_write", "label_write", "projects_write",
-      "pull_request_artifact_write",
-      "*automation*", "run_automation",
-      "update_code_scanning_alert", "update_dependabot_alert", "update_secret_scanning_alert"
+    "read": [
+      "find_duplicate", "get_*", "list_*", "search_*", "ui_get", "actions_get",
+      "actions_list", "projects_get", "projects_list", "issue_read", "issue_artifact_read", "issue_dependency_read",
+      "pull_request_read", "repository_ruleset_read", "custom_properties_read", "github_support_docs_search", "pull_request_artifact_read"
     ]
   },
   "call_rules": {

@@ -10,12 +10,20 @@
   "validate": {"tool": "list_tags", "args": {}},
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["*deactivate*", "*activate*", "*delete*", "*run_*", "*execute*", "execute_workflow"],
-    "write": ["*update*", "*create*", "update_workflow", "create_workflow"],
-    "read": ["*list_*", "*get_*", "*search*", "list_credentials", "search_executions", "get_execution",
-             "list_tags", "get_workflow", "search_workflows"]
+    "danger": [
+      "*execute*", "*run_*", "test_*", "call_*", "submit_*", "*publish*",
+      "*activate*", "archive_*", "restore_*", "*delete*", "remove_*", "import_*",
+      "install_*", "migrate_*", "update_agent_integration", "*_custom_mcp_server*"
+    ],
+    "write": [
+      "create_*", "update_*", "add_data_table_*", "rename_*", "*"
+    ],
+    "read": [
+      "get_*", "list_*", "search_*", "validate_*", "discover_*", "expand_instance_activity",
+      "explore_node_resources", "open_workflow_form", "prepare_workflow_pin_data", "verify_agent_mcp_server"
+    ]
   },
-  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA workflow thật trên n8n của bạn.\n\nMức Toàn quyền cho Naota bấm CHẠY workflow. Đây là phần nguy hiểm nhất.\nMột workflow khi chạy có thể gửi email, đăng bài, gọi dịch vụ tính tiền, hay gửi dữ liệu ra ngoài.\nNaota không biết bên trong workflow sẽ làm gì, và việc đã chạy thì không quay lại được.\n\nNếu chỉ cần xem và soạn workflow, hãy để mức Chỉ đọc hoặc Ghi nháp.\n\nCần biết: token này nhìn thấy MỌI workflow và cả danh sách credential mà tài khoản n8n của bạn nhìn thấy.",
+  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA workflow thật trên n8n của bạn.\n\nMức Toàn quyền cho Naota CHẠY và CHẠY THỬ workflow, gọi agent của n8n, bật, tắt, xuất bản, khôi phục bản cũ, xoá và cài thêm thứ mới. Đây là phần nguy hiểm nhất.\nMột workflow khi chạy có thể gửi email, đăng bài, gọi dịch vụ tính tiền, hay gửi dữ liệu ra ngoài.\nNaota không biết bên trong workflow sẽ làm gì, và việc đã chạy thì không quay lại được.\n\nNếu chỉ cần xem và soạn workflow, hãy để mức Chỉ đọc hoặc Ghi nháp.\n\nCần biết: token này nhìn thấy MỌI workflow và cả danh sách credential mà tài khoản n8n của bạn nhìn thấy.",
   "auth": {
     "type": "apikey",
     "guide_url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/",

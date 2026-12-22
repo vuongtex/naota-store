@@ -26,43 +26,19 @@
   },
   "tool_meta": {
     "danger": [
-      "share_set_access",
-      "notebook_delete",
-      "source_delete",
-      "studio_delete",
-      "share_remove_user",
-      "share_set_user"
+      "share_set_access", "notebook_delete", "source_delete", "studio_delete", "share_remove_user", "share_set_user",
+      "*delete*", "share_set_*"
     ],
     "write": [
-      "source_add",
-      "chat_ask",
-      "research_cancel",
-      "chat_configure",
-      "notebook_create",
-      "studio_download",
-      "source_add_drive_file",
-      "studio_generate",
-      "research_import",
-      "notebook_rename",
-      "source_rename",
-      "studio_rename",
-      "studio_retry",
-      "note_save",
-      "research_start"
+      "source_add", "chat_ask", "research_cancel", "chat_configure", "notebook_create", "studio_download",
+      "source_add_drive_file", "studio_generate", "research_import", "notebook_rename", "source_rename", "studio_rename",
+      "studio_retry", "note_save", "research_start", "chat_start", "chat_cancel", "source_add_play_book",
+      "*"
     ],
     "read": [
-      "notebook_describe",
-      "server_info",
-      "notebook_list",
-      "source_list",
-      "studio_list",
-      "suggest_prompts",
-      "source_read",
-      "research_status",
-      "share_status",
-      "studio_status",
-      "await_upload",
-      "source_wait"
+      "notebook_describe", "server_info", "notebook_list", "source_list", "studio_list", "suggest_prompts",
+      "source_read", "research_status", "share_status", "studio_status", "await_upload", "source_wait",
+      "chat_status", "source_search", "source_list_play_books"
     ]
   },
   "ghi_da_can_nhac": ["chat_cancel", "research_cancel"],

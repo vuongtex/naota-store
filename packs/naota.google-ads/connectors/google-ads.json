@@ -15,8 +15,14 @@
     }
   ],
   "transport": "stdio",
+  "risk": "Chỉ xem (mặc định): Naota đọc số liệu và cài đặt quảng cáo, không đổi gì.\n\nMọi lệnh khác của máy chủ Google Ads đều cần mức Được làm hết, vì chúng sửa tài khoản quảng cáo thật: thêm tệp quảng cáo, thêm hoặc gỡ nhãn, sửa từ khoá loại trừ. Sửa sai có thể làm quảng cáo hiện sai chỗ và tốn tiền.",
   "tool_meta": {
-    "read": ["customers_*", "metadata_*", "search_*"]
+    "danger": [
+      "*"
+    ],
+    "read": [
+      "customers_list_accessible_customers", "metadata_get_resource_metadata", "search_search"
+    ]
   },
   "auth": {
     "type": "oauth",

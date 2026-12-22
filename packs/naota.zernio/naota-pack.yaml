@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.zernio
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Zernio: Đăng bài đa kênh", en: "Zernio: Multi-channel posting"}
 description:
   vi: "Nói \"đăng bài này lên Facebook với TikTok lúc 8 giờ tối mai\", Naota lo phần còn lại qua Zernio. Nó cũng xem số liệu và trả lời bình luận. Bạn nối các trang trong Zernio (có gói miễn phí) rồi lấy key. Mở Toàn quyền thì bài mới lên thật."

@@ -23,24 +23,15 @@
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/pancake-chat-mcp) vì chưa có MCP hội thoại Pancake nào dùng được, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
   "tool_meta": {
-    "danger": ["*delete*", "pancake_send_image", "pancake_send_message", "*reply*", "*send*"],
+    "danger": [
+      "*delete*", "pancake_send_image", "pancake_send_message", "*reply*", "*send*"
+    ],
     "write": [
-      "pancake_conversation_assign",
-      "pancake_customer_add_note",
-      "pancake_conversation_mark_read",
-      "pancake_conversation_tag"
+      "pancake_conversation_assign", "pancake_customer_add_note", "pancake_conversation_mark_read", "pancake_conversation_tag", "*"
     ],
     "read": [
-      "pancake_stats_engagement",
-      "pancake_messages_get",
-      "pancake_conversations_list",
-      "pancake_customers_list",
-      "pancake_posts_list",
-      "pancake_staff_list",
-      "pancake_tags_list",
-      "pancake_stats_page",
-      "pancake_stats_staff",
-      "pancake_stats_tags"
+      "pancake_stats_engagement", "pancake_messages_get", "pancake_conversations_list", "pancake_customers_list", "pancake_posts_list", "pancake_staff_list",
+      "pancake_tags_list", "pancake_stats_page", "pancake_stats_staff", "pancake_stats_tags"
     ]
   },
   "ghi_da_can_nhac": ["pancake_posts_list"],

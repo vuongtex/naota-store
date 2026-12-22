@@ -11,8 +11,15 @@
   "group_line": "Dán API token: bạn tự chọn quyền cho từng mảng, và gói Cloudflare Deploy (Wrangler) dùng chung được token này.",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["execute"],
-    "read": ["docs", "search"]
+    "danger": [
+      "execute"
+    ],
+    "write": [
+      "*"
+    ],
+    "read": [
+      "docs", "search"
+    ]
   },
   "auth": {
     "type": "apikey",

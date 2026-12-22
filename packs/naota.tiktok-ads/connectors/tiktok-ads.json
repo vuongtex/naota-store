@@ -6,7 +6,15 @@
   "category": "Quảng cáo",
   "description": "Xem số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, mẫu quảng cáo, báo cáo kết quả. Dùng một máy chủ do cộng đồng làm, chạy ngay trên máy bạn và gọi Marketing API chính thức của TikTok. Bạn dán App ID, App Secret và Access Token.",
   "default_perm": "readonly",
-  "tool_meta": {"read": ["get_*"]},
+  "risk": "Máy chủ này chỉ có lệnh ĐỌC số liệu quảng cáo. Nếu sau này nó có thêm lệnh sửa quảng cáo thì Naota chặn, trừ khi bạn mở mức Được làm hết.",
+  "tool_meta": {
+    "danger": [
+      "*"
+    ],
+    "read": [
+      "get_business_centers_tool", "get_authorized_ad_accounts_tool", "get_campaigns_tool", "get_ad_groups_tool", "get_ads_tool", "get_reports_tool"
+    ]
+  },
   "transport": "stdio",
   "command": "uvx",
   "args": ["--with", "mcp<2", "tiktok-ads-mcp@latest"],

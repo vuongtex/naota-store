@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.sapo
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Sapo"}
 description:
   vi: "Muốn biết tuần này thu về bao nhiêu, món nào bán ra nhiều tiền, ai vừa được hoàn tiền? Cứ hỏi, Naota tra trong Sapo. Trước đó hãy lập ứng dụng riêng ở trang quản trị để lấy hai mã API. Máy cần Node.js 20. Ở mức xem, nó không đụng vào đơn hay kho."
