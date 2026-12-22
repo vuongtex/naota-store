@@ -96,7 +96,15 @@ def _show(value):
 
 
 def _round_up(value, step):
-    return math.ceil(value / step) * step if step > 0 else value
+    """The next multiple of `step`; a value that already is one stays. Binary floats turn
+    100000 * 1.1 into 110000.00000000001, so a hair above a multiple counts as that multiple."""
+    if step <= 0:
+        return value
+    steps = value / step
+    nearest = round(steps)
+    if math.isclose(steps, nearest, rel_tol=1e-9, abs_tol=1e-9):
+        return nearest * step
+    return math.ceil(steps) * step
 
 
 def _read_inputs(args, understood):

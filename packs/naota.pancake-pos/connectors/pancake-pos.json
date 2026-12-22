@@ -6,13 +6,14 @@
   "status": "ready",
   "default_perm": "readonly",
   "description": "Hỏi \"hôm nay bán được bao nhiêu, món nào sắp hết\" là Naota mở số trên Pancake POS trả lời. Lúc đầu nó chỉ được xem. Mở Toàn quyền thì nó lên đơn thật, ghi thu chi và chạy quảng cáo bằng tiền thật. Có mấy shop thì dán mấy key.",
-  "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, doanh thu, tồn kho, khách. Không có gì bị đổi.\n\nToàn quyền: Naota được TẠO ĐƠN, ghi GIAO DỊCH THU CHI, sửa CÔNG NỢ, xuất HOÁ ĐƠN ĐIỆN TỬ, chạy QUẢNG CÁO và tạo voucher, khuyến mãi.\n\nĐây là đơn thật và tiền thật của cửa hàng, nhiều việc làm rồi không quay lại được. Chỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.\n\nLoop chạy nền không bao giờ được tự tạo đơn hay tiêu tiền, kể cả khi kết nối đã ở Toàn quyền.",
+  "risk": "Chỉ xem (mặc định): Naota chỉ xem đơn, doanh thu, tồn kho, khách. Không có gì bị đổi.\n\nViết nháp: thêm việc sửa sản phẩm, khách hàng, thẻ đơn, phiếu kho và kiểm hàng. Đây là dữ liệu thật của shop.\n\nĐược làm hết: Naota được TẠO và SỬA ĐƠN, ghi THU CHI, làm phiếu nhập, đối soát, tạo voucher và khuyến mãi, GỌI ĐIỆN TỰ ĐỘNG cho khách và đổi webhook. Đây là đơn thật, tiền thật, khách thật, nhiều việc làm rồi không quay lại được.\n\nLưu ý khi cập nhật: trước đây tạo đơn và ghi thu chi chạy được ở mức Viết nháp. Nay cần mức Được làm hết. Bạn đang dùng Naota để tạo đơn thì vào trang Kết nối, tới Pancake POS, bấm Sửa quyền và chọn Được làm hết một lần.\n\nViệc lặp lại được bạn đặt ở mức cao nhất cũng tạo đơn được khi kết nối đang ở Được làm hết. Không muốn vậy thì để việc đó ở mức thấp hơn.",
   "transport": "http",
   "url": "https://mcp-pos.pancake.biz/mcp",
   "tool_meta": {
     "danger": [
       "pos_debt", "pos_e_invoice", "pos_ads_manager", "pos_order", "pos_promotion", "pos_purchase",
-      "pos_transaction", "pos_voucher"
+      "pos_transaction", "pos_voucher", "pos_order_write", "pos_transaction_write", "pos_purchase_write", "pos_voucher_write",
+      "pos_promotion_write", "pos_auto_voice", "pos_webhook", "pos_reconciliation_write"
     ],
     "write": [
       "*"

@@ -86,7 +86,10 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 LIVE_URL_RE = re.compile(r"https://[A-Za-z0-9.-]+\.(?:workers|pages)\.dev[^\s\"'<>)]*")
 _CONFIG_FIELDS = ("name", "main", "compatibility_date")
 # Signs in Wrangler output that the Pages project does not exist yet.
-_MISSING_PROJECT_MARKS = ("8000007", "project not found", "could not find project")
+_MISSING_PROJECT_MARKS = ("8000007", "project not found", "could not find project",
+                          "project you specified does not exist")
+# Wrangler 4.107.0 and later: The Pages project "x" does not exist.
+_MISSING_PROJECT_LINE = re.compile(r"""(?:pages )?project ["'][^"'\n]{1,100}["'] does not exist""")
 
 
 # --- messages shown to the owner (Vietnamese) -------------------------------------------------
@@ -397,7 +400,8 @@ async def install_dependencies(folder: Path, env, timeout, token):
 
 def pages_project_missing(text: str) -> bool:
     lowered = (text or "").lower()
-    return any(mark in lowered for mark in _MISSING_PROJECT_MARKS)
+    return any(mark in lowered for mark in _MISSING_PROJECT_MARKS) \
+        or bool(_MISSING_PROJECT_LINE.search(lowered))
 
 
 def _fail(message: str) -> dict:

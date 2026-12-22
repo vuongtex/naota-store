@@ -90,6 +90,21 @@ class EveryConnector(unittest.TestCase):
         self.assertTrue(mcp_catalog.allowed(self.all["gmail"], "safe", "full", "create_draft", {})[0])
 
 
+class PancakePos(unittest.TestCase):
+    def test_orders_and_money_are_refused_at_draft_with_the_way_out(self):
+        con = template("pancake-pos")
+        for tool, action in (("pos_order_write", "create"), ("pos_transaction_write", "create"), ("pos_auto_voice", "call"),
+                             ("pos_voucher_write", "create_many"), ("pos_webhook", "update")):
+            ok, why = mcp_catalog.allowed(con, "safe", "full", tool, {"action": action})
+            self.assertFalse(ok, tool)
+            self.assertIn("trang Kết nối", why)
+            self.assertTrue(mcp_catalog.allowed(con, "full", "full", tool, {"action": action})[0])
+        self.assertTrue(mcp_catalog.allowed(con, "safe", "full", "pos_product_write", {"action": "update"})[0])
+        for tool, action in (("pos_order", "list"), ("pos_customer", "get"), ("pos_transaction", "list")):
+            self.assertTrue(mcp_catalog.allowed(con, "readonly", "full", tool, {"action": action})[0], tool)
+        self.assertIn("Sửa quyền", con["risk"])
+
+
 class XLevels(unittest.TestCase):
     def test_only_reads_are_reads(self):
         con = template("x-twitter")

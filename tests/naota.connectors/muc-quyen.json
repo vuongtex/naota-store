@@ -74,14 +74,15 @@
   "create_note": "write",
   "delete_list_item": "write",
   "delete_note": "danger",
-  "download_media": "read",
+  "download_media": "write",
   "find": "read",
   "get_note": "read",
   "list_labels": "read",
   "list_note_collaborators": "read",
   "list_note_media": "read",
   "move_list_item": "write",
-  "trash_note": "danger"
+  "trash_note": "danger",
+  "replace_list_items": "danger"
  },
  "google-search-console": {
   "add_site": "write",
@@ -455,6 +456,29 @@
   "source_add_play_book": "write",
   "source_list_play_books": "read",
   "source_search": "read"
+ },
+ "pancake-pos": {
+  "pos_order_write": "danger",
+  "pos_transaction_write": "danger",
+  "pos_purchase_write": "danger",
+  "pos_voucher_write": "danger",
+  "pos_promotion_write": "danger",
+  "pos_auto_voice": "danger",
+  "pos_webhook": "danger",
+  "pos_reconciliation_write": "danger",
+  "pos_product_write": "write",
+  "pos_customer_write": "write",
+  "pos_order_tag_write": "write",
+  "pos_export_write": "write",
+  "pos_stocktaking_write": "write",
+  "pos_warehouse_transfer_write": "write",
+  "pos_warehouse_write": "write",
+  "pos_combo_write": "write",
+  "pos_call_later_write": "write",
+  "pos_describe": "read",
+  "pos_statistics": "read",
+  "pos_statistics_inventory_analytics": "read",
+  "pos_export": "read"
  },
  "playwright": {
   "browser_click": "danger",

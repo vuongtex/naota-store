@@ -263,6 +263,11 @@ class Helpers(unittest.TestCase):
         self.assertTrue(plugin.pages_project_missing("error code: 8000007"))
         self.assertTrue(plugin.pages_project_missing("Project not found"))
         self.assertTrue(plugin.pages_project_missing("Could not find project x"))
+        # Texts copied from the code of wrangler 4.90.0 and 4.177.0.
+        self.assertTrue(plugin.pages_project_missing('✘ [ERROR] The Pages project "site" does not exist.\nMaybe you'))
+        self.assertTrue(plugin.pages_project_missing('Project "site" does not exist.'))
+        self.assertTrue(plugin.pages_project_missing('The project you specified does not exist: "site".'))
+        self.assertFalse(plugin.pages_project_missing('The directory "dist" does not exist.'))
         self.assertFalse(plugin.pages_project_missing("Authentication error [code: 10000]"))
         self.assertFalse(plugin.pages_project_missing(None))
 
@@ -515,6 +520,12 @@ class ToolFlows(unittest.TestCase):
                          (False, "pages project create", "site"))
         self.assertNotIn(TOKEN, out["output"])
         self.assertEqual(len(fake.calls), 2)
+
+    def test_pages_creates_project_with_the_newer_wrangler_wording(self):
+        fake = self.runner(plugin.Outcome(1, 'The Pages project "site" does not exist.', False, 1.0))
+        out = call(plugin.tool_pages_deploy, {"path": "projects/site", "project_name": "site"}, self.ctx)
+        self.assertEqual([c["argv"][3:6] for c in fake.calls][1], ["pages", "project", "create"])
+        self.assertTrue(out["project_created"])
 
     def test_pages_other_failure_does_not_create(self):
         fake = self.runner(plugin.Outcome(1, "Authentication error [code: 10000]", False, 1.0))

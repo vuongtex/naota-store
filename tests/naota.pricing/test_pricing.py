@@ -140,6 +140,19 @@ check("real margin measured on the pre-tax price",
       near(vat["bien_loi_nhuan_thuc"], (140000 / 1.1 - 100000) / (140000 / 1.1) * 100))
 check("summary mentions VAT when there is VAT", "VAT" in vat["tom_tat"] and "VAT" not in default["tom_tat"])
 
+for cost, extra, want in ((100000, {"ty_le_markup": 10}, 110000), (70000, {"bien_loi_nhuan": 30}, 100000),
+                          (50000, {"ty_le_markup": 0, "vat": 10}, 55000), (110000, {"ty_le_markup": 0}, 110000)):
+    got = priced({"gia_von": cost, **extra})
+    check(f"a round price is not pushed up: {cost} {extra}", got["gia_niem_yet"] == want, got)
+missed = []
+for cost in range(1000, 400000, 1000):
+    for mark in range(0, 101, 5):
+        whole = cost * (100 + mark)      # hundredths, exact in integers
+        want = -(-whole // 100000) * 1000
+        if plugin.quote(cost, markup=mark)["gia_niem_yet"] != want:
+            missed.append((cost, mark))
+check("8,000 prices round exactly as whole-number arithmetic does", not missed, missed[:5])
+check("a price just above a step still goes up", plugin.quote(100001, markup=10)["gia_niem_yet"] == 111000)
 exact = priced({"gia_von": 12.5, "lam_tron": 0})
 check("lam_tron 0 keeps the exact price", near(exact["gia_niem_yet"], 12.5 / 0.7) and exact["bien_loi_nhuan_thuc"] == 30)
 check("rounding never goes down", priced({"gia_von": 1000, "bien_loi_nhuan": 0, "lam_tron": 1000})["gia_niem_yet"] == 1000
@@ -159,7 +172,7 @@ for cost in (1, 999, 12345.67, 250000, 3_000_000):
         for step in (0, 100, 1000, 10000):
             got = plugin.quote(cost, margin=margin, vat=8, step=step)
             wanted = cost / (1 - margin / 100) * 1.08
-            ceiling = math.ceil(wanted / step) * step if step else wanted
+            ceiling = math.ceil(round(wanted / step, 6)) * step if step else wanted
             if not near(got["gia_niem_yet"], round(ceiling, 2)) or got["gia_niem_yet"] + 0.01 < round(wanted, 2):
                 check(f"grid cost={cost} margin={margin} step={step}", False, got)
 check("grid of costs, margins and steps follows the rule", True)
