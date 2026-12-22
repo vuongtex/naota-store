@@ -124,7 +124,7 @@ check("default 30% margin, rounded up to 1000", default["gia_niem_yet"] == 17200
 check("real margin after rounding", near(default["bien_loi_nhuan_thuc"], (172000 - 120000) / 172000 * 100))
 check("profit and equivalent markup", default["lai_moi_don_vi"] == 52000 and near(default["markup_tuong_duong"], 43.33))
 check("defaults echoed: VAT 0, step 1000", default["vat"] == 0 and default["lam_tron_theo"] == 1000)
-check("summary sentence present", isinstance(default["tom_tat"], str) and "172,000" in default["tom_tat"], default["tom_tat"])
+check("summary sentence present", isinstance(default["tom_tat"], str) and "172.000" in default["tom_tat"], default["tom_tat"])
 
 markup = priced({"gia_von": 120000, "ty_le_markup": 30})
 check("markup 30% on cost gives 156000", markup["gia_niem_yet"] == 156000 and markup["dat_theo"] == "markup")
@@ -166,6 +166,27 @@ check("grid of costs, margins and steps follows the rule", True)
 
 # ---------------------------------------------------------------- 4. input reading
 check("thousand dots are read", priced({"gia_von": "1.200.000", "lam_tron": 0})["gia_von"] == 1200000)
+CLEAR = {"1500.50": 1500.5, "1500,50": 1500.5, "1.500,50": 1500.5, "1,500.50": 1500.5, "1,200,000": 1200000,
+         "1 200 000": 1200000, "1.200.000đ": 1200000, "120.5": 120.5, "0,500": 0.5, "0.500": 0.5,
+         "1234.567": 1234.57, "1500000 VND": 1500000}
+for text, value in CLEAR.items():
+    got = priced({"gia_von": text, "lam_tron": 0})
+    check(f"cost {text!r} can only be {value}", got["gia_von"] == value and "da_hieu" not in got, got)
+for text in ("1.500", "1,500"):
+    got = priced({"gia_von": text, "lam_tron": 0})
+    check(f"cost {text!r} is 1500 and says so", got["gia_von"] == 1500 and "1.500" in got["da_hieu"]["gia_von"]
+          and got["tom_tat"].startswith("Hãy đọc lại"), got)
+got = priced({"gia_von": 1000, "vat": "8,125", "lam_tron": 0})
+check("percent with a comma is a decimal, and says so", got["vat"] == 8.12 and "8,12" in got["da_hieu"]["vat"], got)
+for text in ("1.2.3", "1.50.000", "1,5.0,0", "12.34.567", "1.200.00", "120k", "1.5tr", "--5", "1e5", "nan", "inf",
+             "mười", ".5", "5.", "1..500", "1.200,000,000"):
+    out = plugin.handle({"gia_von": text}, None)
+    check(f"cost {text!r} is refused, not guessed", out.startswith("ERROR:") and "gia_von" in out, out)
+for args in ({"gia_von": True}, {"gia_von": float("nan")}, {"gia_von": [1]}, {"gia_von": 100, "ty_le_markup": -150},
+             {"gia_von": 100, "vat": "1.500"}):
+    out = plugin.handle(args, None)
+    check(f"{args} is refused", out.startswith("ERROR:"), out)
+check("summary writes numbers the Vietnamese way", "1.200.000" in priced({"gia_von": 1200000})["tom_tat"])
 check("decimal comma is read", priced({"gia_von": "12,5", "lam_tron": 0})["gia_von"] == 12.5)
 check("numbers as text with spaces", priced({"gia_von": " 50000 ", "vat": "8"})["vat"] == 8)
 
