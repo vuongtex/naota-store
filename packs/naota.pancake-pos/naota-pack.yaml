@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.pancake-pos
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Pancake POS"}
 description:
   vi: "Hỏi \"hôm nay bán được bao nhiêu, món nào sắp hết\" là Naota mở số trên Pancake POS trả lời. Lúc đầu nó chỉ được xem. Mở Toàn quyền thì nó lên đơn thật, ghi thu chi và chạy quảng cáo bằng tiền thật. Có mấy shop thì dán mấy key."

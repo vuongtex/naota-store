@@ -23,15 +23,15 @@
   "transport": "stdio",
   "tool_meta": {
     "danger": [
-      "add_note_collaborator", "remove_note_collaborator", "delete_label", "delete_note", "trash_note"
+      "add_note_collaborator", "remove_note_collaborator", "delete_label", "delete_note", "trash_note", "replace_list_items"
     ],
     "write": [
       "set_note_color", "add_list_item", "delete_list_item", "update_list_item", "create_label", "create_list",
       "archive_note", "create_note", "remove_label_from_note", "pin_note", "restore_note", "add_label_to_note",
-      "update_note", "move_list_item", "reorder_list_items", "replace_list_items", "*"
+      "update_note", "move_list_item", "reorder_list_items", "download_media", "*"
     ],
     "read": [
-      "list_note_collaborators", "find", "list_labels", "list_note_media", "get_note", "download_media"
+      "list_note_collaborators", "find", "list_labels", "list_note_media", "get_note"
     ]
   },
   "ghi_da_can_nhac": ["delete_list_item", "remove_label_from_note", "restore_note"],
