@@ -251,7 +251,8 @@ def test_group_read():
            len(W.descriptions) == 1 and len(look["labels"]) == 2 and "hoá đơn hôm nay" in look["labels"][0]
            and got.get("description") == "Ảnh 1: hoá đơn ghi 250.000đ", W.descriptions)
     expect("ChatGPT gets the brain root", look.get("vault") == str(BRAIN))
-    expect("30 messages are scanned by default", W.history_calls == [("g1", 30)] and got["scanned"] == 30)
+    expect("30 messages are asked for by default; scanned is what really came", W.history_calls == [("g1", 30)]
+           and got["scanned"] == 5)
     expect("source is zalo, the buffer untouched", got["source"] == "zalo" and not W.buffer_used)
 
     got = json.loads(call(thread_id="g1", max_images=1, describe=False))
@@ -310,12 +311,12 @@ def test_fallbacks():
     W.history = (False, None, "Get history failed: Request failed with status code 404")
     out = call(thread_id="g404")
     expect("a lasting 404 is tried twice, not more", len(W.history_calls) == 2, W.history_calls)
-    expect("empty buffer: ERROR says old photos may be gone for good, promises nothing, says what to do",
-           out.startswith("ERROR") and all(bit in out for bit in ("có thể vẫn không được", "2 giờ gần nhất", "gửi lại ảnh", "404"))
-           and "sẽ đọc được. " not in out.replace("Đừng hẹn là lần sau sẽ đọc được. ", ""), out)
+    expect("old CLI, empty buffer: ERROR says the address is closed, not that there are no photos, and what to do",
+           out.startswith("ERROR") and all(bit in out for bit in ("CHƯA BIẾT", "đã đóng", "Cập nhật Naota", "2 giờ gần nhất",
+                                                                 "gửi lại ảnh", "404")), out)
     W.history = (False, None, "socket hang up")
     out = call(thread_id="g404")
-    expect("a network failure is told apart from the removed address", "thử lại sau ít phút" in out and "gỡ dần" not in out, out)
+    expect("a network failure is told apart from the removed address", "thử lại sau ít phút" in out and "đã đóng" not in out, out)
     W.history = (False, None, "Get history failed: Request failed with status code 404")
     W.buffer = (True, DM_BUFFER, "")
     got = json.loads(call(thread_id="g404"))
@@ -343,8 +344,66 @@ def test_fallbacks():
     got = json.loads(call(thread_id="g1"))
     expect("no photos at all: ok, empty list, a plain note, exactly those keys",
            got["ok"] and got["images"] == [] and got["note"]
-           and set(got) == {"ok", "thread_id", "account", "scanned", "images", "note"}, got)
+           and set(got) == {"ok", "thread_id", "account", "source", "scanned", "complete", "images", "note"}, got)
     W.history = (True, GROUP_HISTORY, "")
+
+
+def test_both_cli_releases():
+    """lich-su-nhom.json holds what naota-zalo 1.11.0 and 1.13.2 really print for each situation."""
+    printed = json.loads((Path(__file__).parent / "lich-su-nhom.json").read_text(encoding="utf-8"))
+    pause, R.RETRY_PAUSE = R.RETRY_PAUSE, 0
+    since, two_hours = "từ lúc Zalo được kết nối ở đây", "2 giờ gần nhất"
+
+    def ask(release, case, **args):
+        W.history = R.zalo_cli.interpret(*printed[release][case])
+        out = call(thread_id="7", count=3, describe=False, **args)
+        return out if out.startswith("ERROR") else json.loads(out)
+
+    W.buffer = (True, {"messages": []}, "")
+    for release in ("1.11.0", "1.13.2"):
+        got = ask(release, "zalo")
+        expect(f"{release}: everything from Zalo is complete, no warning",
+               ids(got["images"]) == ["2"] and got["complete"] is True and "missing" not in got and got["source"] == "zalo",
+               got)
+        got = ask(release, "zalo-khong-anh")
+        expect(f"{release}: complete and no photo is said plainly", got["images"] == [] and got["complete"] is True
+               and "THIẾU" not in got["note"] and "Trong 3 tin" in got["note"], got)
+        got = ask(release, "zalo-thieu")
+        expect(f"{release}: a short answer warns", ids(got["images"]) == ["3"] and got["complete"] is False
+               and "CÓ THỂ THIẾU ẢNH" in got["missing"] and got["scanned"] == 1, got)
+        got = ask(release, "thieu-khong-anh")
+        expect(f"{release}: no photo in a short answer is not 'there are none'", got["images"] == []
+               and "Trong 1 tin" in got["note"] and "CÓ THỂ THIẾU ẢNH" in got["note"], got)
+        out = ask(release, "zalo-thieu", message_id="999")
+        expect(f"{release}: a named photo not found may just be missing", str(out).startswith("ERROR") and "THIẾU" in out, out)
+        out = ask(release, "mang")
+        expect(f"{release}: a network failure: unknown, try later", str(out).startswith("ERROR") and "CHƯA BIẾT" in out
+               and "thử lại sau ít phút" in out, out)
+        W.buffer = (True, DM_BUFFER, "")
+        got = ask(release, "404")
+        expect(f"{release}: photos from the buffer alone say so", got["source"] == "mcp" and got["complete"] is False
+               and two_hours in got["missing"] and since not in got["missing"], got)
+        W.buffer = (True, {"messages": []}, "")
+    got = ask("1.13.2", "luu-san")
+    expect("1.13.2: photos saved on this machine, Zalo silent", ids(got["images"]) == ["1"] and got["source"] == "saved"
+           and since in got["missing"] and "Zalo không trả lời" in got["missing"], got)
+    got = ask("1.13.2", "ca-hai")
+    expect("1.13.2: Zalo and saved together", ids(got["images"]) == ["1", "3"] and got["source"] == "zalo+saved"
+           and since in got["missing"] and "Zalo không trả lời" not in got["missing"], got)
+    out = ask("1.13.2", "trong")
+    expect("1.13.2: nothing found is an error that states the limit, asked once", str(out).startswith("ERROR")
+           and since in out and "CHƯA BIẾT" in out and two_hours not in out and len(W.history_calls) == 1, out)
+    out = ask("1.13.2", "404")
+    expect("1.13.2: a refusal does not ask the owner to update", "Cập nhật Naota" not in out and since in out, out)
+    got = ask("1.11.0", "trong")
+    expect("1.11.0: an empty answer is not 'there are none'", got["images"] == [] and "CÓ THỂ THIẾU ẢNH" in got["note"], got)
+    lost = {"complete": False, "source": "local", "count": 1, "messages": [
+        {"msgId": "5", "fromUid": "u1", "msgType": "chat.photo", "content": "[photo]", "timestamp": START}]}
+    W.history = (True, lost, "")
+    got = json.loads(call(thread_id="g1"))
+    expect("a photo whose link is gone is mentioned, not dropped", "1 tin ảnh" in got["note"] and "đường dẫn" in got["note"], got)
+    W.history = (True, GROUP_HISTORY, "")
+    R.RETRY_PAUSE = pause
 
 
 def test_bad_links():
@@ -409,7 +468,8 @@ def test_registration():
         expect(f"{path.name} has no em dash", "\u2014" not in path.read_text(encoding="utf-8"))
 
 
-for step in (test_parsing, test_links, test_fence, test_group_read, test_chatgpt_state, test_fallbacks, test_bad_links,
+for step in (test_parsing, test_links, test_fence, test_group_read, test_chatgpt_state, test_fallbacks, test_both_cli_releases,
+             test_bad_links,
              test_redirect_hops, test_registration):
     step()
 

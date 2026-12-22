@@ -1,0 +1,97 @@
+{
+ "_": "Real output of `group history 7 -n <count> --json` of two naota-zalo releases run against a fake Zalo (no account). rc, stdout, stderr.",
+ "1.11.0": {
+  "zalo": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 3,\n  \"hasMore\": false,\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 1\",\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/2.jpg\",\n        \"title\": \"ảnh 2\"\n      },\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "zalo-khong-anh": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 3,\n  \"hasMore\": false,\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 1\",\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 2\",\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "zalo-thieu": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 1,\n  \"hasMore\": false,\n  \"messages\": [\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/3.jpg\",\n        \"title\": \"ảnh 3\"\n      },\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "thieu-khong-anh": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 1,\n  \"hasMore\": false,\n  \"messages\": [\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "trong": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 0,\n  \"hasMore\": false,\n  \"messages\": []\n}\n",
+   ""
+  ],
+  "404": [
+   0,
+   "",
+   "  ✗ Get history failed: Request failed with status code 404\n"
+  ],
+  "mang": [
+   0,
+   "",
+   "  ✗ Get history failed: socket hang up\n"
+  ],
+  "luu-san": [
+   0,
+   "",
+   "  ✗ Get history failed: Request failed with status code 404\n"
+  ],
+  "ca-hai": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 1,\n  \"hasMore\": false,\n  \"messages\": [\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/3.jpg\",\n        \"title\": \"ảnh 3\"\n      },\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ]
+ },
+ "1.13.2": {
+  "zalo": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 3,\n  \"hasMore\": false,\n  \"complete\": true,\n  \"source\": \"zalo\",\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 1\",\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/2.jpg\",\n        \"title\": \"ảnh 2\"\n      },\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "zalo-khong-anh": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 3,\n  \"hasMore\": false,\n  \"complete\": true,\n  \"source\": \"zalo\",\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 1\",\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 2\",\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "zalo-thieu": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 1,\n  \"hasMore\": false,\n  \"complete\": false,\n  \"source\": \"zalo\",\n  \"note\": \"Zalo only shows messages sent after this account signed in here; older or missed ones may be missing.\",\n  \"messages\": [\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/3.jpg\",\n        \"title\": \"ảnh 3\"\n      },\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "thieu-khong-anh": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 1,\n  \"hasMore\": false,\n  \"complete\": false,\n  \"source\": \"zalo\",\n  \"note\": \"Zalo only shows messages sent after this account signed in here; older or missed ones may be missing.\",\n  \"messages\": [\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 3\",\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "trong": [
+   0,
+   "",
+   "  ✗ Get history failed: Zalo shows none to this sign-in, and no message of this group is saved on this machine yet\n"
+  ],
+  "404": [
+   0,
+   "",
+   "  ✗ Get history failed: Zalo refused (Request failed with status code 404), and no message of this group is saved on this machine yet\n"
+  ],
+  "mang": [
+   0,
+   "",
+   "  ✗ Get history failed: Zalo refused (socket hang up), and no message of this group is saved on this machine yet\n"
+  ],
+  "luu-san": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 2,\n  \"hasMore\": false,\n  \"complete\": false,\n  \"source\": \"local\",\n  \"note\": \"Zalo did not return the group's messages (Request failed with status code 404); older or missed ones may be missing here.\",\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/1.jpg\",\n        \"title\": \"ảnh 1\"\n      },\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 2\",\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ],
+  "ca-hai": [
+   0,
+   "{\n  \"groupId\": \"7\",\n  \"count\": 3,\n  \"hasMore\": false,\n  \"complete\": false,\n  \"source\": \"both\",\n  \"note\": \"Zalo only shows messages sent after this account signed in here; older or missed ones may be missing.\",\n  \"messages\": [\n    {\n      \"msgId\": \"1\",\n      \"cliMsgId\": \"c1\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/1.jpg\",\n        \"title\": \"ảnh 1\"\n      },\n      \"timestamp\": 1766400060000,\n      \"isoTime\": \"2025-12-22T10:41:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"2\",\n      \"cliMsgId\": \"c2\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"webchat\",\n      \"content\": \"tin 2\",\n      \"timestamp\": 1766400120000,\n      \"isoTime\": \"2025-12-22T10:42:00.000Z\",\n      \"isSelf\": false\n    },\n    {\n      \"msgId\": \"3\",\n      \"cliMsgId\": \"c3\",\n      \"fromUid\": \"5\",\n      \"groupId\": \"7\",\n      \"msgType\": \"chat.photo\",\n      \"content\": {\n        \"href\": \"https://photo.zdn.vn/3.jpg\",\n        \"title\": \"ảnh 3\"\n      },\n      \"timestamp\": 1766400180000,\n      \"isoTime\": \"2025-12-22T10:43:00.000Z\",\n      \"isSelf\": false\n    }\n  ]\n}\n",
+   ""
+  ]
+ }
+}

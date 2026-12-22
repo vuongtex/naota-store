@@ -12,8 +12,10 @@ Problem. A model on Naota could not see the photos people post in a Zalo group, 
 What the tool does.
 
 1. Reads the recent messages of the chat straight from Zalo with `group history` of the naota-zalo CLI (the same
-   CLI and session as the other Zalo tools, see `server/zalo_cli.py`). A private chat has no such command, and the
-   command can fail, so the MCP buffer is the fallback.
+   CLI and session as the other Zalo tools, see `server/zalo_cli.py`). From naota-zalo 1.13.2 on, that covers a group
+   from the moment Zalo was connected here and says when messages may be missing (`complete`); older releases ask an
+   address Zalo has closed. A private chat has no such command, and the command can fail, so the MCP buffer is the
+   fallback. The answer passes `complete` on, because "no photo found" and "could not see everything" differ.
 2. Saves every chosen photo under `attachments/zalo/<thread>/` in the brain, where every engine can open it and the
    chat can embed it.
 3. Asks ChatGPT on the owner's signed-in plan to look at the saved photos (`server/image_vision.py`), so engines
@@ -51,9 +53,14 @@ HISTORY_WAIT = 60
 # Zalo has been removing the web address behind `group history` (zca-js issues 356, 367, 374), so a 404 may be for good.
 # One retry after a short pause still helps where it is only a blip, and costs little.
 RETRY_PAUSE = 3
+# How far back a read can go, in words for the owner.
+LIMIT_SINCE = ("Naota chỉ đọc được tin nhóm từ lúc Zalo được kết nối ở đây. Tin gửi trước đó, và có khi cả tin gửi lúc "
+               "kết nối bị ngắt, thì không có.")
+LIMIT_SHORT = "Zalo trả về ít tin hơn số cần xem, và không nói còn tin nào nữa không."
+LIMIT_BUFFER = "Lần này Naota chỉ có tin nhận trong khoảng 2 giờ gần nhất, lúc Zalo đang kết nối."
 # Words that mark a history failure as passing. A timeout is not among them: the read already waited HISTORY_WAIT,
 # and a second wait would double it.
-_PASSING_FAILURE_WORDS = ("404", "econnreset", "socket hang up", "network")
+_PASSING_FAILURE_WORDS = ("404", "econnreset", "socket hang up", "network", "took too long")
 
 _SUFFIX_FOR_TYPE = {"image/jpeg": ".jpg", "image/jpg": ".jpg", "image/png": ".png",
                     "image/webp": ".webp", "image/gif": ".gif"}
@@ -351,40 +358,82 @@ def _describe_wish(value: Any) -> Optional[bool]:
 
 # ---- The steps of one call -------------------------------------------------------------------------------------
 
-async def _gather(conn, thread_id, message_id, count, how_many):
-    """Collect photo records. Returns `(records, source, history_ok, history_error, stop)`; `stop` is an ERROR text."""
+def _reads_since_connected(answer: Any, problem: Any) -> bool:
+    """True for naota-zalo 1.13.2 and later, which reads groups through the service Zalo still offers and fills the
+    gaps from messages saved on this machine. Older releases ask an address Zalo has closed."""
+    return (isinstance(answer, dict) and "complete" in answer) or "saved on this machine" in str(problem or "")
+
+
+def _why_no_history(thread_id: str, problem: Any, buffer_note: str) -> str:
+    """The ERROR text when neither Zalo nor this machine has a message to show. It must not read as "no photos"."""
+    said = str(problem or "")
+    opening = f"ERROR: chưa đọc được tin nào của cuộc chat {thread_id}, nên CHƯA BIẾT trong đó có ảnh hay không. "
+    if _reads_since_connected(None, said):
+        if "shows none" in said:
+            cause = (LIMIT_SINCE + " Máy này cũng chưa lưu tin nào của cuộc chat đó. Có thể từ lúc kết nối tới giờ chưa "
+                     "ai nhắn, hoặc thread_id chưa đúng. ")
+        else:
+            cause = ("Lần này Zalo không trả lời, có thể thử lại sau ít phút, nhưng chưa chắc được. Máy này cũng chưa "
+                     "lưu tin nào của cuộc chat đó. " + LIMIT_SINCE + " ")
+    elif "404" in said:
+        cause = ("Zalo đã đóng đường đọc tin cũ của nhóm mà bản Zalo đang cài dùng, nên chạy lại cũng không được. Cập "
+                 "nhật Naota lên bản mới để đọc được tin nhóm từ lúc kết nối. " + LIMIT_BUFFER + " ")
+    elif is_passing_failure(said):
+        cause = "Có thể do mạng, thử lại sau ít phút. " + LIMIT_BUFFER + " "
+    else:
+        cause = LIMIT_BUFFER + " "
+    return (opening + cause + "Cần ảnh ngay thì nhờ gửi lại ảnh vào cuộc chat, hoặc mở ứng dụng Zalo rồi tải ảnh lên "
+            f"khung chat này. Chi tiết: đọc lịch sử nhóm: {said}; bộ đệm MCP: {buffer_note}.")
+
+
+async def _gather(conn, thread_id, message_id, count, how_many) -> dict:
+    """Collect photo records: {records, source, scanned, complete, limit, no_link, history_ok, problem, stop}.
+    `complete` is True only when nothing can be missing from the messages asked for; `stop` is an ERROR text."""
     ok, answer, problem = await read_history(conn, thread_id, count)
     if not ok and is_passing_failure(problem):
         await asyncio.sleep(RETRY_PAUSE)
         ok, answer, problem = await read_history(conn, thread_id, count)
+    messages = _message_list(answer) if ok else []
     records = history_photos(answer) if ok else []
-    source = "zalo"
-    if ok and not (message_id and not choose(records, message_id, how_many)):
-        return records, source, ok, problem, ""
+    photos = [msg for msg in messages if isinstance(msg, dict) and looks_like_photo(msg.get("msgType"))]
+    answer = answer if isinstance(answer, dict) else {}
+    from_file, limit = answer.get("source"), LIMIT_BUFFER
+    if ok:
+        limit = LIMIT_SINCE if _reads_since_connected(answer, "") else LIMIT_SHORT
+        if "did not return" in str(answer.get("note") or ""):
+            limit = "Lần này Zalo không trả lời, Naota chỉ dùng tin đã lưu trên máy này. " + limit
+    got = {"records": records, "source": {"local": "saved", "both": "zalo+saved"}.get(from_file, "zalo"),
+           "scanned": len(messages), "no_link": len(photos) - len(records), "history_ok": ok, "problem": problem,
+           "stop": "", "limit": limit,
+           # Releases before 1.13.2 do not say; fewer messages than asked for then means "cannot tell".
+           "complete": bool(ok and answer.get("complete", len(messages) >= count))}
+    found = choose(records, message_id, how_many)
+    if ok and (found or (got["complete"] and not message_id)):
+        return got
 
     buf_ok, buf_answer, buf_problem = await read_buffer(conn, thread_id, count)
     extra = buffer_photos(buf_answer) if buf_ok else []
     if extra:
         seen = {rec["message_id"] for rec in records}
-        records = _oldest_first(records + [rec for rec in extra if rec["message_id"] not in seen])
-        source = "zalo+mcp" if ok else "mcp"
-        return records, source, ok, problem, ""
-    if ok:
-        return records, source, ok, problem, ""
-    buffer_note = buf_problem or "không có ảnh nào"
-    if is_passing_failure(problem):
-        # Name the cause, rather than a bare "status code 404" the model then guesses about, and promise nothing.
-        return [], source, ok, problem, (
-            f"ERROR: Zalo không trả lịch sử của cuộc chat {thread_id} (đã thử thêm một lần). "
-            + ("Zalo đã gỡ dần đường đọc tin cũ của nhóm, nên chạy lại có thể vẫn không được. Đừng hẹn là lần "
-               "sau sẽ đọc được. " if "404" in str(problem) else
-               "Có thể do mạng, thử lại sau ít phút. ")
-            + "Ảnh vẫn còn trong ứng dụng Zalo. Naota chỉ còn đọc được ảnh gửi trong 2 giờ gần nhất, lúc Zalo đang "
-            f"kết nối; lần này trong đó {buffer_note}. Cần ảnh cũ hơn thì mở Zalo, gửi lại ảnh vào nhóm hoặc tải "
-            f"ảnh lên khung chat. Lỗi Zalo báo về: {problem}.")
-    return [], source, ok, problem, (
-        f"ERROR: không đọc được tin của cuộc chat {thread_id}. Đọc lịch sử nhóm từ Zalo: {problem}. "
-        f"Bộ đệm MCP: {buffer_note}.")
+        got["records"] = _oldest_first(records + [rec for rec in extra if rec["message_id"] not in seen])
+        got["source"] = got["source"] + "+mcp" if ok else "mcp"
+        if not ok:
+            got.update(scanned=len(_message_list(buf_answer)), complete=False)
+            # Whatever the CLI can do, these photos came from the two-hour buffer.
+            got["limit"] = LIMIT_BUFFER
+    elif not ok:
+        got["stop"] = _why_no_history(thread_id, problem, buf_problem or "không có ảnh nào")
+    return got
+
+
+def _missing_note(got: dict) -> str:
+    """What to tell the owner when photos may be missing; empty when the answer covers everything asked for."""
+    parts = []
+    if not got["complete"]:
+        parts.append("CÓ THỂ THIẾU ẢNH, hãy nói rõ điều này với người dùng, đừng nói là đã xem hết. " + got["limit"])
+    if got["no_link"]:
+        parts.append(f"Có {got['no_link']} tin ảnh Naota biết là có nhưng không còn đường dẫn để tải.")
+    return " ".join(parts)
 
 
 def _labels(batch: list) -> list:
@@ -435,16 +484,19 @@ async def _read_images(args, ctx):
     how_many = _bounded(args.get("max_images"), PHOTOS_DEFAULT, 1, PHOTOS_MAX)
     question = str(args.get("question") or "").strip()
 
-    records, source, history_ok, history_problem, stop = await _gather(conn, thread_id, message_id, count, how_many)
-    if stop:
-        return stop
-    picked = choose(records, message_id, how_many)
+    got = await _gather(conn, thread_id, message_id, count, how_many)
+    if got["stop"]:
+        return got["stop"]
+    history_ok, history_problem, scanned = got["history_ok"], got["problem"], got["scanned"]
+    missing = _missing_note(got)
+    picked = choose(got["records"], message_id, how_many)
     if not picked:
         if message_id:
-            return (f"ERROR: trong {count} tin gần nhất không có tin ảnh {message_id}. Thử tăng count (tối đa "
-                    f"{SCAN_MAX}) hoặc xem lại message_id.")
-        return json.dumps({"ok": True, "thread_id": thread_id, "account": conn["label"], "scanned": count,
-                           "images": [], "note": f"Trong {count} tin gần nhất của cuộc chat này không có ảnh nào."},
+            return (f"ERROR: trong {scanned} tin Naota đọc được không có tin ảnh {message_id}. Thử tăng count (tối đa "
+                    f"{SCAN_MAX}) hoặc xem lại message_id. {missing}").strip()
+        return json.dumps({"ok": True, "thread_id": thread_id, "account": conn["label"], "source": got["source"],
+                           "scanned": scanned, "complete": got["complete"], "images": [],
+                           "note": f"Trong {scanned} tin gần nhất Naota đọc được không có ảnh nào tải được. {missing}".strip()},
                           ensure_ascii=False)
 
     names = known_names(conn, thread_id)
@@ -465,8 +517,10 @@ async def _read_images(args, ctx):
                        "time": when, "caption": rec["caption"], "path": rel,
                        "embed": f"![Ảnh Zalo {when}]({rel})"})
 
-    result = {"ok": bool(images), "thread_id": thread_id, "account": conn["label"], "source": source,
-              "scanned": count, "images": images}
+    result = {"ok": bool(images), "thread_id": thread_id, "account": conn["label"], "source": got["source"],
+              "scanned": scanned, "complete": got["complete"], "images": images}
+    if missing:
+        result["missing"] = missing
     if not history_ok and is_passing_failure(history_problem):
         # Zalo refused the history for now and the photos came from the two-hour buffer alone, so older ones may be
         # missing; a loop should know. A private chat has no history at all, so nothing is said for it.
@@ -510,8 +564,9 @@ def register(ctx):
     ctx.register_tool(
         name=TOOL_NAME,
         description=(
-            "ĐỌC ẢNH mà người khác gửi trong một NHÓM Zalo (chat riêng cũng được, nhưng chỉ có ảnh trong 2 giờ gần "
-            "nhất). Ảnh được tải vào brain (attachments/zalo/), tool trả đường dẫn, người gửi, giờ gửi, chú thích, và "
+            "ĐỌC ẢNH mà người khác gửi trong một NHÓM Zalo, tính từ lúc Zalo được kết nối ở đây (chat riêng cũng được, "
+            "nhưng chỉ có ảnh trong 2 giờ gần nhất). Kết quả có complete=false là có thể thiếu ảnh: phải nói phần "
+            "'missing' cho người dùng, không được nói đã xem hết. Ảnh được tải vào brain (attachments/zalo/), tool trả đường dẫn, người gửi, giờ gửi, chú thích, và "
             "lời tả nội dung do ChatGPT nhìn ảnh thật (chép đúng chữ và số trong ảnh). Dùng tool này thay cho "
             "zalo_view_media: tool kia chỉ mở ảnh trên máy chủ, bạn không thấy gì. Tham số: thread_id (id nhóm, từ "
             "zalo_search_threads), message_id (không bắt buộc, một tin ảnh cụ thể), count (quét bao nhiêu tin gần "
