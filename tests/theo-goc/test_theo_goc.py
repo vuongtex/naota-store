@@ -121,6 +121,25 @@ class SkillPacks(Sandbox):
     def use_entries(self, *entries):
         self.save_config(lay=list(entries))
 
+    def test_store_adds_a_missing_licence_file(self):
+        put(self.store / "theo-goc" / "kem" / "OFL.txt", "OFL terms\n")
+        item = {"nguon": "OFL.txt", "dich": "letters/fonts/A-OFL.txt"}
+        self.save_config(kem_tep=[item])
+        self.sync()
+        target = self.pack("skills", "letters", "fonts", "A-OFL.txt")
+        self.assertEqual(target.read_text(encoding="utf-8"), "OFL terms\n")
+        self.assertIn("skills/letters/fonts/A-OFL.txt", self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+        self.assertFalse(self.sync()["changed"], "a second run sees nothing new")
+        put(self.up / "skills" / "letters" / "fonts" / "A-OFL.txt", "the author's own\n")
+        self.push("author adds it")
+        self.sync()
+        self.assertEqual(target.read_text(encoding="utf-8"), "the author's own\n")
+        for bad in ({"nguon": "khong-co.txt", "dich": "letters/a.txt"}, {"nguon": "OFL.txt", "dich": "letters"},
+                    {"nguon": "../x.txt", "dich": "letters/a.txt"}, {"nguon": "OFL.txt", "dich": "ghost/a.txt"}):
+            self.save_config(kem_tep=[bad])
+            with self.assertRaises(self.tool.SyncError):
+                self.sync()
+
     def test_first_sync_and_contract(self):
         r = self.sync()
         self.assertTrue(r["changed"] and r["written"])

@@ -47,6 +47,10 @@ Top level:
                        first ones found are copied to docs/LICENSE-goc<suffix>
   giay_phep_ghi_chu    list of lines written to docs/GIAY-PHEP.md, for repos that state a licence
                        without shipping a licence file
+  kem_tep              [{nguon, dich}]: a file the store adds to a skill because the author's repo
+                       lacks it (the licence text of a bundled font). `nguon` sits under
+                       theo-goc/kem/, `dich` is <skill>/<path>. Never overwrites: once the
+                       author ships the file, theirs wins
   hien_thi             the Store card: name{vi,en}, description{vi,en}, author, category,
                        category_label{vi,en}, license, optional icon and compat
   them_truoc_slug      prefix put in front of every agent slug, so it cannot clash with an agent
@@ -269,6 +273,11 @@ def load_config(pid: str) -> dict:
             raise SyncError(f"{pid}: `{key}` phải là danh sách chuỗi")
     if any(not _rel_ok(x, True) for x in cfg.get("tep_giay_phep") or []):
         raise SyncError(f"{pid}: `tep_giay_phep` có đường dẫn không hợp lệ")
+    for x in cfg.get("kem_tep") or []:
+        if not (isinstance(x, dict) and _rel_ok(x.get("nguon"), True) and _rel_ok(x.get("dich"), True)
+                and "/" in x["dich"] and (CONFIG_DIR / "kem" / x["nguon"]).is_file()):
+            raise SyncError(f"{pid}: `kem_tep` cần tệp có thật trong theo-goc/kem/ và chỗ đặt "
+                            f"<skill>/<đường dẫn>: {x!r}")
     card = cfg.get("hien_thi") or {}
     for key in CARD_KEYS:
         if not card.get(key):
@@ -643,6 +652,11 @@ def source_page(cfg: dict, sources: dict, info: dict = None) -> str:
         out += ["", "Vài tệp dùng chung của repo được chép thêm vào skill, đặt đúng chỗ bộ cài của",
                 "tác giả đặt chúng:", "", "| Nằm trong gói | Lấy từ repo |", "|---|---|"]
         out += [f"| `skills/{x['dich']}` | `{x['nguon']}` |" for x in extras]
+    added = cfg.get("kem_tep") or []
+    if added:
+        out += ["", "Repo của tác giả thiếu vài tệp giấy phép đi kèm. Kho lấy đúng bản chính thức và",
+                "thêm vào gói:", ""]
+        out += [f"- `skills/{x['dich']}`" for x in added]
     swaps = [s for e in cfg["lay"] for s in e.get("viet_lai") or []]
     if swaps:
         out += ["", "Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ",
@@ -687,6 +701,17 @@ def _write_docs(cfg: dict, repo, out: Path, sources: dict, info: dict) -> None:
 
 # ---------------------------------------------------------------------------- build
 
+def _add_store_files(cfg: dict, folder: Path) -> None:
+    """Place the `kem_tep` files into the skills of `folder`; a file already there stays."""
+    for x in cfg.get("kem_tep") or []:
+        target = folder / "skills" / x["dich"]
+        if not (folder / "skills" / x["dich"].split("/")[0]).is_dir():
+            raise SyncError(f"`kem_tep` trỏ vào skill không có trong gói: {x['dich']!r}")
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(CONFIG_DIR / "kem" / x["nguon"], target)
+
+
 def build_pack(cfg: dict, repo: Path, out: Path, info: dict = None, translations: dict = None) -> list:
     """Lay the new pack content out in `out`, shaped as it will sit in the pack. Returns item
     names in copy order. `info` (if given) receives {name: details}: `den` for every item, plus
@@ -723,6 +748,7 @@ def build_pack(cfg: dict, repo: Path, out: Path, info: dict = None, translations
             _apply_swap(pair, [out / "skills" / n for n in own])
     if not names:
         raise SyncError("thư mục đã khai ở repo gốc không có mục nào")
+    _add_store_files(cfg, out)
     _write_docs(cfg, repo, out, sources, info)
     files = [p for p in out.rglob("*") if p.is_file()]
     if len(files) > MAX_FILES:
@@ -1148,6 +1174,7 @@ def reapply_pack(pid: str, mirror_index: bool = False) -> dict:
         if name not in sources:
             sources[name] = _guess_skill_source(cfg, name)
     ordered = {n: sources[n] for n in names}
+    _add_store_files(cfg, folder)
     _write_docs(cfg, None, folder, ordered, info)
     _put(folder / "naota-pack.yaml", bundle_manifest(pid, cfg, version, names, info))
     summary = {"id": pid, "skipped": False, "version": version, "agents": len(provides.get("agents", [])),
