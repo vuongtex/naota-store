@@ -8,7 +8,7 @@ Pull everything in one parallel batch. A forecast that touches five systems seri
 
 ## Ledger sources — whichever is connected
 
-Ledgers are peers (`../../../shared/connector-neutrality.md`). Whichever is connected supplies the ledger legs.
+Ledgers are peers (`../../smb-router/shared/connector-neutrality.md`). Whichever is connected supplies the ledger legs.
 
 | Source | What it supplies |
 |---|---|

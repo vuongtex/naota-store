@@ -6,7 +6,7 @@ More invoices in scope. Same tone-matching, same approval gates.
 
 ## AR sources
 
-Ledgers are peers (`../../../shared/connector-neutrality.md`): whichever is connected is the AR source. If two are connected, ask which holds the invoices and name it.
+Ledgers are peers (`../../smb-router/shared/connector-neutrality.md`): whichever is connected is the AR source. If two are connected, ask which holds the invoices and name it.
 
 | Source | Notes |
 |---|---|
@@ -59,7 +59,7 @@ Queuing into the owner's actual mail client is a meaningful improvement over han
 
 ## Voice
 
-Reminders go out under the owner's name. Read [the shared voice profile](../../../shared/voice-profile.md) before drafting.
+Reminders go out under the owner's name. Read [the shared voice profile](../../smb-router/shared/voice-profile.md) before drafting.
 
 Two separate things are at work and both matter:
 

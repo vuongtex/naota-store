@@ -3,7 +3,7 @@
 Every response is drafted for approval and posted only after the owner reads
 it. A public response cannot be taken back.
 
-Read `../../../shared/voice-profile.md` before drafting. These go out under the
+Read `../../smb-router/shared/voice-profile.md` before drafting. These go out under the
 owner's name, in public, permanently. A guessed voice is worse here than
 anywhere else in the plugin.
 

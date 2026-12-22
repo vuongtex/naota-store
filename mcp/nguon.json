@@ -53,8 +53,8 @@
       "ghi_chu": "MCP do kho tự viết, thay cho bản dựng từ mã của người khác. Chỉ đọc dữ liệu shop trên Nhanh.vn.",
       "thu_muc": "mcp-nguon/nhanh-mcp",
       "giay_phep": "Proprietary",
-      "phien_ban": "2.0.1",
-      "sha256": "1bdb85bfa445c39ccf471fca715a29dc3b4edaaad3d4e09779e3f351ff952de7",
+      "phien_ban": "2.0.2",
+      "sha256": "261b0fefbd6a438fca034dacfd49fa72cff67827459256e592f18378b89e9228",
       "lenh": [
         "nhanh-mcp"
       ],
@@ -62,6 +62,10 @@
         {
           "phien_ban": "2.0.0",
           "sha256": "e151855b298332aecab54052a3080d4902823ed073e443b123c83976a2c5050d"
+        },
+        {
+          "phien_ban": "2.0.1",
+          "sha256": "1bdb85bfa445c39ccf471fca715a29dc3b4edaaad3d4e09779e3f351ff952de7"
         }
       ]
     },

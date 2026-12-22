@@ -1,7 +1,7 @@
 # Connector Query Guide
 
 How to pull the right data from each connector for each mode. Ledgers are peers
-(`../../../shared/connector-neutrality.md`): use whichever is connected. Both modes are
+(`../../smb-router/shared/connector-neutrality.md`): use whichever is connected. Both modes are
 US federal tax; the country check in the skill's Step 0 runs before any of this.
 
 ---

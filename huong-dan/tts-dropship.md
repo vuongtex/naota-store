@@ -71,11 +71,11 @@ Trên trang Kết nối có 3 mức. Chọn theo việc bạn muốn giao:
 
 | Mức | Naota được làm gì |
 |---|---|
-| Chỉ đọc (mặc định) | Tìm hàng, xem giỏ, khách, đơn và tiền về |
-| Ghi nháp | Như trên, thêm: sửa giỏ hàng, tạo khách mới |
-| Toàn quyền | Như trên, thêm: **tạo đơn thật**, huỷ đơn, đánh giá đơn |
+| Chỉ xem (mặc định) | Tìm hàng, xem giỏ, khách, đơn và tiền về |
+| Viết nháp | Như trên, thêm: sửa giỏ hàng, tạo khách mới |
+| Được làm hết | Như trên, thêm: **tạo đơn thật**, huỷ đơn, đánh giá đơn |
 
-Muốn Naota lên đơn giúp thì chọn **Toàn quyền**. Kể cả ở mức này, đơn nào Naota cũng đọc bản
+Muốn Naota lên đơn giúp thì bấm **Sửa quyền** ở TTS Dropship rồi chọn **Được làm hết**. Kể cả ở mức này, đơn nào Naota cũng đọc bản
 xem trước cho bạn nghe, và chỉ tạo khi bạn gật đầu.
 
 ---

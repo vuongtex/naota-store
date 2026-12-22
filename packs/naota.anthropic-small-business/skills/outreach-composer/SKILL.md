@@ -22,11 +22,11 @@ The single most repeated condition owners set is some version of "without soundi
 
 ## Step 1 — Learn the voice before writing anything
 
-Read [the shared voice profile](../../shared/voice-profile.md) first. If a profile already exists there, use it and skip to Step 2 — rebuilding it every time wastes the owner's patience and produces drift.
+Read [the shared voice profile](../smb-router/shared/voice-profile.md) first. If a profile already exists there, use it and skip to Step 2 — rebuilding it every time wastes the owner's patience and produces drift.
 
 If there is no profile, build one from evidence:
 
-- **Gmail or Microsoft 365** — pull 15 to 30 of the owner's own sent messages to customers and prospects. This is the best source by a wide margin. Confirm the mailbox is the owner's first (`../../shared/tenant-scope.md`); another tenant's sent mail would teach the wrong voice.
+- **Gmail or Microsoft 365** — pull 15 to 30 of the owner's own sent messages to customers and prospects. This is the best source by a wide margin. Confirm the mailbox is the owner's first (`../smb-router/shared/tenant-scope.md`); another tenant's sent mail would teach the wrong voice.
 - **HubSpot** — logged emails and notes
 - **Their website and any published writing** — weaker, but real
 - **Pasted examples** — ask for three emails they were happy with
@@ -82,7 +82,7 @@ Show the full sequence before anything queues. Follow `reference/output_template
 
 Present message one in full, then the rest of the sequence with subject lines and the angle each takes. Owners want to read the first one closely and skim the shape of the rest.
 
-**Deliver per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+**Deliver per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** an HTML page in the house style — one card per prospect or sequence, each message as a copy block so any single message can be copied and sent by hand.
 - **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
@@ -132,7 +132,7 @@ The sequence is approved, queued or drafted, and every touch is logged. The natu
 
 ## Reference files
 
-- [`../../shared/voice-profile.md`](../../shared/voice-profile.md) — the owner's voice, shared by every skill that writes in their name
+- [`../smb-router/shared/voice-profile.md`](../smb-router/shared/voice-profile.md) — the owner's voice, shared by every skill that writes in their name
 - `reference/sequence_patterns.md` — structure and cadence by scenario
 - `reference/slop_test.md` — the checklist that catches machine-written copy
 - `reference/output_template.md` — how sequences are presented for approval

@@ -2,11 +2,16 @@
   "id": "hostinger",
   "transport": "stdio",
   "command": "npx",
-  "args": ["-y", "hostinger-api-mcp@latest"],
+  "args": ["-y", "hostinger-api-mcp@7.3.0"],
+  "ngoai_le_ban_chinh_thuc": "Token Hostinger mở được tên miền, hosting và hoá đơn, nên kho chỉ chạy đúng bản đã thử (7.3.0, ra ngày 07/12/2026) thay vì tự nhận bản mới. Có bản mới thì kho thử rồi mới nâng số ở đây.",
   "lenh_cu": [
     {
       "command": "npx",
       "args": ["-y", "hostinger-api-mcp"]
+    },
+    {
+      "command": "npx",
+      "args": ["-y", "hostinger-api-mcp@latest"]
     }
   ],
   "requires": {

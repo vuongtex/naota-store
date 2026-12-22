@@ -47,7 +47,7 @@ company at all.
 When every lead in a portal has no company
 association, company fit scores 5 across the board and the dimension
 contributes nothing. With a lead-data connector connected — Apollo or Clay,
-peers per `../../../shared/connector-neutrality.md` — fill the gap from the
+peers per `../../smb-router/shared/connector-neutrality.md` — fill the gap from the
 lead's email domain instead of scoring it flat:
 
 1. Collect the leads with no associated company and a business email domain

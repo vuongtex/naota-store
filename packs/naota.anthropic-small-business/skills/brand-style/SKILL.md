@@ -49,7 +49,7 @@ answer and means the clean house default.
 ## Step 3 — Preview before saving
 
 Render a small sample page as an HTML artifact in the house style
-(`../../shared/artifact-style.md`) with the candidate brand applied — a
+(`../smb-router/shared/artifact-style.md`) with the candidate brand applied — a
 title, one stat tile, a short table, a status pill — so the owner sees the
 look on real components, not a color swatch. Ask one question: "Match?"
 

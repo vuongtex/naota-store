@@ -90,7 +90,7 @@ Writing rules:
 
 ## Step 6 — Deliver the pulse page
 
-Alongside the chat pulse — additive, never a replacement — deliver the full pulse per the owner's stored output preference — never default to a markdown file. Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Alongside the chat pulse — additive, never a replacement — deliver the full pulse per the owner's stored output preference — never default to a markdown file. Check the `## Business context` block's `Output preference` (shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the pulse as an HTML page in the house style. Each of the five views gets a panel; revenue trend, cost per lead, and win rate are stat tiles with their comparison as the context line; campaign return and product performance are tables with tabular-nums spend and revenue columns; each view's status becomes a status pill (good, warn, critical, or n/a in plain text); the three actions close the page in their own panel, ranked.
 - **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
@@ -128,7 +128,7 @@ Give them the slice they asked for. Don't force the full pulse on a narrow quest
 - **Do not double-count across sources.** A Shopify order settled in Stripe is one sale. Pick one revenue source and name it.
 - **Do not double-count inside one source.** The sales-by-customer summary returns both a parent summary row and a separate total row for the same customer. Filter rows marked as totals before you rank customers or compute concentration, or the same customer lands in the list twice and the concentration figure comes out too high.
 - **Do not manufacture urgency.** If growth is steady, the pulse should read as steady.
-- **Do not read expenses or margin from the QuickBooks P&L summary.** Total the rows (`../../shared/quickbooks-report-traps.md`, Trap 2).
+- **Do not read expenses or margin from the QuickBooks P&L summary.** Total the rows (`../smb-router/shared/quickbooks-report-traps.md`, Trap 2).
 
 ## Reference files
 

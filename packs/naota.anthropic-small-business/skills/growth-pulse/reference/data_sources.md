@@ -74,7 +74,7 @@ email data." Name the fix, then continue the pulse without the email views. Befo
 writing that line, check the error did not come from the plugin's own registration
 (`small-business:intuit-mailchimp`, the manifest key) while the owner's Mailchimp entry is live — if the owner's
 entry works, use it and say nothing about reconnecting
-(`../../../shared/connector-neutrality.md`, "One connector, two registrations").
+(`../../smb-router/shared/connector-neutrality.md`, "One connector, two registrations").
 
 ---
 

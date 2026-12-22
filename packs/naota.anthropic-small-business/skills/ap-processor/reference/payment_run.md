@@ -58,7 +58,7 @@ Group by how each vendor gets paid: ACH, check, card, or vendor portal. The owne
 When the owner wants to pay part of a bill:
 
 - Record the amount being paid and the amount held
-- Draft the note to the vendor explaining the short pay, with the invoice number and the specific line — read the shared voice profile at `../../../shared/voice-profile.md` before writing it
+- Draft the note to the vendor explaining the short pay, with the invoice number and the specific line — read the shared voice profile at `../../smb-router/shared/voice-profile.md` before writing it
 - Hold the note for approval
 - Keep the disputed balance visible in aging so it does not quietly age into a collections call
 

@@ -88,7 +88,7 @@ A repeat customer for routine work can take one page. Do not make a customer who
 
 ## Tone
 
-Match [the shared voice profile](../../../shared/voice-profile.md). A proposal that reads nothing like the owner's emails is jarring, and the customer has usually already exchanged mail with them.
+Match [the shared voice profile](../../smb-router/shared/voice-profile.md). A proposal that reads nothing like the owner's emails is jarring, and the customer has usually already exchanged mail with them.
 
 **If that file has no profile yet**, follow its "When there is no sample" instruction — ask for three emails the owner was happy with. If they decline, write plain and neutral and say the proposal is un-voiced. Never invent a personality.
 

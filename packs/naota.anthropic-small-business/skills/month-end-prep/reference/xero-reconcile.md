@@ -149,7 +149,7 @@ and use them for:
 - The 0.50 / 0.01 / 25 thresholds, which are in the base currency
 - Whether Step 9 offers `/tax-prep` at all (US only)
 
-The rule is `../../../shared/currency-and-locale.md`.
+The rule is `../../smb-router/shared/currency-and-locale.md`.
 
 ---
 
@@ -157,7 +157,7 @@ The rule is `../../../shared/currency-and-locale.md`.
 
 Take this path only when no Xero entry works. An unauthorized `small-business:xero`
 beside the owner's own live Xero is connected — call the owner's entry instead
-(`../../../shared/connector-neutrality.md`, "One connector, two registrations").
+(`../../smb-router/shared/connector-neutrality.md`, "One connector, two registrations").
 
 Ask for **two exports** from Xero: the **Profit and Loss** report for the
 month, and the **Account Transactions** report with all accounts selected for

@@ -42,7 +42,7 @@ Key staff with actual credentials, degrees, licenses, and years of experience. B
 
 Past applications and proposals, won and lost, are the single most valuable input to every future draft.
 
-**Gather them** from Drive, M365, or uploads — from a store confirmed as the organization's, searched by its name, per `../../../shared/tenant-scope.md`. Index each one with: funder or agency, opportunity title and number, date, amount requested, outcome, and the score or debrief if there was one.
+**Gather them** from Drive, M365, or uploads — from a store confirmed as the organization's, searched by its name, per `../../smb-router/shared/tenant-scope.md`. Index each one with: funder or agency, opportunity title and number, date, amount requested, outcome, and the score or debrief if there was one.
 
 **Extract the reusable pieces:**
 

@@ -34,7 +34,7 @@ flags specific risks by name.
 
 Check which connectors are live. Pull from every one that is, in one batch:
 
-1. The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected — for AR aging, AP, fixed costs, and the cash balance. Ledgers are peers (`../../shared/connector-neutrality.md`); if two are connected, ask which is the source of record and take totals from that one only
+1. The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected — for AR aging, AP, fixed costs, and the cash balance. Ledgers are peers (`../smb-router/shared/connector-neutrality.md`); if two are connected, ask which is the source of record and take totals from that one only
 2. PayPal — transaction history and settlement timing
 3. Square — sales and payout history
 4. Stripe — charge and payout history
@@ -139,7 +139,7 @@ as raw monospace text. Shape:
 - Opening balance: AUD X,XXX as of <date> (or: none on file — net change only)
 
 Then the forecast as a markdown table, amounts carrying the business's currency
-code (`../../shared/currency-and-locale.md`), never a bare symbol:
+code (`../smb-router/shared/currency-and-locale.md`), never a bare symbol:
 
 | Window | Expected | Low | High |
 |---|---|---|---|
@@ -170,7 +170,7 @@ Save as `cash-flow-snapshot-[YYYY-MM-DD].xlsx`.
 **The forecast page** (always, alongside the chat summary — never instead of
 it), delivered per the owner's stored output preference — never default to a
 markdown file. Check the `## Business context` block's `Output preference`
-(shared style guide rule, `../../shared/artifact-style.md`):
+(shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the full forecast as an HTML page
   in the house style. The 30/60/90-day nets are stat tiles with the confidence
@@ -236,7 +236,7 @@ and it's the same forecast you just got.
 
 Scheduling is a property of this skill. There is no separate command for it.
 
-**QuickBooks summary fields lie.** Read `../../shared/quickbooks-report-traps.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**QuickBooks summary fields lie.** Read `../smb-router/shared/quickbooks-report-traps.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
 
 ## Reference files
 

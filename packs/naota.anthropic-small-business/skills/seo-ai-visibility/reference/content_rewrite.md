@@ -2,7 +2,7 @@
 
 How to write pages that read well to a customer and quote accurately when a machine reads them. These are the same thing more often than the SEO industry admits.
 
-Read [the shared voice profile](../../../shared/voice-profile.md) before writing anything in the owner's name. A page that sounds like a marketing agency wrote it is the exact thing the owner is trying to avoid.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md) before writing anything in the owner's name. A page that sounds like a marketing agency wrote it is the exact thing the owner is trying to avoid.
 
 ---
 

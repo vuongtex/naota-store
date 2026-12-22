@@ -65,7 +65,7 @@ Rank by what's at stake — value first, then how long it's been silent. An owne
 
 Ground each draft in what actually happened last: the last exchange, what was promised, what was left open. "Following up on our conversation" is the generic version and it converts poorly. "You were going to check with Priya on the changeover timing — any word?" is a real message.
 
-Read [the shared voice profile](../../../shared/voice-profile.md) so drafts sound like the owner. Every one waits for approval.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md) so drafts sound like the owner. Every one waits for approval.
 
 ---
 

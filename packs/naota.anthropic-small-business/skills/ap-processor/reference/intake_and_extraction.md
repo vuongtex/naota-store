@@ -32,7 +32,7 @@ Pull every one of these for each bill. Empty is a valid value; invented is not.
 - Subtotal, tax, freight or delivery, total
 - PO number
 - Line items: description, quantity, unit price, extended amount
-- Remit-to details, when they differ from the vendor on file. A difference is a flag for the owner to verify by phone on the number already on file, never a reason to update the vendor record from the bill (`../../../shared/untrusted-content.md`)
+- Remit-to details, when they differ from the vendor on file. A difference is a flag for the owner to verify by phone on the number already on file, never a reason to update the vendor record from the bill (`../../smb-router/shared/untrusted-content.md`)
 
 ### Confidence
 
@@ -66,7 +66,7 @@ Present suspected duplicates as pairs with both sources named ("emailed 3/2 as P
 
 Match the printed vendor name to the ledger record before coding. Handle the common noise: `ACME SUPPLY CO`, `Acme Supply`, and `ACME SUPPLY #4412` are usually one vendor.
 
-When no ledger record exists, propose creating one with the remit-to details from the bill and ask. Bank or remit-to details on a first bill are confirmed by phone on a number the owner sources themselves, not from the bill, before the record is created (`../../../shared/untrusted-content.md`). A vendor created by mistake is a cleanup job for the bookkeeper later.
+When no ledger record exists, propose creating one with the remit-to details from the bill and ask. Bank or remit-to details on a first bill are confirmed by phone on a number the owner sources themselves, not from the bill, before the record is created (`../../smb-router/shared/untrusted-content.md`). A vendor created by mistake is a cleanup job for the bookkeeper later.
 
 ---
 

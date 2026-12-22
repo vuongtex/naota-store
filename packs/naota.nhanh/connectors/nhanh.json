@@ -13,12 +13,13 @@
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.1.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.2.tgz",
     "nhanh-mcp"
   ],
   "lenh_cu": [
     {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp"]},
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz", "nhanh-mcp"]}
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz", "nhanh-mcp"]},
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.1.tgz", "nhanh-mcp"]}
   ],
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/nhanh-mcp), vì chưa có MCP Nhanh.vn nào có giấy phép rõ ràng để phân phối, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
@@ -57,7 +58,7 @@
     ],
     "steps": [
       {
-        "text": "Vào open.nhanh.vn, tạo app mới và ghi lại App ID cùng Secret Key.",
+        "text": "Vào open.nhanh.vn, tạo app mới. Ở ô Redirect URL, ghi một địa chỉ https của chính bạn, ví dụ trang web của shop. Ghi lại App ID cùng Secret Key.",
         "link_label": "Vào open.nhanh.vn",
         "link": "https://open.nhanh.vn"
       },
@@ -65,16 +66,16 @@
         "text": "Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API."
       },
       {
-        "text": "Dùng App ID và Secret Key đổi lấy Access Token theo hướng dẫn của Nhanh.vn. Hoặc dùng trang resproxy.io/nhanh của một bên thứ ba; trang này trả về một địa chỉ có sẵn token, appId và businessId.",
-        "link_label": "Trang đổi token của bên thứ ba",
-        "link": "https://resproxy.io/nhanh/huong-dan"
+        "text": "Mở trang cấp quyền của chính Nhanh.vn, đăng nhập, chọn quyền xem rồi đồng ý. Nhanh.vn đưa bạn về địa chỉ đã khai ở app, kèm mã accessCode dùng trong 10 phút. Đổi mã đó cùng Secret Key lấy Access Token theo tài liệu của Nhanh.vn. Chưa quen thì nhờ người kỹ thuật của shop làm bước này.",
+        "link_label": "Tài liệu Nhanh.vn: lấy accessToken",
+        "link": "https://developers.nhanh.group/app/access-token/"
       },
       {
         "text": "Dán Access Token, App ID và Business ID vào ba ô bên dưới, rồi bấm Kết nối."
       }
     ],
     "guide_url": "https://open.nhanh.vn",
-    "guide": "Nhanh.vn cấp Access Token sau một bước đăng nhập. Chỉ làm một lần, token dùng được 1 năm:\n1. Vào open.nhanh.vn, tạo app mới, ghi lại App ID và Secret Key.\n2. Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API.\n3. Dùng App ID và Secret Key để đổi lấy Access Token theo hướng dẫn của Nhanh.vn. Kết quả trả về có cả Access Token và Business ID.\n4. Dán Access Token, App ID và Business ID vào ba ô bên dưới.\n\nCó cách nhanh hơn cho bước 3: trang resproxy.io/nhanh (của một bên thứ ba, không phải Naota) đổi token giúp bạn và trả về một địa chỉ dạng ...?token=...&appId=...&businessId=... Ba giá trị trong địa chỉ đó là ba ô bên dưới. Chú ý: đi đường này nghĩa là bạn đưa Secret Key cho trang của bên thứ ba.\n\nMCP này chỉ đọc: không tạo, không sửa, không xoá gì trên Nhanh.vn."
+    "guide": "Nhanh.vn cấp Access Token sau một bước đăng nhập. Token dùng được 1 năm, hết hạn thì làm lại:\n1. Vào open.nhanh.vn, tạo app mới. Ở ô Redirect URL, ghi một địa chỉ https của chính bạn, ví dụ trang web của shop. Ghi lại App ID và Secret Key.\n2. Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API.\n3. Mở địa chỉ này, thay ba chỗ viết hoa: https://nhanh.vn/oauth?appId=APP_ID&service=pos&verifyCode=MA_TU_DAT&returnLink=REDIRECT_URL. MA_TU_DAT là 12 tới 64 chữ và số do bạn tự nghĩ ra. Đăng nhập, chỉ chọn các quyền XEM, rồi đồng ý.\n4. Trình duyệt mở lại trang của bạn, trên thanh địa chỉ có accessCode. Mã này chỉ dùng trong 10 phút. Đổi nó cùng Secret Key lấy Access Token đúng như tài liệu của Nhanh.vn (https://developers.nhanh.group/app/access-token/). Kết quả có cả accessToken và businessId. Chưa quen thì nhờ người kỹ thuật của shop làm bước này.\n5. Dán Access Token, App ID và Business ID vào ba ô bên dưới.\n\nGiữ Secret Key và Access Token như mật khẩu. Đừng dán chúng vào trang web đổi token của người khác, cũng đừng gửi trong chat: ai có token là xem được đơn và khách của shop. Trước đây bạn từng lấy token qua một trang như vậy thì nên tạo token mới; token cũ sẽ hết dùng sau 15 phút.\n\nMCP này chỉ đọc: không tạo, không sửa, không xoá gì trên Nhanh.vn."
   },
   "validate": {
     "args": {},

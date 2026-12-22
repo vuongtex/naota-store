@@ -6,7 +6,7 @@ More systems reconciled. Same close sequence, same packet.
 
 ## Ledger — whichever is connected
 
-Ledgers are peers (`../../../shared/connector-neutrality.md`). Whichever is connected runs the close.
+Ledgers are peers (`../../smb-router/shared/connector-neutrality.md`). Whichever is connected runs the close.
 
 | Source | What it supplies |
 |---|---|

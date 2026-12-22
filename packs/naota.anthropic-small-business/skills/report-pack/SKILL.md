@@ -39,7 +39,7 @@ Ray Okonkwo at Okonkwo Mechanical gets his Monday pack — revenue by crew versu
 
 Never send two separate deliverables. A pack and a pulse arriving apart is two things to read; together it is one briefing.
 
-Render that briefing as one HTML artifact using the house artifact style (`../../shared/artifact-style.md`) — additive to the chat summary and workbook, never a replacement. The pack's headline metrics are stat tiles with their comparisons as context lines; the grouped report rows are a table with tabular-nums; the pulse context sits in its own panel below, its watch-list items carrying status pills (warn or critical); down sources named in one quiet footer line.
+Render that briefing as one HTML artifact using the house artifact style (`../smb-router/shared/artifact-style.md`) — additive to the chat summary and workbook, never a replacement. The pack's headline metrics are stat tiles with their comparisons as context lines; the grouped report rows are a table with tabular-nums; the pulse context sits in its own panel below, its watch-list items carrying status pills (warn or critical); down sources named in one quiet footer line.
 
 ## Step 4 — Set the cadence, once
 

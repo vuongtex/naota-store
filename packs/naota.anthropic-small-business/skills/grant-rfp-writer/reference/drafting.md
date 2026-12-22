@@ -106,7 +106,7 @@ Three properties of a good gap marker: it names who can answer, it says exactly 
 
 ## Cover letters and funder correspondence
 
-Cover letters, question submissions, and any correspondence with a program officer read [the shared voice profile](../../../shared/voice-profile.md) so they sound like the organization rather than a proposal shop.
+Cover letters, question submissions, and any correspondence with a program officer read [the shared voice profile](../../smb-router/shared/voice-profile.md) so they sound like the organization rather than a proposal shop.
 
 A program officer relationship is a real asset for a nonprofit, and correspondence that reads as boilerplate wastes it.
 

@@ -48,8 +48,8 @@ BYTE_CAP = image_gen.MAX_REF_BYTES      # the size ChatGPT accepts, so any saved
 FETCH_TIMEOUT = 60
 REDIRECT_LIMIT = 3
 HISTORY_WAIT = 60
-# Issue 1221: now and then Zalo answers `group history` with a 404 for one group while another works in the same run,
-# and the photos are still there. One retry after a short pause costs little; a 30 minute loop covers the rest.
+# Zalo has been removing the web address behind `group history` (zca-js issues 356, 367, 374), so a 404 may be for good.
+# One retry after a short pause still helps where it is only a blip, and costs little.
 RETRY_PAUSE = 3
 # Words that mark a history failure as passing. A timeout is not among them: the read already waited HISTORY_WAIT,
 # and a second wait would double it.
@@ -373,12 +373,15 @@ async def _gather(conn, thread_id, message_id, count, how_many):
         return records, source, ok, problem, ""
     buffer_note = buf_problem or "không có ảnh nào"
     if is_passing_failure(problem):
-        # Issue 1221: name the cause, rather than a bare "status code 404" the model then guesses about.
+        # Name the cause, rather than a bare "status code 404" the model then guesses about, and promise nothing.
         return [], source, ok, problem, (
-            f"ERROR: lúc này Zalo không trả lịch sử của cuộc chat {thread_id} (đã thử thêm một lần). Lỗi nằm ở "
-            "phía máy chủ Zalo, không phải do cài đặt, thiếu quyền hay sai thread_id. Ảnh vẫn còn trên Zalo, "
-            "thường lần chạy sau sẽ đọc được. "
-            f"Bộ đệm MCP (chỉ giữ tin trong 2 giờ gần nhất): {buffer_note}. Lỗi Zalo báo về: {problem}.")
+            f"ERROR: Zalo không trả lịch sử của cuộc chat {thread_id} (đã thử thêm một lần). "
+            + ("Zalo đã gỡ dần đường đọc tin cũ của nhóm, nên chạy lại có thể vẫn không được. Đừng hẹn là lần "
+               "sau sẽ đọc được. " if "404" in str(problem) else
+               "Có thể do mạng, thử lại sau ít phút. ")
+            + "Ảnh vẫn còn trong ứng dụng Zalo. Naota chỉ còn đọc được ảnh gửi trong 2 giờ gần nhất, lúc Zalo đang "
+            f"kết nối; lần này trong đó {buffer_note}. Cần ảnh cũ hơn thì mở Zalo, gửi lại ảnh vào nhóm hoặc tải "
+            f"ảnh lên khung chat. Lỗi Zalo báo về: {problem}.")
     return [], source, ok, problem, (
         f"ERROR: không đọc được tin của cuộc chat {thread_id}. Đọc lịch sử nhóm từ Zalo: {problem}. "
         f"Bộ đệm MCP: {buffer_note}.")
@@ -468,7 +471,7 @@ async def _read_images(args, ctx):
         # Zalo refused the history for now and the photos came from the two-hour buffer alone, so older ones may be
         # missing; a loop should know. A private chat has no history at all, so nothing is said for it.
         result["history_error"] = (f"Đọc lịch sử nhóm từ Zalo bị lỗi ({history_problem}). Ảnh chỉ lấy từ bộ đệm MCP "
-                                   "trong 2 giờ gần nhất, có thể thiếu ảnh cũ hơn. Chạy lại sau để lấy đủ.")
+                                   "trong 2 giờ gần nhất, có thể thiếu ảnh cũ hơn. Chạy lại chưa chắc lấy đủ.")
     if failed:
         result["failed"] = failed
     if not images:

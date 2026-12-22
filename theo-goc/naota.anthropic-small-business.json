@@ -13,5 +13,15 @@
     "category_label": {"vi": "Bán hàng", "en": "Sales"}
   },
   "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
-  "lay": [{"thu_muc": "small-business/skills", "kieu": "skills"}]
+  "ghi_chu": [
+    "44 skill trỏ tới thư mục small-business/shared nằm ngoài các skill, nên cài xong là không thấy tệp. Kho đặt một bản trong skill smb-router rồi sửa đường dẫn."
+  ],
+  "lay": [
+    {
+      "thu_muc": "small-business/skills",
+      "kieu": "skills",
+      "chep_them": [{"nguon": "small-business/shared", "dich": "smb-router/shared"}],
+      "viet_lai": [{"cu": "../../shared/", "moi": "../smb-router/shared/"}]
+    }
+  ]
 }

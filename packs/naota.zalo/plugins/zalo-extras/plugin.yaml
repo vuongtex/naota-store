@@ -1,5 +1,5 @@
 slug: zalo-extras
-version: 2.0.3
+version: 2.0.4
 name: "Zalo mở rộng: gửi ảnh và file, việc trong nhóm, đọc ảnh, kết bạn"
 name_en: "Zalo extras: photos and files, group work, reading photos, friends"
 description: "Gom trong một plugin mọi công cụ Zalo mà MCP chuẩn chưa có, chạy bằng chính tài khoản đã quét QR ở trang Kết nối. Gửi ảnh và file kèm lời nhắn. Trong nhóm: tag đúng người (chỉ cần nói tên, Naota tự tìm ID Zalo), xem danh sách thành viên, tạo, đọc và sửa ghi chú (ghim vẫn giữ), nhắc hẹn, bình chọn. Đọc ảnh người khác gửi: ảnh lưu vào attachments/zalo/ trong brain, engine nào không tự xem được ảnh thì nhận lời tả của ChatGPT trên gói bạn đang đăng nhập. Kết bạn: tìm người theo số điện thoại hoặc username, tìm trong danh sách bạn theo tên, xem lời mời đang chờ và đã gửi, gửi, nhận, từ chối, rút lại lời mời, đặt tên gợi nhớ. Mỗi tool có mức quyền riêng: chỉ đọc thì chạy ở mọi mức, lưu ảnh vào brain cần mức Ghi, gửi hay đổi bất cứ gì trên Zalo cần Toàn quyền."

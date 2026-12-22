@@ -94,7 +94,7 @@ Writing rules:
 Alongside the chat pulse — never instead of it — deliver the full pulse per
 the owner's stored output preference — never default to a markdown file.
 Check the `## Business context` block's `Output preference` (shared style
-guide rule, `../../shared/artifact-style.md`):
+guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the pulse as an HTML page in the
   house style. Cash balance, MTD revenue, and weighted pipeline are stat tiles
@@ -144,14 +144,14 @@ The owner may ask for a narrower cut:
 - **Do not invent or estimate numbers.** If a source returned nothing, say "n/a" explicitly. Never fill a gap with guesswork.
 - **Do not skip the delta.** A number without a comparison is a missed insight. If there's no prior-period baseline, say "(no prior baseline)" rather than omitting the field.
 - **Do not surface connector errors mid-pulse.** Log them to the appendix. The pulse leads with what was delivered.
-- **Do not trust a QuickBooks summary object.** Expenses, margin, and AP aging buckets come from the rows or the detail call (`../../shared/quickbooks-report-traps.md`).
+- **Do not trust a QuickBooks summary object.** Expenses, margin, and AP aging buckets come from the rows or the detail call (`../smb-router/shared/quickbooks-report-traps.md`).
 
 ## More sources, and scheduled presets
 
 Read `reference/v2_sources.md` for the mapping:
 
 - **Shopify** — orders, revenue, and fulfillment status, so a commerce business sees its actual day in the pulse
-- **Any ledger** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books feed the Cash & Finance section; they are peers (`../../shared/connector-neutrality.md`). With two connected, the owner names one as the source of record for totals
+- **Any ledger** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books feed the Cash & Finance section; they are peers (`../smb-router/shared/connector-neutrality.md`). With two connected, the owner names one as the source of record for totals
 
 The pulse still builds from whatever is connected and degrades gracefully — one connector gives a partial pulse, the full stack gives the full picture.
 

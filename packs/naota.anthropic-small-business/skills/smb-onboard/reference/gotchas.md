@@ -94,7 +94,7 @@ States the function, asks what the owner uses without naming a vendor, offers th
 
 ## Gotcha: Recommending a vendor because it is the one we have
 
-**Why it matters:** The plugin is neutral. An owner on Xero told to "connect QuickBooks first" hears that their tool is second-class, and an owner with no bookkeeping tool told to get a specific one hears an ad. Both are wrong. The rule is `../../../shared/connector-neutrality.md`.
+**Why it matters:** The plugin is neutral. An owner on Xero told to "connect QuickBooks first" hears that their tool is second-class, and an owner with no bookkeeping tool told to get a specific one hears an ad. Both are wrong. The rule is `../../smb-router/shared/connector-neutrality.md`.
 
 ### ✗ Bad
 

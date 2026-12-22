@@ -429,6 +429,12 @@ else:
 
 # ------------------------------------------------------------------ 9. refresh rotation and revocation
 
+def rotated_live():
+    """A fresh access token for the client approved at the start."""
+    _, said = consent(owner, client_id, code_challenge, state="again")
+    return exchange(outsider, client_id, query_of(said.headers["location"]).get("code", ""), verifier).json()["access_token"]
+
+
 def refresh(old):
     return outsider.post("/ext/naota-gate/oauth/token", data={
         "grant_type": "refresh_token", "refresh_token": old, "client_id": client_id}, headers=FROM_OUTSIDE)
@@ -459,6 +465,72 @@ expect("revoking the refresh token also stops its access token",
 page = owner.get("/ext/naota-gate/")
 expect("pack page shows the MCP address", page.status_code == 200
        and "https://naota.example.com/ext/naota-gate/mcp" in page.text, page.status_code)
+
+# ------------------------------------------------ strangers and odd input
+def register_as(name, uris=(CLAUDE_CB,)):
+    return outsider.post("/ext/naota-gate/oauth/register", json={"client_name": name, "redirect_uris": list(uris)},
+                         headers=FROM_OUTSIDE)
+
+
+def book():
+    return json.loads((gate_ctx().data_dir / "kho.json").read_text(encoding="utf-8"))
+
+
+for odd in ("mật-khẩu-có-dấu", "é" * 50, "\ud800abc"):
+    _, answer = consent(owner, client_id, code_challenge, state="odd")
+    code = query_of(answer.headers["location"]).get("code", "")
+    reply = outsider.post("/ext/naota-gate/oauth/token", headers=FROM_OUTSIDE, json={
+        "grant_type": "authorization_code", "client_id": client_id, "code": code, "code_verifier": odd,
+        "redirect_uri": CLAUDE_CB})
+    expect(f"a verifier like {ascii(odd)[:20]} is refused with 400, not a crash",
+           reply.status_code == 400 and reply.json().get("error") == "invalid_grant", reply.status_code)
+reply = outsider.post("/ext/naota-gate/oauth/token", headers=FROM_OUTSIDE, json={
+    "grant_type": "authorization_code", "client_id": "\ud800", "code": "\ud800", "code_verifier": "x"})
+expect("odd text in every token field gives 400", reply.status_code == 400, reply.status_code)
+for bad in ("có-dấu", "a" * 42, "a" * 44, ""):
+    reply = owner.get("/ext/naota-gate/oauth/authorize", follow_redirects=False, params={
+        "client_id": client_id, "redirect_uri": CLAUDE_CB, "response_type": "code", "state": "s",
+        "code_challenge": bad, "code_challenge_method": "S256"})
+    expect(f"code_challenge {bad[:8]!r} is refused at the start",
+           reply.status_code == 302 and query_of(reply.headers["location"]).get("error") == "invalid_request")
+expect("a name with a broken character still registers", register_as("AI \ud800").status_code == 201)
+expect("too many or too long redirect addresses are refused",
+       register_as("x", [CLAUDE_CB] * 11).status_code == 400
+       and register_as("x", [CLAUDE_CB + "?" + "a" * 1000]).status_code == 400)
+
+# The owner approved this one, then its tokens ran out: it must still be there after a flood.
+lapsed = register_as("ChatGPT").json()["client_id"]
+_, answer = consent(owner, lapsed, code_challenge, state="lapsed")
+exchange(outsider, lapsed, query_of(answer.headers["location"]).get("code", ""), verifier)
+stored = book()
+stored["tokens"] = {k: r for k, r in stored["tokens"].items() if r["client"] != lapsed}
+(gate_ctx().data_dir / "kho.json").write_text(json.dumps(stored), encoding="utf-8")
+# This one has its consent page open in the owner's browser.
+open_now = register_as("Claude").json()["client_id"]
+page = owner.get("/ext/naota-gate/oauth/authorize", params={
+    "client_id": open_now, "redirect_uri": CLAUDE_CB, "response_type": "code", "state": "open",
+    "code_challenge": code_challenge, "code_challenge_method": "S256"})
+waiting_id = next(k for k, r in book()["yeu_cau"].items() if r["client"] == open_now)
+codes = {register_as(f"stranger {n}").status_code for n in range(130)}
+expect("strangers can still try to register", codes == {201}, codes)
+kept = book()["clients"]
+expect("130 strangers push out nobody the owner approved", {client_id, lapsed, open_now} <= set(kept), len(kept))
+expect("the file stays small", len(kept) <= 100 + 20 + 3, len(kept))
+expect("the approved AI still works after the flood",
+       mcp_call(outsider, NEW_MCP, "tools/list", token=rotated_live()).status_code == 200)
+stranger = next(c for c, r in kept.items() if r["ten"].startswith("stranger"))
+for n in range(120):
+    outsider.get("/ext/naota-gate/oauth/authorize", headers=FROM_OUTSIDE, params={
+        "client_id": stranger, "redirect_uri": CLAUDE_CB, "response_type": "code", "state": str(n),
+        "code_challenge": code_challenge, "code_challenge_method": "S256"})
+expect("a flood of consent requests does not close the owner's page", waiting_id in book()["yeu_cau"])
+plugin = load_plugin_module()
+many = {"clients": {str(n): {"id": str(n), "ten": "AI", "redirect_uris": [], "tao": n, "duyet": n + 1}
+                    for n in range(30)}, "tokens": {"t": {"client": "0", "het": 9e12}}, "yeu_cau": {}, "ma": {}}
+plugin._mark_approved(many, "29")
+expect("old approvals are trimmed on approval, never one with a live token",
+       "0" in many["clients"] and len(many["clients"]) == 21, sorted(many["clients"]))
+
 expect("pack page is not frameable", page.headers.get("x-frame-options") == "DENY")
 reply = owner.post("/ext/naota-gate/ngat", headers=FROM_DASHBOARD)
 cut = reply.json() if reply.status_code == 200 else {}

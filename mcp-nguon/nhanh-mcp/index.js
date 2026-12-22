@@ -457,8 +457,25 @@ const TOOLS = [
     description: "Kiểm tra Access Token của Nhanh.vn còn dùng được hay đã hết hạn.",
     inputSchema: schema({}, []),
     async run() {
-      const reply = await nhanh("/app/checkaccesstoken", {});
-      return JSON.stringify(reply.data === undefined ? {} : reply.data, null, 2);
+      let refusal;
+      try {
+        const reply = await nhanh("/app/checkaccesstoken", {});
+        return JSON.stringify(reply.data === undefined ? {} : reply.data, null, 2);
+      } catch (err) {
+        refusal = err;
+      }
+      // The docs also ask for the app's secret key here, which this server never wants to hold.
+      // So a refusal does not prove the token is dead: a token that reads something is alive.
+      if (/gọi quá nhiều lần/.test(refusal.message)) throw refusal; // asking more extends the lock
+      for (const route of ["/product/list", "/order/list", "/customer/list"]) {
+        try {
+          await nhanh(route, { paginator: { size: 1 } });
+          return JSON.stringify({ tokenWorks: true, checkedWith: route, note: "Token dùng được. Nhanh.vn không cho xem hạn token bằng cách này." }, null, 2);
+        } catch (err) {
+          if (/gọi quá nhiều lần/.test(err.message)) throw err;
+        }
+      }
+      throw refusal;
     },
   },
   {

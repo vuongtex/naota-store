@@ -42,6 +42,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import secrets
 import threading
 import time
@@ -54,7 +55,9 @@ ACCESS_LIFETIME = 60 * 60              # the connector refreshes on its own
 REFRESH_LIFETIME = 30 * 24 * 60 * 60   # unused for a month: the owner must approve again
 CODE_LIFETIME = 5 * 60                 # one-time authorization code
 PENDING_LIFETIME = 10 * 60             # consent page left open longer than this: start over
-CLIENT_LIMIT = 20                      # stops a flood of registrations filling the disk
+CLIENT_LIMIT = 20                      # approved AIs remembered after their tokens ran out
+STRANGER_LIMIT = 100                   # registrations nobody approved; a flood only pushes out these
+REDIRECT_LIMIT, REDIRECT_LENGTH = 10, 1000
 PENDING_LIMIT = 100
 
 LEVELS = ("full", "auto", "suggest")
@@ -135,11 +138,16 @@ def _logged_in(request) -> bool:
 
 
 def _sha(text: str) -> str:
-    return sha256(text.encode("utf-8")).hexdigest()
+    # A JSON body may hold a lone surrogate, which plain UTF-8 refuses to encode.
+    return sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+_CHALLENGE = re.compile(r"[A-Za-z0-9_-]{43}")   # base64url of a SHA-256, RFC 7636
 
 
 def _pkce_s256(verifier: str) -> str:
-    digest = sha256(verifier.encode("ascii")).digest()
+    # Any text may arrive here; one with accents simply hashes to something that does not match.
+    digest = sha256(verifier.encode("utf-8", "surrogatepass")).digest()
     return urlsafe_b64encode(digest).decode().rstrip("=")
 
 
@@ -290,28 +298,50 @@ def _revoke_family(book: dict, family) -> None:
 # OAuth steps (pure functions over the book; HTTP wrappers are in register())
 # ============================================================
 
+def _approved_clients(book: dict) -> set:
+    """Ids the owner said yes to: marked at approval, or holding a token or a fresh code (books
+    written before the mark existed)."""
+    used = {rec.get("client") for section in ("tokens", "ma") for rec in book[section].values()}
+    return used | {cid for cid, client in book["clients"].items() if client.get("duyet")}
+
+
+def _mark_approved(book: dict, client_id: str) -> None:
+    """Remember the owner's yes. Old approvals without any live token are trimmed here, on the
+    owner's own action, never because a stranger registered."""
+    client = book["clients"].get(client_id)
+    if client:
+        client["duyet"] = time.time()
+    now = time.time()
+    live = {rec.get("client") for section in ("tokens", "ma") for rec in book[section].values()
+            if rec.get("het", 0) > now and not rec.get("thu_hoi")}
+    spent = sorted((c for c in book["clients"].values() if c.get("duyet") and c["id"] not in live),
+                   key=lambda c: c["duyet"])
+    for old in spent[:max(0, len(spent) - CLIENT_LIMIT)]:
+        book["clients"].pop(old["id"], None)
+
+
 def _register_client(ctx, body: dict) -> tuple:
     """RFC 7591, only the part the connectors use: public clients, no secret.
     Returns (status, json)."""
     uris = body.get("redirect_uris") if isinstance(body, dict) else None
     valid = (isinstance(uris, list) and bool(uris)
-             and all(isinstance(u, str) and redirect_hop_le(u) for u in uris))
+             and len(uris) <= REDIRECT_LIMIT
+             and all(isinstance(u, str) and len(u) <= REDIRECT_LENGTH and u.isascii() and redirect_hop_le(u)
+                     for u in uris))
     if not valid:
         return 400, {"error": "invalid_redirect_uri",
                      "error_description": "every redirect_uri must be an https address of "
                                           "ChatGPT or Claude, or a localhost address"}
-    name = str(body.get("client_name") or "AI")[:120]
+    name = str(body.get("client_name") or "AI")[:120].encode("utf-8", "replace").decode("utf-8")
     with _LOCK:
         book = _load_book(ctx)
-        if len(book["clients"]) >= CLIENT_LIMIT:
-            # Make room by dropping the oldest client that never got a token (abandoned tries).
-            holding = {rec.get("client") for rec in book["tokens"].values()}
-            idle = [c for c in book["clients"].values() if c["id"] not in holding]
-            if not idle:
-                return 400, {"error": "invalid_client_metadata",
-                             "error_description": "Có quá nhiều kết nối. Vào trang của gói để ngắt bớt."}
-            oldest = min(idle, key=lambda c: c.get("tao", 0))
-            book["clients"].pop(oldest["id"], None)
+        # Anyone may register, so a registration only ever makes room among the unapproved ones.
+        # One whose consent page the owner has open right now stays too.
+        approved = _approved_clients(book) | {r["client"] for r in book["yeu_cau"].values() if r.get("chu")}
+        strangers = sorted((c for c in book["clients"].values() if c["id"] not in approved),
+                           key=lambda c: c.get("tao", 0))
+        for old in strangers[:max(0, len(strangers) - STRANGER_LIMIT + 1)]:
+            book["clients"].pop(old["id"], None)
         client_id = "gate-" + secrets.token_urlsafe(16)
         book["clients"][client_id] = {"id": client_id, "ten": name, "redirect_uris": uris,
                                       "tao": time.time()}
@@ -326,7 +356,7 @@ def _register_client(ctx, body: dict) -> tuple:
     }
 
 
-def _open_consent(ctx, query: dict) -> tuple:
+def _open_consent(ctx, query: dict, owner: bool = False) -> tuple:
     """Validate an authorization request. Returns one of:
 
     ("error_page", text)   redirect_uri cannot be trusted, so show an error here instead
@@ -348,7 +378,8 @@ def _open_consent(ctx, query: dict) -> tuple:
             return "redirect", _with_query(back, {
                 "error": "unsupported_response_type",
                 "error_description": "only response_type=code is supported", "state": state})
-        if not query.get("code_challenge") or query.get("code_challenge_method") != "S256":
+        if not _CHALLENGE.fullmatch(str(query.get("code_challenge") or "")) \
+                or query.get("code_challenge_method") != "S256":
             return "redirect", _with_query(back, {
                 "error": "invalid_request",
                 "error_description": "PKCE with S256 is required", "state": state})
@@ -360,10 +391,12 @@ def _open_consent(ctx, query: dict) -> tuple:
             "state": state,
             "challenge": str(query["code_challenge"])[:128],
             "het": time.time() + PENDING_LIFETIME,
+            "chu": owner,     # opened in the owner's signed-in browser
         }
         waiting = book["yeu_cau"]
         while len(waiting) >= PENDING_LIMIT:
-            soonest = min(waiting, key=lambda key: waiting[key]["het"])
+            # Requests opened by strangers go first, so they cannot close the owner's consent page.
+            soonest = min(waiting, key=lambda key: (bool(waiting[key].get("chu")), waiting[key]["het"]))
             waiting.pop(soonest, None)
         waiting[pending["id"]] = pending
         _save_book(ctx, book)
@@ -385,6 +418,7 @@ def _close_consent(ctx, pending_id: str, approved: bool):
                                       "redirect_uri": pending["redirect_uri"],
                                       "challenge": pending["challenge"],
                                       "het": time.time() + CODE_LIFETIME}
+            _mark_approved(book, pending["client"])
             params = {"code": code}
         else:
             params = {"error": "access_denied",
@@ -821,7 +855,7 @@ def register(ctx):
         from starlette.responses import RedirectResponse
         if not _password_set():
             return _error_page("Naota chưa có mật khẩu quản trị, nên chưa nối được với AI bên ngoài.", 404)
-        outcome, value = _open_consent(ctx, dict(request.query_params))
+        outcome, value = _open_consent(ctx, dict(request.query_params), _logged_in(request))
         if outcome == "error_page":
             return _error_page(value)
         if outcome == "redirect":

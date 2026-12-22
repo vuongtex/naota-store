@@ -59,7 +59,7 @@ Before Stage 1, confirm:
    (see [reference/hubspot-staging.md](reference/hubspot-staging.md)).
 
 4. **Brand assets.** If a storefront is connected (Shopify or Square —
-   peers, `../../shared/connector-neutrality.md`), read the product list
+   peers, `../smb-router/shared/connector-neutrality.md`), read the product list
    first: titles, image URLs, and prices for every product the brief names.
    Read only — nothing is uploaded to Canva until Stage 2 step 5, and then
    only the images the approved calendar's slots need. That list is the
@@ -392,7 +392,7 @@ Anything to change before we're done?
 ```
 
 Alongside that summary — never replacing it — render the campaign as an
-HTML artifact per the house style (`../../shared/artifact-style.md`): the
+HTML artifact per the house style (`../smb-router/shared/artifact-style.md`): the
 posting calendar as a table, a per-channel status pill on each row
 (scheduled / drafted / handoff), and a staged-post panel per row with the
 approved caption or email copy and its export PNG link.
