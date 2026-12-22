@@ -1,4 +1,19 @@
 {
+  "ghi_da_can_nhac": ["diagnose_traffic_drop"],
+  "risk": "Chỉ xem (mặc định): đọc số liệu tìm kiếm, kiểm tra trang đã lên Google chưa. Không đổi gì.\n\nViết nháp: thêm trang và gửi sitemap cho Google.\n\nĐược làm hết: gỡ trang hoặc sitemap khỏi Search Console. Gỡ nhầm thì phải thêm và xác minh lại.",
+  "tool_meta": {
+    "danger": [
+      "*delete*", "*remove*"
+    ],
+    "write": [
+      "add_site", "submit_sitemap", "*"
+    ],
+    "read": [
+      "batch_url_inspect", "brand_split", "compare_periods", "detect_content_decay", "detect_quick_wins", "detect_traffic_drops",
+      "diagnose_site", "diagnose_traffic_drop", "find_cannibalization", "find_ctr_opportunities", "get_sitemap", "index_inspect",
+      "indexing_audit", "list_sitemaps", "list_sites", "multi_site_overview", "search_analytics", "weekly_seo_report"
+    ]
+  },
   "id": "google-search-console",
   "name": "Google Search Console",
   "category": "Marketing",

@@ -9,10 +9,17 @@
   "url": "https://www.capcut.com/api/external_mcp",
   "default_perm": "safe",
   "tool_meta": {
-    "danger": ["*subscription*", "*payment*", "*purchase*", "*billing*", "*remove*", "*delete*", "*cancel*"],
-    "write": ["*export*", "*save*", "*update*", "*apply*", "*edit*", "*create*", "*upload*", "*submit*",
-              "*check_stdraft*", "*push_*", "*start_*", "*generate*"],
-    "read": ["*list*", "*progress*", "*status*", "*batch_media_url*", "*get_*", "*search*", "*poll*"]
+    "danger": [
+      "*subscription*", "*payment*", "*purchase*", "*billing*", "*remove*", "*delete*",
+      "*cancel*", "*publish*", "*share*"
+    ],
+    "write": [
+      "*generate*", "*create*", "*upload*", "*export*", "*"
+    ],
+    "read": [
+      "get_*", "list_*", "search_*", "query_*", "poll_*", "check_*_status",
+      "capcut_get_*", "capcut_list_*", "capcut_search_*", "capcut_query_*", "capcut_poll_*"
+    ]
   },
   "risk": "CapCut dùng để TẠO nội dung. Mỗi lần tạo ảnh hoặc video là TRỪ lượt miễn phí hoặc credit trong tài khoản CapCut của bạn. CapCut có tự hỏi lại số credit trước khi trừ, nhưng câu hỏi đó nằm trong lời dặn cho mô hình AI, Naota không chặn được.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc huỷ tác vụ, xoá và thanh toán thì bị chặn. Mua credit hay nâng gói chỉ làm được trên trang web CapCut, Naota không tự mua.\n\nNếu muốn Naota chỉ tìm template và xem kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nTên các lệnh được lấy từ gói plugin chính thức mà CapCut làm cho Codex, nên Naota xếp quyền theo những tên đó. Kết nối này chưa được thử với tài khoản CapCut thật.",
   "auth": {

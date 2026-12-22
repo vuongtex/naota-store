@@ -8,7 +8,7 @@
   "group": "webcake",
   "group_line": "Chạy ngay trên máy bạn: dán JWT, token ở lại trên máy và gửi thẳng tới Webcake, không đi qua máy chủ nào khác. Máy cần có Node.js.",
   "description": "Tả trang bạn muốn, ví dụ \"trang bán nồi chiên, có nút đặt hàng\", Naota dựng lên Webcake rồi sửa theo lời bạn. Đăng cho khách xem thì phải mở Toàn quyền. Cần Node.js và mã JWT lấy ở webcake.io. Giữ mã đó kín như mật khẩu.",
-  "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang có sẵn.\n\nToàn quyền: thêm việc ĐĂNG trang ra công khai. Trang đã đăng thì người ngoài vào xem được ngay.\n\nGiữ JWT kỹ như mật khẩu, vì có nó là vào thẳng tài khoản Webcake của bạn.",
+  "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang có sẵn.\n\nToàn quyền: thêm việc ĐĂNG trang ra công khai, và dùng lệnh api_call: lệnh này gọi được gần như mọi chức năng của tài khoản Webcake. Trang đã đăng thì người ngoài vào xem được ngay.\n\nGiữ JWT kỹ như mật khẩu, vì có nó là vào thẳng tài khoản Webcake của bạn.",
   "requires": {
     "node": ">=18"
   },
@@ -25,18 +25,17 @@
     "WEBCAKE_ENV": "prod"
   },
   "tool_meta": {
-    "danger": ["publish_page"],
+    "danger": [
+      "publish_*", "api_call", "*publish*", "*delete*", "*domain*"
+    ],
     "write": [
-      "new_element",
-      "ingest_html",
-      "upload_images",
-      "layout",
-      "create_page",
-      "patch_page",
-      "update_page",
-      "add_section",
-      "new_page_skeleton",
-      "ingest_url"
+      "new_element", "ingest_html", "ingest_url", "upload_images", "layout", "create_page",
+      "patch_page", "update_page", "add_section", "new_page_skeleton", "clone_page", "*"
+    ],
+    "read": [
+      "api_find", "api_get", "find_pages", "get_element", "get_generation_guide", "get_icon_svg",
+      "get_page", "get_page_schema", "list_elements", "list_organizations", "list_pages", "search_images",
+      "validate_page", "render_preview", "review_clone"
     ]
   },
   "auth": {

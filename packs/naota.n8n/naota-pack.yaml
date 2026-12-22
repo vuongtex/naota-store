@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.n8n
-version: 1.0.4
+version: 1.0.5
 name: {vi: "n8n"}
 description:
   vi: "Hỏi \"đêm qua luồng nào chạy lỗi, vì sao\" hay nhờ Naota dựng một luồng mới trong n8n. Lấy token ở Settings > MCP Access. Để Naota bấm chạy thì phải mở Toàn quyền: luồng chạy có thể gửi thư, đăng bài, tốn tiền, và không quay lại được."

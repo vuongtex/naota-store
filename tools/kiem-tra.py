@@ -202,6 +202,14 @@ def kiem_quyen(nhan, con, r):
             r.can(not _khop(tool, PHA) or tool in reviewed,
                   f"{nhan}: tool '{tool}' có tên kiểu xoá/gửi/chạy nhưng nằm ở nhóm {group}. Chuyển nó "
                   f"sang danger, hoặc nếu đã xem kỹ và thấy nó nhẹ thì ghi tên nó vào `ghi_da_can_nhac`")
+    # Vendors add tools whenever they like. NAOTA guesses the level of a name nobody listed, and the
+    # guess can be "read": that is how sending mail once ran at the draft level. So each template
+    # must end its lists with a catch-all, and a read pattern may not match in the middle of a name.
+    r.can("*" in (meta.get("write") or []) + (meta.get("danger") or []),
+          f"{nhan}: `tool_meta` cần `*` ở cuối nhóm write (hoặc danger), để tool lạ không bị coi là đọc")
+    for tool in meta.get("read") or []:
+        r.can(not str(tool).startswith("*") or (len(tool) > 1 and not str(tool).endswith("*")),
+              f"{nhan}: mẫu đọc '{tool}' khớp ở giữa tên, hãy viết theo chữ đầu của tên tool, ví dụ get_*")
     money = sorted(x for x in reviewed if _khop(x, TIEN))
     r.can(not money, f"{nhan}: `ghi_da_can_nhac` không được chứa tool dính tới tiền", money)
     if meta.get("danger"):

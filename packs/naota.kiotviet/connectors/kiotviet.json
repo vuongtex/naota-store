@@ -24,29 +24,17 @@
   "ngoai_le_ban_chinh_thuc": "Tác giả kiotviet-mcp (haudnn) chưa đưa gói nào lên npm. Gói này lại phải dịch TypeScript lúc cài, nên npx không lấy thẳng từ GitHub được. Vì vậy kho tự dựng gói một lần từ commit đã ghim trong mcp/nguon.json, rồi chạy tệp .tgz đó (cách dựng ở tools/mcp_dong_goi.py).",
   "tool_meta": {
     "danger": [
-      "kiotviet_*cancel*",
-      "kiotviet_*delete*",
-      "kiotviet_invoices_cancel",
-      "kiotviet_invoices_create",
-      "kiotviet_products_delete",
-      "kiotviet_invoices_update"
+      "kiotviet_*cancel*", "kiotviet_*delete*", "kiotviet_invoices_cancel", "kiotviet_invoices_create", "kiotviet_products_delete", "kiotviet_invoices_update",
+      "kiotviet_orders_*", "kiotviet_webhooks_*", "kiotviet_purchase_orders_create"
     ],
-    "write": ["kiotviet_products_create", "kiotviet_products_update"],
+    "write": [
+      "kiotviet_products_create", "kiotviet_products_update", "*"
+    ],
     "read": [
-      "kiotviet_customers_get_by_code",
-      "kiotviet_invoices_get_by_code",
-      "kiotviet_products_get_by_code",
-      "kiotviet_returns_get_by_code",
-      "kiotviet_customers_get_by_id",
-      "kiotviet_invoices_get_by_id",
-      "kiotviet_products_get_by_id",
-      "kiotviet_returns_get_by_id",
-      "kiotviet_branches_list",
-      "kiotviet_categories_list",
-      "kiotviet_customers_list",
-      "kiotviet_invoices_list",
-      "kiotviet_products_list",
-      "kiotviet_returns_list"
+      "kiotviet_customers_get_by_code", "kiotviet_invoices_get_by_code", "kiotviet_products_get_by_code", "kiotviet_returns_get_by_code", "kiotviet_customers_get_by_id", "kiotviet_invoices_get_by_id",
+      "kiotviet_products_get_by_id", "kiotviet_returns_get_by_id", "kiotviet_branches_list", "kiotviet_categories_list", "kiotviet_customers_list", "kiotviet_invoices_list",
+      "kiotviet_products_list", "kiotviet_returns_list", "kiotviet_bank_accounts_list", "kiotviet_cashbook_list", "kiotviet_customer_groups_list", "kiotviet_orders_get",
+      "kiotviet_orders_list", "kiotviet_suppliers_list", "kiotviet_users_list", "kiotviet_webhooks_list"
     ]
   },
   "auth": {

@@ -14,9 +14,16 @@
   ],
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["drive_v1_permissionMember_create", "im_v1_message_create"],
-    "write": ["docx_builtin_import", "*_update", "*_create"],
-    "read": ["*getNode", "*rawContent", "*batchGetId", "*_get", "*_search", "*_list"]
+    "danger": [
+      "drive_v1_permissionMember_create", "im_v1_message_create", "*permission*", "*_delete", "im_v1_message_*"
+    ],
+    "write": [
+      "docx_builtin_import", "*_update", "*_create", "*"
+    ],
+    "read": [
+      "*getNode", "*rawContent", "*batchGetId", "*_get", "*_search", "*_list",
+      "calendar_v4_calendar_primary"
+    ]
   },
   "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA bảng dữ liệu, tài liệu và nhóm chat thật trong Lark.\n\nMức Toàn quyền cho Naota GỬI TIN NHẮN vào các cuộc chat và MỞ QUYỀN xem file cho người khác.\n\nNếu chỉ cần xem và tìm, hãy để mức Chỉ đọc. Naota chỉ làm được trong đúng những quyền bạn đã cấp cho app Lark.",
   "auth": {

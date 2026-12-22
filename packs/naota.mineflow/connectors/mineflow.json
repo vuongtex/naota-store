@@ -11,52 +11,20 @@
   "url": "https://mcp.mineflow.dev/mcp",
   "tool_meta": {
     "danger": [
-      "delete_*",
-      "remove_*",
-      "add_custom_domain",
-      "verify_domain",
-      "set_homepage",
-      "restore_snapshot",
-      "set_status",
-      "add_trigger",
-      "update_trigger",
-      "update_workflow"
+      "delete_*", "remove_*", "add_custom_domain", "verify_domain", "set_homepage", "restore_snapshot",
+      "set_status", "add_trigger", "update_trigger", "update_workflow", "*publish*", "*delete*"
     ],
     "write": [
-      "duplicate_mini_app",
-      "add_column",
-      "copy_component",
-      "insert_component",
-      "update_component",
-      "reorder_components",
-      "update_page_config",
-      "create_media_folder",
-      "report_issue",
-      "create_brand_kit",
-      "set_default_brand_kit",
-      "update_brand_kit",
-      "apply_color_map",
-      "set_customer_mapping",
-      "toggle_customer_mapping",
-      "upload_media",
-      "batch_operations",
-      "create_page",
-      "create_landing_page",
-      "snapshot_page",
-      "reorder_pages",
-      "insert_section",
-      "set_landing_seo",
-      "set_page_seo",
-      "add_step",
-      "insert_step",
-      "update_step",
-      "reorder_steps",
-      "search_and_replace_styles",
-      "create_table",
-      "set_portal_theme",
-      "create_workflow"
+      "duplicate_mini_app", "add_column", "copy_component", "insert_component", "update_component", "reorder_components",
+      "update_page_config", "create_media_folder", "report_issue", "create_brand_kit", "set_default_brand_kit", "update_brand_kit",
+      "apply_color_map", "set_customer_mapping", "toggle_customer_mapping", "upload_media", "batch_operations", "create_page",
+      "create_landing_page", "snapshot_page", "reorder_pages", "insert_section", "set_landing_seo", "set_page_seo",
+      "add_step", "insert_step", "update_step", "reorder_steps", "search_and_replace_styles", "create_table",
+      "set_portal_theme", "create_workflow", "*"
     ],
-    "read": ["get_*", "list_*"]
+    "read": [
+      "get_*", "list_*"
+    ]
   },
   "ghi_da_can_nhac": ["report_issue", "toggle_customer_mapping"],
   "auth": {

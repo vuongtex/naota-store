@@ -11,16 +11,15 @@
   "url": "https://mcp-pos.pancake.biz/mcp",
   "tool_meta": {
     "danger": [
-      "pos_debt",
-      "pos_e_invoice",
-      "pos_ads_manager",
-      "pos_order",
-      "pos_promotion",
-      "pos_purchase",
-      "pos_transaction",
-      "pos_voucher"
+      "pos_debt", "pos_e_invoice", "pos_ads_manager", "pos_order", "pos_promotion", "pos_purchase",
+      "pos_transaction", "pos_voucher"
     ],
-    "read": ["pos_statistics_inventory_analytics", "pos_describe", "pos_export", "pos_statistics"]
+    "write": [
+      "*"
+    ],
+    "read": [
+      "pos_statistics_inventory_analytics", "pos_describe", "pos_export", "pos_statistics"
+    ]
   },
   "arg_rules": {
     "param": "action",

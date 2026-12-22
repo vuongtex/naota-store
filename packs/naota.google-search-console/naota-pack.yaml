@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-search-console
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Google Search Console"}
 description:
   vi: "Khách tìm chữ gì thì thấy web của bạn? Bài nào được bấm nhiều, bài nào hiện ra mà không ai bấm? Naota đọc Search Console rồi chỉ chỗ nên sửa. Mức có sẵn là chỉ đọc. Cần Node.js 18 và tệp khoá service account của Google."

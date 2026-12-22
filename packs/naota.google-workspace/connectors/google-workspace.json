@@ -17,9 +17,18 @@
   "default_perm": "safe",
   "ghi_da_can_nhac": ["generate_trigger_code"],
   "tool_meta": {
-    "danger": ["run_*", "*delete*", "*send*"],
-    "write": ["import_*", "*manage*", "*set*", "*add*", "*move*", "*modify*", "*draft*", "*upload*",
-              "*update*", "*create*"]
+    "danger": [
+      "run_*", "*delete*", "*send*", "manage_drive_access", "set_drive_file_permissions", "set_publish_settings",
+      "manage_deployment", "manage_gmail_filter", "manage_task_list", "manage_script_trigger"
+    ],
+    "write": [
+      "import_*", "*manage*", "*set*", "*add*", "*move*", "*modify*",
+      "*draft*", "*upload*", "*update*", "*create*", "*"
+    ],
+    "read": [
+      "search_*", "get_*", "list_*", "read_*", "query_freebusy", "inspect_doc_structure",
+      "debug_table_structure", "render_page_to_image", "check_drive_file_public_access", "download_chat_attachment", "generate_trigger_code", "start_google_auth"
+    ]
   },
   "risk": "Mức Ghi nháp là mức mặc định. Ở mức này Naota được viết thư nháp, tạo lịch hẹn, tạo tài liệu, SỬA tài liệu đang có và CHUYỂN file sang thư mục khác trong Drive.\nCác lệnh gom nhiều việc (manage_event, manage_task...) cũng nằm ở mức này. Vì vậy Naota sửa và xoá được từng lịch hẹn hay từng việc cần làm.\n\nMức Toàn quyền cho Naota GỬI EMAIL THẬT và XOÁ file, xoá thư bằng tài khoản Google của bạn.\n\nNếu chỉ cần đọc, hãy hạ về Chỉ đọc.",
   "auth": {

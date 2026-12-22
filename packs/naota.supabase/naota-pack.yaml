@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.supabase
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Supabase"}
 description:
   vi: "Hỏi \"bảng khách có bao nhiêu dòng\", \"vì sao app báo lỗi\", nhờ soát lỗ hổng bảo mật. Naota tra trong Supabase của bạn bằng token sbp_. Muốn nó chạy SQL hay đổi bảng thì mở Toàn quyền, và cẩn thận: xoá nhầm là mất dữ liệu, tạo nhánh có tính tiền."

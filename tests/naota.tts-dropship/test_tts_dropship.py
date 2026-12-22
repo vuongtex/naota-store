@@ -276,8 +276,8 @@ check("20 tools registered", len(TOOLS) == 20, sorted(TOOLS))
 check("plugin.yaml lists exactly the registered tools", set(manifest["tools"]) == set(TOOLS),
       set(manifest["tools"]) ^ set(TOOLS))
 check("tool_meta groups do not overlap", not (READ & WRITE or READ & DANGER or WRITE & DANGER))
-check("tool_meta covers exactly the registered tools", READ | WRITE | DANGER == set(TOOLS),
-      (READ | WRITE | DANGER) ^ set(TOOLS))
+check("tool_meta covers exactly the registered tools, plus the catch-all", READ | WRITE | DANGER == set(TOOLS) | {"*"},
+      (READ | WRITE | DANGER) ^ set(TOOLS) ^ {"*"})
 check("order, cancel, rating and delete are danger",
       DANGER == {"tts_create_order", "tts_cancel_order", "tts_order_action",
                  "tts_listing_delete"}, DANGER)

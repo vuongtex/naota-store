@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.cloudflare-oauth
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Cloudflare (đăng nhập web)"}
 description:
   vi: "Chọn thẻ này khi bạn ngại tạo token. Đăng nhập một lần, tick những việc cho phép, rồi nhờ Naota lo DNS, cache hay xem lượt truy cập. Chỉ muốn xem số thì chỉ tick quyền đọc. Đổi ý thì nối lại và tick khác. Đường nối do Cloudflare làm."

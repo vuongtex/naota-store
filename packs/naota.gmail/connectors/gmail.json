@@ -5,18 +5,27 @@
   "group": "google",
   "icon": "assets/gmail.webp",
   "status": "beta",
-  "description": "Nối Gmail bằng máy chủ MCP do chính Google làm. Naota đọc thư, tìm thư, viết thư nháp và gắn nhãn cho hộp thư. Máy chủ này không có lệnh gửi thư, nên thư luôn nằm ở bản nháp chờ bạn bấm gửi. Làm một lần: tạo OAuth client và ghi danh chương trình Developer Preview của Google.",
+  "description": "Nối Gmail bằng máy chủ MCP của chính Google: đọc thư, tìm thư, viết thư nháp, gắn nhãn. Google nay cho cả gửi, trả lời, chuyển tiếp và bỏ thư vào thùng rác, nên những việc đó chỉ chạy khi bạn mở Được làm hết. Làm một lần: tạo OAuth client và ghi danh chương trình thử của Google.",
   "group_line": "Đọc thư, tìm thư, viết nháp, gắn nhãn. Không tự gửi được: thư luôn chờ ở bản nháp.",
   "transport": "http",
   "url": "https://gmailmcp.googleapis.com/mcp/v1",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": [],
-    "write": ["*label*", "create_label", "create_draft"],
-    "read": ["search_threads", "get_thread", "list_labels", "list_drafts"]
+    "danger": [
+      "send_*", "reply*", "forward*", "trash_*", "mark_*_spam", "apply_sensitive_*",
+      "*filter*", "*delete*", "*forwarding*", "*delegate*"
+    ],
+    "write": [
+      "create_draft", "update_draft", "create_label", "update_label", "label_*", "unlabel_*",
+      "update_message_labels", "untrash_*", "unmark_*", "*"
+    ],
+    "read": [
+      "search_threads", "get_thread", "get_message", "get_draft", "list_labels", "list_drafts",
+      "list_filters"
+    ]
   },
   "validate": {"args": {}, "tool": "list_labels"},
-  "risk": "Ở mức Ghi nháp, Naota được viết thư nháp và gắn hoặc gỡ nhãn trong hộp thư của bạn.\n\nMáy chủ Gmail của Google không có lệnh gửi thư. Vì vậy Naota không thể tự gửi đi: thư nào cũng dừng ở bản nháp, chờ chính bạn bấm gửi.\n\nNếu bạn chỉ cần đọc và tìm thư, hãy để mức Chỉ đọc.",
+  "risk": "Chỉ xem (mặc định): đọc thư, tìm thư, xem nhãn, thư nháp và bộ lọc. Không đổi gì.\n\nViết nháp: thêm việc viết và sửa thư nháp, gắn hoặc gỡ nhãn, lấy thư ra khỏi thùng rác hay mục thư rác. Không thư nào được gửi đi.\n\nĐược làm hết: Naota GỬI, TRẢ LỜI và CHUYỂN TIẾP THƯ THẬT bằng tên bạn, bỏ thư vào thùng rác, báo thư rác và tạo bộ lọc. Thư đã gửi thì không lấy lại được.\n\nTrước đây máy chủ của Google không có lệnh gửi thư, nay đã có. Nếu bạn chỉ muốn Naota soạn sẵn cho bạn bấm gửi, hãy dừng ở mức Viết nháp.",
   "auth": {
     "type": "oauth",
     "provider": "google",

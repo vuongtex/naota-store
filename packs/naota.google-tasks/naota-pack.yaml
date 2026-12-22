@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-tasks
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Google Tasks"}
 description:
   vi: "Nói \"thêm việc gọi thợ sửa máy, hạn thứ Sáu\" là việc nằm trong Google Tasks, mở điện thoại cũng thấy. Naota không thấy thư hay tệp của bạn. Cần tự lập OAuth client một lần, khoảng 10 phút. Ở mức có sẵn, nó thêm, sửa và xoá được từng việc."

@@ -8,13 +8,26 @@
   "transport": "http",
   "url": "https://mcp.higgsfield.ai/mcp",
   "default_perm": "safe",
+  "ghi_da_can_nhac": ["marketing_studio_v2_presets", "presets_show", "shorts_studio_list_presets", "tiktok_publish_status"],
   "tool_meta": {
-    "danger": ["*subscription*", "*purchase*", "*billing*", "*cancel*", "*delete*"],
-    "write": ["*restyle*", "*enhance*", "*submit*", "*run*", "*clip*", "*edit*", "*remove*", "*motion*",
-              "*recast*", "*reframe*", "*expand*", "*upscale*", "*video*", "*image*", "*create*", "*generate*"],
-    "read": ["*result*", "*fetch*", "*info*", "*credit*", "*balance*", "*history*", "*status*", "*get*", "*list*"]
+    "danger": [
+      "*purchase*", "*billing*", "*subscription*", "*cancel*", "*delete*", "tiktok_publish",
+      "publish_*", "deploy_*", "*contest*", "*sandbox*", "*python*", "apps_invoke",
+      "website_db", "website_secrets", "website_repo_access", "tiktok_connect", "tiktok_reconnect"
+    ],
+    "write": [
+      "generate_*", "create_*", "upscale_*", "media_*", "*"
+    ],
+    "read": [
+      "get_*", "list_*", "show_*", "apps_describe", "apps_search", "balance",
+      "jobs_wait", "job_display", "job_status", "marketing_studio_v2_avatars", "marketing_studio_v2_costs", "marketing_studio_v2_presets",
+      "marketing_studio_v2_status", "models_explore", "personal_clipper_jobs", "personal_clipper_status", "presets_show", "scene_builder_3d_get_artifact",
+      "scene_builder_3d_get_blend", "scene_builder_3d_get_glb", "scene_builder_3d_get_operation", "scene_builder_3d_get_project", "scene_builder_3d_list_projects", "scene_builder_3d_search_assets",
+      "scene_builder_3d_show_scene", "shorts_studio_list_presets", "shorts_studio_list_sessions", "shorts_studio_status", "tiktok_accounts", "tiktok_music_trending",
+      "tiktok_publish_status", "transactions", "video_analysis_jobs", "video_analysis_status", "website_status"
+    ]
   },
-  "risk": "Higgsfield dùng để TẠO nội dung. Mỗi lần tạo hoặc sửa ảnh, video là TRỪ CREDIT bạn đã nạp trước trong tài khoản Higgsfield.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc xoá và thanh toán thì bị chặn.\n\nNếu muốn Naota chỉ xem lịch sử và kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nHiggsfield chưa công bố tên chính xác của các lệnh, nên Naota xếp quyền theo cách đoán tên.",
+  "risk": "Higgsfield dùng để TẠO nội dung. Mỗi lần tạo hoặc sửa ảnh, video là TRỪ CREDIT bạn đã nạp trước trong tài khoản Higgsfield.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc xoá, mua credit, đăng lên TikTok, đưa trang web lên mạng và chạy mã thì bị chặn.\n\nNếu muốn Naota chỉ xem lịch sử và kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nNaota xếp quyền theo danh sách lệnh đã công bố. Lệnh mới chưa có trong danh sách thì tính là ghi, không bao giờ tính là đọc.",
   "auth": {
     "type": "oauth",
     "fields": [],

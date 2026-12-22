@@ -10,9 +10,15 @@
   "inject_args": {"meta": {"ucp-agent": {"profile": "{agent_profile}"}}},
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["*order*", "*payment*", "*checkout*", "cancel_cart"],
-    "write": ["update_cart", "create_cart"],
-    "read": ["get_cart", "get_product", "lookup_catalog", "search_catalog"]
+    "danger": [
+      "*order*", "*payment*", "*checkout*", "cancel_cart"
+    ],
+    "write": [
+      "update_cart", "create_cart", "*"
+    ],
+    "read": [
+      "get_cart", "get_product", "lookup_catalog", "search_catalog"
+    ]
   },
   "risk": "Mức Chỉ đọc là mặc định. Ở mức này Naota chỉ XEM sản phẩm, giá và hàng còn trong kho. Không tiêu tiền, không tạo ra gì.\n\nMức Ghi nháp cho Naota LÀM GIỎ HÀNG trên cửa hàng thật.\nGiỏ hàng CHƯA phải là đơn và chưa trừ tiền: Shopify gửi lại một đường link, người thật phải bấm vào mới thanh toán.\nNaota không báo với Shopify là mình biết thanh toán, nên không tự trả tiền được.\n\nMức Toàn quyền cho Naota HUỶ giỏ hàng đã làm.\n\nĐây là đường nối tới cửa hàng công khai: ai biết địa chỉ shop cũng nối được.\nNó KHÔNG cho xem doanh thu, đơn hàng hay khách của shop. Muốn có số liệu quản lý đó thì cần một kết nối quản trị riêng, không phải đường này.",
   "auth": {

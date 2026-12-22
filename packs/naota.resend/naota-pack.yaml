@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.resend
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Resend"}
 description:
   vi: "Nhờ Naota soạn thư báo hàng về, gửi cho cả nhóm khách, rồi xem bao nhiêu người mở. Lúc mới nối, Naota chưa gửi được thư nào cho tới khi bạn mở Toàn quyền. Cần key API và một tên miền đã xác minh. Thư gửi rồi không rút lại được."

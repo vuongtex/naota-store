@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-workspace
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Google Workspace (Gmail, Lịch, Drive, Docs)"}
 description:
   vi: "Một chỗ lo hết đồ Google: nhờ Naota soạn thư nháp, đặt lịch hẹn, tìm tệp trong Drive, làm slide. Trước đó bạn tự tạo OAuth client, khoảng 10 phút. Máy chạy Naota phải có màn hình, vì cửa sổ xin phép của Google mở ngay trên máy đó."

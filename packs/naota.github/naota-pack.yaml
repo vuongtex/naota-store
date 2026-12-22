@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.github
-version: 1.0.5
+version: 1.0.6
 name: {vi: "GitHub"}
 description:
   vi: "Hỏi \"vì sao bản build tối qua hỏng\", nhờ sửa một tệp rồi mở Pull Request cho bạn duyệt. Naota làm thẳng trên GitHub bằng token bạn tạo, và bạn chọn được nó thấy repo nào. Ban đầu nó chỉ đọc. Việc gộp, xoá hay chạy Actions cần mở Toàn quyền."

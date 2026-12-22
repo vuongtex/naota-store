@@ -11,8 +11,15 @@
   "group_line": "Đăng nhập trên web: bấm một lần, không cần tạo token. Quyền chọn lúc đăng nhập, muốn đổi thì kết nối lại.",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["execute"],
-    "read": ["docs", "search"]
+    "danger": [
+      "execute"
+    ],
+    "write": [
+      "*"
+    ],
+    "read": [
+      "docs", "search"
+    ]
   },
   "auth": {
     "type": "oauth",

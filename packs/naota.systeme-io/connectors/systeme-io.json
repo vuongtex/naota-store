@@ -9,10 +9,18 @@
   "url": "https://mcp.systeme.io/mcp",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["*_delete", "delete_*"],
-    "write": ["*_remove", "*_assign", "remove_*", "add_*", "set_*", "assign_*", "update_*", "create_*"]
+    "danger": [
+      "*delete*", "*send*", "*schedule*", "*publish*", "*enroll*"
+    ],
+    "write": [
+      "create_*", "update_*", "assign_*", "set_*", "add_*", "remove_*",
+      "*_assign", "*_remove", "*"
+    ],
+    "read": [
+      "list_*", "get_*", "search_*", "find_*", "count_*"
+    ]
   },
-  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA liên hệ, tag, bản tin email, phễu thật trên Systeme.io.\n\nMức Toàn quyền cho Naota XOÁ thêm.\n\nNếu chỉ cần xem dữ liệu, hãy để mức Chỉ đọc.\n\nCần biết: tên chính xác của các lệnh chưa được công bố, nên Naota xếp quyền theo cách đoán tên. Lệnh có tên là một hành động thì bị xem là GHI, lệnh xoá thì là NGUY HIỂM. Nếu một lệnh chỉ đọc mà bị chặn nhầm, hãy báo lại để sửa.",
+  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA liên hệ, tag, bản tin email, phễu thật trên Systeme.io.\n\nMức Toàn quyền cho Naota GỬI và HẸN GIỜ bản tin tới khách, và XOÁ.\n\nNếu chỉ cần xem dữ liệu, hãy để mức Chỉ đọc.\n\nCần biết: tên chính xác của các lệnh chưa được công bố, nên Naota xếp quyền theo cách đoán tên. Lệnh có tên là một hành động thì bị xem là GHI, lệnh xoá thì là NGUY HIỂM. Nếu một lệnh chỉ đọc mà bị chặn nhầm, hãy báo lại để sửa.",
   "auth": {
     "type": "apikey",
     "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.shopify
-version: 1.0.4
+version: 1.0.5
 name: {vi: "Shopify"}
 description:
   vi: "Đưa link một shop Shopify bất kỳ, kể cả shop của người khác. Naota tìm món bạn cần, báo giá và còn hàng không. Cho mức Ghi nháp thì nó bỏ sẵn vào giỏ. Naota không trả tiền: bạn mở link giỏ và tự thanh toán. Shop nào tắt kênh bán cho AI thì không nối được."
