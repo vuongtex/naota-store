@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.tts-dropship
-version: 1.1.4
+version: 1.1.5
 name: {vi: "TTS Dropship (thitruongsi.com)"}
 description:
-  vi: "Lên đơn dropship trên sàn TTS: tìm hàng lãi cao, thêm vào giỏ, đọc địa chỉ trong tin nhắn khách, báo phí ship, tạo đơn, xem đơn và tiền về. Kết nối bằng token chép từ trình duyệt. Mặc định Chỉ đọc. Tạo đơn, huỷ đơn là tiền thật nên luôn xác nhận hai bước."
+  vi: "Lên đơn dropship trên sàn TTS: tìm hàng lãi cao, thêm vào giỏ, đọc địa chỉ trong tin nhắn khách, báo phí ship, tạo đơn, xem đơn và tiền về. Kết nối bằng token chép từ trình duyệt. Mặc định Chỉ xem. Ở mức Được làm hết, chatbot trả lời khách cũng tạo được đơn thật mà bạn không duyệt từng đơn."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

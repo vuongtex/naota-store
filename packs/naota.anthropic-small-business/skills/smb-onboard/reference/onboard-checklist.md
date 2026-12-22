@@ -18,7 +18,7 @@ If the owner is short on time, compress to questions 1, 3, and 4 — those three
 
 ## Connector priority matrix
 
-Map the owner's stated headache to the two **categories** of tool to link first. The plugin never recommends a vendor inside a category (`../../../shared/connector-neutrality.md`): it asks what the owner already uses, and connects that.
+Map the owner's stated headache to the two **categories** of tool to link first. The plugin never recommends a vendor inside a category (`../../smb-router/shared/connector-neutrality.md`): it asks what the owner already uses, and connects that.
 
 | Primary headache | First category | Second category | Prove-value recipe |
 |---|---|---|---|
@@ -34,7 +34,7 @@ One optional third category for the customer follow-up row: **lead data and enri
 
 **How to fill a category.** Ask what the owner uses for it: *"What do you use for bookkeeping?"* Then one of three, in this order, said once with the trade-off in one line:
 
-1. **We have the connector** (see the category table in `../../../shared/connector-neutrality.md`) — guide the connection.
+1. **We have the connector** (see the category table in `../../smb-router/shared/connector-neutrality.md`) — guide the connection.
 2. **We do not** — offer `build-connector`, which checks the connector directory and connects through Zapier otherwise. Say what the connection unlocks and what it costs them in setup time.
 3. **They do not want the Zapier connection, or have no tool in that category** — run the recipe's zero-connector path (CSV, pasted text) and move to the next category. Name the category, not a product, when saying what would make it deeper.
 
@@ -64,9 +64,9 @@ These are technical steps one connector needs before its recipe can run. They ar
 
 Once the first ledger connector is live, read the organisation record before the recipe runs and fill the three locale fields in the profile without asking: QuickBooks `company_info`; Xero `get_organisation_info` and `get_organisation_financial_year`; MYOB `myob_get_financial_year_dates`; NetSuite `ns_getSubsidiaries` (country and currency; ask for the year end if the connector does not expose it); Zoho Books `get_organization` (`country_code`, `currency_code`, and `fiscal_year_start_month`, a zero-based month index — the year end is the last day of the month before it). Take what the connector exposes.
 
-If no ledger is connected but a storefront or point-of-sale connector is, read its shop record instead — Shopify `get-shop-info` (country and currency); Square the merchant record via `make_api_request` (`country`, `currency`). Neither holds a financial year end, so ask that one field alone during the interview: *"When does your financial year end?"* — do not re-ask country or currency. Storefronts are peers here as everywhere (`../../../shared/connector-neutrality.md`): read whichever is connected.
+If no ledger is connected but a storefront or point-of-sale connector is, read its shop record instead — Shopify `get-shop-info` (country and currency); Square the merchant record via `make_api_request` (`country`, `currency`). Neither holds a financial year end, so ask that one field alone during the interview: *"When does your financial year end?"* — do not re-ask country or currency. Storefronts are peers here as everywhere (`../../smb-router/shared/connector-neutrality.md`): read whichever is connected.
 
-If neither a ledger nor a storefront is connected, or the record is missing a field, ask one question during the interview: *"Which country is the business in, and what currency do you invoice in?"* Financial year end defaults to the country's common convention only after the owner confirms it. The rule and the field formats are in `../../../shared/currency-and-locale.md`.
+If neither a ledger nor a storefront is connected, or the record is missing a field, ask one question during the interview: *"Which country is the business in, and what currency do you invoice in?"* Financial year end defaults to the country's common convention only after the owner confirms it. The rule and the field formats are in `../../smb-router/shared/currency-and-locale.md`.
 
 ---
 

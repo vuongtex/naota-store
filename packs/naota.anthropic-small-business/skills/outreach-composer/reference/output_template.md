@@ -137,7 +137,7 @@ Give each message a plain header with its send day so the owner can work the seq
 
 ## After edits
 
-Fold every correction into `../../../shared/voice-profile.md`, then confirm in one line:
+Fold every correction into `../../smb-router/shared/voice-profile.md`, then confirm in one line:
 
 ```
 Updated. Cut "just following up" from message 2 and noted it in your voice

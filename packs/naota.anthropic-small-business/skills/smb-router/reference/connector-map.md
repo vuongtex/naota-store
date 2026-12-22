@@ -6,11 +6,11 @@ Required and optional connectors per skill, plus each skill's zero-connector fal
 
 Every skill works with zero connectors. "Required" below means required for the *connected* path — the fallback column is always available.
 
-**Call shapes.** Parameter shapes that connectors require and tool descriptions do not make obvious are collected in [`../../../shared/connector-call-shapes.md`](../../../shared/connector-call-shapes.md); a skill reads the row for a connector before its first call to it.
+**Call shapes.** Parameter shapes that connectors require and tool descriptions do not make obvious are collected in [`../../smb-router/shared/connector-call-shapes.md`](../../smb-router/shared/connector-call-shapes.md); a skill reads the row for a connector before its first call to it.
 
-**One product, possibly two entries.** The owner's own connector and the plugin's manifest registration of it (`small-business:<name>`) count as one; a gate opens if either is authorized (`../../../shared/connector-neutrality.md`, "One connector, two registrations").
+**One product, possibly two entries.** The owner's own connector and the plugin's manifest registration of it (`small-business:<name>`) count as one; a gate opens if either is authorized (`../../smb-router/shared/connector-neutrality.md`, "One connector, two registrations").
 
-**Gates are categories, not vendors.** Where a row says "a ledger," any of MYOB, NetSuite, QuickBooks, Xero, or Zoho Books opens the gate; "a payments connector" is any of PayPal, Square, or Stripe; "a CRM" is any of HubSpot, Monday.com, Salesforce, or Zoho CRM (Salesforce is owner-added as a custom connector, not in the manifest); "a storefront" is either of Shopify or Square (the connectors that hold orders and stock); "Mail" is either of Gmail or Microsoft 365; "a file store" is either of Google Drive or Microsoft 365 (Microsoft 365 is one connector covering both of those categories, and is owner-added as a custom connector, not in the manifest); and none ranks above another (`../../../shared/connector-neutrality.md`). Vendor lists are alphabetical. Capability limits that matter to a gate are in the footnotes under each table, stated as what the connector holds, not as a ranking.
+**Gates are categories, not vendors.** Where a row says "a ledger," any of MYOB, NetSuite, QuickBooks, Xero, or Zoho Books opens the gate; "a payments connector" is any of PayPal, Square, or Stripe; "a CRM" is any of HubSpot, Monday.com, Salesforce, or Zoho CRM (Salesforce is owner-added as a custom connector, not in the manifest); "a storefront" is either of Shopify or Square (the connectors that hold orders and stock); "Mail" is either of Gmail or Microsoft 365; "a file store" is either of Google Drive or Microsoft 365 (Microsoft 365 is one connector covering both of those categories, and is owner-added as a custom connector, not in the manifest); and none ranks above another (`../../smb-router/shared/connector-neutrality.md`). Vendor lists are alphabetical. Capability limits that matter to a gate are in the footnotes under each table, stated as what the connector holds, not as a ranking.
 
 ---
 
@@ -30,19 +30,19 @@ Every skill works with zero connectors. "Required" below means required for the 
 | `hiring-screener` | Mail (Gmail or M365) + Calendar | DocuSign, Drive or M365, Gusto, Trello | resume uploads, drafts for manual send |
 | `job-post-builder` | none | DocuSign, Drive or M365 | fully standalone |
 | `contract-review` | none (file upload) | DocuSign, Drive or M365, Gmail or M365 | file upload is the primary mode |
-| `tax-season-organizer` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) | Expensify, Gusto, PayPal, Ramp, Square, Stripe | CSV/document upload; the tax math is US-only (`../../../shared/currency-and-locale.md`) |
+| `tax-season-organizer` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) | Expensify, Gusto, PayPal, Ramp, Square, Stripe | CSV/document upload; the tax math is US-only (`../../smb-router/shared/currency-and-locale.md`) |
 | `ticket-deflector` | a payments connector (PayPal, Square, or Stripe), a CRM, or Mail | Atlassian, RingEx Chat, Shopify, Zoho Desk | pasted text |
 
 Ledger capability notes (what each holds, per its own reference files):
 - **MYOB** — P&L, AR and AP balances, sales totals, payment terms. No bank or cash balances, no vendor or payee detail, no customer email addresses. A skill that needs those asks the owner or uses another source, and says so.
 - **Xero** — P&L, bank transactions, bills, invoices, aged receivables, organisation record. Bill and invoice attachments are visible. See `../../month-end-prep/reference/xero-reconcile.md`.
 - **NetSuite** — full ledger via reports and SuiteQL. Common at the larger end of the segment.
-- **QuickBooks** — full ledger, with the report traps in `../../../shared/quickbooks-report-traps.md`.
+- **QuickBooks** — full ledger, with the report traps in `../../smb-router/shared/quickbooks-report-traps.md`.
 - **Zoho Books** — invoices, estimates, sales orders, expenses, purchase orders, customer payments, bank and cash account balances, contacts with a 1099 flag, organisation record. No bill object, no bank-transaction feed, no journals, no report endpoints (P&L, cash flow, aging). A skill that needs those asks for the export and says so; see `../../month-end-prep/reference/zoho-books-reconcile.md`.
 - Two ledgers connected: read both, one named as the source of record for totals, never summed.
 
-Storefront and point-of-sale capability notes (what each holds, per its own reference files; the category is defined in `../../../shared/connector-neutrality.md`):
-- **Shopify** — orders, customers, products with images, stock levels, and ShopifyQL analytics; shop record carries country and currency. No payouts: the connector's scopes exclude Shopify Payments, so settlement timing is asked of the owner, never inferred (`../../cash-flow-snapshot/reference/v2_sources.md`). One `productId` per inventory read (`../../../shared/connector-call-shapes.md`).
+Storefront and point-of-sale capability notes (what each holds, per its own reference files; the category is defined in `../../smb-router/shared/connector-neutrality.md`):
+- **Shopify** — orders, customers, products with images, stock levels, and ShopifyQL analytics; shop record carries country and currency. No payouts: the connector's scopes exclude Shopify Payments, so settlement timing is asked of the owner, never inferred (`../../cash-flow-snapshot/reference/v2_sources.md`). One `productId` per inventory read (`../../smb-router/shared/connector-call-shapes.md`).
 - **Square** — orders with line items, catalog with images, inventory counts, payments, and payouts; merchant record carries country and currency. Payments list one location per call, so skills iterate locations. Payouts can be structurally absent on a production account.
 - A storefront alone satisfies any gate written as "a CRM, a payments connector, or a storefront": order history is who bought what and when.
 - Storefront and payments connectors both connected: an order and its settlement are one sale. Revenue comes from the one the owner names as source of record; the other supplies timing, fees, or stock.

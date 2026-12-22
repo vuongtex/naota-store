@@ -2,7 +2,7 @@
 
 Everyone who applied hears back. Drafted in the owner's voice, sent only with approval.
 
-Read [the shared voice profile](../../../shared/voice-profile.md) before drafting. A hiring email that sounds like a corporate HR department from a four-truck company reads as fake, and candidates notice.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md) before drafting. A hiring email that sounds like a corporate HR department from a four-truck company reads as fake, and candidates notice.
 
 ---
 

@@ -147,11 +147,11 @@ Organize by what matters to them, using stored context. Five buckets, lead with 
 
 Two or three sentences per bucket, then: "What's on your mind? I'll get you to the right place."
 
-Alongside the chat answer, render the overview as a visual catalog — an HTML artifact using the house artifact style (`../../shared/artifact-style.md`). Not a data page: grouped by job to be done using the five buckets above (money, growth, customers, week, build your own), never alphabetically, with each entry carrying its name, one line on what it does, and its exact trigger phrase from the routing table. Lead with the bucket matching the owner's stored headaches. The chat answer stays; the catalog is the page they come back to.
+Alongside the chat answer, render the overview as a visual catalog — an HTML artifact using the house artifact style (`../smb-router/shared/artifact-style.md`). Not a data page: grouped by job to be done using the five buckets above (money, growth, customers, week, build your own), never alphabetically, with each entry carrying its name, one line on what it does, and its exact trigger phrase from the routing table. Lead with the bucket matching the owner's stored headaches. The chat answer stays; the catalog is the page they come back to.
 
 ### Step 5 — Connector-aware routing
 
-Before recommending, check which connectors are active. A product the owner connected themselves and the plugin's own registration of it (`small-business:<name>`) are one connector, not two — use whichever is authorized, and never count them as two sources in a category (`../../shared/connector-neutrality.md`, "One connector, two registrations"). Three rules, in order:
+Before recommending, check which connectors are active. A product the owner connected themselves and the plugin's own registration of it (`small-business:<name>`) are one connector, not two — use whichever is authorized, and never count them as two sources in a category (`../smb-router/shared/connector-neutrality.md`, "One connector, two registrations"). Three rules, in order:
 
 **1. Prefer what is already connected.** When a skill can run on more than
 one MCP, the connected one wins — always. Never recommend connecting a new
@@ -178,7 +178,7 @@ Remember the answer for the session (and offer to store it in the business
 context as the source of record), so the same question is not asked twice.
 After the choice the skill may still read the other connector for anything
 it uniquely holds, but every total comes from the named source of record and
-is never summed across both — the rule is `../../shared/connector-neutrality.md`.
+is never summed across both — the rule is `../smb-router/shared/connector-neutrality.md`.
 
 **3. If the best match needs a connector that's missing:**
 
@@ -207,7 +207,7 @@ No match: check whether `build-agent` fits — "I do this every week" is buildab
 - **Never skip confirmation** before triggering anything.
 - **Never silently route to a broken command.** Missing connector gets named first, with the fallback offered.
 - **Never pick between two connected equals silently.** Two connected MCPs that both fit means a multiple-choice question, once per session — then the answer sticks.
-- **Never rank vendors.** Gates are categories. Same-category connectors are peers (`../../shared/connector-neutrality.md`).
+- **Never rank vendors.** Gates are categories. Same-category connectors are peers (`../smb-router/shared/connector-neutrality.md`).
 - **Adapt to context.** Lead with the bucket matching their stored headaches.
 
 ## Reference files

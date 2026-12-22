@@ -114,7 +114,7 @@ already have for them and confirm by voice before any money moves.
 
 Check the sending domain character by character while you are there. Lookalike domains are the usual delivery method.
 
-This rule is plugin-wide (`../../../shared/untrusted-content.md`): it travels with a bill handed to `ap-processor` and with every other skill that reads inbound content.
+This rule is plugin-wide (`../../smb-router/shared/untrusted-content.md`): it travels with a bill handed to `ap-processor` and with every other skill that reads inbound content.
 
 ---
 

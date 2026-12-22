@@ -297,26 +297,31 @@ def test_fallbacks():
     expect("CLI and buffer both failing: ERROR naming both causes",
            out.startswith("ERROR") and "not a group" in out and "MCP not running" in out, out)
 
-    # Issue 1221: the first read gets a 404, the retry succeeds.
+    # The first read gets a 404, the retry succeeds.
     W.history = lambda n: ((False, None, "Get history failed: Request failed with status code 404") if n == 1
                            else (True, GROUP_HISTORY, ""))
     W.buffer = (True, {"messages": []}, "")
     got = json.loads(call(thread_id="g1", describe=False))
-    expect("1221: a 404 is retried once", len(W.history_calls) == 2, W.history_calls)
-    expect("1221: the retry's photos come back from Zalo, no history_error",
+    expect("a 404 is retried once", len(W.history_calls) == 2, W.history_calls)
+    expect("the retry's photos come back from Zalo, no history_error",
            got["ok"] and got["source"] == "zalo" and "history_error" not in got and ids(got["images"]) == ["101", "103"],
            got)
 
     W.history = (False, None, "Get history failed: Request failed with status code 404")
     out = call(thread_id="g404")
-    expect("1221: a lasting 404 is tried twice, not more", len(W.history_calls) == 2, W.history_calls)
-    expect("1221: empty buffer: ERROR says it is Zalo's side and likely passes later, with the 404",
-           out.startswith("ERROR") and all(bit in out for bit in ("phía máy chủ Zalo", "lần chạy sau", "404")), out)
+    expect("a lasting 404 is tried twice, not more", len(W.history_calls) == 2, W.history_calls)
+    expect("empty buffer: ERROR says old photos may be gone for good, promises nothing, says what to do",
+           out.startswith("ERROR") and all(bit in out for bit in ("có thể vẫn không được", "2 giờ gần nhất", "gửi lại ảnh", "404"))
+           and "sẽ đọc được. " not in out.replace("Đừng hẹn là lần sau sẽ đọc được. ", ""), out)
+    W.history = (False, None, "socket hang up")
+    out = call(thread_id="g404")
+    expect("a network failure is told apart from the removed address", "thử lại sau ít phút" in out and "gỡ dần" not in out, out)
+    W.history = (False, None, "Get history failed: Request failed with status code 404")
     W.buffer = (True, DM_BUFFER, "")
     got = json.loads(call(thread_id="g404"))
-    expect("1221: photos from the buffer alone carry history_error",
+    expect("photos from the buffer alone carry history_error",
            got["ok"] and got["source"] == "mcp" and "2 giờ" in got.get("history_error", ""), got)
-    expect("1221: a timeout is not a passing failure, a 404 is",
+    expect("a timeout is not a passing failure, a 404 is",
            not R.is_passing_failure("lệnh Zalo quá 60 giây (timeout)")
            and R.is_passing_failure("Request failed with status code 404")
            and R.is_passing_failure("socket hang up"))

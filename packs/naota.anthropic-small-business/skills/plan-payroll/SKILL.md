@@ -57,7 +57,7 @@ Ray Okonkwo sees it in four lines: cash short USD 4,200 on the 15th, three remin
 
 ## Output
 
-**Deliver the Step 4 recap per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+**Deliver the Step 4 recap per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the recap as an HTML page in the house style — the cash verdict as the lead stat tile, the reminders sent and their projected collections in tabular-nums, and the staged run's totals with a pill on any flag left open. Projected cash is labeled projected.
 - **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
@@ -76,7 +76,7 @@ If no ledger is reachable (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — w
 - **Do not batch the anomaly review.** One decision per person per issue.
 - **Do not treat a missing payroll connector as a blocker.** The run sheet is a designed path. Check for QuickBooks Payroll before concluding there is no payroll source; a business on QuickBooks often has it without having Gusto.
 - **Do not promise collected cash as if it landed.** Projected is projected; label it.
-- **Do not reproduce anyone's SSN, date of birth, home address, or bank number** anywhere in the chain's outputs (`../../shared/personal-data.md`).
+- **Do not reproduce anyone's SSN, date of birth, home address, or bank number** anywhere in the chain's outputs (`../smb-router/shared/personal-data.md`).
 
 ## After the chain
 

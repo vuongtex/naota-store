@@ -664,8 +664,8 @@ def source_page(cfg: dict, sources: dict, info: dict = None) -> str:
     swaps = [s for e in cfg["lay"] for s in e.get("viet_lai") or []]
     if swaps:
         out += ["", "Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ",
-                "cài tay của tác giả. Lý do: Naota không có biến `CLAUDE_PLUGIN_ROOT` của plugin Claude",
-                "Code, còn `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.", "",
+                "cài tay của tác giả. Lý do: trong Naota mỗi skill nằm riêng một thư mục, không có thư mục",
+                "chung của plugin Claude Code. `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.", "",
                 "| Chữ gốc | Chữ trong gói |", "|---|---|"]
         out += [f"| `{s['cu']}` | `{s['moi']}` |" for s in swaps]
     return "\n".join(out) + "\n"

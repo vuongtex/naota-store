@@ -1,6 +1,6 @@
 # Reply drafting
 
-Read [the shared voice profile](../../../shared/voice-profile.md) first. Every draft here goes out under the owner's name, and voice drift between skills is the thing owners notice fastest.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md) first. Every draft here goes out under the owner's name, and voice drift between skills is the thing owners notice fastest.
 
 If no profile exists, write plainly in a neutral register and say the profile is missing. Do not guess a personality — a guessed voice produces exactly the generic copy the owner is trying to escape.
 

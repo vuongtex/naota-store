@@ -49,8 +49,8 @@ tác giả đặt chúng:
 | `skills/seo/.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` |
 
 Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ
-cài tay của tác giả. Lý do: Naota không có biến `CLAUDE_PLUGIN_ROOT` của plugin Claude
-Code, còn `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.
+cài tay của tác giả. Lý do: trong Naota mỗi skill nằm riêng một thư mục, không có thư mục
+chung của plugin Claude Code. `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.
 
 | Chữ gốc | Chữ trong gói |
 |---|---|

@@ -21,7 +21,7 @@ Unfulfilled orders past their promised window belong near the top. They are time
 
 ## The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books
 
-Whichever is connected is the system of record for cash, revenue, and AR, and the pulse reports the number the owner's bookkeeper or controller sees. Ledgers are peers (`../../../shared/connector-neutrality.md`): none takes precedence over another. Same metrics, same sections; only the tool names change (`data_sources.md`).
+Whichever is connected is the system of record for cash, revenue, and AR, and the pulse reports the number the owner's bookkeeper or controller sees. Ledgers are peers (`../../smb-router/shared/connector-neutrality.md`): none takes precedence over another. Same metrics, same sections; only the tool names change (`data_sources.md`).
 
 **Two ledgers connected: read both, total from one.** Ask which is the source of record, say which in the Appendix, and take cash, revenue, and AR totals from that one. The other supplies only what it uniquely holds.
 

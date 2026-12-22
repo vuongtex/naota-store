@@ -19,7 +19,7 @@ Useful filters, in rough order of value for this segment:
 
 Pull contacts by title rather than by name. For SMB targets the decision-maker titles worth searching are owner, president, general manager, operations manager, and facilities manager. Titles vary enormously by trade — check what the owner's existing contacts are called and search for those.
 
-**Clay** is a peer of Apollo (`../../../shared/connector-neutrality.md`): whichever is connected runs the search. Same approach, different tool — `find-and-enrich-company` for the look-alike companies, `find-and-enrich-contacts-at-company` for the people. Both are metered; name the estimated credits before searching.
+**Clay** is a peer of Apollo (`../../smb-router/shared/connector-neutrality.md`): whichever is connected runs the search. Same approach, different tool — `find-and-enrich-company` for the look-alike companies, `find-and-enrich-contacts-at-company` for the people. Both are metered; name the estimated credits before searching.
 
 ---
 

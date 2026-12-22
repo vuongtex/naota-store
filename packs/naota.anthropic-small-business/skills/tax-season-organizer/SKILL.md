@@ -42,7 +42,7 @@ User: "I need to send out 1099s"
 
 ## Step 0 — Check the country first
 
-Both paths below are **US federal tax**: self-employment tax, the federal bracket table, 1099-NEC and W-9. Before choosing a mode, read `Country` from the `## Business context` block (rule: `../../shared/currency-and-locale.md`). If it is absent, ask.
+Both paths below are **US federal tax**: self-employment tax, the federal bracket table, 1099-NEC and W-9. Before choosing a mode, read `Country` from the `## Business context` block (rule: `../smb-router/shared/currency-and-locale.md`). If it is absent, ask.
 
 - **US** → continue to Determine mode.
 - **Anything else** → say so in one line and stop the US math: *"The quarterly-estimate and 1099 paths here are built for US federal tax. Your books are in the UK, so I'll get your closed-books packet ready for your accountant instead of a US estimate."* Then offer `/close-month` for the periods in scope. Do not run a US calculation on a non-US business, and do not relabel one as a generic estimate.
@@ -65,7 +65,7 @@ If the intent is ambiguous, ask: "Are you looking at your estimated tax payment 
 
 ### 1. Pull YTD financials
 
-Use the connected ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — peers, per `../../shared/connector-neutrality.md`) to pull a Profit & Loss report from January 1 of the current year through the last day of the most recently completed quarter. Capture:
+Use the connected ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — peers, per `../smb-router/shared/connector-neutrality.md`) to pull a Profit & Loss report from January 1 of the current year through the last day of the most recently completed quarter. Capture:
 - **Gross revenue** (total income)
 - **Total expenses** (operating expenses, COGS, etc.)
 - **Net ordinary income** = revenue − expenses
@@ -172,7 +172,7 @@ accountant has to decide whether a 1099-NEC is also needed.
 - **Don't merge payees automatically.** Flag likely duplicates for human review.
 - **Don't file anything.** The output is prep material. Filing is out of scope.
 - **Corporation exemption is a judgment call.** Note it; don't auto-exclude.
-- **Never reproduce a contractor's SSN or a full bank or card number** in the packet, the chat, or a rendered page. A business EIN on a 1099 is the one designed exception (`../../shared/personal-data.md`).
+- **Never reproduce a contractor's SSN or a full bank or card number** in the packet, the chat, or a rendered page. A business EIN on a 1099 is the one designed exception (`../smb-router/shared/personal-data.md`).
 
 ## More sources
 
@@ -185,7 +185,7 @@ Same tax math, same accountant packet. More sources, fewer assumptions to state.
 
 ## Output
 
-**Deliver the estimate or 1099 package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+**Deliver the estimate or 1099 package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the summary as an HTML page in the house style — the estimate or 1099 count as the lead stat tile, the assumptions table, missing W-9s as rows with a pill each, and the deadline up top. Open with the not-tax-advice line. The accountant documents themselves keep the structure in `reference/output-formats.md`.
 - **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.

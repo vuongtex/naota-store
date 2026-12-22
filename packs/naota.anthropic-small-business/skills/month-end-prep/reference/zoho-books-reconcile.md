@@ -143,7 +143,7 @@ Two things the connector does supply for this leg:
 year end is the last day of the month before the index). Read them at the
 start of the close if the business context does not carry them, and use them
 for every amount, the thresholds, and whether Step 9 offers `/tax-prep`. The
-rule is `../../../shared/currency-and-locale.md`.
+rule is `../../smb-router/shared/currency-and-locale.md`.
 
 ---
 
@@ -151,7 +151,7 @@ rule is `../../../shared/currency-and-locale.md`.
 
 Take this path only when no Zoho Books entry works. An unauthorized
 `small-business:zoho-books` beside the owner's own live Zoho Books is connected —
-call the owner's entry instead (`../../../shared/connector-neutrality.md`, "One
+call the owner's entry instead (`../../smb-router/shared/connector-neutrality.md`, "One
 connector, two registrations").
 
 Ask for **three exports**: the **Profit and Loss** report, the **Account

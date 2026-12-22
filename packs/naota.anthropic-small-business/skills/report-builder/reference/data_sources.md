@@ -6,7 +6,7 @@ Metric-to-connector mapping. Pull everything in one parallel batch; never serial
 
 ## The ledger — the spine of most reports
 
-Most SMB reports resolve to the accounting ledger. Whichever is connected — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — is the source; they are peers (`../../../shared/connector-neutrality.md`). The metric families below are written against QuickBooks report names; the NetSuite, Xero, MYOB, and Zoho Books sections say where each family comes from there. Amounts carry the business's currency code (`../../../shared/currency-and-locale.md`).
+Most SMB reports resolve to the accounting ledger. Whichever is connected — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — is the source; they are peers (`../../smb-router/shared/connector-neutrality.md`). The metric families below are written against QuickBooks report names; the NetSuite, Xero, MYOB, and Zoho Books sections say where each family comes from there. Amounts carry the business's currency code (`../../smb-router/shared/currency-and-locale.md`).
 
 ### QuickBooks
 
@@ -15,7 +15,7 @@ Most SMB reports resolve to the accounting ledger. Whichever is connected — MY
 | Revenue, expenses, net income | Profit and Loss report — from the rows or `monthlyBreakdown`, never the summary's `totalExpenses` / `grossProfit` / `grossProfitMargin`, which report 0 / 100% against real rows (Trap 2) |
 | Revenue by location or class | P&L with class or location split |
 | AR aging | AR aging summary, always constrained — see below |
-| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../../shared/quickbooks-report-traps.md` Trap 6) |
+| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../smb-router/shared/quickbooks-report-traps.md` Trap 6) |
 | Cash position | Balance sheet |
 | Sales by customer | Sales by customer summary, rollup rows filtered — see below |
 | Sales by product | Sales by product summary |

@@ -154,7 +154,7 @@ and I'll do the rest — same output, one extra step for you.
 
 **Name the specific record.** "Some discrepancies" is unusable. "USD 412 on the Continental file, line 34" is actionable.
 
-**Match the owner's voice when drafting for them.** If the built skill drafts anything in the owner's name — email, post, reply, letter — its draft step must read [the shared voice profile](../../../shared/voice-profile.md) first, written from a SKILL.md as the two-levels-up path to `shared/voice-profile.md`. Add the new skill to that file's reader table so a correction the owner makes once holds everywhere.
+**Match the owner's voice when drafting for them.** If the built skill drafts anything in the owner's name — email, post, reply, letter — its draft step must read [the shared voice profile](../../smb-router/shared/voice-profile.md) first, written from a SKILL.md as the two-levels-up path to `shared/voice-profile.md`. Add the new skill to that file's reader table so a correction the owner makes once holds everywhere.
 
 ---
 

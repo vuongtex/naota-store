@@ -2,7 +2,7 @@
 
 How to write ads that sound like the owner, and how to hand a visual off to Canva.
 
-Read [the shared voice profile](../../../shared/voice-profile.md) first. Ads carry the owner's name and their neighbors see them. Generic ad-speak in a local market is worse than no ad.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md) first. Ads carry the owner's name and their neighbors see them. Generic ad-speak in a local market is worse than no ad.
 
 ---
 

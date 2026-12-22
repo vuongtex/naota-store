@@ -168,6 +168,8 @@ def answer_for(route, body, shop="55"):
         if filters["createdAtTo"] - filters["createdAtFrom"] >= 31 * DAY:
             return {"code": 0, "errorCode": "ERR_INVALID_FORM_FIELDS",
                     "messages": {"createdAtFrom": "chỉ hỗ trợ lấy đơn hàng trong 31 ngày"}}
+    if shop == "dead-token" or (shop == "needs-secret" and route.endswith("checkaccesstoken")):
+        return {"code": 0, "errorCode": "ERR_400", "messages": ["thiếu secretKey"]}
     special = special_answer(shop, route, body)
     if special is not None:
         return special
@@ -526,6 +528,19 @@ for shop in ("limit-429", "limit-ERR_429", "limit-ERR_EXCEEDED_RATE_LIMIT", "lim
           and (shop == "limit-html" or "15:32:00 ngày 05/12/2024" in msg), msg)
 LOG.take()
 
+
+# Nhanh.vn documents a secret key for checkaccesstoken: a refusal there alone must not fail a good token.
+_, _, res, _ = session(ENTRY, shop_env("needs-secret"), [("check_token", {})])
+asked = [r["route"] for r in LOG.take()]
+check("check_token: refused without the secret key, proven by one small read", not res[0].get("isError")
+      and json.loads(body_text(res[0]))["tokenWorks"] is True and asked[-1] == "/v3.0/product/list", (asked, res))
+_, _, res, _ = session(ENTRY, shop_env("dead-token"), [("check_token", {})])
+check("check_token: a token that reads nothing is reported as refused", res[0].get("isError") is True, res)
+LOG.take()
+session(ENTRY, shop_env("limit-429"), [("check_token", {})])
+check("check_token: a rate limit is not followed by more calls", len(LOG.take()) == 1)
+guide = json.dumps(json.loads((STORE / "packs/naota.nhanh/connectors/nhanh.json").read_text(encoding="utf-8")), ensure_ascii=False)
+check("the guide sends nobody to a third party token page", "resproxy" not in guide)
 
 # Input framing.
 def raw_session(chunks):

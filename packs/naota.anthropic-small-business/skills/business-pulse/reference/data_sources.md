@@ -4,7 +4,7 @@ Exact mapping from each pulse section to the MCP tool that produces it. **Dispat
 
 ## Cash & Finance (the ledger)
 
-Whichever ledger is connected feeds this section — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, as peers (`../../../shared/connector-neutrality.md`). The QuickBooks table is first only because it is the longest; the Xero, NetSuite, MYOB, and Zoho Books tables below map the same metrics. Amounts carry the business's currency code (`../../../shared/currency-and-locale.md`); thresholds are in that currency.
+Whichever ledger is connected feeds this section — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, as peers (`../../smb-router/shared/connector-neutrality.md`). The QuickBooks table is first only because it is the longest; the Xero, NetSuite, MYOB, and Zoho Books tables below map the same metrics. Amounts carry the business's currency code (`../../smb-router/shared/currency-and-locale.md`); thresholds are in that currency.
 
 ### QuickBooks
 
@@ -70,7 +70,7 @@ Use whichever payment connectors are available. If both PayPal and Square are co
 
 | Metric | Tool | Notes |
 |---|---|---|
-| Pipeline by stage | `search_crm_objects` type=deals (`get_crm_objects` needs explicit IDs; see `../../../shared/connector-call-shapes.md`) | Group by deal stage; sum amount |
+| Pipeline by stage | `search_crm_objects` type=deals (`get_crm_objects` needs explicit IDs; see `../../smb-router/shared/connector-call-shapes.md`) | Group by deal stage; sum amount |
 | Deals closed this week | `search_crm_objects` | Filter closedate in window, stage = closed-won |
 | Deals gone cold | `search_crm_objects` | Filter `notes_last_updated` > 7 days ago, open stage. That is HubSpot's "Last Activity Date" on deals — there is no `hs_last_activity_date` or `hs_lastactivitydate` property |
 | New leads this week | `search_crm_objects` | Filter createdate in window |

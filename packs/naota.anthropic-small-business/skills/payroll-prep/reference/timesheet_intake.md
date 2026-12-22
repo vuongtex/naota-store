@@ -49,7 +49,7 @@ Pull, tool by tool:
 | Roster, rates, classifications | `list_employees` and its compensations | Employment status and the active flag are separate fields (below). |
 | Prior run | `list_payrolls`, `get_payroll` | The last processed run's per-person totals, for the comparison. |
 
-A missing punch the owner fills in is written with `record_time`, per Step 2 of the SKILL.md — owner-stated times only, shown first. The required parameters and the id and re-read traps are in the `record_time` row of `../../../shared/connector-call-shapes.md`; this file does not repeat them.
+A missing punch the owner fills in is written with `record_time`, per Step 2 of the SKILL.md — owner-stated times only, shown first. The required parameters and the id and re-read traps are in the `record_time` row of `../../smb-router/shared/connector-call-shapes.md`; this file does not repeat them.
 
 Rates come from Gusto, never from the timesheet. A rate written on a paper timesheet is a note, not a record.
 

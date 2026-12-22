@@ -4,7 +4,7 @@ This is the exact structure every pulse must follow. Do not reorder sections. Om
 
 Variables in `{{double braces}}` are placeholders — replace with computed values. Arrow convention: ▲ up, ▼ down, ▬ flat (<1% change). Always show the delta value after the arrow.
 
-`{{CCY}}` is the business's ISO currency code from the `## Business context` block (`../../../shared/currency-and-locale.md`) — `AUD`, `GBP`, `USD`. Never emit a bare `$`.
+`{{CCY}}` is the business's ISO currency code from the `## Business context` block (`../../smb-router/shared/currency-and-locale.md`) — `AUD`, `GBP`, `USD`. Never emit a bare `$`.
 
 ---
 
@@ -104,6 +104,6 @@ overdue. Call Sarah Chen at 415-555-0192 today."}}
 
 1. **Amounts**: the business's currency code, then the figure — `AUD 43k` for thousands, `GBP 1.2m` for millions. No unnecessary decimals, never a bare symbol.
 2. **Percentages**: one decimal for trends (e.g. "▲ 8.3%"), integers elsewhere.
-3. **Dates**: human-readable in prose, in the owner's country convention ("14 Apr" for most countries, "Apr 14" for the US — `../../../shared/currency-and-locale.md`); ISO in metadata ("2026-04-14").
+3. **Dates**: human-readable in prose, in the owner's country convention ("14 Apr" for most countries, "Apr 14" for the US — `../../smb-router/shared/currency-and-locale.md`); ISO in metadata ("2026-04-14").
 4. **Arrow spacing**: `▲ USD 2k` not `▲USD 2k`.
 5. **Length**: aim for one page. Two pages max. If a section balloons, tighten prose.

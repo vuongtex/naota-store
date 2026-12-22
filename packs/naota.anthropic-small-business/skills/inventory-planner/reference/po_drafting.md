@@ -36,7 +36,7 @@ One PO per vendor. Standard contents:
 
 ## Vendor email
 
-Read the shared voice profile at `../../../shared/voice-profile.md` before writing. These go out under the owner's name to people they have real relationships with, and a message that sounds like software damages that.
+Read the shared voice profile at `../../smb-router/shared/voice-profile.md` before writing. These go out under the owner's name to people they have real relationships with, and a message that sounds like software damages that.
 
 Keep it short. The useful content is:
 

@@ -51,7 +51,7 @@ are the ones losing money, so they go first.
 
 ## Rewriting
 
-Read [the shared voice profile](../../../shared/voice-profile.md). Product copy carries the store's voice as much as email does.
+Read [the shared voice profile](../../smb-router/shared/voice-profile.md). Product copy carries the store's voice as much as email does.
 
 **Titles.** What it is, then the distinguishing detail. Brand, model, size, and material where they matter to a buyer.
 

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.hostinger
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Hostinger"}
 description:
   vi: "Tên miền nào sắp hết hạn, tháng này phải trả gì cho Hostinger, VPS còn khoẻ không? Cứ hỏi trong chat. Lúc đầu Naota chỉ xem. Muốn nó đổi DNS hay cài WordPress thì mở Toàn quyền. Lấy token ở hPanel, máy cần Node.js 20."

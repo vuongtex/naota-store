@@ -4,7 +4,7 @@ Ray Okonkwo runs Okonkwo Mechanical, an HVAC company with four techs. Canva
 Pro is connected. No Shopify (he is a service business, not retail). HubSpot
 is on Starter, so social staging is not available and the CSV path is used.
 
-Voice profile is already built and is the one in `../../../../shared/voice-profile.md`:
+Voice profile is already built and is the one in `../../../smb-router/shared/voice-profile.md`:
 short sentences, contractions, "the work" not "solutions," never "reach out."
 
 ---

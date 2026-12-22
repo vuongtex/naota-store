@@ -28,11 +28,11 @@ its "needs attention" signal: [reference/quickbooks-reconcile.md](reference/quic
 [reference/xero-reconcile.md](reference/xero-reconcile.md),
 [reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md); NetSuite and MYOB
 are in [reference/v2_sources.md](reference/v2_sources.md). Ledgers are peers
-(`../../shared/connector-neutrality.md`): if two are connected, ask which holds the
+(`../smb-router/shared/connector-neutrality.md`): if two are connected, ask which holds the
 books being closed, read the other only for what it uniquely holds, and never sum a
 figure across both.
 
-Every amount is in the business's currency (`../../shared/currency-and-locale.md`).
+Every amount is in the business's currency (`../smb-router/shared/currency-and-locale.md`).
 The thresholds below (0.50, 0.01, 25) are in that currency.
 
 If a connector is missing, Claude falls back to asking for a CSV export — it won't
@@ -236,7 +236,7 @@ specs and PDF layout details.
 
 Also deliver the close as a page, per the owner's stored output preference —
 never default to a markdown file. Check the `## Business context` block's
-`Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+`Output preference` (shared style guide rule, `../smb-router/shared/artifact-style.md`):
 
 - **Visual artifact (the default):** render the close as an HTML page in the
   house style — additive to the chat summary and the files, never a
@@ -277,7 +277,7 @@ Max three offers. Never repeat an offer the owner declined this session.
 - **Always pause at Step 6** before producing outputs. Unresolved flags must be
   acknowledged or explicitly skipped.
 - **Never reproduce per-person pay, SSNs, or bank numbers** in the close package
-  beyond the journal totals (`../../shared/personal-data.md`).
+  beyond the journal totals (`../smb-router/shared/personal-data.md`).
 
 ## Graceful degradation
 
@@ -306,7 +306,7 @@ Read `reference/v2_sources.md` for the mapping:
 
 Same close sequence, same packet. More sources reconciled.
 
-**QuickBooks summary fields lie.** Read `../../shared/quickbooks-report-traps.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**QuickBooks summary fields lie.** Read `../smb-router/shared/quickbooks-report-traps.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
 
 ## Reference files
 

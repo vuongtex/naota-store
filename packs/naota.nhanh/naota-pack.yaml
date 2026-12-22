@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.nhanh
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Nhanh.vn"}
 description:
   vi: "Mỗi sáng hỏi Naota \"hôm qua shop thu bao nhiêu, kho còn gì\", nó tra Nhanh.vn rồi báo lại. Yên tâm là nó không đổi được đơn hay giá. Cần ba mã lấy ở open.nhanh.vn, máy có Node.js 18. Giữ kín Access Token: ai có nó sẽ xem được hết số bán hàng."

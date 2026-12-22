@@ -29,7 +29,7 @@ Everything downstream depends on these. Anything missing gets asked for once and
 The preferred source. Pull:
 
 - Orders with line items over the lookback window, at least 90 days, 400 days if seasonality is in scope
-- Inventory levels per variant per location (`get-inventory-levels` takes one `productId` per call; loop the products the run needs — `../../../shared/connector-call-shapes.md`)
+- Inventory levels per variant per location (`get-inventory-levels` takes one `productId` per call; loop the products the run needs — `../../smb-router/shared/connector-call-shapes.md`)
 - Product and variant records for cost, price, and vendor
 
 Watch for:

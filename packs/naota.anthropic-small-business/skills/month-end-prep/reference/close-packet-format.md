@@ -32,7 +32,7 @@ Required rows (in order):
 
 Include a MoM comparison column if prior-month data is available. Format amounts as
 currency using the business's ISO code, never a bare symbol: `"AUD "#,##0.00`,
-`"GBP "#,##0.00`, `"USD "#,##0.00` (`../../../shared/currency-and-locale.md`).
+`"GBP "#,##0.00`, `"USD "#,##0.00` (`../../smb-router/shared/currency-and-locale.md`).
 Negative values in red.
 
 ### Sheet 2: Reconciliation

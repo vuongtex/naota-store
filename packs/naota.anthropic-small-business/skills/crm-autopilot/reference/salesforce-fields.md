@@ -28,7 +28,7 @@ this skill is the same three-beat flow:
    access, and there is no delete operation, which matches this skill's
    first gate.
 
-Shape notes are in `../../../shared/connector-call-shapes.md`.
+Shape notes are in `../../smb-router/shared/connector-call-shapes.md`.
 
 ---
 

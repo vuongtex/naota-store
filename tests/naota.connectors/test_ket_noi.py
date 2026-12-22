@@ -28,7 +28,8 @@ class OldConnections(unittest.TestCase):
     """A saved connection keeps its command, so every address ever shipped must lead to the new one."""
 
     SHIPPED = {
-        "nhanh": (["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz"], ["nhanh-mcp"]),
+        "nhanh": (["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz", "nhanh-mcp-2.0.1.tgz"],
+                  ["nhanh-mcp"]),
         "pancake-chat": (["pancake-chat-mcp-1.1.0.tgz", "pancake-chat-mcp-1.1.1.tgz"], ["pancake-chat-mcp"]),
         "kiotviet": (["kiotviet-mcp-0.1.0-ba00e4a.tgz"], ["kiotviet-mcp", "mcp"]),
     }
@@ -42,6 +43,23 @@ class OldConnections(unittest.TestCase):
                 self.assertTrue((STORE / "mcp" / file).is_file(), f"{file} still serves packs not updated yet")
             edited = {"command": "npx", "args": ["-y", "--package=/home/me/own.tgz", *tail]}
             self.assertEqual(mcp_store._launch_command(edited, con)[1], edited["args"], "an edited command stays")
+
+
+class Pinned(unittest.TestCase):
+    def test_hostinger_runs_one_reviewed_release(self):
+        con = template("hostinger")
+        self.assertRegex(con["args"][-1], r"^hostinger-api-mcp@\d+\.\d+\.\d+$")
+        for old in ("hostinger-api-mcp", "hostinger-api-mcp@latest"):
+            self.assertEqual(mcp_store._launch_command({"command": "npx", "args": ["-y", old]}, con)[1], con["args"])
+
+
+class ConsentText(unittest.TestCase):
+    def test_tts_says_a_customer_chatbot_can_place_real_orders(self):
+        risk = template("tts-dropship")["risk"]
+        for words in ("CHATBOT TRẢ LỜI KHÁCH", "ĐƠN THẬT", "KHÔNG phải bạn"):
+            self.assertIn(words, risk)
+        card = (STORE / "packs/naota.tts-dropship/naota-pack.yaml").read_text(encoding="utf-8")
+        self.assertIn("chatbot trả lời khách cũng tạo được đơn thật", card)
 
 
 class XLevels(unittest.TestCase):

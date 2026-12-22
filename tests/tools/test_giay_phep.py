@@ -32,8 +32,8 @@ class Packages(unittest.TestCase):
                 self.assertIn("package/LICENSE", tar.getnames(), m["ten"])
 
     def test_older_builds_of_the_same_server_are_known(self):
-        self.assertEqual(mcp_dong_goi.tep_cu_cung_ten("nhanh-mcp-2.0.1.tgz"),
-                         ["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz"])
+        self.assertEqual(mcp_dong_goi.tep_cu_cung_ten("nhanh-mcp-2.0.2.tgz"),
+                         ["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz", "nhanh-mcp-2.0.1.tgz"])
         self.assertEqual(mcp_dong_goi.tep_cu_cung_ten("khong-co.tgz"), [])
 
     def test_repack_changes_nothing_but_the_added_file(self):

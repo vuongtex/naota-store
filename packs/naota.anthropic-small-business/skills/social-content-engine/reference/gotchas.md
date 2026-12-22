@@ -46,7 +46,7 @@ rewrite all 12 after the owner says "this doesn't sound like me."
 
 ### ✓ Good
 
-Read `../../../shared/voice-profile.md` first. Anchor on the never-dos before
+Read `../../smb-router/shared/voice-profile.md` first. Anchor on the never-dos before
 each caption, not just the first. If no profile exists, build one from their
 own posts and confirm it before drafting at volume.
 

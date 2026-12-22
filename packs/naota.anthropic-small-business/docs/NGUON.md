@@ -56,3 +56,18 @@ Giấy phép của tác giả: **Apache-2.0**. Bản gốc của giấy phép, n
 | `tax-prep` | `small-business/skills/tax-prep` |
 | `tax-season-organizer` | `small-business/skills/tax-season-organizer` |
 | `ticket-deflector` | `small-business/skills/ticket-deflector` |
+
+Vài tệp dùng chung của repo được chép thêm vào skill, đặt đúng chỗ bộ cài của
+tác giả đặt chúng:
+
+| Nằm trong gói | Lấy từ repo |
+|---|---|
+| `skills/smb-router/shared` | `small-business/shared` |
+
+Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ
+cài tay của tác giả. Lý do: trong Naota mỗi skill nằm riêng một thư mục, không có thư mục
+chung của plugin Claude Code. `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.
+
+| Chữ gốc | Chữ trong gói |
+|---|---|
+| `../../shared/` | `../smb-router/shared/` |
