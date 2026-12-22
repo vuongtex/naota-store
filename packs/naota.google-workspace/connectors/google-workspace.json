@@ -5,7 +5,7 @@
   "category": "Văn phòng",
   "icon": "assets/google-workspace.png",
   "status": "beta",
-  "description": "Một lần kết nối dùng được cả Gmail, Lịch, Drive, Docs, Sheets, Slides, Forms, Tasks và hơn nữa. Bạn tạo OAuth client một lần, mất chừng 10 phút, có chỉ dẫn từng bước. Lần đầu Naota dùng Google, trình duyệt sẽ mở ra NGAY TRÊN MÁY CHẠY NAOTA để bạn bấm đồng ý, nên máy đó cần có màn hình.",
+  "description": "Một chỗ lo hết đồ Google: nhờ Naota soạn thư nháp, đặt lịch hẹn, tìm tệp trong Drive, làm slide. Trước đó bạn tự tạo OAuth client, khoảng 10 phút. Máy chạy Naota phải có màn hình, vì cửa sổ xin phép của Google mở ngay trên máy đó.",
   "group_line": "Gmail, Lịch, Drive, Docs, Sheets trong MỘT kết nối. Máy cần có màn hình; Naota chạy trên VPS thì dùng thẻ Lịch và thẻ Gmail riêng.",
   "transport": "stdio",
   "needs_local_browser": true,

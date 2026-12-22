@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-marketing
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [marketing-campaign, article-writing, brand-discovery, brand-voice, content-engine, crosspost, seo, fal-ai-media, x-api]
 name:
   vi: "ECC: Làm marketing và nội dung"
   en: "ECC: Marketing and content work"
 description:
-  vi: "9 skill marketing từ ECC: lên chiến dịch nhiều kênh, viết bài dài đúng giọng thương hiệu, hỏi đáp để dựng sổ tay thương hiệu, hệ thống nội dung mạng xã hội, đăng một bài lên nhiều nơi, SEO, tạo ảnh và video bằng fal.ai, và dùng X API."
-  en: "9 ECC marketing skills: multi-channel campaigns, long articles in your brand voice, an interview that builds a brand book, a social content system, posting to many sites at once, SEO, images and video with fal.ai, and the X API."
+  vi: "Bắt đầu bằng buổi hỏi chuyện để AI hiểu thương hiệu bạn, rồi nhờ nó viết bài, lên lịch đăng, chỉnh một bài cho hợp từng mạng, sửa trang web để dễ được tìm thấy. 9 skill từ ECC. Làm ảnh, video cần tài khoản fal.ai và tốn phí. Đăng lên X cần mã API."
+  en: "Start with an interview so the AI learns your brand, then ask it for articles, a posting calendar, one post reshaped for each network, or fixes that help people find your site. Nine skills from ECC. Pictures and video need a paid fal.ai account; posting to X needs API keys."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"

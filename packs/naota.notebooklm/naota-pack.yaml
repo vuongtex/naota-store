@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.notebooklm
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Google NotebookLM"}
 description:
-  vi: "Làm việc với Google NotebookLM: xem notebook, đọc nguồn, hỏi đáp, thêm nguồn, lưu ghi chú, tạo bản tóm tắt hay audio. Chú ý: NotebookLM chưa có API chính thức nên kết nối này dùng phiên đăng nhập Google trong trình duyệt của bạn."
+  vi: "Bỏ tài liệu vào NotebookLM rồi nhờ Naota hỏi giúp, thêm nguồn mới, làm bản nghe để bật trên xe. Google chưa mở cổng chính thức, nên bạn phải dán phiên đăng nhập của mình. Ai có phiên này coi như đang ngồi trong tài khoản Google của bạn."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

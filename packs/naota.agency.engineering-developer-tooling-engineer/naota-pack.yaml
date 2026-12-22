@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-developer-tooling-engineer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư công cụ cho lập trình viên", en: "Developer Tooling Engineer"}
-description: {vi: "Làm công cụ dòng lệnh và nền tảng nội bộ dễ dùng cho lập trình viên. Lệnh dễ nhớ, báo lỗi dễ hiểu, khởi động nhanh, chạy được trên nhiều hệ điều hành.",
+description: {vi: "Đội kỹ thuật của bạn ngày nào cũng gõ lại mấy bước giống nhau? Agent này gom lại thành một lệnh ngắn, gõ sai thì nó nhắc cách sửa. Dùng được trên Windows, Mac, Linux.",
               en: "Expert developer-tooling and CLI engineer - building command-line tools and internal developer platforms with great DX: intuitive command design, helpful errors, shell completions, fast startup, cross-platform distribution, and scriptable, composable interfaces."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

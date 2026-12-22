@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-debug
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [node-inspect-debugger, python-debugpy, dogfood]
 name:
   vi: "Hermes: Tìm lỗi và kiểm thử"
   en: "Hermes: Debugging and testing"
 description:
-  vi: "3 skill từ Hermes Agent để tìm lỗi: gỡ lỗi Node.js qua --inspect và Chrome DevTools, gỡ lỗi Python bằng pdb và debugpy, và dùng thử web app để tìm lỗi rồi ghi lại bằng chứng."
-  en: "3 Hermes Agent skills for finding bugs: debug Node.js with --inspect and Chrome DevTools, debug Python with pdb and debugpy, and try out a web app to find bugs and record proof."
+  vi: "Dành cho người viết phần mềm. AI dừng chương trình Python hoặc Node.js đúng chỗ hỏng để xem bên trong, hoặc tự bấm thử trang web như người dùng rồi nộp danh sách lỗi kèm bằng chứng. Hermes Agent, 3 skill."
+  en: "For people who write software. The AI pauses a Python or Node.js program at the point where it breaks and looks inside, or clicks through your web app like a user and hands back a bug list with evidence. Three skills, from Hermes Agent."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

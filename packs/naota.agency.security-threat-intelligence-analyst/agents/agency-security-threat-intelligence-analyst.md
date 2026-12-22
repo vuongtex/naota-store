@@ -2,7 +2,7 @@
 type: agent
 slug: agency-security-threat-intelligence-analyst
 name: "Người phân tích tin tình báo an ninh mạng"
-role: "Theo dõi các nhóm tin tặc và cách chúng tấn công. Viết báo cáo dễ dùng và tạo quy tắc phát hiện để bắt được mối đe dọa thật."
+role: "Ai đang nhắm vào ngành của bạn, họ hay vào bằng đường nào? Agent trả lời trong một bản tin ngắn, rồi viết luật để phần mềm bảo mật nhận ra dấu vết của họ. Dành cho đội an ninh mạng, chỉ để phòng thủ."
 tags:
 - "Bảo mật"
 - "Agency Agents"

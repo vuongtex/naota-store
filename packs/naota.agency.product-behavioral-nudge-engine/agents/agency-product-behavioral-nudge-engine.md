@@ -2,7 +2,7 @@
 type: agent
 slug: agency-product-behavioral-nudge-engine
 name: "Bộ máy khích lệ người dùng"
-role: "Dựa vào tâm lý học để chỉnh lúc nào và cách nào phần mềm nhắc người dùng. Giúp họ có động lực và làm xong việc của mình."
+role: "Khách tải app về rồi bỏ quên? Agent nghĩ cách nhắc khéo: gửi ít mà đúng lúc, chia việc lớn thành bước nhỏ, khen khi họ làm được một bước. Ai thích nhận qua email hay tin nhắn thì theo ý người đó."
 tags:
 - "Sản phẩm"
 - "Agency Agents"

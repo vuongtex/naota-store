@@ -2,7 +2,7 @@
 type: agent
 slug: agency-healthcare-customer-service
 name: "Chăm sóc khách hàng ngành y tế"
-role: "Hỗ trợ bệnh nhân một cách ân cần: đặt lịch khám, hỏi về viện phí, bảo hiểm và giải quyết phàn nàn. Chuyển cho bác sĩ hay nhân viên phụ trách khi cần."
+role: "Cho phòng khám cần người trả lời khách nhẹ nhàng: đổi giờ khám, giải thích hoá đơn, nghe khách bực mình. Agent không chẩn bệnh. Câu nào về bệnh hay ca gấp thì nó đưa ngay cho người có chuyên môn."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -4,7 +4,7 @@
   "status": "beta",
   "category": "Kho ứng dụng",
   "icon": "assets/composio.png",
-  "description": "Composio là một cổng nối nhiều ứng dụng: chỉ một kết nối mà dùng được hơn 500 app (Gmail, Notion, Google Sheets, GitHub, Linear, Slack...). Naota tìm lệnh, nối tài khoản của từng app và làm việc qua Composio, không cần một kết nối riêng cho mỗi app. Chỉ cần dán API key (bắt đầu bằng ck_).",
+  "description": "Bảo Naota \"nối Notion giúp tôi\", nó gửi link để bạn tự đăng nhập, rồi làm việc luôn với app đó. Lấy key ck_ ở Composio, dán một lần, dùng cho hơn 500 app. Muốn đọc hay sửa thật phải mở mức Toàn quyền: Naota không tách được lệnh đọc với lệnh ghi ở đây.",
   "transport": "http",
   "url": "https://connect.composio.dev/mcp",
   "default_perm": "readonly",

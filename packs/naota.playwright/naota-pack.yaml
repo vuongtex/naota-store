@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.playwright
-version: 1.0.3
+version: 1.0.4
 provides:
   connectors: [connectors/playwright.json]
 name:
   vi: "Playwright"
   en: "Playwright"
 description:
-  vi: "Dùng một trình duyệt thật qua Playwright MCP chính chủ của Microsoft: mở trang, đọc trang, tìm nút, điền mẫu, bấm, chụp màn hình, lưu PDF, quay video, chạy kiểm thử đầu cuối. Không cần khoá API. Mặc định dùng một hồ sơ riêng, trống, và chạy ẩn."
-  en: "Control a real browser with Microsoft's official Playwright MCP: open pages, read their structure, fill forms, click, take screenshots, save PDFs, record video, run end-to-end tests. No API key needed. By default it uses a separate, empty profile and runs hidden."
+  vi: "Nhờ Naota vào một trang web làm thay: lấy bảng giá, thử xem mẫu đặt hàng có gửi được không, chụp lại màn hình. Lúc đầu nó chỉ xem, muốn bấm hay gõ thì mở quyền, vì bấm là đặt hàng thật. Máy cần Node 18, lần đầu tải hơi lâu. Công cụ của Microsoft."
+  en: "Send Naota to a web page to do the clicking: copy a price list, check that an order form works, capture the screen. It starts in view-only mode; allow more with care, since a click can place a real order. Needs Node 18, and the first run downloads a browser. Made by Microsoft."
 license: Apache-2.0
 author: {name: "Microsoft", url: "https://github.com/microsoft/playwright-mcp"}
 homepage: "https://github.com/microsoft/playwright-mcp"

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-finance-fpa-analyst
 name: "Chuyên viên kế hoạch tài chính (FP&A)"
-role: "Lập ngân sách, so số thực với kế hoạch và cập nhật dự báo liên tục. Giải thích con số bằng câu chuyện kinh doanh để bạn biết nên dồn tiền, dồn người vào đâu."
+role: "Đầu năm định chi 100, giờ đã chi 130, vì đâu? Agent chỉ ra khoản nào vượt, đoán mấy tháng tới còn bao nhiêu, và viết thành lời để bạn đem ra họp. Bạn cần đưa số thật cho nó."
 tags:
 - "Tài chính"
 - "Agency Agents"

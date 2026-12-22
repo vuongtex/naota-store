@@ -7,21 +7,6 @@ Naota sẽ xem và dựng giúp landing page, mini app, biểu mẫu, bảng d�
 
 Chỉ làm một lần, chừng 1 phút. Bạn không phải tạo app, cũng không phải dán key.
 
-## Quà cho người dùng Naota
-
-Đăng ký Mineflow và ghi chú chữ **"Naota"** lúc đăng ký, bạn được tặng:
-
-| Quà | Trị giá |
-|---|---|
-| Dùng miễn phí **gói Pro**, mở hết tính năng | 3 tháng |
-| **Gói xác thực Zalo Official Account** | 2.000.000 VNĐ |
-| **Gói setup tin nhắn ZNS** (Business Message) | 2.000.000 VNĐ |
-| **Gói thiết kế giao diện Mini App Zalo** theo đúng ngành hàng của bạn | 5.000.000 VNĐ |
-
-Đăng ký tại [mineflow.vn](https://mineflow.vn).
-
----
-
 ## Các bước nối
 
 **Bước 1. Có tài khoản Mineflow.** Vào [mineflow.vn](https://mineflow.vn) để đăng ký, hoặc đăng nhập

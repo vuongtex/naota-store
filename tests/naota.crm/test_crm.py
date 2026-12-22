@@ -310,6 +310,17 @@ check("crm_xuat_csv: header row", rows[0] == ["id", "ten", "kenh", "tai_khoan", 
 check("crm_xuat_csv: one row per customer, tags joined", len(rows) == 3
       and any(row[1] == "Trần Nam" and row[5] == "Đã hỏi giá" for row in rows[1:]), rows)
 check("crm_xuat_csv: link hint names the file", exported["file"] in exported["goi_y"])
+check("crm_xuat_csv: no blank line between rows", b"\r\r\n" not in raw)
+real_person = plugin_code._person
+nasty = ['=HYPERLINK("http://x","bấm")', "+1+cmd|' /C calc'!A0", "-2+3", "@SUM(A1)", "\t=1+1", " =1+1", "\r=1"]
+harmless = ["Trần Nam", "+84901234567", "a=b", "5 - 3", ""]
+for text in nasty + harmless:
+    plugin_code._person = lambda row, text=text: {**real_person(row), "ten": text, "ghi_chu": text, "tags": [text]}
+    book = vault / as_json(host.call("crm_xuat_csv", {"kenh": "telegram"}))["file"]
+    row = list(csv.reader(io.StringIO(book.read_bytes().decode("utf-8-sig"), newline="")))[1]
+    want = "'" + text if text in nasty else text
+    check(f"crm_xuat_csv: {text!r} cannot run as a formula", {row[1], row[5], row[6]} == {want}, row)
+plugin_code._person = real_person
 no_brain = FakeHost(None)
 plugin_code.register(no_brain)
 check("crm_xuat_csv: no open brain -> ERROR", no_brain.call("crm_xuat_csv").startswith("ERROR:"))

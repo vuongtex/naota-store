@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.pancake-pos
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Pancake POS"}
-description: {vi: "Xem đơn hàng, doanh thu, khách, tồn kho và quảng cáo trên Pancake POS. Mỗi cửa hàng dùng một API key, nhiều shop thì thêm nhiều tài khoản."}
+description:
+  vi: "Hỏi \"hôm nay bán được bao nhiêu, món nào sắp hết\" là Naota mở số trên Pancake POS trả lời. Lúc đầu nó chỉ được xem. Mở Toàn quyền thì nó lên đơn thật, ghi thu chi và chạy quảng cáo bằng tiền thật. Có mấy shop thì dán mấy key."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

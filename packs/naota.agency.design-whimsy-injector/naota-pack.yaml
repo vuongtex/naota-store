@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-whimsy-injector
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên gia thêm nét vui nhộn", en: "Whimsy Injector"}
-description: {vi: "Thêm cá tính, sự bất ngờ và nét vui tươi vào sản phẩm hay thương hiệu. Tạo những khoảnh khắc khiến khách thích thú và nhớ lâu.",
+description: {vi: "App của bạn chạy tốt nhưng khô khan? Nhờ agent này viết lại câu báo lỗi cho dễ thương, thêm chuyển động nhỏ khi khách đặt hàng xong, nghĩ trò tích điểm. Nó giữ cho phần vui không làm khách rối.",
               en: "Expert creative specialist focused on adding personality, delight, and playful elements to brand experiences. Creates memorable, joyful interactions that differentiate brands through unexpected moments of whimsy"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

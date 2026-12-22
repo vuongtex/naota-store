@@ -5,7 +5,7 @@
   "icon": "assets/sapo.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Xem đơn, sản phẩm, khách, tồn kho, khuyến mãi và báo cáo doanh thu của shop Sapo (Omni và Web). Chỉ cần tạo một ứng dụng riêng trong Sapo rồi dán API Key và API Secret.",
+  "description": "Muốn biết tuần này thu về bao nhiêu, món nào bán ra nhiều tiền, ai vừa được hoàn tiền? Cứ hỏi, Naota tra trong Sapo. Trước đó hãy lập ứng dụng riêng ở trang quản trị để lấy hai mã API. Máy cần Node.js 20. Ở mức xem, nó không đụng vào đơn hay kho.",
   "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, sản phẩm, khách, tồn kho, khuyến mãi và báo cáo. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA sản phẩm, khách hàng, và ĐẶT LẠI SỐ TỒN KHO thật. Số tồn sai thì shop có thể bán vượt số hàng đang có.\n\nToàn quyền: thêm việc tạo, sửa, giao, HUỶ và XOÁ ĐƠN; HOÀN TIỀN; tạo và xoá CHƯƠNG TRÌNH KHUYẾN MÃI, MÃ GIẢM GIÁ; xoá sản phẩm và khách. Đây là đơn thật và tiền thật, nhiều việc làm rồi không quay lại được.\n\nMCP này để các tool xoá, huỷ, hoàn tiền ở chế độ chạy thử (dry run) trước, nhưng đừng trông vào đó. Chỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=20"

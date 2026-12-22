@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.study-abroad-advisor
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Cố vấn du học", en: "Study Abroad Advisor"}
-description: {vi: "Lên kế hoạch du học Mỹ, Anh, Canada, Úc, châu Âu, Hồng Kông, Singapore cho bậc đại học, thạc sĩ, tiến sĩ: chọn trường, sửa bài luận, làm đẹp hồ sơ, ôn thi và xin visa.",
+description: {vi: "Điểm của con như vậy thì nên nhắm trường nào? Agent chia ba nhóm trường khó, vừa sức và dễ vào hơn, hỏi chuyện để viết bài luận thật, nhắc hạn thi và giấy xin visa. Nhớ xem lại hạn nộp trên trang của trường.",
               en: "Full-spectrum study abroad planning expert covering the US, UK, Canada, Australia, Europe, Hong Kong, and Singapore - proficient in undergraduate, master's, and PhD application strategy, school selection, essay coaching, profile enhancement, standardized test planning, visa preparation, and..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

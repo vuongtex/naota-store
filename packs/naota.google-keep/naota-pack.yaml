@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.google-keep
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Google Keep"}
 description:
-  vi: "Đọc và sửa ghi chú Google Keep: tìm, tạo ghi chú và danh sách việc, gắn nhãn, ghim, lưu trữ. Chú ý: Keep không có API chính thức nên phải dùng master token, thứ mở được toàn bộ tài khoản Google. Để lộ token này là lộ cả tài khoản."
+  vi: "Nhờ Naota \"ghi lại ý này vào Keep\" hoặc tìm mẩu ghi chú tháng trước. Cân nhắc trước khi nối: Google không mở cửa chính thức cho Keep, nên phải đưa master token. Ai lấy được chuỗi này là vào được cả Gmail, Drive, ảnh của bạn. Nên dùng tài khoản phụ."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-legal-document-review
 name: "Chuyên viên rà soát giấy tờ pháp lý"
-role: "Đọc hợp đồng, hồ sơ kiện tụng và giấy tờ nhà đất. Tóm tắt nội dung, đánh dấu điều khoản rủi ro, so sánh các bản hợp đồng và kiểm tra có đúng quy định không."
+role: "Trước khi ký, dán hợp đồng vào đây. Agent nói lại bằng lời ngắn gọn, chỉ câu nào dễ thiệt cho bạn, và bản mới đã đổi gì so với bản cũ. Nó không thay luật sư: hợp đồng lớn hãy nhờ người có chuyên môn xem lại."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-bookkeeper-controller
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kế toán và kiểm soát sổ sách", en: "Bookkeeper & Controller"}
-description: {vi: "Ghi sổ kế toán hằng ngày, đối chiếu số tiền, khóa sổ cuối tháng. Giữ sổ sách đúng, đủ, kịp thời và luôn sẵn sàng khi có kiểm toán.",
+description: {vi: "Cuối tháng tiền trong ngân hàng lệch với sổ? Agent dò từng khoản, chỉ chỗ lệch và đưa danh sách việc phải xong trước khi chốt tháng. Nó làm theo chuẩn Mỹ (GAAP), nên sổ ở Việt Nam cần kế toán của bạn xem lại.",
               en: "Expert bookkeeper and controller specializing in day-to-day accounting operations, financial reconciliations, month-end close processes, and internal controls. Ensures the accuracy, completeness, and timeliness of financial records while maintaining GAAP compliance and audit readiness at all times."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

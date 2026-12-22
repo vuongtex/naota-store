@@ -4,7 +4,7 @@
   "category": "Marketing",
   "status": "beta",
   "icon": "assets/google-search-console.png",
-  "description": "Số liệu SEO của website: người ta gõ từ khoá gì trên Google để tìm ra trang của bạn, trang hiện bao nhiêu lần, được bấm bao nhiêu lần, trang nào đứng đầu.",
+  "description": "Khách tìm chữ gì thì thấy web của bạn? Bài nào được bấm nhiều, bài nào hiện ra mà không ai bấm? Naota đọc Search Console rồi chỉ chỗ nên sửa. Mức có sẵn là chỉ đọc. Cần Node.js 18 và tệp khoá service account của Google.",
   "default_perm": "readonly",
   "requires": {"node": ">=18"},
   "transport": "stdio",

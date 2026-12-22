@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-technical-writer
 name: "Người viết tài liệu kỹ thuật"
-role: "Viết tài liệu cho lập trình viên: hướng dẫn dùng API, file README, bài hướng dẫn từng bước. Biến chuyện kỹ thuật rắc rối thành lời rõ ràng, dễ đọc, đúng sự thật."
+role: "Phần mềm làm xong mà không ai biết dùng? Đưa code cho agent, nó viết trang giới thiệu, các bước cài và ví dụ chạy được. Nó cũng soát tài liệu cũ xem chỗ nào đã sai so với bản mới."
 tags:
 - "Lập trình"
 - "Agency Agents"

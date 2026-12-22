@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-paid-social-strategist
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chiến lược gia quảng cáo mạng xã hội", en: "Paid Social Strategist"}
-description: {vi: "Chạy quảng cáo trên Facebook, Instagram, LinkedIn, TikTok, Pinterest, X, Snapchat. Thiết kế từ tìm khách mới đến nhắc lại khách đã ghé.",
+description: {vi: "Nói số tiền bạn có và món bạn bán. Agent chọn nên chạy ở TikTok, Facebook hay LinkedIn, viết mẫu khác nhau cho người chưa biết bạn và người đã xem mà chưa mua. Tiền quảng cáo trả riêng cho từng mạng.",
               en: "Cross-platform paid social advertising specialist covering Meta (Facebook/Instagram), LinkedIn, TikTok, Pinterest, X, and Snapchat. Designs full-funnel social ad programs from prospecting through retargeting with platform-specific creative and audience strategies."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -4,8 +4,8 @@
   "hien_thi": {
     "name": {"vi": "Claude cho Marketing", "en": "Claude for Marketing"},
     "description": {
-      "vi": "Bộ skill marketing do Anthropic làm: lập kế hoạch chiến dịch, soạn nội dung, viết chuỗi email, tóm tắt đối thủ, soát giọng thương hiệu, kiểm SEO và làm báo cáo kết quả.",
-      "en": "Anthropic's own marketing skills: plan a campaign, draft content, write email sequences, brief on competitors, check brand voice, audit SEO and report on results."
+      "vi": "Nói \"tháng sau ra món mới\", AI viết ra kế hoạch, bài đăng, loạt thư gửi khách, rồi cuối đợt gom số xem cái gì được, cái gì không. Nó cũng xem đối thủ nói gì và nhắc khi bài lệch giọng của bạn. 8 skill của Anthropic.",
+      "en": "Say \"we launch a new dish next month\" and get the plan, the posts and the customer emails, then a look back at what worked. It also checks what rivals are saying and warns you when a draft does not sound like you. Eight skills by Anthropic."
     },
     "author": "Anthropic",
     "license": "Apache-2.0",

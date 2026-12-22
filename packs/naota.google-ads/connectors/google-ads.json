@@ -5,7 +5,7 @@
   "icon": "assets/google-ads.webp",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Xem số liệu Google Ads qua MCP chính thức của Google (chỉ đọc): chiến dịch, chi phí, chuyển đổi, từ khoá, hỏi bằng truy vấn GAQL. Chạy trên máy của bạn; cần developer token và Google Cloud, phần cài ban đầu hơi kỹ thuật.",
+  "description": "Hỏi tiền Google Ads tháng này đi đâu, từ khoá nào ra khách, từ khoá nào phí tiền. Naota xem rồi trả lời, không sửa quảng cáo. Phần cài lần đầu hơi khó: phải xin mã developer token và mở một dự án Google Cloud, có hướng dẫn kèm theo.",
   "command": "uvx",
   "args": ["google-ads-mcp@latest"],
   "lenh_cu": [

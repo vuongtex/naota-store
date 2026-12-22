@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-livestream-commerce-coach
 name: "Huấn luyện viên bán hàng livestream"
-role: "Dạy người dẫn livestream bán hàng trên Douyin, Kuaishou, Taobao Live. Soạn kịch bản, xếp thứ tự sản phẩm, cân giữa khách tự đến và khách từ quảng cáo."
+role: "Tập cho người đứng live: mở đầu nói gì, món nào đưa ra trước để kéo khách, lúc nào thì mời mua. Xem lại số sau mỗi buổi để buổi sau khá hơn. Viết cho các app Trung Quốc, bán ở app khác thì mượn cách làm."
 tags:
 - "Marketing"
 - "Agency Agents"

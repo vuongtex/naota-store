@@ -4,7 +4,7 @@
   "status": "beta",
   "category": "Marketing",
   "icon": "assets/systeme-io.png",
-  "description": "Quản lý liên hệ, tag, trường thông tin riêng, bản tin email và phễu bán hàng trên Systeme.io, qua máy chủ MCP do chính Systeme.io làm. Chỉ cần dán MCP key (mỗi key dùng tối đa 90 ngày, mỗi tài khoản có tối đa 2 key).",
+  "description": "Dùng Systeme.io để gom khách? Nhờ Naota gắn tag cho người vừa đăng ký, soạn bản tin, xem lại từng bước của phễu. Tạo key ở mục MCP & API keys trong hồ sơ. Sau tối đa 90 ngày key hết hạn, bạn phải làm key mới. Một tài khoản chỉ giữ được 2 key.",
   "transport": "http",
   "url": "https://mcp.systeme.io/mcp",
   "default_perm": "readonly",

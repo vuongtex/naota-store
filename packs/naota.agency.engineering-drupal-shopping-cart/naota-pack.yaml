@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-drupal-shopping-cart
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư giỏ hàng Drupal", en: "Drupal Shopping Cart Engineer"}
-description: {vi: "Dựng web bán hàng bằng Drupal Commerce. Lo danh mục sản phẩm, cổng thanh toán, các bước đặt hàng, quản lý đơn, thuế và khuyến mãi.",
+description: {vi: "Cho shop chạy Drupal 10 hoặc 11. Nhờ agent dựng giỏ hàng, nối chỗ trả tiền, đặt luật giảm giá và cách tính thuế. Nó hỏi bạn bán gì trước, vẽ sơ đồ rồi mới làm. Cần người biết kỹ thuật cùng xem.",
               en: "Expert Drupal e-commerce engineer specializing in Drupal Commerce for product catalog management, payment gateway integration, checkout workflow design, order management, tax and promotion configuration, and high-reliability storefront delivery on Drupal 10/11"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

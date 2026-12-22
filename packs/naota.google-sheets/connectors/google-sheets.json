@@ -5,7 +5,7 @@
   "category": "Văn phòng",
   "group": "google",
   "status": "beta",
-  "description": "Đọc và ghi bảng tính Google. Naota tự đưa báo cáo doanh thu, hàng tồn, công nợ vào Sheets cho bạn. Nối bằng service account (một tài khoản riêng cho máy), không cần bạn đăng nhập.",
+  "description": "Nhờ Naota \"ghi doanh thu hôm nay vào file tháng 12\" là nó điền giúp. Nó chỉ chạm tới thư mục Drive bạn đã chia sẻ cho nó, và có thể viết đè số cũ. Lần đầu phải tạo tài khoản máy (service account) trên Google Cloud rồi dán tệp khoá vào.",
   "group_line": "Xem và ghi bảng tính Google Sheets.",
   "transport": "stdio",
   "command": "uvx",

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-hospitality-guest-services
 name: "Chăm sóc khách khách sạn, nhà hàng"
-role: "Lo trọn trải nghiệm của khách ở khách sạn, khu nghỉ, nhà hàng: đặt chỗ, nhận và trả phòng, hỗ trợ yêu cầu, xử lý phàn nàn và hỏi thăm sau khi khách về."
+role: "Khách nhắn hỏi \"gần đây ăn gì ngon\", đòi đổi phòng, hay chê máy lạnh ồn. Agent soạn câu trả lời lịch sự và cách bù cho khách. Nó còn viết thư trước ngày khách tới, trả lời đánh giá, chăm khách quen."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

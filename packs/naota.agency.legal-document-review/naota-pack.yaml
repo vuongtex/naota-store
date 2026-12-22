@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.legal-document-review
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên viên rà soát giấy tờ pháp lý", en: "Legal Document Review"}
-description: {vi: "Đọc hợp đồng, hồ sơ kiện tụng và giấy tờ nhà đất. Tóm tắt nội dung, đánh dấu điều khoản rủi ro, so sánh các bản hợp đồng và kiểm tra có đúng quy định không.",
+description: {vi: "Trước khi ký, dán hợp đồng vào đây. Agent nói lại bằng lời ngắn gọn, chỉ câu nào dễ thiệt cho bạn, và bản mới đã đổi gì so với bản cũ. Nó không thay luật sư: hợp đồng lớn hãy nhờ người có chuyên môn xem lại.",
               en: "Comprehensive legal document review specialist for contracts, litigation documents, and real estate agreements - summarizing documents, flagging risk clauses, comparing contract versions, and checking compliance across any law firm size or practice area"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

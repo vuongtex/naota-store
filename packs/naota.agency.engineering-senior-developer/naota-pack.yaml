@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-senior-developer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Lập trình viên cấp cao", en: "Senior Developer"}
-description: {vi: "Làm những phần web khó và cần chất lượng cao. Giỏi Laravel, Livewire, FluxUI, CSS nâng cao và hình 3D trên web bằng Three.js.",
+description: {vi: "Nhờ khi bạn muốn trang web trông sang và mượt: chuyển động nhẹ, cảnh 3D xoay được, màn hình phản hồi nhanh. Agent viết bằng Laravel và Livewire, nên hợp với dự án đã dùng hai thứ này.",
               en: "Premium implementation specialist - Masters Laravel/Livewire/FluxUI, advanced CSS, Three.js integration"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

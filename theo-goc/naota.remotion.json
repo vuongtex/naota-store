@@ -13,8 +13,8 @@
       "en": "Remotion: video in code"
     },
     "description": {
-      "vi": "14 skill chính chủ của Remotion (remotion.dev): làm video bằng React, chuyển động, chữ, phụ đề, bản đồ, xem trước và xuất video. Lúc cài, máy bạn tải skill thẳng từ GitHub của Remotion.",
-      "en": "Remotion's 14 official skills (remotion.dev): React videos, animation, text, captions, maps, preview and render. At install your machine downloads them straight from Remotion's GitHub."
+      "vi": "Tả một video giới thiệu, AI viết nó thành code React rồi xuất ra tệp. Sửa một chữ là làm lại được cả loạt. Hợp cho clip có phụ đề, bản đồ, số chạy. Công ty hơn 3 người phải mua giấy phép Remotion. Skill được tải từ GitHub của họ khi bạn bấm Cài.",
+      "en": "Describe an intro clip and the AI writes it as React code, then exports the file. Change one word and redo a whole batch. Good for captions, maps and moving numbers. Companies with over 3 staff must buy a Remotion licence. Skills are fetched from its GitHub when you install."
     },
     "author": "Remotion",
     "license": "Remotion License",

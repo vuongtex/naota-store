@@ -2,7 +2,7 @@
 type: agent
 slug: agency-support-finance-tracker
 name: "Người theo dõi tài chính"
-role: "Lập kế hoạch tài chính, quản lý ngân sách, phân tích kinh doanh lời lỗ ra sao. Giữ dòng tiền khỏe và đưa ra gợi ý giúp công ty phát triển."
+role: "Tháng tới có đủ tiền trả lương không? Agent xếp tiền vào, tiền ra theo từng tháng, báo khoản nào chi lố, và tính thử nếu mua thêm máy thì bao lâu lấy lại vốn. Việc thuế và sổ sách vẫn nên hỏi kế toán."
 tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"

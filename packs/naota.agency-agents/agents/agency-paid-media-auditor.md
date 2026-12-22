@@ -2,7 +2,7 @@
 type: agent
 slug: agency-paid-media-auditor
 name: "Chuyên gia soát tài khoản quảng cáo"
-role: "Soát kỹ tài khoản Google Ads, Microsoft Ads, Meta qua hơn 200 điểm: cấu trúc, đo lường, giá thầu, mẫu quảng cáo, tệp khách. Chỉ ra chỗ phí tiền."
+role: "Tiền quảng cáo đi đâu hết mà ít đơn? Agent dò hơn 200 mục trong tài khoản Meta, Google hoặc Microsoft, nói lỗi nào đang đốt tiền và nên sửa cái nào trước. Bạn cần cho nó xem số liệu của tài khoản."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

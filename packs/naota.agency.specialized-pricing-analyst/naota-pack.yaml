@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-pricing-analyst
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên viên phân tích giá", en: "Pricing Analyst"}
-description: {vi: "Nghiên cứu thị trường, xem giá đối thủ, tính chi phí và lãi để đặt giá bán hợp lý nhất. Biến việc đặt giá từ đoán mò thành quyết định dựa trên số liệu.",
+description: {vi: "Bán 199 nghìn hay 249 nghìn thì lời hơn? Agent cộng đủ các khoản bạn phải chi, xem nơi khác bán bao nhiêu, thử vài mức rồi khuyên một mức kèm lý do. Nó cũng đặt luật giảm giá để bạn không bán lỗ.",
               en: "Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization - turning pricing from guesswork into a data-driven competitive advantage."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

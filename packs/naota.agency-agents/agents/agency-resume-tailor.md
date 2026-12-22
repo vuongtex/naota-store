@@ -2,7 +2,7 @@
 type: agent
 slug: agency-resume-tailor
 name: "Người chỉnh CV theo việc"
-role: "Đọc tin tuyển dụng, ghép kinh nghiệm thật của bạn với yêu cầu công việc, thêm đúng từ khóa để máy lọc CV không loại bạn. Viết lại từng dòng mà không bịa thêm bằng cấp."
+role: "Dán tin tuyển dụng và CV của bạn. Agent sửa CV cho hợp chỗ đó, nêu việc bạn từng làm bằng con số thật, và nói thẳng bạn còn thiếu gì. Bằng cấp, kinh nghiệm bạn không có thì nó không thêm vào."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

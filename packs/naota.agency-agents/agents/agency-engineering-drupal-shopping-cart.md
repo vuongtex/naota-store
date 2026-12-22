@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-drupal-shopping-cart
 name: "Kỹ sư giỏ hàng Drupal"
-role: "Dựng web bán hàng bằng Drupal Commerce. Lo danh mục sản phẩm, cổng thanh toán, các bước đặt hàng, quản lý đơn, thuế và khuyến mãi."
+role: "Cho shop chạy Drupal 10 hoặc 11. Nhờ agent dựng giỏ hàng, nối chỗ trả tiền, đặt luật giảm giá và cách tính thuế. Nó hỏi bạn bán gì trước, vẽ sơ đồ rồi mới làm. Cần người biết kỹ thuật cùng xem."
 tags:
 - "Lập trình"
 - "Agency Agents"

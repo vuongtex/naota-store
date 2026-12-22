@@ -5,7 +5,7 @@
   "icon": "assets/kiotviet.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Xem hàng hoá, nhóm hàng, khách hàng, hoá đơn, đơn trả hàng và chi nhánh trên KiotViet (bán lẻ và F&B). Chỉ cần dán Client ID, Client Secret và tên gian hàng. Mỗi gian hàng là một kết nối riêng.",
+  "description": "Nhờ Naota tìm một hoá đơn, xem khách nào hay trả hàng, hay tra giá một món trong KiotViet. Bán lẻ hay quán ăn đều dùng được. Bạn điền tên gian hàng cùng cặp mã Client. Máy cần Node.js 18. Cho quyền cao hơn thì nó sửa giá, huỷ hoá đơn thật.",
   "risk": "Chỉ đọc (mặc định): Naota chỉ xem hàng hoá, khách, hoá đơn, đơn trả hàng, chi nhánh. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA hàng hoá (tên, giá, mô tả) trên gian hàng thật.\n\nToàn quyền: thêm việc XOÁ hàng hoá, TẠO, SỬA và HUỶ HOÁ ĐƠN. Hoá đơn gắn với doanh thu và tồn kho thật của cửa hàng, huỷ hay xoá rồi thì không quay lại được.\n\nChỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=18"
@@ -16,6 +16,9 @@
     "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a-2.tgz",
     "kiotviet-mcp",
     "mcp"
+  ],
+  "lenh_cu": [
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a.tgz", "kiotviet-mcp", "mcp"]}
   ],
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Tác giả kiotviet-mcp (haudnn) chưa đưa gói nào lên npm. Gói này lại phải dịch TypeScript lúc cài, nên npx không lấy thẳng từ GitHub được. Vì vậy kho tự dựng gói một lần từ commit đã ghim trong mcp/nguon.json, rồi chạy tệp .tgz đó (cách dựng ở tools/mcp_dong_goi.py).",

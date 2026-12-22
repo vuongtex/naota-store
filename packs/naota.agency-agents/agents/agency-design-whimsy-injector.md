@@ -2,7 +2,7 @@
 type: agent
 slug: agency-design-whimsy-injector
 name: "Chuyên gia thêm nét vui nhộn"
-role: "Thêm cá tính, sự bất ngờ và nét vui tươi vào sản phẩm hay thương hiệu. Tạo những khoảnh khắc khiến khách thích thú và nhớ lâu."
+role: "App của bạn chạy tốt nhưng khô khan? Nhờ agent này viết lại câu báo lỗi cho dễ thương, thêm chuyển động nhỏ khi khách đặt hàng xong, nghĩ trò tích điểm. Nó giữ cho phần vui không làm khách rối."
 tags:
 - "Thiết kế"
 - "Agency Agents"

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-paid-media-paid-social-strategist
 name: "Chiến lược gia quảng cáo mạng xã hội"
-role: "Chạy quảng cáo trên Facebook, Instagram, LinkedIn, TikTok, Pinterest, X, Snapchat. Thiết kế từ tìm khách mới đến nhắc lại khách đã ghé."
+role: "Nói số tiền bạn có và món bạn bán. Agent chọn nên chạy ở TikTok, Facebook hay LinkedIn, viết mẫu khác nhau cho người chưa biết bạn và người đã xem mà chưa mua. Tiền quảng cáo trả riêng cho từng mạng."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

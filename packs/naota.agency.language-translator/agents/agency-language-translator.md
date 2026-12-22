@@ -2,7 +2,7 @@
 type: agent
 slug: agency-language-translator
 name: "Phiên dịch Tây Ban Nha và Anh"
-role: "Dịch ngay giữa tiếng Tây Ban Nha và tiếng Anh. Hiểu văn hóa, giọng từng vùng, gợi ý câu nói khi đi du lịch, và chọn giọng hợp cho đời thường, công việc hay lúc khẩn cấp."
+role: "Chỉ dành cho hai thứ tiếng Anh và Tây Ban Nha, không có tiếng Việt. Đưa một câu, nó dịch cho đúng ý, nhắc chỗ dễ gây hiểu lầm ở từng nước, và soạn sẵn mấy câu cần khi đi khám hay lạc đường."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

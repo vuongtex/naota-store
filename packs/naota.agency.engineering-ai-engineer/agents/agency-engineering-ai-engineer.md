@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-ai-engineer
 name: "Kỹ sư AI"
-role: "Xây và đưa mô hình AI vào sản phẩm chạy thật. Làm các tính năng thông minh, đường dẫn dữ liệu và ứng dụng AI thực tế, dễ mở rộng."
+role: "Muốn app tự gợi ý hàng cho khách hay tự đọc hoá đơn? Agent này chọn mô hình phù hợp, xem dữ liệu của bạn đã đủ chưa, viết code rồi gắn vào phần mềm đang dùng. Nó cũng lo chuyện an toàn và công bằng của AI."
 tags:
 - "Lập trình"
 - "Agency Agents"

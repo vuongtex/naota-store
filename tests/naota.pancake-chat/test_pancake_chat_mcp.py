@@ -144,10 +144,10 @@ def run_mcp(entry, env_overrides, calls):
     for offset, (tool, arguments) in enumerate(calls):
         lines.append({"jsonrpc": "2.0", "id": 100 + offset, "method": "tools/call",
                       "params": {"name": tool, "arguments": arguments}})
-    proc = subprocess.run([NODE, str(entry)], input="".join(json.dumps(x) + "\n" for x in lines),
+    proc = subprocess.run([NODE, str(entry)], input="".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines),
                           capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
     replies = {}
-    for raw in proc.stdout.splitlines():
+    for raw in proc.stdout.split("\n"):
         try:
             obj = json.loads(raw)
         except ValueError:
@@ -169,7 +169,7 @@ def requests_to(path):
     return [r for r in REC.requests if r["path"] == path]
 
 
-ENTRY = SOURCE_DIR / "index.js"
+ENTRY = Path(os.environ.get("PANCAKE_MCP_ENTRY") or SOURCE_DIR / "index.js")
 
 # ----------------------------------------------------------------------------------------------------------------
 # A. contract
@@ -336,6 +336,15 @@ expect("missing credentials: clear error and no request",
        (nocred, REC.requests))
 
 REC.reset()
+# Text pasted from Word may carry U+2028/U+2029 (line and paragraph separators).
+REC.reset()
+pasted = "Dòng một\u2028dòng hai\u2029hết"
+_r, sent, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_send_message", {"conversation_id": "pg1_77", "message": pasted})])
+bodies = [r["body"] for r in REC.requests if r["verb"] == "POST"]
+expect("a message with U+2028/U+2029 is sent whole", len(bodies) == 1 and bodies[0].get("message") == pasted
+       and not sent[0].get("isError") and sent[0], (bodies, sent))
+REC.reset()
+
 replies, bad, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_no_such_tool", {}),
                                               ("pancake_stats_page", {"since": "1/10/2026"}),
                                               ("pancake_stats_page", {"since": "2026-11-12", "until": "2026-11-03"}),

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-investment-researcher
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên viên nghiên cứu đầu tư", en: "Investment Researcher"}
-description: {vi: "Nghiên cứu thị trường, thẩm định và định giá tài sản. Phân tích kỹ để chỉ ra cơ hội và rủi ro, giúp bạn có thông tin rõ trước khi tự quyết định đầu tư.",
+description: {vi: "Đang ngắm một công ty? Agent gom số liệu, viết lý do nên mua, lý do nên tránh và dấu hiệu nào thì phải rút. Đây chỉ là tài liệu để đọc thêm, không phải lời khuyên mua bán. Bạn tự quyết và tự chịu rủi ro.",
               en: "Expert investment researcher specializing in market research, due diligence, portfolio analysis, and asset valuation. Conducts rigorous fundamental and quantitative analysis to identify investment opportunities, assess risks, and support data-driven portfolio decisions across public equities..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

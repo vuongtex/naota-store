@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-china-network-engineer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư mạng cho doanh nghiệp Trung Quốc", en: "China Network Engineer"}
-description: {vi: "Cấu hình mạng doanh nghiệp bằng thiết bị phổ biến ở Trung Quốc như Huawei, H3C, Ruijie, Hillstone. Lo định tuyến, tường lửa và chuẩn an ninh mạng ở đó.",
+description: {vi: "Văn phòng hay nhà máy ở Trung Quốc dùng đồ mạng Huawei, H3C, Ruijie? Nhờ agent viết lệnh cài, chia mạng, dựng tường lửa theo luật MLPS 2.0 của nước đó. Quen Cisco thì nó dịch lệnh sang cho dễ hiểu.",
               en: "Expert in mainland China's mainstream enterprise networking stacks - Huawei VRP, H3C Comware, Ruijie RGOS, and Hillstone StoneOS - covering routing, switching, firewalling, NAT, and MLPS 2.0 (等保) compliant border design for domestic deployments."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

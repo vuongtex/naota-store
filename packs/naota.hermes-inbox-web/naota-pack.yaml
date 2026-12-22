@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-inbox-web
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [email-inbox-triage, himalaya, xurl, blocked-page-recovery]
 name:
   vi: "Hermes: Thư điện tử và web"
   en: "Hermes: Email and web"
 description:
-  vi: "4 skill từ Hermes Agent: xếp hộp thư rồi soạn thư nháp trả lời, đọc và gửi thư qua Himalaya, dùng X (Twitter) qua xurl, và mở lại trang web bị chặn (lỗi 403, 429, tường phí, tường lửa)."
-  en: "4 Hermes Agent skills: sort an inbox and draft replies, read and send mail with the Himalaya CLI, use X (Twitter) through xurl, and get past pages blocked by 403, 429, paywalls or firewalls."
+  vi: "Hộp thư đầy ắp, AI chỉ ra lá nào cần trả lời trước và viết nháp sẵn cho bạn duyệt. Nó còn gửi thư bằng lệnh Himalaya, tìm bài trên X bằng xurl, và có cách xử lý khi một trang web không cho mở. 4 skill, nguồn Hermes Agent."
+  en: "Point it at a full inbox: it shows which threads need you first and writes replies for you to approve. It can also send mail through Himalaya, search X with xurl, and work out what to do when a web page refuses to load. Four skills by Hermes Agent."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

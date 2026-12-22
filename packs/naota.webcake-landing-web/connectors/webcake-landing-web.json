@@ -5,7 +5,7 @@
   "category": "Marketing",
   "icon": "assets/webcake.jpg",
   "status": "beta",
-  "description": "Vẫn là bộ công cụ làm trang landing Webcake, nhưng chạy trên một máy chủ có sẵn. Bạn bấm Kết nối rồi đăng nhập là xong: không phải dán JWT, máy cũng không cần cài Node.js.",
+  "description": "Dành cho người không muốn cài gì thêm: đăng nhập Webcake một lần rồi nhờ Naota dựng hoặc sửa trang bán hàng. Lưu ý: đường này đi qua máy chủ của người làm ra công cụ, không phải của Pancake, và quyền vào tài khoản bạn nằm ở máy chủ đó.",
   "group_line": "Đăng nhập trên web chỉ một lần bấm: không dán token, không cần Node.js. Đường nối đi qua máy chủ trung gian của người làm ra công cụ.",
   "transport": "http",
   "url": "https://mcp.toolvn.io.vn/mcp",

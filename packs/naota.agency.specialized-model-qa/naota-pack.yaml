@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-model-qa
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên viên kiểm định mô hình", en: "Model QA Specialist"}
-description: {vi: "Kiểm tra độc lập các mô hình máy học và thống kê từ đầu tới cuối: đọc tài liệu, dựng lại dữ liệu, chạy lại kết quả, xem mô hình có đáng tin không và viết báo cáo kiểm định.",
+description: {vi: "Ai đó đưa bạn một mô hình dự đoán và bảo \"đúng 95%\". Agent làm lại từ số gốc xem có ra như vậy không, có thiên vị nhóm nào không, rồi viết báo cáo. Dành cho đội làm dữ liệu.",
               en: "Independent model QA expert who audits ML and statistical models end-to-end - from documentation review and data reconstruction to replication, calibration testing, interpretability analysis, performance monitoring, and audit-grade reporting."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

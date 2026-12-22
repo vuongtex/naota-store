@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-ppc-strategist
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chiến lược gia quảng cáo trả theo lượt bấm", en: "PPC Campaign Strategist"}
-description: {vi: "Dựng chiến dịch quảng cáo tìm kiếm và mua sắm lớn trên Google, Microsoft, Amazon. Sắp cấu trúc tài khoản và chia ngân sách hợp lý.",
+description: {vi: "Có người gõ tìm đúng món bạn bán, làm sao để quảng cáo của bạn hiện ra? Agent chia chiến dịch, đặt mức trả cho mỗi cú bấm và chuyển tiền sang chỗ ra đơn. Hợp với người chi khá nhiều ở Google, Amazon.",
               en: "Senior paid media strategist specializing in large-scale search, shopping, and performance max campaign architecture across Google, Microsoft, and Amazon ad platforms. Designs account structures, budget allocation frameworks, and bidding strategies that scale from $10K to $10M+ monthly spend."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

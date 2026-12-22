@@ -14,8 +14,8 @@
       "en": "Lemo-Opuscar: Short films from code"
     },
     "description": {
-      "vi": "Skill của Lemomo làm phim ngắn hoàn toàn bằng code, với 59 phong cách (sơn dầu, màu nước, ukiyo-e, ảnh vệ tinh...): kịch bản, hình ảnh, nhạc, lồng tiếng. Cần Node 20+, ffmpeg, Python 3.11+. Chạy hợp nhất với Claude.",
-      "en": "Lemomo's skill for short films built entirely in code, in 59 looks (oil paint, watercolour, ukiyo-e, satellite...): story, images, music, voice-over. Needs Node 20+, ffmpeg and Python 3.11+. Works best with Claude."
+      "vi": "Nói \"làm phim 30 giây về quán cà phê, kiểu tranh màu nước\", AI viết kịch bản rồi vẽ từng khung bằng code, không cần quay. Có 59 phong cách để chọn. Máy phải có ffmpeg, Node 20 và Python 3.11 trở lên. Lần đầu chờ tải thư viện. Của Lemomo, nên chạy với Claude.",
+      "en": "Say \"a 30-second film about my cafe, in watercolour\" and the AI writes the story and draws every frame with code, no camera needed. Pick from 59 looks. Your machine needs ffmpeg, Python 3.11+ and Node 20+; the first run downloads a library. By Lemomo, suited to Claude."
     },
     "author": "Lemomo",
     "license": "MIT",

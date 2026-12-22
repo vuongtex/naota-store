@@ -2,7 +2,7 @@
 type: agent
 slug: agency-data-consolidation-agent
 name: "Trợ lý gom số liệu bán hàng"
-role: "Gom số liệu bán hàng vào bảng báo cáo cập nhật liên tục, chia theo khu vực, theo nhân viên và theo các đơn đang theo."
+role: "Hỏi \"tháng này vùng nào bán tốt, ai đang đuối, đơn nào chưa chốt\" và xem câu trả lời trên một trang. Agent này cộng số từ các vùng lại, vẽ cả đường lên xuống sáu tháng gần đây."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-persona-walkthrough
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên gia thử trang web theo vai khách", en: "Persona Walkthrough Specialist"}
-description: {vi: "Đóng vai một kiểu khách cụ thể để đọc trang web của bạn. Ghi lại cảm xúc và suy nghĩ ở từng đoạn, rồi đưa báo cáo cách tăng tỉ lệ khách mua hàng.",
+description: {vi: "Bạn tả một người mua, ví dụ \"mẹ bỉm 30 tuổi, sợ hàng giả\". Agent xem trang bán hàng bằng mắt người đó, kéo từ trên xuống, nói chỗ nào họ tin, chỗ nào họ muốn thoát, rồi khuyên nên sửa gì.",
               en: "Simulate cognitive walkthroughs of web pages from a defined persona's psychological perspective - captures emotional reactions and rational thought at each scroll position, then delivers structured CRO reports grounded in LIFT, Cialdini, and Fogg frameworks"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

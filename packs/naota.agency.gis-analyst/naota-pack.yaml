@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-analyst
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên viên bản đồ số (GIS)", en: "GIS Analyst"}
-description: {vi: "Làm bản đồ số hằng ngày. Quản lý các lớp bản đồ, tìm dữ liệu theo vị trí và giữ dữ liệu địa lý luôn đúng trên cả máy tính lẫn web.",
+description: {vi: "Nhờ agent vẽ bản đồ các cửa hàng, đếm có bao nhiêu trường học trong vòng 2 km, hay dọn một tệp toạ độ bị lệch. Hợp với người dùng phần mềm bản đồ mỗi ngày.",
               en: "Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.zernio
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Zernio: Đăng bài đa kênh", en: "Zernio: Multi-channel posting"}
 description:
-  vi: "Viết một lần, đăng khắp nơi: Naota soạn bài, hẹn giờ và đăng cùng lúc lên Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Threads, Pinterest và các kênh khác qua MCP chính thức của Zernio. Xem số liệu, giờ đăng tốt nhất, trả lời bình luận. Đăng ký miễn phí, dán API key là dùng được."
+  vi: "Nói \"đăng bài này lên Facebook với TikTok lúc 8 giờ tối mai\", Naota lo phần còn lại qua Zernio. Nó cũng xem số liệu và trả lời bình luận. Bạn nối các trang trong Zernio (có gói miễn phí) rồi lấy key. Mở Toàn quyền thì bài mới lên thật."
   en: "Write once, post everywhere: Naota drafts, schedules and publishes to Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Threads, Pinterest and more through Zernio's official MCP. See analytics and the best hours to post, answer comments. Paste an API key and you are done."
 author: {name: Naota}
 license: MIT

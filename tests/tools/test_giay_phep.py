@@ -31,6 +31,11 @@ class Packages(unittest.TestCase):
             with tarfile.open(STORE / "mcp" / mcp_dong_goi.ten_tep(m)) as tar:
                 self.assertIn("package/LICENSE", tar.getnames(), m["ten"])
 
+    def test_older_builds_of_the_same_server_are_known(self):
+        self.assertEqual(mcp_dong_goi.tep_cu_cung_ten("nhanh-mcp-2.0.1.tgz"),
+                         ["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz"])
+        self.assertEqual(mcp_dong_goi.tep_cu_cung_ten("khong-co.tgz"), [])
+
     def test_repack_changes_nothing_but_the_added_file(self):
         m = next(x for x in mcp_dong_goi.doc_nguon() if x["ten"] == "kiotviet-mcp")
         names = [mcp_dong_goi.ten_tep({**m, **m["ban_cu"][0]}), mcp_dong_goi.ten_tep(m)]

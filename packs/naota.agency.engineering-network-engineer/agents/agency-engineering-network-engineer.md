@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-network-engineer
 name: "Kỹ sư mạng"
-role: "Cấu hình và sửa lỗi mạng trên thiết bị Cisco, Juniper, Palo Alto. Lo định tuyến, bộ chuyển mạch và tường lửa."
+role: "Mạng công ty chập chờn? Dán kết quả lệnh show, agent đọc rồi chỉ chỗ nghi ngờ và lệnh cần gõ tiếp. Nó cũng viết cấu hình mới cho đồ của Juniper, Cisco, Palo Alto. Nên thử ngoài giờ làm."
 tags:
 - "Lập trình"
 - "Agency Agents"

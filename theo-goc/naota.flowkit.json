@@ -10,8 +10,8 @@
   "hien_thi": {
     "name": {"vi": "FlowKit: Làm video AI với Google Flow", "en": "FlowKit: AI videos with Google Flow"},
     "description": {
-      "vi": "Bộ skill FlowKit giúp AI làm video bằng Google Flow (Veo 3, Omni): viết kịch bản, giữ nhân vật giống nhau, vẽ cảnh, clip 8 giây, lồng tiếng, nhạc Suno, ghép phim, ảnh bìa, đăng YouTube. Cần cài FlowKit (máy chủ Python và tiện ích Chrome).",
-      "en": "FlowKit skills that let the AI make videos with Google Flow (Veo 3, Omni): scripts, characters that stay the same, scene images, 8-second clips, voice-over, Suno music, final edit, thumbnails and YouTube upload. Needs FlowKit (Python server and Chrome extension)."
+      "vi": "Kể một câu chuyện, AI chia cảnh, vẽ nhân vật rồi nhờ Google Flow quay từng đoạn, sau đó ghép lại và soạn sẵn phần đăng YouTube. Phải cài FlowKit gồm phần mềm Python và tiện ích Chrome. Làm video có thể trừ credit Flow của bạn, làm nhạc cần key Suno.",
+      "en": "Tell a story; the AI splits it into scenes, draws the cast, has Google Flow film each part, joins everything and prepares the YouTube post. You must install FlowKit, a Python program plus a Chrome add-on. Clips can use up your Flow credits, and music needs a Suno API key."
     },
     "author": "crisng95",
     "license": "MIT",

@@ -14,7 +14,7 @@
     },
     "description": {
       "vi": "12 skill GitNexus vẽ sơ đồ liên kết của cả mã nguồn để tìm hiểu mã, sửa lỗi, xem trước chỗ bị ảnh hưởng và xem PR. Lúc cài, máy bạn tải skill thẳng từ GitHub của tác giả. Chỉ được dùng phi thương mại.",
-      "en": "12 GitNexus skills that map how a whole codebase connects, to explore code, debug, check impact and review PRs. At install your machine downloads them from the author's GitHub. Noncommercial use only."
+      "en": "Ask \"if I change this function, what breaks?\" and get an answer from a map of your code. Also good for finding your way around a strange project. 12 skills, fetched from the author's GitHub when you install. Not allowed for business or paid work without the author's permission."
     },
     "author": "Abhigyan Patwari",
     "license": "PolyForm-Noncommercial-1.0.0",

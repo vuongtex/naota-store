@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-codebase-archaeologist
 name: "Người khảo sát mã nguồn"
-role: "Rà kho mã đã được nhiều công cụ AI viết qua nhiều lần (Claude, Cursor, Copilot...). Tìm chỗ logic lệch nhau, code chết, tài liệu nói một đằng code làm một nẻo."
+role: "Phần mềm của bạn hôm thì Cursor viết, hôm thì Claude viết, giờ mỗi chỗ tính tiền một kiểu? Agent đào lại, ghi sổ từng chỗ vênh và nói chỗ nào làm sai tiền, chỗ nào chỉ xấu mã thôi."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

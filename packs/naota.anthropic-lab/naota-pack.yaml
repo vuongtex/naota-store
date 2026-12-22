@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-lab
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [math-olympiad, m5-onboard, cardputer-buddy]
 name:
   vi: "Claude: Giải toán thi và mạch M5"
   en: "Claude: Contest math and M5 boards"
 description:
-  vi: "3 skill chính chủ Anthropic: giải toán thi olympic (IMO, Putnam, USAMO) có một bên chuyên bắt lỗi lời giải và nói rõ độ chắc chắn; và 2 skill nạp phần mềm, viết MicroPython cho máy M5Stack ESP32."
-  en: "3 official Anthropic skills: solve olympiad problems (IMO, Putnam, USAMO) with a separate checker that attacks each proof and an honest confidence level, plus 2 for flashing and coding M5Stack ESP32 devices in MicroPython."
+  vi: "Gói cho người thích tìm tòi. Đưa một bài toán thi quốc tế, AI giải rồi cho một bên khác bới lỗi, chưa chắc thì nói là chưa chắc. Có máy M5Stack ESP32 thì nhờ nó nạp phần mềm và viết app nhỏ. 3 skill của Anthropic."
+  en: "For the curious. Give it a contest maths problem: one side solves, another hunts for holes, and it says so when it is not sure. Own an M5Stack ESP32? It sets the board up over USB and writes small apps for it. Three skills by Anthropic."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

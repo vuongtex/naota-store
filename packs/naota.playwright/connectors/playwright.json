@@ -4,7 +4,7 @@
   "category": "Website",
   "icon": "assets/playwright.png",
   "status": "beta",
-  "description": "Dùng một trình duyệt thật qua Playwright MCP chính chủ của Microsoft: mở trang, đọc trang, tìm nút, điền mẫu, bấm, chụp màn hình, lưu PDF, quay video, chạy kiểm thử đầu cuối. Không cần khoá API. Mặc định dùng một hồ sơ riêng, trống, và chạy ẩn.",
+  "description": "Nhờ Naota vào một trang web làm thay: lấy bảng giá, thử xem mẫu đặt hàng có gửi được không, chụp lại màn hình. Lúc đầu nó chỉ xem, muốn bấm hay gõ thì mở quyền, vì bấm là đặt hàng thật. Máy cần Node 18, lần đầu tải hơi lâu. Công cụ của Microsoft.",
   "transport": "stdio",
   "command": "npx",
   "args": ["-y", "@playwright/mcp@latest"],

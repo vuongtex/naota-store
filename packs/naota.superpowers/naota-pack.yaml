@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.superpowers
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Superpowers", en: "Superpowers"}
-description: {vi: "Bộ skill quy trình làm việc cho người viết phần mềm (obra/superpowers): bàn ý tưởng trước khi viết mã, lập và làm theo kế hoạch, TDD, gỡ lỗi có bài bản, xin và nhận góp ý mã, git worktree, kiểm lại trước khi báo xong.",
-              en: "Workflow skills for software developers (obra/superpowers): think it through before coding, write and follow plans, TDD, methodical debugging, asking for and taking code review, git worktrees, checking before saying it is done."}
+description: {vi: "Dạy AI viết phần mềm đàng hoàng: hỏi kỹ ý bạn, viết kế hoạch cho bạn xem, làm từng bước có test, và phải chạy thử rồi mới được nói \"xong\". Hợp khi bạn chán cảnh AI vội vàng sửa chỗ này hỏng chỗ kia. 15 skill trong kho obra/superpowers.",
+              en: "Teaches the AI to build software with care: it asks what you mean, shows you a plan, works in small tested steps, and must run the result before it may say \"done\". Handy if you are tired of fixes that break something else. 15 skills from the obra/superpowers repo."}
 author: {name: "Jesse Vincent", url: "https://github.com/obra/superpowers"}
 license: MIT
 homepage: "https://github.com/obra/superpowers"

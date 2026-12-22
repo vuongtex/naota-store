@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.cloudflare
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Cloudflare"}
-description: {vi: "Làm mọi việc với Cloudflare ngay trong chat, qua MCP chính hãng: DNS, Workers, Pages, KV, R2, D1, tường lửa, SSL, cache, số liệu lưu lượng, Zero Trust. Chỉ cần dán API token. Token được cấp quyền gì thì Naota làm được đúng việc đó."}
+description:
+  vi: "Nhờ Naota trỏ tên miền sang máy mới, xoá cache khi web hiện bản cũ, hay xem hôm nay bao nhiêu người vào. Bạn tạo token và chọn nó được đụng tới đâu. Muốn làm thật phải mở Toàn quyền. Hãy cấp token vừa đủ, vì token rộng thì xoá được cả tên miền."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

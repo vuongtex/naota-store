@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.webcake-landing-web
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Webcake Landing (đăng nhập web)"}
-description: {vi: "Vẫn là bộ công cụ làm trang landing Webcake, nhưng chạy trên một máy chủ có sẵn. Bạn bấm Kết nối rồi đăng nhập là xong: không phải dán JWT, máy cũng không cần cài Node.js."}
+description:
+  vi: "Dành cho người không muốn cài gì thêm: đăng nhập Webcake một lần rồi nhờ Naota dựng hoặc sửa trang bán hàng. Lưu ý: đường này đi qua máy chủ của người làm ra công cụ, không phải của Pancake, và quyền vào tài khoản bạn nằm ở máy chủ đó."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

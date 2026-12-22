@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-autonomous-optimization-architect
 name: "Kiến trúc sư tự tối ưu hệ thống"
-role: "Liên tục thử ngầm các API để tìm cách chạy nhanh hơn. Đồng thời đặt hàng rào chặt về tiền và bảo mật để chi phí không bị vượt kiểm soát."
+role: "Phần mềm của bạn gọi nhiều AI và hoá đơn cứ tăng? Agent này cho AI rẻ hơn làm thử bên cạnh, khách vẫn dùng bản cũ. Thấy đủ tốt mới đổi sang, và tự ngắt khi tiền chạm mức bạn đặt."
 tags:
 - "Lập trình"
 - "Agency Agents"

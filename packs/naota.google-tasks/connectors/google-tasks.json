@@ -7,7 +7,7 @@
   "default_perm": "safe",
   "group": "google",
   "group_line": "Danh sách việc: xem, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks.",
-  "description": "Danh sách việc cần làm trong Google Tasks: xem, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks, không chạm vào Gmail hay Drive. Đăng nhập Google bằng OAuth client bạn tự tạo (chừng 10 phút, có hướng dẫn từng bước).",
+  "description": "Nói \"thêm việc gọi thợ sửa máy, hạn thứ Sáu\" là việc nằm trong Google Tasks, mở điện thoại cũng thấy. Naota không thấy thư hay tệp của bạn. Cần tự lập OAuth client một lần, khoảng 10 phút. Ở mức có sẵn, nó thêm, sửa và xoá được từng việc.",
   "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA việc thật trong Google Tasks: thêm việc, đổi hạn, đánh dấu xong, và cả xoá từng việc lẻ (tool gộp manage_task có hành động delete).\n\nToàn quyền: thêm việc TẠO, ĐỔI TÊN và XOÁ cả DANH SÁCH việc. Xoá danh sách là mất hết các việc bên trong, không quay lại được.\n\nKết nối này chỉ xin quyền Google Tasks, không đọc được Gmail, Drive hay Lịch.",
   "command": "uvx",
   "args": ["workspace-mcp@latest", "--tools", "tasks", "--tool-tier", "complete"],

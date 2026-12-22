@@ -7,7 +7,7 @@
   "category": "Lập trình",
   "icon": "assets/cloudflare.jpg",
   "group": "cloudflare",
-  "description": "Làm mọi việc với Cloudflare ngay trong chat, qua MCP chính hãng: DNS, Workers, Pages, KV, R2, D1, tường lửa, SSL, cache, số liệu lưu lượng, Zero Trust. Chỉ cần dán API token. Token được cấp quyền gì thì Naota làm được đúng việc đó.",
+  "description": "Nhờ Naota trỏ tên miền sang máy mới, xoá cache khi web hiện bản cũ, hay xem hôm nay bao nhiêu người vào. Bạn tạo token và chọn nó được đụng tới đâu. Muốn làm thật phải mở Toàn quyền. Hãy cấp token vừa đủ, vì token rộng thì xoá được cả tên miền.",
   "group_line": "Dán API token: bạn tự chọn quyền cho từng mảng, và gói Cloudflare Deploy (Wrangler) dùng chung được token này.",
   "default_perm": "readonly",
   "tool_meta": {

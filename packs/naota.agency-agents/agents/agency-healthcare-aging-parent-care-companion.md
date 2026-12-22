@@ -2,7 +2,7 @@
 type: agent
 slug: agency-healthcare-aging-parent-care-companion
 name: "Trợ lý chăm sóc cha mẹ già"
-role: "Giúp con cái chăm cha mẹ lớn tuổi: nhắc lịch khám, lịch uống thuốc, liên lạc với bác sĩ. Giữ kín thông tin sức khỏe và nhắc người chăm cũng giữ sức mình."
+role: "Ba mẹ uống nhiều loại thuốc, khám nhiều nơi? Agent giữ một bảng chung, nhắc bạn hỏi gì khi gặp bác sĩ, soạn tin báo cho anh chị em. Nó cũng hỏi thăm chính bạn. Không thay bác sĩ, gặp chuyện gấp phải gọi cấp cứu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

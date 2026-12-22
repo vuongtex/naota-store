@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-bim-specialist
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chuyên gia nối BIM và GIS", en: "BIM/GIS Specialist"}
-description: {vi: "Nối mô hình tòa nhà (BIM) với bản đồ số (GIS). Chuyển file Revit, IFC, làm bản đồ trong nhà, dựng bản sao số của công trình để quản lý tòa nhà dễ hơn.",
+description: {vi: "Có bản vẽ 3D của toà nhà và muốn đặt nó đúng chỗ trên bản đồ? Agent đổi tệp giữa hai loại phần mềm mà giữ thông tin, vẽ đường đi trong nhà, giúp người quản lý tìm phòng, tìm máy cần sửa.",
               en: "Integration specialist who bridges Building Information Modeling and Geographic Information Systems - Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -3,14 +3,14 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-research
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [arxiv, competitor-news-monitor, grounded-citations, llm-wiki, product-price-monitor]
 name:
   vi: "Hermes: Tìm hiểu và theo dõi"
   en: "Hermes: Research and tracking"
 description:
-  vi: "5 skill từ Hermes Agent: tìm bài khoa học trên arXiv, theo dõi tin về đối thủ, canh giá sản phẩm hay vé máy bay, dựng sổ kiến thức kiểu wiki của Karpathy, và bắt mỗi câu trả lời phải có nguồn kiểm lại được."
+  vi: "Nhờ AI canh giá vé, báo khi đối thủ có tin mới, hay tìm nghiên cứu trên arXiv. Có skill buộc nó dẫn nguồn cho từng ý để bạn bấm vào kiểm, và skill gom điều đã đọc thành sổ tra cứu có liên kết. Hermes Agent, 5 skill."
   en: "5 Hermes Agent skills: search arXiv papers, follow news about competitors, watch prices of products or flights, build a Karpathy-style knowledge wiki, and back every answer with sources you can check."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}

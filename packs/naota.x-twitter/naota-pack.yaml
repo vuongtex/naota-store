@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.x-twitter
-version: 1.0.1
+version: 1.0.2
 name: {vi: "X (Twitter)"}
-description: {vi: "Tìm và đọc bài đăng, xem hồ sơ và số liệu công khai trên X (Twitter), qua máy chủ MCP do chính X làm. Dán Bearer Token loại App-only lấy ở X Developer Portal: token này để đọc và tìm. Muốn đăng bài thì cần OAuth của người dùng (sẽ làm thêm khi cần)."}
+description:
+  vi: "Hỏi \"mọi người đang nói gì về thương hiệu của tôi trên X\" hay xem một tài khoản có bao nhiêu người theo dõi. Naota chỉ đọc, không đăng bài hay nhắn tin thay bạn. Cần tài khoản nhà phát triển X để lấy mã Bearer Token (App-only)."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.google-sheets
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Google Sheets"}
-description: {vi: "Đọc và ghi bảng tính Google. Naota tự đưa báo cáo doanh thu, hàng tồn, công nợ vào Sheets cho bạn. Nối bằng service account (một tài khoản riêng cho máy), không cần bạn đăng nhập."}
+description:
+  vi: "Nhờ Naota \"ghi doanh thu hôm nay vào file tháng 12\" là nó điền giúp. Nó chỉ chạm tới thư mục Drive bạn đã chia sẻ cho nó, và có thể viết đè số cũ. Lần đầu phải tạo tài khoản máy (service account) trên Google Cloud rồi dán tệp khoá vào."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

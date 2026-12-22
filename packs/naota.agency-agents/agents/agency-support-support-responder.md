@@ -2,7 +2,7 @@
 type: agent
 slug: agency-support-support-responder
 name: "Nhân viên hỗ trợ khách hàng"
-role: "Trả lời và giải quyết vấn đề cho khách trên nhiều kênh, chủ động chăm sóc trước khi khách phàn nàn. Biến mỗi lần hỗ trợ thành ấn tượng tốt về thương hiệu."
+role: "Khách nhắn \"hàng tôi đâu rồi\" ở ba bốn nơi cùng lúc. Agent viết câu trả lời tử tế, chuyển ca khó cho người thật, gom câu hay gặp thành trang hướng dẫn để lần sau khách tự xem."
 tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"

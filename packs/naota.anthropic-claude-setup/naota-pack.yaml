@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-claude-setup
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [skill-creator, claude-automation-recommender, claude-md-improver, writing-hookify-rules]
 name:
   vi: "Claude: Cài đặt và tinh chỉnh"
   en: "Claude: Setup and tuning"
 description:
-  vi: "4 skill chính chủ Anthropic để chỉnh Claude Code: viết và chấm điểm skill, gợi ý việc tự động hoá cho một dự án, soát lại CLAUDE.md, viết luật hookify. Công cụ quét bảo mật nay nằm ở gói riêng Claude Security."
-  en: "4 official Anthropic skills for tuning Claude Code: write and score skills, suggest automations for a project, review CLAUDE.md, write hookify rules. The security scanner now has its own pack, Claude Security."
+  vi: "Đưa một dự án, AI chỉ ra việc nào nên để Claude Code tự làm, tệp CLAUDE.md thiếu gì, và viết luật chặn lệnh bạn không muốn chạy. Bạn cũng viết được skill mới rồi cho nó thi để biết tốt hay dở. 4 skill của Anthropic. Quét bảo mật thì cài gói Claude Security."
+  en: "Show it a project and it says what Claude Code could do by itself, what your CLAUDE.md is missing, and writes rules that stop commands you do not want. You can also draft a new skill and test how well it works. Four skills by Anthropic. For security scans, get Claude Security."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

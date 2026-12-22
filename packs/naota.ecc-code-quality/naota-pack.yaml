@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-code-quality
-version: 1.1.1
+version: 1.1.2
 replaces:
   - naota.ecc-code-chat-luong
 provides:
@@ -12,8 +12,8 @@ name:
   vi: "ECC: Code sạch và chắc"
   en: "ECC: Clean, solid code"
 description:
-  vi: "9 skill từ ECC giữ code tốt: chuẩn viết code, xử lý lỗi, soát bảo mật, kiểm 6 bước trước khi mở PR, viết test trước, soát xem đã sẵn sàng chạy thật chưa, tìm thư viện có sẵn trước khi tự viết, làm quen dự án lạ, và cách dùng git."
-  en: "9 ECC skills for code quality: coding standards, error handling, security review, a 6-step check before a pull request, test-first work, production readiness checks, looking for existing libraries first, learning a new codebase, and git habits."
+  vi: "Nhờ AI kiểm code trước khi đưa cho khách: chạy thử, soi lỗ hổng, xem lỗi có được báo rõ không. Mới nhận một dự án lạ thì nó viết bản hướng dẫn cho bạn đọc. Nó cũng tìm đồ có sẵn trước khi viết mới. 9 skill của ECC, cho lập trình viên."
+  en: "Have the AI check your code before customers see it: does it build, is it safe, are failures explained clearly? Joining an unfamiliar project? It writes you a guide. It also hunts for ready-made tools before writing new ones. 9 skills by ECC, for developers."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"
