@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.government-digital-presales-consultant
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Tư vấn bán giải pháp số cho cơ quan nhà nước", en: "Government Digital Presales Consultant"}
-description: {vi: "Hỗ trợ bán giải pháp chuyển đổi số cho cơ quan nhà nước Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, chạy thử và lo các yêu cầu tuân thủ.",
+description: {vi: "Muốn bán phần mềm cho chính quyền ở Trung Quốc? Agent đọc văn bản nhà nước để tìm cơ hội, viết đề xuất và giấy tờ dự thầu, nhắc luật an ninh phải theo, chuẩn bị buổi chạy mẫu. Không dành cho đấu thầu ở Việt Nam.",
               en: "Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management -..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

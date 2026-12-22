@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.google-tasks
-version: 1.0.4
+version: 1.0.5
 name: {vi: "Google Tasks"}
-description: {vi: "Danh sách việc cần làm trong Google Tasks: xem, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks, không chạm vào Gmail hay Drive. Đăng nhập Google bằng OAuth client bạn tự tạo (chừng 10 phút, có hướng dẫn từng bước)."}
+description:
+  vi: "Nói \"thêm việc gọi thợ sửa máy, hạn thứ Sáu\" là việc nằm trong Google Tasks, mở điện thoại cũng thấy. Naota không thấy thư hay tệp của bạn. Cần tự lập OAuth client một lần, khoảng 10 phút. Ở mức có sẵn, nó thêm, sửa và xoá được từng việc."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

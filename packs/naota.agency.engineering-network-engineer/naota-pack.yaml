@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-network-engineer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư mạng", en: "Network Engineer"}
-description: {vi: "Cấu hình và sửa lỗi mạng trên thiết bị Cisco, Juniper, Palo Alto. Lo định tuyến, bộ chuyển mạch và tường lửa.",
+description: {vi: "Mạng công ty chập chờn? Dán kết quả lệnh show, agent đọc rồi chỉ chỗ nghi ngờ và lệnh cần gõ tiếp. Nó cũng viết cấu hình mới cho đồ của Juniper, Cisco, Palo Alto. Nên thử ngoài giờ làm.",
               en: "Expert network engineer for Cisco IOS/IOS-XE, Cisco ASA/FTD, Juniper Junos, and Palo Alto PAN-OS routing, switching, firewalling, and troubleshooting."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

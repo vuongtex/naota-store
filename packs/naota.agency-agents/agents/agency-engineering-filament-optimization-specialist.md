@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-filament-optimization-specialist
 name: "Chuyên gia tối ưu trang quản trị Filament"
-role: "Sắp xếp lại trang quản trị làm bằng Filament PHP cho dễ dùng và làm việc nhanh hơn. Tập trung đổi cấu trúc thật, không chỉ sửa vẻ ngoài."
+role: "Trang quản trị Filament của bạn có biểu mẫu dài lê thê? Agent đọc code trước, rồi chia thành thẻ, xếp ô cạnh nhau, đổi ô gõ tay thành nút chọn. Nhân viên nhập liệu đỡ kéo chuột và đỡ nhầm."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.agency-agents
-version: 1.0.5
+version: 1.0.6
 name: {vi: "Agency Agents: Một công ty AI trọn bộ", en: "Agency Agents: a full AI agency team"}
-description: {vi: "Hơn 280 agent chuyên gia của bộ agency-agents, chia 18 nhóm: lập trình, thiết kế, marketing, quảng cáo, bán hàng, tài chính, bảo mật, làm game, bản đồ GIS và chuyên gia các ngành. Mỗi agent có tính cách, cách làm và kết quả rõ ràng. Muốn cài từng agent riêng thì vào tab Agent.",
-              en: "More than 280 specialist agents from agency-agents in 18 groups: engineering, design, marketing, paid media, sales, finance, security, game development, GIS and industry experts. Each has a personality, a working method and clear outputs. To add a single agent, open the Agents tab."}
+description: {vi: "Thuê cả một công ty bằng AI: cần soi hợp đồng, tính giá bán, viết kịch bản live hay chữa web, gọi đúng người là làm. Gói này đưa vào một lúc hơn 280 người, danh sách sẽ rất dài. Chỉ cần vài người thì mở tab Agent rồi chọn từng người.",
+              en: "A whole company of AI staff: someone to check a contract, set a price, script a live sale or repair a website. This pack adds all 280-plus at once, so your list gets very long. If you only want a few, pick them one by one in the Agents tab."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents"

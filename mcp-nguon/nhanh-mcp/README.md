@@ -21,9 +21,25 @@ changed or deleted.
 | `get_inventory` | products with their current stock, by name or category |
 | `get_customers` | customers matched by name, phone or email |
 
-Dates are written `dd/mm/yyyy` (Vietnam days). Nhanh.vn accepts at most 45 days per order
-query, so longer periods are fetched in 45 day slices and added up. Revenue here is the sum of
-price times quantity over the order lines; shipping fees and discounts are not included.
+Dates are written `dd/mm/yyyy` (Vietnam days). Nhanh.vn serves at most 31 days per order query,
+so longer periods are fetched in windows of 31 days, newest first, and added up. One tool call
+reads for at most 75 seconds and 200 pages of 100 orders. When that is not enough, the answer
+starts with a warning (`CHƯA ĐỦ DỮ LIỆU`) and the revenue report says `complete: false`: such
+numbers do not cover the whole period.
+
+Revenue is the selling price times quantity over the order lines, before discounts, shipping and
+VAT. `totalRevenue` counts every order, cancelled and returned ones included; `successRevenue`
+counts completed orders only. The keys of `statusBreakdown` have no Vietnamese accents
+(`Thanh cong`, `Don moi`, ...) because saved workflows match on them.
+
+`get_inventory` returns `inventory` exactly as Nhanh.vn sends it, with the stock of each warehouse
+under `depots`, plus `totalStock` as one number.
+
+Nhanh.vn filters customers by full phone number only. For a name, an email or part of a number the
+server reads up to 40 pages of 100 customers and matches them itself, ignoring accents and case.
+Nhanh.vn gives the money a customer spent but not the number of orders (`totalOrders` is `N/A`).
+
+API reference: https://developers.nhanh.group (order/list, product/list, customer/list, api-request).
 
 ## Packing
 

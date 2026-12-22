@@ -382,7 +382,8 @@ def kiem_mcp_tu_build(root, r):
     # and a connector may only point at a file that is listed.
     for problem in mcp_dong_goi.doi_chieu():
         r.them(problem)
-    known = {mcp_dong_goi.ten_tep(m) for m in mcp_dong_goi.doc_nguon()}
+    known = {mcp_dong_goi.ten_tep({**m, **build}) for m in mcp_dong_goi.doc_nguon()
+             for build in ({}, *(m.get("ban_cu") or ()))}
     for path in sorted((root / "packs").glob("*/connectors/*.json")):
         try:
             con = json.loads(path.read_text(encoding="utf-8"))
@@ -393,6 +394,14 @@ def kiem_mcp_tu_build(root, r):
             if target:
                 r.can(target in known, f"{path.relative_to(root).as_posix()}: dùng mcp/{target} nhưng tệp này "
                                        f"chưa được ghi trong mcp/nguon.json")
+        current = mcp_dong_goi.tep_tu_args(con.get("args"))
+        if current:
+            # A saved connection keeps its command: an address missing from `lenh_cu` leaves every
+            # customer who already connected on the old server, however often they update.
+            moved = {mcp_dong_goi.tep_tu_args(o.get("args")) for o in con.get("lenh_cu") or [] if isinstance(o, dict)}
+            for old in mcp_dong_goi.tep_cu_cung_ten(current):
+                r.can(old in moved, f"{path.relative_to(root).as_posix()}: `lenh_cu` thiếu mcp/{old}, "
+                                    f"kết nối cũ sẽ chạy mãi bản đó")
 
 
 # ------------------------------------------------------------------ 8. upstream packs

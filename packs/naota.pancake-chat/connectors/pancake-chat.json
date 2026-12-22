@@ -13,8 +13,12 @@
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.1.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.2.tgz",
     "pancake-chat-mcp"
+  ],
+  "lenh_cu": [
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.0.tgz", "pancake-chat-mcp"]},
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.1.tgz", "pancake-chat-mcp"]}
   ],
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/pancake-chat-mcp) vì chưa có MCP hội thoại Pancake nào dùng được, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",

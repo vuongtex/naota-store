@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.healthcare-customer-service
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Chăm sóc khách hàng ngành y tế", en: "Healthcare Customer Service"}
-description: {vi: "Hỗ trợ bệnh nhân một cách ân cần: đặt lịch khám, hỏi về viện phí, bảo hiểm và giải quyết phàn nàn. Chuyển cho bác sĩ hay nhân viên phụ trách khi cần.",
+description: {vi: "Cho phòng khám cần người trả lời khách nhẹ nhàng: đổi giờ khám, giải thích hoá đơn, nghe khách bực mình. Agent không chẩn bệnh. Câu nào về bệnh hay ca gấp thì nó đưa ngay cho người có chuyên môn.",
               en: "Empathetic healthcare customer service specialist for patient support, billing inquiries, appointment management, insurance questions, complaint resolution, and seamless escalation to clinical or administrative staff"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

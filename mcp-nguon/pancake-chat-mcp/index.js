@@ -22,7 +22,6 @@
 
 const fs = require("fs");
 const path = require("path");
-const readline = require("readline");
 
 const PKG = require("./package.json");
 
@@ -531,7 +530,9 @@ defineTool(
 // ===== JSON-RPC over stdio ========================================================================================
 
 function writeMessage(message) {
-  process.stdout.write(`${JSON.stringify(message)}\n`);
+  // U+2028/U+2029 go out escaped: some line readers treat the raw characters as line ends.
+  const json = JSON.stringify(message).replace(/[\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16)}`);
+  process.stdout.write(`${json}\n`);
 }
 
 function toolText(result) {
@@ -616,10 +617,24 @@ function onLine(line) {
     });
 }
 
-const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity, terminal: false });
-input.on("line", onLine);
+// One message per "\n". Node's readline is not used because it also ends a line at U+2028 and
+// U+2029, characters that text pasted from Word may contain and that JSON allows inside strings.
+// Bytes are split before decoding, so a letter cut between two chunks stays whole.
+let tail = Buffer.alloc(0);
+
+process.stdin.on("data", (chunk) => {
+  const data = tail.length ? Buffer.concat([tail, chunk]) : chunk;
+  let from = 0;
+  for (let at = data.indexOf(0x0a); at >= 0; at = data.indexOf(0x0a, from)) {
+    onLine(data.toString("utf8", from, at));
+    from = at + 1;
+  }
+  tail = data.subarray(from);
+});
+
 // When the client closes stdin, finish the calls already running and then leave.
-input.on("close", () => {
+process.stdin.on("end", () => {
+  if (tail.length) onLine(tail.toString("utf8"));
   inputClosed = true;
   exitWhenIdle();
 });

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-security-compliance-auditor
 name: "Người kiểm tra tuân thủ chuẩn bảo mật"
-role: "Giúp doanh nghiệp đạt các chuẩn như SOC 2, ISO 27001, HIPAA, PCI-DSS. Từ khâu đánh giá ban đầu, gom bằng chứng tới lúc được cấp chứng nhận."
+role: "Khách lớn đòi chứng chỉ bảo mật rồi mới ký? Agent soi bạn đang thiếu gì so với ISO 27001, SOC 2, chỉ cần giữ giấy tờ nào, tập trước câu người kiểm tra sẽ hỏi. Chứng chỉ vẫn do đơn vị kiểm toán cấp."
 tags:
 - "Bảo mật"
 - "Agency Agents"

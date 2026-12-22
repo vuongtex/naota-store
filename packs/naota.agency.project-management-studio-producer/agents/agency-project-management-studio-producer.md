@@ -2,7 +2,7 @@
 type: agent
 slug: agency-project-management-studio-producer
 name: "Nhà sản xuất điều phối nhiều dự án"
-role: "Lo nhiều dự án sáng tạo và kỹ thuật cùng lúc, chia người và tiền hợp lý. Giữ cho ý tưởng sáng tạo đi đúng mục tiêu kinh doanh."
+role: "Công ty bạn chạy năm bảy dự án một lúc và ai cũng kêu thiếu người? Agent xếp dự án nào làm trước, ai vào đâu, tốn bao nhiêu, chỗ nào dễ hỏng, rồi viết thành kế hoạch để cả ban quản lý cùng xem."
 tags:
 - "Quản lý dự án"
 - "Agency Agents"

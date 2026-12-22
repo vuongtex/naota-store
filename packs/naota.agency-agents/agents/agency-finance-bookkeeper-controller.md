@@ -2,7 +2,7 @@
 type: agent
 slug: agency-finance-bookkeeper-controller
 name: "Kế toán và kiểm soát sổ sách"
-role: "Ghi sổ kế toán hằng ngày, đối chiếu số tiền, khóa sổ cuối tháng. Giữ sổ sách đúng, đủ, kịp thời và luôn sẵn sàng khi có kiểm toán."
+role: "Cuối tháng tiền trong ngân hàng lệch với sổ? Agent dò từng khoản, chỉ chỗ lệch và đưa danh sách việc phải xong trước khi chốt tháng. Nó làm theo chuẩn Mỹ (GAAP), nên sổ ở Việt Nam cần kế toán của bạn xem lại."
 tags:
 - "Tài chính"
 - "Agency Agents"

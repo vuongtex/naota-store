@@ -7,7 +7,7 @@
   "default_perm": "safe",
   "group": "webcake",
   "group_line": "Chạy ngay trên máy bạn: dán JWT, token ở lại trên máy và gửi thẳng tới Webcake, không đi qua máy chủ nào khác. Máy cần có Node.js.",
-  "description": "Nhờ AI thiết kế và sửa landing page Webcake chỉ bằng lời nói (tạo trang, sửa section, đăng trang...). Chạy trên máy qua npx, mỗi tài khoản dùng một JWT.",
+  "description": "Tả trang bạn muốn, ví dụ \"trang bán nồi chiên, có nút đặt hàng\", Naota dựng lên Webcake rồi sửa theo lời bạn. Đăng cho khách xem thì phải mở Toàn quyền. Cần Node.js và mã JWT lấy ở webcake.io. Giữ mã đó kín như mật khẩu.",
   "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang có sẵn.\n\nToàn quyền: thêm việc ĐĂNG trang ra công khai. Trang đã đăng thì người ngoài vào xem được ngay.\n\nGiữ JWT kỹ như mật khẩu, vì có nó là vào thẳng tài khoản Webcake của bạn.",
   "requires": {
     "node": ">=18"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-wordpress-shopping-cart
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư web bán hàng WordPress", en: "WordPress Shopping Cart Engineer"}
-description: {vi: "Dựng web bán hàng trên WordPress bằng WooCommerce. Lo danh sách sản phẩm, cổng thanh toán, trang đặt hàng, quản lý đơn, thuế, mã giảm giá để khách mua dễ hơn.",
+description: {vi: "Đang có web WordPress và muốn bán hàng trên đó? Agent cài WooCommerce theo món bạn bán, bớt ô phải điền lúc đặt mua, nối chỗ trả tiền, làm mã giảm giá cho dịp lễ. Nên thử trên bản nháp trước.",
               en: "Expert WordPress e-commerce engineer specializing in WooCommerce for product catalog management, payment gateway integration, checkout customization, order management, tax and coupon configuration, and conversion-optimized storefront delivery on WordPress"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

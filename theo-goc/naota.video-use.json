@@ -5,8 +5,8 @@
   "hien_thi": {
     "name": {"vi": "Video Use: Dựng video từ cảnh quay thô", "en": "Video Use: Edit raw footage"},
     "description": {
-      "vi": "Skill của Browser Use giúp AI dựng video từ một thư mục cảnh quay thô: cắt chỗ ấp úng và chỗ im lặng, chỉnh màu, gắn phụ đề, kèm skill làm video giải thích bằng Manim. Cần Python và ffmpeg.",
-      "en": "Browser Use's skill that edits a folder of raw clips: cuts filler words and silences, grades colour, burns in subtitles, plus a skill for Manim explainer videos. Needs Python and ffmpeg."
+      "vi": "Quay xong cứ bỏ hết clip vào một chỗ, nói \"cắt còn 2 phút, bỏ đoạn ngập ngừng\". AI đưa cách cắt cho bạn duyệt rồi mới làm, có phụ đề và màu. Nó nghe lời nói nhờ ElevenLabs, nên cần key và có thể tốn phí. Máy phải có ffmpeg, Python. Của Browser Use.",
+      "en": "Drop your clips in one place and say \"make it two minutes, lose the ums\". The AI shows a plan first and cuts only after you agree, then adds captions and colour. It listens through ElevenLabs, so you need a key there and it may cost money. Requires ffmpeg and Python. By Browser Use."
     },
     "author": "Browser Use",
     "license": "MIT",

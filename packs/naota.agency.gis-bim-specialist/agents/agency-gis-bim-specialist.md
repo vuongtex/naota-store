@@ -2,7 +2,7 @@
 type: agent
 slug: agency-gis-bim-specialist
 name: "Chuyên gia nối BIM và GIS"
-role: "Nối mô hình tòa nhà (BIM) với bản đồ số (GIS). Chuyển file Revit, IFC, làm bản đồ trong nhà, dựng bản sao số của công trình để quản lý tòa nhà dễ hơn."
+role: "Có bản vẽ 3D của toà nhà và muốn đặt nó đúng chỗ trên bản đồ? Agent đổi tệp giữa hai loại phần mềm mà giữ thông tin, vẽ đường đi trong nhà, giúp người quản lý tìm phòng, tìm máy cần sửa."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

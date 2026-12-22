@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.claude-seo
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Claude SEO: Soát và tối ưu SEO", en: "Claude SEO: SEO audits and fixes"}
-description: {vi: "Bộ skill SEO của Claude SEO: soát cả website hoặc từng trang, SEO kỹ thuật và Core Web Vitals, schema, sitemap, nội dung E-E-A-T, SEO địa phương, shop online, backlink và SEO cho công cụ tìm kiếm AI (GEO). Cần Python 3.11 trở lên.",
-              en: "Claude SEO's skill set: audit a whole site or one page, technical SEO and Core Web Vitals, schema, sitemaps, E-E-A-T content, local SEO, online shops, backlinks and AI search (GEO). Needs Python 3.11 or newer."}
+description: {vi: "Đưa địa chỉ web, AI chấm điểm rồi xếp lỗi nào sửa trước: trang chậm, thiếu mô tả, bài mỏng, quán không hiện trên bản đồ Google. Nó còn theo dõi web có tụt không và cách để AI nhắc tới bạn. Bộ Claude SEO, 24 skill. Máy cần Python 3.11 trở lên.",
+              en: "Give it your web address and it scores the site, then ranks what to fix: slow pages, missing descriptions, thin articles, a shop that does not show on Google Maps. It also watches for drops and helps chatbots mention you. 24 skills from Claude SEO; needs Python 3.11+."}
 author: {name: "AgriciDaniel", url: "https://github.com/AgriciDaniel/claude-seo"}
 license: MIT
 homepage: "https://github.com/AgriciDaniel/claude-seo"

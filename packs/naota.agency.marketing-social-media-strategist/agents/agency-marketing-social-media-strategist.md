@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-social-media-strategist
 name: "Chiến lược gia mạng xã hội"
-role: "Lên chiến dịch trên LinkedIn, Twitter và các mạng cho dân chuyên môn. Gây dựng cộng đồng, trả lời kịp thời và xây hình ảnh người có chuyên môn."
+role: "Bạn bán cho công ty nên cần người ta tin mình trên LinkedIn? Agent chọn đề tài, viết lịch đăng, chỉ cách bắt chuyện dưới bài người khác, rồi xem số để biết nên làm tiếp kiểu nào. Có cả phần cho Twitter."
 tags:
 - "Marketing"
 - "Agency Agents"

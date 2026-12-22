@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.resend
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Resend"}
-description: {vi: "Gửi và quản lý email bằng MCP chính thức của Resend: thư giao dịch, thư gửi hàng loạt (broadcast), mẫu thư, danh bạ, phân khúc, tên miền gửi, số liệu và nhật ký gửi. Máy chủ MCP do Resend chạy, bạn chỉ cần dán API key. Mặc định chỉ xem, không gửi gì."}
+description:
+  vi: "Nhờ Naota soạn thư báo hàng về, gửi cho cả nhóm khách, rồi xem bao nhiêu người mở. Lúc mới nối, Naota chưa gửi được thư nào cho tới khi bạn mở Toàn quyền. Cần key API và một tên miền đã xác minh. Thư gửi rồi không rút lại được."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

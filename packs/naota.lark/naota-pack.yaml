@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.lark
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Lark"}
-description: {vi: "Dùng Lark qua máy chủ MCP do chính Lark làm: tin nhắn, tài liệu Docs, bảng dữ liệu Base (Bitable), wiki và danh bạ. Máy chủ chạy ngay trên máy bạn bằng app Lark của bạn (dán App ID và App Secret). Bạn cần tạo một app Lark và cấp cho nó những quyền cần dùng."}
+description:
+  vi: "Công ty dùng Lark thì nhờ Naota tìm một đoạn trong wiki, thêm dòng vào bảng Base, hay viết tài liệu Docs. Gửi tin vào nhóm phải mở Toàn quyền. Máy cần Node.js 18. Bạn lập một app trên Lark, chọn quyền cho nó, có khi phải chờ quản trị viên duyệt."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

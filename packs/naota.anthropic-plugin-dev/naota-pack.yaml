@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-plugin-dev
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [plugin-structure, command-development, agent-development, hook-development, mcp-integration, plugin-settings, skill-development]
 name:
   vi: "Claude: Làm plugin"
   en: "Claude: Building plugins"
 description:
-  vi: "7 skill chính chủ Anthropic để làm plugin cho Claude Code: sắp xếp thư mục plugin, lệnh gạch chéo, agent phụ, hook, nối MCP, phần cài đặt người dùng tự chỉnh, và cách viết tệp SKILL.md."
-  en: "7 official Anthropic skills for Claude Code plugins: plugin layout, slash commands, subagents, hooks, MCP wiring, settings users can change, and how to write a SKILL.md file."
+  vi: "Muốn tự làm một plugin cho Claude Code nhưng chưa biết bắt đầu từ đâu? Bộ này dẫn từng phần: chia thư mục, viết skill, tạo lệnh, chặn lệnh nguy hiểm bằng hook, nối dịch vụ ngoài. 7 skill do chính Anthropic viết, dành cho người biết lập trình."
+  en: "Want to build your own Claude Code plugin? These walk you through it part by part: folder layout, writing a skill, adding a command, blocking risky actions with a hook, linking outside services. Seven skills written by Anthropic, for people who code."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

@@ -4,8 +4,8 @@
   "hien_thi": {
     "name": {"vi": "Lên kế hoạch bằng tệp", "en": "Plan with files"},
     "description": {
-      "vi": "Skill lên kế hoạch theo kiểu Manus: việc dài được ghi ra tệp markdown, gồm kế hoạch, điều tìm thấy và tiến độ. Nhờ vậy AI không quên mục tiêu giữa chừng, bị ngắt vẫn làm tiếp được.",
-      "en": "Manus-style planning: a long task keeps its plan, findings and progress in markdown files, so the AI keeps the goal in sight and can carry on after a break."
+      "vi": "Giao việc dài mà AI làm nửa chừng rồi quên? Skill này bắt nó viết ra ba tệp: định làm gì, đã biết gì, làm tới đâu. Tắt máy hôm sau mở lại, nó đọc ba tệp đó rồi làm tiếp. Bạn cũng mở ra xem được bất cứ lúc nào.",
+      "en": "Does the AI lose the thread halfway through a big job? This makes it write three notes: what it will do, what it learned, how far it got. Close the laptop, come back tomorrow, and it reads them and carries on. You can open those notes any time."
     },
     "author": "Ahmad Othman Adi",
     "license": "MIT",

@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.capcut
-version: 1.0.2
+version: 1.0.3
 name: {vi: "CapCut"}
 description:
-  vi: "Tạo ảnh, video bằng AI của CapCut từ lời mô tả, và tìm mẫu CapCut hợp ý tưởng. Chạy qua MCP của chính CapCut, bấm đăng nhập là xong. Mỗi lần tạo sẽ trừ credit CapCut. Không chạy khi mạng đặt ở Mỹ, chưa nhận tệp tải từ máy lên."
+  vi: "Tả một cảnh, Naota nhờ CapCut vẽ ảnh hoặc dựng clip, hoặc tìm mẫu có sẵn gần ý bạn. Làm lần nào cũng tốn lượt miễn phí hoặc credit. Hãy mở Naota bằng địa chỉ localhost khi nối. Mạng ở Mỹ thì không dùng được, và chưa gửi tệp của bạn lên được."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

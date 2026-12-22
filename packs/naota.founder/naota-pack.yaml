@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.founder
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [founder-board, founder-competitors, founder-consumer, founder-pricing, founder-offer, founder-cfo, founder-marketing, founder-brand, founder-ops, founder-launch, founder-plan]
 name:
   vi: "Founder: Kiểm ý tưởng kinh doanh"
   en: "Founder: Check a business idea"
 description:
-  vi: "11 skill của Jake Schincariol (founder-skill) để thử ý tưởng kinh doanh trước khi bỏ tiền: hội đồng 3 góc nhìn, dò đối thủ, 100 người mua giả lập, định giá, lời chào bán, điểm hoà vốn, thương hiệu, vận hành, ra mắt và bản kế hoạch có kết luận từ con số."
-  en: "11 skills by Jake Schincariol (founder-skill) for testing a business idea before you spend money: a 3-view board, competitor scan, 100 simulated buyers, pricing, the offer, break-even, marketing, brand, operations, launch and a business plan judged by the numbers."
+  vi: "Có ý tưởng bán hàng mà chưa dám bỏ vốn? Đưa cho AI. Nó cho 100 khách tưởng tượng nói có mua không, tính mỗi ngày phải bán bao nhiêu mới hoà, rồi khuyên làm hay dừng. Khách là giả lập nên vẫn cần hỏi người thật. 11 skill của Jake Schincariol."
+  en: "Have an idea to sell but not sure it deserves your savings? The AI asks 100 made-up customers if they would buy, works out how many sales a day cover your costs, and says go or stop. They are simulated, so still talk to real people. 11 skills by Jake Schincariol."
 license: MIT
 author: {name: "Jake Schincariol", url: "https://github.com/Jakeschincariol/founder-skill"}
 homepage: "https://github.com/Jakeschincariol/founder-skill"

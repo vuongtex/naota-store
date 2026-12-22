@@ -5,7 +5,7 @@
   "icon": "assets/haravan.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Xem đơn, sản phẩm, khách, tồn kho của shop Haravan, kèm báo cáo doanh thu, chia nhóm khách và gợi ý nên nhập thêm hàng gì. Chỉ cần tạo một ứng dụng riêng trong Haravan rồi dán Access Token.",
+  "description": "Hỏi Naota: món nào sắp hết cần đặt thêm, đơn mất mấy ngày mới xong, nhóm khách nào hay mua lại. Nó lấy số từ shop Haravan để trả lời. Bạn lập ứng dụng riêng, tick quyền đọc rồi chép mã Access Token sang. Máy cần có Node.js 18.",
   "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, sản phẩm, khách, tồn kho, giao dịch và các báo cáo. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA sản phẩm, biến thể, khách hàng, trang nội dung, và CHỈNH SỐ TỒN KHO thật của shop.\n\nToàn quyền: thêm việc tạo, sửa, xác nhận, đóng và HUỶ ĐƠN; ghi GIAO DỊCH THANH TOÁN; xoá sản phẩm, khách, trang.\nHai thứ cần cẩn thận nhất là webhook và script tag. Webhook đẩy dữ liệu đơn và khách ra một địa chỉ bên ngoài. Script tag cài mã JavaScript vào website bán hàng, và mã đó chạy trên máy của MỌI người vào xem.\n\nChỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=18"

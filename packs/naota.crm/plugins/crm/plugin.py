@@ -26,6 +26,7 @@ import copy
 import csv
 import io
 import json
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -358,6 +359,19 @@ def tag_customer(args, ctx):
     return _reply({"ok": True, "khach": _person(store.khach(person_id))})
 
 
+_FORMULA_START = re.compile(r"\s*[=+\-@]")
+_PHONE = re.compile(r"\+\d{6,15}")
+
+
+def _cell(value):
+    """A value Excel shows as text. Names and tags come from customers, and a spreadsheet runs a
+    cell that starts with = + - or @ as a formula; a leading apostrophe stops that. A plain
+    +84... phone number is left alone so it can still be copied."""
+    if isinstance(value, str) and _FORMULA_START.match(value) and not _PHONE.fullmatch(value):
+        return "'" + value
+    return value
+
+
 def export_csv(args, ctx):
     store, problem = _store()
     if problem:
@@ -374,13 +388,14 @@ def export_csv(args, ctx):
     for row in rows:
         shaped = _person(row)
         shaped["tags"] = ", ".join(shaped["tags"])
-        writer.writerow([shaped[col] for col in CSV_COLUMNS])
+        writer.writerow([_cell(shaped[col]) for col in CSV_COLUMNS])
 
     folder = Path(brain) / "exports"
     folder.mkdir(parents=True, exist_ok=True)
     name = "khach-hang-" + datetime.now().strftime("%Y-%m-%d-%H%M") + ".csv"
     # A UTF-8 byte order mark makes Excel show Vietnamese letters correctly.
-    (folder / name).write_text("\ufeff" + sheet.getvalue(), encoding="utf-8")
+    # The csv module already ends rows with CRLF; writing bytes keeps Windows from doubling it.
+    (folder / name).write_bytes(("\ufeff" + sheet.getvalue()).encode("utf-8"))
     return _reply({
         "ok": True,
         "so_khach": len(rows),

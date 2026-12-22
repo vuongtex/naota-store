@@ -63,6 +63,6 @@
     "type": "oauth",
     "fields": [],
     "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/mineflow.md",
-    "guide": "Bấm Kết nối, đăng nhập tài khoản Mineflow, rồi chọn tổ chức (organization) bạn muốn cho Naota dùng.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của Mineflow, nên bạn không phải tạo app hay dán key. Mỗi kết nối chỉ làm việc với ĐÚNG MỘT tổ chức Mineflow. Có nhiều tổ chức thì thêm kết nối cho từng tổ chức.\n\nNgười dùng Naota được ưu đãi riêng khi đăng ký Mineflow (3 tháng gói Pro cùng các gói setup Zalo OA, ZNS, Mini App). Chi tiết ở trang hướng dẫn."
+    "guide": "Bấm Kết nối, đăng nhập tài khoản Mineflow, rồi chọn tổ chức (organization) bạn muốn cho Naota dùng.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của Mineflow, nên bạn không phải tạo app hay dán key. Mỗi kết nối chỉ làm việc với ĐÚNG MỘT tổ chức Mineflow. Có nhiều tổ chức thì thêm kết nối cho từng tổ chức."
   }
 }

@@ -6,7 +6,7 @@
   "status": "beta",
   "category": "Văn phòng",
   "icon": "assets/n8n.png",
-  "description": "Cho Naota làm việc với n8n của bạn qua máy chủ MCP do n8n làm: tìm và đọc workflow, xem các lần chạy, tạo và sửa workflow, bấm chạy workflow. Bạn cần địa chỉ trang n8n và một MCP Access Token.",
+  "description": "Hỏi \"đêm qua luồng nào chạy lỗi, vì sao\" hay nhờ Naota dựng một luồng mới trong n8n. Lấy token ở Settings > MCP Access. Để Naota bấm chạy thì phải mở Toàn quyền: luồng chạy có thể gửi thư, đăng bài, tốn tiền, và không quay lại được.",
   "validate": {"tool": "list_tags", "args": {}},
   "default_perm": "readonly",
   "tool_meta": {

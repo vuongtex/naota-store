@@ -5,8 +5,8 @@
   "hien_thi": {
     "name": {"vi": "REA: Phân tích ngược phần mềm", "en": "REA: Reverse Engineer Anything"},
     "description": {
-      "vi": "Skill REA (Reverse Engineer Anything): mổ xẻ app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh các phiên bản, dịch ngược mã. Cần cài công cụ rea (npm rea-agents).",
-      "en": "The REA (Reverse Engineer Anything) skill: take apart Electron/JavaScript apps, binaries, firmware and web apps with no source at hand, compare versions, decompile. Needs the rea tool (npm rea-agents)."
+      "vi": "Có một phần mềm cũ mà mất mã nguồn? AI mở nó ra xem bên trong chạy thế nào, bản mới khác bản cũ chỗ nào. Làm được với tệp chạy, Java, Electron, cả phần mềm trong thiết bị. Phải cài lệnh rea từ npm. Chỉ dùng với phần mềm bạn được phép xem.",
+      "en": "Lost the source of an old program? The AI opens it up, explains how it works and shows what changed between two releases. It handles native, Java and Electron apps as well as device firmware. Install the rea command from npm first. Use it only on software you may inspect."
     },
     "author": "morluto",
     "license": "MIT",

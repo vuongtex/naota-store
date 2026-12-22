@@ -4,8 +4,8 @@
   "hien_thi": {
     "name": {"vi": "Matt Pocock: Skill cho kỹ sư", "en": "Matt Pocock: Skills for engineers"},
     "description": {
-      "vi": "Bộ skill của Matt Pocock: thiết kế mã nguồn, tìm nguyên nhân lỗi, TDD, viết đặc tả và chia việc, xem lại mã, làm bản thử nhanh, cùng các skill làm việc như hỏi dồn cho rõ ý (grill-me), bàn giao việc, viết hướng dẫn cho AI agent.",
-      "en": "Matt Pocock's skills: codebase design, finding root causes, TDD, specs and ticket splitting, code review, quick prototypes, and work habits such as grill-me questioning, handoffs and writing for agents."
+      "vi": "Trước khi AI viết code, cho nó hỏi dồn bạn tới khi ý rõ hẳn (lệnh grill-me). Sau đó nó viết đặc tả, chia thành từng phiếu việc, làm bản nháp cho bạn bấm thử, tìm gốc của lỗi khó. Hết giờ thì ghi lại để AI khác làm tiếp. 27 skill của Matt Pocock.",
+      "en": "Before any code is written, let the AI question you until the idea is clear (that is grill-me). Then it writes the spec, cuts it into tickets, builds a rough version to click, and tracks down stubborn bugs. At day's end it leaves notes for the next AI. 27 skills by Matt Pocock."
     },
     "author": "Matt Pocock",
     "license": "MIT",

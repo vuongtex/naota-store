@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-skills
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Anthropic Skills", en: "Anthropic Skills"}
-description: {vi: "12 skill do Anthropic làm (repo anthropics/skills): giao diện web đẹp, poster và tranh vẽ bằng code, quy chuẩn thương hiệu, bộ màu chủ đề, thư từ nội bộ, dựng trang web nhỏ, kiểm thử web, viết máy chủ MCP và tự tạo skill mới.",
-              en: "12 skills made by Anthropic (anthropics/skills): good-looking web front ends, posters and code-made art, brand rules, colour themes, internal messages, small web artifacts, web app testing, building MCP servers and making new skills."}
+description: {vi: "Hộp đồ nghề của Anthropic, 12 skill. Nhờ AI vẽ poster, làm ảnh GIF cho Slack, viết thông báo gửi nhân viên, đổi màu cả bộ slide, dựng một trang web nhỏ rồi tự bấm thử. Người viết code có thêm phần về Claude API và cách nối công cụ mới.",
+              en: "Anthropic's toolbox, 12 skills in all. Ask for a poster, a GIF for Slack, a staff announcement, a new colour scheme for your slides, or a small web page that it then tests by clicking around. Coders also get help with the Claude API and with linking new tools."}
 author: {name: "Anthropic", url: "https://github.com/anthropics/skills"}
 license: Apache-2.0
 homepage: "https://github.com/anthropics/skills"

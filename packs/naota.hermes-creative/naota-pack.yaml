@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-creative
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [architecture-diagram, ascii-video, baoyu-infographic, claude-design, design-md, humanizer, manim-video, p5js, popular-web-designs, songwriting-and-ai-music]
 name:
   vi: "Hermes: Sáng tạo và thiết kế"
   en: "Hermes: Creative work and design"
 description:
-  vi: "10 skill sáng tạo từ Hermes Agent: vẽ sơ đồ SVG, làm infographic, trang HTML, video Manim, video chữ ASCII, tranh động p5.js, 54 mẫu thiết kế web có thật, viết lời bài hát cho Suno, và sửa chữ cho bớt giọng máy."
-  en: "10 creative skills from Hermes Agent: SVG diagrams, infographics, HTML pages, Manim and ASCII videos, p5.js sketches, 54 real website design systems, Suno song lyrics, and a pass that makes AI text sound human."
+  vi: "Cần tờ infographic, sơ đồ hệ thống hay một trang web trông như của Stripe? 10 skill này lo phần nhìn, thêm video giải thích toán, tranh động, video chữ ASCII. Có cả skill viết lời nhạc để đưa vào Suno và skill làm câu chữ tự nhiên hơn. Nguồn: Hermes Agent."
+  en: "Ask for an infographic, a system diagram or a page styled like Stripe's. These 10 skills handle the visual side, plus maths explainer clips, moving generative art and ASCII video. Two work on words: lyrics for Suno and copy that sounds less robotic. Source: Hermes Agent."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

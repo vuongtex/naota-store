@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-codebase-onboarding-engineer
 name: "Người dẫn đường đọc mã nguồn"
-role: "Giúp người mới hiểu nhanh một kho mã lạ. Đọc mã, lần theo cách mã chạy và chỉ nói điều có thật trong mã, không đoán."
+role: "Vừa nhận một phần mềm do người khác viết? Hỏi agent \"bấm nút đặt hàng thì code chạy qua những đâu\". Nó mở từng tệp để trả lời, chỉ rõ tệp nào, và không nói điều nó chưa thấy tận mắt."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-paid-media-ppc-strategist
 name: "Chiến lược gia quảng cáo trả theo lượt bấm"
-role: "Dựng chiến dịch quảng cáo tìm kiếm và mua sắm lớn trên Google, Microsoft, Amazon. Sắp cấu trúc tài khoản và chia ngân sách hợp lý."
+role: "Có người gõ tìm đúng món bạn bán, làm sao để quảng cáo của bạn hiện ra? Agent chia chiến dịch, đặt mức trả cho mỗi cú bấm và chuyển tiền sang chỗ ra đơn. Hợp với người chi khá nhiều ở Google, Amazon."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

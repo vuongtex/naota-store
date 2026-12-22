@@ -216,6 +216,14 @@ def doi_chieu():
     return loi
 
 
+def tep_cu_cung_ten(tep: str) -> list:
+    """Other builds of the same MCP that were ever shipped, given the current file name."""
+    ds = doc_nguon()
+    ten = next((m["ten"] for m in ds if ten_tep(m) == tep), None)
+    moi = [ten_tep({**m, **ban}) for m in ds if m["ten"] == ten for ban in ({}, *(m.get("ban_cu") or ()))]
+    return sorted(set(moi) - {tep})
+
+
 _CO_PACKAGE = "--package="
 
 

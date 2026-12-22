@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-developer-community-builder
 name: "Người xây cộng đồng lập trình viên"
-role: "Gây dựng nhóm lập trình viên trên Discord, GitHub, diễn đàn. Biến người dùng thành người ủng hộ, rồi thành người cùng đóng góp."
+role: "Làm phần mềm cho dân lập trình và muốn họ giúp nhau? Agent vẽ các phòng chat trên Discord, viết lời chào người mới, đặt ra các bậc cho người góp sức và chỉ số để biết nhóm còn sống hay không."
 tags:
 - "Marketing"
 - "Agency Agents"

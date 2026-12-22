@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-multi-platform-publisher
 name: "Người đăng bài lên nhiều nền tảng"
-role: "Đăng một bài viết lên nhiều trang Trung Quốc cùng lúc như Zhihu, Xiaohongshu, Bilibili, WeChat. Tự chỉnh bài cho hợp từng nơi."
+role: "Viết một lần, có mặt trên Zhihu, WeChat, Xiaohongshu, CSDN và nhiều nơi khác. Agent luôn để ở dạng nháp cho bạn xem trước rồi bạn tự bấm đăng. Phải cài công cụ Wechatsync và đăng nhập sẵn các trang đó."
 tags:
 - "Marketing"
 - "Agency Agents"

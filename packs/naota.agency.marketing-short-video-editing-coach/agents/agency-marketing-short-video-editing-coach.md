@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-short-video-editing-coach
 name: "Huấn luyện viên dựng video ngắn"
-role: "Dạy dựng video ngắn từ A đến Z bằng CapCut, Premiere, DaVinci, Final Cut. Từ bố cục, chỉnh màu, âm thanh đến xuất bản hoàn chỉnh."
+role: "Clip quay xong bị tối, tiếng nhỏ, xem chán? Hỏi agent này, nó chỉ từng bước ngay trong phần mềm bạn đang dùng, từ CapCut tới Premiere. Có cả cách làm phụ đề và chỉnh khổ cho từng mạng."
 tags:
 - "Marketing"
 - "Agency Agents"

@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-mcp-dev
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [build-mcp-server, build-mcp-app, build-mcpb]
 name:
   vi: "Claude: Làm MCP server"
   en: "Claude: Building MCP servers"
 description:
-  vi: "3 skill chính chủ Anthropic để làm MCP server: biến một API thành server (tool, resource, cách kết nối, kiểm thử), thêm khung giao diện bấm được (MCP app), và đóng gói thành tệp .mcpb cài một lần bấm."
-  en: "3 official Anthropic skills for MCP servers: turn an API into a server (tools, resources, transports, tests), add clickable UI widgets (MCP apps), and pack it as a .mcpb file that installs in one click."
+  vi: "Phần mềm của bạn có API? Bộ này chỉ AI cách bọc nó lại để Claude gọi được, làm thêm biểu mẫu hay bảng số hiện ngay trong khung chat, rồi gói thành một tệp cho người khác bấm là cài xong. Dành cho lập trình viên, 3 skill của Anthropic."
+  en: "Does your software have an API? These teach the AI to wrap it so Claude can call it, show forms or dashboards inside the chat, and ship it as a single file other people click to install. For developers. Three skills by Anthropic."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

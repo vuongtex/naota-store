@@ -4,16 +4,16 @@
   "category": "Mạng xã hội",
   "icon": "assets/x.png",
   "status": "beta",
-  "description": "Tìm và đọc bài đăng, xem hồ sơ và số liệu công khai trên X (Twitter), qua máy chủ MCP do chính X làm. Dán Bearer Token loại App-only lấy ở X Developer Portal: token này để đọc và tìm. Muốn đăng bài thì cần OAuth của người dùng (sẽ làm thêm khi cần).",
+  "description": "Hỏi \"mọi người đang nói gì về thương hiệu của tôi trên X\" hay xem một tài khoản có bao nhiêu người theo dõi. Naota chỉ đọc, không đăng bài hay nhắn tin thay bạn. Cần tài khoản nhà phát triển X để lấy mã Bearer Token (App-only).",
   "transport": "http",
   "url": "https://api.x.com/mcp",
   "default_perm": "readonly",
   "tool_meta": {
-    "danger": ["*mute*", "*block*", "*message*", "*dm*", "*remove*", "*delete*"],
-    "write": ["*add*", "*update*", "*follow*", "*repost*", "*retweet*", "*like*", "*reply*", "*send*", "*post*", "*create*"],
-    "read": ["*count*", "*show*", "*_by_*", "*timeline*", "*read*", "*list*", "*lookup*", "*get*", "*search*"]
+    "danger": ["*delete*", "*remove*", "*mute*", "*block*", "*message*", "*dm*", "*send*", "createpost*", "*repost*", "*retweet*", "*reply*"],
+    "write": ["*"],
+    "read": ["get*", "search*", "find*", "list_*", "lookup*", "count*", "read_*", "show*"]
   },
-  "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai trên X. Nó không đăng bài, không nhắn tin, nên để ở mức Chỉ đọc (mặc định) là rất an toàn.\n\nX chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo cách đoán tên.\n\nNếu sau này nối OAuth để đăng bài, hãy cân nhắc mức quyền cẩn thận hơn.",
+  "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai trên X. Nó không đăng bài, không nhắn tin, nên để ở mức Chỉ đọc (mặc định) là rất an toàn.\n\nX chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo chữ đầu của tên lệnh: get, search, find... là đọc. Lệnh nào không rõ thì coi là ghi. Lệnh xoá, chặn, nhắn tin và đăng công khai cần mức cao nhất.\n\nNếu sau này nối OAuth để đăng bài, hãy cân nhắc mức quyền cẩn thận hơn.",
   "auth": {
     "type": "apikey",
     "guide_url": "https://docs.x.com/tools/mcp",

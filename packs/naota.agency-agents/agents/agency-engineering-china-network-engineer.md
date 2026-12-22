@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-china-network-engineer
 name: "Kỹ sư mạng cho doanh nghiệp Trung Quốc"
-role: "Cấu hình mạng doanh nghiệp bằng thiết bị phổ biến ở Trung Quốc như Huawei, H3C, Ruijie, Hillstone. Lo định tuyến, tường lửa và chuẩn an ninh mạng ở đó."
+role: "Văn phòng hay nhà máy ở Trung Quốc dùng đồ mạng Huawei, H3C, Ruijie? Nhờ agent viết lệnh cài, chia mạng, dựng tường lửa theo luật MLPS 2.0 của nước đó. Quen Cisco thì nó dịch lệnh sang cho dễ hiểu."
 tags:
 - "Lập trình"
 - "Agency Agents"

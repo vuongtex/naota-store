@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.sapo
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Sapo"}
-description: {vi: "Xem đơn, sản phẩm, khách, tồn kho, khuyến mãi và báo cáo doanh thu của shop Sapo (Omni và Web). Chỉ cần tạo một ứng dụng riêng trong Sapo rồi dán API Key và API Secret."}
+description:
+  vi: "Muốn biết tuần này thu về bao nhiêu, món nào bán ra nhiều tiền, ai vừa được hoàn tiền? Cứ hỏi, Naota tra trong Sapo. Trước đó hãy lập ứng dụng riêng ở trang quản trị để lấy hai mã API. Máy cần Node.js 20. Ở mức xem, nó không đụng vào đơn hay kho."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

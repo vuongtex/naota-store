@@ -2,7 +2,7 @@
 type: agent
 slug: agency-government-digital-presales-consultant
 name: "Tư vấn bán giải pháp số cho cơ quan nhà nước"
-role: "Hỗ trợ bán giải pháp chuyển đổi số cho cơ quan nhà nước Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, chạy thử và lo các yêu cầu tuân thủ."
+role: "Muốn bán phần mềm cho chính quyền ở Trung Quốc? Agent đọc văn bản nhà nước để tìm cơ hội, viết đề xuất và giấy tờ dự thầu, nhắc luật an ninh phải theo, chuẩn bị buổi chạy mẫu. Không dành cho đấu thầu ở Việt Nam."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

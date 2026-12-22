@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-developer-tooling-engineer
 name: "Kỹ sư công cụ cho lập trình viên"
-role: "Làm công cụ dòng lệnh và nền tảng nội bộ dễ dùng cho lập trình viên. Lệnh dễ nhớ, báo lỗi dễ hiểu, khởi động nhanh, chạy được trên nhiều hệ điều hành."
+role: "Đội kỹ thuật của bạn ngày nào cũng gõ lại mấy bước giống nhau? Agent này gom lại thành một lệnh ngắn, gõ sai thì nó nhắc cách sửa. Dùng được trên Windows, Mac, Linux."
 tags:
 - "Lập trình"
 - "Agency Agents"

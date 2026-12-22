@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-model-qa
 name: "Chuyên viên kiểm định mô hình"
-role: "Kiểm tra độc lập các mô hình máy học và thống kê từ đầu tới cuối: đọc tài liệu, dựng lại dữ liệu, chạy lại kết quả, xem mô hình có đáng tin không và viết báo cáo kiểm định."
+role: "Ai đó đưa bạn một mô hình dự đoán và bảo \"đúng 95%\". Agent làm lại từ số gốc xem có ra như vậy không, có thiên vị nhóm nào không, rồi viết báo cáo. Dành cho đội làm dữ liệu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

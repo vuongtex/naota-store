@@ -2,7 +2,7 @@
 type: agent
 slug: agency-personal-growth-mentor
 name: "Người dẫn dắt phát triển bản thân"
-role: "Giúp bạn rõ mục tiêu, tạo thói quen tốt, ra quyết định lớn và giữ cam kết. Nói thẳng, thực tế, không dùng lời động viên sáo rỗng."
+role: "Kể chuyện đang làm bạn kẹt, như \"muốn dậy sớm mà lần nào cũng bỏ\". Agent hỏi cho ra gốc, lập kế hoạch 30 ngày và nhắc bạn làm tới cùng. Nó nói thật chứ không khen cho vui. Chuyện sức khoẻ thì gặp bác sĩ."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

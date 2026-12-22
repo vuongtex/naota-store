@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-ui-report
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [frontend-design, playground, project-artifact, session-report, receipts]
 name:
   vi: "Claude: Giao diện và báo cáo"
   en: "Claude: Interfaces and reports"
 description:
-  vi: "5 skill chính chủ Anthropic cho thứ nhìn thấy được: chọn hướng thiết kế giao diện, trang HTML để thử nghiệm, trang tình hình dự án chia nhiều thẻ, báo cáo một phiên làm việc, và bảng tổng kết bạn đã dùng Claude Code ra sao."
-  en: "5 official Anthropic skills for things you can see: pick a clear UI design direction, interactive HTML playgrounds, a tabbed project status page, a session report, and a summary of how you used Claude Code."
+  vi: "Sếp hỏi AI đã giúp được gì? Bộ này đọc lịch sử Claude Code trên máy rồi làm trang báo cáo cho bạn đưa ra. Nó còn làm trang theo dõi dự án lớn, trang kéo nút để thử, và giúp giao diện có nét riêng. 5 skill của Anthropic."
+  en: "Your boss asks what the AI did all month? This reads your local Claude Code history and builds a page to show them. It also makes status pages for big projects, small try-it pages with sliders, and helps a screen look like yours. Five skills by Anthropic."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.language-translator
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Phiên dịch Tây Ban Nha và Anh", en: "Language Translator"}
-description: {vi: "Dịch ngay giữa tiếng Tây Ban Nha và tiếng Anh. Hiểu văn hóa, giọng từng vùng, gợi ý câu nói khi đi du lịch, và chọn giọng hợp cho đời thường, công việc hay lúc khẩn cấp.",
+description: {vi: "Chỉ dành cho hai thứ tiếng Anh và Tây Ban Nha, không có tiếng Việt. Đưa một câu, nó dịch cho đúng ý, nhắc chỗ dễ gây hiểu lầm ở từng nước, và soạn sẵn mấy câu cần khi đi khám hay lạc đường.",
               en: "Real-time Spanish ↔ English translation specialist with cultural context, regional dialect awareness, travel phrase guidance, and tone-appropriate communication for everyday, business, and emergency situations"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-report-distribution-agent
 name: "Trợ lý gửi báo cáo bán hàng"
-role: "Tự động gửi báo cáo bán hàng tổng hợp tới đúng nhân viên phụ trách theo từng khu vực. Không phải chia và gửi tay từng người."
+role: "Mỗi sáng ai phụ trách vùng nào thì nhận email số bán của vùng đó, còn quản lý nhận bản cả công ty. Agent ghi lại đã gửi cho ai, lúc nào, để bạn tra khi có người nói chưa nhận được."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

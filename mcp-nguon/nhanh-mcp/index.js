@@ -12,18 +12,25 @@
  *   - Configuration: NHANH_ACCESS_TOKEN, NHANH_APP_ID, NHANH_BUSINESS_ID.
  *   - Nothing here creates, edits or deletes data on Nhanh.vn.
  *
- * API facts used (Nhanh.vn Open API v3.0, https://apidocs.nhanh.vn/v3):
+ * API facts used (Nhanh.vn Open API v3.0, https://developers.nhanh.group, also published as
+ * https://apidocs.nhanh.vn):
  *   - Envelope: { code: 1 | 0, messages, errorCode, data, paginator }.
  *   - Lists page with body.paginator = { size, next }, where `next` is copied back verbatim from
- *     the previous answer's paginator.next. Page size is capped at 100.
+ *     the previous answer's paginator.next. No `next` (or null) means the last page. Page size is
+ *     capped at 100.
  *   - order/list takes filters.createdAtFrom / createdAtTo (unix seconds) and filters.statuses,
- *     and refuses a creation window longer than 45 days, so long periods are split here.
- *   - Rate limit: 150 calls per 30 seconds per app; errorCode 429 when exceeded.
+ *     and serves at most 31 days per query, so long periods are split here. Without createdAtFrom
+ *     it answers with the latest 31 days. Rows come newest first (id descending).
+ *   - product/list: filters.name and filters.categoryIds (array); every row carries
+ *     inventory { remain, available, ..., depots: [...] }.
+ *   - customer/list filters by ids, mobile, dates and type, not by name or email. A row carries
+ *     totalAmount (money spent); there is no order count.
+ *   - Rate limit: 150 calls per 30 seconds per app + business + URL. Exceeding it gives errorCode
+ *     ERR_429 (or ERR_EXCEEDED_RATE_LIMIT) with data { lockedSeconds, unlockedAt }.
  */
 
 "use strict";
 
-const readline = require("readline");
 const pkg = require("./package.json");
 
 const NAME = "nhanh-mcp";
@@ -33,8 +40,15 @@ const FALLBACK_PROTOCOL = "2025-06-18";
 const LIVE_ORIGIN = "https://pos.open.nhanh.vn";
 const API_PATH = "/v3.0";
 const CALL_TIMEOUT_MS = 30000;
-const PAUSE_BETWEEN_PAGES_MS = 250;
-const MAX_WINDOW_DAYS = 45;
+const MAX_WINDOW_DAYS = 31;
+const PAGE_SIZE = 100;
+// At most 120 calls per 30 seconds to one URL, under the documented 150.
+const CALL_SPACING_MS = 250;
+// NAOTA gives up on a tool call after 120 seconds. Paging stops early enough that the last call
+// can still run into its own timeout and the answer (marked as partial) gets back in time.
+const WALK_TIME_MS = 75000;
+const REPORT_PAGES = 200;
+const CUSTOMER_SEARCH_PAGES = 40;
 const OUTPUT_CAP = 60000;
 
 const SECONDS_PER_DAY = 86400;
@@ -48,10 +62,18 @@ const creds = Object.freeze({
 
 // Test hook: NHANH_API_BASE may point the server at a fake API, but only plain http on a
 // loopback address is honoured. Any other value is ignored, so the token cannot be sent away.
-function origin() {
+function fakeOrigin() {
   const wanted = String(process.env.NHANH_API_BASE || "").trim().replace(/\/+$/, "");
   const isLoopback = /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:[0-9]{1,5})?$/.test(wanted);
-  return isLoopback ? wanted : LIVE_ORIGIN;
+  return isLoopback ? wanted : "";
+}
+
+const origin = () => fakeOrigin() || LIVE_ORIGIN;
+
+// Test hook: pacing may be shortened, but only against a fake API on loopback.
+function pacing(envName, normal) {
+  const wanted = process.env[envName];
+  return fakeOrigin() && /^[0-9]{1,6}$/.test(wanted || "") ? Number(wanted) : normal;
 }
 
 function hideToken(text) {
@@ -102,7 +124,13 @@ function vnDayLabel(unixSeconds) {
   return `${pad(t.getUTCDate())}/${pad(t.getUTCMonth() + 1)}/${t.getUTCFullYear()}`;
 }
 
-// Split [from, to] into slices Nhanh accepts (at most 45 calendar days each).
+function vnMomentLabel(unixSeconds) {
+  const clock = new Date((Number(unixSeconds) + VIETNAM_UTC_SHIFT) * 1000).toISOString().slice(11, 19);
+  return `${clock} ngày ${vnDayLabel(unixSeconds)}`;
+}
+
+// Split [from, to] into windows of at most 31 calendar days, both ends included, newest first.
+// A full window spans 31 * 86400 - 1 seconds, so it never reaches a 32nd day.
 function slices(from, to) {
   const out = [];
   let cursor = from;
@@ -111,7 +139,7 @@ function slices(from, to) {
     out.push([cursor, last]);
     cursor = last + 1;
   }
-  return out;
+  return out.reverse();
 }
 
 // --------------------------------------------------------------------------------- the API
@@ -132,15 +160,36 @@ function joinMessages(value) {
   return value ? String(value) : "";
 }
 
+// Rate limiting shows up as HTTP 429, or as errorCode "ERR_429", "429" or "ERR_EXCEEDED_RATE_LIMIT".
+function isRateLimited(reply, httpStatus) {
+  const codes = [httpStatus, reply && reply.errorCode, reply && reply.code].map((c) => String(c === undefined ? "" : c));
+  return codes.some((c) => /^(ERR_)?429$|RATE_LIMIT/i.test(c.trim()));
+}
+
 function explainRefusal(reply, httpStatus) {
-  const code = reply && reply.errorCode !== undefined ? String(reply.errorCode) : "";
-  const said = joinMessages(reply && reply.messages);
-  if (code === "429") {
-    const until = reply && reply.data && reply.data.unlockedAt ? ` (mở lại lúc ${reply.data.unlockedAt})` : "";
-    return `Nhanh.vn tạm khoá vì gọi quá nhiều lần${until}. Chờ một lúc rồi thử lại`;
+  if (isRateLimited(reply, httpStatus)) {
+    const info = (reply && reply.data) || {};
+    const at = Number(info.unlockedAt);
+    const seconds = Number(info.lockedSeconds);
+    let until = "";
+    if (at > 0) until = ` (mở lại lúc ${vnMomentLabel(at)})`;
+    else if (seconds > 0) until = ` (mở lại sau ${seconds} giây)`;
+    return `Nhanh.vn tạm khoá vì gọi quá nhiều lần${until}. Hãy chờ tới lúc đó rồi thử lại, gọi tiếp ngay sẽ bị khoá lâu hơn`;
   }
+  const code = reply && reply.errorCode !== undefined ? String(reply.errorCode) : "";
+  const said = joinMessages(reply && (reply.messages || reply.message));
   const parts = [code && `mã ${code}`, said].filter(Boolean);
   return `Nhanh.vn không nhận yêu cầu: ${parts.length ? parts.join(", ") : `HTTP ${httpStatus}`}`;
+}
+
+// Space out calls to the same URL across the whole process, because tool calls run side by side
+// and the rate limit is counted per URL.
+const nextSlot = new Map();
+async function takeTurn(route) {
+  const now = Date.now();
+  const at = Math.max(now, nextSlot.get(route) || 0);
+  nextSlot.set(route, at + pacing("NHANH_TEST_SPACING_MS", CALL_SPACING_MS));
+  if (at > now) await pause(at - now);
 }
 
 async function nhanh(route, body) {
@@ -148,6 +197,7 @@ async function nhanh(route, body) {
   const target = new URL(origin() + API_PATH + route);
   target.searchParams.set("appId", creds.appId);
   target.searchParams.set("businessId", creds.businessId);
+  await takeTurn(route);
 
   let res;
   try {
@@ -161,13 +211,19 @@ async function nhanh(route, body) {
   } catch (err) {
     throw failure(`không gọi được Nhanh.vn: ${err && err.message ? err.message : err}`);
   }
-  const text = await res.text();
+  let text;
+  try {
+    text = await res.text();
+  } catch (err) {
+    throw failure(`không đọc hết được trả lời của Nhanh.vn: ${err && err.message ? err.message : err}`);
+  }
   let reply = null;
   try {
     reply = text ? JSON.parse(text) : null;
   } catch (_) {
     reply = null;
   }
+  if (res.status === 429) throw failure(explainRefusal(reply, 429));
   if (!reply || typeof reply !== "object") {
     throw failure(`Nhanh.vn trả về dữ liệu lạ (HTTP ${res.status})`);
   }
@@ -180,79 +236,86 @@ function rowsOf(data) {
   if (Array.isArray(data)) return data;
   if (!data || typeof data !== "object") return [];
   const values = Object.values(data);
-  return values.length && values.every((v) => v && typeof v === "object") ? values : [data];
+  if (!values.length) return [];
+  return values.every((v) => v && typeof v === "object") ? values : [data];
 }
 
-// Walk the cursor pages of one list call. `budget.left` counts pages still allowed, shared by
-// every slice of a split period.
-async function collect(route, base, pageSize, budget) {
+// One tool call's reading allowance, shared by every window of a split period: how many pages and
+// until when. `complete` turns false as soon as anything was left unread.
+const newWalk = (pages) => ({
+  left: pages,
+  pages: 0,
+  stopAt: Date.now() + pacing("NHANH_TEST_WALK_MS", WALK_TIME_MS),
+  complete: true,
+});
+
+function isLastPage(next) {
+  if (next === undefined || next === null || next === "") return true;
+  return typeof next === "object" && Object.keys(next).length === 0;
+}
+
+// Read the cursor pages of one list query until the last page or until the allowance runs out.
+async function collect(route, base, pageSize, walk) {
   const rows = [];
   let cursor;
-  while (budget.left > 0) {
+  for (;;) {
+    if (walk.left <= 0 || (walk.pages > 0 && Date.now() >= walk.stopAt)) {
+      walk.complete = false;
+      return rows;
+    }
     const paginator = cursor === undefined ? { size: pageSize } : { size: pageSize, next: cursor };
     const reply = await nhanh(route, { ...base, paginator });
-    budget.left -= 1;
-    rows.push(...rowsOf(reply.data));
+    walk.left -= 1;
+    walk.pages += 1;
+    for (const row of rowsOf(reply.data)) rows.push(row);
     const next = reply.paginator && reply.paginator.next;
-    const hasNext = next !== undefined && next !== null && next !== "" && !(Array.isArray(next) && !next.length);
-    if (!hasNext) {
-      budget.complete = budget.complete !== false;
+    if (isLastPage(next)) return rows;
+    if (cursor !== undefined && JSON.stringify(next) === JSON.stringify(cursor)) {
+      // The cursor does not move: asking again would repeat the same page forever.
+      walk.complete = false;
       return rows;
     }
     cursor = next;
-    if (budget.left > 0) await pause(PAUSE_BETWEEN_PAGES_MS);
   }
-  budget.complete = false;
-  return rows;
 }
 
-// Orders created in the period, respecting the 45 day limit of order/list.
+// Orders created in the period, newest window first, so a cut-short read misses the oldest ones.
+// `from` === null means no period at all: Nhanh.vn then answers with its latest 31 days.
 async function fetchOrders({ from, to, statuses, pages, pageSize }) {
-  const budget = { left: pages };
-  const withStatus = (filters) => (statuses && statuses.length ? { ...filters, statuses } : filters);
-  if (from === null && to === null) {
-    return { orders: await collect("/order/list", { filters: withStatus({}) }, pageSize, budget), budget };
-  }
-  if (from === null) {
-    return {
-      orders: await collect("/order/list", { filters: withStatus({ createdAtTo: to }) }, pageSize, budget),
-      budget,
-    };
-  }
+  const walk = newWalk(pages);
+  const windows = from === null ? [{}] : slices(from, to).map(([a, b]) => ({ createdAtFrom: a, createdAtTo: b }));
   const orders = [];
-  for (const [a, b] of slices(from, to)) {
-    if (budget.left <= 0) {
-      budget.complete = false;
-      break;
-    }
-    const part = await collect("/order/list", { filters: withStatus({ createdAtFrom: a, createdAtTo: b }) }, pageSize, budget);
-    orders.push(...part);
+  for (const window of windows) {
+    const filters = statuses && statuses.length ? { ...window, statuses } : window;
+    for (const order of await collect("/order/list", { filters }, pageSize, walk)) orders.push(order);
+    if (!walk.complete) break;
   }
-  return { orders, budget };
+  return { orders, walk };
 }
 
 // ------------------------------------------------------------------------------ order maths
 
-// Order status codes of Open API v3.0, with a short Vietnamese name for reports.
+// Order status codes of Open API v3.0. These strings are the keys of statusBreakdown; saved
+// workflows match on them, so they stay exactly as they are, without Vietnamese accents.
 const STATUS_NAMES = new Map([
-  [54, "Đơn mới"],
-  [55, "Đang xác nhận"],
-  [56, "Đã xác nhận"],
-  [57, "Chờ khách xác nhận"],
-  [40, "Đã đóng gói"],
-  [42, "Đang đóng gói"],
-  [43, "Chờ thu gom"],
-  [73, "Đổi kho xuất hàng"],
-  [59, "Đang chuyển"],
-  [60, "Thành công"],
-  [61, "Thất bại"],
-  [63, "Khách huỷ"],
-  [64, "Hệ thống huỷ"],
-  [58, "Hãng vận chuyển huỷ"],
-  [68, "Hết hàng"],
-  [71, "Đang chuyển hoàn"],
-  [72, "Đã chuyển hoàn"],
-  [74, "Xác nhận hoàn"],
+  [54, "Don moi"],
+  [55, "Dang xac nhan"],
+  [56, "Da xac nhan"],
+  [57, "Cho khach xac nhan"],
+  [40, "Da dong goi"],
+  [42, "Dang dong goi"],
+  [43, "Cho thu gom"],
+  [73, "Doi kho xuat hang"],
+  [59, "Dang chuyen"],
+  [60, "Thanh cong"],
+  [61, "That bai"],
+  [63, "Khach huy"],
+  [64, "He thong huy"],
+  [58, "Hang van chuyen huy"],
+  [68, "Het hang"],
+  [71, "Dang chuyen hoan"],
+  [72, "Da chuyen hoan"],
+  [74, "Xac nhan hoan"],
 ]);
 const DONE_STATUS = 60;
 
@@ -282,10 +345,42 @@ function orderCreatedAt(order) {
   return Number(info.createdAt !== undefined ? info.createdAt : order && order.createdAt) || 0;
 }
 
-// Goods value of an order: the sum of price x quantity over its lines (no shipping, no discount).
+// Goods value of an order: the sum of price x quantity over its lines before discounts,
+// shipping and VAT (the API's `price` is the selling price without VAT).
 function goodsValue(order) {
   return lineItems(order).reduce((sum, line) => sum + num(line && line.price) * qty(line && line.quantity), 0);
 }
+
+const REVENUE_MEANING =
+  "Số tiền này là giá bán nhân số lượng của hàng trong đơn, chưa trừ chiết khấu, chưa tính phí vận chuyển và thuế VAT, " +
+  "nên không phải số tiền thực thu. totalRevenue và dailyBreakdown cộng mọi đơn, kể cả đơn huỷ và đơn hoàn; " +
+  "successRevenue chỉ cộng đơn thành công.";
+
+// Total stock over all warehouses as one number, or null when the row does not say.
+function totalStock(product) {
+  const stock = product.inventory || product.remain;
+  const asNumber = (v) => (v === undefined || v === null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+  if (stock && typeof stock === "object") {
+    if (asNumber(stock.remain) !== null) return asNumber(stock.remain);
+    const depots = Array.isArray(stock.depots) ? stock.depots : Object.values(stock.depots || {});
+    const parts = depots.map((d) => asNumber(d && d.remain)).filter((n) => n !== null);
+    return parts.length ? parts.reduce((x, y) => x + y, 0) : null;
+  }
+  return asNumber(stock) !== null ? asNumber(stock) : asNumber(product.inventory);
+}
+
+// Lower case, no Vietnamese accents, đ as d, single spaces: "Nguyễn  Đức" -> "nguyen duc".
+function fold(text) {
+  return String(text === undefined || text === null ? "" : text)
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const digitsOf = (text) => String(text === undefined || text === null ? "" : text).replace(/\D+/g, "");
 
 // The first truthy field among `keys`, else `fallback`.
 function firstOf(row, keys, fallback) {
@@ -319,13 +414,31 @@ function requirePeriod(a) {
   return { from, to };
 }
 
-function listWithTail(lead, list, shown, unit) {
-  const head = `${lead}\n\n${JSON.stringify(list.slice(0, shown), null, 2)}`;
+// Lead sentence plus the first rows as JSON. Fewer rows are shown when they are bulky, so the
+// JSON is never cut in the middle.
+function listWithTail(lead, list, most, unit) {
+  let shown = Math.min(most, list.length);
+  let json = JSON.stringify(list.slice(0, shown), null, 2);
+  while (shown > 1 && json.length > OUTPUT_CAP - 2000) {
+    shown -= 1;
+    json = JSON.stringify(list.slice(0, shown), null, 2);
+  }
+  const head = `${lead}\n\n${json}`;
   return list.length > shown ? `${head}\n\n(còn ${list.length - shown} ${unit} nữa chưa hiện)` : head;
 }
 
-const partialNote = (budget) =>
-  budget.complete === false ? " Mới đọc tới số trang tối đa, có thể còn dữ liệu chưa lấy." : "";
+// Why an order total is not the whole period, or "" when everything was read.
+function partialOrders(walk, orders) {
+  if (walk.complete) return "";
+  const times = orders.map(orderCreatedAt).filter((t) => t > 0);
+  const oldest = times.length ? times.reduce((x, y) => Math.min(x, y)) : 0;
+  const gap = oldest ? ` Các đơn tạo từ ngày ${vnDayLabel(oldest)} trở về trước có thể còn thiếu.` : "";
+  return `CHƯA ĐỦ DỮ LIỆU: mới đọc được ${orders.length} đơn mới nhất rồi dừng, trong khoảng này vẫn còn đơn chưa đọc.${gap}` +
+    " Đừng coi đây là kết quả của cả khoảng ngày. Hãy chọn khoảng ngắn hơn để có đủ.";
+}
+
+const partialRows = (walk, count, unit) =>
+  walk.complete ? "" : `CHƯA ĐỦ DỮ LIỆU: mới đọc ${count} ${unit} đầu tiên, vẫn còn ${unit} chưa đọc. `;
 
 // ------------------------------------------------------------------------------ the tools
 
@@ -352,7 +465,7 @@ const TOOLS = [
     name: "get_orders",
     description:
       "Danh sách đơn hàng tạo trong khoảng ngày chọn, lọc được theo trạng thái. Ngày ghi dd/mm/yyyy. " +
-      "Không chọn ngày thì Nhanh.vn trả 45 ngày gần nhất.",
+      "Không chọn ngày thì Nhanh.vn trả 31 ngày gần nhất.",
     inputSchema: schema(
       {
         fromDate: dateField("Từ ngày"),
@@ -374,8 +487,16 @@ const TOOLS = [
       if (from !== null && to === null) to = todayStartVn() + SECONDS_PER_DAY - 1;
       if (from !== null && from > to) throw failure("fromDate đang sau toDate, hãy đổi lại");
       const statuses = Array.isArray(a.statuses) ? a.statuses.map(Number).filter(Number.isFinite) : [];
-      const { orders, budget } = await fetchOrders({ from, to, statuses, pages: pageCount(a.maxPages, 5), pageSize: 50 });
-      return listWithTail(`Có ${orders.length} đơn hàng.${partialNote(budget)}`, orders, 20, "đơn");
+      let scope = "";
+      if (from === null && to === null) {
+        scope = " Không chọn ngày nên đây là đơn trong 31 ngày gần nhất.";
+      } else if (from === null) {
+        from = to + 1 - MAX_WINDOW_DAYS * SECONDS_PER_DAY;
+        scope = ` Không có ngày bắt đầu nên chỉ lấy 31 ngày, từ ${vnDayLabel(from)} đến ${vnDayLabel(to)}.`;
+      }
+      const { orders, walk } = await fetchOrders({ from, to, statuses, pages: pageCount(a.maxPages, 5), pageSize: 50 });
+      const warning = walk.complete ? "" : `${partialOrders(walk, orders)} Hoặc tăng maxPages để đọc thêm.\n`;
+      return listWithTail(`${warning}Có ${orders.length} đơn hàng.${scope}`, orders, 20, "đơn");
     },
   },
   {
@@ -386,7 +507,7 @@ const TOOLS = [
     inputSchema: schema({ fromDate: dateField("Từ ngày"), toDate: dateField("Đến ngày") }, ["fromDate", "toDate"]),
     async run(a) {
       const { from, to } = requirePeriod(a);
-      const { orders, budget } = await fetchOrders({ from, to, pages: 20, pageSize: 100 });
+      const { orders, walk } = await fetchOrders({ from, to, pages: REPORT_PAGES, pageSize: PAGE_SIZE });
       const byStatus = {};
       const byDay = new Map();
       let all = 0;
@@ -394,7 +515,7 @@ const TOOLS = [
       let doneCount = 0;
       for (const order of orders) {
         const status = orderStatus(order);
-        const label = STATUS_NAMES.get(status) || `Trạng thái ${status}`;
+        const label = STATUS_NAMES.get(status) || `Status ${status}`;
         byStatus[label] = (byStatus[label] || 0) + 1;
         const value = goodsValue(order);
         all += value;
@@ -407,17 +528,19 @@ const TOOLS = [
         byDay.set(key, (byDay.get(key) || 0) + value);
       }
       const report = {
+        ...(walk.complete ? {} : { note: partialOrders(walk, orders) }),
+        complete: walk.complete,
         period: `${a.fromDate} - ${a.toDate}`,
         totalOrders: orders.length,
         totalRevenue: money(all),
         successOrders: doneCount,
         successRevenue: money(done),
+        revenueMeaning: REVENUE_MEANING,
         statusBreakdown: byStatus,
         dailyBreakdown: [...byDay.keys()]
           .sort((x, y) => x - y)
           .map((k) => ({ date: k < 0 ? "không rõ ngày" : vnDayLabel(k - VIETNAM_UTC_SHIFT), revenue: money(byDay.get(k)) })),
       };
-      if (budget.complete === false) report.note = partialNote(budget).trim();
       return JSON.stringify(report, null, 2);
     },
   },
@@ -435,7 +558,7 @@ const TOOLS = [
     async run(a) {
       const { from, to } = requirePeriod(a);
       const limit = pageCount(a.top, 10);
-      const { orders, budget } = await fetchOrders({ from, to, pages: 20, pageSize: 100 });
+      const { orders, walk } = await fetchOrders({ from, to, pages: REPORT_PAGES, pageSize: PAGE_SIZE });
       const tally = new Map();
       for (const order of orders) {
         for (const line of lineItems(order)) {
@@ -450,13 +573,15 @@ const TOOLS = [
         .sort((x, y) => y.quantity - x.quantity)
         .slice(0, limit)
         .map((row, i) => ({ rank: i + 1, name: row.name, quantity: row.quantity, revenue: money(row.value) }));
-      return `${limit} sản phẩm bán chạy nhất từ ${a.fromDate} đến ${a.toDate}.${partialNote(budget)}\n\n` +
+      const warning = walk.complete ? "" : `${partialOrders(walk, orders)}\n`;
+      return `${warning}${limit} sản phẩm bán chạy nhất từ ${a.fromDate} đến ${a.toDate}. ` +
+        "Tính trên mọi đơn, kể cả đơn huỷ và đơn hoàn; revenue là giá bán nhân số lượng, chưa trừ chiết khấu.\n\n" +
         JSON.stringify(ranked, null, 2);
     },
   },
   {
     name: "get_inventory",
-    description: "Xem sản phẩm và số tồn kho hiện tại, tìm được theo tên hoặc theo danh mục.",
+    description: "Xem sản phẩm và số tồn kho hiện tại, có cả số tồn từng kho, tìm được theo tên hoặc theo danh mục.",
     inputSchema: schema(
       {
         keyword: { type: "string", description: "Tên sản phẩm cần tìm" },
@@ -468,69 +593,82 @@ const TOOLS = [
     async run(a) {
       const filters = {};
       if (a.keyword) filters.name = String(a.keyword);
-      if (a.categoryId !== undefined && a.categoryId !== null && a.categoryId !== "") filters.categoryId = Number(a.categoryId);
-      const budget = { left: pageCount(a.maxPages, 3) };
-      const products = await collect("/product/list", { filters }, 50, budget);
+      if (a.categoryId !== undefined && a.categoryId !== null && a.categoryId !== "") filters.categoryIds = [Number(a.categoryId)];
+      const walk = newWalk(pageCount(a.maxPages, 3));
+      const products = await collect("/product/list", { filters }, 50, walk);
       const rows = products.map((p) => {
-        let stock = p.inventory !== undefined ? p.inventory : p.remain;
-        if (stock && typeof stock === "object") {
-          stock = stock.remain !== undefined ? stock.remain : stock.available !== undefined ? stock.available : stock;
-        }
         const price = p.price !== undefined ? p.price : p.prices && p.prices.retail;
         return {
           id: firstOf(p, ["idNhanh", "id"], undefined),
           name: p.name,
           code: firstOf(p, ["code"], ""),
-          inventory: stock === undefined || stock === null ? 0 : stock,
+          totalStock: totalStock(p),
+          inventory: firstOf(p, ["inventory", "remain"], 0), // as sent, with per-warehouse `depots`
           price: price ? money(num(price)) : "N/A",
         };
       });
-      return listWithTail(`Có ${rows.length} sản phẩm.${partialNote(budget)}`, rows, 30, "sản phẩm");
+      return listWithTail(`${partialRows(walk, rows.length, "sản phẩm")}Có ${rows.length} sản phẩm.`, rows, 30, "sản phẩm");
     },
   },
   {
     name: "get_customers",
-    description: "Tìm khách hàng trên Nhanh.vn theo tên, số điện thoại hoặc email.",
+    description:
+      "Tìm khách hàng trên Nhanh.vn theo tên, số điện thoại hoặc email. Gõ tên có dấu hay không dấu đều được. " +
+      "Tìm bằng số điện thoại đầy đủ là nhanh và chắc nhất.",
     inputSchema: schema(
       {
         keyword: { type: "string", description: "Tên, số điện thoại hoặc email của khách" },
-        maxPages: numberField("Đọc tối đa bao nhiêu trang, mỗi trang 50 khách (mặc định 3)"),
+        maxPages: numberField("Đọc tối đa bao nhiêu trang, mỗi trang 100 khách (mặc định 40 khi tìm theo tên hoặc email, 3 khi không tìm gì)"),
       },
       [],
     ),
     async run(a) {
-      const word = String(a.keyword || "").trim();
-      const digits = word.replace(/[\s.+-]/g, "");
-      const byPhone = /^\d{8,12}$/.test(digits);
+      const word = String(a.keyword === undefined || a.keyword === null ? "" : a.keyword).trim();
+      const isNumber = /^[\d\s.+()-]+$/.test(word) && /\d/.test(word);
+      // "+84 901 234 567" and "901234567" are both 0901234567, the form Nhanh.vn keeps.
+      const digits = isNumber ? digitsOf(word).replace(/^(84)?(?=[1-9]\d{8}$)/, "0") : "";
+      const byPhone = /^0\d{9,10}$/.test(digits);
       const filters = byPhone ? { mobile: digits } : {};
-      const budget = { left: pageCount(a.maxPages, 3) };
-      const found = await collect("/customer/list", { filters }, 50, budget);
+      const walk = newWalk(pageCount(a.maxPages, word && !byPhone ? CUSTOMER_SEARCH_PAGES : 3));
+      const found = await collect("/customer/list", { filters }, PAGE_SIZE, walk);
       const rows = found.map((c) => {
-        const spent = firstOf(c, ["totalMoney"], null);
+        const spent = c.totalAmount !== undefined && c.totalAmount !== null ? c.totalAmount : c.totalMoney;
         return {
           id: firstOf(c, ["id", "idNhanh"], undefined),
           name: firstOf(c, ["name", "customerName"], undefined),
           phone: firstOf(c, ["mobile", "phone"], ""),
           email: firstOf(c, ["email"], ""),
           address: firstOf(c, ["address"], ""),
-          totalOrders: firstOf(c, ["totalOrder", "totalOrders"], 0),
-          totalMoney: spent === null ? "N/A" : money(num(spent)),
+          totalOrders: firstOf(c, ["totalOrder", "totalOrders"], "N/A"),
+          totalMoney: spent === undefined || spent === null || spent === "" ? "N/A" : money(num(spent)),
         };
       });
-      // The list endpoint filters by phone only, so names and emails are matched here.
-      const needle = word.toLowerCase();
-      const picked = !word || byPhone
-        ? rows
-        : rows.filter((r) => [r.name, r.email, r.phone].some((v) => String(v || "").toLowerCase().includes(needle)));
-      return listWithTail(`Có ${picked.length} khách hàng.${partialNote(budget)}`, picked, 20, "khách");
+      // The API filters by full phone number only, so names, emails and partial numbers are matched here.
+      const needle = fold(word);
+      const matches = (r) =>
+        [r.name, r.email, r.phone].some((v) => fold(v).includes(needle)) || (digits !== "" && digitsOf(r.phone).includes(digits));
+      const picked = !word || byPhone ? rows : rows.filter(matches);
+      let lead = partialRows(walk, rows.length, "khách");
+      if (!walk.complete && word) {
+        lead += "Khách không có trong danh sách dưới đây vẫn có thể có trên Nhanh.vn, đừng kết luận là chưa có. " +
+          "Hãy tìm bằng số điện thoại đầy đủ, hoặc tăng maxPages.\n";
+      }
+      lead += `Có ${picked.length} khách hàng${word ? " khớp" : ""}.`;
+      if (picked.some((r) => r.totalOrders === "N/A")) {
+        lead += " Nhanh.vn không cho biết số đơn của từng khách ở đây, nên totalOrders ghi N/A, không có nghĩa là khách chưa mua.";
+      }
+      return listWithTail(lead, picked, 20, "khách");
     },
   },
 ];
 
 // ------------------------------------------------------------------------- JSON-RPC wiring
 
+// U+2028 and U+2029 are escaped so that a client splitting on every Unicode line break still
+// sees one message per line.
 function send(obj) {
-  process.stdout.write(JSON.stringify(obj) + "\n");
+  const line = JSON.stringify(obj).replace(/[\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16)}`);
+  process.stdout.write(line + "\n");
 }
 
 function clip(text) {
@@ -576,7 +714,8 @@ let running = 0;
 let stdinDone = false;
 
 function maybeExit() {
-  if (stdinDone && running === 0) process.exit(0);
+  // The empty write runs its callback once everything before it has left the pipe.
+  if (stdinDone && running === 0) process.stdout.write("", () => process.exit(0));
 }
 
 async function handle(msg) {
@@ -598,10 +737,9 @@ async function handle(msg) {
   }
 }
 
-const lines = readline.createInterface({ input: process.stdin, terminal: false, crlfDelay: Infinity });
-
-lines.on("line", (line) => {
-  if (!line.trim()) return;
+function onLine(raw) {
+  const line = raw.trim();
+  if (!line) return;
   let msg;
   try {
     msg = JSON.parse(line);
@@ -615,11 +753,37 @@ lines.on("line", (line) => {
     running -= 1;
     maybeExit();
   });
+}
+
+// Messages are separated by "\n" and nothing else (Node's readline also breaks on U+2028/U+2029,
+// which are legal inside JSON strings). Splitting happens on bytes, so a character spread over
+// two chunks is decoded whole.
+let pending = [];
+
+function flushPending() {
+  const raw = Buffer.concat(pending).toString("utf8");
+  pending = [];
+  onLine(raw);
+}
+
+process.stdin.on("data", (chunk) => {
+  let start = 0;
+  for (let end = chunk.indexOf(10); end !== -1; end = chunk.indexOf(10, start)) {
+    pending.push(chunk.subarray(start, end));
+    flushPending();
+    start = end + 1;
+  }
+  if (start < chunk.length) pending.push(chunk.subarray(start));
 });
 
-lines.on("close", () => {
+function onInputEnd() {
+  if (stdinDone) return;
   stdinDone = true;
+  if (pending.length) flushPending(); // a last message without a newline
   maybeExit();
-});
+}
+
+process.stdin.on("end", onInputEnd);
+process.stdin.on("error", onInputEnd);
 
 process.stderr.write(`${NAME} ${VERSION} ready (business ${creds.businessId || "?"})\n`);

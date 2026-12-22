@@ -53,10 +53,16 @@
       "ghi_chu": "MCP do kho tự viết, thay cho bản dựng từ mã của người khác. Chỉ đọc dữ liệu shop trên Nhanh.vn.",
       "thu_muc": "mcp-nguon/nhanh-mcp",
       "giay_phep": "Proprietary",
-      "phien_ban": "2.0.0",
-      "sha256": "e151855b298332aecab54052a3080d4902823ed073e443b123c83976a2c5050d",
+      "phien_ban": "2.0.1",
+      "sha256": "1bdb85bfa445c39ccf471fca715a29dc3b4edaaad3d4e09779e3f351ff952de7",
       "lenh": [
         "nhanh-mcp"
+      ],
+      "ban_cu": [
+        {
+          "phien_ban": "2.0.0",
+          "sha256": "e151855b298332aecab54052a3080d4902823ed073e443b123c83976a2c5050d"
+        }
       ]
     },
     {
@@ -90,14 +96,18 @@
       "ghi_chu": "MCP do kho tự viết, vì chưa có MCP hội thoại Pancake nào dùng được.",
       "thu_muc": "mcp-nguon/pancake-chat-mcp",
       "giay_phep": "Proprietary",
-      "phien_ban": "1.1.1",
+      "phien_ban": "1.1.2",
       "ban_cu": [
         {
           "phien_ban": "1.1.0",
           "sha256": "984baaa9aa6cc9060fc7782cd152f01b1de25fc77983661ab849a4a50666ee0b"
+        },
+        {
+          "phien_ban": "1.1.1",
+          "sha256": "e70b1e9ca3597fbc1f21ffcbc3be040d768c3043f86e844b3ac825ea81d912ea"
         }
       ],
-      "sha256": "e70b1e9ca3597fbc1f21ffcbc3be040d768c3043f86e844b3ac825ea81d912ea",
+      "sha256": "3d9e7ea0635322f73fecfa3d2699d5ce9e94bb5257b1da1b9a0e25357c685310",
       "lenh": [
         "pancake-chat-mcp"
       ]

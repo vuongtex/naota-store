@@ -4,7 +4,7 @@
   "status": "beta",
   "category": "Quảng cáo",
   "icon": "assets/meta-ads.webp",
-  "description": "Xem số liệu quảng cáo Facebook và Instagram: tài khoản, chiến dịch, kết quả chạy. Bạn dùng app Meta của chính mình (dán App ID và App Secret). Naota chỉ đọc: không tạo chiến dịch, không sửa, không tiêu tiền. Một app Meta dùng chung cho mọi thẻ Meta và kênh Messenger.",
+  "description": "Hỏi \"chiến dịch nào tốn tiền mà ít đơn\" là có câu trả lời từ tài khoản quảng cáo Facebook, Instagram của bạn. Naota không bật, tắt hay chi đồng nào. Bạn cần có một app trên Meta, lấy App ID cùng App Secret, và phải là quản trị viên tài khoản đó.",
   "tool_meta": {"read": ["meta_ads_*"]},
   "default_perm": "readonly",
   "risk": "Kết nối này chỉ ĐỌC số liệu quảng cáo. Naota không tạo, không sửa chiến dịch và không tiêu đồng nào.\n\nToken chỉ dùng được với những tài khoản quảng cáo mà bạn là quản trị viên.",

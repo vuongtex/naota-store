@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-china-market-localization-strategist
 name: "Chiến lược gia vào thị trường Trung Quốc"
-role: "Theo dõi xu hướng đang nổi rồi lên kế hoạch đưa sản phẩm vào Trung Quốc. Làm trên Douyin, Xiaohongshu, WeChat, Bilibili."
+role: "Hàng của bạn có hợp khách Trung Quốc không? Agent xem người bên đó đang mê gì, chọn mạng nào vào trước, sửa cách nói cho hợp rồi chia việc theo từng giai đoạn. Nó đòi số thật, không nói lý thuyết suông."
 tags:
 - "Marketing"
 - "Agency Agents"

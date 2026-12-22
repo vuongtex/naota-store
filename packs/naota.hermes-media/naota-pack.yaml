@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-media
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [youtube-content, gif-search, songsee]
 name:
   vi: "Hermes: Âm thanh và video"
   en: "Hermes: Audio and video"
 description:
-  vi: "3 skill từ Hermes Agent: lấy lời thoại video YouTube rồi viết thành bản tóm tắt, chuỗi bài hay bài blog; tìm và tải ảnh GIF trên Tenor; và vẽ phổ âm thanh để xem một bản nhạc (mel, chroma, MFCC)."
-  en: "3 Hermes Agent skills: turn a YouTube transcript into a summary, thread or blog post; find and download GIFs from Tenor; and draw audio spectrograms (mel, chroma, MFCC)."
+  vi: "Dán link YouTube, nhận về bản tóm tắt hoặc bài blog. Cần ảnh động cho vui bài đăng thì nhờ nó tìm trên Tenor. Người làm nhạc có thêm skill biến tệp âm thanh thành hình để nhìn ra nhịp và nốt. Gồm 3 skill lấy từ Hermes Agent."
+  en: "Paste a YouTube link and get a summary or a blog post back. Need a moving picture for a post? It looks one up on Tenor. For music people, one skill turns a sound file into an image that shows its notes and beat. Three skills by Hermes Agent."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

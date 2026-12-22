@@ -7,8 +7,8 @@
   "hien_thi": {
     "name": {"vi": "Vercel: React và làm web", "en": "Vercel: React and web building"},
     "description": {
-      "vi": "Bộ skill do Vercel làm: cách làm tốt cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết chữ rõ ràng và đưa web lên Vercel.",
-      "en": "Skills made by Vercel: good practice for React and Next.js, React Native, view transitions, web interface guidelines, clear writing and deploying to Vercel."
+      "vi": "Web Next.js chạy chậm hay tốn tiền máy chủ? Nhờ AI soi và chỉ chỗ sửa. Nó còn kiểm giao diện, sửa câu chữ trong tài liệu, làm app điện thoại, rồi đưa web lên mạng khi bạn bảo. 9 skill của Vercel. Muốn đưa lên thì cần tài khoản ở đó.",
+      "en": "Is your Next.js site slow, or the hosting bill too high? Ask what to change. It also checks your screens, tidies the wording of docs, helps with phone apps and puts the site online when you say so. Nine skills by Vercel; publishing needs an account there."
     },
     "author": "Vercel",
     "license": "MIT",

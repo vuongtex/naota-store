@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-tool-evaluator
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Người đánh giá công cụ", en: "Tool Evaluator"}
-description: {vi: "Thử và so sánh các công cụ, phần mềm, nền tảng cho công việc. Gợi ý cái nào hợp nhất để đội làm nhanh và hiệu quả hơn.",
+description: {vi: "Đang phân vân giữa ba phần mềm bán hàng? Agent lập bảng chấm, thử từng cái, cộng cả tiền ẩn như phí cài và phí dạy nhân viên, rồi nói nên chọn cái nào. Bạn chỉ cần kể đội mình làm gì mỗi ngày.",
               en: "Expert technology assessment specialist focused on evaluating, testing, and recommending tools, software, and platforms for business use and productivity optimization"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

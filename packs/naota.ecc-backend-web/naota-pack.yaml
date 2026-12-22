@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-backend-web
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [api-design, backend-patterns, frontend-patterns, python-patterns, python-testing, postgres-patterns, database-migrations, deployment-patterns, docker-patterns, e2e-testing, mcp-server-patterns]
 name:
   vi: "ECC: Máy chủ và web"
   en: "ECC: Servers and web apps"
 description:
-  vi: "11 skill từ ECC với mẫu làm web app: thiết kế REST API, máy chủ Node, React và Next.js, Python và pytest, PostgreSQL, đổi cấu trúc dữ liệu an toàn, đưa bản mới lên (CI/CD), Docker, kiểm thử đầu cuối bằng Playwright, và viết MCP server."
-  en: "11 ECC pattern skills for web apps: REST API design, Node servers, React and Next.js, Python with pytest, PostgreSQL, safe schema migrations, CI/CD releases, Docker, Playwright end-to-end tests, and MCP servers."
+  vi: "Đang làm web app thì bật bộ này để AI viết theo nếp tốt: đường API rõ ràng, câu lệnh PostgreSQL chạy nhanh, đổi bảng mà web không sập, có Docker và bước lùi về bản cũ khi hỏng. 11 skill của ECC cho Node, React, Next.js, Python."
+  en: "Building a web app? Turn this on so the AI follows good habits: clear API routes, fast PostgreSQL queries, table changes that keep the site up, containers, and a way back when a release fails. 11 skills by ECC covering Node, React, Next.js and Python."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"

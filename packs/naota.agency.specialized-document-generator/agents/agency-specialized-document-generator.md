@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-document-generator
 name: "Người tạo tài liệu"
-role: "Tạo file PDF, PowerPoint, Word và Excel trông chuyên nghiệp bằng code. Có định dạng đẹp, có biểu đồ và hình minh họa số liệu."
+role: "Đưa số liệu, nói \"làm báo cáo tháng gửi sếp\". Agent viết code để ra tệp Word, bảng Excel, slide hay PDF mở được ngay. Tháng sau thay số là có bản mới, khỏi làm lại từ đầu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

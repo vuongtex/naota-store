@@ -5,7 +5,7 @@
   "icon": "assets/pancake-pos.png",
   "status": "ready",
   "default_perm": "readonly",
-  "description": "Xem đơn hàng, doanh thu, khách, tồn kho và quảng cáo trên Pancake POS. Mỗi cửa hàng dùng một API key, nhiều shop thì thêm nhiều tài khoản.",
+  "description": "Hỏi \"hôm nay bán được bao nhiêu, món nào sắp hết\" là Naota mở số trên Pancake POS trả lời. Lúc đầu nó chỉ được xem. Mở Toàn quyền thì nó lên đơn thật, ghi thu chi và chạy quảng cáo bằng tiền thật. Có mấy shop thì dán mấy key.",
   "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, doanh thu, tồn kho, khách. Không có gì bị đổi.\n\nToàn quyền: Naota được TẠO ĐƠN, ghi GIAO DỊCH THU CHI, sửa CÔNG NỢ, xuất HOÁ ĐƠN ĐIỆN TỬ, chạy QUẢNG CÁO và tạo voucher, khuyến mãi.\n\nĐây là đơn thật và tiền thật của cửa hàng, nhiều việc làm rồi không quay lại được. Chỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.\n\nLoop chạy nền không bao giờ được tự tạo đơn hay tiêu tiền, kể cả khi kết nối đã ở Toàn quyền.",
   "transport": "http",
   "url": "https://mcp-pos.pancake.biz/mcp",

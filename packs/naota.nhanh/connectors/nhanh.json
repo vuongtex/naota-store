@@ -5,7 +5,7 @@
   "icon": "assets/nhanh.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Đơn hàng, doanh thu, hàng bán chạy, tồn kho và khách của shop trên Nhanh.vn. Kết nối này chỉ xem, không sửa được gì trên cửa hàng. Bạn cần Access Token, App ID và Business ID.",
+  "description": "Mỗi sáng hỏi Naota \"hôm qua shop thu bao nhiêu, kho còn gì\", nó tra Nhanh.vn rồi báo lại. Yên tâm là nó không đổi được đơn hay giá. Cần ba mã lấy ở open.nhanh.vn, máy có Node.js 18. Giữ kín Access Token: ai có nó sẽ xem được hết số bán hàng.",
   "risk": "Hiện MCP này chỉ có tool đọc (đơn hàng, doanh thu, tồn kho, khách hàng). Vì vậy dù để mức nào, Naota cũng không sửa được gì trên Nhanh.vn.\n\nAccess Token xem được mọi dữ liệu bán hàng của doanh nghiệp trong suốt 1 năm. Lỡ để lộ thì vào open.nhanh.vn tạo lại token.",
   "requires": {
     "node": ">=18"
@@ -13,8 +13,12 @@
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.1.tgz",
     "nhanh-mcp"
+  ],
+  "lenh_cu": [
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp"]},
+    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz", "nhanh-mcp"]}
   ],
   "transport": "stdio",
   "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/nhanh-mcp), vì chưa có MCP Nhanh.vn nào có giấy phép rõ ràng để phân phối, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",

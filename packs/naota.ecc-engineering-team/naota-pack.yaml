@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-engineering-team
-version: 1.1.1
+version: 1.1.2
 replaces:
   - naota.ecc-doi-lap-trinh
 provides:
@@ -12,8 +12,8 @@ name:
   vi: "ECC: Nhóm lập trình"
   en: "ECC: Coding team"
 description:
-  vi: "17 trợ lý lập trình từ ECC: lên kế hoạch, kiến trúc, review code, soát bảo mật, sửa lỗi build, làm gọn code, tìm lỗi bị giấu, tăng tốc, review cơ sở dữ liệu, review Python, TypeScript, React, dẫn viết test trước, dọn code thừa, cập nhật tài liệu, chạy test đầu cuối, và tra tài liệu thư viện."
-  en: "17 ECC coding agents: planner, architect, code reviewer, security reviewer, build fixer, simplifier, hidden-error hunter, speed tuner, database reviewer, Python, TypeScript and React reviewers, test-first coach, dead-code cleaner, docs updater, end-to-end test runner, and library docs lookup."
+  vi: "Một đội 17 trợ lý AI cho dự án phần mềm. Gọi người lập kế hoạch trước khi làm, người soi bảo mật trước khi phát hành, người chữa khi build hỏng. Có người riêng cho React, Python, TypeScript, cho cơ sở dữ liệu và cho tốc độ. Nguồn: ECC."
+  en: "A 17-strong AI crew for a software project. Call the planner before you begin, the security checker before you ship, the fixer when a build breaks. React, Python, TypeScript, databases and speed each have their own specialist. Source: ECC."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"

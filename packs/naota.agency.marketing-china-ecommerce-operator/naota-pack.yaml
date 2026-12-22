@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-china-ecommerce-operator
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Vận hành sàn thương mại điện tử Trung Quốc", en: "China E-Commerce Operator"}
-description: {vi: "Lo gian hàng trên Taobao, Tmall, Pinduoduo, JD: viết trang sản phẩm, bán hàng qua livestream, chuẩn bị đợt sale lớn 618 và 11/11.",
+description: {vi: "Muốn mở shop trên các chợ mạng Trung Quốc? Agent viết tên món cho người ta dễ tìm, chuẩn bị hàng và giá cho đợt giảm giá 11/11, xem số mỗi ngày của từng chợ. Có Tmall, JD, Pinduoduo, Taobao.",
               en: "Expert China e-commerce operations specialist covering Taobao, Tmall, Pinduoduo, and JD ecosystems with deep expertise in product listing optimization, live commerce, store operations, 618/Double 11 campaigns, and cross-platform strategy."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.deepseek-review
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [dsh-code-review, dsh-prose-standard, dsh-find-simplifications, record-browser-gif]
 name:
   vi: "DeepSeek: Review code và cách viết"
   en: "DeepSeek: Code review and writing rules"
 description:
-  vi: "4 skill dùng được ở nhiều nơi, chọn từ deepseek-harness: review pull request theo hướng tìm chỗ sai trước, chuẩn viết chú thích và tài liệu, tìm chỗ code làm gọn được, và quay phiên trình duyệt thành ảnh GIF."
-  en: "4 general skills picked from deepseek-harness: review a pull request by looking for real bugs first, a writing standard for comments and docs, find code that can be made simpler, and record a browser session as a GIF."
+  vi: "Trước khi gộp code của người khác, nhờ AI soi lỗi và chỉ chỗ viết dài dòng. Cần khoe tính năng mới thì nhờ nó quay màn hình trình duyệt thành ảnh động gắn vào pull request. 4 skill từ kho deepseek-harness, nên vài luật bám theo dự án đó."
+  en: "Before you merge someone's code, have the AI look for mistakes and wordy parts. Showing off a new feature? It captures the browser as a small moving picture for the pull request. Four skills from the deepseek-harness repo, so some rules follow that project."
 license: MIT
 author: {name: "DeepSeek", url: "https://github.com/deepseek-ai/deepseek-harness"}
 homepage: "https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills"

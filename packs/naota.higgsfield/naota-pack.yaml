@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.higgsfield
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Higgsfield"}
 description:
-  vi: "Làm và sửa ảnh, video bằng AI của Higgsfield: tạo ảnh, tạo video, làm nét, nới khung hình, xoá nền, tách nhân vật. Chạy qua MCP của chính Higgsfield, bấm đăng nhập là xong. Mỗi lần tạo hay sửa sẽ trừ credit Higgsfield của bạn."
+  vi: "Gửi ảnh sản phẩm rồi nhờ \"bỏ nền, làm thành clip ngắn\". Naota làm bằng Higgsfield và trả kết quả ngay trong khung chat. Không cần key, chỉ cần tài khoản Higgsfield còn credit: ảnh nào, video nào cũng tốn credit, kể cả khi bạn chỉ sửa lại."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

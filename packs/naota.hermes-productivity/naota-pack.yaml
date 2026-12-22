@@ -3,15 +3,15 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-productivity
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [airtable, box, notion, obsidian, google-workspace, teams-meeting-pipeline, maps, weekly-review-planning]
 name:
   vi: "Hermes: Công cụ làm việc"
   en: "Hermes: Work tools"
 description:
-  vi: "8 skill từ Hermes Agent để làm việc với Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, bản đồ OpenStreetMap, và một buổi tổng kết tuần."
-  en: "8 Hermes Agent skills for Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, OpenStreetMap maps and directions, and a weekly review."
+  vi: "Cuối tuần nhờ AI soát việc nào còn treo rồi xếp việc tuần tới. Ngày thường nhờ nó tìm trang Notion, thêm dòng vào Airtable, lấy tệp trong Box, chỉ đường trên bản đồ, tóm tắt buổi họp Teams. Gói 8 skill của Hermes Agent, app nào dùng thì phải nối app đó."
+  en: "On Friday, ask what is still stuck and plan next week. On other days, have it find a Notion page, add an Airtable row, fetch a Box file, work out a route or sum up a Teams meeting. Obsidian and Google apps are covered too. 8 skills by Hermes Agent; each app needs its own sign-in."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

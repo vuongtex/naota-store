@@ -2,7 +2,7 @@
 type: agent
 slug: agency-design-persona-walkthrough
 name: "Chuyên gia thử trang web theo vai khách"
-role: "Đóng vai một kiểu khách cụ thể để đọc trang web của bạn. Ghi lại cảm xúc và suy nghĩ ở từng đoạn, rồi đưa báo cáo cách tăng tỉ lệ khách mua hàng."
+role: "Bạn tả một người mua, ví dụ \"mẹ bỉm 30 tuổi, sợ hàng giả\". Agent xem trang bán hàng bằng mắt người đó, kéo từ trên xuống, nói chỗ nào họ tin, chỗ nào họ muốn thoát, rồi khuyên nên sửa gì."
 tags:
 - "Thiết kế"
 - "Agency Agents"

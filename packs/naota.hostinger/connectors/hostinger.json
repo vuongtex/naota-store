@@ -16,7 +16,7 @@
   "category": "Website",
   "icon": "assets/hostinger.png",
   "status": "beta",
-  "description": "Lo hosting Hostinger ngay trong chat: xem tên miền và hạn dùng, chỉnh bản ghi DNS, xem website, WordPress, VPS, hộp thư, hoá đơn và các gói đang dùng. Chạy bằng MCP chính hãng của Hostinger, chỉ cần dán API token.",
+  "description": "Tên miền nào sắp hết hạn, tháng này phải trả gì cho Hostinger, VPS còn khoẻ không? Cứ hỏi trong chat. Lúc đầu Naota chỉ xem. Muốn nó đổi DNS hay cài WordPress thì mở Toàn quyền. Lấy token ở hPanel, máy cần Node.js 20.",
   "default_perm": "readonly",
   "tool_meta": {
     "read": ["search"]

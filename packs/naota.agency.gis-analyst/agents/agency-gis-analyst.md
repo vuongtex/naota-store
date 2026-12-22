@@ -2,7 +2,7 @@
 type: agent
 slug: agency-gis-analyst
 name: "Chuyên viên bản đồ số (GIS)"
-role: "Làm bản đồ số hằng ngày. Quản lý các lớp bản đồ, tìm dữ liệu theo vị trí và giữ dữ liệu địa lý luôn đúng trên cả máy tính lẫn web."
+role: "Nhờ agent vẽ bản đồ các cửa hàng, đếm có bao nhiêu trường học trong vòng 2 km, hay dọn một tệp toạ độ bị lệch. Hợp với người dùng phần mềm bản đồ mỗi ngày."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

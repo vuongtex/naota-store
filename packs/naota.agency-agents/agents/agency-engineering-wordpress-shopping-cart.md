@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-wordpress-shopping-cart
 name: "Kỹ sư web bán hàng WordPress"
-role: "Dựng web bán hàng trên WordPress bằng WooCommerce. Lo danh sách sản phẩm, cổng thanh toán, trang đặt hàng, quản lý đơn, thuế, mã giảm giá để khách mua dễ hơn."
+role: "Đang có web WordPress và muốn bán hàng trên đó? Agent cài WooCommerce theo món bạn bán, bớt ô phải điền lúc đặt mua, nối chỗ trả tiền, làm mã giảm giá cho dịp lễ. Nên thử trên bản nháp trước."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,9 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.kiotviet
-version: 1.0.2
+version: 1.0.3
 name: {vi: "KiotViet"}
-description: {vi: "Xem hàng hoá, nhóm hàng, khách hàng, hoá đơn, đơn trả hàng và chi nhánh trên KiotViet (bán lẻ và F&B). Chỉ cần dán Client ID, Client Secret và tên gian hàng. Mỗi gian hàng là một kết nối riêng."}
+description:
+  vi: "Nhờ Naota tìm một hoá đơn, xem khách nào hay trả hàng, hay tra giá một món trong KiotViet. Bán lẻ hay quán ăn đều dùng được. Bạn điền tên gian hàng cùng cặp mã Client. Máy cần Node.js 18. Cho quyền cao hơn thì nó sửa giá, huỷ hoá đơn thật."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-chat-channels
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [discord-configure, discord-access, telegram-configure, telegram-access, imessage-configure, imessage-access]
 name:
@@ -11,7 +11,7 @@ name:
   en: "Claude: Discord, Telegram and iMessage channels"
 description:
   vi: "6 skill trong kho plugin của Anthropic để cài và quản lý kênh chat Discord, Telegram, iMessage: duyệt yêu cầu ghép nối, sửa danh sách ai được nhắn, đặt luật cho tin riêng và tin nhóm."
-  en: "6 skills from Anthropic's plugin directory to set up and control the Discord, Telegram and iMessage channels: approve pairing requests, edit who may message, and set rules for direct and group chats."
+  en: "Chat with Claude Code from Telegram, Discord or iMessage, and decide who gets in. Ask it to save the bot token, approve a new person, or find out why texts never arrive. Two skills per app, six in all, taken from Anthropic's plugin directory."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
 homepage: "https://github.com/anthropics/claude-plugins-official"

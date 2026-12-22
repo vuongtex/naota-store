@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.mineflow
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Mineflow"}
 description:
   vi: "Mineflow gom dữ liệu khách hàng và tự động hoá việc bán hàng trên Zalo. Naota xem và dựng trang giới thiệu, mini app, biểu mẫu, bảng khách hàng và quy trình tự động, qua MCP chính thức của Mineflow. Bấm đăng nhập là xong, không phải dán key."

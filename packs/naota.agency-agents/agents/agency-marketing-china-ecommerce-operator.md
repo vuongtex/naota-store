@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-china-ecommerce-operator
 name: "Vận hành sàn thương mại điện tử Trung Quốc"
-role: "Lo gian hàng trên Taobao, Tmall, Pinduoduo, JD: viết trang sản phẩm, bán hàng qua livestream, chuẩn bị đợt sale lớn 618 và 11/11."
+role: "Muốn mở shop trên các chợ mạng Trung Quốc? Agent viết tên món cho người ta dễ tìm, chuẩn bị hàng và giá cho đợt giảm giá 11/11, xem số mỗi ngày của từng chợ. Có Tmall, JD, Pinduoduo, Taobao."
 tags:
 - "Marketing"
 - "Agency Agents"

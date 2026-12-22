@@ -4,8 +4,8 @@
   "hien_thi": {
     "name": {"vi": "Claude cho Doanh nghiệp nhỏ", "en": "Claude for Small Business"},
     "description": {
-      "vi": "Bộ skill Anthropic làm cho chủ doanh nghiệp nhỏ: xem tình hình kinh doanh, dòng tiền, nhắc khách trả nợ, trả hoá đơn, quảng cáo, bài mạng xã hội, tìm khách mới, tuyển người, hàng tồn kho, chốt sổ cuối tháng và thuế.",
-      "en": "Anthropic's skills for small business owners: business check-ins, cash flow, chasing invoices, paying bills, ads, social posts, finding leads, hiring, stock, month-end close and taxes."
+      "vi": "Sáng thứ Hai hỏi \"tuần này lo gì trước\", AI gom tiền còn, khách nợ, việc gấp vào một trang. Nó viết tin nhắc nợ, lọc hồ sơ xin việc, tính hàng cần đặt. Skill của Anthropic, làm theo app nước ngoài như QuickBooks, Xero. Thuế ở Việt Nam thì hỏi kế toán.",
+      "en": "Monday morning, ask \"what needs me first?\" and get cash, unpaid customers and urgent jobs on one page. It writes payment reminders, sorts job applications and says what to reorder. By Anthropic, built around apps like QuickBooks and Xero. Check tax questions with an accountant."
     },
     "author": "Anthropic",
     "license": "Apache-2.0",

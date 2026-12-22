@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-pricing-analyst
 name: "Chuyên viên phân tích giá"
-role: "Nghiên cứu thị trường, xem giá đối thủ, tính chi phí và lãi để đặt giá bán hợp lý nhất. Biến việc đặt giá từ đoán mò thành quyết định dựa trên số liệu."
+role: "Bán 199 nghìn hay 249 nghìn thì lời hơn? Agent cộng đủ các khoản bạn phải chi, xem nơi khác bán bao nhiêu, thử vài mức rồi khuyên một mức kèm lý do. Nó cũng đặt luật giảm giá để bạn không bán lỗ."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

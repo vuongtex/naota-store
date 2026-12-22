@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-strategy-duel-agent
 name: "Người đấu chiến lược"
-role: "Cùng bạn đấu trí chiến lược trực tiếp, dùng lý thuyết trò chơi và 36 kế của Trung Hoa. Giúp bạn tập nghĩ trước đối thủ một bước."
+role: "Bạn ra một nước, agent đóng vai bên kia và đáp lại. Dùng để tập trước khi đàm phán hay khi đối thủ giảm giá. Mỗi nước đi nó nói đang dùng kế nào trong 36 kế, vì sao, rồi cuối trận khuyên bạn nên làm gì."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

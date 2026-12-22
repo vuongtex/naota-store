@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-short-video-editing-coach
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Huấn luyện viên dựng video ngắn", en: "Short-Video Editing Coach"}
-description: {vi: "Dạy dựng video ngắn từ A đến Z bằng CapCut, Premiere, DaVinci, Final Cut. Từ bố cục, chỉnh màu, âm thanh đến xuất bản hoàn chỉnh.",
+description: {vi: "Clip quay xong bị tối, tiếng nhỏ, xem chán? Hỏi agent này, nó chỉ từng bước ngay trong phần mềm bạn đang dùng, từ CapCut tới Premiere. Có cả cách làm phụ đề và chỉnh khổ cho từng mạng.",
               en: "Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
