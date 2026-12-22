@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Threat Detection Engineer"
-nguon: "msitarzewski/agency-agents/security/security-threat-detection-engineer.md"
+ten_ban_dau: "Threat Detection Engineer"
+lay_tu: "msitarzewski/agency-agents/security/security-threat-detection-engineer.md"
 description: Expert detection engineer specializing in SIEM rule development, MITRE ATT&CK coverage mapping, threat hunting, alert tuning, and detection-as-code pipelines for security operations teams.
 color: "#7b2d8e"
 emoji: 🎯

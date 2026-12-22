@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-dev
 version: 1.0.0
-name: {vi: "Hermes: Quy trình lập trình", en: "Hermes: Dev workflow"}
-description: {vi: "8 skill quy trình code của Hermes Agent: GitHub qua gh CLI, TDD RED-GREEN-REFACTOR, gỡ lỗi 4 pha tìm gốc rễ, review trước khi commit, dọn code, spike thử ý tưởng, đo quy mô codebase, và điều phối Kanban.",
-              en: "8 engineering-workflow skills from Hermes Agent: GitHub via gh CLI, RED-GREEN-REFACTOR TDD, 4-phase root-cause debugging, pre-commit review, code cleanup, spikes, codebase sizing, and Kanban handoffs."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [github, test-driven-development, systematic-debugging, requesting-code-review, simplify-code, spike, codebase-inspection, sdlc-review]
+name:
+  vi: "Hermes: Cách làm phần mềm"
+  en: "Hermes: Software workflow"
+description:
+  vi: "8 skill từ Hermes Agent cho người viết code: dùng GitHub qua gh, viết test trước rồi mới code, tìm gốc lỗi theo 4 bước, nhờ review trước khi commit, làm gọn code, thử nhanh một ý tưởng, đo độ lớn dự án, và duyệt việc bàn giao trên bảng Kanban."
+  en: "8 Hermes Agent skills for coders: GitHub through gh, test-first work, a 4-step hunt for the root cause, review before commit, code cleanup, quick spikes, measuring a codebase, and checking Kanban handoffs."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

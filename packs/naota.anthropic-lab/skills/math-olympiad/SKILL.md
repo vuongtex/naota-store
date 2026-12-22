@@ -1,7 +1,7 @@
 ---
-name: "math-olympiad"
-description: "Solve IMO/Putnam/USAMO problems with an adversarial verifier and calibrated confidence."
-group: "Claude · Lab"
+name: math-olympiad
+description: "Solve olympiad math (IMO, Putnam, USAMO, AIME) and check each proof with a hostile verifier that catches what self-checks miss."
+group: "Claude: Thử nghiệm"
 version: 0.1.0
 ---
 
@@ -403,9 +403,11 @@ substitution.
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/math-olympiad/skills/math-olympiad` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/math-olympiad/skills/math-olympiad`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Solve competition math problems (IMO, Putnam, USAMO, AIME) with adversarial verification that catches the errors self-verification misses. Activates when asked to 'solve this IMO problem', 'prove this olympiad inequality', 'verify this competition proof', 'find a counterexample', 'is this proof correct', or for any problem with 'IMO', 'Putnam', 'USAMO', 'olympiad', or 'competition math' in it. Uses pure reasoning (no tools) — then a fresh-context adversarial verifier attacks the proof using specific failure patterns, not generic 'check logic'. Outputs calibrated confidence — will say 'no confident solution' rather than bluff. If LaTeX is available, produces a clean PDF after verification passes.

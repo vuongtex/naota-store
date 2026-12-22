@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Multiplayer Engineer"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-multiplayer-engineer.md"
+ten_ban_dau: "Unity Multiplayer Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-multiplayer-engineer.md"
 description: Networked gameplay specialist - Masters Netcode for GameObjects, Unity Gaming Services (Relay/Lobby), client-server authority, lag compensation, and state synchronization
 color: blue
 emoji: 🔗

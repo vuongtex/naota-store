@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Economy Designer"
-nguon: "msitarzewski/agency-agents/game-development/economy-designer.md"
+ten_ban_dau: "Economy Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/economy-designer.md"
 description: Virtual economy architect - Masters currency systems, sources and sinks, monetization modeling, inflation control, and data-driven economic balancing for live games
 color: green
 emoji: 💰

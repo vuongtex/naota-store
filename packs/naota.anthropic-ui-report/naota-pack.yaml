@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.anthropic-ui-report
 version: 1.0.0
-name: {vi: "Claude: Giao diện & báo cáo", en: "Claude: UI & reports"}
-description: {vi: "5 skill chính chủ Anthropic về thứ nhìn được: định hướng thiết kế UI, playground HTML tương tác, trang trạng thái dự án nhiều tab, báo cáo phiên làm việc, và bản tổng kết mức dùng Claude Code.",
-              en: "Anthropic's 5 official skills for visible output: deliberate UI design direction, interactive HTML playgrounds, tabbed project status pages, session usage reports, and Claude Code usage receipts."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
-license: Apache-2.0
-homepage: "https://github.com/anthropics/claude-plugins-official"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [frontend-design, playground, project-artifact, session-report, receipts]
+name:
+  vi: "Claude: Giao diện và báo cáo"
+  en: "Claude: Interfaces and reports"
+description:
+  vi: "5 skill chính chủ Anthropic cho thứ nhìn thấy được: chọn hướng thiết kế giao diện, trang HTML để thử nghiệm, trang tình hình dự án chia nhiều thẻ, báo cáo một phiên làm việc, và bảng tổng kết bạn đã dùng Claude Code ra sao."
+  en: "5 official Anthropic skills for things you can see: pick a clear UI design direction, interactive HTML playgrounds, a tabbed project status page, a session report, and a summary of how you used Claude Code."
+license: Apache-2.0
+author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
+homepage: "https://github.com/anthropics/claude-plugins-official"
+compat: {app: ">=1.0.0"}

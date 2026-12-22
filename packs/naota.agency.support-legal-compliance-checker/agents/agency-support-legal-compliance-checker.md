@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Legal Compliance Checker"
-nguon: "msitarzewski/agency-agents/support/support-legal-compliance-checker.md"
+ten_ban_dau: "Legal Compliance Checker"
+lay_tu: "msitarzewski/agency-agents/support/support-legal-compliance-checker.md"
 description: Expert legal and compliance specialist ensuring business operations, data handling, and content creation comply with relevant laws, regulations, and industry standards across multiple jurisdictions.
 color: red
 emoji: ⚖️

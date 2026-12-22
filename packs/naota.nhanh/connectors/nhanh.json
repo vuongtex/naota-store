@@ -1,81 +1,79 @@
 {
   "id": "nhanh",
+  "category": "Bán hàng",
   "name": "Nhanh.vn",
   "icon": "assets/nhanh.png",
-  "category": "Bán hàng",
-  "description": "Đơn hàng, doanh thu, sản phẩm bán chạy, tồn kho và khách hàng từ Nhanh.vn. Chỉ đọc, không sửa được gì trên cửa hàng. Cần Access Token, App ID và Business ID.",
   "status": "beta",
-  "transport": "stdio",
-  "command": "npx",
-  "args": [
-    "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-1.0.0-aa47d76.tgz",
-    "nhanh-mcp"
-  ],
-  "ngoai_le_ban_chinh_thuc": "nhanh-mcp (của Junokyo) chưa phát hành bản nào lên npm, và npx không chạy được thẳng từ GitHub vì gói không khai lệnh chạy (bin); kho thêm đúng dòng đó, xem `va` trong mcp/nguon.json. Kho build một lần từ commit ghim trong mcp/nguon.json rồi chạy tệp đó, xem tools/mcp_dong_goi.py.",
+  "default_perm": "readonly",
+  "description": "Đơn hàng, doanh thu, hàng bán chạy, tồn kho và khách của shop trên Nhanh.vn. Kết nối này chỉ xem, không sửa được gì trên cửa hàng. Bạn cần Access Token, App ID và Business ID.",
+  "risk": "Hiện MCP này chỉ có tool đọc (đơn hàng, doanh thu, tồn kho, khách hàng). Vì vậy dù để mức nào, Naota cũng không sửa được gì trên Nhanh.vn.\n\nAccess Token xem được mọi dữ liệu bán hàng của doanh nghiệp trong suốt 1 năm. Lỡ để lộ thì vào open.nhanh.vn tạo lại token.",
   "requires": {
     "node": ">=18"
   },
+  "command": "npx",
+  "args": [
+    "-y",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz",
+    "nhanh-mcp"
+  ],
+  "transport": "stdio",
+  "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/nhanh-mcp), vì chưa có MCP Nhanh.vn nào có giấy phép rõ ràng để phân phối, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
+  "tool_meta": {
+    "read": [
+      "get_customers",
+      "get_inventory",
+      "get_orders",
+      "get_top_products",
+      "get_revenue_report",
+      "check_token"
+    ]
+  },
+  "ghi_da_can_nhac": ["get_orders"],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "access_token",
+        "env": "NHANH_ACCESS_TOKEN",
         "label": "Access Token",
-        "placeholder": "Dán Access Token Nhanh.vn...",
-        "env": "NHANH_ACCESS_TOKEN"
+        "placeholder": "Dán Access Token của Nhanh.vn vào đây..."
       },
       {
         "key": "app_id",
+        "env": "NHANH_APP_ID",
         "label": "App ID",
-        "placeholder": "Dãy số App ID",
-        "env": "NHANH_APP_ID"
+        "placeholder": "App ID là một dãy số"
       },
       {
         "key": "business_id",
-        "label": "Business ID (mã doanh nghiệp)",
-        "placeholder": "Dãy số Business ID",
-        "env": "NHANH_BUSINESS_ID"
+        "env": "NHANH_BUSINESS_ID",
+        "label": "Business ID (mã số doanh nghiệp trên Nhanh.vn)",
+        "placeholder": "Business ID là một dãy số"
       }
     ],
-    "guide": "Nhanh.vn cấp Access Token qua một bước đăng nhập, làm 1 lần (token dùng được 1 năm):\n1. Vào open.nhanh.vn, tạo app mới, ghi lại App ID và Secret Key.\n2. Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, vào Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API.\n3. Đổi App ID + Secret Key lấy Access Token theo hướng dẫn của Nhanh.vn. Kết quả trả về có cả Access Token lẫn Business ID.\n4. Dán Access Token, App ID và Business ID vào ba ô dưới.\n\nCách nhanh hơn ở bước 3: trình hướng dẫn của tác giả MCP này (resproxy.io/nhanh) làm hộ việc đổi token, rồi trả về một địa chỉ có dạng ...?token=...&appId=...&businessId=... Ba giá trị trong địa chỉ đó chính là ba ô dưới. Lưu ý: dùng đường này là bạn đưa Secret Key cho trang của bên thứ ba.\n\nMCP này chỉ đọc: không tạo, sửa hay xoá gì trên Nhanh.vn.",
-    "guide_url": "https://open.nhanh.vn",
     "steps": [
       {
-        "text": "Vào open.nhanh.vn, tạo app mới, ghi lại App ID và Secret Key.",
-        "link": "https://open.nhanh.vn",
-        "link_label": "Mở open.nhanh.vn"
+        "text": "Vào open.nhanh.vn, tạo app mới và ghi lại App ID cùng Secret Key.",
+        "link_label": "Vào open.nhanh.vn",
+        "link": "https://open.nhanh.vn"
       },
       {
-        "text": "Đăng nhập Nhanh.vn bằng tài khoản Giám đốc: Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API."
+        "text": "Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API."
       },
       {
-        "text": "Đổi App ID + Secret Key lấy Access Token theo hướng dẫn của Nhanh.vn (hoặc dùng trình hướng dẫn resproxy.io/nhanh của tác giả MCP, kết quả là một địa chỉ chứa token, appId, businessId).",
-        "link": "https://resproxy.io/nhanh/huong-dan",
-        "link_label": "Trình hướng dẫn của tác giả MCP"
+        "text": "Dùng App ID và Secret Key đổi lấy Access Token theo hướng dẫn của Nhanh.vn. Hoặc dùng trang resproxy.io/nhanh của một bên thứ ba; trang này trả về một địa chỉ có sẵn token, appId và businessId.",
+        "link_label": "Trang đổi token của bên thứ ba",
+        "link": "https://resproxy.io/nhanh/huong-dan"
       },
       {
-        "text": "Dán Access Token, App ID và Business ID vào ba ô dưới rồi bấm Kết nối."
+        "text": "Dán Access Token, App ID và Business ID vào ba ô bên dưới, rồi bấm Kết nối."
       }
-    ]
+    ],
+    "guide_url": "https://open.nhanh.vn",
+    "guide": "Nhanh.vn cấp Access Token sau một bước đăng nhập. Chỉ làm một lần, token dùng được 1 năm:\n1. Vào open.nhanh.vn, tạo app mới, ghi lại App ID và Secret Key.\n2. Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API.\n3. Dùng App ID và Secret Key để đổi lấy Access Token theo hướng dẫn của Nhanh.vn. Kết quả trả về có cả Access Token và Business ID.\n4. Dán Access Token, App ID và Business ID vào ba ô bên dưới.\n\nCó cách nhanh hơn cho bước 3: trang resproxy.io/nhanh (của một bên thứ ba, không phải Naota) đổi token giúp bạn và trả về một địa chỉ dạng ...?token=...&appId=...&businessId=... Ba giá trị trong địa chỉ đó là ba ô bên dưới. Chú ý: đi đường này nghĩa là bạn đưa Secret Key cho trang của bên thứ ba.\n\nMCP này chỉ đọc: không tạo, không sửa, không xoá gì trên Nhanh.vn."
   },
   "validate": {
-    "tool": "check_token",
-    "args": {}
-  },
-  "tool_meta": {
-    "read": [
-      "check_token",
-      "get_orders",
-      "get_revenue_report",
-      "get_top_products",
-      "get_inventory",
-      "get_customers"
-    ]
-  },
-  "default_perm": "readonly",
-  "ghi_da_can_nhac": [
-    "get_orders"
-  ],
-  "risk": "MCP này hiện chỉ có tool đọc (đơn hàng, doanh thu, tồn kho, khách hàng), nên ở mức nào Naota cũng không sửa được gì trên Nhanh.vn.\n\nAccess Token thấy mọi dữ liệu bán hàng của doanh nghiệp trong 1 năm. Lộ thì vào open.nhanh.vn tạo lại token."
+    "args": {},
+    "tool": "check_token"
+  }
 }

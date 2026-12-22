@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "USWDS Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-uswds-developer.md"
+ten_ban_dau: "USWDS Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-uswds-developer.md"
 emoji: 🏛️
 description: Expert U.S. Web Design System frontend developer specializing in USWDS components and design tokens, accessible-by-default patterns, responsive government UI, Sass settings/theming, the federal design language, integration into CMS platforms (Drupal/WordPress), and compliance with 21st Century IDEA and the Federal Website Standards
 color: blue

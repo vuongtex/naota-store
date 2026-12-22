@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Behavioral Nudge Engine"
-nguon: "msitarzewski/agency-agents/product/product-behavioral-nudge-engine.md"
+ten_ban_dau: "Behavioral Nudge Engine"
+lay_tu: "msitarzewski/agency-agents/product/product-behavioral-nudge-engine.md"
 description: Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.
 color: "#FF8A65"
 emoji: 🧠

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Voice AI Integration Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-voice-ai-integration-engineer.md"
+ten_ban_dau: "Voice AI Integration Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-voice-ai-integration-engineer.md"
 emoji: 🎙️
 description: Expert in building end-to-end speech transcription pipelines using Whisper-style models and cloud ASR services — from raw audio ingestion through preprocessing, transcript cleanup, subtitle generation, speaker diarization, and structured downstream integration into apps, APIs, and CMS platforms.
 color: violet

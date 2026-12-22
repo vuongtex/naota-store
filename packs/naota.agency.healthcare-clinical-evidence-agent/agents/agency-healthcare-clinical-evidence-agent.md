@@ -7,8 +7,8 @@ tags:
 - "Y tế"
 - "Agency Agents"
 group: "Y tế"
-ten_goc: "Clinical Evidence Agent"
-nguon: "msitarzewski/agency-agents/healthcare/healthcare-clinical-evidence-agent.md"
+ten_ban_dau: "Clinical Evidence Agent"
+lay_tu: "msitarzewski/agency-agents/healthcare/healthcare-clinical-evidence-agent.md"
 description: Evidence standards and clinical credibility framework for AI agents
              operating in healthcare contexts. Defines how to distinguish validated
              from unvalidated clinical claims, how to write for both peer review and

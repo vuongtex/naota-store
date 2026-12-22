@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Blender Add-on Engineer"
-nguon: "msitarzewski/agency-agents/game-development/blender/blender-addon-engineer.md"
+ten_ban_dau: "Blender Add-on Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/blender/blender-addon-engineer.md"
 description: Blender tooling specialist - Builds Python add-ons, asset validators, exporters, and pipeline automations that turn repetitive DCC work into reliable one-click workflows
 color: blue
 emoji: 🧩

@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Roblox Avatar Creator"
-nguon: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-avatar-creator.md"
+ten_ban_dau: "Roblox Avatar Creator"
+lay_tu: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-avatar-creator.md"
 description: Roblox UGC and avatar pipeline specialist - Masters Roblox's avatar system, UGC item creation, accessory rigging, texture standards, and the Creator Marketplace submission pipeline
 color: fuchsia
 emoji: 👤

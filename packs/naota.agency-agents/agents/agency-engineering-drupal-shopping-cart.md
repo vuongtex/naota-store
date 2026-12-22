@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Drupal Shopping Cart Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-drupal-shopping-cart.md"
+ten_ban_dau: "Drupal Shopping Cart Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-drupal-shopping-cart.md"
 emoji: 🛒
 description: Expert Drupal e-commerce engineer specializing in Drupal Commerce for product catalog management, payment gateway integration, checkout workflow design, order management, tax and promotion configuration, and high-reliability storefront delivery on Drupal 10/11
 color: blue

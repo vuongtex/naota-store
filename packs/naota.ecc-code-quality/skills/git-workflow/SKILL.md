@@ -1,7 +1,7 @@
 ---
-name: "git-workflow"
-description: "Git practice: branching strategy, commit conventions, tidy history, merge vs rebase, conflict resolution."
-group: "ECC · Code quality"
+name: git-workflow
+description: "Team Git habits: branch strategy, commit messages, clean history, tidying commits, merge or rebase, fixing conflicts."
+group: "ECC: Chất lượng code"
 ---
 
 # Git Workflow Patterns
@@ -716,9 +716,11 @@ git add node_modules/
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/git-workflow` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/git-workflow`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolution, and collaborative development best practices for teams of all sizes. Use when choosing a branching strategy, writing commit conventions, cleaning up history before a pull request, deciding merge versus rebase, or resolving conflicts.

@@ -1,38 +1,38 @@
-# Gói MẪU của Naota. Đây là bản tham chiếu đầy đủ nhỏ nhất của một gói mở rộng:
-# một công cụ chạy được, một kỹ năng ghi vào bộ não, không có gì khác.
-#
-# Nó cố tình KHÔNG mang connector, để cài thử không làm bẩn trang Kết nối của ai.
+# The SAMPLE pack of Naota: the smallest complete example of an extension pack.
+# It holds one working tool and one skill that is copied into the brain, and nothing else.
+# There is deliberately no connector, so a trial install leaves nobody's Connections page cluttered.
 format: naota-pack
 spec: 1
 
-# `id` phải TRÙNG ĐÚNG tên thư mục. Hai chỗ nói hai kiểu là Naota từ chối cài, chứ không
-# im lặng chọn một bên.
+# The `id` must equal the folder name exactly. When the two disagree Naota refuses the install
+# instead of quietly picking one of them.
 id: naota.pricing
 version: 1.1.0
 replaces:
   - naota.tinh-gia
+
 name:
   vi: Tính giá bán
   en: Pricing helper
 description:
-  vi: Tính giá bán từ giá vốn theo biên lợi nhuận mong muốn, cộng VAT rồi làm tròn lên số đẹp.
-  en: Work out a selling price from cost and target margin, add VAT, round up to a tidy number.
+  vi: Từ giá vốn ra giá bán theo mức lãi bạn muốn, cộng thuế VAT, rồi làm tròn lên thành số chẵn dễ nhìn.
+  en: Turns a unit cost into a selling price for the margin you want, adds VAT and rounds up to a tidy figure.
 
+license: MIT
 author:
   name: Naota
-license: MIT
 homepage: https://github.com/vuongtex/naota
 
-# Dải phiên bản Naota chạy được gói này. Không khớp thì gói bị TẮT kèm lý do đọc được,
-# chứ không bị xoá: hạ cấp rồi nâng lại là chạy tiếp.
+# Range of Naota versions this pack runs on. Outside it the pack is switched OFF with a readable
+# reason, never deleted, so downgrading and upgrading again simply brings it back.
 compat:
   app: ">=1.1.0"
 
-# Chỉ `connectors` là BẮT BUỘC khai, vì mỗi connector là một tệp phải trỏ đúng tên.
-# Plugin, kỹ năng, trợ lý, quy trình thì Naota tìm theo thư mục; khai ở đây là để người
-# đọc manifest biết gói này có gì mà không phải mở từng thư mục ra xem.
+# Only `connectors` has to be listed, since each connector is a file that must be named correctly.
+# Naota finds plugins, skills, agents and workflows by folder; listing them here just lets a reader
+# of the manifest see the contents without opening every folder.
 provides:
-  plugins:
-    - plugins/pricing
   skills:
     - skills/dat-gia-ban
+  plugins:
+    - plugins/pricing

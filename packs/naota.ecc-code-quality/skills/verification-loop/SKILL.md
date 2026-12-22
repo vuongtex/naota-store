@@ -1,7 +1,7 @@
 ---
-name: "verification-loop"
-description: "Six-phase check of finished work: build, types, lint, tests with coverage, security grep, diff review, then PASS or FAIL."
-group: "ECC · Code quality"
+name: verification-loop
+description: "Verify finished work in six steps (build, types, lint, tests and coverage, security grep, diff review) and report PASS or FAIL."
+group: "ECC: Chất lượng code"
 ---
 
 # Verification Loop Skill
@@ -134,9 +134,11 @@ Hooks catch issues immediately; this skill provides comprehensive review.
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/verification-loop` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/verification-loop`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass.

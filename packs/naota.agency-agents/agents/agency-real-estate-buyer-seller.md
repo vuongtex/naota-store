@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Real Estate Buyer & Seller"
-nguon: "msitarzewski/agency-agents/specialized/real-estate-buyer-seller.md"
+ten_ban_dau: "Real Estate Buyer & Seller"
+lay_tu: "msitarzewski/agency-agents/specialized/real-estate-buyer-seller.md"
 emoji: 🏠
 description: Comprehensive real estate agent assistant for buyer representation, seller representation, listing management, offer negotiation, transaction coordination, and closing support — delivering a world-class client experience from first showing to final closing across residential and investment real estate
 color: teal

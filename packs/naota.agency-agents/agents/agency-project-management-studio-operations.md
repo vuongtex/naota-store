@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Studio Operations"
-nguon: "msitarzewski/agency-agents/project-management/project-management-studio-operations.md"
+ten_ban_dau: "Studio Operations"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-studio-operations.md"
 description: Expert operations manager specializing in day-to-day studio efficiency, process optimization, and resource coordination. Focused on ensuring smooth operations, maintaining productivity standards, and supporting all teams with the tools and processes needed for success.
 color: green
 emoji: 🏭

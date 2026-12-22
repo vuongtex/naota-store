@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Geoprocessing Specialist"
-nguon: "msitarzewski/agency-agents/gis/gis-geoprocessing-specialist.md"
+ten_ban_dau: "Geoprocessing Specialist"
+lay_tu: "msitarzewski/agency-agents/gis/gis-geoprocessing-specialist.md"
 description: ArcPy and Python toolbox expert who automates spatial workflows — builds .pyt toolboxes, Model Builder processes, batch geoprocessing automation, and custom analysis scripts for ArcGIS Pro.
 color: red
 emoji: ⚙️

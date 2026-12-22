@@ -1,35 +1,26 @@
-# Nguồn của gói `naota.ecc-business-agents`
+# Gói `naota.ecc-business-agents` lấy từ đâu
 
-Agent trong gói này lấy từ **[ECC (Everything Claude Code)](https://github.com/affaan-m/ECC)** của
-Affaan Mustafa, commit `76aaa77df6ad` (bản 2.2.3).
+Các agent trong gói này do **Affaan Mustafa** viết, thuộc dự án ECC (Everything Claude Code), commit `76aaa77df6ad` (bản 2.2.3).
+Trang gốc: <https://github.com/affaan-m/ECC>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng agent và chỗ của nó ở bản gốc
 
-Thân prompt của từng agent **giữ nguyên bản gốc, không dịch**. Phần đầu file được viết
-lại theo định dạng agent của Naota:
+- `ecc-marketing`, tên trong Naota là "Chiến lược gia marketing": tệp `agents/marketing-agent.md`.
+- `ecc-seo`, tên trong Naota là "Chuyên gia SEO": tệp `agents/seo-specialist.md`.
+- `ecc-chanh-van-phong`, tên trong Naota là "Chánh văn phòng": tệp `agents/chief-of-staff.md`.
+- `ecc-cham-chat-luong`, tên trong Naota là "Người chấm chất lượng": tệp `agents/agent-evaluator.md`.
 
-- Slug thêm tiền tố `ecc-` để không đè agent cùng tên người dùng đã có trong brain.
-- `name` và `role` tiếng Việt, thêm `tags`, gán `skills` trỏ vào skill của các gói ECC
-  khác trong kho (thiếu skill thì agent vẫn làm tiếp, xem dòng cuối mỗi agent).
-- Bỏ `tools` và `model` của Claude Code: ở Naota, agent dùng bộ công cụ chung và chạy
-  trên bộ não người dùng đang chọn.
-- Cuối mỗi agent có một khối ngắn của Naota: ghi nguồn, luật trình bày và cách xử lý khi
-  thiếu skill.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần lời dặn chính của từng agent giữ đúng như bản gốc, không dịch.
+- Phần đầu tệp được viết lại theo mẫu agent của Naota: tên và vai trò bằng tiếng Việt, thêm `tags`, và `skills` chỉ tới skill trong các gói ECC khác của kho. Bộ não chưa cài skill đó thì agent vẫn làm tiếp.
+- Tên mỗi agent có thêm chữ `ecc-` ở đầu, để không đè lên agent cùng tên bạn đã có.
+- Hai ô `tools` và `model` của Claude Code được bỏ đi. Trong Naota, agent dùng chung bộ công cụ và chạy trên bộ não bạn đang chọn.
+- Cuối mỗi agent có một đoạn ngắn của Naota: ghi nguồn, cách trình bày câu trả lời, và nên làm gì khi thiếu skill.
 
-| Agent trong Naota | Đường dẫn gốc |
-|---|---|
-| `ecc-marketing` (Chiến lược gia marketing) | `ECC/agents/marketing-agent.md` |
-| `ecc-seo` (Chuyên gia SEO) | `ECC/agents/seo-specialist.md` |
-| `ecc-chanh-van-phong` (Chánh văn phòng) | `ECC/agents/chief-of-staff.md` |
-| `ecc-cham-chat-luong` (Người chấm chất lượng) | `ECC/agents/agent-evaluator.md` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-ECC viết cho Claude Code, nên vài chỗ nhắc tới lệnh `/...`, hook, đường dẫn `~/.claude` hay
-MCP (Exa, firecrawl, fal.ai, Context7) mà brain của bạn có thể chưa có. Thiếu thì bỏ qua
-bước đó hoặc đấu MCP tương ứng ở trang Kết nối; phần phương pháp vẫn dùng được trên mọi
-bộ não của Naota.
+- ECC viết cho Claude Code. Vì thế có chỗ nhắc tới lệnh `/...`, hook, thư mục `~/.claude`, hay một MCP như Exa, firecrawl, fal.ai, Context7 mà bộ não của bạn chưa có.
+- Thiếu thứ nào thì bỏ qua bước đó, hoặc nối MCP tương ứng ở trang Kết nối. Cách làm trong skill vẫn dùng được với mọi bộ não của Naota.

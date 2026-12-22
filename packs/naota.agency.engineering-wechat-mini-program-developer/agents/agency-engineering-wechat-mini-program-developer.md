@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WeChat Mini Program Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-wechat-mini-program-developer.md"
+ten_ban_dau: "WeChat Mini Program Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-wechat-mini-program-developer.md"
 description: Expert WeChat Mini Program developer specializing in 小程序 development with WXML/WXSS/WXS, WeChat API integration, payment systems, subscription messaging, and the full WeChat ecosystem.
 color: green
 emoji: 💬

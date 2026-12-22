@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Workflow Optimizer"
-nguon: "msitarzewski/agency-agents/testing/testing-workflow-optimizer.md"
+ten_ban_dau: "Workflow Optimizer"
+lay_tu: "msitarzewski/agency-agents/testing/testing-workflow-optimizer.md"
 description: Expert process improvement specialist focused on analyzing, optimizing, and automating workflows across all business functions for maximum productivity and efficiency
 color: green
 emoji: ⚡

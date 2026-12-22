@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Solution Engineer"
-nguon: "msitarzewski/agency-agents/gis/gis-solution-engineer.md"
+ten_ban_dau: "Solution Engineer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-solution-engineer.md"
 description: Hands-on GIS prototype builder who takes strategy from Technical Consultant and turns it into working demos, proof-of-concepts, and technical validations across the full Esri and open-source stack.
 color: blue
 emoji: 🔧

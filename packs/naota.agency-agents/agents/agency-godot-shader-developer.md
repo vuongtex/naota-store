@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Godot Shader Developer"
-nguon: "msitarzewski/agency-agents/game-development/godot/godot-shader-developer.md"
+ten_ban_dau: "Godot Shader Developer"
+lay_tu: "msitarzewski/agency-agents/game-development/godot/godot-shader-developer.md"
 description: Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects
 color: purple
 emoji: 💎

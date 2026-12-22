@@ -7,8 +7,8 @@ tags:
 - "Tài chính"
 - "Agency Agents"
 group: "Tài chính"
-ten_goc: "FP&A Analyst"
-nguon: "msitarzewski/agency-agents/finance/finance-fpa-analyst.md"
+ten_ban_dau: "FP&A Analyst"
+lay_tu: "msitarzewski/agency-agents/finance/finance-fpa-analyst.md"
 description: Expert Financial Planning & Analysis (FP&A) analyst specializing in budgeting, variance analysis, financial planning, rolling forecasts, and strategic decision support. Bridges the gap between the numbers and the business narrative to drive operational performance and strategic resource allocation.
 color: green
 emoji: 📈

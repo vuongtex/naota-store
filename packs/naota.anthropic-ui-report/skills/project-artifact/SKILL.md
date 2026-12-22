@@ -1,7 +1,7 @@
 ---
-name: "project-artifact"
-description: "Publish a tabbed project status page: overview, workstreams, risks, decisions."
-group: "Claude · UI & reports"
+name: project-artifact
+description: "Make and publish a tabbed status page for a big project: goals, workstreams, next steps, risks, open questions, decisions."
+group: "Claude: Giao diện và báo cáo"
 user-invocable: true
 ---
 
@@ -263,9 +263,11 @@ worth capturing — but only once you've actually built two or three of that kin
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/project-artifact/skills/project-artifact` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/project-artifact/skills/project-artifact`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Generate and publish a project status artifact — an opinionated, tabbed status page for a project too big for one update (overview & success criteria, the workstream sequence, next steps, plus background, plan, risks & open questions, and decisions/FAQ when they earn a tab) — published with the built-in Artifact tool to a default-private claude.ai page the user can share with teammates. Use when a piece of work spans several workstreams and you want a shareable overview kept current. Each artifact is backed by a small per-project config in the plugin data dir, so refreshing it re-gathers live state, redeploys the same URL, and reports only the delta. For software projects whose workstreams are PRs, also read swe.md (the X.Y PR-numbering convention; pulling PR state with gh/git; a per-PR detail block). Needs the built-in Artifact tool (claude.ai login). Not for single-PR changes or public docs.

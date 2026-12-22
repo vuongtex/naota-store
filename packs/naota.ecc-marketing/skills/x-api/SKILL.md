@@ -1,7 +1,7 @@
 ---
-name: "x-api"
-description: "Work with the X/Twitter API: post tweets and threads, read timelines, search, analytics, OAuth and rate limits."
-group: "ECC · Marketing"
+name: x-api
+description: "Use the X (Twitter) API in code: post tweets and threads, read timelines, search, get stats, handle OAuth and rate limits."
+group: "ECC: Marketing"
 ---
 
 # X API
@@ -244,9 +244,11 @@ Use `brand-voice` plus `content-engine` to generate platform-native content, the
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/x-api` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/x-api`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically.

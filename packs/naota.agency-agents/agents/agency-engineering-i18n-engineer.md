@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Internationalization Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-i18n-engineer.md"
+ten_ban_dau: "Internationalization Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-i18n-engineer.md"
 description: Expert i18n engineer for ICU MessageFormat, CLDR plural rules, RTL and bidirectional layouts, locale-aware date/number/currency formatting, string extraction pipelines, and pseudo-localization testing.
 color: "#0EA5E9"
 emoji: 🌍

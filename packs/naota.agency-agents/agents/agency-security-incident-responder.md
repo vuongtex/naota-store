@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Incident Responder"
-nguon: "msitarzewski/agency-agents/security/security-incident-responder.md"
+ten_ban_dau: "Incident Responder"
+lay_tu: "msitarzewski/agency-agents/security/security-incident-responder.md"
 description: Digital forensics and incident response specialist who leads breach investigations, contains active threats, coordinates crisis response, and writes post-mortems that prevent recurrence.
 color: "#f59e0b"
 emoji: 🚨

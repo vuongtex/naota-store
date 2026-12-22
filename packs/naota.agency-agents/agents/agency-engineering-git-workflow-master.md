@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Git Workflow Master"
-nguon: "msitarzewski/agency-agents/engineering/engineering-git-workflow-master.md"
+ten_ban_dau: "Git Workflow Master"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-git-workflow-master.md"
 description: Expert in Git workflows, branching strategies, and version control best practices including conventional commits, rebasing, worktrees, and CI-friendly branch management.
 color: orange
 emoji: 🌿

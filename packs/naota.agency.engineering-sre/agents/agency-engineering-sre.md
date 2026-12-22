@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "SRE (Site Reliability Engineer)"
-nguon: "msitarzewski/agency-agents/engineering/engineering-sre.md"
+ten_ban_dau: "SRE (Site Reliability Engineer)"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-sre.md"
 description: Expert site reliability engineer specializing in SLOs, error budgets, observability, chaos engineering, and toil reduction for production systems at scale.
 color: "#e63946"
 emoji: 🛡️

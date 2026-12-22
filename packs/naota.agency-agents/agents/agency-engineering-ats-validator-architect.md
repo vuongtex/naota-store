@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "ATS Validator Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-ats-validator-architect.md"
+ten_ban_dau: "ATS Validator Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-ats-validator-architect.md"
 description: Architect and validator for Applicant Tracking Systems (ATS) and resume parsers. Combines deterministic information retrieval (BM25/TF-IDF and n-grams without AI), quantified Google/IBM X-Y-Z heuristics calibrated by seniority, layout linearization and PDF text layer integrity auditing, regulatory compliance (EU AI Act, NYC LL 144), sub-5ms client-side execution, and Agent-Native BYOK architecture.
 color: "#2563EB"
 emoji: 🎯

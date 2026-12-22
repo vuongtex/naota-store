@@ -1,109 +1,109 @@
 {
   "id": "tts-dropship",
   "name": "TTS Dropship (thitruongsi.com)",
-  "icon": "assets/tts-dropship.png",
   "category": "Bán hàng",
-  "description": "Bán dropship trên sàn TTS: tìm hàng theo lợi nhuận, thêm vào giỏ, tách địa chỉ từ tin nhắn khách, tạo khách hàng, báo giá vận chuyển, LÊN ĐƠN, theo dõi vận đơn và xem tiền về. Đăng nhập bằng token lấy từ trình duyệt (sàn không phát hành API key), dán thêm refresh token là Naota tự gia hạn. Mặc định Chỉ đọc. Tạo đơn và huỷ đơn là tiền thật nên luôn phải xác nhận hai bước.",
   "status": "beta",
+  "icon": "assets/tts-dropship.png",
+  "description": "Lên đơn dropship trên sàn TTS: tìm hàng lãi cao, thêm vào giỏ, đọc địa chỉ trong tin nhắn của khách, tạo khách, báo phí ship, TẠO ĐƠN, xem đơn đi tới đâu và tiền về. Sàn không cấp API key nên bạn chép token từ trình duyệt; chép thêm refresh token thì Naota tự gia hạn. Mặc định Chỉ đọc. Tạo đơn và huỷ đơn đụng tới tiền thật nên lần nào cũng phải xác nhận hai bước.",
   "transport": "http",
   "url": "",
-  "auth": {
-    "type": "apikey",
-    "fields": [
-      {
-        "key": "access_token",
-        "label": "Token đăng nhập (@publicToken)",
-        "placeholder": "eyJhbGciOi... (dán kết quả của copy(localStorage.getItem('@publicToken')))",
-        "multiline": true
-      },
-      {
-        "key": "refresh_token",
-        "label": "Refresh token (@refreshToken) - nên có để tự gia hạn",
-        "placeholder": "Dán kết quả của copy(localStorage.getItem('@refreshToken'))",
-        "optional": true,
-        "multiline": true
-      },
-      {
-        "key": "refresh_url",
-        "label": "Địa chỉ gia hạn token (để trống)",
-        "placeholder": "Để trống: Naota dùng sẵn địa chỉ gia hạn của sàn",
-        "optional": true
-      }
-    ],
-    "guide": "Hướng dẫn có từng bước: https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md\n\nSàn TTS Dropship KHÔNG phát hành API key công khai, nên Naota dùng đúng phiên đăng nhập của bạn trên trình duyệt. Làm 1 lần, khoảng 3 phút, trên máy tính.\n\n1. Mở https://dropship.thitruongsi.com và đăng nhập.\n2. Bấm F12 (máy Mac: Cmd + Option + J), chọn thẻ Console, dán dòng sau rồi Enter:\n   copy(localStorage.getItem('@publicToken'))\n   Chrome không cho dán thì gõ tay allow pasting, Enter, rồi dán lại.\n3. Dán vào ô 'Token đăng nhập' bên dưới.\n4. Quay lại Console, chạy copy(localStorage.getItem('@refreshToken')) rồi dán vào ô 'Refresh token'.\n5. Ô 'Địa chỉ gia hạn token' để trống. Bấm Lưu, rồi nhắn Naota: Kiểm tra kết nối TTS Dropship.\n\nTỰ GIA HẠN: token của sàn sống khoảng 3 ngày. Có refresh token thì Naota tự xin token mới trước khi hết hạn, và tự xin lại ngay khi sàn báo token hỏng, đúng như trang web của sàn làm. Không có thì cứ 3 ngày phải dán lại.\n\nBẢO MẬT: hai chuỗi này mở được tài khoản bán hàng của bạn, hãy coi như mật khẩu. Naota mã hoá trước khi ghi xuống đĩa và không bao giờ ghi nó vào log.",
-    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
-    "steps": [
-      {
-        "text": "Đọc hướng dẫn có từng bước và câu lệnh để copy.",
-        "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
-        "link_label": "Mở hướng dẫn"
-      },
-      {
-        "text": "Mở trang dropship của TTS trên máy tính và đăng nhập bằng tài khoản bán hàng của bạn.",
-        "link": "https://dropship.thitruongsi.com",
-        "link_label": "Mở TTS Dropship"
-      },
-      {
-        "text": "Bấm F12 (máy Mac: Cmd + Option + J), chọn thẻ Console, dán copy(localStorage.getItem('@publicToken')) rồi Enter. Chrome không cho dán thì gõ allow pasting, Enter, rồi dán lại."
-      },
-      {
-        "text": "Dán vào ô 'Token đăng nhập'. Chuỗi rất dài, bắt đầu bằng eyJ, dán nguyên văn."
-      },
-      {
-        "text": "Quay lại Console, chạy copy(localStorage.getItem('@refreshToken')) rồi dán vào ô 'Refresh token'. Có ô này Naota tự gia hạn, khỏi phải làm lại mỗi 3 ngày."
-      },
-      {
-        "text": "Ô 'Địa chỉ gia hạn token' để trống. Bấm Lưu, rồi nhắn Naota: Kiểm tra kết nối TTS Dropship. Naota thử tìm hàng, giỏ, khách và đơn, rồi báo việc nào chạy."
-      }
-    ],
-    "setup": {
-      "links": [
-        {
-          "label": "Hướng dẫn kết nối",
-          "url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md"
-        },
-        {
-          "label": "Mở TTS Dropship",
-          "url": "https://dropship.thitruongsi.com"
-        },
-        {
-          "label": "Danh sách đơn",
-          "url": "https://dropship.thitruongsi.com/orders"
-        }
-      ]
-    }
-  },
+  "default_perm": "readonly",
   "tool_meta": {
     "read": [
-      "tts_products",
-      "tts_suppliers",
       "tts_cart",
       "tts_customers",
-      "tts_shipping_rates",
-      "tts_orders",
       "tts_finance",
+      "tts_health_check",
       "tts_listings",
-      "tts_wishlist",
-      "tts_health_check"
+      "tts_orders",
+      "tts_products",
+      "tts_shipping_rates",
+      "tts_suppliers",
+      "tts_wishlist"
     ],
     "write": [
       "tts_cart_update",
       "tts_customer_write",
+      "tts_graphql",
       "tts_listing_write",
-      "tts_wishlist_write",
       "tts_supplier_follow",
-      "tts_graphql"
+      "tts_wishlist_write"
     ],
     "danger": [
-      "tts_create_order",
       "tts_cancel_order",
-      "tts_order_action",
-      "tts_listing_delete"
+      "tts_create_order",
+      "tts_listing_delete",
+      "tts_order_action"
     ]
   },
   "ghi_da_can_nhac": [
     "tts_orders"
   ],
-  "default_perm": "readonly",
-  "risk": "Mức Chỉ đọc (mặc định) chỉ xem sản phẩm, đơn hàng, vận đơn, khách hàng và tiền về. An toàn.\n\nMức Ghi nháp thêm quyền thêm/sửa giỏ hàng, TẠO KHÁCH HÀNG MỚI, viết bài đăng bán, lưu sản phẩm và theo dõi nhà cung cấp. Sàn TTS KHÔNG có đường sửa hay xoá khách hàng, nên một khách tạo nhầm sẽ nằm lại trong danh sách vĩnh viễn. Naota tự chặn tạo khách trùng số điện thoại và tự đối chiếu địa chỉ với danh mục của sàn trước khi tạo.\n\nMức Toàn quyền cho phép Naota TẠO ĐƠN HÀNG THẬT (sàn thu tiền COD của khách và trừ tiền hàng của bạn), HUỶ ĐƠN, ĐÁNH GIÁ đơn, mở KHIẾU NẠI và xoá bài đăng bán.\n\nBa điều không hoàn tác được, cần biết trước:\n1. Đơn đã tạo thì KHÔNG SỬA ĐƯỢC. Sàn không có đường cập nhật đơn, sai một chữ trong địa chỉ là phải huỷ rồi lên lại từ đầu.\n2. Đánh giá đơn chỉ gửi được một lần và nó mở khoá tiền đối soát.\n3. Huỷ đơn là dứt điểm, không khôi phục lại được.\n\nVì vậy tts_create_order, tts_cancel_order và tts_order_action luôn bắt xác nhận hai bước: lần gọi đầu chỉ trả về bản xem trước, phải gọi lại với confirm=true mới chạy thật. Gọi lại y hệt một đơn vừa tạo thì Naota tự chặn để khỏi ra hai đơn, và lệnh tạo đơn không bao giờ tự gửi lại khi mạng chập chờn. Loop chạy nền không bao giờ được tự lên đơn, kể cả khi kết nối đã ở mức Toàn quyền.\n\nGói này KHÔNG có tool rút tiền. Nó chỉ đọc được biểu phí rút, cố ý bỏ hẳn đường chuyển tiền ra ngoài."
+  "auth": {
+    "type": "apikey",
+    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
+    "guide": "Hướng dẫn đầy đủ, có hình từng bước: https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md\n\nSàn TTS không cấp API key. Naota mượn chính lần đăng nhập của bạn trên trình duyệt. Chỉ làm một lần trên máy tính, mất chừng 3 phút.\n\n1. Vào https://dropship.thitruongsi.com và đăng nhập.\n2. Bấm F12 (máy Mac bấm Cmd + Option + J), mở thẻ Console, dán dòng dưới rồi bấm Enter:\n   copy(localStorage.getItem('@publicToken'))\n   Nếu Chrome chặn không cho dán: gõ tay chữ allow pasting, bấm Enter, rồi dán lại.\n3. Dán vào ô 'Token đăng nhập' ở dưới.\n4. Vẫn ở Console, chạy copy(localStorage.getItem('@refreshToken')) và dán vào ô 'Refresh token'.\n5. Bỏ trống ô 'Địa chỉ gia hạn token'. Bấm Lưu, rồi nhắn Naota: Kiểm tra kết nối TTS Dropship.\n\nVÌ SAO CẦN REFRESH TOKEN: token của sàn chỉ dùng được khoảng 3 ngày. Có refresh token thì Naota tự xin token mới trước khi hết hạn, và xin lại ngay khi sàn báo token hỏng, giống trang web của sàn. Không có thì 3 ngày bạn phải chép lại một lần.\n\nGIỮ BÍ MẬT: hai chuỗi này mở được tài khoản bán hàng của bạn, hãy giữ như mật khẩu. Naota mã hoá chúng trước khi lưu và không bao giờ ghi chúng vào nhật ký.",
+    "fields": [
+      {
+        "key": "access_token",
+        "label": "Token đăng nhập (@publicToken)",
+        "placeholder": "Chuỗi bắt đầu bằng eyJ, lấy bằng copy(localStorage.getItem('@publicToken'))",
+        "multiline": true
+      },
+      {
+        "key": "refresh_token",
+        "label": "Refresh token (@refreshToken), nên dán để Naota tự gia hạn",
+        "placeholder": "Lấy bằng copy(localStorage.getItem('@refreshToken'))",
+        "optional": true,
+        "multiline": true
+      },
+      {
+        "key": "refresh_url",
+        "label": "Địa chỉ gia hạn token (bỏ trống)",
+        "placeholder": "Bỏ trống: Naota đã biết sẵn địa chỉ gia hạn của sàn",
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "Mở hướng dẫn: có từng bước và các dòng lệnh để chép.",
+        "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
+        "link_label": "Xem hướng dẫn"
+      },
+      {
+        "text": "Trên máy tính, vào trang dropship của TTS và đăng nhập tài khoản bán hàng.",
+        "link": "https://dropship.thitruongsi.com",
+        "link_label": "Vào TTS Dropship"
+      },
+      {
+        "text": "Bấm F12 (máy Mac bấm Cmd + Option + J), mở thẻ Console, dán copy(localStorage.getItem('@publicToken')) và bấm Enter. Nếu Chrome chặn không cho dán: gõ allow pasting, bấm Enter, rồi dán lại."
+      },
+      {
+        "text": "Dán vào ô 'Token đăng nhập'. Chuỗi rất dài và bắt đầu bằng eyJ, nhớ dán đủ, đừng cắt bớt."
+      },
+      {
+        "text": "Vẫn ở Console, chạy copy(localStorage.getItem('@refreshToken')) và dán vào ô 'Refresh token'. Có ô này thì Naota tự gia hạn, bạn khỏi chép lại sau mỗi 3 ngày."
+      },
+      {
+        "text": "Bỏ trống ô 'Địa chỉ gia hạn token'. Bấm Lưu, rồi nhắn Naota: Kiểm tra kết nối TTS Dropship. Naota sẽ thử tìm hàng, giỏ, khách và đơn, rồi báo phần nào chạy được."
+      }
+    ],
+    "setup": {
+      "links": [
+        {
+          "label": "Cách kết nối",
+          "url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md"
+        },
+        {
+          "label": "Vào TTS Dropship",
+          "url": "https://dropship.thitruongsi.com"
+        },
+        {
+          "label": "Đơn hàng trên sàn",
+          "url": "https://dropship.thitruongsi.com/orders"
+        }
+      ]
+    }
+  },
+  "risk": "Chỉ đọc (mặc định): Naota chỉ xem hàng, đơn, đường đi của đơn, khách và tiền về. Không có gì phải lo.\n\nGhi nháp: thêm việc sửa giỏ hàng, TẠO KHÁCH MỚI, viết bài đăng bán, lưu sản phẩm và theo dõi nhà cung cấp. Lưu ý: sàn TTS không cho sửa hay xoá khách, nên khách tạo nhầm sẽ nằm mãi trong danh sách. Vì vậy Naota tự chặn tạo khách trùng số điện thoại và so địa chỉ với danh mục của sàn trước khi tạo.\n\nToàn quyền: Naota được TẠO ĐƠN THẬT (sàn thu tiền COD của khách và trừ tiền hàng của bạn), HUỶ ĐƠN, ĐÁNH GIÁ đơn, mở KHIẾU NẠI và xoá bài đăng bán.\n\nBa việc làm rồi thì không quay lại được:\n1. Đơn đã tạo thì không sửa được. Sàn không có lệnh sửa đơn: sai một chữ trong địa chỉ là phải huỷ rồi lên lại.\n2. Mỗi đơn chỉ đánh giá được một lần, và đánh giá sẽ mở khoá tiền đối soát.\n3. Đơn đã huỷ thì không khôi phục được.\n\nNên tts_create_order, tts_cancel_order và tts_order_action lần nào cũng xác nhận hai bước: lần gọi đầu chỉ cho xem trước, gọi lại kèm confirm=true thì mới làm thật. Gọi lại đúng một đơn vừa tạo thì Naota tự chặn để không ra hai đơn, và lệnh tạo đơn không bao giờ tự gửi lại khi mạng chập chờn. Việc chạy nền (loop) không bao giờ được tự lên đơn, kể cả khi kết nối đang ở Toàn quyền.\n\nGói này KHÔNG có lệnh rút tiền. Nó chỉ đọc biểu phí rút; đường chuyển tiền ra ngoài bị bỏ hẳn."
 }

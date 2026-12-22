@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-ai-agents
 version: 1.0.0
-name: {vi: "Hermes: Điều phối agent AI", en: "Hermes: AI agent orchestration"}
-description: {vi: "7 skill của Hermes Agent về giao việc cho agent khác: Claude Code, OpenAI Codex, OpenCode, computer use, cùng ba skill về chính Hermes Agent (cấu hình, viết skill, soi DOM desktop).",
-              en: "7 Hermes Agent skills for delegating to other agents: Claude Code, OpenAI Codex, OpenCode, computer use, plus three about Hermes Agent itself (config, skill authoring, desktop DOM inspection)."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [claude-code, codex, opencode, computer-use, hermes-agent, hermes-agent-skill-authoring, inspecting-hermes-desktop-dom]
+name:
+  vi: "Hermes: Giao việc cho agent AI"
+  en: "Hermes: Hand work to AI agents"
+description:
+  vi: "7 skill từ Hermes Agent giúp giao việc cho agent khác như Claude Code, OpenAI Codex, OpenCode, hay điều khiển máy tính. Có thêm 3 skill về chính Hermes: cài đặt, viết skill, xem giao diện bản desktop."
+  en: "7 Hermes Agent skills for passing work to other agents (Claude Code, OpenAI Codex, OpenCode, computer use), plus 3 about Hermes itself: setup, writing skills, and inspecting its desktop app."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

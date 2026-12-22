@@ -1,139 +1,132 @@
 ---
 name: Lên đơn TTS Dropship
-description: Việc hằng ngày trên sàn TTS Dropship: tìm hàng, thêm vào giỏ, tách địa chỉ từ tin nhắn khách, tránh tạo khách trùng, báo giá ship, xem trước rồi mới lên đơn thật, theo dõi đơn và tiền về.
-description_en: "Daily TTS dropship work: find products, add to cart, parse a customer's chat message, avoid duplicate customers, quote shipping, preview before placing the real order, track orders and payouts."
+description: "Lên đơn trên sàn TTS Dropship: tìm hàng, đọc địa chỉ trong tin khách, không tạo khách trùng, báo phí ship, xem trước rồi mới tạo đơn, xem tiền về."
+description_en: "TTS dropship orders: find products, read the address in a customer message, no duplicate customers, ship quotes, preview before ordering, payouts."
 group: Bán hàng
 ---
 
 # Lên đơn TTS Dropship
 
-## Khi nào dùng
+## Dùng khi nào
 
-Khi người dùng dán một tin nhắn khách kiểu "Nguyễn Văn A 0912345678, 12 Lê Lợi, P.1, Q.1,
-TPHCM, lấy 2 cái áo thun trắng size L" và muốn lên đơn trên sàn dropship.thitruongsi.com.
-Cũng dùng khi họ hỏi "tìm giúp mẫu áo khoác lãi cao", "thêm mẫu này vào giỏ", "đơn của chị Lan
-tới đâu rồi", "sản phẩm này lãi bao nhiêu", "tháng này tiền về bao nhiêu".
+Người dùng dán tin nhắn của khách, ví dụ "Trần Thị B 0987654321, 45 Nguyễn Huệ, P. Bến Nghé,
+Q.1, Sài Gòn, lấy 1 áo khoác đen size M", và muốn lên đơn trên dropship.thitruongsi.com.
 
-Không dùng cho sàn khác. Pancake POS, Shopify, TikTok Shop đều có kết nối riêng.
+Cũng dùng cho các câu như: "tìm mẫu váy nào lãi cao", "bỏ mẫu này vào giỏ", "đơn của anh Hùng
+đi tới đâu rồi", "món này lời được bao nhiêu", "tuần này tiền về bao nhiêu".
 
-## Điều phải biết trước, vì nó quyết định cả quy trình
+Sàn khác (Pancake POS, Shopify, TikTok Shop) có kết nối riêng, không dùng skill này.
 
-**Đơn đã tạo thì sàn KHÔNG cho sửa.** Sai một chữ trong địa chỉ là phải huỷ đơn rồi lên lại,
-và huỷ nhiều lần thì ảnh hưởng uy tín tài khoản bán. Toàn bộ công sức nằm ở bước KIỂM TRƯỚC
-KHI TẠO.
+## Bốn điều phải nhớ trước
 
-**Sàn cũng không cho sửa hay xoá khách hàng.** Gói tự chặn tạo khách trùng số điện thoại.
+1. **Đơn đã tạo thì không sửa được.** Sai một chữ trong địa chỉ là phải huỷ rồi lên lại, mà
+   huỷ nhiều thì tài khoản bán bị mất uy tín. Vì vậy công sức dồn hết vào bước kiểm trước khi
+   tạo.
+2. **Khách cũng không sửa, không xoá được.** Tool tự chặn tạo hai khách trùng số điện thoại.
+3. **Một nhà cung cấp là một đơn.** Giỏ có hàng của 2 shop thì ra 2 đơn và 2 lần phí ship. Báo
+   cho người dùng biết từ đầu.
+4. **Ba loại giá.** `dropship_price` là giá nhập (bạn trả sàn). `market_price` là giá gợi ý bán
+   cho khách. `dropship_profit` là lãi gợi ý, bằng giá gợi ý trừ giá nhập.
 
-**Mỗi nhà cung cấp là một đơn riêng.** Giỏ có hàng của 3 shop thì ra 3 đơn, 3 phí ship. Nói
-trước cho người dùng biết.
+Riêng tên trường địa chỉ: trên sàn này `city` là tỉnh, `province` là quận. Tool đã tự đổi.
+Khi gọi `tts_customer_write`, cứ đưa `province` = tỉnh, `district` = quận, `ward` = phường.
 
-**Ba con số giá.** `dropship_price` là giá BẠN trả sàn (giá nhập), `market_price` là giá bán
-gợi ý cho khách, `dropship_profit` = `market_price` - `dropship_price` là lãi gợi ý.
+## Lên đơn từ một tin nhắn: bảy bước
 
-**Trên sàn này `city` là TỈNH/THÀNH, `province` là QUẬN/HUYỆN.** Tool đã lo việc đổi tên này.
-Khi gọi `tts_customer_write`, cứ truyền `province` = tỉnh, `district` = quận, `ward` = phường.
+**Bước 1. Đọc địa chỉ.** Đưa nguyên tin nhắn vào `tts_customers` với `action=parse_address`.
+Tin phần `naota_tim_thay`, vì nó so cả cụm từ với danh mục tỉnh, quận, phường của chính sàn.
+Phần `san_tach_duoc` là của bộ đọc trên sàn, chỉ để tham khảo: nó từng đọc "Quận 1" thành
+"Q. 12".
+- Có `chac_chan=true`: dùng y nguyên các tên đó.
+- Có `can_xac_nhan`, `ung_vien_quan` hoặc `ung_vien_phuong`: hỏi lại khách, không tự chọn.
+- Số nhà và tên đường thì tự đọc trong tin. Nhớ rằng tên đường trùng tên phường rất hay gặp.
 
-## Quy trình lên đơn
+**Bước 2. Tìm khách cũ.** Gọi `tts_customers action=search` với `query` là số điện thoại. Đã có
+thì lấy `customer_id` và `address_id` trong `dia_chi_mac_dinh` (hoặc trong `cac_dia_chi`). Lần
+này giao chỗ khác thì thêm địa chỉ bằng `tts_customer_write action=add_address`.
 
-Bảy bước, chạy đúng thứ tự.
+**Bước 3. Chưa có thì tạo khách.** Gọi `tts_customer_write action=create` với `name`, `phone`,
+`address1` (số nhà, đường), `province`, `district`, `ward`. Tool tự so địa chỉ với danh mục
+của sàn, tự từ chối khi số điện thoại đã có khách, và trả về `address_id` cho các bước sau.
 
-**1. Tách địa chỉ.** Dán NGUYÊN đoạn tin nhắn vào `tts_customers` với `action=parse_address`.
-Đọc phần `naota_tim_thay`: nó so với danh mục tỉnh/quận/phường của chính sàn theo cụm từ nguyên
-vẹn. Bộ tách của sàn (`san_tach_duoc`) chỉ để tham khảo: nó từng đọc "Quận 1" thành "Q. 12".
-- `chac_chan=true`: dùng đúng các tên đó.
-- Có `can_xac_nhan`, `ung_vien_quan` hay `ung_vien_phuong`: HỎI LẠI khách, đừng tự chọn.
-- Số nhà, tên đường: tự đọc từ tin nhắn. Tên đường trùng tên phường là chuyện rất hay gặp.
+**Bước 4. Chọn đúng hàng, đúng phân loại.** Tìm bằng `tts_products action=search` (muốn lãi cao
+thì thêm `sort_by=dropship_profit`). Sau đó gọi `action=get` với `product_id` để xem từng
+variant: màu, size, giá nhập, tồn kho. Lấy đúng `variants[].id` khách muốn, không đoán. Sai
+variant là giao nhầm màu, nhầm size.
 
-**2. Tìm khách cũ.** `tts_customers` với `action=search`, `query` = SỐ ĐIỆN THOẠI. Có rồi thì
-lấy `customer_id` và `address_id` trong `dia_chi_mac_dinh` (hoặc `cac_dia_chi`). Địa chỉ lần
-này khác thì `tts_customer_write action=add_address`.
+**Bước 5. Bỏ vào giỏ.** Gọi `tts_cart_update` với `items: [{product_id, variant_id, quantity,
+dropship_selling_price}]`. Để trống giá bán thì tool lấy giá gợi ý; giá bán thấp hơn giá nhập
+thì tool chặn. Đọc lại giỏ trả về để chắc số lượng đúng.
 
-**3. Chưa có thì tạo khách.** `tts_customer_write` với `action=create`, `name`, `phone`,
-`address1` (số nhà, đường), `province`, `district`, `ward`. Tool tự đối chiếu địa chỉ với
-danh mục sàn và tự từ chối nếu số điện thoại đã có khách. Nó trả về `address_id` để dùng ở các
-bước sau.
+**Bước 6. Hỏi phí ship.** Gọi `tts_shipping_rates` với `customer_address_id` (từ bước 2 hoặc
+3), `shop_id` và `items` như bước 5. Chọn một mục trong `rates`; trang web của sàn mặc định
+chọn mục đầu.
 
-**4. Tìm hàng và chọn đúng phân loại.** `tts_products action=search` (muốn lãi cao thì
-`sort_by=dropship_profit`), rồi `action=get` với `product_id` để xem từng variant (màu/size,
-giá nhập, tồn kho). Lấy đúng `variants[].id` của phân loại khách muốn. Sai variant là giao
-nhầm màu nhầm size.
+**Bước 7. Xem trước, rồi mới tạo.** Gọi `tts_create_order` KHÔNG kèm `confirm`, với `shop_id`,
+`customer_phone` (thêm `customer_address_id` nếu khách có nhiều địa chỉ), `line_items` như bước
+5 và `shipping_rate` là nguyên mục đã chọn ở bước 6. Tool tự lấy `cart_token`, tự kiểm variant,
+giá, tồn kho, rồi trả về bản xem trước. Đọc to bản đó cho người dùng: tên người nhận, số điện
+thoại, địa chỉ đầy đủ, từng món, phí ship, tổng khách trả, lãi ước tính. Người dùng đồng ý thì
+gọi lại với đúng các tham số cũ và thêm `confirm=true`.
 
-**5. Thêm vào giỏ.** `tts_cart_update` với `items: [{product_id, variant_id, quantity,
-dropship_selling_price}]`. Bỏ trống giá bán thì tool dùng giá gợi ý. Tool chặn giá bán thấp hơn
-giá nhập. Đọc lại giỏ trả về để chắc số lượng đúng.
+## Mấy tình huống riêng khi lên đơn
 
-**6. Báo giá ship.** `tts_shipping_rates` với `customer_address_id` (bước 2 hoặc 3), `shop_id`
-và `items` như bước 5. Chọn một mục trong `rates` (web sàn mặc định chọn mục đầu tiên).
-
-**7. Xem trước rồi mới tạo.** Gọi `tts_create_order` KHÔNG có `confirm`, truyền:
-`shop_id`, `customer_phone` (kèm `customer_address_id` nếu khách có nhiều địa chỉ),
-`line_items` như bước 5, `shipping_rate` = nguyên mục đã chọn ở bước 6. Tool tự lấy
-`cart_token`, tự kiểm variant, giá, tồn kho, rồi trả bản xem trước. **Đọc lại bằng lời** cho
-người dùng: tên người nhận, số điện thoại, địa chỉ đầy đủ, từng món, phí ship, tổng khách trả,
-lãi ước tính. Người dùng đồng ý thì gọi lại ĐÚNG các tham số đó kèm `confirm=true`.
-
-Tên người nhận trong bản xem trước thiếu họ hay sai (khách tạo trước bản 1.1.1 hoặc tạo trên
-web sàn) thì thêm `recipient_name` với tên đầy đủ, rồi xem trước lại. Không cần tạo lại khách.
-
-Giỏ nhiều shop thì truyền mảng `orders`, mỗi mục một shop. Kết quả trả trạng thái từng đơn:
-có đơn lỗi thì **chỉ lên lại đúng đơn đó** sau khi kiểm `tts_orders action=list`, vì các đơn đã
-tạo là thật. Gọi lại y hệt một đơn vừa tạo thì tool tự chặn; khách đặt thêm thật thì mới truyền
-`allow_repeat=true`.
-
-Mặc định khách trả ship (cộng vào tiền thu hộ). Người dùng muốn tự trả ship cho khách thì
-thêm `dropshipper_pays_shipping=true`, phí ship trừ vào lãi.
+- **Tên người nhận bị thiếu họ hoặc sai** (khách tạo trước bản 1.1.1, hoặc tạo trên web sàn):
+  thêm `recipient_name` với tên đầy đủ rồi xem trước lại. Không cần tạo lại khách.
+- **Giỏ nhiều shop:** đưa mảng `orders`, mỗi phần tử một shop. Kết quả báo riêng từng đơn. Đơn
+  nào lỗi thì chỉ lên lại đúng đơn đó, sau khi xem `tts_orders action=list`, vì các đơn đã tạo
+  là đơn thật.
+- **Gọi lại y hệt một đơn vừa tạo:** tool tự chặn. Chỉ khi khách thật sự đặt thêm mới đưa
+  `allow_repeat=true`.
+- **Ai trả ship:** mặc định khách trả, phí ship cộng vào tiền thu hộ. Người dùng muốn bao ship
+  cho khách thì thêm `dropshipper_pays_shipping=true`; phí ship trừ vào lãi.
 
 ## Việc hằng ngày khác
 
-- **Đơn đang chờ**: `tts_orders action=list buyer_status=wait_confirm` (hoặc `wait_pickup`,
-  `in_transit`, `delivered`, `wait_rate`, `cancelled`). Tìm theo mã đơn hay tên khách bằng
-  `query`.
-- **Đơn tới đâu**: `tts_orders action=tracking order_id=...`.
-- **Lãi thật của một đơn**: `tts_orders action=get`. Khối hoa hồng trong đó có tổng giá bán,
-  tổng giá nhà cung cấp, thưởng, phí ship đã tài trợ và tổng lợi nhuận. Trả lời bằng con số
-  đó, đừng nhân tay.
-- **Tiền về**: `tts_finance action=income` (tổng quan) và `action=escrow` (từng đơn kèm ngày
-  giải ngân). Tiền của đơn đã giao còn bị giữ tới khi đơn được đánh giá; mở khoá bằng
-  `tts_order_action action=rate`, chỉ gửi được một lần.
-- **Khuyến mãi của shop**: `tts_suppliers action=promotions`. Dùng `id` của nó trong
+- **Đơn đang chờ:** `tts_orders action=list` với `buyer_status=wait_confirm` (hoặc
+  `wait_pickup`, `in_transit`, `delivered`, `wait_rate`, `cancelled`). Tìm theo mã đơn hay tên
+  khách bằng `query`.
+- **Đơn đi tới đâu:** `tts_orders action=tracking order_id=...`.
+- **Lãi thật của một đơn:** `tts_orders action=get`. Khối hoa hồng trong đó có tổng giá bán,
+  tổng giá nhà cung cấp, thưởng, phí ship đã tài trợ và tổng lợi nhuận. Trả lời bằng đúng con số
+  đó, không tự nhân chia.
+- **Tiền về:** `tts_finance action=income` để xem tổng, `action=escrow` để xem từng đơn kèm ngày
+  giải ngân. Tiền của đơn đã giao còn bị giữ tới khi đơn được đánh giá; mở khoá bằng
+  `tts_order_action action=rate`, mỗi đơn chỉ đánh giá một lần.
+- **Khuyến mãi của shop:** `tts_suppliers action=promotions`. Đưa `id` của khuyến mãi vào
   `price_rule_ids` khi lên đơn.
 
-Gói này cố ý không có tool rút tiền. Người dùng muốn rút thì vào ví trên web của sàn.
+Gói này không có lệnh rút tiền, và cố ý như vậy. Muốn rút thì vào ví trên web của sàn.
 
-## Chỗ sai hay gặp
+## Lỗi hay gặp
 
-**Tin bộ tách địa chỉ của sàn.** Đừng. Dùng `naota_tim_thay`, và hỏi lại khi có ứng viên.
+- **Tin bộ đọc địa chỉ của sàn.** Không nên. Dùng `naota_tim_thay`, có ứng viên thì hỏi lại.
+- **Đưa `confirm=true` ngay lần gọi đầu.** Không được, kể cả khi người dùng bảo "cứ lên đơn
+  đi". Đọc bản xem trước và hỏi một câu: mất năm giây, đỡ một đơn phải huỷ.
+- **Tạo khách mà chưa tìm.** Tool có chặn trùng số, nhưng vẫn nên tìm trước để dùng lại đúng
+  địa chỉ cũ.
+- **Đoán `variant_id`.** Luôn lấy từ `tts_products action=get`.
+- **Gửi lại lệnh tạo đơn sau lỗi mạng.** Câu lỗi có chữ "KHÔNG BIẾT sàn đã nhận lệnh hay chưa"
+  nghĩa là đơn có thể đã nằm trên sàn. Xem `tts_orders action=list` trước, đừng gọi lại ngay.
+- **Vội kết luận "sàn đổi API".** Chạy `tts_health_check` trước. Nó cho biết lỗi là do token,
+  do sàn đổi tên trường GraphQL, hay do sàn đổi hẳn đường gọi.
 
-**Gọi `tts_create_order` với `confirm=true` ngay lần đầu.** Đừng. Kể cả khi người dùng nói
-"cứ lên đơn đi", vẫn đọc bản xem trước ra rồi hỏi một câu, mất năm giây và tránh một đơn phải
-huỷ.
-
-**Tạo khách mới mà không tìm trước.** Tool đã chặn trùng số điện thoại, nhưng vẫn tìm trước để
-dùng lại đúng địa chỉ cũ.
-
-**Đoán `variant_id`.** Luôn lấy từ `tts_products action=get`.
-
-**Gửi lại lệnh tạo đơn khi thấy lỗi mạng.** Lỗi có chữ "KHÔNG BIẾT sàn đã nhận lệnh hay chưa"
-nghĩa là đơn có thể đã nằm trên sàn. Kiểm `tts_orders action=list` trước, đừng gọi lại ngay.
-
-**Kết luận "sàn đổi API" khi một tool lỗi.** Chạy `tts_health_check` trước. Nó phân biệt được
-token hỏng, sàn đổi tên trường GraphQL, hay sàn đổi hẳn đường gọi.
-
-Sàn đổi tên trường thì phần lớn **tự khỏi**: gói tự hỏi sàn lược đồ hiện tại, bỏ trường không
-còn, lồng lại lớp bọc nếu có, thử lại và lưu bản sửa ra ngoài gói. Kết quả có dòng
-`_naota_tu_sua` nói nó đã sửa gì; báo lại cho người dùng một câu, đừng nuốt. Không tự khỏi thì
-`tts_graphql action=introspect` để xem hình dạng thật, rồi `action=set` để ghi lại truy vấn.
+Khi sàn đổi tên trường, phần lớn sẽ tự khỏi: gói tự hỏi sàn hình dạng dữ liệu hiện tại, bỏ
+trường không còn, lồng lại lớp bọc nếu cần, thử lại và lưu bản sửa bên ngoài gói. Kết quả khi đó
+có dòng `_naota_tu_sua` nói đã sửa gì; hãy báo lại người dùng một câu. Nếu không tự khỏi, gọi
+`tts_graphql` với `action=introspect` để thấy sàn đang có trường nào, rồi `action=set` để lưu
+truy vấn mới.
 
 ## Token
 
-Token sàn sống khoảng 3 ngày. Có `@refreshToken` trong kết nối thì gói tự gia hạn, kể cả khi
-sàn bất ngờ báo token hỏng. Thấy `canh_bao` về token trong kết quả thì nhắc người dùng dán
+Token của sàn dùng được khoảng 3 ngày. Kết nối có `@refreshToken` thì gói tự gia hạn, kể cả khi
+sàn bất ngờ báo token hỏng. Thấy `canh_bao` nói về token trong kết quả thì nhắc người dùng chép
 thêm refresh token theo hướng dẫn:
 https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md
 
-## Loop chạy nền
+## Việc chạy nền
 
-Không bao giờ để một loop tự gọi `tts_create_order`, `tts_cancel_order` hay `tts_order_action`,
-kể cả khi kết nối đã ở mức Toàn quyền. Loop được phép đọc: theo dõi vận đơn, cảnh báo đơn treo
-quá lâu ở `wait_confirm`, báo tiền sắp về. Việc lên đơn luôn cần một người nhìn vào bản xem
-trước.
+Một loop không bao giờ được tự gọi `tts_create_order`, `tts_cancel_order` hay
+`tts_order_action`, kể cả khi kết nối đang ở Toàn quyền. Loop chỉ được đọc: theo dõi đường đi
+của đơn, báo đơn nằm quá lâu ở `wait_confirm`, báo tiền sắp về. Lên đơn thì luôn phải có người
+nhìn bản xem trước.

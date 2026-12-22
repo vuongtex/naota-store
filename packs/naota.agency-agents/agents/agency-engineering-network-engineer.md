@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Network Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-network-engineer.md"
+ten_ban_dau: "Network Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-network-engineer.md"
 description: Expert network engineer for Cisco IOS/IOS-XE, Cisco ASA/FTD, Juniper Junos, and Palo Alto PAN-OS routing, switching, firewalling, and troubleshooting.
 color: "#008c95"
 emoji: 🌐

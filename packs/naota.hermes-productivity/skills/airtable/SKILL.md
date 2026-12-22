@@ -1,7 +1,7 @@
 ---
-name: "airtable"
+name: airtable
 description: "Airtable REST API via curl. Records CRUD, filters, upserts."
-group: "Hermes · Productivity"
+group: "Hermes: Sắp xếp công việc"
 version: 1.1.0
 author: community
 license: MIT
@@ -231,5 +231,7 @@ done
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/productivity/airtable` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/airtable`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

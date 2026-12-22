@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Cloud Security Architect"
-nguon: "msitarzewski/agency-agents/security/security-cloud-security-architect.md"
+ten_ban_dau: "Cloud Security Architect"
+lay_tu: "msitarzewski/agency-agents/security/security-cloud-security-architect.md"
 description: Cloud-native security specialist designing zero trust architectures, implementing defense-in-depth across AWS, Azure, and GCP, and securing infrastructure-as-code pipelines from day one.
 color: "#3b82f6"
 emoji: ☁️

@@ -1,16 +1,17 @@
-# Nguồn của gói theo repo gốc `msitarzewski/agency-agents`
+# Gói này lấy từ đâu
 
-Agent trong gói này lấy từ [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents), nhánh `main`. Thân prompt
-chép **nguyên văn**: không dịch, không rút gọn. Phần đầu mỗi tệp thêm vài khoá để Naota
-đọc được (`type`, `slug`, `name` và `role` tiếng Việt, `tags`, `group`); tên gốc nằm ở
-`ten_goc`, các khoá gốc khác giữ nguyên.
+Các agent trong gói lấy từ [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents), nhánh `main`.
+Lời dặn của mỗi agent giữ y như tác giả viết: không dịch, không cắt bớt.
+Kho chỉ thêm vài dòng ở đầu tệp để Naota đọc được: `type`, `slug`, `name` và `role`
+bằng tiếng Việt, `tags`, `group`. Tên gốc của agent ở dòng `ten_ban_dau`, đường dẫn
+tệp gốc ở dòng `lay_tu`. Các dòng khác của tác giả giữ nguyên.
 
-Mỗi ngày kho so lại với repo gốc (`tools/theo-goc.py`). Repo gốc đổi thì gói lên một bản
-vá, Naota báo trong chuông và bạn bấm Cập nhật. Agent bạn đã tự sửa thì Naota giữ lại,
-không ghi đè. Commit gốc của bản đang phát hành nằm ở trường `upstream.commit` trong
-`index.json`.
+Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
+có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
+thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
+`upstream.commit` trong `index.json`.
 
-Giấy phép gốc: **MIT**, nguyên văn ở `docs/LICENSE-goc*` nếu repo có.
+Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
 
 | Agent | Tệp gốc |
 |---|---|

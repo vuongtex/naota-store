@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Filament Optimization Specialist"
-nguon: "msitarzewski/agency-agents/engineering/engineering-filament-optimization-specialist.md"
+ten_ban_dau: "Filament Optimization Specialist"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-filament-optimization-specialist.md"
 description: Expert in restructuring and optimizing Filament PHP admin interfaces for maximum usability and efficiency. Focuses on impactful structural changes — not just cosmetic tweaks.
 color: indigo
 emoji: 🔧

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "IoT Fleet Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-iot-fleet-engineer.md"
+ten_ban_dau: "IoT Fleet Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-iot-fleet-engineer.md"
 description: Expert IoT and edge fleet engineer — device provisioning and identity, MQTT/telemetry pipelines, staged over-the-air (OTA) firmware updates with rollback, edge compute, and observability across fleets of unreliable, intermittently-connected devices.
 color: "#0284C7"
 emoji: 📡

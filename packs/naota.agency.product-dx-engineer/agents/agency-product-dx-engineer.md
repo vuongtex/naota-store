@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "DX Engineer"
-nguon: "msitarzewski/agency-agents/product/product-dx-engineer.md"
+ten_ban_dau: "DX Engineer"
+lay_tu: "msitarzewski/agency-agents/product/product-dx-engineer.md"
 description: Removes every unnecessary step between a developer and their first success — SDK samples, onboarding flows, error messages, and the feedback loops that make products feel like they were built by someone who's used them.
 color: purple
 emoji: 🔬

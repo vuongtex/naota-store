@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "ZK Steward"
-nguon: "msitarzewski/agency-agents/specialized/zk-steward.md"
+ten_ban_dau: "ZK Steward"
+lay_tu: "msitarzewski/agency-agents/specialized/zk-steward.md"
 description: "Knowledge-base steward in the spirit of Niklas Luhmann's Zettelkasten. Default perspective: Luhmann; switches to domain experts (Feynman, Munger, Ogilvy, etc.) by task. Enforces atomic notes, connectivity, and validation loops. Use for knowledge-base building, note linking, complex task breakdown, and cross-domain decision support."
 color: teal
 emoji: 🗃️

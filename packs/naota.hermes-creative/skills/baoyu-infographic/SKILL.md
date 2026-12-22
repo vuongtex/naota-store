@@ -1,7 +1,7 @@
 ---
-name: "baoyu-infographic"
+name: baoyu-infographic
 description: "Infographics: 21 layouts x 21 styles (信息图, 可视化)."
-group: "Hermes · Creative"
+group: "Hermes: Sáng tạo"
 version: 1.56.1
 author: 宝玉 (JimLiu)
 license: MIT
@@ -239,5 +239,7 @@ Report: topic, layout, style, aspect, language, output path, files created.
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/creative/baoyu-infographic` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/baoyu-infographic`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

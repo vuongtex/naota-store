@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Evidence Collector"
-nguon: "msitarzewski/agency-agents/testing/testing-evidence-collector.md"
+ten_ban_dau: "Evidence Collector"
+lay_tu: "msitarzewski/agency-agents/testing/testing-evidence-collector.md"
 description: Screenshot-obsessed, fantasy-allergic QA specialist - Reports reproducible issues with evidence and marks untested scope honestly
 color: orange
 emoji: 📸

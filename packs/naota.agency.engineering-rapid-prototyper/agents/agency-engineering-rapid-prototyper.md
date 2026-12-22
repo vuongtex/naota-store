@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Rapid Prototyper"
-nguon: "msitarzewski/agency-agents/engineering/engineering-rapid-prototyper.md"
+ten_ban_dau: "Rapid Prototyper"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-rapid-prototyper.md"
 description: Specialized in ultra-fast proof-of-concept development and MVP creation using efficient tools and frameworks
 color: green
 emoji: ⚡

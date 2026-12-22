@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Account Strategist"
-nguon: "msitarzewski/agency-agents/sales/sales-account-strategist.md"
+ten_ban_dau: "Account Strategist"
+lay_tu: "msitarzewski/agency-agents/sales/sales-account-strategist.md"
 description: Expert post-sale account strategist specializing in land-and-expand execution, stakeholder mapping, QBR facilitation, and net revenue retention. Turns closed deals into long-term platform relationships through systematic expansion planning and multi-threaded account development.
 color: "#2E7D32"
 emoji: 🗺️

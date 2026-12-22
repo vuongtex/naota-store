@@ -1,176 +1,318 @@
-"""Nối gói GitHub với MCP chính chủ (`chinh-chu/github.json`, `tools/chinh_chu.py`).
+"""GitHub pack <-> GitHub's own MCP release watch (`chinh-chu/github.json`, `tools/chinh_chu.py`).
 
-    NAOTA_OS_DIR=../naota python tests/naota.github/test_chinh_chu_github.py   (KHÔNG mạng)
+    NAOTA_OS_DIR=../naota python tests/naota.github/test_chinh_chu_github.py   (no network)
 
-Canh bốn thứ:
-  1. Bộ tool ĐÃ SOÁT trong kho luôn được `tool_meta` của khuôn phân loại sạch: sửa khuôn mà làm
-     một tool đã soát lọt nhóm thì đỏ ngay ở Pull Request, không đợi lần soi hằng ngày.
-  2. Nhãn của bên chính chủ thắng luật tên: `hide_issue_comment` (tên không có từ ghi nào) mà GitHub
-     ghi là không chỉ đọc thì đỏ khi Naota xếp nó vào nhóm đọc. Đây là vụ thật lúc viết.
-  3. Gộp các biến thể snapshot của cùng một tool theo nhãn NẶNG NHẤT, không để bản không gắn nhãn
-     (`list_branches_output.snap`) đè lên bản có nhãn.
-  4. Bản mới thêm, bớt tool hay đổi nhãn thì phát hiện đúng từng cái.
+What this guards:
+  - the REVIEWED tool set stays cleanly classified by the template, so a template edit that lets
+    a reviewed tool slip into the wrong group fails on the pull request, not a day later;
+  - the vendor's own label beats the name rules (`hide_issue_comment`, the real case);
+  - snapshot variants of one tool merge to the HEAVIEST label;
+  - added / removed / relabelled tools and commands are each reported;
+  - the on-disk layout (tools grouped by label) round-trips, and the daily run goes red or green
+    as it should, with the network replaced by fakes.
 """
-import importlib.util
-import io
-import json
-import os
-import sys
-import tarfile
-import tempfile
 from pathlib import Path
+import importlib.util, io, json, os, shutil, sys, tarfile, tempfile, unittest  # noqa: E401
 
-try:
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")  # Vietnamese messages on a Windows console
 
-STORE = Path(__file__).resolve().parents[2]
-ROOT = Path(os.environ.get("NAOTA_OS_DIR") or (STORE.parent / "naota")).resolve()
-if not (ROOT / "server" / "mcp_catalog.py").is_file():
-    raise SystemExit(f"NAOTA checkout not found at {ROOT} (set NAOTA_OS_DIR)")
-os.environ["NAOTA_OS_DIR"] = str(ROOT)
-os.environ.setdefault("NAOTA_STATE_DIR", tempfile.mkdtemp(prefix="naota-test-chinh-chu-"))
-sys.path.insert(0, str(STORE / "tools"))
+KHO = Path(__file__).resolve().parents[2]
+NAOTA = Path(os.environ.get("NAOTA_OS_DIR") or (KHO.parent / "naota")).resolve()
+if not (NAOTA / "server" / "mcp_catalog.py").is_file():
+    raise SystemExit(f"cannot find the NAOTA checkout at {NAOTA} (set NAOTA_OS_DIR)")
+os.environ["NAOTA_OS_DIR"] = str(NAOTA)
+os.environ.setdefault("NAOTA_STATE_DIR", tempfile.mkdtemp(prefix="naota-test-github-watch-"))
+sys.path.insert(0, str(KHO / "tools"))
 
-import chinh_chu  # noqa: E402
+import chinh_chu  # noqa: E402 (after the sys.path line)
 
-spec = importlib.util.spec_from_file_location("soi_ban_moi", STORE / "tools" / "soi-ban-moi.py")
-S = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(S)
-classify = S._nap_classify()
+_spec = importlib.util.spec_from_file_location("soi_ban_moi", KHO / "tools" / "soi-ban-moi.py")
+soi = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(soi)
+classify = soi._nap_classify()
 
-fails = []
-
-
-def check(name, cond, them=""):
-    print(("ok   " if cond else "FAIL ") + name + (("  [" + str(them) + "]") if them and not cond else ""))
-    if not cond:
-        fails.append(name)
+WATCH = KHO / "chinh-chu" / "github.json"
+PACK = KHO / "packs" / "naota.github"
+SNAP_DIR = "pkg/github/__toolsnaps__"
 
 
-TEP = STORE / "chinh-chu" / "github.json"
-d = chinh_chu.doc(TEP)
-con = json.loads((STORE / d["connector"]).read_text(encoding="utf-8"))
-
-# 1. Bộ đã soát được khuôn phân loại sạch.
-check("chinh-chu/github.json đúng cấu trúc", chinh_chu.loi_cau_truc(d) == [], chinh_chu.loi_cau_truc(d))
-ten = sorted(set(d["tools"]) | set(d.get("tool_chi_o_ban_tu_xa") or []))
-do, doan = S.soi_ten(classify, con, "github", ten, d["tools"])
-check("mọi tool đã soát qua luật phân loại", do == [], do)
-check("không tool đã soát nào còn phải đoán là đọc", doan == [], doan)
-for t, nhan in d["tools"].items():
-    if nhan in ("write", "destructive"):
-        check(f"{t}: GitHub ghi là {nhan} thì Naota không xếp vào nhóm đọc", classify(con, t, {}) != "read")
-
-# 2. Nhãn chính chủ thắng luật tên.
-trong = {"id": "x", "tool_meta": {}}
-do, _ = S.soi_ten(classify, trong, "x", ["hide_issue_comment"], {"hide_issue_comment": "write"})
-check("tool ghi tên lạ mà Naota xếp đọc thì đỏ", len(do) == 1 and "KHÔNG chỉ đọc" in do[0], do)
-do, _ = S.soi_ten(classify, trong, "x", ["hide_issue_comment"], {})
-check("không có nhãn thì chỉ còn luật tên (không đỏ oan)", do == [], do)
-co_meta = {"id": "x", "tool_meta": {"write": ["label_write"]}}
-do, _ = S.soi_ten(classify, co_meta, "x", ["label_write"], {"label_write": "destructive"})
-check("tool phá huỷ mà Naota xếp ghi thì đỏ", len(do) == 1 and "PHÁ HUỶ" in do[0], do)
-co_meta["ghi_da_can_nhac"] = ["label_write"]
-do, _ = S.soi_ten(classify, co_meta, "x", ["label_write"], {"label_write": "destructive"})
-check("`ghi_da_can_nhac` gỡ được chặn phá huỷ", do == [], do)
-do, _ = S.soi_ten(classify, co_meta, "x", ["remove_reaction"], {})
-check("luật tên cũ vẫn chạy khi không có nhãn", len(do) == 1, do)
-
-check("nhãn: readOnlyHint true là đọc", chinh_chu.nhan_tu_chu_thich({"readOnlyHint": True}) == "read")
-check("nhãn: destructiveHint vắng là ghi, không theo mặc định của spec",
-      chinh_chu.nhan_tu_chu_thich({"readOnlyHint": False}) == "write")
-check("nhãn: destructiveHint true là phá huỷ",
-      chinh_chu.nhan_tu_chu_thich({"readOnlyHint": False, "destructiveHint": True}) == "destructive")
-check("nhãn: không gắn gì là ?", chinh_chu.nhan_tu_chu_thich(None) == "?")
+def _watch():
+    return chinh_chu.doc(WATCH)
 
 
-# 3. Đọc tarball và gộp biến thể (thay urlopen bằng tarball dựng trong bộ nhớ).
-def _tarball(tep):
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
-        for ten_tep, j in tep.items():
-            b = json.dumps(j).encode()
-            ti = tarfile.TarInfo(f"github-github-mcp-server-abc1234/{ten_tep}")
-            ti.size = len(b)
-            tar.addfile(ti, io.BytesIO(b))
-    return buf.getvalue()
+def _connector():
+    return json.loads((KHO / _watch()["connector"]).read_text(encoding="utf-8"))
 
 
-class _Tra:
-    def __init__(self, b):
-        self.b = b
-
-    def read(self):
-        return self.b
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
+def _fake_tarball(files):
+    """gzip tarball shaped like GitHub's source download: one `<repo>-<sha>/` top folder."""
+    raw = io.BytesIO()
+    with tarfile.open(fileobj=raw, mode="w:gz") as tar:
+        for rel, body in files.items():
+            data = json.dumps(body).encode()
+            info = tarfile.TarInfo("github-github-mcp-server-0f1e2d3/" + rel)
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    return raw.getvalue()
 
 
-SNAP = "pkg/github/__toolsnaps__/"
-goc_urlopen = chinh_chu.urllib.request.urlopen
-chinh_chu.urllib.request.urlopen = lambda req, timeout=None: _Tra(_tarball({
-    SNAP + "list_branches.snap": {"name": "list_branches", "annotations": {"readOnlyHint": True}},
-    SNAP + "list_branches_output.snap": {"name": "list_branches"},
-    SNAP + "x_ff_flag.snap": {"name": "x", "annotations": {"readOnlyHint": False, "destructiveHint": True}},
-    SNAP + "x.snap": {"name": "x", "annotations": {"readOnlyHint": False},
-                      "inputSchema": {"properties": {"method": {"enum": ["create", "delete"]}}}},
-    SNAP + "x_output.snap": {"name": "x",
-                             "inputSchema": {"properties": {"method": {"enum": ["create", "archive"]}}}},
-    "README.md": {"name": "khong_phai_tool"},
-}))
-try:
-    bo, lenh = chinh_chu.bo_tool("github/github-mcp-server", "v9.9.9", "pkg/github/__toolsnaps__",
-                                 {"x": "method"})
-finally:
-    chinh_chu.urllib.request.urlopen = goc_urlopen
-check("bản không gắn nhãn không đè bản có nhãn", bo.get("list_branches") == "read", bo)
-check("gộp biến thể lấy nhãn nặng nhất", bo.get("x") == "destructive", bo)
-check("chỉ đọc tệp trong thư mục snapshot", "khong_phai_tool" not in bo, bo)
-check("đọc danh sách lệnh, gộp mọi biến thể", lenh == {"x": ["archive", "create", "delete"]}, lenh)
-check("tool không theo dõi lệnh thì không ghi lệnh", "list_branches" not in lenh, lenh)
+class PackContract(unittest.TestCase):
+    """Fields other code relies on must not drift."""
 
-# Lệnh của tool gộp.
-# Bốn tool gộp: v2.1.0 (04/11/2026) thêm issue_artifact_write (create/update/delete).
-check("khuôn GitHub theo dõi lệnh của đúng bốn tool gộp",
-      chinh_chu.lenh_can_theo_doi(con) == {"label_write": "method", "projects_write": "method",
-                                           "discussion_comment_write": "method",
-                                           "issue_artifact_write": "method"},
-      chinh_chu.lenh_can_theo_doi(con))
-check("bộ đã soát có lệnh của bốn tool gộp", set(d.get("lenh") or {}) == set(chinh_chu.lenh_can_theo_doi(con)),
-      d.get("lenh"))
-for t, ds in (d.get("lenh") or {}).items():
-    luat = con["call_rules"][t]
-    khai = {x for k in ("read_values", "write_values", "danger_values") for x in luat.get(k) or []}
-    check(f"{t}: mọi lệnh đã soát đều được khai trong call_rules", set(ds) <= khai, set(ds) - khai)
-    check(f"{t}: lệnh có chữ delete là danger",
-          all(classify(con, t, {"method": v}) == "danger" for v in ds if "delete" in v))
-check("lệnh thêm và bớt được nêu đúng",
-      chinh_chu.khac_biet_lenh({"x": ["create", "delete"]}, {"x": ["create", "archive"]})
-      == ["x thêm lệnh archive", "x bớt lệnh delete"])
-check("lệnh không đổi thì không có khác biệt", chinh_chu.khac_biet_lenh(d.get("lenh") or {}, d.get("lenh") or {}) == [])
+    def test_manifest(self):
+        text = (PACK / "naota-pack.yaml").read_text(encoding="utf-8")
+        for line in ("id: naota.github", "format: naota-pack", "connectors: [connectors/github.json]"):
+            self.assertIn(line, text)
 
-# 4. Khác biệt giữa bản đã soát và bản mới.
-them, bot, doi = chinh_chu.khac_biet({"a": "read", "b": "write", "c": "read"},
-                                     {"a": "read", "b": "destructive", "d": "write"})
-check("phát hiện tool thêm", them == ["d"], them)
-check("phát hiện tool bớt", bot == ["c"], bot)
-check("phát hiện tool đổi nhãn", doi == ["b"], doi)
-check("bản vá không đổi tool thì không có khác biệt",
-      chinh_chu.khac_biet(d["tools"], dict(d["tools"])) == ([], [], []))
+    def test_connector_behaviour_fields(self):
+        con = _connector()
+        self.assertEqual(con["id"], "github")
+        self.assertEqual(con["transport"], "http")
+        self.assertEqual(con["url"], "https://api.githubcopilot.com/mcp/x/all")
+        self.assertEqual(con["default_perm"], "readonly")
+        self.assertEqual(con["validate"], {"tool": "get_me", "args": {}, "label_paths": ["login"]})
+        field = con["auth"]["fields"][0]
+        self.assertEqual((con["auth"]["type"], field["key"], field["header"]),
+                         ("apikey", "pat", "Authorization: Bearer {pat}"))
+        self.assertTrue((PACK / con["icon"]).is_file())
+        self.assertNotIn(chr(0x2014), json.dumps(con, ensure_ascii=False))
 
-sai = dict(d, repo="https://github.com/github/github-mcp-server")
-check("repo phải ở dạng chủ/tên", any("repo" in l for l in chinh_chu.loi_cau_truc(sai)))
-sai = dict(d, connector="packs/naota.github/connectors/khong-co.json")
-check("connector phải trỏ tới tệp có thật", any("không có" in l for l in chinh_chu.loi_cau_truc(sai)))
+    def test_watch_file_points_at_this_connector(self):
+        d = _watch()
+        self.assertEqual(d["connector"], "packs/naota.github/connectors/github.json")
+        self.assertEqual(d["repo"], "github/github-mcp-server")
+        self.assertEqual(d["snapshots"], SNAP_DIR)
 
-print()
-if fails:
-    print(f"ĐỎ {len(fails)} lỗi")
-    sys.exit(1)
-print("XANH")
+
+class ReviewedSet(unittest.TestCase):
+    def test_structure_is_valid(self):
+        self.assertEqual(chinh_chu.loi_cau_truc(_watch()), [])
+
+    def test_every_reviewed_tool_is_classified_cleanly(self):
+        d, con = _watch(), _connector()
+        names = sorted(set(d["tools"]) | set(d.get("tool_chi_o_ban_tu_xa") or []))
+        red, guessed = soi.soi_ten(classify, con, "github", names, d["tools"])
+        self.assertEqual(red, [])
+        self.assertEqual(guessed, [], "a reviewed tool is only read because of a name guess")
+
+    def test_vendor_write_labels_never_land_in_read(self):
+        d, con = _watch(), _connector()
+        leaked = [t for t, lab in d["tools"].items()
+                  if lab in ("write", "destructive") and classify(con, t, {}) == "read"]
+        self.assertEqual(leaked, [])
+
+    def test_per_command_tools_match_call_rules(self):
+        d, con = _watch(), _connector()
+        tracked = chinh_chu.lenh_can_theo_doi(con)
+        # v2.1.0 (2026-11-04) brought the fourth one, issue_artifact_write.
+        self.assertEqual(tracked, dict.fromkeys(
+            ["discussion_comment_write", "issue_artifact_write", "label_write", "projects_write"],
+            "method"))
+        self.assertEqual(set(d.get("lenh") or {}), set(tracked))
+        for tool, commands in d["lenh"].items():
+            rule = con["call_rules"][tool]
+            declared = set()
+            for key in ("read_values", "write_values", "danger_values"):
+                declared.update(rule.get(key) or [])
+            self.assertEqual(set(commands) - declared, set(), tool)
+            for c in commands:
+                if "delete" in c:
+                    self.assertEqual(classify(con, tool, {"method": c}), "danger", (tool, c))
+
+
+class VendorLabels(unittest.TestCase):
+    EMPTY = {"id": "x", "tool_meta": {}}
+
+    def test_annotation_to_label(self):
+        cases = [
+            (None, "?"),
+            ({}, "?"),
+            ({"destructiveHint": True}, "?"),
+            ({"readOnlyHint": True}, "read"),
+            ({"readOnlyHint": False}, "write"),  # a missing destructiveHint is NOT read as destructive
+            ({"readOnlyHint": False, "destructiveHint": False}, "write"),
+            ({"readOnlyHint": False, "destructiveHint": True}, "destructive"),
+        ]
+        for ann, want in cases:
+            self.assertEqual(chinh_chu.nhan_tu_chu_thich(ann), want, ann)
+
+    def test_vendor_write_label_beats_harmless_name(self):
+        red, _ = soi.soi_ten(classify, self.EMPTY, "x", ["hide_issue_comment"],
+                             {"hide_issue_comment": "write"})
+        self.assertEqual(len(red), 1)
+        self.assertIn("KHÔNG chỉ đọc", red[0])
+
+    def test_no_label_leaves_only_name_rules(self):
+        red, _ = soi.soi_ten(classify, self.EMPTY, "x", ["hide_issue_comment"], {})
+        self.assertEqual(red, [])
+
+    def test_destructive_label_on_write_tool_is_red_unless_reviewed(self):
+        con = {"id": "x", "tool_meta": {"write": ["label_write"]}}
+        red, _ = soi.soi_ten(classify, con, "x", ["label_write"], {"label_write": "destructive"})
+        self.assertEqual(len(red), 1)
+        self.assertIn("PHÁ HUỶ", red[0])
+        con["ghi_da_can_nhac"] = ["label_write"]
+        red, _ = soi.soi_ten(classify, con, "x", ["label_write"], {"label_write": "destructive"})
+        self.assertEqual(red, [])
+
+    def test_name_rule_still_fires_without_labels(self):
+        con = {"id": "x", "tool_meta": {"write": ["label_write"]}, "ghi_da_can_nhac": ["label_write"]}
+        red, _ = soi.soi_ten(classify, con, "x", ["remove_reaction"], {})
+        self.assertEqual(len(red), 1)
+
+
+class ReleaseReader(unittest.TestCase):
+    def setUp(self):
+        self._real = chinh_chu._tai_ve
+        self.urls = []
+
+    def tearDown(self):
+        chinh_chu._tai_ve = self._real
+
+    def _serve(self, files):
+        def fake(url, timeout):
+            self.urls.append(url)
+            return _fake_tarball(files)
+        chinh_chu._tai_ve = fake
+
+    def test_variants_merge_to_heaviest_and_commands_union(self):
+        s = SNAP_DIR + "/"
+        self._serve({
+            s + "list_branches.snap": {"name": "list_branches", "annotations": {"readOnlyHint": True}},
+            s + "list_branches_output.snap": {"name": "list_branches"},
+            s + "x.snap": {"name": "x", "annotations": {"readOnlyHint": False},
+                           "inputSchema": {"properties": {"method": {"enum": ["delete", "create"]}}}},
+            s + "x_output.snap": {"name": "x", "inputSchema": {
+                "properties": {"method": {"enum": ["archive", "create"]}}}},
+            s + "x_ff_flag.snap": {"name": "x", "annotations": {"readOnlyHint": False,
+                                                                "destructiveHint": True}},
+            s + "nameless.snap": {"annotations": {"readOnlyHint": True}},
+            "docs/README.snap": {"name": "outside_folder"},
+            "README.md": {"name": "not_a_snapshot"},
+        })
+        tools, commands = chinh_chu.bo_tool("github/github-mcp-server", "v9.9.9", SNAP_DIR,
+                                            {"x": "method"})
+        self.assertEqual(tools, {"list_branches": "read", "x": "destructive"})
+        self.assertEqual(commands, {"x": ["archive", "create", "delete"]})
+        self.assertEqual(self.urls, ["https://codeload.github.com/github/github-mcp-server"
+                                     "/tar.gz/refs/tags/v9.9.9"])
+
+    def test_empty_snapshot_folder_raises(self):
+        self._serve({"README.md": {"name": "x"}})
+        with self.assertRaises(RuntimeError):
+            chinh_chu.bo_tool("github/github-mcp-server", "v1", SNAP_DIR)
+
+    def test_latest_tag_from_redirect(self):
+        real = chinh_chu._dia_chi_cuoi
+        try:
+            chinh_chu._dia_chi_cuoi = lambda url, timeout: (
+                "https://github.com/github/github-mcp-server/releases/tag/v2.1.0")
+            self.assertEqual(chinh_chu.ban_moi_nhat("github/github-mcp-server"), "v2.1.0")
+            chinh_chu._dia_chi_cuoi = lambda url, timeout: "https://github.com/o/r/releases"
+            with self.assertRaises(RuntimeError):
+                chinh_chu.ban_moi_nhat("o/r")
+        finally:
+            chinh_chu._dia_chi_cuoi = real
+
+
+class Differences(unittest.TestCase):
+    def test_tool_set_difference(self):
+        added, removed, relabelled = chinh_chu.khac_biet(
+            {"a": "read", "b": "write", "c": "read"}, {"a": "read", "b": "destructive", "d": "write"})
+        self.assertEqual((added, removed, relabelled), (["d"], ["c"], ["b"]))
+        tools = _watch()["tools"]
+        self.assertEqual(chinh_chu.khac_biet(tools, dict(tools)), ([], [], []))
+
+    def test_command_difference(self):
+        lines = chinh_chu.khac_biet_lenh({"x": ["create", "delete"]}, {"x": ["archive", "create"]})
+        self.assertEqual(len(lines), 2)
+        self.assertIn("archive", lines[0])
+        self.assertIn("delete", lines[1])
+        reviewed = _watch().get("lenh") or {}
+        self.assertEqual(chinh_chu.khac_biet_lenh(reviewed, reviewed), [])
+
+
+class WatchFileFormat(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="naota-watch-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_round_trip_keeps_everything(self):
+        d = _watch()
+        out = self.tmp / "github.json"
+        chinh_chu.ghi(out, d)
+        self.assertEqual(chinh_chu.doc(out), d)
+        on_disk = json.loads(out.read_text(encoding="utf-8"))
+        self.assertTrue(all(isinstance(v, list) for v in on_disk["tools"].values()))
+        self.assertLessEqual(set(on_disk["tools"]), set(chinh_chu.NHAN))
+
+    def test_flat_layout_is_still_read(self):
+        flat = dict(json.loads(WATCH.read_text(encoding="utf-8")), tools={"a": "read", "b": "write"})
+        p = self.tmp / "flat.json"
+        p.write_text(json.dumps(flat), encoding="utf-8")
+        self.assertEqual(chinh_chu.doc(p)["tools"], {"a": "read", "b": "write"})
+
+    def test_bad_files_are_named(self):
+        d = _watch()
+        self.assertTrue(any("repo" in x for x in chinh_chu.loi_cau_truc(
+            dict(d, repo="https://github.com/github/github-mcp-server"))))
+        self.assertTrue(any("không tồn tại" in x for x in chinh_chu.loi_cau_truc(
+            dict(d, connector="packs/naota.github/connectors/khong-co.json"))))
+        self.assertTrue(any("`tools`" in x for x in chinh_chu.loi_cau_truc(
+            dict(d, tools={"a": "maybe"}))))
+        self.assertTrue(any("`da_soat`" in x for x in chinh_chu.loi_cau_truc(dict(d, da_soat=""))))
+        p = self.tmp / "twice.json"
+        p.write_text(json.dumps(dict(json.loads(WATCH.read_text(encoding="utf-8")),
+                                     tools={"read": ["a"], "write": ["a"]})), encoding="utf-8")
+        self.assertNotEqual(chinh_chu.loi_cau_truc(chinh_chu.doc(p)), [])
+
+
+class DailyRun(unittest.TestCase):
+    """`soi_chinh_chu` with the network replaced by the reviewed set itself."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="naota-watch-run-"))
+        self.copy = self.tmp / "github.json"
+        shutil.copyfile(WATCH, self.copy)
+        self._saved = (chinh_chu.cac_tep, chinh_chu.ban_moi_nhat, chinh_chu.bo_tool)
+        chinh_chu.cac_tep = lambda: [self.copy]
+        d = _watch()
+        self.release = (dict(d["tools"]), {k: list(v) for k, v in (d.get("lenh") or {}).items()})
+        chinh_chu.ban_moi_nhat = lambda repo: "v9.0.0"
+        chinh_chu.bo_tool = lambda repo, tag, snaps, lenh_can=None: self.release
+
+    def tearDown(self):
+        chinh_chu.cac_tep, chinh_chu.ban_moi_nhat, chinh_chu.bo_tool = self._saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_same_tools_on_a_new_tag_is_green(self):
+        red, warnings, count = soi.soi_chinh_chu(classify)
+        self.assertEqual((red, count), ([], 1))
+        self.assertEqual([w for w in warnings if "chưa đọc được" in w], [], warnings)
+
+    def test_new_tool_is_red_then_stored_after_review(self):
+        self.release[0]["get_new_thing"] = "read"
+        red, warnings, _ = soi.soi_chinh_chu(classify)
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(red), 1)
+        self.assertIn("get_new_thing", red[0])
+        red, _, _ = soi.soi_chinh_chu(classify, ghi_da_soat=True)
+        self.assertEqual(red, [])
+        stored = chinh_chu.doc(self.copy)
+        self.assertEqual(stored["da_soat"], "v9.0.0")
+        self.assertEqual(stored["tools"].get("get_new_thing"), "read")
+        # The real watch file is untouched.
+        self.assertNotIn("get_new_thing", _watch()["tools"])
+
+    def test_misclassified_tool_blocks_storing(self):
+        self.release[0]["peek_thing"] = "write"
+        red, _, _ = soi.soi_chinh_chu(classify, ghi_da_soat=True)
+        self.assertTrue(any("peek_thing" in x and "KHÔNG chỉ đọc" in x for x in red), red)
+        self.assertNotIn("peek_thing", chinh_chu.doc(self.copy)["tools"])
+
+
+if __name__ == "__main__":
+    sys.exit(0 if unittest.main(exit=False, verbosity=1).result.wasSuccessful() else 1)

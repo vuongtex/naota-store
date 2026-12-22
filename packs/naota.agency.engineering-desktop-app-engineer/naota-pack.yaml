@@ -9,7 +9,7 @@ author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agen
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-desktop-app-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-desktop-app-engineer]

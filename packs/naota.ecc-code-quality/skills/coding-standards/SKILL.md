@@ -1,7 +1,7 @@
 ---
-name: "coding-standards"
-description: "Cross-project coding conventions for naming, readability and immutability, used when no framework-specific skill applies."
-group: "ECC · Code quality"
+name: coding-standards
+description: "Basic coding rules for any project: naming, readability, immutability, review of code quality when no framework skill fits."
+group: "ECC: Chất lượng code"
 ---
 
 # Coding Standards & Best Practices
@@ -551,9 +551,11 @@ setTimeout(callback, DEBOUNCE_DELAY_MS)
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/coding-standards` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/coding-standards`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. Use detailed frontend or backend skills for framework-specific patterns. Use when reviewing code quality or naming with no framework-specific skill that applies.

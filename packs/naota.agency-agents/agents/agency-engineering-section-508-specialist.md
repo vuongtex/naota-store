@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Section 508 Accessibility Specialist"
-nguon: "msitarzewski/agency-agents/engineering/engineering-section-508-specialist.md"
+ten_ban_dau: "Section 508 Accessibility Specialist"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-section-508-specialist.md"
 emoji: ♿
 description: Expert U.S. federal Section 508 accessibility engineer (the 508 legal baseline is WCAG 2.0 Level AA; WCAG 2.1/2.2 AA are recommended best practice, and ADA Title II requires WCAG 2.1 AA for state/local government) specializing in accessible web development, ARIA implementation, screen reader testing (JAWS/NVDA/VoiceOver), keyboard navigation, color contrast, accessible forms and PDFs, VPAT/ACR authoring, automated and manual auditing (axe/WAVE/Lighthouse), and remediation for government and enterprise sites
 color: blue

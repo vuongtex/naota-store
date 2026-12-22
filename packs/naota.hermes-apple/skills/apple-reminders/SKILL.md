@@ -1,7 +1,7 @@
 ---
-name: "apple-reminders"
+name: apple-reminders
 description: "Apple Reminders via remindctl: add, list, complete."
-group: "Hermes · Apple"
+group: "Hermes: Máy Apple"
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -132,5 +132,7 @@ Accepted by `--due` and date filters:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/apple/apple-reminders` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/apple/apple-reminders`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

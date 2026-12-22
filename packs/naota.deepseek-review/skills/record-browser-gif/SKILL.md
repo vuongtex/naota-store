@@ -1,7 +1,7 @@
 ---
-name: "record-browser-gif"
-description: "Record a browser session as a compact GIF for docs and bug reports."
-group: "DeepSeek"
+name: record-browser-gif
+description: "Record a browser or web UI demo as a small GIF from captured frames, then attach it to a pull request."
+group: "DeepSeek: Soát code"
 ---
 
 # Record Browser GIF
@@ -135,9 +135,11 @@ Never delete or rewrite an assets branch, and never force-push it: merged pull r
 
 ---
 
-*Nguồn: [DeepSeek](https://github.com/deepseek-ai/deepseek-harness) - `deepseek-harness/.agents/skills/record-browser-gif` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/record-browser-gif`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Record browser or Web UI interaction demos as optimized GIFs using the available built-in browser, state-based frame capture, and deterministic encoding, then attach the GIF to a pull request with `gh --attach`, falling back to a dedicated assets branch where attach cannot apply. Use when asked to make, record, or generate a GIF that demonstrates a browser workflow, and for every pull request that changes product-user-visible GUI behavior, which MUST include a GIF recorded from the pull request's real server and model flow.

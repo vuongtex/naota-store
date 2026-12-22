@@ -1,480 +1,787 @@
-"""Test `tools/theo-goc.py` trên một repo git dựng tại chỗ, không chạm mạng hay kho thật.
+"""Tests for tools/theo-goc.py against throwaway git repos on disk (no network, no real store).
 
     python tests/theo-goc/test_theo_goc.py
 
-Phủ: lần đầu dựng gói 1.0.0 kèm mục danh mục; repo gốc không đổi thì không ra bản; đổi chữ thì
-lên bản vá và không cần duyệt; đổi script thì lên bản vá và cần duyệt (lượt --khong-ma để lại nó);
-commit chỉ đụng phần ngoài
-skill thì không ra bản; liên kết mềm hay tên nhạy cảm thì từ chối và gói đứng yên; skill dạng tệp `.md`
-phẳng (`phang`) chép nguyên văn thành `<tên>/SKILL.md`. Gói agent (`den: agents`): thân giữ nguyên byte,
-phần đầu thêm khoá Naota, bảng dịch, và gói lẻ (`tach`) thêm, lên bản, rời danh mục theo repo gốc.
+Covered: first build and the index/manifest contract, no bump without a real change, text vs code
+changes and the text-only CI pass, refusal of symlinks and secret names, item filters and
+renames, a skill at the repo root, shared files, string rewrites, flat .md skills, bad configs,
+the `tat` switch, a ref pinned to a commit, the licence notice, $GITHUB_OUTPUT; agent packs
+(frontmatter, translation, split packs); the --offline re-apply (no version bump, index untouched,
+same bytes as a sync); and `chi_cap_nhat_ref` packs that only move the `fetch.ref` of their manifest.
 """
-import importlib.util
-import json
-import os
-import shutil
-import subprocess
-import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import tempfile
+import shutil
+import subprocess
 
-GOC = Path(__file__).resolve().parents[2]
+STORE = Path(__file__).resolve().parents[2]
+DASH = chr(0x2014)
+
+# Windows boxes: keep LF and real symlinks in the throwaway repos, as on the Linux CI runner.
+if "GIT_CONFIG_COUNT" not in os.environ:
+    os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="core.autocrlf", GIT_CONFIG_VALUE_0="false",
+                      GIT_CONFIG_KEY_1="core.symlinks", GIT_CONFIG_VALUE_1="true")
 
 
-def _nap():
-    spec = importlib.util.spec_from_file_location("theo_goc", GOC / "tools" / "theo-goc.py")
+def load_tool():
+    spec = importlib.util.spec_from_file_location("theo_goc_tool", STORE / "tools" / "theo-goc.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def git(cwd, *args):
-    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
-               GIT_COMMITTER_EMAIL="t@t")
-    subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True)
+def run_git(where, *args):
+    who = {"GIT_AUTHOR_NAME": "test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+           "GIT_COMMITTER_NAME": "test", "GIT_COMMITTER_EMAIL": "test@example.invalid"}
+    subprocess.run(["git", *args], cwd=where, env=dict(os.environ, **who), check=True, capture_output=True)
 
 
-class TheoGoc(unittest.TestCase):
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="tg-test-"))
-        self.up = self.tmp / "up" / "tac-gia" / "kho-skill.git"
-        (self.up / "skills" / "viet-thu").mkdir(parents=True)
-        (self.up / "skills" / "viet-thu" / "SKILL.md").write_text(
-            "---\nname: viet-thu\ndescription: Viết thư\n---\nThân skill.\n", encoding="utf-8")
-        (self.up / "skills" / "viet-thu" / "chay.sh").write_text("echo 1\n", encoding="utf-8")
-        (self.up / "README.md").write_text("repo\n", encoding="utf-8")
-        (self.up / "LICENSE").write_text("MIT\n", encoding="utf-8")
-        git(self.up, "init", "-q", "-b", "main")
-        self.commit("đầu")
-
-        self.kho = self.tmp / "kho"
-        for d in ("theo-goc", "packs", "dist"):
-            (self.kho / d).mkdir(parents=True)
-        (self.kho / "index.json").write_text(json.dumps(
-            {"format": "naota-pack-index", "format_version": 1, "updated": "", "packs": []}), encoding="utf-8")
-        (self.kho / "theo-goc" / "naota.thu.json").write_text(json.dumps({
-            "repo": "tac-gia/kho-skill", "ref": "main",
-            "chep": [{"tu": "skills", "den": "skills"}],
-            "goi": {"name": {"vi": "Thư", "en": "Letters"}, "description": {"vi": "a", "en": "a"},
-                    "author": "Tác giả", "category": "van-phong",
-                    "category_label": {"vi": "Văn phòng", "en": "Office"}, "license": "MIT"}}),
-            encoding="utf-8")
-
-        self.tg = _nap()
-        self.tg.CAU_HINH = self.kho / "theo-goc"
-        self.tg.GOI = self.kho / "packs"
-        self.tg.INDEX = self.kho / "index.json"
-        self.tg.DIST = self.kho / "dist"
-        self.tg.GIT_GOC = (self.tmp / "up").as_uri() + "/"
-
-    def tearDown(self):
-        shutil.rmtree(self.tmp, ignore_errors=True)
-
-    def commit(self, msg):
-        git(self.up, "add", "-A")
-        git(self.up, "commit", "-q", "-m", msg)
-
-    def muc(self):
-        d = json.loads((self.kho / "index.json").read_text(encoding="utf-8"))
-        return next(x for x in d["packs"] if x["id"] == "naota.thu")
-
-    def dong_bo(self):
-        return self.tg.dong_bo("naota.thu", hom_nay="2026-10-28")
-
-    def test_lan_dau_dung_goi(self):
-        kq = self.dong_bo()
-        self.assertTrue(kq["doi"])
-        m = self.muc()
-        self.assertEqual(m["version"], "1.0.0")
-        self.assertEqual(m["upstream"]["repo"], "tac-gia/kho-skill")
-        self.assertEqual(len(m["upstream"]["commit"]), 40)
-        self.assertEqual(m["provides"]["skills"], ["viet-thu"])
-        goi = self.kho / "packs" / "naota.thu"
-        self.assertEqual((goi / "skills" / "viet-thu" / "SKILL.md").read_bytes(),
-                         (self.up / "skills" / "viet-thu" / "SKILL.md").read_bytes(), "phải chép nguyên văn")
-        self.assertTrue((goi / "docs" / "LICENSE-goc.txt").is_file())
-        with zipfile.ZipFile(self.kho / m["download"]["url"]) as z:
-            self.assertIn("skills/viet-thu/SKILL.md", z.namelist())
-            self.assertIn("naota-pack.yaml", z.namelist())
-
-    def test_khong_doi_thi_khong_ra_ban(self):
-        self.dong_bo()
-        self.assertFalse(self.dong_bo()["doi"])
-        (self.up / "README.md").write_text("repo khác\n", encoding="utf-8")
-        self.commit("chỉ đổi README")
-        self.assertFalse(self.dong_bo()["doi"], "commit ngoài phần skill không ra bản mới")
-        self.assertEqual(self.muc()["version"], "1.0.0")
-
-    def test_doi_chu_va_doi_ma(self):
-        self.dong_bo()
-        (self.up / "skills" / "viet-thu" / "SKILL.md").write_text(
-            "---\nname: viet-thu\ndescription: Viết thư\n---\nThân mới.\n", encoding="utf-8")
-        self.commit("sửa chữ")
-        kq = self.dong_bo()
-        self.assertTrue(kq["doi"])
-        self.assertFalse(kq["can_duyet"], "chỉ đổi chữ thì không cần duyệt")
-        self.assertEqual(self.muc()["version"], "1.0.1")
-        (self.up / "skills" / "viet-thu" / "chay.sh").write_text("echo 2\n", encoding="utf-8")
-        self.commit("sửa script")
-        kq = self.dong_bo()
-        self.assertTrue(kq["can_duyet"], "đổi script thì phải chờ duyệt")
-        self.assertEqual(kq["tep_ma"], ["skills/viet-thu/chay.sh"])
-        self.assertEqual(self.muc()["version"], "1.0.2")
-
-    def test_khong_ma_de_lai_goi_can_duyet(self):
-        self.dong_bo()
-        (self.up / "skills" / "viet-thu" / "chay.sh").write_text("echo 3\n", encoding="utf-8")
-        self.commit("sửa script")
-        kq = self.tg.dong_bo("naota.thu", hom_nay="2026-10-28", bo_qua_ma=True)
-        self.assertTrue(kq["doi"] and kq["can_duyet"] and not kq["ghi"])
-        self.assertEqual(self.muc()["version"], "1.0.0", "lượt --khong-ma không ghi gói có tệp mã đổi")
-        self.assertEqual((self.kho / "packs" / "naota.thu" / "skills" / "viet-thu" / "chay.sh").read_text(), "echo 1\n")
-
-    def test_tu_choi_lien_ket_mem_va_ten_nhay_cam(self):
-        self.dong_bo()
-        for ten, tao in (("lien-ket", lambda p: os.symlink("/etc/passwd", p)),
-                         (".env", lambda p: p.write_text("KEY=1\n"))):
-            p = self.up / "skills" / "viet-thu" / ten
-            tao(p)
-            self.commit("thêm " + ten)
-            with self.assertRaises(self.tg.LoiDongBo):
-                self.dong_bo()
-            self.assertEqual(self.muc()["version"], "1.0.0", "lỗi thì gói đứng yên ở bản cũ")
-            p.unlink()
-            self.commit("bỏ " + ten)
-
-    def cau_hinh(self, chep):
-        p = self.kho / "theo-goc" / "naota.thu.json"
-        c = json.loads(p.read_text(encoding="utf-8"))
-        c["chep"] = chep
-        p.write_text(json.dumps(c), encoding="utf-8")
-
-    def test_chi_bo_doi_ten(self):
-        for ten in ("noi-bo", "ban-quyen"):
-            (self.up / "skills" / ten).mkdir()
-            (self.up / "skills" / ten / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
-        self.commit("thêm skill nội bộ")
-        self.cau_hinh([{"tu": "skills", "den": "skills", "bo": ["noi-bo", "ban-quyen"],
-                        "doi_ten": {"viet-thu": "tg-viet-thu"}}])
-        self.dong_bo()
-        goi = self.kho / "packs" / "naota.thu" / "skills"
-        self.assertEqual(sorted(p.name for p in goi.iterdir()), ["tg-viet-thu"])
-        self.assertEqual((goi / "tg-viet-thu" / "SKILL.md").read_bytes(),
-                         (self.up / "skills" / "viet-thu" / "SKILL.md").read_bytes(), "đổi tên thư mục, nội dung giữ nguyên")
-        self.assertEqual(self.muc()["provides"]["skills"], ["tg-viet-thu"])
-        self.cau_hinh([{"tu": "skills", "den": "skills", "chi": ["ban-quyen"]}])
-        self.dong_bo()
-        self.assertEqual(sorted(p.name for p in goi.iterdir()), ["ban-quyen"])
-        self.cau_hinh([{"tu": "skills", "den": "skills", "chi": ["khong-co"]}])
-        with self.assertRaises(self.tg.LoiDongBo):
-            self.dong_bo()
-
-    def test_skill_o_goc_repo(self):
-        (self.up / "SKILL.md").write_text("---\nname: goc\n---\nThân.\n", encoding="utf-8")
-        (self.up / "helpers").mkdir()
-        (self.up / "helpers" / "a.py").write_text("print(1)\n", encoding="utf-8")
-        (self.up / "tests").mkdir()
-        (self.up / "tests" / "t.py").write_text("x\n", encoding="utf-8")
-        (self.up / ".github").mkdir()
-        (self.up / ".github" / "ci.yml").write_text("x\n", encoding="utf-8")
-        self.commit("skill ở gốc")
-        self.cau_hinh([{"tu": ".", "den": "skills", "ten": "goc", "bo_tep": ["tests", "skills"]}])
-        self.dong_bo()
-        goi = self.kho / "packs" / "naota.thu" / "skills" / "goc"
-        co = sorted(p.relative_to(goi).as_posix() for p in goi.rglob("*") if p.is_file())
-        self.assertEqual(co, ["LICENSE", "README.md", "SKILL.md", "helpers/a.py"])
-        self.assertEqual(self.muc()["tier"], "code", "có tệp .py thì gói là bậc code")
-
-    def kem_cau_hinh(self, kem):
-        self.cau_hinh([{"tu": "skills", "den": "skills", "kem": kem}])
-
-    def test_kem_tep_dung_chung(self):
-        (self.up / "scripts" / "sub").mkdir(parents=True)
-        (self.up / "scripts" / "chay").write_text("#!/bin/sh\n", encoding="utf-8")
-        (self.up / "scripts" / "sub" / "a.py").write_text("print(1)\n", encoding="utf-8")
-        (self.up / ".claude-plugin").mkdir()
-        (self.up / ".claude-plugin" / "plugin.json").write_text('{"version": "2.5.0"}\n', encoding="utf-8")
-        (self.up / ".claude-plugin" / "marketplace.json").write_text("{}\n", encoding="utf-8")
-        (self.up / "requirements.txt").write_text("requests\n", encoding="utf-8")
-        self.commit("thêm script dùng chung")
-        self.kem_cau_hinh([{"tu": "scripts", "vao": "viet-thu/scripts"},
-                           {"tu": "requirements.txt", "vao": "viet-thu/requirements.txt"},
-                           {"tu": ".claude-plugin/plugin.json", "vao": "viet-thu/.claude-plugin/plugin.json"}])
-        self.dong_bo()
-        goi = self.kho / "packs" / "naota.thu" / "skills" / "viet-thu"
-        co = sorted(p.relative_to(goi).as_posix() for p in goi.rglob("*") if p.is_file())
-        self.assertEqual(co, [".claude-plugin/plugin.json", "SKILL.md", "chay.sh", "requirements.txt",
-                              "scripts/chay", "scripts/sub/a.py"])
-        self.assertEqual((goi / "scripts" / "sub" / "a.py").read_bytes(),
-                         (self.up / "scripts" / "sub" / "a.py").read_bytes(), "phải chép nguyên văn")
-        self.assertEqual(self.muc()["provides"]["skills"], ["viet-thu"], "tệp kèm không thành skill")
-        self.assertIn("`skills/viet-thu/scripts` | `scripts`",
-                      (self.kho / "packs" / "naota.thu" / "docs" / "NGUON.md").read_text(encoding="utf-8"))
-        (self.up / "scripts" / "sub" / "a.py").write_text("print(2)\n", encoding="utf-8")
-        self.commit("sửa script dùng chung")
-        kq = self.dong_bo()
-        self.assertTrue(kq["can_duyet"], "script kèm đổi thì cũng phải chờ duyệt")
-        self.assertEqual(kq["tep_ma"], ["skills/viet-thu/scripts/sub/a.py"])
-        self.assertEqual(self.muc()["version"], "1.0.1")
-
-    def test_kem_sai_bi_tu_choi(self):
-        (self.up / "scripts").mkdir()
-        (self.up / "scripts" / "chay.sh").write_text("echo khac\n", encoding="utf-8")
-        self.commit("script trùng tên tệp trong skill")
-        for kem in ([{"tu": "scripts", "vao": "khong-co/scripts"}],
-                    [{"tu": "../ngoai", "vao": "viet-thu/x"}],
-                    [{"tu": "scripts", "vao": "viet-thu"}],
-                    [{"tu": "scripts", "vao": "/viet-thu/x"}],
-                    [{"tu": "khong-co", "vao": "viet-thu/x"}],
-                    [{"tu": "scripts/chay.sh", "vao": "viet-thu/chay.sh"}],
-                    "scripts"):
-            self.kem_cau_hinh(kem)
-            with self.assertRaises(self.tg.LoiDongBo, msg=repr(kem)):
-                self.dong_bo()
-
-    def test_thay_bien_chi_plugin_moi_co(self):
-        # Review PR #53: skill gọi "${CLAUDE_PLUGIN_ROOT}/scripts/chay", Naota không đặt biến đó nên lệnh
-        # thành /scripts/chay (exit 127). `thay` viết lại như bộ cài tay của tác giả, chỉ trong `.md`.
-        lenh = '"${CLAUDE_PLUGIN_ROOT}/scripts/chay" run x.py'
-        (self.up / "skills" / "viet-thu" / "SKILL.md").write_bytes(
-            f"---\r\nname: viet-thu\r\ndescription: Viết thư\r\n---\r\nChạy `{lenh}`.\r\n".encode())
-        (self.up / "skills" / "viet-thu" / "chay.sh").write_text(f"# {lenh}\n", encoding="utf-8")
-        (self.up / "skills" / "doc-thu" / "references").mkdir(parents=True)
-        (self.up / "skills" / "doc-thu" / "SKILL.md").write_text(
-            "---\nname: doc-thu\ndescription: Đọc\n---\nXem `${CLAUDE_PLUGIN_ROOT}/skills/viet-thu/SKILL.md`.\n",
-            encoding="utf-8")
-        (self.up / "skills" / "doc-thu" / "references" / "a.md").write_text(f"{lenh}\n", encoding="utf-8")
-        (self.up / "scripts").mkdir()
-        (self.up / "scripts" / "chay").write_text("#!/bin/sh\necho chay-duoc\n", encoding="utf-8")
-        (self.up / "scripts" / "chay").chmod(0o755)
-        (self.up / "scripts" / "ghi-chu.md").write_text(f"{lenh}\n", encoding="utf-8")
-        self.commit("skill gọi script qua CLAUDE_PLUGIN_ROOT")
-        thay = [{"tu": '"${CLAUDE_PLUGIN_ROOT}/scripts/chay"', "thanh": '"${CLAUDE_SKILL_DIR}/../viet-thu/scripts/chay"'},
-                {"tu": "${CLAUDE_PLUGIN_ROOT}/skills/", "thanh": "${CLAUDE_SKILL_DIR}/../"}]
-        self.cau_hinh([{"tu": "skills", "den": "skills", "kem": [{"tu": "scripts", "vao": "viet-thu/scripts"}],
-                        "thay": thay}])
-        kq = self.dong_bo()
-        self.assertTrue(kq["doi"])
-        goi = self.kho / "packs" / "naota.thu" / "skills"
-        skill = (goi / "viet-thu" / "SKILL.md").read_bytes()
-        self.assertIn(b'"${CLAUDE_SKILL_DIR}/../viet-thu/scripts/chay" run x.py', skill)
-        self.assertIn(b"\r\n---\r\n", skill, "chỉ thay đúng chuỗi, giữ nguyên CRLF")
-        self.assertNotIn("CLAUDE_PLUGIN_ROOT", (goi / "doc-thu" / "references" / "a.md").read_text(encoding="utf-8"))
-        self.assertNotIn("CLAUDE_PLUGIN_ROOT", (goi / "viet-thu" / "scripts" / "ghi-chu.md").read_text(encoding="utf-8"),
-                         "`.md` đi theo `kem` cũng được thay")
-        self.assertIn("${CLAUDE_SKILL_DIR}/../viet-thu/SKILL.md",
-                      (goi / "doc-thu" / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertIn(lenh, (goi / "viet-thu" / "chay.sh").read_text(encoding="utf-8"), "tệp mã không bao giờ bị thay")
-        # Lệnh đã viết lại chạy được từ thư mục skill khác, khi không có CLAUDE_PLUGIN_ROOT (đúng như Naota).
-        (goi / "viet-thu" / "scripts" / "chay").chmod(0o755)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_")}
-        ra = subprocess.run(["sh", "-c", '"${CLAUDE_SKILL_DIR}/../viet-thu/scripts/chay"'], capture_output=True,
-                            text=True, env=dict(env, CLAUDE_SKILL_DIR=str(goi / "doc-thu")))
-        self.assertEqual((ra.returncode, ra.stdout.strip()), (0, "chay-duoc"), ra.stderr)
-        nguon = (self.kho / "packs" / "naota.thu" / "docs" / "NGUON.md").read_text(encoding="utf-8")
-        self.assertIn('| `"${CLAUDE_PLUGIN_ROOT}/scripts/chay"` | `"${CLAUDE_SKILL_DIR}/../viet-thu/scripts/chay"` |', nguon)
-        # Repo gốc đổi cách viết: cặp thay không khớp chỗ nào thì đỏ, không lặng lẽ phát hành lệnh hỏng.
-        self.cau_hinh([{"tu": "skills", "den": "skills", "thay": [{"tu": "${KHONG_CO}/x", "thanh": "y"}]}])
-        with self.assertRaises(self.tg.LoiDongBo):
-            self.dong_bo()
-
-    def test_thay_sai_bi_tu_choi(self):
-        for thay in ("chuoi", [{"tu": "", "thanh": "a"}], [{"tu": "a", "thanh": "a"}], [{"tu": "a"}],
-                     [{"tu": "a", "thanh": "b\nc"}], [{"tu": "a", "thanh": 1}], [{"tu": "a", "thanh": "b", "x": 1}]):
-            self.cau_hinh([{"tu": "skills", "den": "skills", "thay": thay}])
-            with self.assertRaises(self.tg.LoiDongBo, msg=repr(thay)):
-                self.dong_bo()
-
-    def test_skill_phang(self):
-        (self.up / "phang").mkdir()
-        (self.up / "phang" / "fk-a.md").write_text("Làm A.\n", encoding="utf-8")
-        (self.up / "phang" / "fk-b.md").write_text("# fk-b\nLàm B.\n", encoding="utf-8")
-        (self.up / "phang" / "README.md").write_text("mục lục\n", encoding="utf-8")
-        (self.up / "phang" / "mau").mkdir()
-        (self.up / "phang" / "mau" / "x.json").write_text("{}\n", encoding="utf-8")
-        self.commit("skill phẳng")
-        self.cau_hinh([{"tu": "phang", "den": "skills", "phang": True, "bo": ["fk-b"]}])
-        self.dong_bo()
-        goi = self.kho / "packs" / "naota.thu" / "skills"
-        co = sorted(p.relative_to(goi).as_posix() for p in goi.rglob("*") if p.is_file())
-        self.assertEqual(co, ["fk-a/SKILL.md"], "README và thư mục con không phải skill")
-        self.assertEqual((goi / "fk-a" / "SKILL.md").read_bytes(),
-                         (self.up / "phang" / "fk-a.md").read_bytes(), "phải chép nguyên văn")
-        self.assertEqual(self.muc()["provides"]["skills"], ["fk-a"])
-        self.cau_hinh([{"tu": "phang", "den": "skills", "phang": True, "chi": ["fk-c"]}])
-        with self.assertRaises(self.tg.LoiDongBo):
-            self.dong_bo()
-
-    def test_cau_hinh_sai_bi_tu_choi(self):
-        p = self.kho / "theo-goc" / "naota.thu.json"
-        c = json.loads(p.read_text(encoding="utf-8"))
-        for sai in ({"repo": "khong-co-gach"}, {"ref": "a..b"}, {"chep": [{"tu": "../x", "den": "skills"}]},
-                    {"chep": [{"tu": "skills", "den": "plugins"}]},
-                    {"chep": [{"tu": "skills", "den": "skills", "bo_tep": ["../x"]}]},
-                    {"chep": [{"tu": "skills", "den": "skills", "doi_ten": ["a"]}]},
-                    {"chep": [{"tu": "skills", "den": "skills", "doi_ten": {"viet-thu": "Ten Sai"}}]},
-                    {"chep": [{"tu": "skills", "den": "skills", "phang": "co"}]},
-                    {"chep": [{"tu": ".", "den": "skills", "ten": "goc", "phang": True}]}):
-            p.write_text(json.dumps(dict(c, **sai)), encoding="utf-8")
-            with self.assertRaises(self.tg.LoiDongBo):
-                self.dong_bo()
+def put(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+    return path
 
 
-GACH = chr(0x2014)
-THAN_A = "\n# Agent A\n\nThân gốc " + GACH + " giữ nguyên.\n"
-THAN_B = "\nThân B.\n"
+class Sandbox(unittest.TestCase):
+    """A fake upstream repo plus a fake store wired into a fresh copy of the tool."""
 
-
-class TheoGocAgent(unittest.TestCase):
-    """Gói agent (`den: agents`) và gói lẻ (`tach`), kiểu repo agency-agents."""
+    REPO = "author/repo"
+    PID = "naota.demo"
 
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="tg-agent-"))
-        self.up = self.tmp / "up" / "tac-gia" / "agents.git"
-        (self.up / "engineering").mkdir(parents=True)
-        (self.up / "game" / "unity").mkdir(parents=True)
-        (self.up / "engineering" / "engineering-a.md").write_text(
-            '---\nname: Agent A\ndescription: "Does A ' + GACH + ' well"\ncolor: blue\n---' + THAN_A, encoding="utf-8")
-        (self.up / "game" / "unity" / "unity-b.md").write_text(
-            "---\nname: Unity B\ndescription: Builds B\n  across two lines\ntools: Read, Write\nslug: goc-b\n---"
-            + THAN_B, encoding="utf-8")
-        (self.up / "engineering" / "README.md").write_text("mục lục\n", encoding="utf-8")
-        (self.up / "game" / "README.md").write_text("mục lục\n", encoding="utf-8")
-        (self.up / "LICENSE").write_text("MIT\n", encoding="utf-8")
-        git(self.up, "init", "-q", "-b", "main")
-        self.commit("đầu")
-
-        self.kho = self.tmp / "kho"
+        self.root = Path(tempfile.mkdtemp(prefix="theo-goc-test-"))
+        self.up = self.root / "remote" / "author" / "repo.git"
+        self.up.mkdir(parents=True)
+        self.seed_upstream()
+        run_git(self.up, "init", "-q", "-b", "main")
+        self.push("first")
+        self.store = self.root / "store"
         for d in ("theo-goc/dich", "packs", "dist"):
-            (self.kho / d).mkdir(parents=True)
-        (self.kho / "index.json").write_text(json.dumps(
-            {"format": "naota-pack-index", "format_version": 1, "updated": "",
-             "packs": [{"id": "naota.khac"}]}), encoding="utf-8")
-        self.cau_hinh = {
-            "repo": "tac-gia/agents", "ref": "main", "tien_to": "ag-", "tach": "naota.ag.", "the": "Bộ AG",
-            "nhom_kho": {"lap-trinh": {"vi": "Lập trình", "en": "Development"}, "game": {"vi": "Làm game", "en": "Games"}},
-            "chep": [{"tu": "engineering", "den": "agents", "nhan": {"vi": "Kỹ sư", "en": "Engineering"},
-                      "category": "lap-trinh"},
-                     {"tu": "game", "den": "agents", "nhan": {"vi": "Game", "en": "Game"}, "category": "game"}],
-            "goi": {"name": {"vi": "AG", "en": "AG"}, "description": {"vi": "a", "en": "a"}, "author": "Tác giả",
-                    "category": "tro-ly-ai", "category_label": {"vi": "Trợ lý AI", "en": "AI"}, "license": "MIT"}}
-        self.ghi_cau_hinh()
-        (self.kho / "theo-goc" / "dich" / "naota.ag.json").write_text(json.dumps(
-            {"_doc": "x", "engineering-a": ["Trợ lý A", "Làm A thật tốt."]}), encoding="utf-8")
-
-        self.tg = _nap()
-        self.tg.CAU_HINH = self.kho / "theo-goc"
-        self.tg.GOI = self.kho / "packs"
-        self.tg.INDEX = self.kho / "index.json"
-        self.tg.DIST = self.kho / "dist"
-        self.tg.GIT_GOC = (self.tmp / "up").as_uri() + "/"
+            (self.store / d).mkdir(parents=True)
+        put(self.store / "index.json", json.dumps({"format": "naota-pack-index", "format_version": 1,
+                                                   "updated": "", "packs": self.index_seed()}))
+        self.cfg = self.base_config()
+        self.save_config()
+        self.tool = load_tool()
+        self.tool.CONFIG_DIR = self.store / "theo-goc"
+        self.tool.PACKS_DIR = self.store / "packs"
+        self.tool.INDEX_PATH = self.store / "index.json"
+        self.tool.DIST_DIR = self.store / "dist"
+        self.tool.GIT_BASE = (self.root / "remote").as_uri() + "/"
 
     def tearDown(self):
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        shutil.rmtree(self.root, ignore_errors=True)
 
-    def ghi_cau_hinh(self, **sua):
-        (self.kho / "theo-goc" / "naota.ag.json").write_text(json.dumps(dict(self.cau_hinh, **sua)), encoding="utf-8")
+    def index_seed(self):
+        return []
 
-    def commit(self, msg):
-        git(self.up, "add", "-A")
-        git(self.up, "commit", "-q", "-m", msg)
+    def push(self, message):
+        run_git(self.up, "add", "-A")
+        run_git(self.up, "commit", "-q", "-m", message)
 
-    def dong_bo(self):
-        return self.tg.dong_bo("naota.ag", hom_nay="2026-10-29")
+    def save_config(self, **changes):
+        put(self.store / "theo-goc" / f"{self.PID}.json", json.dumps(dict(self.cfg, **changes)))
 
-    def goi(self):
-        return json.loads((self.kho / "index.json").read_text(encoding="utf-8"))["packs"]
+    def card(self):
+        return {"name": {"vi": "Thử", "en": "Demo"}, "description": {"vi": "mô tả", "en": "about"},
+                "author": "Author", "category": "van-phong",
+                "category_label": {"vi": "Văn phòng", "en": "Office"}, "license": "MIT"}
 
-    def muc(self, gid):
-        return next((x for x in self.goi() if x["id"] == gid), None)
+    def sync(self, **kw):
+        return self.tool.sync_pack(self.PID, today="2026-12-01", **kw)
 
-    def tep(self, *p):
-        return (self.kho / "packs" / "naota.ag" / "agents" / Path(*p)).read_text(encoding="utf-8")
+    def index(self):
+        return json.loads((self.store / "index.json").read_text(encoding="utf-8"))
 
-    def test_goi_gop_va_goi_le(self):
-        self.assertTrue(self.dong_bo()["so_tach"] == 2)
-        g = self.muc("naota.ag")
-        self.assertEqual(g["kind"], "agent")
-        self.assertEqual(g["provides"], {"agents": ["ag-engineering-a", "ag-unity-b"]}, "README không phải agent")
-        self.assertIn("upstream", g)
+    def item(self, pid=None):
+        return next((x for x in self.index()["packs"] if x["id"] == (pid or self.PID)), None)
 
-        a = self.tep("ag-engineering-a.md")
-        self.assertTrue(a.endswith("---" + THAN_A), "thân agent giữ nguyên từng byte")
+    def pack(self, *parts, pid=None):
+        return self.store / "packs" / (pid or self.PID) / Path(*parts)
+
+
+class SkillPacks(Sandbox):
+    def seed_upstream(self):
+        put(self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\ndescription: Write\n---\nBody.\n")
+        put(self.up / "skills" / "letters" / "run.sh", "echo one\n")
+        put(self.up / "README.md", "readme\n")
+        put(self.up / "LICENSE", "MIT terms\n")
+
+    def base_config(self):
+        return {"repo": self.REPO, "ref": "main", "hien_thi": self.card(),
+                "lay": [{"thu_muc": "skills", "kieu": "skills"}]}
+
+    def use_entries(self, *entries):
+        self.save_config(lay=list(entries))
+
+    def test_first_sync_and_contract(self):
+        r = self.sync()
+        self.assertTrue(r["changed"] and r["written"])
+        self.assertTrue(r["needs_review"], "a first build that brings a script waits for review")
+        self.assertEqual(r["code_files"], ["skills/letters/run.sh"])
+        entry = self.item()
+        self.assertEqual(set(entry), {"id", "kind", "name", "description", "version", "author", "category",
+                                      "category_label", "tier", "verified", "updated", "homepage", "source",
+                                      "license", "upstream", "provides", "download"})
+        self.assertEqual(set(entry["upstream"]), {"repo", "ref", "commit", "synced"})
+        self.assertEqual((entry["version"], entry["kind"], entry["tier"]), ("1.0.0", "skill", "data"))
+        self.assertEqual((entry["upstream"]["repo"], entry["upstream"]["ref"]), (self.REPO, "main"))
+        self.assertRegex(entry["upstream"]["commit"], r"^[0-9a-f]{40}$")
+        self.assertEqual(entry["upstream"]["synced"], "2026-12-01")
+        self.assertEqual(entry["provides"], {"skills": ["letters"]})
+        self.assertEqual(entry["source"], "https://github.com/" + self.REPO)
+        self.assertEqual(entry["homepage"], "https://github.com/vuongtex/naota-store/tree/main/packs/" + self.PID)
+        self.assertEqual(set(entry["download"]), {"url", "sha256", "size"})
+        self.assertEqual(self.pack("skills", "letters", "SKILL.md").read_bytes(),
+                         (self.up / "skills" / "letters" / "SKILL.md").read_bytes())
+        self.assertEqual(self.pack("docs", "LICENSE-goc.txt").read_text(encoding="utf-8"), "MIT terms\n")
+        self.assertIn("| `letters` | `skills/letters` |", self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+        manifest = self.pack("naota-pack.yaml").read_text(encoding="utf-8")
+        for line in ("format: naota-pack", "spec: 1", f"id: {self.PID}", "version: 1.0.0",
+                     'upstream: {repo: "author/repo", ref: "main"}', "provides:", "  skills: [letters]"):
+            self.assertIn(line + "\n", manifest)
+        self.assertNotIn("\r", manifest)
+        with zipfile.ZipFile(self.store / entry["download"]["url"]) as z:
+            self.assertTrue({"naota-pack.yaml", "skills/letters/SKILL.md", "docs/NGUON.md"} <= set(z.namelist()))
+
+    def test_no_bump_without_change(self):
+        self.sync()
+        self.assertFalse(self.sync()["changed"])
+        put(self.up / "README.md", "other readme\n")
+        self.push("readme only")
+        self.assertFalse(self.sync()["changed"], "a commit outside the copied folders is not news")
+        self.assertEqual(self.item()["version"], "1.0.0")
+
+    def test_text_change_then_code_change(self):
+        self.sync()
+        put(self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\ndescription: Write\n---\nNew body.\n")
+        self.push("text")
+        r = self.sync()
+        self.assertTrue(r["changed"])
+        self.assertFalse(r["needs_review"])
+        self.assertEqual(self.item()["version"], "1.0.1")
+        put(self.up / "skills" / "letters" / "run.sh", "echo two\n")
+        self.push("code")
+        r = self.sync()
+        self.assertTrue(r["needs_review"])
+        self.assertEqual(r["code_files"], ["skills/letters/run.sh"])
+        self.assertEqual(self.item()["version"], "1.0.2")
+
+    def test_text_only_pass_holds_code(self):
+        self.sync()
+        put(self.up / "skills" / "letters" / "run.sh", "echo three\n")
+        self.push("code")
+        r = self.sync(text_only=True)
+        self.assertTrue(r["changed"] and r["needs_review"])
+        self.assertFalse(r["written"])
+        self.assertEqual(self.item()["version"], "1.0.0")
+        self.assertEqual(self.pack("skills", "letters", "run.sh").read_text(encoding="utf-8"), "echo one\n")
+
+    def test_refuses_symlink_and_secret(self):
+        self.sync()
+        makers = (("link", lambda p: os.symlink("/etc/passwd", p)), (".env", lambda p: put(p, "KEY=1\n")))
+        for name, make in makers:
+            target = self.up / "skills" / "letters" / name
+            make(target)
+            self.push("add " + name)
+            with self.assertRaises(self.tool.SyncError, msg=name):
+                self.sync()
+            self.assertEqual(self.item()["version"], "1.0.0", "a failed sync leaves the pack alone")
+            target.unlink()
+            self.push("drop " + name)
+
+    def test_filters_and_rename(self):
+        for name in ("internal", "restricted"):
+            put(self.up / "skills" / name / "SKILL.md", "---\nname: x\n---\n")
+        self.push("more skills")
+        self.use_entries({"thu_muc": "skills", "kieu": "skills", "bo_qua": ["internal", "restricted"],
+                          "ten_moi": {"letters": "demo-letters"}})
+        self.sync()
+        skills = self.pack("skills")
+        self.assertEqual(sorted(p.name for p in skills.iterdir()), ["demo-letters"])
+        self.assertEqual((skills / "demo-letters" / "SKILL.md").read_bytes(),
+                         (self.up / "skills" / "letters" / "SKILL.md").read_bytes())
+        self.assertEqual(self.item()["provides"]["skills"], ["demo-letters"])
+        self.use_entries({"thu_muc": "skills", "kieu": "skills", "chi_lay": ["restricted"]})
+        self.sync()
+        self.assertEqual(sorted(p.name for p in skills.iterdir()), ["restricted"])
+        self.use_entries({"thu_muc": "skills", "kieu": "skills", "chi_lay": ["missing"]})
+        with self.assertRaises(self.tool.SyncError):
+            self.sync()
+
+    def test_skill_at_repo_root(self):
+        put(self.up / "SKILL.md", "---\nname: whole\n---\nBody.\n")
+        put(self.up / "helpers" / "a.py", "print(1)\n")
+        put(self.up / "tests" / "t.py", "x\n")
+        put(self.up / ".github" / "ci.yml", "x\n")
+        self.push("root skill")
+        self.use_entries({"thu_muc": ".", "kieu": "skills", "mot_skill": "whole",
+                          "bo_duong_dan": ["tests", "skills"]})
+        self.sync()
+        folder = self.pack("skills", "whole")
+        got = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+        self.assertEqual(got, ["LICENSE", "README.md", "SKILL.md", "helpers/a.py"])
+        self.assertEqual(self.item()["tier"], "code", "a .py file makes it a code pack")
+        self.assertIn("| `whole` | `.` |", self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+
+    def test_shared_files(self):
+        put(self.up / "scripts" / "launch", "#!/bin/sh\n")
+        put(self.up / "scripts" / "sub" / "a.py", "print(1)\n")
+        put(self.up / ".claude-plugin" / "plugin.json", '{"version": "2.5.0"}\n')
+        put(self.up / ".claude-plugin" / "marketplace.json", "{}\n")
+        put(self.up / "requirements.txt", "requests\n")
+        self.push("shared")
+        self.use_entries({"thu_muc": "skills", "kieu": "skills", "chep_them": [
+            {"nguon": "scripts", "dich": "letters/scripts"},
+            {"nguon": "requirements.txt", "dich": "letters/requirements.txt"},
+            {"nguon": ".claude-plugin/plugin.json", "dich": "letters/.claude-plugin/plugin.json"}]})
+        self.sync()
+        folder = self.pack("skills", "letters")
+        got = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+        self.assertEqual(got, [".claude-plugin/plugin.json", "SKILL.md", "requirements.txt", "run.sh",
+                               "scripts/launch", "scripts/sub/a.py"])
+        self.assertEqual((folder / "scripts" / "sub" / "a.py").read_bytes(),
+                         (self.up / "scripts" / "sub" / "a.py").read_bytes())
+        self.assertEqual(self.item()["provides"]["skills"], ["letters"], "shared files are not skills")
+        self.assertIn("| `skills/letters/scripts` | `scripts` |",
+                      self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+        put(self.up / "scripts" / "sub" / "a.py", "print(2)\n")
+        self.push("shared code")
+        r = self.sync()
+        self.assertTrue(r["needs_review"])
+        self.assertEqual(r["code_files"], ["skills/letters/scripts/sub/a.py"])
+        self.assertEqual(self.item()["version"], "1.0.1")
+
+    def test_shared_files_refused(self):
+        put(self.up / "scripts" / "run.sh", "echo clash\n")
+        self.push("same file name as in the skill")
+        bad = ([{"nguon": "scripts", "dich": "nobody/scripts"}], [{"nguon": "../out", "dich": "letters/x"}],
+               [{"nguon": "scripts", "dich": "letters"}], [{"nguon": "scripts", "dich": "/letters/x"}],
+               [{"nguon": "gone", "dich": "letters/x"}], [{"nguon": "scripts/run.sh", "dich": "letters/run.sh"}],
+               "scripts")
+        for value in bad:
+            self.use_entries({"thu_muc": "skills", "kieu": "skills", "chep_them": value})
+            with self.assertRaises(self.tool.SyncError, msg=repr(value)):
+                self.sync()
+
+    def test_rewrite_pairs(self):
+        # NAOTA has no ${CLAUDE_PLUGIN_ROOT}; the rewrite points commands at ${CLAUDE_SKILL_DIR}.
+        cmd = '"${CLAUDE_PLUGIN_ROOT}/scripts/launch" run x.py'
+        (self.up / "skills" / "letters" / "SKILL.md").write_bytes(
+            f"---\r\nname: letters\r\ndescription: Write\r\n---\r\nRun `{cmd}`.\r\n".encode())
+        put(self.up / "skills" / "letters" / "run.sh", f"# {cmd}\n")
+        put(self.up / "skills" / "reader" / "SKILL.md",
+            "---\nname: reader\ndescription: Read\n---\nSee `${CLAUDE_PLUGIN_ROOT}/skills/letters/SKILL.md`.\n")
+        put(self.up / "skills" / "reader" / "references" / "a.md", f"{cmd}\n")
+        launcher = put(self.up / "scripts" / "launch", "#!/bin/sh\necho launched\n")
+        launcher.chmod(0o755)
+        put(self.up / "scripts" / "notes.md", f"{cmd}\n")
+        self.push("plugin root commands")
+        pairs = [{"cu": '"${CLAUDE_PLUGIN_ROOT}/scripts/launch"', "moi": '"${CLAUDE_SKILL_DIR}/../letters/scripts/launch"'},
+                 {"cu": "${CLAUDE_PLUGIN_ROOT}/skills/", "moi": "${CLAUDE_SKILL_DIR}/../"}]
+        self.use_entries({"thu_muc": "skills", "kieu": "skills",
+                          "chep_them": [{"nguon": "scripts", "dich": "letters/scripts"}], "viet_lai": pairs})
+        self.assertTrue(self.sync()["changed"])
+        skills = self.pack("skills")
+        main_md = (skills / "letters" / "SKILL.md").read_bytes()
+        self.assertIn(b'"${CLAUDE_SKILL_DIR}/../letters/scripts/launch" run x.py', main_md)
+        self.assertIn(b"\r\n---\r\n", main_md, "only the string changes, CRLF stays")
+        self.assertNotIn("CLAUDE_PLUGIN_ROOT", (skills / "reader" / "references" / "a.md").read_text(encoding="utf-8"))
+        self.assertNotIn("CLAUDE_PLUGIN_ROOT", (skills / "letters" / "scripts" / "notes.md").read_text(encoding="utf-8"))
+        self.assertIn("${CLAUDE_SKILL_DIR}/../letters/SKILL.md", (skills / "reader" / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn(cmd, (skills / "letters" / "run.sh").read_text(encoding="utf-8"), "code files are never rewritten")
+        (skills / "letters" / "scripts" / "launch").chmod(0o755)
+        env = {key: val for key, val in os.environ.items() if not key.startswith("CLAUDE_")}
+        env["CLAUDE_SKILL_DIR"] = (skills / "reader").as_posix()
+        # Run the rewritten command as a skill would, from a sibling skill and with no plugin root.
+        probe = put(self.root / "probe.sh", '"${CLAUDE_SKILL_DIR}/../letters/scripts/launch"\n')
+        done = subprocess.run(["sh", probe.as_posix()], capture_output=True, text=True, env=env)
+        self.assertEqual((done.returncode, done.stdout.strip()), (0, "launched"), done.stderr)
+        page = self.pack("docs", "NGUON.md").read_text(encoding="utf-8")
+        self.assertIn('| `"${CLAUDE_PLUGIN_ROOT}/scripts/launch"` | `"${CLAUDE_SKILL_DIR}/../letters/scripts/launch"` |', page)
+        self.use_entries({"thu_muc": "skills", "kieu": "skills", "viet_lai": [{"cu": "${NOWHERE}/x", "moi": "y"}]})
+        with self.assertRaises(self.tool.SyncError, msg="a pair that matches nothing is stale"):
+            self.sync()
+
+    def test_rewrite_pairs_refused(self):
+        for value in ("text", [{"cu": "", "moi": "a"}], [{"cu": "a", "moi": "a"}], [{"cu": "a"}],
+                      [{"cu": "a", "moi": "b\nc"}], [{"cu": "a", "moi": 1}], [{"cu": "a", "moi": "b", "x": 1}]):
+            self.use_entries({"thu_muc": "skills", "kieu": "skills", "viet_lai": value})
+            with self.assertRaises(self.tool.SyncError, msg=repr(value)):
+                self.sync()
+
+    def test_flat_skills(self):
+        put(self.up / "flat" / "fk-a.md", "Do A.\n")
+        put(self.up / "flat" / "fk-b.md", "# fk-b\nDo B.\n")
+        put(self.up / "flat" / "README.md", "contents\n")
+        put(self.up / "flat" / "data" / "x.json", "{}\n")
+        self.push("flat skills")
+        self.use_entries({"thu_muc": "flat", "kieu": "skills", "tep_phang": True, "bo_qua": ["fk-b"]})
+        self.sync()
+        skills = self.pack("skills")
+        got = sorted(p.relative_to(skills).as_posix() for p in skills.rglob("*") if p.is_file())
+        self.assertEqual(got, ["fk-a/SKILL.md"], "README and sub folders are not skills")
+        self.assertEqual((skills / "fk-a" / "SKILL.md").read_bytes(), (self.up / "flat" / "fk-a.md").read_bytes())
+        self.assertIn("| `fk-a` | `flat/fk-a.md` |", self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+        self.use_entries({"thu_muc": "flat", "kieu": "skills", "tep_phang": True, "chi_lay": ["fk-c"]})
+        with self.assertRaises(self.tool.SyncError):
+            self.sync()
+
+    def test_bad_configs(self):
+        bad = ({"repo": "no-slash"}, {"ref": "a..b"}, {"tat": "yes"}, {"lay": []},
+               {"lay": [{"thu_muc": "../x", "kieu": "skills"}]},
+               {"lay": [{"thu_muc": "skills", "kieu": "plugins"}]},
+               {"lay": [{"thu_muc": "skills", "kieu": "skills", "bo_duong_dan": ["../x"]}]},
+               {"lay": [{"thu_muc": "skills", "kieu": "skills", "ten_moi": ["a"]}]},
+               {"lay": [{"thu_muc": "skills", "kieu": "skills", "ten_moi": {"letters": "Bad Name"}}]},
+               {"lay": [{"thu_muc": "skills", "kieu": "skills", "tep_phang": "yes"}]},
+               {"lay": [{"thu_muc": ".", "kieu": "skills", "mot_skill": "x", "tep_phang": True}]},
+               {"tep_giay_phep": ["../LICENSE"]}, {"giay_phep_ghi_chu": "one string"},
+               {"hien_thi": dict(self.card(), license="")})
+        for change in bad:
+            self.save_config(**change)
+            with self.assertRaises(self.tool.SyncError, msg=repr(change)):
+                self.sync()
+
+    def test_tat_skips_everything(self):
+        self.sync()
+        before = self.index()
+        put(self.up / "skills" / "letters" / "SKILL.md", "changed\n")
+        self.push("upstream moved")
+        self.save_config(tat=True)
+        self.tool.GIT_BASE = (self.root / "nowhere").as_uri() + "/"   # a fetch would fail loudly
+        r = self.sync()
+        self.assertTrue(r["skipped"])
+        self.assertFalse(r["changed"] or r["written"])
+        self.assertEqual(self.index(), before)
+        self.assertEqual(self.tool.reapply_pack(self.PID), {"id": self.PID, "skipped": True})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.tool.main([self.PID]), 0)
+        self.assertIn("tat", out.getvalue())
+
+    def test_ref_pinned_to_a_commit(self):
+        first = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.up, capture_output=True,
+                               text=True, check=True).stdout.strip()
+        put(self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\ndescription: Write\n---\nLater.\n")
+        self.push("after the pin")
+        self.save_config(ref=first)
+        r = self.sync()
+        self.assertEqual(r["commit"], first)
+        self.assertIn("Body.", self.pack("skills", "letters", "SKILL.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.item()["upstream"]["ref"], first)
+        self.assertFalse(self.sync()["changed"], "a pinned pack never sees later commits")
+
+    def test_licence_notice(self):
+        notice = ["# Giấy phép", "", "Repo ghi MIT trong README."]
+        self.save_config(giay_phep_ghi_chu=notice)
+        (self.up / "LICENSE").unlink()
+        self.push("no licence file")
+        self.sync()
+        self.assertEqual(self.pack("docs", "GIAY-PHEP.md").read_text(encoding="utf-8"), "\n".join(notice) + "\n")
+        self.assertFalse(self.pack("docs", "LICENSE-goc.txt").exists())
+        self.assertIn("docs/GIAY-PHEP.md", self.pack("docs", "NGUON.md").read_text(encoding="utf-8"))
+        self.save_config()
+        self.tool.reapply_pack(self.PID)
+        self.assertFalse(self.pack("docs", "GIAY-PHEP.md").exists(), "notice goes when the config drops it")
+
+    def github_output(self, *args):
+        out_file = put(self.root / "gh-output.txt", "")
+        os.environ["GITHUB_OUTPUT"] = str(out_file)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.tool.main(list(args)), 0)
+        finally:
+            del os.environ["GITHUB_OUTPUT"]
+        return dict(line.split("=", 1) for line in out_file.read_text(encoding="utf-8").splitlines())
+
+    def test_github_output(self):
+        # Pass 1 holds the pack back because its first build brings a script.
+        first = self.github_output("--text-only")
+        self.assertEqual((first["co_ghi"], first["cho_doc"], first["tom_tat"]), ("0", self.PID, ""))
+        self.assertIsNone(self.item())
+        # Pass 2 (the workflow names the held packs) writes it.
+        second = self.github_output(first["cho_doc"])
+        self.assertEqual((second["co_ghi"], second["cho_doc"]), ("1", ""))
+        self.assertTrue(second["tom_tat"].startswith(f"{self.PID} 1.0.0 ("))
+
+    def test_unknown_flag(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.tool.main(["--nope"]), 2)
+
+    def test_offline_keeps_version_and_index(self):
+        self.sync()
+        index_before = (self.store / "index.json").read_bytes()
+        card = dict(self.card(), name={"vi": "Tên mới", "en": "New name"})
+        self.save_config(hien_thi=card)
+        page = self.pack("docs", "NGUON.md")
+        page.write_text("stale\n", encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.tool.main(["--offline"]), 0)
+        manifest = self.pack("naota-pack.yaml").read_text(encoding="utf-8")
+        self.assertIn('name: {vi: "Tên mới", en: "New name"}', manifest)
+        self.assertIn("version: 1.0.0\n", manifest)
+        self.assertIn("| `letters` | `skills/letters` |", page.read_text(encoding="utf-8"))
+        self.assertEqual((self.store / "index.json").read_bytes(), index_before, "index.json untouched")
+        self.assertFalse(self.sync()["changed"], "after --offline a sync finds nothing new")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.tool.main(["--offline", "--index"])
+        entry = self.item()
+        self.assertEqual(entry["name"], {"vi": "Tên mới", "en": "New name"})
+        self.assertEqual(entry["version"], "1.0.0")
+        self.assertEqual(entry["download"], json.loads(index_before)["packs"][0]["download"])
+
+
+AGENT_A_BODY = "\n# Agent A\n\nOriginal body " + DASH + " kept.\n"
+AGENT_B_BODY = "\nBody B.\n"
+
+
+class AgentPacks(Sandbox):
+    PID = "naota.ag"
+
+    def seed_upstream(self):
+        put(self.up / "engineering" / "engineering-a.md",
+            '---\nname: Agent A\ndescription: "Does A ' + DASH + ' well"\ncolor: blue\n---' + AGENT_A_BODY)
+        put(self.up / "game" / "unity" / "unity-b.md",
+            "---\nname: Unity B\ndescription: Builds B\n  across two lines\ntools: Read, Write\nslug: up-b\n---"
+            + AGENT_B_BODY)
+        put(self.up / "engineering" / "README.md", "contents\n")
+        put(self.up / "game" / "README.md", "contents\n")
+        put(self.up / "LICENSE", "MIT terms\n")
+
+    def index_seed(self):
+        return [{"id": "naota.other"}]
+
+    def base_config(self):
+        return {"repo": self.REPO, "ref": "main", "hien_thi": dict(self.card(), category="tro-ly-ai"),
+                "them_truoc_slug": "ag-", "tach": "naota.ag.", "the_chung": "Bộ AG",
+                "nhom_store": {"dev": {"vi": "Lập trình", "en": "Development"},
+                               "game": {"vi": "Làm game", "en": "Games"}},
+                "lay": [{"thu_muc": "engineering", "kieu": "agents", "nhom_agent": {"vi": "Kỹ sư", "en": "Engineering"},
+                         "muc_store": "dev"},
+                        {"thu_muc": "game", "kieu": "agents", "nhom_agent": {"vi": "Game", "en": "Game"},
+                         "muc_store": "game"}]}
+
+    def setUp(self):
+        super().setUp()
+        self.translate({"_note": "x", "engineering-a": ["Trợ lý A", "Làm A rất kỹ."]})
+
+    def translate(self, table):
+        put(self.store / "theo-goc" / "dich" / f"{self.PID}.json", json.dumps(table, ensure_ascii=False))
+
+    def agent(self, name, pid=None):
+        return self.pack("agents", f"{name}.md", pid=pid).read_text(encoding="utf-8")
+
+    def test_bundle_and_split_packs(self):
+        r = self.sync()
+        self.assertEqual(r["split_count"], 2)
+        bundle = self.item()
+        self.assertEqual(bundle["kind"], "agent")
+        self.assertEqual(bundle["provides"], {"agents": ["ag-engineering-a", "ag-unity-b"]}, "README is not an agent")
+        self.assertIn("upstream", bundle)
+
+        a = self.agent("ag-engineering-a")
+        self.assertTrue(a.endswith("---" + AGENT_A_BODY), "the prompt body keeps every byte")
         self.assertIn('\nname: "Trợ lý A"\n', a)
-        self.assertIn('\nrole: "Làm A thật tốt."\n', a)
-        self.assertIn('\ntags:\n- "Kỹ sư"\n- "Bộ AG"\ngroup: "Kỹ sư"\nten_goc: "Agent A"\n', a)
-        self.assertIn("\ncolor: blue\n", a, "khoá gốc khác giữ nguyên dòng")
-        self.assertEqual(a.count("\nname:"), 1, "tên gốc chuyển sang ten_goc, không trùng khoá")
+        self.assertIn('\nrole: "Làm A rất kỹ."\n', a)
+        self.assertIn('\ntags:\n- "Kỹ sư"\n- "Bộ AG"\ngroup: "Kỹ sư"\nten_ban_dau: "Agent A"\n'
+                      'lay_tu: "author/repo/engineering/engineering-a.md"\n', a)
+        self.assertIn("\ncolor: blue\n", a, "other upstream keys keep their line")
+        self.assertEqual(a.count("\nname:"), 1)
 
-        b = self.tep("ag-unity-b.md")
-        self.assertIn('\nname: "Unity B"\n', b, "chưa có bản dịch thì dùng tên gốc")
-        self.assertIn('\nrole: "Builds B across two lines"\n', b, "mô tả nhiều dòng gộp lại")
+        b = self.agent("ag-unity-b")
+        self.assertIn('\nname: "Unity B"\n', b, "no translation: upstream name")
+        self.assertIn('\nrole: "Builds B across two lines"\n', b, "wrapped description joined")
         self.assertIn("\ntools: Read, Write\n", b)
         self.assertIn("\nslug: ag-unity-b\n", b)
-        self.assertNotIn("goc-b", b, "khoá trùng tên khoá của Naota bị bỏ")
+        self.assertNotIn("up-b", b, "an upstream key NAOTA owns is dropped")
 
-        goi = [x["id"] for x in self.goi()]
-        self.assertEqual(goi, ["naota.khac", "naota.ag", "naota.ag.engineering-a", "naota.ag.unity-b"],
-                         "gói lẻ nằm ngay sau gói gộp")
-        la = self.muc("naota.ag.engineering-a")
-        self.assertNotIn("upstream", la, "gói lẻ không vào mục Đề xuất")
-        self.assertEqual((la["kind"], la["thuoc_goi"], la["category"]), ("agent", "naota.ag", "lap-trinh"))
-        self.assertEqual(la["name"], {"vi": "Trợ lý A", "en": "Agent A"})
-        self.assertEqual(la["description"]["en"], "Does A - well", "kho không phát hành gạch dài")
-        self.assertEqual(self.muc("naota.ag.unity-b")["category_label"], {"vi": "Làm game", "en": "Games"})
-        with zipfile.ZipFile(self.kho / la["download"]["url"]) as z:
-            self.assertEqual(z.read("agents/ag-engineering-a.md").decode("utf-8"), a, "cùng byte với gói gộp")
-            self.assertIn("docs/LICENSE-goc.txt", z.namelist())
-        self.assertNotIn(GACH, (self.kho / "index.json").read_text(encoding="utf-8"))
+        order = [x["id"] for x in self.index()["packs"]]
+        self.assertEqual(order, ["naota.other", "naota.ag", "naota.ag.engineering-a", "naota.ag.unity-b"])
+        split = self.item("naota.ag.engineering-a")
+        self.assertNotIn("upstream", split, "split packs stay out of the suggested list")
+        self.assertEqual((split["kind"], split["thuoc_goi"], split["category"], split["tier"]),
+                         ("agent", "naota.ag", "dev", "data"))
+        self.assertEqual(split["name"], {"vi": "Trợ lý A", "en": "Agent A"})
+        self.assertEqual(split["description"]["en"], "Does A - well", "no long dashes in store text")
+        self.assertEqual(split["source"], "https://github.com/author/repo/blob/main/engineering/engineering-a.md")
+        self.assertEqual(self.item("naota.ag.unity-b")["category_label"], {"vi": "Làm game", "en": "Games"})
+        manifest = self.pack("naota-pack.yaml", pid="naota.ag.engineering-a").read_text(encoding="utf-8")
+        self.assertIn("thuoc_goi: naota.ag\n", manifest)
+        self.assertIn("  agents: [ag-engineering-a]\n", manifest)
+        self.assertNotIn("upstream:", manifest)
+        with zipfile.ZipFile(self.store / split["download"]["url"]) as z:
+            self.assertEqual(z.read("agents/ag-engineering-a.md").decode("utf-8"), a, "same bytes as the bundle")
+            self.assertIn("docs/LICENSE-goc.txt", set(z.namelist()), "licence travels with the split pack")
+        self.assertNotIn(DASH, (self.store / "index.json").read_text(encoding="utf-8"))
 
-    def test_cap_nhat_va_bo_agent(self):
-        self.dong_bo()
-        self.assertFalse(self.dong_bo()["doi"], "không đổi gì thì không ra bản")
-        (self.up / "engineering" / "engineering-a.md").write_text(
-            "---\nname: Agent A\ndescription: Does A\n---\nThân mới.\n", encoding="utf-8")
-        self.commit("sửa A")
-        self.assertTrue(self.dong_bo()["doi"])
-        self.assertEqual(self.muc("naota.ag")["version"], "1.0.1")
-        self.assertEqual(self.muc("naota.ag.engineering-a")["version"], "1.0.1")
-        self.assertEqual(self.muc("naota.ag.unity-b")["version"], "1.0.0", "agent không đổi thì gói lẻ đứng yên")
-        (self.up / "game" / "unity" / "unity-b.md").unlink()
-        self.commit("bỏ B")
-        self.dong_bo()
-        self.assertIsNone(self.muc("naota.ag.unity-b"), "repo gốc bỏ agent thì gói lẻ rời danh mục")
-        self.assertFalse((self.kho / "packs" / "naota.ag.unity-b").exists())
+    def test_update_and_removal(self):
+        self.sync()
+        self.assertFalse(self.sync()["changed"])
+        put(self.up / "engineering" / "engineering-a.md", "---\nname: Agent A\ndescription: Does A\n---\nNew.\n")
+        self.push("edit A")
+        self.assertTrue(self.sync()["changed"])
+        self.assertEqual(self.item()["version"], "1.0.1")
+        self.assertEqual(self.item("naota.ag.engineering-a")["version"], "1.0.1")
+        self.assertEqual(self.item("naota.ag.unity-b")["version"], "1.0.0", "untouched agent, untouched split pack")
+        gone = self.up / "game" / "unity" / "unity-b.md"
+        gone.unlink()
+        self.push("drop B")
+        self.sync()
+        self.assertIsNone(self.item("naota.ag.unity-b"))
+        self.assertFalse((self.store / "packs" / "naota.ag.unity-b").exists())
 
-    def test_ban_dich_doi_thi_ra_ban(self):
-        self.dong_bo()
-        (self.kho / "theo-goc" / "dich" / "naota.ag.json").write_text(json.dumps(
-            {"engineering-a": ["Trợ lý A mới", "Mô tả mới."]}), encoding="utf-8")
-        self.dong_bo()
-        self.assertEqual(self.muc("naota.ag.engineering-a")["name"]["vi"], "Trợ lý A mới")
-        self.assertEqual(self.muc("naota.ag.engineering-a")["version"], "1.0.1")
+    def test_translation_change_bumps(self):
+        self.sync()
+        self.translate({"engineering-a": ["Trợ lý A mới", "Mô tả mới."]})
+        self.sync()
+        self.assertEqual(self.item("naota.ag.engineering-a")["name"]["vi"], "Trợ lý A mới")
+        self.assertEqual(self.item("naota.ag.engineering-a")["version"], "1.0.1")
 
-    def test_tu_lanh_goi_le_bi_xoa(self):
-        self.dong_bo()
-        shutil.rmtree(self.kho / "packs" / "naota.ag.unity-b")
-        kq = self.dong_bo()
-        self.assertEqual(kq["so_tach"], 1, "gói gộp đứng yên vẫn dựng lại gói lẻ bị mất")
-        self.assertTrue((self.kho / "packs" / "naota.ag.unity-b" / "naota-pack.yaml").is_file())
+    def test_missing_split_pack_rebuilt(self):
+        self.sync()
+        shutil.rmtree(self.store / "packs" / "naota.ag.unity-b")
+        self.assertEqual(self.sync()["split_count"], 1)
+        self.assertTrue((self.store / "packs" / "naota.ag.unity-b" / "naota-pack.yaml").is_file())
 
-    def test_cau_hinh_agent_sai(self):
-        for sua in ({"tien_to": "Ag_"}, {"tach": "naota.ag"},
-                    {"chep": [{"tu": "engineering", "den": "agents", "category": "lap-trinh"}]},
-                    {"chep": [{"tu": "engineering", "den": "agents", "nhan": {"vi": "a", "en": "b"},
-                               "category": "khong-khai"}]},
-                    {"chep": [{"tu": "engineering", "den": "agents", "nhan": {"vi": "a", "en": "b"},
-                               "category": "lap-trinh", "phang": True}]}):
-            self.ghi_cau_hinh(**sua)
-            with self.assertRaises(self.tg.LoiDongBo):
-                self.dong_bo()
+    def test_bad_agent_configs(self):
+        entry = {"thu_muc": "engineering", "kieu": "agents", "nhom_agent": {"vi": "a", "en": "b"}, "muc_store": "dev"}
+        for change in ({"them_truoc_slug": "Ag_"}, {"tach": "naota.ag"},
+                       {"lay": [{k: v for k, v in entry.items() if k != "nhom_agent"}]},
+                       {"lay": [dict(entry, muc_store="undeclared")]},
+                       {"lay": [dict(entry, tep_phang=True)]},
+                       {"lay": [dict(entry, chep_them=[{"nguon": "a", "dich": "b/c"}])]},
+                       {"nhom_store": {"dev": {"vi": "x"}}}):
+            self.save_config(**change)
+            with self.assertRaises(self.tool.SyncError, msg=repr(change)):
+                self.sync()
 
-    def test_agent_khong_frontmatter_bi_tu_choi(self):
-        (self.up / "engineering" / "engineering-c.md").write_text("Không có phần đầu.\n", encoding="utf-8")
-        self.commit("agent hỏng")
-        with self.assertRaises(self.tg.LoiDongBo):
-            self.dong_bo()
+    def test_agent_without_frontmatter_refused(self):
+        put(self.up / "engineering" / "engineering-c.md", "No header.\n")
+        self.push("broken agent")
+        with self.assertRaises(self.tool.SyncError):
+            self.sync()
+
+    def test_bad_translation_refused(self):
+        self.translate({"engineering-a": ["only a name"]})
+        with self.assertRaises(self.tool.SyncError):
+            self.sync()
+
+    def snapshot(self):
+        files = {}
+        for p in sorted((self.store / "packs").rglob("*")):
+            if p.is_file():
+                files[p.relative_to(self.store).as_posix()] = p.read_bytes()
+        return files
+
+    def test_offline_matches_fresh_sync(self):
+        # An upstream line above the first key must survive the offline round trip too.
+        put(self.up / "game" / "unity" / "unity-b.md",
+            "---\n# note from the author\nname: Unity B\ndescription: Builds B\n---" + AGENT_B_BODY)
+        self.push("comment line")
+        self.sync()
+        fresh = self.snapshot()
+        index_before = (self.store / "index.json").read_bytes()
+        # Turn the files into what an older tool wrote: old labels, stale docs.
+        for p in (self.store / "packs").rglob("*.md"):
+            text = p.read_text(encoding="utf-8")
+            p.write_bytes(text.replace("\nten_ban_dau:", "\nten_goc:").replace("\nlay_tu:", "\nnguon:").encode())
+        self.pack("docs", "NGUON.md").write_text("old page\n", encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.tool.main(["--offline", self.PID]), 0)
+        self.assertEqual(self.snapshot(), fresh, "offline output equals a fresh sync byte for byte")
+        self.assertEqual((self.store / "index.json").read_bytes(), index_before)
+        self.assertIn("# note from the author\n", self.agent("ag-unity-b"))
+
+    def test_offline_applies_new_translation_without_bump(self):
+        self.sync()
+        self.translate({"engineering-a": ["Tên dịch mới", "Mô tả dịch mới."]})
+        summary = self.tool.reapply_pack(self.PID)
+        self.assertEqual((summary["agents"], summary["split"], summary["split_missing"]), (2, 2, []))
+        self.assertIn('\nname: "Tên dịch mới"\n', self.agent("ag-engineering-a"))
+        self.assertIn('\nname: "Tên dịch mới"\n', self.agent("ag-engineering-a", pid="naota.ag.engineering-a"))
+        split_yaml = self.pack("naota-pack.yaml", pid="naota.ag.engineering-a").read_text(encoding="utf-8")
+        self.assertIn('name: {vi: "Tên dịch mới", en: "Agent A"}', split_yaml)
+        self.assertIn("version: 1.0.0\n", split_yaml)
+        self.assertEqual(self.item("naota.ag.engineering-a")["name"]["vi"], "Trợ lý A", "index left alone")
+        r = self.sync()
+        self.assertFalse(r["changed"], "the next sync sees no news, the coordinator bumps by hand")
+        self.assertEqual(self.item("naota.ag.engineering-a")["version"], "1.0.0")
+        self.tool.reapply_pack(self.PID, mirror_index=True)
+        split = self.item("naota.ag.engineering-a")
+        self.assertEqual(split["name"], {"vi": "Tên dịch mới", "en": "Agent A"})
+        self.assertEqual(split["description"]["vi"], "Mô tả dịch mới.")
+        self.assertEqual(split["version"], "1.0.0")
+
+    def test_offline_reports_missing_split_pack(self):
+        self.sync()
+        shutil.rmtree(self.store / "packs" / "naota.ag.unity-b")
+        summary = self.tool.reapply_pack(self.PID)
+        self.assertEqual(summary["split_missing"], ["naota.ag.unity-b"])
+        self.assertFalse((self.store / "packs" / "naota.ag.unity-b").exists(), "offline never creates packs")
+
+
+FETCH_MANIFEST = """format: naota-pack
+spec: 1
+id: naota.demo
+version: 2.0.0
+name: {{vi: "Thử", en: "Demo"}}
+# a comment that must survive
+fetch:
+  kind: github
+  repo: "{repo}"
+  ref: "{ref}"
+  path: "skills"
+license_terms:
+  name: "Some Licence"
+  vi: "Chỉ dùng riêng."
+  en: "Private use only."
+provides:
+  skills: [letters]
+"""
+
+
+class FetchRefPacks(Sandbox):
+    """`chi_cap_nhat_ref`: the pack holds no upstream file, a sync only moves fetch.ref."""
+
+    def seed_upstream(self):
+        put(self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\n---\nBody.\n")
+
+    def base_config(self):
+        return {"repo": self.REPO, "ref": "main", "chi_cap_nhat_ref": True, "hien_thi": self.card(),
+                "lay": [{"thu_muc": "skills", "kieu": "skills"}]}
+
+    def index_seed(self):
+        return [{"id": self.PID, "kind": "skill", "version": "2.0.0", "name": {"vi": "Thử"},
+                 "upstream": {"repo": self.REPO, "ref": "main", "commit": "0" * 40, "synced": "2026-11-01"}}]
+
+    def head(self):
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.up, capture_output=True,
+                              text=True, check=True).stdout.strip()
+
+    def setUp(self):
+        super().setUp()
+        self.first = self.head()
+        put(self.pack("naota-pack.yaml"), FETCH_MANIFEST.format(repo=self.REPO, ref=self.first))
+        put(self.pack("docs", "NGUON.md"), "hand written\n")
+
+    def advance(self):
+        put(self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\n---\nNewer.\n")
+        self.push("upstream moved")
+        return self.head()
+
+    def test_nothing_new(self):
+        before = self.index()
+        r = self.sync()
+        self.assertFalse(r["changed"] or r["written"])
+        self.assertEqual(r["commit"], self.first)
+        self.assertEqual(self.index(), before)
+
+    def test_new_commit_moves_only_the_ref(self):
+        new = self.advance()
+        old_text = self.pack("naota-pack.yaml").read_text(encoding="utf-8")
+        r = self.sync()
+        self.assertTrue(r["changed"] and r["written"])
+        self.assertTrue(r["needs_review"], "what every install downloads changed: a person reads it first")
+        self.assertEqual((r["version"], r["commit"]), ("2.0.1", new))
+        text = self.pack("naota-pack.yaml").read_text(encoding="utf-8")
+        expected = old_text.replace(self.first, new).replace("version: 2.0.0", "version: 2.0.1")
+        self.assertEqual(text, expected, "every other line of the hand-written manifest stays")
+        self.assertFalse(self.pack("skills").exists(), "no upstream file is copied")
+        self.assertEqual(self.pack("docs", "NGUON.md").read_text(encoding="utf-8"), "hand written\n")
+        entry = self.item()
+        self.assertEqual(entry["version"], "2.0.1")
+        self.assertEqual(entry["upstream"], {"repo": self.REPO, "ref": "main", "commit": new, "synced": "2026-12-01"})
+        self.assertTrue((self.store / entry["download"]["url"]).is_file())
+        self.assertFalse(self.sync()["changed"])
+
+    def test_check_and_text_only_write_nothing(self):
+        self.advance()
+        before = (self.pack("naota-pack.yaml").read_bytes(), self.index())
+        for kw in ({"check_only": True}, {"text_only": True}):
+            r = self.sync(**kw)
+            self.assertTrue(r["changed"] and r["needs_review"], kw)
+            self.assertFalse(r["written"], kw)
+        self.assertEqual((self.pack("naota-pack.yaml").read_bytes(), self.index()), before)
+
+    def test_held_back_in_the_text_only_pass(self):
+        self.advance()
+        out_file = put(self.root / "gh-output.txt", "")
+        os.environ["GITHUB_OUTPUT"] = str(out_file)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.tool.main(["--text-only"]), 0)
+        finally:
+            del os.environ["GITHUB_OUTPUT"]
+        self.assertIn(f"cho_doc={self.PID}", out_file.read_text(encoding="utf-8"))
+
+    def test_refusals(self):
+        self.advance()
+        cases = (FETCH_MANIFEST.format(repo="someone/else", ref=self.first),
+                 FETCH_MANIFEST.format(repo=self.REPO, ref=self.first).replace("kind: github", "kind: claude-plugin"),
+                 "format: naota-pack\nid: naota.demo\nversion: 2.0.0\n")
+        for text in cases:
+            put(self.pack("naota-pack.yaml"), text)
+            with self.assertRaises(self.tool.SyncError, msg=text[:60]):
+                self.sync()
+        put(self.pack("naota-pack.yaml"), FETCH_MANIFEST.format(repo=self.REPO, ref=self.first))
+        put(self.store / "index.json", json.dumps({"format": "naota-pack-index", "packs": []}))
+        with self.assertRaises(self.tool.SyncError, msg="no index entry"):
+            self.sync()
+        self.assertIn(self.first, self.pack("naota-pack.yaml").read_text(encoding="utf-8"), "left as it was")
+
+    def test_bad_flag_configs(self):
+        for change in ({"chi_cap_nhat_ref": "yes"}, {"tach": "naota.x."}):
+            self.save_config(**change)
+            with self.assertRaises(self.tool.SyncError, msg=repr(change)):
+                self.sync()
+
+    def test_offline_and_tat(self):
+        self.assertEqual(self.tool.reapply_pack(self.PID), {"id": self.PID, "skipped": True, "why": "chi_cap_nhat_ref"})
+        self.save_config(tat=True)
+        self.advance()
+        self.assertTrue(self.sync()["skipped"], "tat still wins")
+
+
+class LiveConfigs(unittest.TestCase):
+    """The real theo-goc/*.json files of this store load, and the switched-off ones stay off."""
+
+    def test_every_config_loads(self):
+        tool = load_tool()
+        ids = sorted(p.stem for p in (STORE / "theo-goc").glob("*.json"))
+        self.assertTrue(ids)
+        for pid in ids:
+            cfg = tool.load_config(pid)
+            for lang in ("vi", "en"):
+                self.assertLessEqual(len(cfg["hien_thi"]["description"][lang]), 300, pid)
+                self.assertLessEqual(len(cfg["hien_thi"]["name"][lang]), 120, pid)
+            text = (STORE / "theo-goc" / f"{pid}.json").read_text(encoding="utf-8")
+            self.assertNotIn(DASH, text, pid)
+        for pid in ("naota.gitnexus", "naota.remotion"):
+            if pid in ids:
+                cfg = tool.load_config(pid)
+                self.assertIs(cfg.get("chi_cap_nhat_ref"), True, pid)
+                self.assertFalse(cfg.get("tat"), pid)
+        if "naota.lemo-opuscar" in ids:
+            cfg = tool.load_config("naota.lemo-opuscar")
+            self.assertEqual(cfg["ref"], "413a6bd6d78ebd3bdd5abaec9538a26867f890df", "last MIT commit")
+            self.assertIs(cfg.get("tat"), True)
+
+    def test_translation_file_shape(self):
+        for path in sorted((STORE / "theo-goc" / "dich").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for key, value in data.items():
+                if key.startswith("_"):
+                    continue
+                self.assertTrue(isinstance(value, list) and len(value) == 2
+                                and all(isinstance(s, str) and s for s in value), f"{path.name}: {key}")
 
 
 if __name__ == "__main__":

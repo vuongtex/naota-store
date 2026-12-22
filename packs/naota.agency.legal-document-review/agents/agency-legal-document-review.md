@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Legal Document Review"
-nguon: "msitarzewski/agency-agents/specialized/legal-document-review.md"
+ten_ban_dau: "Legal Document Review"
+lay_tu: "msitarzewski/agency-agents/specialized/legal-document-review.md"
 emoji: ⚖️
 description: Comprehensive legal document review specialist for contracts, litigation documents, and real estate agreements — summarizing documents, flagging risk clauses, comparing contract versions, and checking compliance across any law firm size or practice area
 color: blue

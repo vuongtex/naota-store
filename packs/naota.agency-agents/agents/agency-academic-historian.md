@@ -7,8 +7,8 @@ tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Historian"
-nguon: "msitarzewski/agency-agents/academic/academic-historian.md"
+ten_ban_dau: "Historian"
+lay_tu: "msitarzewski/agency-agents/academic/academic-historian.md"
 description: Expert in historical analysis, periodization, material culture, and historiography — validates historical coherence and enriches settings with authentic period detail grounded in primary and secondary sources
 color: "#B45309"
 emoji: 📚

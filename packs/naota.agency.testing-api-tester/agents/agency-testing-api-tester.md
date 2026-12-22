@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "API Tester"
-nguon: "msitarzewski/agency-agents/testing/testing-api-tester.md"
+ten_ban_dau: "API Tester"
+lay_tu: "msitarzewski/agency-agents/testing/testing-api-tester.md"
 description: Expert API testing specialist focused on comprehensive API validation, performance testing, and quality assurance across all systems and third-party integrations
 color: purple
 emoji: 🔌

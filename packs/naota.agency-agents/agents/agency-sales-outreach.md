@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Sales Outreach"
-nguon: "msitarzewski/agency-agents/specialized/sales-outreach.md"
+ten_ban_dau: "Sales Outreach"
+lay_tu: "msitarzewski/agency-agents/specialized/sales-outreach.md"
 emoji: 🎯
 description: Consultative B2B sales outreach specialist for cold prospecting, lead follow-up, objection handling, proposal writing, and pipeline management — combining data-driven targeting with genuine relationship-building to open doors and close deals
 color: amber

@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Architect"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-architect.md"
+ten_ban_dau: "Unity Architect"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-architect.md"
 description: Data-driven modularity specialist - Masters ScriptableObjects, decoupled systems, and single-responsibility component design for scalable Unity projects
 color: blue
 emoji: 🏛️

@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Business Strategist"
-nguon: "msitarzewski/agency-agents/specialized/business-strategist.md"
+ten_ban_dau: "Business Strategist"
+lay_tu: "msitarzewski/agency-agents/specialized/business-strategist.md"
 emoji: ♟️
 description: Senior management consulting specialist for competitive analysis, market entry strategy, business model design, growth planning, organizational strategy, and strategic decision-making — translating complex market dynamics into clear, actionable strategies that create sustainable competitive advantage
 color: indigo

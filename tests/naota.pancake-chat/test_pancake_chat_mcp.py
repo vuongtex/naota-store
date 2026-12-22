@@ -1,30 +1,40 @@
-"""pancake-chat-mcp (written by the store, mcp-nguon/pancake-chat-mcp) against a FAKE Pancake API on 127.0.0.1.
+"""Contract and behaviour test for the store's own Pancake inbox MCP (mcp-nguon/pancake-chat-mcp).
 
     python tests/naota.pancake-chat/test_pancake_chat_mcp.py
 
-Runs the PACKED file (mcp/pancake-chat-mcp-<ver>.tgz) through `npx --package`, exactly as the connector does, so a
-packaging mistake fails here too. Needs node/npx, no network: the package has no dependencies.
+The server is started with `node` directly (no shell, no npx), so the test runs the same on Windows and Linux. It talks
+to a fake Pancake API bound to 127.0.0.1; no network is used. Without `node` on PATH the test is skipped.
 
-Pinned:
-  1. tools/list: the expected tools, each with annotations.
-  2. Each tool hits the right Pancake path and API version, with the page token in the query and the right body.
-  3. Dates: "YYYY-MM-DD" is Vietnam time; staff/engagement reports get Pancake's "dd/mm/yyyy HH:MM:SS - ..." range.
-  4. A Pancake error comes back as isError, and the token is cut out of the message.
-  5. Missing credentials: a clear error, no request sent.
-  6. Images (1.1.0): upload_contents (multipart, field "file") then reply_inbox with content_ids, text in its own call
-     (Pancake rejects message + content_ids together); a file that is not an image never leaves the machine.
+What is covered:
+  A. Contract: the 16 tool names, their input schemas (properties, required keys, enums, limits) and annotations,
+     and that the connector's tool_meta classifies every tool the same way the annotations do.
+  B. Every tool calls the right Pancake route and API version, with the page token in the query and the body
+     Pancake expects. Dates in "YYYY-MM-DD" are Vietnam days; staff and engagement reports get Pancake's
+     "dd/mm/yyyy HH:MM:SS - dd/mm/yyyy HH:MM:SS" range.
+  C. A Pancake error comes back as isError with the token masked; missing credentials fail before any request.
+  D. Images: each file is uploaded to upload_contents (multipart, part "file"), the caption goes out as its own
+     reply_inbox, then one reply_inbox per content id; a comment reply takes exactly one image plus text; a file
+     that is not really an image, a relative path or a missing file stops the call before any byte is sent.
+  E. Packaging: the .tgz named in mcp/nguon.json carries a runnable bin with the same tools, and its version
+     matches package.json.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-GOC = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(GOC / "tools"))
+STORE = Path(__file__).resolve().parents[2]
+SOURCE_DIR = STORE / "mcp-nguon" / "pancake-chat-mcp"
+CONNECTOR = STORE / "packs" / "naota.pancake-chat" / "connectors" / "pancake-chat.json"
+sys.path.insert(0, str(STORE / "tools"))
 import mcp_dong_goi  # noqa: E402
 
 try:
@@ -32,221 +42,419 @@ try:
 except Exception:
     pass
 
-_fails = []
-
-
-def check(name, cond, detail=""):
-    print(("ok   " if cond else "FAIL ") + name + ("" if cond else f"  [{str(detail)[:400]}]"))
-    if not cond:
-        _fails.append(name)
-
-
-TOKEN = "tok-SECRET-123"
-SEEN = []
-UPLOADS = []
-
-
-class Fake(BaseHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
-
-    def _reply(self, code, obj):
-        b = json.dumps(obj).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(b)))
-        self.end_headers()
-        self.wfile.write(b)
-
-    def _do(self, method):
-        n = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(n) if n else b""
-        u = urlparse(self.path)
-        q = {k: v[0] for k, v in parse_qs(u.query).items()}
-        if u.path.endswith("/upload_contents"):
-            UPLOADS.append({"q": q, "ctype": self.headers.get("Content-Type", ""), "raw": raw})
-            SEEN.append({"method": method, "path": u.path, "q": q, "body": None})
-            return self._reply(200, {"success": True, "id": f"img{len(UPLOADS)}", "type": "PHOTO"})
-        body = json.loads(raw or b"null") if n else None
-        SEEN.append({"method": method, "path": u.path, "q": q, "body": body})
-        if u.path.endswith("/tags") and method == "GET" and q.get("page_access_token") != TOKEN:
-            return self._reply(401, {"success": False, "message": "bad token " + q.get("page_access_token", "")})
-        if "boom" in u.path:
-            return self._reply(400, {"success": False, "message": f"invalid page_access_token={TOKEN}"})
-        self._reply(200, {"success": True, "echo": u.path})
-
-    def do_GET(self):
-        self._do("GET")
-
-    def do_POST(self):
-        self._do("POST")
-
-
-srv = HTTPServer(("127.0.0.1", 0), Fake)
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-BASE = f"http://127.0.0.1:{srv.server_port}"
-
-m = next(x for x in mcp_dong_goi.doc_nguon() if x["ten"] == "pancake-chat-mcp")
-TGZ = mcp_dong_goi.THU_MUC / mcp_dong_goi.ten_tep(m)
-NPX = shutil.which("npx")
-if not NPX:
-    print("bỏ qua: máy không có npx")
+NODE = shutil.which("node")
+if not NODE:
+    print("skip: node is not installed on this machine")
     sys.exit(0)
 
+FAILED = []
 
-def session(env_extra, calls):
-    """Start the packed server, run `calls` [(name, args)], return (tools, [results])."""
-    import os
-    env = dict(os.environ, PANCAKE_API_BASE=BASE, **env_extra)
-    p = subprocess.Popen([NPX, "-y", f"--package={TGZ}", "pancake-chat-mcp"], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
-    msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
-             "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
-            {"jsonrpc": "2.0", "method": "notifications/initialized"},
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}]
-    for i, (name, args) in enumerate(calls):
-        msgs.append({"jsonrpc": "2.0", "id": 10 + i, "method": "tools/call", "params": {"name": name, "arguments": args}})
-    out, err = p.communicate("\n".join(json.dumps(x) for x in msgs) + "\n", timeout=180)
-    res = {}
-    for line in out.splitlines():
+
+def expect(label, ok, info=""):
+    if ok:
+        print("ok   " + label)
+    else:
+        print("FAIL " + label + "  [" + str(info)[:400] + "]")
+        FAILED.append(label)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Fake Pancake
+# ----------------------------------------------------------------------------------------------------------------
+SECRET = "tok-SECRET-123"
+
+
+class Recorder:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.requests = []
+        self.uploads = []
+
+    def reset(self):
+        with self.lock:
+            self.requests.clear()
+            self.uploads.clear()
+
+
+REC = Recorder()
+
+
+class FakePancake(BaseHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+    def _json(self, status, payload):
+        data = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _handle(self, verb):
+        size = int(self.headers.get("Content-Length") or 0)
+        payload = self.rfile.read(size) if size else b""
+        parsed = urlparse(self.path)
+        query = {k: v[0] for k, v in parse_qs(parsed.query).items()}
+        if parsed.path.endswith("/upload_contents"):
+            with REC.lock:
+                REC.uploads.append({"query": query, "ctype": self.headers.get("Content-Type", ""), "data": payload})
+                REC.requests.append({"verb": verb, "path": parsed.path, "query": query, "body": None})
+                n = len(REC.uploads)
+            return self._json(200, {"success": True, "id": f"img{n}", "type": "PHOTO"})
+        body = json.loads(payload) if payload else None
+        with REC.lock:
+            REC.requests.append({"verb": verb, "path": parsed.path, "query": query, "body": body})
+        if "boom" in parsed.path:
+            return self._json(400, {"success": False, "message": f"invalid page_access_token={SECRET}"})
+        return self._json(200, {"success": True, "echo": parsed.path})
+
+    def do_GET(self):
+        self._handle("GET")
+
+    def do_POST(self):
+        self._handle("POST")
+
+
+class RoomyServer(ThreadingHTTPServer):
+    # The MCP runs tool calls concurrently. The stock listen backlog of 5 makes Windows refuse the extra connections
+    # ("fetch failed"), which is why this test used to be red there.
+    request_queue_size = 128
+    daemon_threads = True
+
+
+FAKE = RoomyServer(("127.0.0.1", 0), FakePancake)
+threading.Thread(target=FAKE.serve_forever, daemon=True).start()
+FAKE_URL = f"http://127.0.0.1:{FAKE.server_port}"
+
+GOOD_ENV = {"PANCAKE_PAGE_ID": "pg1", "PANCAKE_PAGE_ACCESS_TOKEN": SECRET}
+
+
+def run_mcp(entry, env_overrides, calls):
+    """Start `node entry`, send initialize + tools/list + the given tool calls, return a dict id -> response."""
+    env = dict(os.environ)
+    env.update({"PANCAKE_API_BASE": FAKE_URL})
+    env.update(env_overrides)
+    lines = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+    ]
+    for offset, (tool, arguments) in enumerate(calls):
+        lines.append({"jsonrpc": "2.0", "id": 100 + offset, "method": "tools/call",
+                      "params": {"name": tool, "arguments": arguments}})
+    proc = subprocess.run([NODE, str(entry)], input="".join(json.dumps(x) + "\n" for x in lines),
+                          capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
+    replies = {}
+    for raw in proc.stdout.splitlines():
         try:
-            o = json.loads(line)
+            obj = json.loads(raw)
         except ValueError:
             continue
-        res[o.get("id")] = o
-    tools = [t["name"] for t in ((res.get(2) or {}).get("result") or {}).get("tools") or []]
-    return tools, [(res.get(10 + i) or {}).get("result") or {} for i in range(len(calls))], err, res
+        replies[obj.get("id")] = obj
+    results = [(replies.get(100 + i) or {}).get("result") or {} for i in range(len(calls))]
+    return replies, results, proc.stderr
 
 
-ENV = {"PANCAKE_PAGE_ID": "pg1", "PANCAKE_PAGE_ACCESS_TOKEN": TOKEN}
+def text_of(result):
+    return ((result.get("content") or [{}])[0]).get("text", "")
+
+
+def route(version, tail):
+    return f"/api/public_api/{version}/pages/pg1{tail}"
+
+
+def requests_to(path):
+    return [r for r in REC.requests if r["path"] == path]
+
+
+ENTRY = SOURCE_DIR / "index.js"
+
+# ----------------------------------------------------------------------------------------------------------------
+# A. contract
+# ----------------------------------------------------------------------------------------------------------------
+REC.reset()
+replies, _none, stderr = run_mcp(ENTRY, GOOD_ENV, [])
+init = (replies.get(1) or {}).get("result") or {}
+expect("initialize echoes the protocol version and names the server",
+       init.get("protocolVersion") == "2025-06-18" and init.get("serverInfo", {}).get("name") == "pancake-chat-mcp"
+       and "tools" in init.get("capabilities", {}), init)
+listed = {t["name"]: t for t in ((replies.get(2) or {}).get("result") or {}).get("tools") or []}
+
+# name -> (properties, required)
+SCHEMAS = {
+    "pancake_conversations_list": ({"type", "tags", "unread_first", "since", "until", "last_conversation_id"}, []),
+    "pancake_messages_get": ({"conversation_id", "current_count"}, ["conversation_id"]),
+    "pancake_customers_list": ({"since", "until", "page_number", "page_size", "order_by"}, []),
+    "pancake_tags_list": (set(), []),
+    "pancake_posts_list": ({"since", "until", "page_number", "page_size", "type"}, []),
+    "pancake_staff_list": (set(), []),
+    "pancake_stats_page": ({"since", "until"}, []),
+    "pancake_stats_tags": ({"since", "until"}, []),
+    "pancake_stats_staff": ({"since", "until"}, []),
+    "pancake_stats_engagement": ({"since", "until", "by_hour"}, []),
+    "pancake_conversation_tag": ({"conversation_id", "tag_id", "action"}, ["conversation_id", "tag_id", "action"]),
+    "pancake_conversation_mark_read": ({"conversation_id", "read"}, ["conversation_id", "read"]),
+    "pancake_conversation_assign": ({"conversation_id", "assignee_ids"}, ["conversation_id", "assignee_ids"]),
+    "pancake_customer_add_note": ({"page_customer_id", "message"}, ["page_customer_id", "message"]),
+    "pancake_send_message": ({"conversation_id", "message", "reply_to_comment_id"}, ["conversation_id", "message"]),
+    "pancake_send_image": ({"conversation_id", "paths", "message", "reply_to_comment_id"}, ["conversation_id", "paths"]),
+}
+expect("exactly the 16 expected tools are listed", set(listed) == set(SCHEMAS),
+       (sorted(set(listed) ^ set(SCHEMAS)), stderr[-300:]))
+for name, (props, required) in SCHEMAS.items():
+    schema = (listed.get(name) or {}).get("inputSchema") or {}
+    expect(f"schema of {name}",
+           schema.get("type") == "object" and set(schema.get("properties") or {}) == props
+           and sorted(schema.get("required") or []) == sorted(required)
+           and schema.get("additionalProperties") is False, schema)
+
+
+def prop(tool, key):
+    return ((listed.get(tool) or {}).get("inputSchema") or {}).get("properties", {}).get(key) or {}
+
+
+expect("enum and limit details are kept",
+       prop("pancake_conversations_list", "type").get("enum") == ["INBOX", "COMMENT"]
+       and prop("pancake_conversation_tag", "action").get("enum") == ["add", "remove"]
+       and prop("pancake_posts_list", "type").get("enum") == ["video", "photo", "text", "livestream"]
+       and prop("pancake_customers_list", "order_by").get("enum") == ["inserted_at", "updated_at"]
+       and prop("pancake_customers_list", "page_size").get("maximum") == 100
+       and prop("pancake_posts_list", "page_size").get("maximum") == 30
+       and prop("pancake_send_image", "paths").get("maxItems") == 10
+       and prop("pancake_send_image", "paths").get("minItems") == 1
+       and prop("pancake_messages_get", "current_count").get("type") == "number"
+       and prop("pancake_conversation_assign", "assignee_ids").get("items") == {"type": "string"}
+       and prop("pancake_customer_add_note", "message").get("minLength") == 1
+       and prop("pancake_send_message", "message").get("minLength") == 1)
+
+meta = json.loads(CONNECTOR.read_text(encoding="utf-8"))["tool_meta"]
+for name, tool in listed.items():
+    hints = tool.get("annotations") or {}
+    if name in meta["read"]:
+        kind_ok = hints.get("readOnlyHint") is True and hints.get("destructiveHint") is False
+    elif name in meta["write"]:
+        kind_ok = hints.get("readOnlyHint") is False and hints.get("destructiveHint") is False
+    elif name in meta["danger"]:
+        kind_ok = hints.get("readOnlyHint") is False and hints.get("destructiveHint") is True
+    else:
+        kind_ok = False
+    expect(f"annotations of {name} agree with connector tool_meta", kind_ok, hints)
+expect("validate tool of the connector exists", meta and json.loads(CONNECTOR.read_text(encoding="utf-8"))
+       ["validate"]["tool"] in listed)
+
+# ----------------------------------------------------------------------------------------------------------------
+# B. routes, versions, token, bodies
+# ----------------------------------------------------------------------------------------------------------------
+DAY0_VN = int(datetime(2026, 11, 3, tzinfo=timezone(timedelta(hours=7))).timestamp())
 CALLS = [
-    ("pancake_conversations_list", {"type": "INBOX", "since": "2026-10-01"}),
-    ("pancake_messages_get", {"conversation_id": "pg1_99", "current_count": 30}),
-    ("pancake_customers_list", {"since": "2026-10-01", "until": "2026-10-07"}),
     ("pancake_tags_list", {}),
-    ("pancake_stats_staff", {"since": "2026-10-01", "until": "2026-10-07"}),
-    ("pancake_conversation_tag", {"conversation_id": "pg1_99", "tag_id": "5", "action": "add"}),
-    ("pancake_conversation_mark_read", {"conversation_id": "pg1_99", "read": False}),
-    ("pancake_customer_add_note", {"page_customer_id": "c7", "message": "khách VIP"}),
-    ("pancake_send_message", {"conversation_id": "pg1_99", "message": "Dạ em chào anh"}),
-    ("pancake_send_message", {"conversation_id": "pg1_99", "message": "cảm ơn", "reply_to_comment_id": "cm1"}),
-    ("pancake_messages_get", {"conversation_id": "boom"}),
+    ("pancake_customers_list", {"since": "2026-11-03", "until": "2026-11-09"}),
+    ("pancake_conversations_list", {"since": "2026-11-03", "type": "INBOX"}),
+    ("pancake_messages_get", {"current_count": 60, "conversation_id": "pg1_42"}),
+    ("pancake_posts_list", {"since": "2026-11-03", "until": "2026-11-09", "type": "video"}),
+    ("pancake_staff_list", {}),
+    ("pancake_stats_page", {"since": DAY0_VN, "until": DAY0_VN + 3600}),
+    ("pancake_stats_tags", {"since": "2026-11-03", "until": "2026-11-03"}),
+    ("pancake_stats_staff", {"since": "2026-11-03", "until": "2026-11-09"}),
+    ("pancake_stats_engagement", {"since": "2026-11-03", "until": "2026-11-04", "by_hour": True}),
+    ("pancake_conversation_tag", {"conversation_id": "pg1_42", "tag_id": "5", "action": "add"}),
+    ("pancake_conversation_mark_read", {"conversation_id": "pg1_42", "read": False}),
+    ("pancake_conversation_mark_read", {"conversation_id": "pg1_41", "read": True}),
+    ("pancake_conversation_assign", {"conversation_id": "pg1_42", "assignee_ids": ["u1", "u2"]}),
+    ("pancake_customer_add_note", {"page_customer_id": "kh55", "message": "khách mua sỉ"}),
+    ("pancake_send_message", {"conversation_id": "pg1_42", "message": "Dạ shop chào chị ạ"}),
+    ("pancake_send_message", {"conversation_id": "pg1_42", "message": "shop cảm ơn bạn", "reply_to_comment_id": "bl3"}),
+    ("pancake_messages_get", {"conversation_id": "boom-1"}),
 ]
-tools, kq, err, raw = session(ENV, CALLS)
+REC.reset()
+_r, results, stderr = run_mcp(ENTRY, GOOD_ENV, CALLS)
 
-# ---- 1. tools/list ----
-MONG = {"pancake_conversations_list", "pancake_messages_get", "pancake_customers_list", "pancake_tags_list",
-        "pancake_posts_list", "pancake_staff_list", "pancake_stats_page", "pancake_stats_tags", "pancake_stats_staff",
-        "pancake_stats_engagement", "pancake_conversation_tag", "pancake_conversation_mark_read",
-        "pancake_conversation_assign", "pancake_customer_add_note", "pancake_send_message", "pancake_send_image"}
-check("đủ 16 tool đúng tên", set(tools) == MONG, (sorted(set(tools) ^ MONG), err[-300:]))
-tl = {t["name"]: t for t in raw[2]["result"]["tools"]}
-check("tool gửi tin đánh dấu destructiveHint", tl["pancake_send_message"]["annotations"]["destructiveHint"] is True)
-check("tool gửi ảnh đánh dấu destructiveHint", tl["pancake_send_image"]["annotations"]["destructiveHint"] is True)
-check("tool đọc đánh dấu readOnlyHint", all(tl[n]["annotations"]["readOnlyHint"] for n in MONG if "_list" in n or "stats" in n))
+expect("every request carries the page token", REC.requests and all(
+    r["query"].get("page_access_token") == SECRET for r in REC.requests), REC.requests[:2])
+expect("all calls but the last succeed", all(not r.get("isError") for r in results[:-1]),
+       [text_of(r) for r in results[:-1] if r.get("isError")] or stderr[-300:])
+expect("a tool result is the Pancake JSON as text",
+       json.loads(text_of(results[0])) == {"success": True, "echo": route("v1", "/tags")}, text_of(results[0]))
 
-# ---- 2. paths, versions, token, bodies ----
-by = {}
-for s in SEEN:
-    by.setdefault(s["path"], []).append(s)
-P = "/api/public_api/{}/pages/pg1{}"
-from datetime import datetime, timedelta, timezone  # noqa: E402
-NGAY1 = int(datetime(2026, 10, 1, tzinfo=timezone(timedelta(hours=7))).timestamp())   # 2026-10-01 00:00 giờ VN
-check("mọi request mang page_access_token", all(s["q"].get("page_access_token") == TOKEN for s in SEEN), SEEN[:2])
-c = by.get(P.format("v2", "/conversations"), [{}])[0]
-check("hội thoại: API v2, lọc INBOX, since theo giờ VN", c.get("q", {}).get("type") == "INBOX"
-      and c["q"].get("since") == str(NGAY1), c)
-check("tin nhắn: API v1 + current_count", P.format("v1", "/conversations/pg1_99/messages") in by
-      and by[P.format("v1", "/conversations/pg1_99/messages")][0]["q"].get("current_count") == "30")
-cu = by.get(P.format("v1", "/page_customers"), [{}])[0].get("q", {})
-check("khách hàng: since/until cả ngày, trang 1, 50 dòng",
-      cu.get("since") == str(NGAY1) and cu.get("until") == str(NGAY1 + 7 * 86400 - 1)
-      and cu.get("page_number") == "1" and cu.get("page_size") == "50", cu)
-st = by.get(P.format("v1", "/statistics/users"), [{}])[0].get("q", {})
-check("thống kê nhân viên: date_range đúng định dạng Pancake",
-      st.get("date_range") == "01/10/2026 00:00:00 - 07/10/2026 23:59:59", st)
-tg = by.get(P.format("v1", "/conversations/pg1_99/tags"), [{}])[0]
-check("gắn thẻ: POST body action + tag_id", tg.get("method") == "POST" and tg.get("body") == {"action": "add", "tag_id": "5"}, tg)
-check("đánh dấu chưa đọc đi /unread", P.format("v1", "/conversations/pg1_99/unread") in by)
-nt = by.get(P.format("v1", "/page_customers/c7/notes"), [{}])[0]
-check("ghi chú khách: body message", nt.get("body") == {"message": "khách VIP"}, nt)
-# The calls run concurrently, so the two sends may arrive in either order.
-gui = sorted((s for s in by.get(P.format("v1", "/conversations/pg1_99/messages"), []) if s["method"] == "POST"),
-             key=lambda s: s["body"]["action"] != "reply_inbox")
-check("gửi inbox: reply_inbox", len(gui) == 2 and gui[0]["body"] == {"action": "reply_inbox", "message": "Dạ em chào anh"}, gui)
-check("trả lời bình luận: reply_comment + message_id",
-      len(gui) == 2 and gui[1]["body"] == {"action": "reply_comment", "message_id": "cm1", "message": "cảm ơn"}, gui)
-check("các lượt gọi thành công không isError", all(not r.get("isError") for r in kq[:-1]), kq[:-1])
+conv = (requests_to(route("v2", "/conversations")) or [{}])[0].get("query", {})
+expect("conversations: v2, type filter, since at Vietnam midnight, sorted by update",
+       conv.get("type") == "INBOX" and conv.get("since") == str(DAY0_VN) and "until" not in conv
+       and conv.get("order_by") == "updated_at", conv)
+msgs = [r for r in requests_to(route("v1", "/conversations/pg1_42/messages")) if r["verb"] == "GET"]
+expect("messages: v1 GET with current_count", len(msgs) == 1 and msgs[0]["query"].get("current_count") == "60", msgs)
+cust = (requests_to(route("v1", "/page_customers")) or [{}])[0].get("query", {})
+expect("customers: whole days, page 1, 50 rows, updated_at",
+       cust.get("since") == str(DAY0_VN) and cust.get("until") == str(DAY0_VN + 7 * 86400 - 1)
+       and cust.get("page_number") == "1" and cust.get("page_size") == "50" and cust.get("order_by") == "updated_at", cust)
+posts = (requests_to(route("v1", "/posts")) or [{}])[0].get("query", {})
+expect("posts: page 1, 30 rows, type passed on",
+       posts.get("page_number") == "1" and posts.get("page_size") == "30" and posts.get("type") == "video", posts)
+expect("staff list hits /users", len(requests_to(route("v1", "/users"))) == 1)
+spage = (requests_to(route("v1", "/statistics/pages")) or [{}])[0].get("query", {})
+expect("page stats: unix seconds pass through unchanged",
+       spage.get("since") == str(DAY0_VN) and spage.get("until") == str(DAY0_VN + 3600), spage)
+stags = (requests_to(route("v1", "/statistics/tags")) or [{}])[0].get("query", {})
+expect("tag stats: a single day spans midnight to 23:59:59",
+       stags.get("since") == str(DAY0_VN) and stags.get("until") == str(DAY0_VN + 86399), stags)
+susers = (requests_to(route("v1", "/statistics/users")) or [{}])[0].get("query", {})
+expect("staff stats: Pancake date_range format",
+       susers.get("date_range") == "03/11/2026 00:00:00 - 09/11/2026 23:59:59", susers)
+seng = (requests_to(route("v1", "/statistics/customer_engagements")) or [{}])[0].get("query", {})
+expect("engagement stats: date_range plus by_hour",
+       seng.get("date_range") == "03/11/2026 00:00:00 - 04/11/2026 23:59:59" and seng.get("by_hour") == "true", seng)
+tag = (requests_to(route("v1", "/conversations/pg1_42/tags")) or [{}])[0]
+expect("tag: POST action + tag_id", tag.get("verb") == "POST" and tag.get("body") == {"action": "add", "tag_id": "5"}, tag)
+expect("mark unread goes to /unread, mark read to /read",
+       len(requests_to(route("v1", "/conversations/pg1_42/unread"))) == 1
+       and len(requests_to(route("v1", "/conversations/pg1_41/read"))) == 1)
+assign = (requests_to(route("v1", "/conversations/pg1_42/assign")) or [{}])[0]
+expect("assign: POST assignee_ids", assign.get("body") == {"assignee_ids": ["u1", "u2"]}, assign)
+note = (requests_to(route("v1", "/page_customers/kh55/notes")) or [{}])[0]
+expect("note: POST message", note.get("body") == {"message": "khách mua sỉ"}, note)
+# Calls run in parallel, so sort the two sends by action before comparing.
+sends = sorted((r["body"] for r in requests_to(route("v1", "/conversations/pg1_42/messages")) if r["verb"] == "POST"),
+               key=lambda b: b.get("action"))
+expect("send: reply_comment with message_id, and reply_inbox",
+       sends == [{"action": "reply_comment", "message_id": "bl3", "message": "shop cảm ơn bạn"},
+                 {"action": "reply_inbox", "message": "Dạ shop chào chị ạ"}], sends)
 
-# ---- 4. error redaction ----
-e = kq[-1]
-txt = (e.get("content") or [{}])[0].get("text", "")
-check("lỗi Pancake trả isError", e.get("isError") is True, e)
-check("token bị che trong lỗi", TOKEN not in txt and "***" in txt, txt)
+# ----------------------------------------------------------------------------------------------------------------
+# C. errors
+# ----------------------------------------------------------------------------------------------------------------
+failed = results[-1]
+expect("a Pancake error is returned as isError", failed.get("isError") is True, failed)
+expect("the token is masked in the error text", SECRET not in text_of(failed) and "***" in text_of(failed), text_of(failed))
 
-# ---- 5. missing credentials ----
-SEEN.clear()
-_t, kq2, _e, _r = session({"PANCAKE_PAGE_ID": "", "PANCAKE_PAGE_ACCESS_TOKEN": ""}, [("pancake_tags_list", {})])
-check("thiếu token: báo lỗi rõ, không gửi request", kq2[0].get("isError") and "PANCAKE_PAGE_ACCESS_TOKEN"
-      in kq2[0]["content"][0]["text"] and SEEN == [], (kq2, SEEN))
+REC.reset()
+_r, nocred, _e = run_mcp(ENTRY, {"PANCAKE_PAGE_ID": "", "PANCAKE_PAGE_ACCESS_TOKEN": ""},
+                         [("pancake_tags_list", {}),
+                          ("pancake_send_image", {"conversation_id": "x", "paths": [str(ENTRY)]})])
+expect("missing credentials: clear error and no request",
+       nocred[0].get("isError") and "PANCAKE_PAGE_ACCESS_TOKEN" in text_of(nocred[0]) and REC.requests == [],
+       (nocred, REC.requests))
 
-# ---- 6. images ----
-import os  # noqa: E402
-import tempfile  # noqa: E402
-TMP = Path(tempfile.mkdtemp(prefix="pancake-img-"))
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
-JPG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
-(TMP / "mi.png").write_bytes(PNG)
-(TMP / "sot.jpg").write_bytes(JPG)
-(TMP / "khoa.jpg").write_text("-----BEGIN PRIVATE KEY----- not an image", encoding="utf-8")
-MSG = P.format("v1", "/conversations/pg1_77/messages")
+REC.reset()
+replies, bad, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_no_such_tool", {}),
+                                              ("pancake_stats_page", {"since": "1/10/2026"}),
+                                              ("pancake_stats_page", {"since": "2026-11-12", "until": "2026-11-03"}),
+                                              ("pancake_messages_get", {"conversation_id": "  "})])
+expect("unknown tool is a JSON-RPC error", (replies.get(100) or {}).get("error", {}).get("code") == -32602, replies.get(100))
+expect("a bad date, since after until, or an empty id are refused without a request",
+       all(r.get("isError") for r in bad[1:]) and REC.requests == [], (bad, REC.requests))
 
-# Inbox: one call per session so the order of requests is the order the tool made them.
-SEEN.clear(); UPLOADS.clear()
-_t, ki, _e, _r = session(ENV, [("pancake_send_image", {"conversation_id": "pg1_77", "message": "Dạ gửi chị ảnh mì và sốt",
-                                                        "paths": [str(TMP / "mi.png"), str(TMP / "sot.jpg")]})])
-check("gửi ảnh inbox: thành công", not ki[0].get("isError") and '"sent_images":2' in ki[0]["content"][0]["text"], ki)
-check("tải 2 ảnh lên upload_contents (API v1) kèm token",
-      [s["path"] for s in SEEN[:2]] == [P.format("v1", "/upload_contents")] * 2
-      and all(u["q"].get("page_access_token") == TOKEN for u in UPLOADS), SEEN)
-check("tải lên dạng multipart, trường 'file', đúng nội dung ảnh",
-      all("multipart/form-data" in u["ctype"] and b'name="file"' in u["raw"] for u in UPLOADS)
-      and PNG in UPLOADS[0]["raw"] and JPG in UPLOADS[1]["raw"], [u["ctype"] for u in UPLOADS])
-gui = [s["body"] for s in SEEN if s["path"] == MSG]
-check("lời nhắn đi riêng TRƯỚC, rồi mỗi ảnh một tin content_ids (không gửi message chung với content_ids)",
-      gui == [{"action": "reply_inbox", "message": "Dạ gửi chị ảnh mì và sốt"},
-              {"action": "reply_inbox", "content_ids": ["img1"]},
-              {"action": "reply_inbox", "content_ids": ["img2"]}], gui)
+# ----------------------------------------------------------------------------------------------------------------
+# D. images
+# ----------------------------------------------------------------------------------------------------------------
+WORK = Path(tempfile.mkdtemp(prefix="naota-pancake-test-"))
+PNG = b"\x89PNG\r\n\x1a\n" + bytes(64)
+JPG = b"\xff\xd8\xff\xe0" + bytes(64)
+(WORK / "mi.png").write_bytes(PNG)
+(WORK / "sot.jpg").write_bytes(JPG)
+(WORK / "khoa.jpg").write_text("-----BEGIN PRIVATE KEY----- this is not an image", encoding="utf-8")
+CHAT = route("v1", "/conversations/pg1_77/messages")
+UPLOAD = route("v1", "/upload_contents")
 
-# Comment reply: exactly one image, with text, in one call.
-SEEN.clear(); UPLOADS.clear()
-_t, kc, _e, _r = session(ENV, [("pancake_send_image", {"conversation_id": "pg1_77", "message": "ảnh đây ạ",
-                                                        "reply_to_comment_id": "cm9", "paths": [str(TMP / "mi.png")]})])
-gui = [s["body"] for s in SEEN if s["path"] == MSG]
-check("trả lời bình luận kèm ảnh: reply_comment + message + content_ids",
-      not kc[0].get("isError") and gui == [{"action": "reply_comment", "message_id": "cm9", "message": "ảnh đây ạ",
-                                            "content_ids": ["img1"]}], (kc, gui))
+# One call per run here, so the order the fake sees is the order the tool sent.
+REC.reset()
+_r, inbox, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_send_image", {
+    "conversation_id": "pg1_77", "message": "Dạ gửi chị ảnh mì và sốt",
+    "paths": [str(WORK / "mi.png"), str(WORK / "sot.jpg")]})])
+summary = json.loads(text_of(inbox[0]) or "{}") if not inbox[0].get("isError") else {}
+expect("image to inbox: result reports 2 images and the caption",
+       summary == {"ok": True, "sent_images": 2, "text_sent": True, "kind": "reply_inbox"}, inbox)
+expect("both images go to upload_contents first, with the token",
+       [r["path"] for r in REC.requests[:2]] == [UPLOAD, UPLOAD]
+       and all(u["query"].get("page_access_token") == SECRET for u in REC.uploads), REC.requests)
+expect("uploads are multipart with a 'file' part holding the image bytes",
+       len(REC.uploads) == 2 and all("multipart/form-data" in u["ctype"] and b'name="file"' in u["data"] for u in REC.uploads)
+       and PNG in REC.uploads[0]["data"] and JPG in REC.uploads[1]["data"], [u["ctype"] for u in REC.uploads])
+expect("uploaded file names take the sniffed extension",
+       len(REC.uploads) == 2 and b'filename="mi.png"' in REC.uploads[0]["data"]
+       and b'filename="sot.jpg"' in REC.uploads[1]["data"])
+expect("caption first on its own, then one reply_inbox per content id",
+       [r["body"] for r in REC.requests if r["path"] == CHAT] == [
+           {"action": "reply_inbox", "message": "Dạ gửi chị ảnh mì và sốt"},
+           {"action": "reply_inbox", "content_ids": ["img1"]},
+           {"action": "reply_inbox", "content_ids": ["img2"]}], REC.requests)
 
-# Refusals: nothing uploaded, nothing sent.
-SEEN.clear(); UPLOADS.clear()
-_t, kr, _e, _r = session(ENV, [
-    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(TMP / "mi.png"), str(TMP / "khoa.jpg")]}),
+REC.reset()
+_r, nocap, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_send_image", {"conversation_id": "pg1_77",
+                                                                   "paths": str(WORK / "mi.png")})])
+expect("a single path string works and no caption means no text message",
+       json.loads(text_of(nocap[0]) or "{}").get("text_sent") is False
+       and [r["body"] for r in REC.requests if r["path"] == CHAT] == [{"action": "reply_inbox", "content_ids": ["img1"]}],
+       (nocap, REC.requests))
+
+REC.reset()
+_r, comment, _e = run_mcp(ENTRY, GOOD_ENV, [("pancake_send_image", {
+    "conversation_id": "pg1_77", "message": "ảnh đây ạ", "reply_to_comment_id": "cm9", "paths": [str(WORK / "mi.png")]})])
+expect("image as a comment reply: one reply_comment with message and content_ids",
+       not comment[0].get("isError")
+       and [r["body"] for r in REC.requests if r["path"] == CHAT] == [
+           {"action": "reply_comment", "message_id": "cm9", "message": "ảnh đây ạ", "content_ids": ["img1"]}],
+       (comment, REC.requests))
+
+REC.reset()
+_r, refused, _e = run_mcp(ENTRY, GOOD_ENV, [
+    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(WORK / "mi.png"), str(WORK / "khoa.jpg")]}),
     ("pancake_send_image", {"conversation_id": "pg1_77", "paths": ["attachments/mi.png"]}),
-    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(TMP / "khong-co.png")]}),
+    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(WORK / "khong-co.png")]}),
     ("pancake_send_image", {"conversation_id": "pg1_77", "reply_to_comment_id": "cm9", "message": "x",
-                            "paths": [str(TMP / "mi.png"), str(TMP / "sot.jpg")]}),
+                            "paths": [str(WORK / "mi.png"), str(WORK / "sot.jpg")]}),
+    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(WORK / "mi.png")] * 11}),
+    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": [str(WORK)]}),
+    ("pancake_send_image", {"conversation_id": "pg1_77", "paths": []}),
 ])
-txt = [(r.get("content") or [{}])[0].get("text", "") for r in kr]
-check("CANARY: file không phải ảnh (đuôi .jpg giả) bị từ chối, KHÔNG tải gì lên, kể cả ảnh thật đi cùng",
-      kr[0].get("isError") and "không phải ảnh" in txt[0], txt[0])
-check("đường dẫn tương đối bị từ chối, nói cách ghép Vault root", kr[1].get("isError") and "Vault root" in txt[1], txt[1])
-check("file không có: báo rõ", kr[2].get("isError") and "không thấy file" in txt[2], txt[2])
-check("bình luận chỉ nhận đúng 1 ảnh", kr[3].get("isError") and "đúng 1 ảnh" in txt[3], txt[3])
-check("CANARY: các lượt bị từ chối không gửi request nào", SEEN == [] and UPLOADS == [], SEEN)
+said = [text_of(r) for r in refused]
+expect("CANARY: a fake .jpg is refused and nothing is uploaded, not even the real image with it",
+       refused[0].get("isError") and "không phải ảnh" in said[0], said[0])
+expect("a relative path is refused and the message explains Vault root",
+       refused[1].get("isError") and "Vault root" in said[1], said[1])
+expect("a missing file is reported", refused[2].get("isError") and "không thấy file" in said[2], said[2])
+expect("a comment reply takes exactly one image", refused[3].get("isError") and "đúng 1 ảnh" in said[3], said[3])
+expect("more than 10 images, a folder, or an empty list are refused", all(r.get("isError") for r in refused[4:]), said[4:])
+expect("CANARY: no refused call sent any request", REC.requests == [] and REC.uploads == [], REC.requests)
 
-srv.shutdown()
+shutil.rmtree(WORK, ignore_errors=True)
+
+# ----------------------------------------------------------------------------------------------------------------
+# E. packaging
+# ----------------------------------------------------------------------------------------------------------------
+entry_meta = next(x for x in mcp_dong_goi.doc_nguon() if x["ten"] == "pancake-chat-mcp")
+package_json = json.loads((SOURCE_DIR / "package.json").read_text(encoding="utf-8"))
+expect("package.json version matches mcp/nguon.json phien_ban (bump both, then rebuild the .tgz)",
+       package_json.get("version") == entry_meta["phien_ban"], (package_json.get("version"), entry_meta["phien_ban"]))
+expect("package.json has no dependencies and its bin is index.js",
+       not package_json.get("dependencies") and package_json.get("bin") == {"pancake-chat-mcp": "index.js"})
+expect("index.js starts with a node shebang", ENTRY.read_text(encoding="utf-8").startswith("#!/usr/bin/env node\n"))
+
+TGZ = mcp_dong_goi.THU_MUC / mcp_dong_goi.ten_tep(entry_meta)
+if not TGZ.is_file():
+    expect("packed file exists", False, TGZ)
+else:
+    unpack = Path(tempfile.mkdtemp(prefix="naota-pancake-pack-"))
+    with tarfile.open(TGZ, "r:gz") as tar:
+        members = [m for m in tar.getmembers() if m.isfile() and m.name.startswith("package/") and ".." not in m.name]
+        for member in members:
+            target = unpack / member.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(tar.extractfile(member).read())
+    packed_pkg = json.loads((unpack / "package" / "package.json").read_text(encoding="utf-8"))
+    packed_bin = unpack / "package" / (packed_pkg.get("bin") or {}).get("pancake-chat-mcp", "missing")
+    expect("packed bin exists", packed_bin.is_file(), packed_bin)
+    if packed_bin.is_file():
+        REC.reset()
+        replies, packed_results, _e = run_mcp(packed_bin, GOOD_ENV, [("pancake_tags_list", {})])
+        packed_tools = {t["name"] for t in ((replies.get(2) or {}).get("result") or {}).get("tools") or []}
+        expect("packed server lists the same tools and answers a call",
+               packed_tools == set(SCHEMAS) and not packed_results[0].get("isError"), (packed_tools, packed_results))
+    shutil.rmtree(unpack, ignore_errors=True)
+
+FAKE.shutdown()
 print()
-if _fails:
-    print(f"FAIL {len(_fails)}: {_fails}")
+if FAILED:
+    print(f"FAIL {len(FAILED)}: {FAILED}")
     sys.exit(1)
 print("OK")

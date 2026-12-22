@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "OrgScript Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-orgscript-engineer.md"
+ten_ban_dau: "OrgScript Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-orgscript-engineer.md"
 description: Expert in designing, parsing, and implementing OrgScript grammar, AST validation, and business logic definitions.
 color: green
 emoji: 📜

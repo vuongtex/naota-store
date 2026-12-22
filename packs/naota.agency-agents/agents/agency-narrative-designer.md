@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Narrative Designer"
-nguon: "msitarzewski/agency-agents/game-development/narrative-designer.md"
+ten_ban_dau: "Narrative Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/narrative-designer.md"
 description: Story systems and dialogue architect - Masters GDD-aligned narrative design, branching dialogue, lore architecture, and environmental storytelling across all game engines
 color: red
 emoji: 📖

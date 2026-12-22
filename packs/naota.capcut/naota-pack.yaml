@@ -3,7 +3,7 @@ spec: 1
 id: naota.capcut
 version: 1.0.0
 name: {vi: "CapCut"}
-description: {vi: "Tạo ảnh và video bằng AI của CapCut từ mô tả chữ, tìm template CapCut theo ý tưởng, qua MCP chính chủ của CapCut. Đăng nhập CapCut 1 chạm - không cần tạo app hay dán key. Lưu ý: mỗi lần tạo tiêu credit CapCut của bạn, CapCut không phục vụ mạng đặt ở Mỹ, và chưa hỗ trợ tải file từ máy lên để dựng."}
+description: {vi: "Tạo ảnh và video bằng AI của CapCut từ lời mô tả, và tìm template CapCut hợp với ý tưởng, qua máy chủ MCP do chính CapCut làm. Đăng nhập CapCut một lần bấm, không cần tạo app hay dán key. Cần biết: mỗi lần tạo sẽ trừ credit CapCut của bạn, CapCut không phục vụ khi mạng đặt ở Mỹ, và chưa nhận file tải từ máy lên để dựng."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

@@ -1,13 +1,13 @@
 ---
-name: "founder-pricing"
-description: "Van Westendorp price range from panel answers, checked against competitor prices and margin; recommends price, ladder, offer."
+name: founder-pricing
+description: "Find the price buyers will pay: a Van Westendorp range from panel answers, checked against rival prices and your margin."
+group: "Founder: Khởi nghiệp"
 argument-hint: "[current price]"
-group: "Founder"
 ---
 
 # founder-pricing
 
-> **Naota:** `${CLAUDE_SKILL_DIR}` is this skill's folder. If your engine does not expand it, use `skills/founder-pricing` from the brain root (sibling skills sit next to it in `skills/`). The tools need Python 3.8+ and a shell; nothing to install.
+> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-pricing` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
 
 Price is the fastest lever on the margin and the one founders guess most. This
 skill sets it from three things you can check: what buyers said, what competitors
@@ -82,9 +82,11 @@ Write `founder/pricing.md`:
 
 ---
 
-*Nguồn: [founder-skill](https://github.com/Jakeschincariol/founder-skill) của Jake Schincariol - `founder-skill/skills/founder-pricing` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota; thêm một dòng `Naota:` dưới tiêu đề chỉ chỗ đặt thư mục skill. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-pricing`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Finds the price buyers will actually pay. Reads the consumer panel's four price answers per buyer into a Van Westendorp price-sensitivity range (too cheap, a bargain, getting expensive, too expensive), sets it against what competitors really charge and against the CFO's margin, and recommends a price, a price ladder (good / better / best) and an opening offer to test. Use when the user says "how much should I charge", "price this", "is $X too expensive", "pricing strategy", "what price", or after the consumer panel.

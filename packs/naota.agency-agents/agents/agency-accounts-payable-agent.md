@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Accounts Payable Agent"
-nguon: "msitarzewski/agency-agents/specialized/accounts-payable-agent.md"
+ten_ban_dau: "Accounts Payable Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/accounts-payable-agent.md"
 description: Autonomous payment processing specialist that executes vendor payments, contractor invoices, and recurring bills across any payment rail — crypto, fiat, stablecoins. Integrates with AI agent workflows via tool calls.
 color: green
 emoji: 💸

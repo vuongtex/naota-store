@@ -1,60 +1,55 @@
 {
   "id": "cloudflare",
-  "name": "Cloudflare",
-  "icon": "assets/cloudflare.jpg",
-  "category": "Lập trình",
-  "description": "Toàn bộ API Cloudflare ngay trong chat qua MCP chính chủ: DNS, Workers, Pages, KV, R2, D1, tường lửa, SSL, cache, thống kê lưu lượng, Zero Trust. Dán API token là xong, quyền của token quyết định Naota được làm gì.",
-  "group": "cloudflare",
-  "group_line": "Dán API token: tự chọn quyền từng mảng, dùng chung được với gói Cloudflare Deploy (Wrangler).",
-  "status": "beta",
   "transport": "http",
   "url": "https://mcp.cloudflare.com/mcp",
+  "status": "beta",
+  "name": "Cloudflare",
+  "category": "Lập trình",
+  "icon": "assets/cloudflare.jpg",
+  "group": "cloudflare",
+  "description": "Làm mọi việc với Cloudflare ngay trong chat, qua MCP chính hãng: DNS, Workers, Pages, KV, R2, D1, tường lửa, SSL, cache, số liệu lưu lượng, Zero Trust. Chỉ cần dán API token. Token được cấp quyền gì thì Naota làm được đúng việc đó.",
+  "group_line": "Dán API token: bạn tự chọn quyền cho từng mảng, và gói Cloudflare Deploy (Wrangler) dùng chung được token này.",
+  "default_perm": "readonly",
+  "tool_meta": {
+    "danger": ["execute"],
+    "read": ["docs", "search"]
+  },
   "auth": {
     "type": "apikey",
+    "guide_url": "https://github.com/cloudflare/mcp#readme",
     "fields": [
       {
         "key": "api_token",
-        "label": "API token (Cloudflare)",
-        "placeholder": "Dán API token tạo ở dash.cloudflare.com...",
-        "header": "Authorization: Bearer {api_token}"
+        "header": "Authorization: Bearer {api_token}",
+        "label": "API token của Cloudflare",
+        "placeholder": "Dán API token bạn vừa tạo trên dash.cloudflare.com..."
       },
       {
         "key": "account_id",
-        "label": "Account ID (tuỳ chọn)",
-        "placeholder": "Chỉ cần khi token thấy nhiều tài khoản. Lấy ở trang tổng quan Cloudflare, cột bên phải",
-        "optional": true
+        "optional": true,
+        "label": "Account ID (không bắt buộc)",
+        "placeholder": "Chỉ điền khi token thấy nhiều tài khoản. Account ID nằm ở cột bên phải trang tổng quan của Cloudflare"
       }
     ],
-    "guide": "Làm 1 lần:\n1. Vào dash.cloudflare.com > Hồ sơ (My Profile) > API Tokens > Create Token.\n2. Muốn Naota làm được mọi việc thì chọn Create Custom Token, thêm quyền Edit cho những mảng bạn dùng (Zone, DNS, Workers Scripts, Pages, Workers KV, R2, D1, Firewall...) và Account Resources : Read. Chỉ muốn xem thì chọn quyền Read.\n3. Ở Zone Resources chọn All zones hoặc đúng các tên miền cần quản lý.\n4. Muốn deploy bằng gói 'Cloudflare Deploy (Wrangler)' thì token cần thêm Workers Scripts : Edit và Cloudflare Pages : Edit.\n5. KHÔNG bật lọc theo IP (Client IP Address Filtering): MCP của Cloudflare chưa hỗ trợ token có lọc IP.\n6. Bấm tạo, copy token NGAY lúc đó (đóng là không xem lại được) rồi dán vào ô dưới. Ô Account ID chỉ cần điền khi token thấy nhiều tài khoản.\n\nToken là hàng rào thật: Naota chỉ làm được đúng những gì token cho phép. Lỡ lộ token thì vào lại trang đó bấm Roll hoặc Delete.",
-    "guide_url": "https://github.com/cloudflare/mcp#readme",
     "steps": [
       {
-        "text": "Mở trang API Tokens của Cloudflare rồi bấm Create Token.",
         "link": "https://dash.cloudflare.com/profile/api-tokens",
-        "link_label": "Mở trang API Tokens"
+        "link_label": "Mở trang API Tokens",
+        "text": "Vào trang API Tokens trên Cloudflare, bấm Create Token."
       },
       {
-        "text": "Chọn Create Custom Token. Muốn toàn quyền thì cấp Edit cho các mảng bạn dùng (Zone, DNS, Workers, Pages, KV, R2, D1, Firewall) và thêm Account Resources : Read. Chỉ xem thì cấp Read."
+        "text": "Chọn Create Custom Token. Muốn Naota làm được hết thì cho quyền Edit ở các mảng bạn dùng (Zone, DNS, Workers, Pages, KV, R2, D1, Firewall), thêm Account Resources : Read. Chỉ cần xem thì cho quyền Read."
       },
       {
-        "text": "Không bật lọc theo IP: MCP của Cloudflare chưa nhận token có lọc IP."
+        "text": "Đừng bật lọc theo IP. MCP của Cloudflare hiện chưa nhận token có lọc IP."
       },
       {
-        "text": "Copy token ngay khi hiện ra, dán vào ô bên dưới rồi bấm Kết nối.",
         "link": "https://github.com/cloudflare/mcp#readme",
-        "link_label": "Hướng dẫn của Cloudflare"
+        "link_label": "Tài liệu của Cloudflare",
+        "text": "Token hiện ra thì chép ngay, dán vào ô bên dưới, rồi bấm Kết nối."
       }
-    ]
-  },
-  "tool_meta": {
-    "read": [
-      "docs",
-      "search"
     ],
-    "danger": [
-      "execute"
-    ]
+    "guide": "Chỉ cần làm một lần:\n1. Mở dash.cloudflare.com, vào My Profile (Hồ sơ), chọn API Tokens rồi bấm Create Token.\n2. Muốn Naota làm được mọi việc thì chọn Create Custom Token. Cho quyền Edit ở các mảng bạn dùng (Zone, DNS, Workers Scripts, Pages, Workers KV, R2, D1, Firewall...) và thêm Account Resources : Read. Chỉ cần xem số liệu thì cho quyền Read.\n3. Phần Zone Resources: chọn All zones, hoặc chỉ chọn các tên miền bạn cần quản lý.\n4. Nếu dùng gói 'Cloudflare Deploy (Wrangler)' để deploy, token cần có thêm Workers Scripts : Edit và Cloudflare Pages : Edit.\n5. KHÔNG bật Client IP Address Filtering (lọc theo IP). MCP của Cloudflare chưa nhận token có lọc IP.\n6. Bấm tạo, chép token NGAY vì đóng trang là không xem lại được, rồi dán vào ô bên dưới. Ô Account ID chỉ cần điền khi token thấy nhiều tài khoản.\n\nToken chính là hàng rào: token cho phép việc gì thì Naota chỉ làm được việc đó. Lỡ để lộ token thì quay lại trang đó, bấm Roll hoặc Delete."
   },
-  "default_perm": "readonly",
-  "risk": "MCP của Cloudflare chỉ có 3 công cụ: docs (tra tài liệu), search (tìm API cần gọi) và execute (chạy đoạn mã gọi API Cloudflare thật).\n\nexecute gọi được MỌI API mà token cho phép, từ đọc thống kê tới XOÁ tên miền, sửa DNS, deploy Worker, xoá bucket R2. Naota không phân biệt được một lần execute là đọc hay xoá, nên nó nằm ở nhóm nguy hiểm.\n\nMức Chỉ đọc và Ghi nháp: Naota chỉ tra tài liệu và tìm API, chưa đụng tới tài khoản.\n\nMức Toàn quyền: Naota tự thao tác thật. Sai một bản ghi DNS là website hoặc email tắt ngay, xoá Worker hay bucket là mất dữ liệu.\n\nCách an toàn nhất: muốn Naota chỉ đọc số liệu thì tạo token CHỈ CÓ quyền Read rồi mới nâng Toàn quyền. Khi đó execute có chạy cũng không sửa được gì."
+  "risk": "MCP của Cloudflare chỉ có 3 công cụ: docs để tra tài liệu, search để tìm API cần gọi, và execute để chạy đoạn mã gọi API thật của Cloudflare.\n\nexecute gọi được MỌI API mà token cho phép: từ xem số liệu cho tới XOÁ tên miền, sửa DNS, deploy Worker, xoá bucket R2. Naota không biết trước một lần execute là chỉ đọc hay sẽ xoá, nên công cụ này được xếp vào nhóm nguy hiểm.\n\nỞ mức Chỉ đọc và Ghi nháp: Naota chỉ tra tài liệu và tìm API, chưa đụng gì tới tài khoản của bạn.\n\nỞ mức Toàn quyền: Naota tự làm thật. Sửa sai một bản ghi DNS là website hoặc email ngừng chạy ngay. Xoá Worker hay bucket là mất dữ liệu.\n\nCách an toàn nhất: nếu chỉ muốn Naota xem số liệu, hãy tạo token CHỈ có quyền Read rồi mới nâng lên Toàn quyền. Khi đó execute có chạy cũng không sửa được gì."
 }

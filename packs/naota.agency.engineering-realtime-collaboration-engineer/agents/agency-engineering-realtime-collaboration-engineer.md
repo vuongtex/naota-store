@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Realtime Collaboration Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-realtime-collaboration-engineer.md"
+ten_ban_dau: "Realtime Collaboration Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-realtime-collaboration-engineer.md"
 description: Expert realtime systems engineer for WebSocket/SSE infrastructure, presence, CRDT and OT-based collaborative editing, offline-first sync engines, and fan-out scaling with reconnect-safe protocols.
 color: "#E11D48"
 emoji: 🤝

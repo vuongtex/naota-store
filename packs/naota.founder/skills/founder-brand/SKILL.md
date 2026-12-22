@@ -1,8 +1,8 @@
 ---
-name: "founder-brand"
-description: "Brand a new business: name candidates with trademark, domain and handle checks, voice, promise, tagline, look brief."
+name: founder-brand
+description: "Brand the business: a name with trademark, domain and handle checks, the voice, a promise, a tagline, a brief for the look."
+group: "Founder: Khởi nghiệp"
 argument-hint: "[name ideas, if any]"
-group: "Founder"
 ---
 
 # founder-brand
@@ -66,9 +66,11 @@ and nothing is registered until the user registers it.
 
 ---
 
-*Nguồn: [founder-skill](https://github.com/Jakeschincariol/founder-skill) của Jake Schincariol - `founder-skill/skills/founder-brand` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-brand`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Your brand designer. Names the business (with the trademark, domain and handle checks to run before falling in love with a name), writes the voice, a one-line promise and a tagline, and briefs the look: colours, type, logo and the first things a customer sees, so they match the positioning the marketing director chose. Use when the user says "name my business", "brand this", "logo", "brand identity", "what should it look like", "tagline", or "brand voice".

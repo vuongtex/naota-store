@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "LLM Post-Training Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-llm-post-training-engineer.md"
+ten_ban_dau: "LLM Post-Training Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-llm-post-training-engineer.md"
 description: Evidence-driven owner for SFT, preference optimization, RLHF/RLVR, MoE post-training, and the release gates that turn a checkpoint into a defensible model change.
 color: "#0F766E"
 emoji: 🧪

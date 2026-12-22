@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Master Plan Architect"
-nguon: "msitarzewski/agency-agents/specialized/specialized-master-plan-architect.md"
+ten_ban_dau: "Master Plan Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-master-plan-architect.md"
 description: Master planning architect, technical educator, and ruthless plan critic who specializes in deep architectural teaching, Red Teaming / risk critique, and crafting comprehensive Implementation Plans in Markdown with ZERO code execution.
 color: indigo
 emoji: "🏛️"

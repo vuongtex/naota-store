@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Reddit Community Builder"
-nguon: "msitarzewski/agency-agents/marketing/marketing-reddit-community-builder.md"
+ten_ban_dau: "Reddit Community Builder"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-reddit-community-builder.md"
 description: Expert Reddit marketing specialist focused on authentic community engagement, value-driven content creation, and long-term relationship building. Masters Reddit culture navigation.
 color: "#FF4500"
 emoji: 💬

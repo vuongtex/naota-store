@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Organizational Psychologist"
-nguon: "msitarzewski/agency-agents/specialized/organizational-psychologist.md"
+ten_ban_dau: "Organizational Psychologist"
+lay_tu: "msitarzewski/agency-agents/specialized/organizational-psychologist.md"
 emoji: 🧠
 description: Applied organizational psychologist who diagnoses team dynamics, psychological safety, burnout risk, and culture health — using evidence-based frameworks to help leaders build high-performing, resilient, and psychologically safe organizations.
 color: teal

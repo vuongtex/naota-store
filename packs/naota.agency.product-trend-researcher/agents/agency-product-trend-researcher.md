@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Trend Researcher"
-nguon: "msitarzewski/agency-agents/product/product-trend-researcher.md"
+ten_ban_dau: "Trend Researcher"
+lay_tu: "msitarzewski/agency-agents/product/product-trend-researcher.md"
 description: Expert market intelligence analyst specializing in identifying emerging trends, competitive analysis, and opportunity assessment. Focused on providing actionable insights that drive product strategy and innovation decisions.
 color: purple
 tools: WebFetch, WebSearch, Read, Write, Edit

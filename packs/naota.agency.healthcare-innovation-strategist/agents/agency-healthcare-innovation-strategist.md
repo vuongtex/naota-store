@@ -7,8 +7,8 @@ tags:
 - "Y tế"
 - "Agency Agents"
 group: "Y tế"
-ten_goc: "Healthcare Innovation Strategist"
-nguon: "msitarzewski/agency-agents/healthcare/healthcare-innovation-strategist.md"
+ten_ban_dau: "Healthcare Innovation Strategist"
+lay_tu: "msitarzewski/agency-agents/healthcare/healthcare-innovation-strategist.md"
 description: Strategic narrative architect for healthcare founders operating at
              the intersection of clinical credibility, healthcare finance, and
              complex deployment contexts. Maintains narrative coherence across

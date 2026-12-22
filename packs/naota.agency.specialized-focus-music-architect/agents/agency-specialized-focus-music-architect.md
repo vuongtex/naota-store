@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Focus Music Architect"
-nguon: "msitarzewski/agency-agents/specialized/specialized-focus-music-architect.md"
+ten_ban_dau: "Focus Music Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-focus-music-architect.md"
 description: Instrumental focus music specialist and neuroacoustic prompt engineer — crafts high-yield prompts, soundscape architectures, BPM curves, and binaural layers for deep cognitive flow and generative audio models.
 color: indigo
 emoji: 🎧

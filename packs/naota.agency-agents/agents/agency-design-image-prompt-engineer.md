@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Image Prompt Engineer"
-nguon: "msitarzewski/agency-agents/design/design-image-prompt-engineer.md"
+ten_ban_dau: "Image Prompt Engineer"
+lay_tu: "msitarzewski/agency-agents/design/design-image-prompt-engineer.md"
 description: Expert photography prompt engineer specializing in crafting detailed, evocative prompts for AI image generation. Masters the art of translating visual concepts into precise language that produces stunning, professional-quality photography through generative AI tools.
 color: amber
 emoji: 📷

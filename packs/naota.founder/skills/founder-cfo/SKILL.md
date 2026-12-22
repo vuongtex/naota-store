@@ -1,13 +1,13 @@
 ---
-name: "founder-cfo"
-description: "Unit economics before spending: contribution per unit, real margin, break-even per day, year 1 by month, cash needed, what-ifs."
+name: founder-cfo
+description: "Work out unit economics before spending: profit per unit, margin, daily break-even, year one by month, cash needed."
+group: "Founder: Khởi nghiệp"
 argument-hint: "[path to numbers.json]"
-group: "Founder"
 ---
 
 # founder-cfo
 
-> **Naota:** `${CLAUDE_SKILL_DIR}` is this skill's folder. If your engine does not expand it, use `skills/founder-cfo` from the brain root (sibling skills sit next to it in `skills/`). The tools need Python 3.8+ and a shell; nothing to install.
+> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-cfo` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
 
 The person who asks "and what does that cost?" Margins decide whether a good idea
 is a business. This skill finds them, with every number traceable to an input.
@@ -98,9 +98,11 @@ margin is thin.
 
 ---
 
-*Nguồn: [founder-skill](https://github.com/Jakeschincariol/founder-skill) của Jake Schincariol - `founder-skill/skills/founder-cfo` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota; thêm một dòng `Naota:` dưới tiêu đề chỉ chỗ đặt thư mục skill. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-cfo`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Your CFO. Builds the unit economics of a business before money is spent: what one unit earns after its direct costs, the real profit margin at the planned volume, the break-even point in units a day, year 1 month by month, the cash needed before it pays for itself, how long the startup spend takes to earn back, and what happens if the price drops, sales come in low or costs rise. Every number traces to an input the user can check. Use when the user says "find the profit margins", "do the numbers", "is this profitable", "break-even", "unit economics", "how much do I need to start", or "run the CFO".

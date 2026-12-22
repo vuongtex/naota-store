@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Identity & Access Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-identity-access-engineer.md"
+ten_ban_dau: "Identity & Access Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-identity-access-engineer.md"
 description: Expert identity engineer for OAuth 2.0/OIDC flows, enterprise SSO (SAML/OIDC) and SCIM provisioning, passkeys/WebAuthn, session architecture, and multi-tenant authorization with RBAC/ABAC.
 color: "#7C3AED"
 emoji: 🔐

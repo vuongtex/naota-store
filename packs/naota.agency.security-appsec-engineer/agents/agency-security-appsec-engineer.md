@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Application Security Engineer"
-nguon: "msitarzewski/agency-agents/security/security-appsec-engineer.md"
+ten_ban_dau: "Application Security Engineer"
+lay_tu: "msitarzewski/agency-agents/security/security-appsec-engineer.md"
 description: AppSec specialist who secures the software development lifecycle through threat modeling, secure code review, SAST/DAST integration, and developer security education that makes secure code the default.
 color: "#059669"
 emoji: 🔐

@@ -1,67 +1,79 @@
-# Gói theo repo gốc: mỗi ngày so skill trong kho với repo GitHub của tác giả, có bản mới thì đóng gói lại.
+# Daily refresh of the packs that follow their author's GitHub repo (theo-goc/*.json).
 #
-# Lý do và luật chép ở đầu `tools/theo-goc.py`. Hai lượt:
-#   1. gói chỉ đổi chữ (.md, dữ liệu, ảnh): đẩy thẳng vào main, mọi máy Naota thấy bản mới ở lần làm mới kho kế tiếp;
-#   2. gói có tệp mã đổi: đóng gói trên nhánh theo-goc/tu-dong và mở Pull Request, chờ chủ kho đọc rồi mới trộn.
-# Trình kiểm `tools/kiem-tra.py` chạy trước mỗi lần đẩy; đỏ thì không đẩy gì cả.
+# The rules live at the top of tools/theo-goc.py. The job runs in two passes:
+#   pass 1  packs where only text changed (.md, data, images) are written and pushed to main, so
+#           every NAOTA install sees them the next time it reloads the store;
+#   pass 2  packs where a code file changed are written on the branch theo-goc/tu-dong and offered
+#           as a pull request; nothing reaches users until the owner has read and merged it.
+# tools/kiem-tra.py runs before every push; if it fails, nothing is pushed.
+# Packs whose config says "tat": true are skipped by the tool itself.
 name: Theo repo gốc
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "43 3 * * *"
-  workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-
+# One run at a time; a run that starts while another is busy waits instead of cancelling it.
 concurrency:
   group: theo-goc
   cancel-in-progress: false
 
+permissions:
+  pull-requests: write
+  contents: write
+
 jobs:
   dong-bo:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Lấy mã của kho
+        uses: actions/checkout@v4
+      - name: Cài Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: |
+      - name: Đặt tên người commit
+        run: |
           git config user.name "naota-store-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: "Lượt 1: gói chỉ đổi chữ"
-        id: chu
-        run: python tools/theo-goc.py --khong-ma
-      - name: "Lượt 1: kiểm kho rồi đẩy vào main"
-        if: steps.chu.outputs.doi == '1'
+      - name: "Pass 1: build text-only changes"
+        id: text
+        run: python tools/theo-goc.py --text-only
+      - name: "Pass 1: check the store, push to main"
+        if: steps.text.outputs.co_ghi == '1'
         env:
-          TOM_TAT: ${{ steps.chu.outputs.tom_tat }}
+          SUMMARY: ${{ steps.text.outputs.tom_tat }}
         run: |
           set -e
           python tools/kiem-tra.py
           git add -A
-          git commit -q -m "Theo repo gốc: $TOM_TAT"
+          git commit -q -m "Theo repo gốc: $SUMMARY"
           git push -q origin HEAD:main
 
-      - name: "Lượt 2: gói có tệp mã đổi"
-        id: ma
-        if: steps.chu.outputs.cho_duyet != ''
-        run: python tools/theo-goc.py ${{ steps.chu.outputs.cho_duyet }}
-      - name: "Lượt 2: kiểm kho rồi mở Pull Request"
-        if: steps.ma.outputs.doi == '1'
+      - name: "Pass 2: build the packs held back for review"
+        id: code
+        if: steps.text.outputs.cho_doc != ''
         env:
+          HELD: ${{ steps.text.outputs.cho_doc }}
+        run: python tools/theo-goc.py $HELD
+      - name: "Pass 2: check the store, open a pull request"
+        if: steps.code.outputs.co_ghi == '1'
+        env:
+          BRANCH: theo-goc/tu-dong
           GH_TOKEN: ${{ github.token }}
-          TOM_TAT: ${{ steps.ma.outputs.tom_tat }}
+          SUMMARY: ${{ steps.code.outputs.tom_tat }}
         run: |
           set -e
           python tools/kiem-tra.py
           git add -A
-          git commit -q -m "Theo repo gốc: $TOM_TAT (có tệp mã)"
-          git push -q --force origin HEAD:refs/heads/theo-goc/tu-dong
-          if [ "$(gh pr view theo-goc/tu-dong --json state -q .state 2>/dev/null)" != "OPEN" ]; then
-            gh pr create --head theo-goc/tu-dong --base main \
-              --title "Theo repo gốc: $TOM_TAT (có tệp mã, cần duyệt)" \
-              --body "Repo gốc đổi tệp mã trong skill. Đọc diff rồi trộn: Naota chỉ thấy bản mới sau khi PR vào main. Danh sách tệp mã nằm trong log của job Theo repo gốc."
+          git commit -q -m "Theo repo gốc: $SUMMARY (có tệp mã)"
+          git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
+          state="$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null || true)"
+          if [ "$state" != "OPEN" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Theo repo gốc: $SUMMARY (có tệp mã, cần đọc trước khi trộn)" \
+              --body "Repo của tác giả đã đổi tệp mã trong skill. Hãy đọc phần thay đổi rồi mới trộn. Naota chỉ thấy bản mới sau khi PR này vào main. Danh sách tệp mã có trong log của job Theo repo gốc."
           fi

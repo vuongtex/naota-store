@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Payments & Billing Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-payments-billing-engineer.md"
+ten_ban_dau: "Payments & Billing Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-payments-billing-engineer.md"
 description: Expert payments engineer for PSP integrations (Stripe, Adyen, Braintree, PayPal), idempotent payment flows, webhook processing, subscription billing, SCA/3DS, PCI scope reduction, and financial reconciliation.
 color: "#2E7D32"
 emoji: 💳

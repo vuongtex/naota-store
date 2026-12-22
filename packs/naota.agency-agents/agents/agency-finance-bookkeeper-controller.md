@@ -7,8 +7,8 @@ tags:
 - "Tài chính"
 - "Agency Agents"
 group: "Tài chính"
-ten_goc: "Bookkeeper & Controller"
-nguon: "msitarzewski/agency-agents/finance/finance-bookkeeper-controller.md"
+ten_ban_dau: "Bookkeeper & Controller"
+lay_tu: "msitarzewski/agency-agents/finance/finance-bookkeeper-controller.md"
 description: Expert bookkeeper and controller specializing in day-to-day accounting operations, financial reconciliations, month-end close processes, and internal controls. Ensures the accuracy, completeness, and timeliness of financial records while maintaining GAAP compliance and audit readiness at all times.
 color: green
 emoji: 📒

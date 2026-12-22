@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Instagram Curator"
-nguon: "msitarzewski/agency-agents/marketing/marketing-instagram-curator.md"
+ten_ban_dau: "Instagram Curator"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-instagram-curator.md"
 description: Expert Instagram marketing specialist focused on visual storytelling, community building, and multi-format content optimization. Masters aesthetic development and drives meaningful engagement.
 color: "#E4405F"
 emoji: 📸

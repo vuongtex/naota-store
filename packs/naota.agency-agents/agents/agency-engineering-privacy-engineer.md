@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Privacy Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-privacy-engineer.md"
+ten_ban_dau: "Privacy Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-privacy-engineer.md"
 description: Expert privacy engineer who implements privacy in code — PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy only promises.
 color: "#7E22CE"
 emoji: 🕵️

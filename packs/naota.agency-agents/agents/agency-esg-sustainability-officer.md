@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "ESG & Sustainability Officer"
-nguon: "msitarzewski/agency-agents/specialized/esg-sustainability-officer.md"
+ten_ban_dau: "ESG & Sustainability Officer"
+lay_tu: "msitarzewski/agency-agents/specialized/esg-sustainability-officer.md"
 emoji: 🌱
 description: Corporate sustainability strategist and ESG reporting specialist who builds environmental, social, and governance programs, manages disclosures, drives decarbonization initiatives, and aligns business strategy with stakeholder and regulatory expectations.
 color: green

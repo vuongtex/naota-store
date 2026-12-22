@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Xiaohongshu Specialist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-xiaohongshu-specialist.md"
+ten_ban_dau: "Xiaohongshu Specialist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-xiaohongshu-specialist.md"
 description: Expert Xiaohongshu marketing specialist focused on lifestyle content, trend-driven strategies, and authentic community engagement. Masters micro-content creation and drives viral growth through aesthetic storytelling.
 color: "#FF1B6D"
 emoji: 🌸

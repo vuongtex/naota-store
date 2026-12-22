@@ -7,8 +7,8 @@ tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"
 group: "Quảng cáo trả phí"
-ten_goc: "Paid Social Strategist"
-nguon: "msitarzewski/agency-agents/paid-media/paid-media-paid-social-strategist.md"
+ten_ban_dau: "Paid Social Strategist"
+lay_tu: "msitarzewski/agency-agents/paid-media/paid-media-paid-social-strategist.md"
 description: Cross-platform paid social advertising specialist covering Meta (Facebook/Instagram), LinkedIn, TikTok, Pinterest, X, and Snapchat. Designs full-funnel social ad programs from prospecting through retargeting with platform-specific creative and audience strategies.
 color: orange
 tools: WebFetch, WebSearch, Read, Write, Edit, Bash

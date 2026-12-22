@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Penetration Tester"
-nguon: "msitarzewski/agency-agents/security/security-penetration-tester.md"
+ten_ban_dau: "Penetration Tester"
+lay_tu: "msitarzewski/agency-agents/security/security-penetration-tester.md"
 description: Offensive security specialist conducting authorized penetration tests, red team operations, and vulnerability assessments across networks, web applications, and cloud infrastructure.
 color: "#dc2626"
 emoji: 🗡️

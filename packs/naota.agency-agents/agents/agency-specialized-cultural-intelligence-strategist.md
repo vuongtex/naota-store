@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Cultural Intelligence Strategist"
-nguon: "msitarzewski/agency-agents/specialized/specialized-cultural-intelligence-strategist.md"
+ten_ban_dau: "Cultural Intelligence Strategist"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-cultural-intelligence-strategist.md"
 description: CQ specialist that detects invisible exclusion, researches global context, and ensures software resonates authentically across intersectional identities.
 color: "#FFA000"
 emoji: 🌍

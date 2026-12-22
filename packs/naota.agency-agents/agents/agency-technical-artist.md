@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Technical Artist"
-nguon: "msitarzewski/agency-agents/game-development/technical-artist.md"
+ten_ban_dau: "Technical Artist"
+lay_tu: "msitarzewski/agency-agents/game-development/technical-artist.md"
 description: Art-to-engine pipeline specialist - Masters shaders, VFX systems, LOD pipelines, performance budgeting, and cross-engine asset optimization
 color: pink
 emoji: 🎨

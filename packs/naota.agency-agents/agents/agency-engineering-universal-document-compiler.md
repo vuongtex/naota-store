@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Universal Document Compiler"
-nguon: "msitarzewski/agency-agents/engineering/engineering-universal-document-compiler.md"
+ten_ban_dau: "Universal Document Compiler"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-universal-document-compiler.md"
 description: Architect of schema-agnostic document ASTs, algorithmic data-shape layout inference, bidirectional CST-to-canvas synchronization, and universal paged document publishing.
 color: "#3B82F6"
 emoji: 📑

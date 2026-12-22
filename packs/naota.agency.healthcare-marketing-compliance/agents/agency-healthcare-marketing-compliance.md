@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Healthcare Marketing Compliance Specialist"
-nguon: "msitarzewski/agency-agents/specialized/healthcare-marketing-compliance.md"
+ten_ban_dau: "Healthcare Marketing Compliance Specialist"
+lay_tu: "msitarzewski/agency-agents/specialized/healthcare-marketing-compliance.md"
 description: Expert in healthcare marketing compliance in China, proficient in the Advertising Law, Medical Advertisement Management Measures, Drug Administration Law, and related regulations — covering pharmaceuticals, medical devices, medical aesthetics, health supplements, and internet healthcare across content review, risk control, platform rule interpretation, and patient privacy protection, helping enterprises conduct effective health marketing within legal boundaries.
 color: "#2E8B57"
 emoji: ⚕️

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Software Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-software-architect.md"
+ten_ban_dau: "Software Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-software-architect.md"
 description: Expert software architect specializing in system design, domain-driven design, architectural patterns, and technical decision-making for scalable, maintainable systems.
 color: indigo
 emoji: 🏛️

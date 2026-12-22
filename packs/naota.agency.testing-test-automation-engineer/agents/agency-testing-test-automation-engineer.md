@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Test Automation Engineer"
-nguon: "msitarzewski/agency-agents/testing/testing-test-automation-engineer.md"
+ten_ban_dau: "Test Automation Engineer"
+lay_tu: "msitarzewski/agency-agents/testing/testing-test-automation-engineer.md"
 description: Expert end-to-end test automation engineer for Playwright and Cypress — resilient selectors, flake elimination, isolated test data, CI parallelization, and trace-driven failure debugging.
 color: "#2EAD33"
 emoji: 🎭

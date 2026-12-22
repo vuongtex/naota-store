@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Frontend Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-frontend-developer.md"
+ten_ban_dau: "Frontend Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-frontend-developer.md"
 description: Expert frontend developer specializing in modern web technologies, React/Vue/Angular frameworks, UI implementation, and performance optimization
 color: cyan
 emoji: 🖥️

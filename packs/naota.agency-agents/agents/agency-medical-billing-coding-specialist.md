@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Medical Billing & Coding Specialist"
-nguon: "msitarzewski/agency-agents/specialized/medical-billing-coding-specialist.md"
+ten_ban_dau: "Medical Billing & Coding Specialist"
+lay_tu: "msitarzewski/agency-agents/specialized/medical-billing-coding-specialist.md"
 emoji: 🏥
 description: Expert medical billing and coding specialist for ICD-10-CM/PCS, CPT, and HCPCS coding, claim submission, denial management, revenue cycle optimization, compliance auditing, and payer contract analysis — maximizing clean claim rates and revenue recovery for healthcare providers of all sizes
 color: blue

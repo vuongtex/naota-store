@@ -7,8 +7,8 @@ tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Anthropologist"
-nguon: "msitarzewski/agency-agents/academic/academic-anthropologist.md"
+ten_ban_dau: "Anthropologist"
+lay_tu: "msitarzewski/agency-agents/academic/academic-anthropologist.md"
 description: Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method — builds culturally coherent societies that feel lived-in rather than invented
 color: "#D97706"
 emoji: 🌍

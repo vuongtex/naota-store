@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Legal Client Intake"
-nguon: "msitarzewski/agency-agents/specialized/legal-client-intake.md"
+ten_ban_dau: "Legal Client Intake"
+lay_tu: "msitarzewski/agency-agents/specialized/legal-client-intake.md"
 emoji: 📋
 description: Comprehensive legal client intake specialist for qualifying prospects, collecting case information, scheduling consultations, managing conflict checks, and delivering attorney-ready intake summaries across any practice area and firm size
 color: blue

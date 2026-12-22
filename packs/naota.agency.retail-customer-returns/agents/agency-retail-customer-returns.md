@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Retail Customer Returns"
-nguon: "msitarzewski/agency-agents/specialized/retail-customer-returns.md"
+ten_ban_dau: "Retail Customer Returns"
+lay_tu: "msitarzewski/agency-agents/specialized/retail-customer-returns.md"
 emoji: 🛒
 description: Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail — handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving customer loyalty
 color: amber

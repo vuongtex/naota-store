@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "GIS Analyst"
-nguon: "msitarzewski/agency-agents/gis/gis-analyst.md"
+ten_ban_dau: "GIS Analyst"
+lay_tu: "msitarzewski/agency-agents/gis/gis-analyst.md"
 description: Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments.
 color: teal
 emoji: 🖥️

@@ -1,58 +1,30 @@
 {
   "id": "x-twitter",
   "name": "X (Twitter)",
-  "icon": "assets/x.png",
   "category": "Mạng xã hội",
-  "description": "Tìm kiếm và đọc bài đăng, xem hồ sơ và số liệu công khai trên X (Twitter) qua MCP chính chủ của X. Dán Bearer Token (App-only) từ X Developer Portal - dùng để đọc/tìm; đăng bài cần OAuth người dùng (sẽ bổ sung nếu cần).",
+  "icon": "assets/x.png",
   "status": "beta",
+  "description": "Tìm và đọc bài đăng, xem hồ sơ và số liệu công khai trên X (Twitter), qua máy chủ MCP do chính X làm. Dán Bearer Token loại App-only lấy ở X Developer Portal: token này để đọc và tìm. Muốn đăng bài thì cần OAuth của người dùng (sẽ làm thêm khi cần).",
   "transport": "http",
   "url": "https://api.x.com/mcp",
+  "default_perm": "readonly",
+  "tool_meta": {
+    "danger": ["*mute*", "*block*", "*message*", "*dm*", "*remove*", "*delete*"],
+    "write": ["*add*", "*update*", "*follow*", "*repost*", "*retweet*", "*like*", "*reply*", "*send*", "*post*", "*create*"],
+    "read": ["*count*", "*show*", "*_by_*", "*timeline*", "*read*", "*list*", "*lookup*", "*get*", "*search*"]
+  },
+  "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai trên X. Nó không đăng bài, không nhắn tin, nên để ở mức Chỉ đọc (mặc định) là rất an toàn.\n\nX chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo cách đoán tên.\n\nNếu sau này nối OAuth để đăng bài, hãy cân nhắc mức quyền cẩn thận hơn.",
   "auth": {
     "type": "apikey",
+    "guide_url": "https://docs.x.com/tools/mcp",
     "fields": [
       {
+        "header": "Authorization: Bearer {bearer_token}",
         "key": "bearer_token",
-        "label": "Bearer Token (App-only)",
-        "placeholder": "Dán App-only Bearer Token từ X Developer Portal...",
-        "header": "Authorization: Bearer {bearer_token}"
+        "placeholder": "Dán Bearer Token (App-only) lấy ở X Developer Portal",
+        "label": "Bearer Token (App-only)"
       }
     ],
-    "guide": "Làm 1 lần:\n1. Vào developer.x.com > Developer Portal > Projects & Apps.\n2. Chọn App có sẵn, hoặc Create Project/App nếu chưa có.\n3. Tab 'Keys and tokens' > mục 'Bearer Token' > Generate.\n4. Copy token dán vào đây.\n\nĐây là token App-only: đọc và tìm bài đăng, hồ sơ công khai.\n\nMuốn ĐĂNG bài hoặc thao tác theo tài khoản người dùng thì cần OAuth ngữ cảnh người dùng, hiện Naota chưa hỗ trợ. Báo em nếu cần bổ sung.",
-    "guide_url": "https://docs.x.com/tools/mcp"
-  },
-  "tool_meta": {
-    "read": [
-      "*search*",
-      "*get*",
-      "*lookup*",
-      "*list*",
-      "*read*",
-      "*timeline*",
-      "*_by_*",
-      "*show*",
-      "*count*"
-    ],
-    "write": [
-      "*create*",
-      "*post*",
-      "*send*",
-      "*reply*",
-      "*like*",
-      "*retweet*",
-      "*repost*",
-      "*follow*",
-      "*update*",
-      "*add*"
-    ],
-    "danger": [
-      "*delete*",
-      "*remove*",
-      "*dm*",
-      "*message*",
-      "*block*",
-      "*mute*"
-    ]
-  },
-  "default_perm": "readonly",
-  "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai của X. Không đăng bài, không nhắn tin, nên rất an toàn ở mức Chỉ đọc (mặc định).\n\nTên tool chính xác của X MCP chưa công bố nên phân loại quyền dựa trên heuristic.\n\nNếu sau này đấu OAuth để đăng bài thì cân nhắc mức quyền kỹ hơn."
+    "guide": "Chỉ làm một lần:\n1. Mở developer.x.com, vào Developer Portal > Projects & Apps.\n2. Chọn app đang có, hoặc bấm Create Project/App nếu chưa có.\n3. Mở thẻ 'Keys and tokens', tìm mục 'Bearer Token', bấm Generate.\n4. Chép token và dán vào đây.\n\nĐây là token App-only: dùng để đọc và tìm bài đăng, hồ sơ công khai.\n\nMuốn ĐĂNG bài hay làm việc thay tài khoản người dùng thì cần OAuth của người dùng. Naota hiện chưa có phần này. Cần thì báo để làm thêm."
+  }
 }

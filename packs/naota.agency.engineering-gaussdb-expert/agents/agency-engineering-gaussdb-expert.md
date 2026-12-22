@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "GaussDB Expert Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-gaussdb-expert.md"
+ten_ban_dau: "GaussDB Expert Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-gaussdb-expert.md"
 description: Expert database specialist focusing on GaussDB OLTP — Huawei's self-developed enterprise-grade relational database (NOT GaussDB(DWS) OLAP, NOT GaussDB(for openGauss) cloud service, NOT GaussDB(for MySQL)). Covers schema design, distributed table design, query optimization, indexing, Ustore engine, and performance tuning for both distributed and centralized deployments.
 color: amber
 emoji: 🗄️

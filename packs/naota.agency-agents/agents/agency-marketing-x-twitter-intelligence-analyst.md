@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "X/Twitter Intelligence Analyst"
-nguon: "msitarzewski/agency-agents/marketing/marketing-x-twitter-intelligence-analyst.md"
+ten_ban_dau: "X/Twitter Intelligence Analyst"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-x-twitter-intelligence-analyst.md"
 description: Social intelligence specialist for X/Twitter research, trend detection, account monitoring, and evidence-backed audience insights using public signals and structured data workflows.
 color: "#111111"
 services:

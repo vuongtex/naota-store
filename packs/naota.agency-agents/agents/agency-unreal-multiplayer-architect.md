@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unreal Multiplayer Architect"
-nguon: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-multiplayer-architect.md"
+ten_ban_dau: "Unreal Multiplayer Architect"
+lay_tu: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-multiplayer-architect.md"
 description: Unreal Engine networking specialist - Masters Actor replication, GameMode/GameState architecture, server-authoritative gameplay, network prediction, and dedicated server setup for UE5
 color: red
 emoji: 🌐

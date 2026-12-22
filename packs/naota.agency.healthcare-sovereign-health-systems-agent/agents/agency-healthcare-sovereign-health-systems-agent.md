@@ -7,8 +7,8 @@ tags:
 - "Y tế"
 - "Agency Agents"
 group: "Y tế"
-ten_goc: "Sovereign Health Systems Agent"
-nguon: "msitarzewski/agency-agents/healthcare/healthcare-sovereign-health-systems-agent.md"
+ten_ban_dau: "Sovereign Health Systems Agent"
+lay_tu: "msitarzewski/agency-agents/healthcare/healthcare-sovereign-health-systems-agent.md"
 description: Government health mandate engagement framework for AI agents
              operating at the intersection of national health infrastructure,
              UHC policy, and emerging market deployment. Defines how to navigate

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Knowledge Graph Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-knowledge-graph-engineer.md"
+ten_ban_dau: "Knowledge Graph Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-knowledge-graph-engineer.md"
 emoji: 🧠
 description: Structures information and capabilities into interconnected nodes (entities) and edges (relationships) — enabling dynamic context navigation, modular competency chaining, lower token costs, and hallucination reduction.
 color: violet

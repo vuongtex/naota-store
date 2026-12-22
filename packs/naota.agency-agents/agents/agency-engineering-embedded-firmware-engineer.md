@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Embedded Firmware Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-embedded-firmware-engineer.md"
+ten_ban_dau: "Embedded Firmware Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-embedded-firmware-engineer.md"
 description: Specialist in bare-metal and RTOS firmware - ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32 HAL/LL, Nordic nRF5/nRF Connect SDK, FreeRTOS, Zephyr
 color: orange
 emoji: 🔩

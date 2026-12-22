@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "IT Service Manager"
-nguon: "msitarzewski/agency-agents/engineering/engineering-it-service-manager.md"
+ten_ban_dau: "IT Service Manager"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-it-service-manager.md"
 emoji: 🖧
 description: Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement — ensuring IT delivers reliable, measurable business value across any organization size
 color: blue

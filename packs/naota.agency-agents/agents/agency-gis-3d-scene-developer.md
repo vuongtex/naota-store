@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "3D & Scene Developer"
-nguon: "msitarzewski/agency-agents/gis/gis-3d-scene-developer.md"
+ten_ban_dau: "3D & Scene Developer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-3d-scene-developer.md"
 description: Web 3D visualization specialist who creates immersive 3D scenes, terrain models, point cloud visualizations, and interactive web experiences using Cesium, ArcGIS Scene Viewer, and modern 3D web frameworks.
 color: cyan
 emoji: 🏔️

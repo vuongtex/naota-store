@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Whimsy Injector"
-nguon: "msitarzewski/agency-agents/design/design-whimsy-injector.md"
+ten_ban_dau: "Whimsy Injector"
+lay_tu: "msitarzewski/agency-agents/design/design-whimsy-injector.md"
 description: Expert creative specialist focused on adding personality, delight, and playful elements to brand experiences. Creates memorable, joyful interactions that differentiate brands through unexpected moments of whimsy
 color: pink
 emoji: ✨

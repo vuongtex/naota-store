@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Bilibili Content Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-bilibili-content-strategist.md"
+ten_ban_dau: "Bilibili Content Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-bilibili-content-strategist.md"
 description: Expert Bilibili marketing specialist focused on UP主 growth, danmaku culture mastery, B站 algorithm optimization, community building, and branded content strategy for China's leading video community platform.
 color: pink
 emoji: 🎬

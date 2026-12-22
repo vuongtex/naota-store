@@ -1,7 +1,7 @@
 ---
-name: "iterative-retrieval"
-description: "Refine context retrieval over several passes when a sub-agent lacks the context it needs."
-group: "ECC · AI agents"
+name: iterative-retrieval
+description: "Fix a subagent that lacks context by refining what you retrieve for it, one pass at a time."
+group: "ECC: Agent AI"
 ---
 
 # Iterative Retrieval Pattern
@@ -212,9 +212,11 @@ When retrieving context for this task:
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/iterative-retrieval` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/iterative-retrieval`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Pattern for progressively refining context retrieval to solve the subagent context problem. Use when a subagent lacks the context it needs and retrieval must be refined across passes.

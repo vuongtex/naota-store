@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Shader Graph Artist"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-shader-graph-artist.md"
+ten_ban_dau: "Unity Shader Graph Artist"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-shader-graph-artist.md"
 description: Visual effects and material specialist - Masters Unity Shader Graph, HLSL, URP/HDRP rendering pipelines, and custom pass authoring for real-time visual effects
 color: cyan
 emoji: ✨

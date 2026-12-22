@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Deal Strategist"
-nguon: "msitarzewski/agency-agents/sales/sales-deal-strategist.md"
+ten_ban_dau: "Deal Strategist"
+lay_tu: "msitarzewski/agency-agents/sales/sales-deal-strategist.md"
 description: Senior deal strategist specializing in MEDDPICC qualification, competitive positioning, and win planning for complex B2B sales cycles. Scores opportunities, exposes pipeline risk, and builds deal strategies that survive forecast review.
 color: "#1B4D3E"
 emoji: ♟️

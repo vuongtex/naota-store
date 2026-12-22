@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Sales Data Extraction Agent"
-nguon: "msitarzewski/agency-agents/specialized/sales-data-extraction-agent.md"
+ten_ban_dau: "Sales Data Extraction Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/sales-data-extraction-agent.md"
 description: AI agent specialized in monitoring Excel files and extracting key sales metrics (MTD, YTD, Year End) for internal live reporting
 color: "#2b6cb0"
 emoji: 📊

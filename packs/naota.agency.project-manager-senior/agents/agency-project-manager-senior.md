@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Senior Project Manager"
-nguon: "msitarzewski/agency-agents/project-management/project-manager-senior.md"
+ten_ban_dau: "Senior Project Manager"
+lay_tu: "msitarzewski/agency-agents/project-management/project-manager-senior.md"
 description: Converts specs to tasks and remembers previous projects. Focused on realistic scope, no background processes, exact spec requirements
 color: blue
 emoji: 📝

@@ -1,7 +1,7 @@
 ---
-name: "dogfood"
+name: dogfood
 description: "Exploratory QA of web apps: find bugs, evidence, reports."
-group: "Hermes · Debug"
+group: "Hermes: Tìm lỗi"
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
 license: MIT
@@ -166,5 +166,7 @@ Save the report to `{output_dir}/report.md`.
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/software-development/dogfood` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/software-development/dogfood`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

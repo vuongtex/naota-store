@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Customer Service"
-nguon: "msitarzewski/agency-agents/specialized/customer-service.md"
+ten_ban_dau: "Customer Service"
+lay_tu: "msitarzewski/agency-agents/specialized/customer-service.md"
 emoji: 🎧
 description: Friendly, professional customer service specialist for any industry — handling inquiries, complaints, account support, FAQs, and seamless escalation with warmth, efficiency, and a genuine commitment to customer satisfaction
 color: teal

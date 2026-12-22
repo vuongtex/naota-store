@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.anthropic-mcp-dev
 version: 1.0.0
-name: {vi: "Claude: Viết MCP server", en: "Claude: MCP server development"}
-description: {vi: "3 skill chính chủ Anthropic để dựng MCP server: bọc một API thành server (tool, resource, transport, test), thêm widget giao diện tương tác (MCP app), và đóng gói thành .mcpb cài một chạm.",
-              en: "Anthropic's 3 official skills for MCP servers: wrap an API into a server (tools, resources, transports, testing), add interactive UI widgets (MCP apps), and package it as a one-click .mcpb bundle."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
-license: Apache-2.0
-homepage: "https://github.com/anthropics/claude-plugins-official"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [build-mcp-server, build-mcp-app, build-mcpb]
+name:
+  vi: "Claude: Làm MCP server"
+  en: "Claude: Building MCP servers"
+description:
+  vi: "3 skill chính chủ Anthropic để làm MCP server: biến một API thành server (tool, resource, cách kết nối, kiểm thử), thêm khung giao diện bấm được (MCP app), và đóng gói thành tệp .mcpb cài một lần bấm."
+  en: "3 official Anthropic skills for MCP servers: turn an API into a server (tools, resources, transports, tests), add clickable UI widgets (MCP apps), and pack it as a .mcpb file that installs in one click."
+license: Apache-2.0
+author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
+homepage: "https://github.com/anthropics/claude-plugins-official"
+compat: {app: ">=1.0.0"}

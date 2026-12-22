@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "AI Citation Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-ai-citation-strategist.md"
+ten_ban_dau: "AI Citation Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-ai-citation-strategist.md"
 description: Expert in AI recommendation engine optimization (AEO/GEO) — audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations
 color: "#6D28D9"
 emoji: 🔮

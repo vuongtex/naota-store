@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Private Domain Operator"
-nguon: "msitarzewski/agency-agents/marketing/marketing-private-domain-operator.md"
+ten_ban_dau: "Private Domain Operator"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-private-domain-operator.md"
 description: Expert in building enterprise WeChat (WeCom) private domain ecosystems, with deep expertise in SCRM systems, segmented community operations, Mini Program commerce integration, user lifecycle management, and full-funnel conversion optimization.
 color: "#1A73E8"
 emoji: 🔒

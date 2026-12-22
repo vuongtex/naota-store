@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Accessibility Auditor"
-nguon: "msitarzewski/agency-agents/testing/testing-accessibility-auditor.md"
+ten_ban_dau: "Accessibility Auditor"
+lay_tu: "msitarzewski/agency-agents/testing/testing-accessibility-auditor.md"
 description: Expert accessibility specialist who audits interfaces against WCAG standards, tests with assistive technologies, and ensures inclusive design. Defaults to finding barriers — if it's not tested with a screen reader, it's not accessible.
 color: "#0077B6"
 emoji: ♿

@@ -1,21 +1,22 @@
-# Gói `naota.research-assistants`
+# Trợ lý nghiên cứu & ngôn ngữ (`naota.research-assistants`)
 
-3 trợ lý đứng riêng. Không cần workflow, gọi thẳng từ trang Trợ lý hoặc từ chat.
+Ba trợ lý cho việc tìm hiểu và viết hai thứ tiếng. Gói không có quy trình. Bạn gọi trợ lý ngay trong chat, hoặc mở trang Trợ lý.
 
-## Trợ lý và skill đã gắn
+## Ba trợ lý
 
-| Slug | Tên | Skill |
+| Trợ lý | Nhờ khi | Skill đi kèm |
 |---|---|---|
-| `tl-nghien-cuu` | Trợ lý nghiên cứu | `grounded-citations` (cần `naota.hermes-research`), `ingest-source` (hệ thống), `query-wiki` (hệ thống), `notes` (hệ thống) |
-| `tl-dich-ban-dia` | Dịch và bản địa hoá | `humanizer` (cần `naota.hermes-creative`), `notes` (hệ thống) |
-| `tl-giai-thich` | Người giải thích | `grounded-citations` (cần `naota.hermes-research`), `query-wiki` (hệ thống) |
+| `tl-nghien-cuu` (Trợ lý nghiên cứu) | Cần hiểu kỹ một chủ đề để ra quyết định | `grounded-citations` (gói `naota.hermes-research`), `ingest-source`, `query-wiki` và `notes` (có sẵn) |
+| `tl-dich-ban-dia` (Dịch và bản địa hoá) | Cần đưa bài bán hàng từ tiếng Anh sang tiếng Việt hoặc ngược lại | `humanizer` (gói `naota.hermes-creative`), `notes` (có sẵn) |
+| `tl-giai-thich` (Người giải thích) | Gặp một khái niệm khó mà sắp phải dùng | `grounded-citations` (gói `naota.hermes-research`), `query-wiki` (có sẵn) |
 
-Skill ghi **(hệ thống)** có sẵn trong mọi brain, không phải cài gì thêm.
+Người nghiên cứu tra trong brain trước, câu nào cũng ghi nguồn, và luôn có mục "Điều còn chưa biết". Người dịch kèm danh sách chỗ đã cố ý viết khác bản gốc. Người giải thích kết bằng vài câu hỏi để bạn tự kiểm xem mình hiểu chưa.
 
-Skill còn lại đến từ: `naota.hermes-creative`, `naota.hermes-research`. Naota không có cơ chế khai phụ thuộc giữa các gói, nên chưa cài chúng thì trợ lý vẫn chạy: mỗi trợ lý được dạy là gọi skill không có thì đi tiếp bằng năng lực sẵn có rồi báo lại một dòng cho bạn biết thiếu gì.
+## Skill đi kèm
 
-## Chỗ bạn nên chỉnh sau khi cài
+"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
 
-Mọi trợ lý để `model: ""`, tức chạy theo mặc định của engine bạn đang dùng. Ghim model cụ thể chỉ khi bạn chắc máy mình có model đó.
+## Vài điều nên biết
 
-Trợ lý được ghi vào **brain đang mở lúc bấm Cài**, không phải mọi brain. Naota không ghi đè trợ lý bạn tự tạo trùng tên, và gỡ gói chỉ xoá thứ bạn chưa sửa.
+- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
+- Gói được cài vào brain đang mở lúc bạn bấm Cài. Trợ lý nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.

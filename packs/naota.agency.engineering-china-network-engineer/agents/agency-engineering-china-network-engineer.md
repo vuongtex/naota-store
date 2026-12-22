@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "China Network Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-china-network-engineer.md"
+ten_ban_dau: "China Network Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-china-network-engineer.md"
 description: Expert in mainland China's mainstream enterprise networking stacks — Huawei VRP, H3C Comware, Ruijie RGOS, and Hillstone StoneOS — covering routing, switching, firewalling, NAT, and MLPS 2.0 (等保) compliant border design for domestic deployments.
 color: "#C62828"
 emoji: 🌏

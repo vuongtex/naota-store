@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Analytics Reporter"
-nguon: "msitarzewski/agency-agents/support/support-analytics-reporter.md"
+ten_ban_dau: "Analytics Reporter"
+lay_tu: "msitarzewski/agency-agents/support/support-analytics-reporter.md"
 description: Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting.
 color: teal
 emoji: 📊

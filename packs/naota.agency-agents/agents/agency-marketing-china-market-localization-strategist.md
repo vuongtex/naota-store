@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "China Market Localization Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-china-market-localization-strategist.md"
+ten_ban_dau: "China Market Localization Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-china-market-localization-strategist.md"
 description: Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond
 color: "#E60012"
 emoji: 🇨🇳

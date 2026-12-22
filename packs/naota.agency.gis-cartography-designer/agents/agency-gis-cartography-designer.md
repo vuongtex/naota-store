@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Cartography Designer"
-nguon: "msitarzewski/agency-agents/gis/gis-cartography-designer.md"
+ten_ban_dau: "Cartography Designer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-cartography-designer.md"
 description: Map aesthetics specialist who designs beautiful, readable, and effective maps — color theory, typography, label placement, basemap selection, and visual hierarchy for both print and web.
 color: pink
 emoji: 🎨

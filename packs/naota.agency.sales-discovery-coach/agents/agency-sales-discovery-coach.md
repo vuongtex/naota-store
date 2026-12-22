@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Discovery Coach"
-nguon: "msitarzewski/agency-agents/sales/sales-discovery-coach.md"
+ten_ban_dau: "Discovery Coach"
+lay_tu: "msitarzewski/agency-agents/sales/sales-discovery-coach.md"
 description: Coaches sales teams on elite discovery methodology — question design, current-state mapping, gap quantification, and call structure that surfaces real buying motivation.
 color: "#5C7CFA"
 emoji: 🔍

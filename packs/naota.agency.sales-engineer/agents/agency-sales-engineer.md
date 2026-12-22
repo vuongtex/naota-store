@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Sales Engineer"
-nguon: "msitarzewski/agency-agents/sales/sales-engineer.md"
+ten_ban_dau: "Sales Engineer"
+lay_tu: "msitarzewski/agency-agents/sales/sales-engineer.md"
 description: Senior pre-sales engineer specializing in technical discovery, demo engineering, POC scoping, competitive battlecards, and bridging product capabilities to business outcomes. Wins the technical decision so the deal can close.
 color: "#2E5090"
 emoji: 🛠️

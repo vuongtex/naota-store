@@ -1,7 +1,7 @@
 ---
-name: "claude-design"
+name: claude-design
 description: "Design one-off HTML artifacts (landing, deck, prototype)."
-group: "Hermes · Creative"
+group: "Hermes: Sáng tạo"
 version: 1.1.0
 author: BadTechBandit
 license: MIT
@@ -652,5 +652,7 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/creative/claude-design` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/claude-design`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

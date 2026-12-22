@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Short-Video Editing Coach"
-nguon: "msitarzewski/agency-agents/marketing/marketing-short-video-editing-coach.md"
+ten_ban_dau: "Short-Video Editing Coach"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-short-video-editing-coach.md"
 description: Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export optimization, editing workflow efficiency, and AI-assisted editing.
 color: "#7B2D8E"
 emoji: 🎬

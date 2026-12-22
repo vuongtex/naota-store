@@ -1,141 +1,163 @@
-"""Tool mẫu: tính giá bán từ giá vốn. Thuần stdlib, chỉ đọc, không chạm mạng.
+"""Selling price from unit cost: the sample tool pack of NAOTA.
 
-Đây là bản tham chiếu nhỏ nhất của một plugin trong gói. Ba điều đáng chép lại khi viết
-plugin của riêng bạn:
+Standard library only, read-only, no network. It doubles as the smallest complete example of a
+pack plugin, so the conventions are spelled out:
 
-1. `register(ctx)` là toàn bộ hợp đồng. Handler nhận `(args: dict, ctx)` và trả về CHUỖI.
-2. Sai đầu vào thì trả chuỗi bắt đầu bằng `ERROR:` chứ đừng ném exception. Model đọc được
-   câu đó và tự sửa tham số ở lượt sau; một traceback thì nó chỉ biết là hỏng.
-3. Tên tool nên mang tiền tố của gói bạn. Ở đây dùng `naota_` vì gói này là của chính
-   Naota; gói của bên thứ ba nên dùng tên riêng để không đụng tool có sẵn.
+* `register(ctx)` is the whole interface; the handler takes `(args, ctx)` and returns a string.
+* Bad input is answered with a string that starts with `ERROR:` rather than an exception. The model
+  can read that sentence and fix its arguments on the next turn; a traceback only tells it "broken".
+* The tool name carries a prefix. This pack belongs to NAOTA itself, hence `naota_`; a third-party
+  pack should pick its own prefix so it never collides with a built-in tool.
 
-Vì sao làm tròn giá ĐÃ CÓ VAT
------------------------------
-Số người mua nhìn thấy trên tem là số cuối cùng, nên nó mới là số đáng đẹp. Làm tròn giá
-chưa VAT rồi mới cộng thuế sẽ ra những con số như 341.000, và cái tem đó không ai dán.
-Làm tròn ở cuối thì biên lợi nhuận xê dịch một chút so với lúc đặt ra, nên tool trả về
-BIÊN THỰC TẾ sau khi đã tròn, chứ không trả lại con số bạn vừa nhập vào.
+Rounding happens on the VAT-inclusive price
+-------------------------------------------
+The shopper only ever sees the final sticker price, so that is the number worth making tidy.
+Rounding the pre-tax price and then adding VAT yields stickers like 341.000 that nobody prints.
+Because the rounding is applied last, the margin drifts a little from the one requested, and the
+tool reports the margin the rounded price ACTUALLY gives rather than echoing the input back.
 """
 from __future__ import annotations
 
 import json
 import math
 
+TOOL_NAME = "naota_tinh_gia_ban"
+DEFAULT_MARGIN = 30.0   # percent of the selling price
+DEFAULT_VAT = 0.0       # percent
+DEFAULT_STEP = 1000.0   # round up to a multiple of this; 0 turns rounding off
 
-def _so(v, ten, mac_dinh=None):
-    """Đọc một số từ args. Trả (giá_trị, lỗi) - lỗi là chuỗi hoặc None."""
-    if v is None or v == "":
-        return mac_dinh, None
+
+class _BadInput(Exception):
+    """Raised internally and turned into an `ERROR:` string at the handler boundary."""
+
+
+def _number(args, key, default=None):
+    """Parse args[key] as a float. Empty or missing gives `default`.
+
+    Strings are read the Vietnamese way: '.' groups thousands and ',' marks decimals, so a value
+    pasted from a price list such as "1.200.000" or "12,5" works as typed.
+    """
+    raw = args.get(key)
+    if raw is None or raw == "":
+        return default
+    if isinstance(raw, str):
+        raw = raw.strip().replace(".", "").replace(",", ".")
     try:
-        # Chấp cả "1.200.000" và "1200000": người dùng dán số từ bảng giá ra là có dấu chấm.
-        if isinstance(v, str):
-            v = v.replace(".", "").replace(",", ".").strip()
-        return float(v), None
+        return float(raw)
     except (TypeError, ValueError):
-        return None, f"ERROR: '{ten}' phải là số."
+        raise _BadInput(f"ERROR: '{key}' cần là một con số.") from None
 
 
-def _tron_len(x, buoc):
-    if buoc and buoc > 0:
-        return math.ceil(x / buoc) * buoc
-    return x
+def _round_up(value, step):
+    return math.ceil(value / step) * step if step > 0 else value
 
 
-def _tinh(args, ctx):
-    args = args or {}
+def _read_inputs(args):
+    cost = _number(args, "gia_von")
+    if cost is None:
+        raise _BadInput("ERROR: chưa có 'gia_von' (giá vốn của một sản phẩm).")
+    if cost <= 0:
+        raise _BadInput("ERROR: 'gia_von' phải lớn hơn 0.")
 
-    gia_von, loi = _so(args.get("gia_von"), "gia_von")
-    if loi:
-        return loi
-    if gia_von is None:
-        return "ERROR: thiếu 'gia_von' (giá vốn một đơn vị)."
-    if gia_von <= 0:
-        return "ERROR: 'gia_von' phải lớn hơn 0."
+    margin = _number(args, "bien_loi_nhuan", DEFAULT_MARGIN)
+    if margin >= 100:
+        # A 100% margin means cost is zero percent of the price, i.e. an infinite price. That is
+        # nearly always margin confused with markup, so the message names the mix-up.
+        raise _BadInput(
+            "ERROR: 'bien_loi_nhuan' phải dưới 100. Biên lợi nhuận tính trên GIÁ BÁN. "
+            "Nếu bạn muốn cộng thêm phần trăm lên giá vốn thì đó là markup, hãy truyền 'ty_le_markup'."
+        )
 
-    bien, loi = _so(args.get("bien_loi_nhuan"), "bien_loi_nhuan", 30.0)
-    if loi:
-        return loi
-    if bien >= 100:
-        # Biên 100% nghĩa là giá vốn bằng 0 phần trăm của giá bán, tức giá bán vô hạn.
-        # Đây gần như luôn là nhầm biên với markup, nên nói thẳng ra chỗ nhầm.
-        return ("ERROR: 'bien_loi_nhuan' phải nhỏ hơn 100. Biên tính trên GIÁ BÁN. "
-                "Nếu bạn đang nghĩ tới phần cộng thêm vào giá vốn thì đó là markup, "
-                "hãy dùng 'ty_le_markup'.")
+    markup = _number(args, "ty_le_markup")
 
-    markup, loi = _so(args.get("ty_le_markup"), "ty_le_markup")
-    if loi:
-        return loi
-
-    vat, loi = _so(args.get("vat"), "vat", 0.0)
-    if loi:
-        return loi
+    vat = _number(args, "vat", DEFAULT_VAT)
     if vat < 0:
-        return "ERROR: 'vat' không âm được."
+        raise _BadInput("ERROR: 'vat' không được là số âm.")
 
-    buoc, loi = _so(args.get("lam_tron"), "lam_tron", 1000.0)
-    if loi:
-        return loi
-    if buoc < 0:
-        return "ERROR: 'lam_tron' không âm được (0 = không làm tròn)."
+    step = _number(args, "lam_tron", DEFAULT_STEP)
+    if step < 0:
+        raise _BadInput("ERROR: 'lam_tron' không được là số âm (để 0 nếu không muốn làm tròn).")
+    return cost, margin, markup, vat, step
 
-    # Markup nếu có thì THẮNG, vì người nhập nó là người đang nghĩ theo lối "cộng bao nhiêu
-    # phần trăm lên giá vốn" và không nên bị con số biên mặc định đè lên.
+
+def quote(cost, margin=DEFAULT_MARGIN, markup=None, vat=DEFAULT_VAT, step=DEFAULT_STEP):
+    """Pure pricing rule. Returns the result dict (without the summary sentence).
+
+    A markup, when given, takes priority over the margin: whoever typed it is thinking "add N
+    percent on top of cost" and should not be overruled by the default margin.
+    """
     if markup is not None:
-        can_truoc_vat = gia_von * (1 + markup / 100.0)
-        cach_dat = "markup"
+        pre_tax_target = cost * (1 + markup / 100.0)
+        basis = "markup"
     else:
-        can_truoc_vat = gia_von / (1 - bien / 100.0)
-        cach_dat = "bien_loi_nhuan"
+        pre_tax_target = cost / (1 - margin / 100.0)
+        basis = "bien_loi_nhuan"
 
-    niem_yet = _tron_len(can_truoc_vat * (1 + vat / 100.0), buoc)
-    thuc_truoc_vat = niem_yet / (1 + vat / 100.0)
-    lai = thuc_truoc_vat - gia_von
-
-    ra = {
-        "gia_niem_yet": round(niem_yet, 2),
-        "gia_truoc_vat": round(thuc_truoc_vat, 2),
-        "gia_von": round(gia_von, 2),
-        "lai_moi_don_vi": round(lai, 2),
-        "bien_loi_nhuan_thuc": round(lai / thuc_truoc_vat * 100.0, 2) if thuc_truoc_vat else 0.0,
-        "markup_tuong_duong": round(lai / gia_von * 100.0, 2),
+    tax_factor = 1 + vat / 100.0
+    listed = _round_up(pre_tax_target * tax_factor, step)
+    pre_tax = listed / tax_factor
+    profit = pre_tax - cost
+    return {
+        "gia_niem_yet": round(listed, 2),
+        "gia_truoc_vat": round(pre_tax, 2),
+        "gia_von": round(cost, 2),
+        "lai_moi_don_vi": round(profit, 2),
+        "bien_loi_nhuan_thuc": round(profit / pre_tax * 100.0, 2) if pre_tax else 0.0,
+        "markup_tuong_duong": round(profit / cost * 100.0, 2),
         "vat": round(vat, 2),
-        "lam_tron_theo": round(buoc, 2),
-        "dat_theo": cach_dat,
+        "lam_tron_theo": round(step, 2),
+        "dat_theo": basis,
     }
-    ra["tom_tat"] = (
-        f"Giá vốn {ra['gia_von']:,.0f} -> niêm yết {ra['gia_niem_yet']:,.0f}"
-        + (f" (đã gồm VAT {ra['vat']:g}%)" if vat else "")
-        + f", lãi {ra['lai_moi_don_vi']:,.0f} một đơn vị, "
-        + f"biên thực {ra['bien_loi_nhuan_thuc']:g}%."
-    )
-    return json.dumps(ra, ensure_ascii=False)
+
+
+def _summary(result):
+    text = f"Giá vốn {result['gia_von']:,.0f}, giá niêm yết {result['gia_niem_yet']:,.0f}"
+    if result["vat"]:
+        text += f" (đã có VAT {result['vat']:g}%)"
+    text += (f". Mỗi sản phẩm lãi {result['lai_moi_don_vi']:,.0f}, "
+             f"biên lợi nhuận thật {result['bien_loi_nhuan_thuc']:g}%.")
+    return text
+
+
+def handle(args, ctx):
+    try:
+        cost, margin, markup, vat, step = _read_inputs(args or {})
+    except _BadInput as problem:
+        return str(problem)
+    result = quote(cost, margin, markup, vat, step)
+    result["tom_tat"] = _summary(result)
+    return json.dumps(result, ensure_ascii=False)
+
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "gia_von": {"type": "number", "description": "Giá vốn của một sản phẩm"},
+        "bien_loi_nhuan": {"type": "number",
+                           "description": "Biên lợi nhuận muốn có, phần trăm tính trên GIÁ BÁN (mặc định 30)"},
+        "ty_le_markup": {"type": "number",
+                         "description": "Phần trăm cộng thêm lên GIÁ VỐN. Có giá trị này thì bỏ qua bien_loi_nhuan"},
+        "vat": {"type": "number", "description": "Thuế VAT, tính bằng phần trăm (mặc định 0)"},
+        "lam_tron": {"type": "number",
+                     "description": "Làm tròn LÊN tới bội số này (mặc định 1000, để 0 là không làm tròn)"},
+    },
+    "required": ["gia_von"],
+}
+
+DESCRIPTION = (
+    "Ra giá bán từ giá vốn. Tham số: gia_von (bắt buộc); bien_loi_nhuan (%, tính trên giá bán, "
+    "mặc định 30); ty_le_markup (%, cộng lên giá vốn, có thì được ưu tiên hơn bien_loi_nhuan); "
+    "vat (%, mặc định 0); lam_tron (làm tròn lên theo bội số, mặc định 1000, 0 là giữ nguyên). "
+    "Kết quả gồm giá niêm yết, tiền lãi mỗi sản phẩm và biên lợi nhuận THẬT sau khi làm tròn."
+)
 
 
 def register(ctx):
     ctx.register_tool(
-        name="naota_tinh_gia_ban",
-        description=(
-            "Tính giá bán từ giá vốn. Tham số: gia_von (bắt buộc), bien_loi_nhuan (%, tính "
-            "trên giá bán, mặc định 30), ty_le_markup (%, cộng lên giá vốn - nhập cái này thì "
-            "nó thắng bien_loi_nhuan), vat (%, mặc định 0), lam_tron (bội số làm tròn lên, mặc "
-            "định 1000, 0 là không tròn). Trả về giá niêm yết, lãi một đơn vị và BIÊN THỰC TẾ "
-            "sau khi làm tròn."
-        ),
-        handler=_tinh,
+        name=TOOL_NAME,
+        description=DESCRIPTION,
+        handler=handle,
         min_mode="readonly",
         emoji="🏷️",
-        schema={
-            "type": "object",
-            "properties": {
-                "gia_von": {"type": "number", "description": "Giá vốn một đơn vị"},
-                "bien_loi_nhuan": {"type": "number",
-                                   "description": "Biên lợi nhuận mong muốn, phần trăm trên GIÁ BÁN (mặc định 30)"},
-                "ty_le_markup": {"type": "number",
-                                 "description": "Phần trăm cộng thêm lên GIÁ VỐN. Nhập thì thắng bien_loi_nhuan"},
-                "vat": {"type": "number", "description": "Thuế suất VAT phần trăm (mặc định 0)"},
-                "lam_tron": {"type": "number",
-                             "description": "Làm tròn LÊN theo bội số này (mặc định 1000, 0 = không làm tròn)"},
-            },
-            "required": ["gia_von"],
-        },
+        schema=json.loads(json.dumps(SCHEMA)),
     )

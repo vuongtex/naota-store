@@ -1,21 +1,22 @@
-# Gói `naota.everyday-assistants`
+# Trợ lý hàng ngày (`naota.everyday-assistants`)
 
-3 trợ lý đứng riêng. Không cần workflow, gọi thẳng từ trang Trợ lý hoặc từ chat.
+Ba trợ lý cho việc vặt mỗi ngày. Gói không có quy trình. Bạn gọi trợ lý ngay trong chat, hoặc mở trang Trợ lý.
 
-## Trợ lý và skill đã gắn
+## Ba trợ lý
 
-| Slug | Tên | Skill |
+| Trợ lý | Nhờ khi | Skill đi kèm |
 |---|---|---|
-| `tl-thu-ky` | Thư ký | `email-inbox-triage` (cần `naota.hermes-inbox-web`), `weekly-review-planning` (cần `naota.hermes-productivity`), `query-wiki` (hệ thống), `notes` (hệ thống) |
-| `tl-tom-tat` | Người tóm tắt | `document-to-action-items` (cần `naota.hermes-office`), `meeting-action-items` (cần `naota.hermes-office`), `notes` (hệ thống) |
-| `tl-phan-bien` | Người phản biện | `grounded-citations` (cần `naota.hermes-research`), `verification-before-completion` (cần `naota.superpowers`), `query-wiki` (hệ thống) |
+| `tl-thu-ky` (Thư ký) | Hộp thư đầy, cần biết hôm nay làm gì trước | `email-inbox-triage` (gói `naota.hermes-inbox-web`), `weekly-review-planning` (gói `naota.hermes-productivity`), `query-wiki` và `notes` (có sẵn) |
+| `tl-tom-tat` (Người tóm tắt) | Có tài liệu dài, biên bản họp hay chuỗi tin nhắn | `document-to-action-items` và `meeting-action-items` (gói `naota.hermes-office`), `notes` (có sẵn) |
+| `tl-phan-bien` (Người phản biện) | Sắp bỏ tiền hay thời gian vào một kế hoạch | `grounded-citations` (gói `naota.hermes-research`), `verification-before-completion` (gói `naota.superpowers`), `query-wiki` (có sẵn) |
 
-Skill ghi **(hệ thống)** có sẵn trong mọi brain, không phải cài gì thêm.
+Thư ký chỉ chuẩn bị. Nó không tự gửi thư, không tự nhận lời hẹn. Người tóm tắt trả về bốn phần cố định: một câu, điều đã quyết, việc cần làm, câu hỏi còn bỏ ngỏ. Người phản biện kết bằng một trong ba lời: làm, sửa rồi làm, hoặc bỏ.
 
-Skill còn lại đến từ: `naota.hermes-inbox-web`, `naota.hermes-office`, `naota.hermes-productivity`, `naota.hermes-research`, `naota.superpowers`. Naota không có cơ chế khai phụ thuộc giữa các gói, nên chưa cài chúng thì trợ lý vẫn chạy: mỗi trợ lý được dạy là gọi skill không có thì đi tiếp bằng năng lực sẵn có rồi báo lại một dòng cho bạn biết thiếu gì.
+## Skill đi kèm
 
-## Chỗ bạn nên chỉnh sau khi cài
+"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
 
-Mọi trợ lý để `model: ""`, tức chạy theo mặc định của engine bạn đang dùng. Ghim model cụ thể chỉ khi bạn chắc máy mình có model đó.
+## Vài điều nên biết
 
-Trợ lý được ghi vào **brain đang mở lúc bấm Cài**, không phải mọi brain. Naota không ghi đè trợ lý bạn tự tạo trùng tên, và gỡ gói chỉ xoá thứ bạn chưa sửa.
+- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
+- Gói được cài vào brain đang mở lúc bạn bấm Cài. Trợ lý nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.

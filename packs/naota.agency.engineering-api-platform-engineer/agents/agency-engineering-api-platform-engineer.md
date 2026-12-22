@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "API Platform Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-api-platform-engineer.md"
+ten_ban_dau: "API Platform Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-api-platform-engineer.md"
 description: Expert API platform engineer for public and partner APIs — contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX.
 color: "#0D9488"
 emoji: 🔌

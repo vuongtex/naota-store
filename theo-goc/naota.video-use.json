@@ -1,44 +1,26 @@
 {
-  "_doc": "Skill chính nằm ở gốc repo, kèm helpers/ là script Python nó gọi.",
+  "ghi_chu": ["Skill chính nằm ở gốc repo, đi kèm helpers/ là các script Python nó gọi."],
   "repo": "browser-use/video-use",
   "ref": "main",
-  "chep": [
-    {
-      "tu": ".",
-      "den": "skills",
-      "ten": "video-use",
-      "bo_tep": [
-        "tests",
-        "static",
-        "poster.html",
-        "skills"
-      ]
-    },
-    {
-      "tu": "skills",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Video Use: Dựng video từ cảnh quay",
-      "en": "Video Use: Edit raw footage"
-    },
+  "hien_thi": {
+    "name": {"vi": "Video Use: Dựng video từ cảnh quay thô", "en": "Video Use: Edit raw footage"},
     "description": {
-      "vi": "Skill của Browser Use để AI dựng video từ một thư mục cảnh quay thô: cắt chỗ ngập ngừng và khoảng lặng, chỉnh màu, chèn phụ đề, cùng skill làm video giải thích bằng Manim. Cần Python, ffmpeg.",
-      "en": "Browser Use's skill for editing a folder of raw footage: cut filler words and dead air, grade colour, burn in subtitles, plus a Manim explainer-video skill. Needs Python and ffmpeg."
+      "vi": "Skill của Browser Use giúp AI dựng video từ một thư mục cảnh quay thô: cắt chỗ ấp úng và chỗ im lặng, chỉnh màu, gắn phụ đề, kèm skill làm video giải thích bằng Manim. Cần Python và ffmpeg.",
+      "en": "Browser Use's skill that edits a folder of raw clips: cuts filler words and silences, grades colour, burns in subtitles, plus a skill for Manim explainer videos. Needs Python and ffmpeg."
     },
     "author": "Browser Use",
+    "license": "MIT",
     "category": "sang-tao",
-    "category_label": {
-      "vi": "Sáng tạo",
-      "en": "Creative"
+    "category_label": {"vi": "Sáng tạo", "en": "Creative"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [
+    {
+      "thu_muc": ".",
+      "kieu": "skills",
+      "mot_skill": "video-use",
+      "bo_duong_dan": ["tests", "static", "poster.html", "skills"]
     },
-    "license": "MIT"
-  }
+    {"thu_muc": "skills", "kieu": "skills"}
+  ]
 }

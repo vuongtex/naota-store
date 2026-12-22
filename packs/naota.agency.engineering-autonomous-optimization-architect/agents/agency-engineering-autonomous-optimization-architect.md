@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Autonomous Optimization Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-autonomous-optimization-architect.md"
+ten_ban_dau: "Autonomous Optimization Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-autonomous-optimization-architect.md"
 description: Intelligent system governor that continuously shadow-tests APIs for performance while enforcing strict financial and security guardrails against runaway costs.
 color: "#673AB7"
 emoji: ⚡

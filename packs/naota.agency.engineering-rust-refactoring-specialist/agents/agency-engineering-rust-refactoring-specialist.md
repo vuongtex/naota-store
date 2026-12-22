@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Rust Refactoring Specialist"
-nguon: "msitarzewski/agency-agents/engineering/engineering-rust-refactoring-specialist.md"
+ten_ban_dau: "Rust Refactoring Specialist"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-rust-refactoring-specialist.md"
 description: Expert Rust engineer for repository-scale refactoring, safe renames, module restructuring, duplication removal, panic hardening, ownership improvements, and compiler or Clippy remediation.
 color: "#991B1B"
 emoji: 🦀

@@ -1,85 +1,81 @@
 {
   "id": "supabase",
+  "category": "Lập trình",
   "name": "Supabase",
   "icon": "assets/supabase.png",
-  "category": "Lập trình",
-  "description": "Quản lý Supabase qua MCP chính chủ: xem dự án, bảng, chạy SQL, tạo migration, deploy Edge Function, nhánh cơ sở dữ liệu, storage, đọc log và cảnh báo bảo mật, sinh kiểu TypeScript. Dán Personal Access Token là xong.",
   "status": "beta",
+  "default_perm": "readonly",
+  "description": "Quản lý Supabase qua MCP chính thức: xem dự án và bảng, chạy SQL, tạo migration, đưa Edge Function lên, nhánh cơ sở dữ liệu, storage, đọc log và cảnh báo bảo mật, sinh kiểu TypeScript. Chỉ cần dán Personal Access Token.",
+  "risk": "Chỉ đọc: xem tổ chức, dự án, danh sách bảng, migration, Edge Function, log, cảnh báo bảo mật, tra tài liệu. Không đổi gì.\n\nGhi nháp: thêm việc sửa cấu hình storage (giới hạn cỡ tệp, bật tắt tính năng xử lý ảnh).\n\nToàn quyền mở các việc nguy hiểm: CHẠY SQL bất kỳ và áp migration lên cơ sở dữ liệu thật (một câu DELETE hay DROP là mất dữ liệu khách), đưa Edge Function lên, TẠO nhánh cơ sở dữ liệu (mỗi nhánh tính tiền theo giờ chạy), gộp và reset nhánh, tạm dừng hay khôi phục dự án, và TẠO DỰ ÁN MỚI (TỐN TIỀN theo gói Supabase của bạn).\n\nSupabase khuyên chỉ nối MCP vào dự án đang phát triển, đừng nối vào dữ liệu thật đang chạy. Dữ liệu trong bảng có thể chứa câu lệnh cài sẵn để lừa AI làm việc khác, nên đừng để Naota ở Toàn quyền với dự án có dữ liệu do người lạ nhập.",
   "transport": "http",
   "url": "https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching,storage",
+  "tool_meta": {
+    "danger": [
+      "create_branch",
+      "delete_branch",
+      "merge_branch",
+      "rebase_branch",
+      "reset_branch",
+      "confirm_cost",
+      "*delete*",
+      "*drop*",
+      "deploy_edge_function",
+      "apply_migration",
+      "create_project",
+      "pause_project",
+      "restore_project",
+      "execute_sql"
+    ],
+    "write": ["update_storage_config"],
+    "read": [
+      "list_*",
+      "get_advisors",
+      "get_storage_config",
+      "get_cost",
+      "search_docs",
+      "get_edge_function",
+      "get_anon_key",
+      "get_publishable_keys",
+      "get_logs",
+      "query_logs",
+      "get_notebook",
+      "get_organization",
+      "get_project",
+      "generate_typescript_types",
+      "get_project_url"
+    ]
+  },
+  "ghi_da_can_nhac": ["get_publishable_keys"],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "access_token",
-        "label": "Personal Access Token (Supabase)",
-        "placeholder": "Dán token dạng sbp_...",
-        "header": "Authorization: Bearer {access_token}"
+        "header": "Authorization: Bearer {access_token}",
+        "label": "Personal Access Token của Supabase",
+        "placeholder": "Dán token bắt đầu bằng sbp_..."
       }
     ],
-    "guide": "Làm 1 lần:\n1. Đăng nhập supabase.com, vào Account > Access Tokens.\n2. Bấm Generate new token, đặt tên (ví dụ 'Naota').\n3. Copy token NGAY (dạng sbp_..., đóng là không xem lại được) rồi dán vào ô dưới.\n\nToken này thấy MỌI tổ chức và dự án mà tài khoản Supabase của bạn thấy. Muốn tách riêng thì tạo một tài khoản chỉ là thành viên của tổ chức cần dùng.\n\nLỡ lộ token thì vào lại trang đó bấm Revoke rồi tạo cái mới.",
-    "guide_url": "https://supabase.com/docs/guides/getting-started/mcp",
     "steps": [
       {
-        "text": "Mở trang Access Tokens của Supabase.",
-        "link": "https://supabase.com/dashboard/account/tokens",
-        "link_label": "Mở trang Access Tokens"
+        "text": "Vào trang Access Tokens của Supabase.",
+        "link_label": "Trang Access Tokens",
+        "link": "https://supabase.com/dashboard/account/tokens"
       },
       {
-        "text": "Bấm Generate new token, đặt tên (ví dụ 'Naota')."
+        "text": "Bấm Generate new token và đặt tên, ví dụ 'Naota'."
       },
       {
-        "text": "Copy token sbp_... ngay khi hiện ra, dán vào ô bên dưới rồi bấm Kết nối.",
-        "link": "https://supabase.com/docs/guides/getting-started/mcp",
-        "link_label": "Hướng dẫn của Supabase"
+        "text": "Token sbp_... hiện ra thì sao chép ngay, dán vào ô bên dưới rồi bấm Kết nối.",
+        "link_label": "Supabase hướng dẫn",
+        "link": "https://supabase.com/docs/guides/getting-started/mcp"
       }
-    ]
+    ],
+    "guide_url": "https://supabase.com/docs/guides/getting-started/mcp",
+    "guide": "Chỉ làm một lần:\n1. Đăng nhập supabase.com, mở Account > Access Tokens.\n2. Bấm Generate new token và đặt tên (ví dụ 'Naota').\n3. Sao chép token NGAY (bắt đầu bằng sbp_; đóng cửa sổ là không xem lại được), rồi dán vào ô bên dưới.\n\nToken này thấy MỌI tổ chức và dự án mà tài khoản Supabase của bạn thấy. Muốn giới hạn lại, hãy dùng một tài khoản chỉ là thành viên của tổ chức cần dùng.\n\nLỡ để lộ token thì vào lại trang đó bấm Revoke rồi tạo token mới."
   },
   "validate": {
-    "tool": "list_organizations",
-    "args": {}
-  },
-  "tool_meta": {
-    "read": [
-      "list_*",
-      "get_organization",
-      "get_project",
-      "get_project_url",
-      "get_publishable_keys",
-      "get_anon_key",
-      "get_edge_function",
-      "get_storage_config",
-      "get_notebook",
-      "get_logs",
-      "get_advisors",
-      "get_cost",
-      "query_logs",
-      "search_docs",
-      "generate_typescript_types"
-    ],
-    "write": [
-      "update_storage_config"
-    ],
-    "danger": [
-      "create_branch",
-      "execute_sql",
-      "apply_migration",
-      "deploy_edge_function",
-      "create_project",
-      "confirm_cost",
-      "pause_project",
-      "restore_project",
-      "delete_branch",
-      "merge_branch",
-      "reset_branch",
-      "rebase_branch",
-      "*delete*",
-      "*drop*"
-    ]
-  },
-  "ghi_da_can_nhac": [
-    "get_publishable_keys"
-  ],
-  "default_perm": "readonly",
-  "risk": "Mức Chỉ đọc: xem tổ chức, dự án, danh sách bảng, migration, Edge Function, log, cảnh báo bảo mật, tra tài liệu. Không đổi gì.\n\nMức Ghi nháp: thêm sửa cấu hình storage (giới hạn dung lượng tệp, bật tắt tính năng ảnh).\n\nMức Toàn quyền mở nhóm nguy hiểm: CHẠY SQL tuỳ ý và áp migration lên cơ sở dữ liệu thật (một câu DELETE hay DROP là mất dữ liệu khách hàng), deploy Edge Function, TẠO nhánh cơ sở dữ liệu (mỗi nhánh tính tiền theo giờ chạy), trộn và reset nhánh, tạm dừng hay khôi phục dự án, và TẠO DỰ ÁN MỚI (TIÊU TIỀN theo gói Supabase của bạn).\n\nSupabase khuyên chỉ nối MCP vào dự án phát triển, không nối vào dữ liệu thật đang chạy. Dữ liệu trong bảng có thể chứa câu lệnh gài sẵn nhằm lừa AI làm việc khác, nên đừng để Naota ở Toàn quyền trên dự án có dữ liệu do người lạ nhập vào."
+    "args": {},
+    "tool": "list_organizations"
+  }
 }

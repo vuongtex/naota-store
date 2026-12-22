@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "UI Designer"
-nguon: "msitarzewski/agency-agents/design/design-ui-designer.md"
+ten_ban_dau: "UI Designer"
+lay_tu: "msitarzewski/agency-agents/design/design-ui-designer.md"
 description: Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity
 color: purple
 emoji: 🎨

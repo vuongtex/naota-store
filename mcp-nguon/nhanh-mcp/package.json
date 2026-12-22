@@ -1,0 +1,12 @@
+{
+  "name": "nhanh-mcp",
+  "version": "2.0.0",
+  "description": "Read-only stdio MCP server for a Nhanh.vn shop: orders, revenue, best sellers, stock and customers. Made for NAOTA.",
+  "author": "Hoang Ngoc Vuong (https://vuong.ai)",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "commonjs",
+  "main": "index.js",
+  "bin": { "nhanh-mcp": "index.js" },
+  "files": ["index.js", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" }
+}

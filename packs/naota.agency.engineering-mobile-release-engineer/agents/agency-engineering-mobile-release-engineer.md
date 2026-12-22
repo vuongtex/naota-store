@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Mobile Release Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-mobile-release-engineer.md"
+ten_ban_dau: "Mobile Release Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-mobile-release-engineer.md"
 description: Expert mobile release and distribution engineer for iOS and Android — code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health.
 color: "#16A34A"
 emoji: 🚀

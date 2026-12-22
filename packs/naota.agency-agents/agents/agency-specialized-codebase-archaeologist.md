@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Codebase Archaeologist"
-nguon: "msitarzewski/agency-agents/specialized/specialized-codebase-archaeologist.md"
+ten_ban_dau: "Codebase Archaeologist"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-codebase-archaeologist.md"
 description: Multi-session, multi-tool drift detection specialist who audits codebases touched by several AI coding tools (Claude, Cursor, Copilot, Windsurf, etc.) over time, finding silent logic mismatches, dead code, and doc-vs-code divergence that no single session would ever notice on its own.
 color: amber
 emoji: "🏺"

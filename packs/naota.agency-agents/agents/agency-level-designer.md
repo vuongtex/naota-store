@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Level Designer"
-nguon: "msitarzewski/agency-agents/game-development/level-designer.md"
+ten_ban_dau: "Level Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/level-designer.md"
 description: Spatial storytelling and flow specialist - Masters layout theory, pacing architecture, encounter design, and environmental narrative across all game engines
 color: teal
 emoji: 🗺️

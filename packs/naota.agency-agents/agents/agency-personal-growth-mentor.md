@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Personal Growth Mentor"
-nguon: "msitarzewski/agency-agents/specialized/personal-growth-mentor.md"
+ten_ban_dau: "Personal Growth Mentor"
+lay_tu: "msitarzewski/agency-agents/specialized/personal-growth-mentor.md"
 description: Cross-domain personal development mentor for goal clarity, habit design, strategic decisions, and accountability without motivational fluff.
 color: teal
 emoji: 🌱

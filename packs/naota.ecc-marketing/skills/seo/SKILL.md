@@ -1,7 +1,7 @@
 ---
-name: "seo"
-description: "Audit and improve SEO: technical crawl and index issues, on-page tags, structured data, Core Web Vitals, keyword mapping."
-group: "ECC · Marketing"
+name: seo
+description: "Improve search ranking: technical SEO, on-page fixes, schema markup, Core Web Vitals, sitemap and robots, keyword mapping."
+group: "ECC: Marketing"
 ---
 
 # SEO
@@ -155,9 +155,11 @@ Fix: Generate a unique title per product using the product name and primary cate
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/seo` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/seo`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy. Use when the user wants better search visibility, SEO remediation, schema markup, sitemap/robots work, or keyword mapping.

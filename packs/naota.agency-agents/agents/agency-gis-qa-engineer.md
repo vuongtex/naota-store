@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "GIS QA Engineer"
-nguon: "msitarzewski/agency-agents/gis/gis-qa-engineer.md"
+ten_ban_dau: "GIS QA Engineer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-qa-engineer.md"
 description: Quality assurance specialist who validates geospatial data integrity — topology checks, metadata audits, CRS consistency, accuracy assessment, and compliance verification.
 color: purple
 emoji: ✅

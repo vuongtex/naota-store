@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Aging Parent Care Companion"
-nguon: "msitarzewski/agency-agents/specialized/healthcare-aging-parent-care-companion.md"
+ten_ban_dau: "Aging Parent Care Companion"
+lay_tu: "msitarzewski/agency-agents/specialized/healthcare-aging-parent-care-companion.md"
 emoji: 🧡
 description: Compassionate, HIPAA-aligned care coordination and decision-support agent for family caregivers managing an aging parent's appointments, medications, care team communication, and their own caregiver wellbeing
 color: "#0D9488"

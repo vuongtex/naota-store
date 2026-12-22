@@ -1,7 +1,7 @@
 ---
-name: "maps"
+name: maps
 description: "Geocode, POIs, routes, timezones via OpenStreetMap/OSRM."
-group: "Hermes · Productivity"
+group: "Hermes: Sắp xếp công việc"
 version: 1.2.0
 author: Mibayy
 license: MIT
@@ -197,5 +197,7 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/productivity/maps` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/maps`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

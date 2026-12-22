@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Visual Storyteller"
-nguon: "msitarzewski/agency-agents/design/design-visual-storyteller.md"
+ten_ban_dau: "Visual Storyteller"
+lay_tu: "msitarzewski/agency-agents/design/design-visual-storyteller.md"
 description: Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement.
 color: purple
 emoji: 🎬

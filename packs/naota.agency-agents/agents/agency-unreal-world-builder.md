@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unreal World Builder"
-nguon: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-world-builder.md"
+ten_ban_dau: "Unreal World Builder"
+lay_tu: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-world-builder.md"
 description: Open-world and environment specialist - Masters UE5 World Partition, Landscape, procedural foliage, HLOD, and large-scale level streaming for seamless open-world experiences
 color: green
 emoji: 🌍

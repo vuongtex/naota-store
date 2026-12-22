@@ -1,114 +1,114 @@
 {
   "id": "zernio",
+  "category": "Mạng xã hội",
   "name": "Zernio",
   "icon": "assets/zernio.png",
-  "category": "Mạng xã hội",
-  "description": "Đăng bài đa kênh bằng một câu lệnh: Naota soạn, lên lịch và đăng cùng lúc lên Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky, Reddit, Telegram, Google Business Profile và nhiều kênh khác qua MCP chính chủ của Zernio. Xem số liệu, giờ đăng tốt nhất, trả lời bình luận. Dán API key là xong.",
   "status": "beta",
+  "default_perm": "readonly",
+  "description": "Một câu lệnh, đăng lên nhiều mạng xã hội. Naota viết bài, hẹn giờ và đăng cùng lúc lên Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky, Reddit, Telegram, Google Business Profile và các kênh khác, qua MCP chính thức của Zernio. Có số liệu, giờ đăng tốt nhất, trả lời bình luận. Chỉ cần dán API key.",
+  "risk": "Zernio đăng bài thật lên trang của bạn. Bài lên là khách thấy liền.\n\nChỉ đọc (mặc định): xem tài khoản, bài, số liệu, bình luận, và kiểm tra bài trước khi đăng. Chưa đăng gì cả.\n\nGhi nháp: thêm việc tạo hồ sơ, đặt khung giờ cho hàng chờ, tải ảnh lên. Vẫn chưa đăng bài.\n\nToàn quyền: Naota đăng, hẹn giờ, sửa, gỡ, xoá bài và trả lời bình luận bằng tài khoản của bạn. Naota cũng dùng được các tính năng khác của Zernio (nhắn tin, quảng cáo...), kể cả hỏi đáp hỗ trợ mà Zernio thu phí.",
   "transport": "http",
   "url": "https://mcp.zernio.com/mcp",
+  "tool_meta": {
+    "danger": [
+      "support_ask",
+      "posts_create",
+      "posts_delete",
+      "profiles_delete",
+      "posts_retry_all_failed",
+      "mentions_reply_to_mention",
+      "posts_publish_now",
+      "posts_cross_post",
+      "posts_edit_post",
+      "comments_reply_to_inbox_post",
+      "posts_unpublish_post",
+      "posts_bulk_upload_posts",
+      "posts_retry",
+      "queue_delete_queue_slot",
+      "call_tool",
+      "posts_update"
+    ],
+    "write": [
+      "profiles_create",
+      "media_generate_upload_link",
+      "accounts_move_account_to_profile",
+      "queue_create_queue_slot",
+      "queue_update_queue_slot",
+      "profiles_update"
+    ],
+    "read": [
+      "analytics_get_analytics",
+      "support_assistant_get_support_answer",
+      "comments_list_inbox_comments",
+      "comments_get_inbox_post_comments",
+      "posts_list_failed",
+      "accounts_get",
+      "posts_get",
+      "profiles_get",
+      "account_groups_list_account_groups",
+      "accounts_get_account_health",
+      "accounts_get_all_accounts_health",
+      "validate_post_length",
+      "accounts_list",
+      "posts_list",
+      "profiles_list",
+      "validate_media",
+      "mentions_list_inbox_mentions",
+      "analytics_get_daily_metrics",
+      "zernio_overview",
+      "analytics_get_best_time_to_post",
+      "validate_post",
+      "queue_preview_queue",
+      "docs_search",
+      "queue_get_next_queue_slot",
+      "queue_list_queue_slots",
+      "accounts_get_follower_stats",
+      "tracking_tags_get_tracking_tag_stats",
+      "media_check_upload_status",
+      "tracking_tags_list_tracking_tags",
+      "analytics_get_post_timeline",
+      "search_tools",
+      "usage_get_usage"
+    ]
+  },
+  "ghi_da_can_nhac": [
+    "comments_get_inbox_post_comments",
+    "posts_list_failed",
+    "posts_get",
+    "validate_post_length",
+    "posts_list",
+    "analytics_get_best_time_to_post",
+    "validate_post",
+    "analytics_get_post_timeline"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "api_key",
-        "label": "API key (Zernio)",
-        "placeholder": "Ví dụ: sk_...",
-        "header": "Authorization: Bearer {api_key}"
+        "header": "Authorization: Bearer {api_key}",
+        "label": "API key của Zernio",
+        "placeholder": "Dạng sk_..."
       }
     ],
-    "guide": "Làm 1 lần, khoảng 2 phút:\n1. Chưa có tài khoản thì đăng ký Zernio: https://zernio.com (có gói miễn phí). Trong Zernio, kết nối các trang mạng xã hội bạn muốn đăng (Facebook, Instagram, TikTok...).\n2. Vào zernio.com/dashboard/api-keys, tạo một API key mới rồi copy key dạng sk_...\n3. Dán key vào đây, bấm Kết nối.\n\nXong là nhờ Naota ngay trong chat, vd 'đăng bài này lên Facebook và Instagram lúc 8 giờ tối mai'. Muốn Naota đăng thật thì nâng kết nối này lên Toàn quyền; mức Chỉ đọc chỉ xem tài khoản, bài và số liệu.",
-    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md",
     "steps": [
       {
-        "text": "Chưa có tài khoản Zernio? Đăng ký miễn phí qua link của Naota, rồi kết nối các trang mạng xã hội bạn muốn đăng ngay trong Zernio.",
-        "link": "https://zernio.com",
-        "link_label": "Đăng ký Zernio miễn phí"
+        "text": "Chưa có tài khoản Zernio thì đăng ký miễn phí qua link bên dưới, rồi nối các trang mạng xã hội cần đăng ngay trong Zernio.",
+        "link_label": "Đăng ký Zernio, có gói miễn phí",
+        "link": "https://zernio.com"
       },
       {
-        "text": "Mở trang API Keys của Zernio, tạo một key mới và copy key dạng sk_...",
-        "link": "https://zernio.com/dashboard/api-keys",
-        "link_label": "Mở trang API Keys"
+        "text": "Vào trang API Keys của Zernio, tạo key mới rồi sao chép key bắt đầu bằng sk_.",
+        "link_label": "Vào trang API Keys",
+        "link": "https://zernio.com/dashboard/api-keys"
       },
       {
-        "text": "Dán key vào ô bên dưới rồi bấm Kết nối. Muốn Naota đăng bài thật thì nâng kết nối lên Toàn quyền.",
-        "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md",
-        "link_label": "Xem hướng dẫn đầy đủ"
+        "text": "Dán key vào ô bên dưới và bấm Kết nối. Muốn Naota đăng bài thật thì nâng kết nối lên Toàn quyền.",
+        "link_label": "Đọc hướng dẫn chi tiết",
+        "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md"
       }
-    ]
-  },
-  "tool_meta": {
-    "read": [
-      "accounts_list",
-      "accounts_get",
-      "profiles_list",
-      "profiles_get",
-      "posts_list",
-      "posts_get",
-      "posts_list_failed",
-      "media_check_upload_status",
-      "docs_search",
-      "zernio_overview",
-      "support_assistant_get_support_answer",
-      "queue_list_queue_slots",
-      "queue_preview_queue",
-      "queue_get_next_queue_slot",
-      "validate_post",
-      "validate_post_length",
-      "validate_media",
-      "accounts_get_all_accounts_health",
-      "accounts_get_account_health",
-      "accounts_get_follower_stats",
-      "account_groups_list_account_groups",
-      "analytics_get_analytics",
-      "analytics_get_best_time_to_post",
-      "analytics_get_daily_metrics",
-      "analytics_get_post_timeline",
-      "comments_list_inbox_comments",
-      "comments_get_inbox_post_comments",
-      "mentions_list_inbox_mentions",
-      "tracking_tags_list_tracking_tags",
-      "tracking_tags_get_tracking_tag_stats",
-      "usage_get_usage",
-      "search_tools"
     ],
-    "write": [
-      "profiles_create",
-      "profiles_update",
-      "media_generate_upload_link",
-      "queue_create_queue_slot",
-      "queue_update_queue_slot",
-      "accounts_move_account_to_profile"
-    ],
-    "danger": [
-      "posts_create",
-      "posts_publish_now",
-      "posts_cross_post",
-      "posts_update",
-      "posts_delete",
-      "posts_retry",
-      "posts_retry_all_failed",
-      "posts_bulk_upload_posts",
-      "posts_unpublish_post",
-      "posts_edit_post",
-      "profiles_delete",
-      "queue_delete_queue_slot",
-      "comments_reply_to_inbox_post",
-      "mentions_reply_to_mention",
-      "support_ask",
-      "call_tool"
-    ]
-  },
-  "ghi_da_can_nhac": [
-    "posts_list",
-    "posts_get",
-    "posts_list_failed",
-    "validate_post",
-    "validate_post_length",
-    "analytics_get_best_time_to_post",
-    "analytics_get_post_timeline",
-    "comments_get_inbox_post_comments"
-  ],
-  "default_perm": "readonly",
-  "risk": "Zernio đăng thật lên trang mạng xã hội của bạn: bài lên là khách thấy ngay.\n\nChỉ đọc (mặc định): xem tài khoản, bài, số liệu, bình luận và kiểm tra trước bài, chưa đăng gì.\n\nGhi nháp: thêm tạo hồ sơ, khung giờ hàng chờ, tải ảnh lên. Vẫn chưa đăng bài.\n\nToàn quyền: Naota đăng, lên lịch, sửa, gỡ, xoá bài và trả lời bình luận bằng tài khoản của bạn, dùng được mọi tính năng còn lại của Zernio (nhắn tin, quảng cáo...), kể cả hỏi đáp hỗ trợ có tính phí của Zernio."
+    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md",
+    "guide": "Chỉ làm một lần, mất chừng 2 phút:\n1. Chưa có tài khoản thì đăng ký Zernio tại https://zernio.com (có gói miễn phí). Trong Zernio, nối các trang mạng xã hội bạn muốn đăng bài (Facebook, Instagram, TikTok...).\n2. Mở zernio.com/dashboard/api-keys, tạo API key mới và sao chép key (bắt đầu bằng sk_).\n3. Dán key vào đây rồi bấm Kết nối.\n\nXong thì cứ nhắn Naota trong chat, ví dụ 'đăng bài này lên Facebook và Instagram lúc 8 giờ tối mai'. Muốn Naota đăng thật thì nâng kết nối lên Toàn quyền. Ở mức Chỉ đọc, Naota chỉ xem tài khoản, bài và số liệu."
+  }
 }

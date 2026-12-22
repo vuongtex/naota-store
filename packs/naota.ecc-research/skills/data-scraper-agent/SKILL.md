@@ -1,7 +1,7 @@
 ---
-name: "data-scraper-agent"
-description: "Build a scheduled agent that collects public data (prices, jobs, news), enriches it with an LLM and stores it in Sheets or Notion."
-group: "ECC · Research"
+name: data-scraper-agent
+description: "Build an agent that gathers public data (jobs, prices, news) on a schedule, adds detail with an LLM, saves to Sheets or Notion."
+group: "ECC: Tìm hiểu"
 ---
 
 # Data Scraper Agent
@@ -776,9 +776,11 @@ batch Gemini calls, learn from Applied/Rejected decisions stored in Notion, and 
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/data-scraper-agent` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/data-scraper-agent`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything. Runs on a schedule, enriches data with a free LLM (Gemini Flash), stores results in Notion/Sheets/Supabase, and learns from user feedback. Runs 100% free on GitHub Actions. Use when the user wants to monitor, collect, or track any public data automatically.

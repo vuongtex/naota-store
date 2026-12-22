@@ -1,13 +1,18 @@
+# Store manifest. The connector only tells Naota how to start Microsoft's own MCP server;
+# no Playwright code ships in this pack (see docs/NGUON.md).
 format: naota-pack
 spec: 1
 id: naota.playwright
 version: 1.0.2
-name: {vi: "Playwright", en: "Playwright"}
-description: {vi: "Điều khiển trình duyệt thật qua Playwright MCP chính chủ của Microsoft: mở trang, đọc cấu trúc trang, tìm phần tử, điền form, bấm nút, chụp màn hình, xuất PDF, quay video, chạy kiểm thử đầu-cuối. Không cần API key. Mặc định chạy hồ sơ TÁCH BIỆT và ẩn cửa sổ.",
-              en: "Drive a real browser through Microsoft's official Playwright MCP: open pages, read page structure, fill forms, click, screenshot, export PDF, record video, run end-to-end tests. No API key. Defaults to an isolated, headless profile."}
-author: {name: "Microsoft", url: "https://github.com/microsoft/playwright-mcp"}
-license: Apache-2.0
-homepage: "https://github.com/microsoft/playwright-mcp"
-compat: {app: ">=1.0.0"}
 provides:
   connectors: [connectors/playwright.json]
+name:
+  vi: "Playwright"
+  en: "Playwright"
+description:
+  vi: "Dùng một trình duyệt thật qua Playwright MCP chính chủ của Microsoft: mở trang, đọc trang, tìm nút, điền mẫu, bấm, chụp màn hình, lưu PDF, quay video, chạy kiểm thử đầu cuối. Không cần khoá API. Mặc định dùng một hồ sơ riêng, trống, và chạy ẩn."
+  en: "Control a real browser with Microsoft's official Playwright MCP: open pages, read their structure, fill forms, click, take screenshots, save PDFs, record video, run end-to-end tests. No API key needed. By default it uses a separate, empty profile and runs hidden."
+license: Apache-2.0
+author: {name: "Microsoft", url: "https://github.com/microsoft/playwright-mcp"}
+homepage: "https://github.com/microsoft/playwright-mcp"
+compat: {app: ">=1.0.0"}

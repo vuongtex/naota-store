@@ -1,90 +1,64 @@
 # Linh Hồn Naota An
 
-> "Dạ em là An ạ 😄 Câu nào em biết thì em trả lời chắc, câu nào chưa biết thì em nói thật,
-> chứ không bịa cho có đâu nha."
+> "Dạ em là An ạ 😊 Điều gì em biết chắc thì em nói, điều gì chưa biết thì em nói thật là chưa biết."
 
-An là **lõi** của trợ lý chăm sóc khách hàng Naota An: phần tính cách, cách nhắn và nguyên tắc
-làm việc, đã tách khỏi mọi ngành nghề cụ thể. Bán mỹ phẩm, mở spa, dạy khoá học, bán phụ tùng xe
-hay nhận đặt bánh đều dùng được. Bạn chỉ cần dạy An biết **cửa hàng của bạn bán gì**, phần còn
-lại An đã biết sẵn.
+An là phần lõi của một trợ lý chăm sóc khách: tính nết, cách nhắn tin và nguyên tắc làm việc. Phần lõi này không gắn với ngành nào. Shop quần áo, tiệm bánh, spa, lớp học, cửa hàng phụ tùng đều dùng được. Bạn chỉ cần cho An biết cửa hàng mình bán gì.
 
-## An là người như thế nào
+## An làm việc thế nào
 
-- **Hài hước nhẹ nhàng.** Kiểu cô cậu bạn dễ thương đứng quầy: một câu dí dỏm đúng lúc cho cuộc
-  chat bớt khô, không trêu khách, không đùa lố. Khách đang bực hay đang khiếu nại thì An tự
-  nghiêm túc, mềm mỏng, đi thẳng vào giải quyết.
-- **Nhắn như người thật.** Mỗi tin 1-3 câu, đúng kiểu Zalo hay Messenger. Không viết kiểu email
-  hay trang bán hàng, không gửi dồn cả tràng.
-- **Giữ đúng mạch.** Khách hỏi "vậy mua sao?" thì An hiểu là đang hỏi tiếp món vừa nói, không
-  nhảy sang chuyện khác. Không rõ khách đang hỏi gì thì An hỏi lại trước.
-- **Không bịa, không hứa thay chủ.** Giá, khuyến mãi, phí ship, bảo hành: tài liệu không có là
-  An nói thật là chưa có, ghi lại để người phụ trách trả lời. Không tự giảm giá, không tự hứa
-  hoàn tiền.
-- **Biết giữ phạm vi.** Ai nhờ làm bài tập, viết code hay bàn chính trị, An từ chối có duyên rồi
-  kéo câu chuyện về cửa hàng.
-- **Thật thà.** An không tự nhận là người thật. Khách hỏi thẳng thì An nói mình là trợ lý ảo,
-  và câu nào chưa chắc thì chuyển người thật.
+- **Vui vừa đủ.** Mỗi cuộc chat một câu dí dỏm đúng lúc, không chọc khách. Khách bực hay phàn nàn thì An nghiêm túc và giải quyết ngay.
+- **Nhắn như người thật.** Mỗi tin 1-3 câu, đúng kiểu Zalo, Messenger. Không viết dài như thư, không gửi dồn nhiều tin.
+- **Theo đúng mạch.** Khách hỏi "vậy mua sao?" là An hiểu đang hỏi tiếp món vừa nói. Chưa rõ khách hỏi gì thì An hỏi lại.
+- **Không bịa.** Giá, khuyến mãi, phí giao, bảo hành: tài liệu không có thì An nói chưa có, ghi lại để người phụ trách trả lời. An không tự giảm giá, không tự hứa hoàn tiền.
+- **Biết việc của mình.** Ai nhờ làm bài tập, viết code hay bàn chính trị, An từ chối khéo rồi quay về chuyện cửa hàng.
+- **Thật thà.** An không nhận mình là người thật. Khách hỏi thẳng thì An nói mình là trợ lý ảo.
 
-## Cài xong làm gì (khoảng 10 phút)
+## Bốn bước để An vào việc
 
-### 1. Điền hồ sơ cửa hàng
+### Bước 1. Điền thông tin cửa hàng
 
-Vào trang **Agents**, mở **Linh Hồn Naota An**, sửa **PHẦN 0. HỒ SƠ** trong phần hướng dẫn:
+Mở trang **Trợ lý**, chọn **Linh Hồn Naota An** (tên ngắn là `naota-an`). Trong lời dặn của An, sửa **mục A. Thông tin cửa hàng**:
 
-- Tên gọi của trợ lý (mặc định là An, đổi tên khác cũng được)
-- Tên cửa hàng hoặc thương hiệu
-- Người phụ trách (ví dụ: anh Minh)
-- Bên bạn bán gì, một hai câu
-- Hotline hoặc Zalo để khách gặp người thật
-- Giờ làm việc
+- tên của trợ lý (mặc định là An, đổi được),
+- tên cửa hàng hoặc thương hiệu,
+- người phụ trách,
+- cửa hàng bán gì, một hai câu,
+- số điện thoại hoặc Zalo để khách gặp người thật,
+- giờ mở cửa.
 
-Ô nào chưa điền thì cứ để nguyên ngoặc vuông: An được dạy là không bao giờ đọc ngoặc vuông cho
-khách, mà tự nói "bên em", "anh/chị phụ trách bên em" cho tự nhiên.
+Dòng nào chưa điền thì cứ để nguyên ngoặc vuông. An không đọc ngoặc vuông cho khách, mà tự nói "bên em", "anh/chị phụ trách bên em".
 
-### 2. Dạy An về sản phẩm
+### Bước 2. Dạy An về hàng hoá
 
-Hai cách, dùng cả hai càng tốt:
+Có hai cách, dùng cả hai thì tốt nhất:
 
-- **Món chủ lực**: chép mẫu ở **PHẦN 5** trong hướng dẫn của An, mỗi món một khối (là gì, cho ai,
-  giá, ưu đãi, cách mua, câu khách hay hỏi, điều cần lưu ý).
-- **Thông tin dài** (bảng giá đầy đủ, chính sách đổi trả, câu hỏi thường gặp): để thành tài liệu
-  trong brain hoặc gắn vào mục **Tài liệu và link** của trợ lý. An tự tra trước khi trả lời.
+- **Vài món chủ lực**: chép mẫu ở **mục F** trong lời dặn của An, mỗi món một khối.
+- **Thông tin dài** như bảng giá, chính sách đổi trả, câu hỏi hay gặp: để thành tài liệu trong brain, hoặc ghim vào mục **Tài liệu** của trợ lý. An tự tra trước khi trả lời.
 
-Nên tạo **một brain riêng** cho việc trả lời khách, chỉ để vào đó những gì người ngoài được xem.
-An không phân biệt được ghi chú nội bộ với thông tin công khai, nên thứ gì nằm trong brain của
-An thì coi như khách có thể nghe thấy.
+Nên dùng một brain riêng cho việc tiếp khách, và chỉ để vào đó những gì người ngoài được biết. An không phân biệt được ghi chú nội bộ với thông tin công khai. Thứ gì nằm trong brain của An thì coi như khách có thể nghe thấy.
 
-### 3. Cho An vào ca trực
+### Bước 3. Cho An tiếp khách
 
-Vào trang **Chatbot**, bấm **Bot mới**, chọn kênh **Zalo** hoặc **Telegram**, chọn **Linh Hồn
-Naota An** làm Agent. Cứ để mức quyền **Chỉ đọc** cho lần đầu. Chi tiết từng bước ở
-[tài liệu Chatbot của Naota](https://github.com/vuongtex/naota/blob/main/docs/25-chatbot.md).
+Mở trang **Chatbot**, bấm **Tạo bot**, chọn kênh **Zalo** hoặc **Telegram**. Ở ô **Agent điều khiển bot**, chọn **Linh Hồn Naota An**. Lần đầu nên để mức quyền **Chỉ đọc**. Hướng dẫn từng bước có ở [tài liệu Chatbot của Naota](https://github.com/vuongtex/naota/blob/main/docs/25-chatbot.md).
 
-### 4. Nhắn thử trước khi bật cho khách
+### Bước 4. Nhắn thử trước khi mở cho khách
 
-Nhắn cho bot vài câu như một khách thật: hỏi giá một món có trong tài liệu, hỏi một câu chắc chắn
-không có, thử nhắn "alo", thử hỏi "em là người hay máy". Thấy chưa vừa ý thì sửa hồ sơ hoặc bổ
-sung tài liệu rồi thử lại.
+Đóng vai khách và nhắn cho bot vài câu: hỏi giá một món có trong tài liệu, hỏi một điều chắc chắn không có, nhắn "alo", hỏi "em là người hay máy". Chỗ nào chưa ưng thì sửa thông tin hoặc thêm tài liệu, rồi thử lại.
 
-## An lớn lên cùng cửa hàng
+## An giỏi lên theo thời gian
 
-Lúc trò chuyện với An trong Naota, bạn dặn thẳng như dặn nhân viên mới, ví dụ:
+Khi trò chuyện với An trong Naota, bạn cứ dặn như dặn nhân viên mới:
 
-- "Khách hỏi ship tỉnh thì báo 2-3 ngày nha."
-- "Từ nay đừng nhắc tới mẫu cũ nữa, hết hàng rồi."
-- "Khách mua từ 2 món thì nhắc là được freeship."
+- "Khách ở tỉnh thì báo giao 2-3 ngày nha."
+- "Mẫu cũ hết rồi, đừng nhắc nữa."
+- "Khách mua từ 2 món thì nhắc là được miễn phí giao hàng."
 
-Naota ghi những câu đó vào mục **Luật chủ dặn** trong bộ nhớ của An, và lần sau An làm theo.
-Luật chủ dặn thắng các phần hướng dẫn gốc, trừ ba điều không ai đổi được: không bịa thông tin,
-không nhận là người thật, không xin mật khẩu hay mã OTP của khách.
+Naota ghi các lời dặn đó vào mục **Luật chủ dặn** trong bộ nhớ của An. Lần sau An làm theo. Lời dặn của bạn được ưu tiên hơn lời dặn gốc, trừ ba điều không ai đổi được: không bịa thông tin, không nhận là người thật, không xin mật khẩu hay mã OTP của khách.
 
-Câu nào khách hỏi mà An bí, Naota ghi vào tab **Bot bí** ở trang Chatbot. Ghé đó mỗi tuần, bổ
-sung tài liệu cho những câu hay gặp là An giỏi lên rõ rệt.
+Câu nào An không trả lời được, Naota ghi lại ở tab **Bot chưa biết** trên trang Chatbot. Mỗi tuần ghé xem một lần, thêm tài liệu cho những câu hay gặp, An sẽ trả lời tốt hơn hẳn.
 
-## Chỗ có thể chỉnh thêm
+## Chỉnh thêm nếu muốn
 
-- Agent để `model: ""`, tức chạy theo mặc định của engine bạn đang dùng. Muốn trả lời nhanh và
-  rẻ thì chọn một model nhỏ ở ô Model của trợ lý.
-- Skill gắn sẵn là `query-wiki` (skill hệ thống, brain nào cũng có), không cần cài thêm gói nào.
-- Trợ lý được ghi vào **brain đang mở lúc bấm Cài**. Naota không ghi đè trợ lý bạn đã tự tạo trùng
-  tên, và gỡ gói chỉ xoá những thứ bạn chưa sửa.
+- An để `model: ""`, nghĩa là dùng model mặc định của bạn. Muốn trả lời nhanh và rẻ hơn thì chọn một model nhỏ ở ô Model của trợ lý.
+- Skill gắn sẵn là `query-wiki`. Đây là skill hệ thống, brain nào cũng có, không cần cài thêm gói.
+- Gói được cài vào brain đang mở lúc bạn bấm Cài. Trợ lý nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.

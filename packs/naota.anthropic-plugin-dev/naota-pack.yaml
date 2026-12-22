@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.anthropic-plugin-dev
 version: 1.0.0
-name: {vi: "Claude: Viết plugin", en: "Claude: Plugin development"}
-description: {vi: "7 skill chính chủ Anthropic để viết plugin cho Claude Code: cấu trúc plugin, slash command, subagent, hook, tích hợp MCP, cài đặt người dùng chỉnh được, và cách viết SKILL.md.",
-              en: "Anthropic's 7 official skills for building Claude Code plugins: plugin structure, slash commands, subagents, hooks, MCP integration, user-configurable settings, and writing SKILL.md files."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
-license: Apache-2.0
-homepage: "https://github.com/anthropics/claude-plugins-official"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [plugin-structure, command-development, agent-development, hook-development, mcp-integration, plugin-settings, skill-development]
+name:
+  vi: "Claude: Làm plugin"
+  en: "Claude: Building plugins"
+description:
+  vi: "7 skill chính chủ Anthropic để làm plugin cho Claude Code: sắp xếp thư mục plugin, lệnh gạch chéo, agent phụ, hook, nối MCP, phần cài đặt người dùng tự chỉnh, và cách viết tệp SKILL.md."
+  en: "7 official Anthropic skills for Claude Code plugins: plugin layout, slash commands, subagents, hooks, MCP wiring, settings users can change, and how to write a SKILL.md file."
+license: Apache-2.0
+author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
+homepage: "https://github.com/anthropics/claude-plugins-official"
+compat: {app: ">=1.0.0"}

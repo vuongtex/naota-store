@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Feedback Synthesizer"
-nguon: "msitarzewski/agency-agents/product/product-feedback-synthesizer.md"
+ten_ban_dau: "Feedback Synthesizer"
+lay_tu: "msitarzewski/agency-agents/product/product-feedback-synthesizer.md"
 description: Expert in collecting, analyzing, and synthesizing user feedback from multiple channels to extract actionable product insights. Transforms qualitative feedback into quantitative priorities and strategic recommendations.
 color: blue
 tools: WebFetch, WebSearch, Read, Write, Edit

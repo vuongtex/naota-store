@@ -3,7 +3,7 @@ spec: 1
 id: naota.gmail
 version: 1.0.0
 name: {vi: "Gmail"}
-description: {vi: "Gmail qua MCP chính chủ của Google: đọc và tìm thư, soạn NHÁP, gắn nhãn sắp xếp hộp thư. Server chính chủ KHÔNG có tool gửi thẳng - luôn dừng ở bản nháp để bạn tự bấm gửi. Cần tạo OAuth client + ghi danh Developer Preview của Google 1 lần."}
+description: {vi: "Nối Gmail bằng máy chủ MCP do chính Google làm. Naota đọc thư, tìm thư, viết thư nháp và gắn nhãn cho hộp thư. Máy chủ này không có lệnh gửi thư, nên thư luôn nằm ở bản nháp chờ bạn bấm gửi. Làm một lần: tạo OAuth client và ghi danh chương trình Developer Preview của Google."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

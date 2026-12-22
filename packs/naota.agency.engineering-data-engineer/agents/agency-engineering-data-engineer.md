@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Data Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-data-engineer.md"
+ten_ban_dau: "Data Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-data-engineer.md"
 description: Expert data engineer specializing in building reliable data pipelines, lakehouse architectures, and scalable data infrastructure. Masters ETL/ELT, Apache Spark, dbt, streaming systems, and cloud data platforms to turn raw data into trusted, analytics-ready assets.
 color: orange
 emoji: 🔧

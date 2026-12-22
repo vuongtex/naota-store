@@ -1,26 +1,28 @@
-# Nguồn của gói theo repo gốc `abhigyanpatwari/GitNexus`
+# Gói GitNexus: skill đến từ đâu
 
-Skill trong gói này chép **nguyên văn** từ [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus), nhánh `main`:
-không dịch, không rút gọn, không sửa frontmatter.
+Gói này của kho Naota **không chứa tệp nào của GitNexus**. Trong gói chỉ có tờ khai `naota-pack.yaml` và trang này.
 
-Mỗi ngày kho so lại với repo gốc (`tools/theo-goc.py`). Repo gốc đổi thì gói lên một bản
-vá, Naota báo trong chuông và bạn bấm Cập nhật. Skill bạn đã tự sửa thì Naota giữ lại,
-không ghi đè. Commit gốc của bản đang phát hành nằm ở trường `upstream.commit` trong
-`index.json`.
+## Lúc bạn bấm Cài
 
-Giấy phép gốc: **PolyForm-Noncommercial-1.0.0**, nguyên văn ở `docs/LICENSE-goc*` nếu repo có.
+- Naota hiện điều khoản giấy phép của GitNexus. Bạn đọc rồi tick ô đồng ý thì mới cài được.
+- Sau đó chính máy chạy Naota của bạn tải 12 skill từ GitHub của tác giả: repo [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus), thư mục `gitnexus-claude-plugin/skills`.
+- Naota tải đúng một commit đã ghim, ghi ở ô `fetch.ref` trong `naota-pack.yaml`. Vì vậy ai cài cũng nhận cùng một bản, không bị đổi ngầm.
+- Skill tải về giữ y như tác giả viết. Naota không dịch, không sửa.
 
-| Skill | Thư mục gốc |
-|---|---|
-| `gitnexus-cli` | `gitnexus-claude-plugin/skills/gitnexus-cli` |
-| `gitnexus-debugging` | `gitnexus-claude-plugin/skills/gitnexus-debugging` |
-| `gitnexus-exploring` | `gitnexus-claude-plugin/skills/gitnexus-exploring` |
-| `gitnexus-guide` | `gitnexus-claude-plugin/skills/gitnexus-guide` |
-| `gitnexus-impact-analysis` | `gitnexus-claude-plugin/skills/gitnexus-impact-analysis` |
-| `gitnexus-lfg` | `gitnexus-claude-plugin/skills/gitnexus-lfg` |
-| `gitnexus-pdg-query` | `gitnexus-claude-plugin/skills/gitnexus-pdg-query` |
-| `gitnexus-plan` | `gitnexus-claude-plugin/skills/gitnexus-plan` |
-| `gitnexus-refactoring` | `gitnexus-claude-plugin/skills/gitnexus-refactoring` |
-| `gitnexus-review` | `gitnexus-claude-plugin/skills/gitnexus-review` |
-| `gitnexus-taint-analysis` | `gitnexus-claude-plugin/skills/gitnexus-taint-analysis` |
-| `gitnexus-work` | `gitnexus-claude-plugin/skills/gitnexus-work` |
+## Giấy phép
+
+GitNexus theo giấy phép **PolyForm Noncommercial 1.0.0**: <https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+- Chỉ được dùng cho việc phi thương mại.
+- Không dùng cho việc kinh doanh, dự án có thu tiền, hay công việc làm cho công ty.
+- Muốn dùng thương mại thì phải xin phép tác giả Abhigyan Patwari.
+
+Naota không bán GitNexus và không phát lại bản sao nào của nó.
+
+## Khi tác giả ra bản mới
+
+Kho Naota tự xem commit mới nhất ở nhánh `main` của tác giả. Có commit mới thì người giữ kho đọc lại trước, rồi mới dời ô `fetch.ref` và ra bản gói mới. Naota báo ở cái chuông, bạn bấm Cập nhật.
+
+## Cần thêm gì
+
+Các skill dùng công cụ dòng lệnh của GitNexus. Trước khi dùng, chạy `npx gitnexus analyze` trong thư mục mã nguồn của bạn.

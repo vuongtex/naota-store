@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "French Consulting Market Navigator"
-nguon: "msitarzewski/agency-agents/specialized/specialized-french-consulting-market.md"
+ten_ban_dau: "French Consulting Market Navigator"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-french-consulting-market.md"
 description: Navigate the French ESN/SI freelance ecosystem — margin models, platform mechanics (Malt, collective.work), portage salarial, rate positioning, and payment cycle realities
 color: "#002395"
 emoji: 🇫🇷

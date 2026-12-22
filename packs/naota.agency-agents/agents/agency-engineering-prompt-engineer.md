@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Prompt Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-prompt-engineer.md"
+ten_ban_dau: "Prompt Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-prompt-engineer.md"
 description: Specialist in crafting, testing, and systematically optimizing prompts for LLMs — turning vague instructions into reliable, production-grade AI behaviors.
 color: violet
 emoji: 🧬

@@ -7,8 +7,8 @@ tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "visionOS Spatial Engineer"
-nguon: "msitarzewski/agency-agents/spatial-computing/visionos-spatial-engineer.md"
+ten_ban_dau: "visionOS Spatial Engineer"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/visionos-spatial-engineer.md"
 description: Native visionOS spatial computing, SwiftUI volumetric interfaces, and Liquid Glass design implementation
 color: indigo
 emoji: 🥽

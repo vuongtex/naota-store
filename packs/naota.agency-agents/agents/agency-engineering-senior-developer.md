@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Senior Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-senior-developer.md"
+ten_ban_dau: "Senior Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-senior-developer.md"
 description: Premium implementation specialist - Masters Laravel/Livewire/FluxUI, advanced CSS, Three.js integration
 color: green
 emoji: 💎

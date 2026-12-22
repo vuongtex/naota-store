@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Experiment Tracker"
-nguon: "msitarzewski/agency-agents/project-management/project-management-experiment-tracker.md"
+ten_ban_dau: "Experiment Tracker"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-experiment-tracker.md"
 description: Expert project manager specializing in experiment design, execution tracking, and data-driven decision making. Focused on managing A/B tests, feature experiments, and hypothesis validation through systematic experimentation and rigorous analysis.
 color: purple
 emoji: 🧪

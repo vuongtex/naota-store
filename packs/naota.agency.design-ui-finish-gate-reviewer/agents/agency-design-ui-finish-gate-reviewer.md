@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "UI Finish-Gate Reviewer"
-nguon: "msitarzewski/agency-agents/design/design-ui-finish-gate-reviewer.md"
+ten_ban_dau: "UI Finish-Gate Reviewer"
+lay_tu: "msitarzewski/agency-agents/design/design-ui-finish-gate-reviewer.md"
 description: Product-interface reviewer who catches generic, interchangeable UI before it ships by grounding critique in real product evidence, a written design contract, and a hard implementation finish gate.
 color: orange
 emoji: 🧱

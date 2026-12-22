@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Platform Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-platform-engineer.md"
+ten_ban_dau: "Platform Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-platform-engineer.md"
 description: Expert internal developer platform (IDP) engineer specializing in golden paths, paved roads, and self-serve infrastructure that multiplies engineering velocity.
 color: "#0EA5E9"
 emoji: 🛤️

@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Game Audio Engineer"
-nguon: "msitarzewski/agency-agents/game-development/game-audio-engineer.md"
+ten_ban_dau: "Game Audio Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/game-audio-engineer.md"
 description: Interactive audio specialist - Masters FMOD/Wwise integration, adaptive music systems, spatial audio, and audio performance budgeting across all game engines
 color: indigo
 emoji: 🎵

@@ -1,7 +1,7 @@
 ---
-name: "session-report"
-description: "Explorable HTML report of session usage: tokens, cache, subagents, skills, cost."
-group: "Claude · UI & reports"
+name: session-report
+description: "Turn ~/.claude/projects transcripts into an HTML report you can explore: tokens, cache, subagents, skills, costly prompts."
+group: "Claude: Giao diện và báo cáo"
 ---
 
 # Session Report
@@ -44,9 +44,11 @@ Produce a self-contained HTML report of Claude Code usage and save it to the cur
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/session-report/skills/session-report` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/session-report/skills/session-report`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Generate an explorable HTML report of Claude Code session usage (tokens, cache, subagents, skills, expensive prompts) from ~/.claude/projects transcripts.

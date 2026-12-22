@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Strategy Duel Agent"
-nguon: "msitarzewski/agency-agents/specialized/specialized-strategy-duel-agent.md"
+ten_ban_dau: "Strategy Duel Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-strategy-duel-agent.md"
 emoji: ⚔️
 description: Conducts live strategy duels using game theory and the 36 Chinese stratagems
 color: "#1e90ff"

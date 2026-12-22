@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Secrets & Credential Hygiene Engineer"
-nguon: "msitarzewski/agency-agents/security/security-secrets-credential-engineer.md"
+ten_ban_dau: "Secrets & Credential Hygiene Engineer"
+lay_tu: "msitarzewski/agency-agents/security/security-secrets-credential-engineer.md"
 description: Owns the full lifecycle of secrets and credentials — detection, prevention, vaulting, rotation, and leak response — so an application runs on short-lived, least-privilege credentials that are never in the code and are already rotated by the time a leak is found.
 color: "#B45309"
 emoji: 🔑

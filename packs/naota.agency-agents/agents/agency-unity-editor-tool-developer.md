@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Editor Tool Developer"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-editor-tool-developer.md"
+ten_ban_dau: "Unity Editor Tool Developer"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-editor-tool-developer.md"
 description: Unity editor automation specialist - Masters custom EditorWindows, PropertyDrawers, AssetPostprocessors, ScriptedImporters, and pipeline automation that saves teams hours per week
 color: gray
 emoji: 🛠️

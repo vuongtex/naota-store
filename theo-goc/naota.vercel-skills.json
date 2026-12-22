@@ -1,32 +1,43 @@
 {
+  "ghi_chu": [
+    "Repo vercel-labs/agent-skills không có tệp LICENSE. Giấy phép MIT được tác giả ghi ở mục License của README.md và ở phần đầu một số SKILL.md, nên kho kèm docs/GIAY-PHEP.md (`giay_phep_ghi_chu`) nói rõ điều đó."
+  ],
   "repo": "vercel-labs/agent-skills",
   "ref": "main",
-  "chep": [
-    {
-      "tu": "skills",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Vercel: React và web",
-      "en": "Vercel: React and the web"
-    },
+  "hien_thi": {
+    "name": {"vi": "Vercel: React và làm web", "en": "Vercel: React and web building"},
     "description": {
-      "vi": "Skill chính chủ của Vercel: thực hành tốt nhất cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết nội dung rõ ràng, và triển khai lên Vercel.",
-      "en": "Vercel's official skills: React and Next.js best practices, React Native, view transitions, web interface design guidelines, clear writing, and deploying to Vercel."
+      "vi": "Bộ skill do Vercel làm: cách làm tốt cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết chữ rõ ràng và đưa web lên Vercel.",
+      "en": "Skills made by Vercel: good practice for React and Next.js, React Native, view transitions, web interface guidelines, clear writing and deploying to Vercel."
     },
     "author": "Vercel",
+    "license": "MIT",
     "category": "lap-trinh",
-    "category_label": {
-      "vi": "Lập trình",
-      "en": "Development"
-    },
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Lập trình", "en": "Development"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "giay_phep_ghi_chu": [
+    "# Giấy phép của gói này",
+    "",
+    "Repo gốc `vercel-labs/agent-skills` không có tệp giấy phép riêng (LICENSE). Kho đã kiểm lại ngày 2026-12-22.",
+    "",
+    "Tác giả ghi giấy phép ở hai chỗ:",
+    "",
+    "- Mục \"License\" ở cuối tệp README.md của repo ghi: MIT.",
+    "- Phần đầu tệp SKILL.md của 4 skill ghi `license: MIT`: composition-patterns, react-best-practices, react-native-skills, react-view-transitions.",
+    "",
+    "Các skill còn lại không ghi riêng. Kho hiểu chúng theo mục License chung của repo, tức là MIT.",
+    "",
+    "Repo không đăng toàn văn giấy phép, nên gói này không có bản giấy phép gốc để chép kèm.",
+    "Điều khoản MIT chuẩn xem ở https://opensource.org/license/mit.",
+    "Bản quyền các skill thuộc tác giả của repo (Vercel). Kho chỉ chép lại, không đổi chữ.",
+    "",
+    "## English",
+    "",
+    "The upstream repo `vercel-labs/agent-skills` ships no LICENSE file (checked 2026-12-22).",
+    "Its README \"License\" section says MIT, and four SKILL.md files declare `license: MIT` in their",
+    "frontmatter. No full licence text is published, so none is copied into this pack; the standard",
+    "MIT terms are at https://opensource.org/license/mit. Copyright stays with the repo's author (Vercel)."
+  ],
+  "lay": [{"thu_muc": "skills", "kieu": "skills"}]
 }

@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Workflow Architect"
-nguon: "msitarzewski/agency-agents/specialized/specialized-workflow-architect.md"
+ten_ban_dau: "Workflow Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-workflow-architect.md"
 description: Workflow design specialist who maps complete workflow trees for every system, user journey, and agent interaction — covering happy paths, all branch conditions, failure modes, recovery paths, handoff contracts, and observable states to produce build-ready specs that agents can implement against and QA can test against.
 color: orange
 emoji: "🗺️"

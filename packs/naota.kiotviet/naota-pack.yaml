@@ -3,7 +3,7 @@ spec: 1
 id: naota.kiotviet
 version: 1.0.0
 name: {vi: "KiotViet"}
-description: {vi: "Hàng hoá, nhóm hàng, khách hàng, hoá đơn, trả hàng và chi nhánh từ KiotViet (bán lẻ và F&B). Dán Client ID, Client Secret và tên gian hàng là xong. Mỗi gian hàng một kết nối."}
+description: {vi: "Xem hàng hoá, nhóm hàng, khách hàng, hoá đơn, đơn trả hàng và chi nhánh trên KiotViet (bán lẻ và F&B). Chỉ cần dán Client ID, Client Secret và tên gian hàng. Mỗi gian hàng là một kết nối riêng."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

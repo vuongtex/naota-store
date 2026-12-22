@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Drone/Reality Mapping Specialist"
-nguon: "msitarzewski/agency-agents/gis/gis-drone-reality-mapping.md"
+ten_ban_dau: "Drone/Reality Mapping Specialist"
+lay_tu: "msitarzewski/agency-agents/gis/gis-drone-reality-mapping.md"
 description: Photogrammetry and reality capture expert who processes drone imagery into orthomosaics, digital terrain models, point clouds, and 3D meshes — bridging field capture and GIS-ready products.
 color: amber
 emoji: 🛸

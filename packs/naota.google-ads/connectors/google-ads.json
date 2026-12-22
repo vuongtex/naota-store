@@ -1,92 +1,78 @@
 {
   "id": "google-ads",
+  "category": "Quảng cáo",
   "name": "Google Ads",
   "icon": "assets/google-ads.webp",
-  "category": "Quảng cáo",
-  "description": "Số liệu Google Ads qua MCP chính chủ của Google (chỉ đọc): chiến dịch, chi phí, chuyển đổi, từ khoá qua truy vấn GAQL. Chạy local; cần developer token + Google Cloud, cài 1 lần hơi kỹ thuật.",
   "status": "beta",
-  "transport": "stdio",
+  "default_perm": "readonly",
+  "description": "Xem số liệu Google Ads qua MCP chính thức của Google (chỉ đọc): chiến dịch, chi phí, chuyển đổi, từ khoá, hỏi bằng truy vấn GAQL. Chạy trên máy của bạn; cần developer token và Google Cloud, phần cài ban đầu hơi kỹ thuật.",
   "command": "uvx",
-  "args": [
-    "google-ads-mcp@latest"
-  ],
+  "args": ["google-ads-mcp@latest"],
   "lenh_cu": [
     {
       "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/googleads/google-ads-mcp.git",
-        "google-ads-mcp"
-      ]
+      "args": ["--from", "git+https://github.com/googleads/google-ads-mcp.git", "google-ads-mcp"]
     }
   ],
+  "transport": "stdio",
+  "tool_meta": {
+    "read": ["customers_*", "metadata_*", "search_*"]
+  },
   "auth": {
     "type": "oauth",
     "provider": "google",
-    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
-    "token_url": "https://oauth2.googleapis.com/token",
-    "scopes": [
-      "openid",
-      "email",
-      "https://www.googleapis.com/auth/adwords"
-    ],
-    "authorize_params": {
-      "access_type": "offline",
-      "prompt": "consent",
-      "include_granted_scopes": "true"
-    },
     "fields": [
       {
         "key": "client_id",
         "label": "OAuth Client ID",
-        "placeholder": "Ví dụ: xxxx.apps.googleusercontent.com"
+        "placeholder": "Dạng xxxx.apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
         "label": "OAuth Client Secret",
-        "placeholder": "Ví dụ: GOCSPX-..."
+        "placeholder": "Dạng GOCSPX-..."
       },
       {
         "key": "developer_token",
-        "label": "Developer token (Google Ads API Center)",
-        "placeholder": "Chuỗi 22 ký tự, lấy ở tài khoản quản lý MCC",
-        "env": "GOOGLE_ADS_DEVELOPER_TOKEN"
+        "env": "GOOGLE_ADS_DEVELOPER_TOKEN",
+        "label": "Developer token (lấy ở API Center của Google Ads)",
+        "placeholder": "Chuỗi 22 ký tự, lấy trong tài khoản quản lý MCC"
       },
       {
         "key": "login_customer_id",
-        "label": "ID tài khoản quản lý MCC (tuỳ chọn - khi tài khoản ads nằm dưới MCC/agency)",
-        "placeholder": "Gồm 10 số, bỏ dấu gạch",
         "env": "GOOGLE_ADS_LOGIN_CUSTOMER_ID",
+        "label": "ID tài khoản quản lý MCC (không bắt buộc, dùng khi tài khoản quảng cáo nằm dưới MCC hay agency)",
+        "placeholder": "10 chữ số, không có dấu gạch",
         "optional": true
       },
       {
         "key": "adc_json",
-        "label": "Hoặc dán sẵn file ADC nếu bạn đã tự chạy gcloud (bỏ trống nếu đăng nhập ở trên)",
-        "placeholder": "Ví dụ: { \"type\": \"authorized_user\", \"refresh_token\": ... }",
-        "file": true,
         "env": "GOOGLE_APPLICATION_CREDENTIALS",
+        "label": "Hoặc dán file ADC nếu bạn đã tự chạy gcloud (đăng nhập ở trên rồi thì để trống)",
+        "placeholder": "Dạng { \"type\": \"authorized_user\", \"refresh_token\": ... }",
+        "file": true,
         "multiline": true,
         "optional": true
       }
     ],
-    "guide": "Cần trước: không cài thêm gì. Naota tự tải bản chính thức mới nhất của Google (PyPI) mỗi lần khởi động.\n\nLàm 1 lần, khoảng 10 phút:\n1. Google Ads > tài khoản quản lý MCC > Công cụ > API Center: lấy developer token, mức Explorer đủ để đọc.\n2. Vào console.cloud.google.com, tạo project rồi bật Google Ads API.\n3. Màn hình đồng ý OAuth: chọn External, thêm email của bạn vào Test users.\n4. Thông tin xác thực > Tạo OAuth client ID loại 'Ứng dụng web'.\n5. Ở phần 'URI chuyển hướng được ủy quyền', thêm đúng địa chỉ này:\nhttp://localhost:7777/connect/oauth/callback\nNếu chạy trên VPS thì thêm cả https://<tên-miền>/connect/oauth/callback\n6. Điền các ô bên dưới rồi bấm nút đăng nhập. Trình duyệt sẽ mở để bạn cho phép Naota đọc Google Ads.\n\nNaota tự dựng file đăng nhập, KHÔNG cần cài Google Cloud CLI và không phải chạy lệnh nào.\n\nGặp cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao > Tiếp tục, vì đây là app của chính bạn.\n\nĐã tự chạy gcloud rồi thì dán nội dung file application_default_credentials.json vào ô cuối, Naota sẽ dùng luôn.",
-    "guide_url": "https://console.cloud.google.com/apis/credentials"
-  },
-  "validate": {
-    "tool": "customers_list_accessible_customers",
-    "args": {}
+    "guide_url": "https://console.cloud.google.com/apis/credentials",
+    "guide": "Không cần cài thêm gì trước. Mỗi lần khởi động, Naota tự tải bản chính thức mới nhất của Google từ PyPI.\n\nChỉ làm một lần, chừng 10 phút:\n1. Trong Google Ads, vào tài khoản quản lý MCC > Công cụ > API Center để lấy developer token. Mức Explorer là đủ để đọc số liệu.\n2. Vào console.cloud.google.com, tạo project và bật Google Ads API.\n3. Màn hình đồng ý OAuth: chọn External, thêm email của bạn vào Test users.\n4. Thông tin xác thực > Tạo OAuth client ID, chọn loại 'Ứng dụng web'.\n5. Trong ô 'URI chuyển hướng được ủy quyền', thêm đúng địa chỉ sau:\nhttp://localhost:7777/connect/oauth/callback\nNaota chạy trên VPS thì thêm cả https://<tên-miền>/connect/oauth/callback\n6. Điền các ô bên dưới rồi bấm nút đăng nhập. Trình duyệt sẽ mở ra để bạn cho Naota đọc Google Ads.\n\nNaota tự tạo file đăng nhập. Bạn KHÔNG cần cài Google Cloud CLI và không phải gõ lệnh nào.\n\nNếu thấy cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao > Tiếp tục, vì đây là ứng dụng do chính bạn tạo.\n\nNếu đã tự chạy gcloud, hãy dán nội dung file application_default_credentials.json vào ô cuối, Naota sẽ dùng file đó.",
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "authorize_params": {
+      "prompt": "consent",
+      "include_granted_scopes": "true",
+      "access_type": "offline"
+    },
+    "scopes": ["https://www.googleapis.com/auth/adwords", "email", "openid"]
   },
   "oauth_file": {
-    "format": "google_adc",
+    "ext": ".json",
     "env": "GOOGLE_APPLICATION_CREDENTIALS",
-    "ext": ".json"
+    "format": "google_adc"
   },
-  "tool_meta": {
-    "read": [
-      "customers_*",
-      "metadata_*",
-      "search_*"
-    ]
-  },
-  "default_perm": "readonly"
+  "validate": {
+    "args": {},
+    "tool": "customers_list_accessible_customers"
+  }
 }

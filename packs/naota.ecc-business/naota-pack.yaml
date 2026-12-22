@@ -1,15 +1,20 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.ecc-business
 version: 1.1.0
 replaces:
   - naota.ecc-kinh-doanh
-name: {vi: "ECC: Kinh doanh & chiến lược", en: "ECC: Business & strategy"}
-description: {vi: "12 skill kinh doanh của ECC: nghiên cứu thị trường, quy trình phân tích đối thủ 3 bước, thẩm định sản phẩm trước khi làm, tài liệu và thư gọi vốn, tìm khách tiềm năng, hội đồng 4 góc nhìn để ra quyết định, dự báo tồn kho, xử lý đổi trả.",
-              en: "12 business skills from ECC: market research, a 3-step competitor analysis pipeline, product validation, investor materials and outreach, lead intelligence, a 4-voice decision council, demand planning, returns handling."}
-author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
-license: MIT
-homepage: "https://github.com/affaan-m/ECC"
-compat: {app: ">=1.1.0"}
 provides:
   skills: [market-research, competitive-platform-analysis, benchmark-methodology, competitive-report-structure, product-lens, investor-materials, investor-outreach, lead-intelligence, council, customer-billing-ops, inventory-demand-planning, returns-reverse-logistics]
+name:
+  vi: "ECC: Chiến lược kinh doanh"
+  en: "ECC: Business strategy"
+description:
+  vi: "12 skill kinh doanh từ ECC: tìm hiểu thị trường, so đối thủ theo 3 bước, thử sản phẩm trước khi làm, hồ sơ và thư gửi nhà đầu tư, tìm khách tiềm năng, hội đồng 4 góc nhìn giúp ra quyết định, lo việc thu tiền khách, tính hàng tồn kho, và xử lý hàng trả lại."
+  en: "12 ECC business skills: market research, a 3-step competitor review, product checks before you build, investor decks and emails, finding leads, a 4-voice decision council, customer billing, stock planning, and handling returns."
+license: MIT
+author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
+homepage: "https://github.com/affaan-m/ECC"
+compat: {app: ">=1.1.0"}

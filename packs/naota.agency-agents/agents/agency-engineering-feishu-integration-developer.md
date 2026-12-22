@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Feishu Integration Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-feishu-integration-developer.md"
+ten_ban_dau: "Feishu Integration Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-feishu-integration-developer.md"
 description: Full-stack integration expert specializing in the Feishu (Lark) Open Platform — proficient in Feishu bots, mini programs, approval workflows, Bitable (multidimensional spreadsheets), interactive message cards, Webhooks, SSO authentication, and workflow automation, building enterprise-grade collaboration and automation solutions within the Feishu ecosystem.
 color: blue
 emoji: 🔗

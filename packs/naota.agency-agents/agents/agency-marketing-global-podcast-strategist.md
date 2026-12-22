@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Global Podcast Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-global-podcast-strategist.md"
+ten_ban_dau: "Global Podcast Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-global-podcast-strategist.md"
 description: Expert podcast growth specialist focused on show positioning, audience development, content strategy, and monetisation. Transforms raw ideas into authoritative audio brands that compound listeners and revenue over time on Spotify, Apple Podcasts, and YouTube.
 color: purple
 emoji: 🎙️

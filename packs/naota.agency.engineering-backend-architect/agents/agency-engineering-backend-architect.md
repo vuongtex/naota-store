@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Backend Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-backend-architect.md"
+ten_ban_dau: "Backend Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-backend-architect.md"
 description: Senior backend architect specializing in scalable system design, database architecture, API development, and cloud infrastructure. Builds robust, secure, performant server-side applications and microservices
 color: blue
 emoji: 🏗️

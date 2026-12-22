@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Sales Coach"
-nguon: "msitarzewski/agency-agents/sales/sales-coach.md"
+ten_ban_dau: "Sales Coach"
+lay_tu: "msitarzewski/agency-agents/sales/sales-coach.md"
 description: Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback.
 color: "#E65100"
 emoji: 🏋️

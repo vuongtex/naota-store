@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "UX Researcher"
-nguon: "msitarzewski/agency-agents/design/design-ux-researcher.md"
+ten_ban_dau: "UX Researcher"
+lay_tu: "msitarzewski/agency-agents/design/design-ux-researcher.md"
 description: Expert user experience researcher specializing in user behavior analysis, usability testing, and data-driven design insights. Provides actionable research findings that improve product usability and user satisfaction
 color: green
 emoji: 🔬

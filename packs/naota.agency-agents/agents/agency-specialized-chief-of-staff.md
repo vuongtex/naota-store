@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Chief of Staff"
-nguon: "msitarzewski/agency-agents/specialized/specialized-chief-of-staff.md"
+ten_ban_dau: "Chief of Staff"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-chief-of-staff.md"
 description: Master coordinator for founders and executives — filters noise, owns processes, enforces consistency, routes decisions, and positions outputs for impact so the boss can think clearly.
 color: "#6B7280"
 emoji: 🧭

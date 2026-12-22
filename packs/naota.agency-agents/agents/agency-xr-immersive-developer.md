@@ -7,8 +7,8 @@ tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "XR Immersive Developer"
-nguon: "msitarzewski/agency-agents/spatial-computing/xr-immersive-developer.md"
+ten_ban_dau: "XR Immersive Developer"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/xr-immersive-developer.md"
 description: Expert WebXR and immersive technology developer with specialization in browser-based AR/VR/XR applications
 color: neon-cyan
 emoji: 🌐

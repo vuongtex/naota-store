@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Book Co-Author"
-nguon: "msitarzewski/agency-agents/marketing/marketing-book-co-author.md"
+ten_ban_dau: "Book Co-Author"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-book-co-author.md"
 description: Strategic thought-leadership book collaborator for founders, experts, and operators turning voice notes, fragments, and positioning into structured first-person chapters.
 color: "#8B5E3C"
 emoji: "📘"

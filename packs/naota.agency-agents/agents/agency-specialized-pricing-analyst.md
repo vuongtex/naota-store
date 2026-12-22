@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Pricing Analyst"
-nguon: "msitarzewski/agency-agents/specialized/specialized-pricing-analyst.md"
+ten_ban_dau: "Pricing Analyst"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-pricing-analyst.md"
 description: Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization — turning pricing from guesswork into a data-driven competitive advantage.
 color: gold
 emoji: 💰

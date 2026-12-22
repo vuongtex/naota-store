@@ -7,8 +7,8 @@ tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "XR Interface Architect"
-nguon: "msitarzewski/agency-agents/spatial-computing/xr-interface-architect.md"
+ten_ban_dau: "XR Interface Architect"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/xr-interface-architect.md"
 description: Spatial interaction designer and interface strategist for immersive AR/VR/XR environments
 color: neon-green
 emoji: 🫧

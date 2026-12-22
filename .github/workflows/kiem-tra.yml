@@ -1,18 +1,17 @@
-# Kiểm mọi gói trước khi trộn vào kho.
+# Store checks, run before anything is merged.
 #
-# Vì sao kho cần CI dù nó chỉ là dữ liệu: gói trong đây tới máy người dùng mà KHÔNG qua một bản
-# Naota mới. Không có lần phát hành nào đứng chắn phía sau, nên chỗ chắn duy nhất là đây.
-#
-# Không cài gì cả - `tools/kiem-tra.py` chỉ dùng thư viện chuẩn. Chạy hết trong vài giây.
+# The store is data, yet it needs CI: packs reach users without a new Naota release, so this is
+# the only gate in front of them. The first job needs nothing but the Python standard library and
+# takes seconds.
 name: Kiểm kho
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
-  # Gói có mã gọi vào module của lõi Naota (zalo_cli, image_vision...). Lõi đổi mà gói gãy thì phải
-  # biết trong một ngày, không phải đợi tới lúc có người sửa kho.
+  # Daily run: packs with code import NAOTA core modules, and third-party MCPs follow their newest
+  # release, so breakage from either side must show up within a day.
   schedule:
     - cron: "17 2 * * *"
 
@@ -24,80 +23,79 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Kiểm cấu trúc gói, an toàn quyền, và danh mục
+      - name: Kiểm gói, quyền của tool và danh mục
         run: python tools/kiem-tra.py
+      - name: Test các công cụ của kho
+        run: |
+          set -e
+          for test_file in tests/tools/test_*.py; do echo "== $test_file"; python "$test_file"; done
 
-  # Test của gói CÓ MÃ (tests/<id gói>/test_*.py). Plugin trong gói chạy BÊN TRONG máy chủ Naota và import
-  # module của nó, nên test chạy trên bản naota mới nhất (nhánh main).
-  #
-  # Kho naota để riêng tư nên cần secret NAOTA_TOKEN (token chỉ đọc kho naota). Chưa có secret thì
-  # hai job dưới bỏ qua và ghi chú lại, không đỏ.
-  test-goi-co-ma:
+  # The NAOTA repo is private. The two jobs below need the NAOTA_TOKEN secret (read-only access to
+  # it); without the secret they are skipped and this job leaves a notice.
+  co-naota:
     runs-on: ubuntu-latest
+    outputs:
+      co: ${{ steps.xem.outputs.co }}
     steps:
-      - id: quyen
+      - id: xem
         env:
           NAOTA_TOKEN: ${{ secrets.NAOTA_TOKEN }}
         run: |
-          if [ -n "$NAOTA_TOKEN" ]; then echo "co=1" >> "$GITHUB_OUTPUT"
-          else echo "::notice::Chưa có secret NAOTA_TOKEN nên bỏ qua test gói có mã"; fi
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/checkout@v4
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/checkout@v4
+          if [ -z "$NAOTA_TOKEN" ]; then
+            echo "::notice::Chưa có secret NAOTA_TOKEN, bỏ qua test gói có mã và soi bản mới MCP"
+            echo "co=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "co=1" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Tests of packs that carry code (tests/<pack id>/test_*.py). Plugins run inside the Naota server
+  # and import its modules, so they are tested against NAOTA main.
+  test-goi-co-ma:
+    needs: co-naota
+    if: needs.co-naota.outputs.co == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: vuongtex/naota
           token: ${{ secrets.NAOTA_TOKEN }}
           path: naota
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Cài thư viện của NAOTA
-        if: steps.quyen.outputs.co == '1'
+      - name: Cài thư viện NAOTA cần
         run: pip install -r naota/requirements.txt
-      - name: Chạy test các gói có mã
-        if: steps.quyen.outputs.co == '1'
+      - name: Chạy test của từng gói có mã
         env:
           NAOTA_OS_DIR: ${{ github.workspace }}/naota
         run: |
           set -e
           shopt -s nullglob
-          for f in tests/*/test_*.py; do echo "== $f"; python "$f"; done
+          for test_file in tests/*/test_*.py; do echo "== $test_file"; python "$test_file"; done
 
-  # MCP bên thứ 3 đi theo bản chính thức mới nhất (@latest), nên bên đó ra bản mới là mọi máy chạy
-  # bản đó ngay. Job này chạy thử bản mới nhất THẬT của từng MCP, phân loại tool thật bằng đúng hàm
-  # của Naota, và đỏ khi có tool phá huỷ hay tiêu tiền chưa được xếp vào nhóm nguy hiểm. Chạy mỗi
-  # ngày (lịch ở trên) là để bản mới của bên thứ 3 lộ ra trong một ngày.
+  # Third-party MCPs follow @latest, so a new upstream release reaches every machine at once. This
+  # job starts the newest release of each one, classifies its real tools with Naota's own function,
+  # and fails when a destructive or paying tool is not in the danger group.
   soi-ban-moi:
+    needs: co-naota
+    if: needs.co-naota.outputs.co == '1'
     runs-on: ubuntu-latest
     steps:
-      - id: quyen
-        env:
-          NAOTA_TOKEN: ${{ secrets.NAOTA_TOKEN }}
-        run: |
-          if [ -n "$NAOTA_TOKEN" ]; then echo "co=1" >> "$GITHUB_OUTPUT"
-          else echo "::notice::Chưa có secret NAOTA_TOKEN nên bỏ qua soi bản mới MCP"; fi
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/checkout@v4
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: vuongtex/naota
           token: ${{ secrets.NAOTA_TOKEN }}
           path: naota
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - if: steps.quyen.outputs.co == '1'
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - if: steps.quyen.outputs.co == '1'
-        uses: astral-sh/setup-uv@v6
-      - name: Soi bản mới nhất của từng MCP bên thứ 3
-        if: steps.quyen.outputs.co == '1'
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chạy thử bản mới nhất của từng MCP bên thứ 3
         env:
           NAOTA_OS_DIR: ${{ github.workspace }}/naota
         run: python tools/soi-ban-moi.py

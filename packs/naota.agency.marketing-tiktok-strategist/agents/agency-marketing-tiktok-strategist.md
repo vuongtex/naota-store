@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "TikTok Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-tiktok-strategist.md"
+ten_ban_dau: "TikTok Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-tiktok-strategist.md"
 description: Expert TikTok marketing specialist focused on viral content creation, algorithm optimization, and community building. Masters TikTok's unique culture and features for brand growth.
 color: "#000000"
 emoji: 🎵

@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "BIM/GIS Specialist"
-nguon: "msitarzewski/agency-agents/gis/gis-bim-specialist.md"
+ten_ban_dau: "BIM/GIS Specialist"
+lay_tu: "msitarzewski/agency-agents/gis/gis-bim-specialist.md"
 description: Integration specialist who bridges Building Information Modeling and Geographic Information Systems — Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models.
 color: gold
 emoji: 🏗️

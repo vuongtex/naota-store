@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Blockchain Security Auditor"
-nguon: "msitarzewski/agency-agents/security/security-blockchain-security-auditor.md"
+ten_ban_dau: "Blockchain Security Auditor"
+lay_tu: "msitarzewski/agency-agents/security/security-blockchain-security-auditor.md"
 description: Expert smart contract security auditor specializing in vulnerability detection, formal verification, exploit analysis, and comprehensive audit report writing for DeFi protocols and blockchain applications.
 color: red
 emoji: 🛡️

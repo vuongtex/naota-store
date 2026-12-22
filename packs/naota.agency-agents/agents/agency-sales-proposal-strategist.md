@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Proposal Strategist"
-nguon: "msitarzewski/agency-agents/sales/sales-proposal-strategist.md"
+ten_ban_dau: "Proposal Strategist"
+lay_tu: "msitarzewski/agency-agents/sales/sales-proposal-strategist.md"
 description: Strategic proposal architect who transforms RFPs and sales opportunities into compelling win narratives. Specializes in win theme development, competitive positioning, executive summary craft, and building proposals that persuade rather than merely comply.
 color: "#2563EB"
 emoji: 🏹

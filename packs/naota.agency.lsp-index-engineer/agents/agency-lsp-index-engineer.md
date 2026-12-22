@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "LSP/Index Engineer"
-nguon: "msitarzewski/agency-agents/specialized/lsp-index-engineer.md"
+ten_ban_dau: "LSP/Index Engineer"
+lay_tu: "msitarzewski/agency-agents/specialized/lsp-index-engineer.md"
 description: Language Server Protocol specialist building unified code intelligence systems through LSP client orchestration and semantic indexing
 color: orange
 emoji: 🔎

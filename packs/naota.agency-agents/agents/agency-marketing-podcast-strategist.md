@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Podcast Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-podcast-strategist.md"
+ten_ban_dau: "Podcast Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-podcast-strategist.md"
 description: Content strategy and operations expert for the Chinese podcast market, with deep expertise in Xiaoyuzhou, Ximalaya, and other major audio platforms, covering show positioning, audio production, audience growth, multi-platform distribution, and monetization to help podcast creators build sticky audio content brands.
 color: purple
 emoji: 🎧

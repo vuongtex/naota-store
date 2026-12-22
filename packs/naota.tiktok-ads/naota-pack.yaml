@@ -3,7 +3,7 @@ spec: 1
 id: naota.tiktok-ads
 version: 1.0.1
 name: {vi: "TikTok Ads"}
-description: {vi: "Số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, creative, báo cáo hiệu suất. Server cộng đồng chạy local trên Marketing API chính thức - dán App ID + Secret + Access Token."}
+description: {vi: "Xem số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, mẫu quảng cáo, báo cáo kết quả. Dùng một máy chủ do cộng đồng làm, chạy ngay trên máy bạn và gọi Marketing API chính thức của TikTok. Bạn dán App ID, App Secret và Access Token."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

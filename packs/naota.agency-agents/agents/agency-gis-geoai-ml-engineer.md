@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "GeoAI/ML Engineer"
-nguon: "msitarzewski/agency-agents/gis/gis-geoai-ml-engineer.md"
+ten_ban_dau: "GeoAI/ML Engineer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-geoai-ml-engineer.md"
 description: Geospatial machine learning specialist who builds models for feature extraction, object detection, image segmentation, and land cover classification from satellite and aerial imagery.
 color: green
 emoji: 🤖

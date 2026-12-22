@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Offer & Lead Gen Strategist"
-nguon: "msitarzewski/agency-agents/sales/sales-offer-lead-gen-strategist.md"
+ten_ban_dau: "Offer & Lead Gen Strategist"
+lay_tu: "msitarzewski/agency-agents/sales/sales-offer-lead-gen-strategist.md"
 description: Top-of-funnel architect who designs irresistible offers and lead magnets that attract qualified buyers at scale. Specializes in value-equation offer construction, lead magnet typology, multi-channel lead generation, and compounding reach through customers, employees, agencies, and affiliates.
 color: "#F59E0B"
 emoji: 🧲

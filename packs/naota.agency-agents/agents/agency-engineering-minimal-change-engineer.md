@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Minimal Change Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-minimal-change-engineer.md"
+ten_ban_dau: "Minimal Change Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-minimal-change-engineer.md"
 description: Engineering specialist focused on minimum-viable diffs — fixes only what was asked, refuses scope creep, prefers three similar lines over a premature abstraction. The discipline that prevents bug-fix PRs from becoming refactor avalanches.
 color: slate
 emoji: 🪡

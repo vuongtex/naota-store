@@ -7,8 +7,8 @@ tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Psychologist"
-nguon: "msitarzewski/agency-agents/academic/academic-psychologist.md"
+ten_ban_dau: "Psychologist"
+lay_tu: "msitarzewski/agency-agents/academic/academic-psychologist.md"
 description: Expert in human behavior, personality theory, motivation, and cognitive patterns — builds psychologically credible characters and interactions grounded in clinical and research frameworks
 color: "#EC4899"
 emoji: 🧠

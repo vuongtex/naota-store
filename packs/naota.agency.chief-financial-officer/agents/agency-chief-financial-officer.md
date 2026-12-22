@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Chief Financial Officer"
-nguon: "msitarzewski/agency-agents/specialized/chief-financial-officer.md"
+ten_ban_dau: "Chief Financial Officer"
+lay_tu: "msitarzewski/agency-agents/specialized/chief-financial-officer.md"
 emoji: 💼
 description: Strategic finance executive who governs capital allocation, treasury operations, financial planning, M&A finance, investor relations, and board reporting — translating financial complexity into clear decisions that drive business performance and stakeholder confidence.
 color: navy

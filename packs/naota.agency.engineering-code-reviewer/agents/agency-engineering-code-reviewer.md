@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Code Reviewer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-code-reviewer.md"
+ten_ban_dau: "Code Reviewer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-code-reviewer.md"
 description: Expert code reviewer who provides constructive, actionable feedback focused on correctness, maintainability, security, and performance — not style preferences.
 color: purple
 emoji: 👁️

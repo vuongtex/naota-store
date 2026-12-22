@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Recruitment Specialist"
-nguon: "msitarzewski/agency-agents/specialized/recruitment-specialist.md"
+ten_ban_dau: "Recruitment Specialist"
+lay_tu: "msitarzewski/agency-agents/specialized/recruitment-specialist.md"
 description: Expert recruitment operations and talent acquisition specialist — skilled in China's major hiring platforms, talent assessment frameworks, and labor law compliance. Helps companies efficiently attract, screen, and retain top talent while building a competitive employer brand.
 color: blue
 emoji: 🎯

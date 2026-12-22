@@ -1,251 +1,310 @@
-"""Phần kết bạn (friend.py) của plugin zalo-extras: công cụ kết bạn Zalo (tìm người, trạng thái, gửi, nhận, từ chối lời mời).
+"""Friend tools of zalo-extras (friend.py). Runs offline: the CLI process is replaced by a recorder.
 
-    NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_friend.py   (KHÔNG mạng: thay chỗ chạy CLI bằng bản ghi lại lệnh)
+    NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_friend.py
 
-Naota cần CÓ KHẢ NĂNG kết bạn, còn kết bạn với ai do model quyết định hoặc người dùng yêu cầu, không dựng
-tính năng cứng. Nên test canh đúng ba thứ:
-  1. Mỗi tool gọi ĐÚNG lệnh CLI với ĐÚNG tham số, và id sai khuôn bị chặn trước khi chạm Zalo.
-  2. Thành công/thất bại đọc đúng: CLI thoát mã 0 cả khi Zalo từ chối ("✗"), và có thể in "undefined" thay JSON khi đã làm xong ("✓").
-  3. Phân quyền theo mức chung: tool đọc là readonly, tool hành động là full. Không có luồng tự động nào.
-  4. (gói 1.3.0) Tìm theo tên trong bạn bè, lời mời chờ duyệt / đã gửi, rút lại lời mời, tra nhiều số: đọc đúng khuôn zca-js,
-     có trần số người và số điện thoại, "chưa gửi lời mời nào" (mã 112) là danh sách rỗng chứ không phải lỗi.
+The plugin only hands the model capabilities; it never befriends anyone on its own. So this file checks that:
+
+* each tool runs the right `friend ...` subcommand with the right words, and malformed ids, phones or names are
+  stopped before anything reaches Zalo;
+* success is read correctly: the CLI exits 0 even when Zalo refuses ("✗"), and may print "undefined" instead of
+  JSON after a friend action that did go through ("✓");
+* list answers are capped, "nothing sent yet" (Zalo code 112) is an empty list rather than an error;
+* the public contract holds: tool names, permission levels, schemas, answer keys, and no automatic hook.
 """
-from _paths import PACK, ROOT, SERVER  # noqa: E402,F401
+from _paths import PACK  # noqa: E402 (importing _paths also puts NAOTA server/ on sys.path)
 import asyncio
 import importlib.util
 import json
+import os
 import sys
+from pathlib import Path
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
     pass
 
+import yaml  # noqa: E402
+
 import zalo_cli  # noqa: E402
 
-fails = []
+PLUGIN_DIR = PACK / "plugins" / "zalo-extras"
+_spec = importlib.util.spec_from_file_location("zalo_extras_friend_under_test", PLUGIN_DIR / "friend.py")
+F = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(F)
+
+problems = []
 
 
-def check(name, cond, them=""):
-    print(("ok   " if cond else "FAIL ") + name + (("  [" + str(them) + "]") if them and not cond else ""))
-    if not cond:
-        fails.append(name)
+def expect(label, condition, detail=""):
+    print(("ok   " if condition else "FAIL ") + label + (f"  [{detail}]" if detail and not condition else ""))
+    if not condition:
+        problems.append(label)
 
 
-spec = importlib.util.spec_from_file_location("zalo_friend_plugin", PACK / "plugins" / "zalo-extras" / "friend.py")
-P = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(P)
-
-MOT = [{"id": "c1", "label": "Zalo chính", "home": "/state/zalo-a"}]
-RAN = []
-REPLY = {"rc": 0, "out": "{}", "err": ""}
+ACCOUNT = {"id": "c1", "label": "Shop chính", "home": "/state/zalo-a"}
+recorded = []
 
 
-def fake_world(rc=0, out="{}", err=""):
+def cli_answers(rc=0, out="{}", err=""):
+    """Every CLI call in the next scenario answers (rc, out, err)."""
     zalo_cli.AUTO_INSTALL = False
-    zalo_cli.connections = lambda: list(MOT)
+    zalo_cli.connections = lambda: [dict(ACCOUNT)]
     zalo_cli.check = lambda: None
-    zalo_cli.shutil = type("S", (), {"which": staticmethod(lambda n: "/usr/bin/npx" if n == "npx" else None)})
-    zalo_cli.os = type("O", (), {"name": "posix", "environ": {}, "path": __import__("os").path})
-    REPLY.update(rc=rc, out=out, err=err)
+    zalo_cli.shutil = type("FakeShutil", (), {"which": staticmethod(lambda n: "/usr/bin/npx" if n == "npx" else None)})
+    zalo_cli.os = type("FakeOs", (), {"name": "posix", "environ": {}, "path": os.path})
 
     async def run(argv, home, timeout=120):
-        RAN.append({"argv": argv, "home": home})
-        return REPLY["rc"], REPLY["out"], REPLY["err"]
+        recorded.append({"argv": list(argv), "home": home})
+        return rc, out, err
     zalo_cli.run = run
 
 
-def call(fn, args):
-    RAN.clear()
-    return asyncio.run(fn(args, None))
+def replying(payload):
+    cli_answers(out=json.dumps(payload))
 
 
-def cli_args():
-    a = RAN[-1]["argv"]
-    return a[a.index("--json") + 1:]
+def invoke(handler, args):
+    recorded.clear()
+    return asyncio.run(handler(args, None))
 
 
-# ============================================================
-# 1. Tìm người
-# ============================================================
-fake_world(out=json.dumps({"uid": "8812345", "display_name": "Lan Anh", "avatar": "https://a/b.jpg"}))
-r = json.loads(call(P._find_user, {"query": "0912 345 678"}))
-check("tìm theo số điện thoại: gọi friend find với số đã bỏ dấu cách", cli_args() == ["friend", "find", "0912345678"], cli_args())
-check("tìm ra user_id và tên", r["ok"] and r["user_id"] == "8812345" and r["name"] == "Lan Anh", r)
-fake_world(out=json.dumps({"data": {"uid": "77", "zaloName": "vuong"}}))
-call(P._find_user, {"query": "@vuong"})
-check("tìm theo username: gọi friend find-username, bỏ @", cli_args() == ["friend", "find-username", "vuong"], cli_args())
-fake_world()
-r = call(P._find_user, {"query": "Lan Anh ở nhóm spa"})
-check("tìm theo tên tự do: không gọi CLI, chỉ sang zalo_group_members", r.startswith("ERROR") and "zalo_group_members" in r and not RAN, r)
-fake_world(out="{}")
-r = call(P._find_user, {"query": "0900000000"})
-check("không có ai khớp: báo rõ, không bịa id", r.startswith("ERROR") and "không có người dùng" in r, r)
-
-# ============================================================
-# 2. Trạng thái
-# ============================================================
-fake_world(out=json.dumps({"is_friend": 0, "is_requested": 0, "is_requesting": 1}))
-r = json.loads(call(P._status, {"user_id": "8812345"}))
-check("trạng thái: gọi friend request-status", cli_args() == ["friend", "request-status", "8812345"], cli_args())
-check("trạng thái: dịch đúng hai chiều lời mời (họ đang mời mình)", r["they_sent_request"] is True and r["i_sent_request"] is False
-      and r["is_friend"] is False, r)
-
-# ============================================================
-# 3. Hành động
-# ============================================================
-fake_world(out='""')
-r = json.loads(call(P._add, {"user_id": "8812345", "message": "Chào chị, em bên spa"}))
-check("gửi lời mời: friend add kèm lời nhắn", cli_args() == ["friend", "add", "8812345", "-m", "Chào chị, em bên spa"], cli_args())
-check("gửi lời mời: báo thành công", r["ok"] is True)
-call(P._add, {"user_id": "8812345"})
-check("không có lời nhắn thì không truyền -m rỗng", cli_args() == ["friend", "add", "8812345"], cli_args())
-fake_world(out="undefined", err="  ✓ Accepted friend request from 8812345")
-r = call(P._accept, {"user_id": "8812345"})
-check("nhận lời mời: friend accept", cli_args() == ["friend", "accept", "8812345"], cli_args())
-check("CLI in 'undefined' thay JSON nhưng có dấu ✓: vẫn là thành công", json.loads(r)["ok"] is True, r)
-fake_world(out="", err="  ✗ User 8812345 may have blocked you or is unreachable.")
-r = call(P._add, {"user_id": "8812345"})
-check("Zalo từ chối (✗, mã thoát 0): báo lỗi kèm lý do", r.startswith("ERROR") and "blocked" in r, r)
-fake_world(out='""')
-call(P._reject, {"user_id": "8812345"})
-check("từ chối lời mời: friend reject", cli_args() == ["friend", "reject", "8812345"], cli_args())
-
-for bad in ("", "abc", "../x", "12"):
-    fake_world()
-    r = call(P._add, {"user_id": bad})
-    check(f"user_id sai khuôn {bad!r}: chặn trước khi chạm Zalo", r.startswith("ERROR") and not RAN, r)
-fake_world()
-r = call(P._add, {"user_id": "8812345", "message": "x" * 200})
-check("lời nhắn quá dài: chặn", r.startswith("ERROR") and not RAN, r)
-
-# ============================================================
-# 3b. Gói 1.3.0: bạn bè theo tên, lời mời, tra nhiều số
-# ============================================================
-fake_world(out=json.dumps([{"userId": "501", "displayName": "Lan Anh", "zaloName": "lananh"},
-                           {"userId": "502", "displayName": "Lan Phương"}]))
-r = json.loads(call(P._search_friends, {"name": "Lan"}))
-check("tìm bạn theo tên: gọi friend search đúng tên", cli_args() == ["friend", "search", "Lan"], cli_args())
-check("tìm bạn theo tên: trả user_id và tên từng người", r["count"] == 2 and r["friends"][0] == {"user_id": "501", "name": "Lan Anh"}, r)
-fake_world(out="[]")
-r = json.loads(call(P._search_friends, {"name": "Không ai"}))
-check("không bạn nào khớp: chỉ sang zalo_find_user", r["count"] == 0 and "zalo_find_user" in r["note"], r)
-fake_world()
-r = call(P._search_friends, {"name": "L"})
-check("tên quá ngắn: chặn trước khi gọi CLI", r.startswith("ERROR") and not RAN, r)
-fake_world(out=json.dumps([{"userId": str(600 + i), "displayName": f"Bạn {i}"} for i in range(80)]))
-r = json.loads(call(P._search_friends, {"name": "Bạn"}))
-check("nhiều kết quả: có trần, báo đã cắt", len(r["friends"]) == P.MAX_LIST and r["truncated"] and r["count"] == 80, r["count"])
-
-fake_world(out=json.dumps({"recommItems": [
-    {"dataInfo": {"userId": "701", "displayName": "Khách A", "recommType": 2, "recommInfo": {"message": "Chào chị"}}},
-    {"dataInfo": {"userId": "702", "displayName": "Gợi ý B", "recommType": 1}}]}))
-r = json.loads(call(P._incoming, {}))
-check("lời mời chờ duyệt: gọi friend recommendations", cli_args() == ["friend", "recommendations"], cli_args())
-check("lời mời chờ duyệt: chỉ lấy lời mời thật (recommType 2), bỏ gợi ý của Zalo, giữ lời nhắn",
-      r["count"] == 1 and r["requests"][0] == {"user_id": "701", "name": "Khách A", "message": "Chào chị"}, r)
-
-fake_world(out=json.dumps({"8801001": {"displayName": "Anh C"}, "8801002": {"zaloName": "chi_d"}}))
-r = json.loads(call(P._sent, {}))
-check("lời mời đã gửi: gọi friend sent-requests", cli_args() == ["friend", "sent-requests"], cli_args())
-check("lời mời đã gửi: id lấy từ khoá khi zca-js không lặp lại trong giá trị",
-      sorted(x["user_id"] for x in r["requests"]) == ["8801001", "8801002"] and r["count"] == 2, r)
-fake_world(rc=0, out="", err="  ● No sent friend requests")
-r = json.loads(call(P._sent, {}))
-check("chưa gửi lời mời nào (Zalo mã 112): danh sách rỗng, không phải lỗi", r["ok"] and r["count"] == 0, r)
-
-fake_world(out=json.dumps({"84912345678": {"uid": "901", "display_name": "Chị E"}}))
-r = json.loads(call(P._find_phones, {"phones": ["0912 345 678", "0987.654.321", "0912345678"]}))
-check("tra nhiều số: bỏ dấu cách/chấm và số trùng trước khi gọi CLI",
-      cli_args() == ["friend", "find-phones", "0912345678", "0987654321"], cli_args())
-check("tra nhiều số: số trả về dạng 84... vẫn khớp số hỏi dạng 0...; số không có Zalo vào not_found",
-      [f["user_id"] for f in r["found"]] == ["901"] and r["not_found"] == ["0987654321"], r)
-fake_world()
-r = call(P._find_phones, {"phones": [f"09{i:08d}" for i in range(P.MAX_PHONES + 1)]})
-check("quá trần số điện thoại một lượt: chặn, không gọi CLI", r.startswith("ERROR") and str(P.MAX_PHONES) in r and not RAN, r)
-r = call(P._find_phones, {"phones": ["0912345678", "Lan Anh"]})
-check("có mục không phải số điện thoại: chặn, nêu mục đó", r.startswith("ERROR") and "Lan Anh" in r and not RAN, r)
-fake_world(out="{}")
-call(P._find_phones, {"phones": "0912345678, 0987654321"})
-check("phones gửi dạng chuỗi có dấu phẩy cũng hiểu", cli_args() == ["friend", "find-phones", "0912345678", "0987654321"], cli_args())
-
-fake_world(rc=0, out="undefined", err="  ✓ Friend request to 8812345 cancelled")
-r = json.loads(call(P._undo, {"user_id": "8812345"}))
-check("rút lại lời mời: gọi friend undo-request, CLI in 'undefined' + ✓ vẫn là xong",
-      cli_args() == ["friend", "undo-request", "8812345"] and r["ok"], (cli_args(), r))
-fake_world()
-r = call(P._undo, {"user_id": "abc"})
-check("rút lại lời mời: id sai khuôn bị chặn trước khi chạm Zalo", r.startswith("ERROR") and not RAN, r)
-
-# ============================================================
-# 3b. Tên gợi nhớ: Naota đổi tên khách trên tài khoản Zalo
-# ============================================================
-fake_world(out="{}")
-r = json.loads(call(P._set_alias, {"user_id": "8812345", "alias": "  Chị Lan   khách sỉ  "}))
-check("đặt tên gợi nhớ: đúng lệnh friend alias <id> <tên>, dấu cách thừa được gọn",
-      cli_args() == ["friend", "alias", "8812345", "Chị Lan khách sỉ"] and r["ok"] and r["alias"] == "Chị Lan khách sỉ",
-      (cli_args(), r))
-fake_world(rc=0, out="undefined", err="✓ Alias set")
-r = call(P._set_alias, {"user_id": "8812345", "alias": "Lan"})
-check("đặt tên gợi nhớ: CLI in 'undefined' kèm ✓ vẫn là xong", json.loads(r)["ok"], r)
-fake_world(rc=0, out="", err="✗ Set alias failed: not friend")
-r = call(P._set_alias, {"user_id": "8812345", "alias": "Lan"})
-check("đặt tên gợi nhớ: Zalo từ chối (✗) thì báo lỗi, không báo xong", r.startswith("ERROR"), r)
-fake_world()
-r = call(P._set_alias, {"user_id": "8812345", "alias": "   "})
-check("đặt tên gợi nhớ: thiếu tên thì chặn, chỉ sang tool bỏ tên", r.startswith("ERROR") and "zalo_remove_friend_alias" in r
-      and not RAN, r)
-r = call(P._set_alias, {"user_id": "8812345", "alias": "x" * 61})
-check("đặt tên gợi nhớ: quá 60 ký tự thì chặn trước khi chạm Zalo", r.startswith("ERROR") and not RAN, r)
-r = call(P._set_alias, {"user_id": "abc", "alias": "Lan"})
-check("đặt tên gợi nhớ: id sai khuôn bị chặn", r.startswith("ERROR") and not RAN, r)
-fake_world(out="{}")
-call(P._set_alias, {"user_id": "8812345", "alias": "-VIP-"})
-check("tên bắt đầu bằng '-' không bị CLI hiểu là cờ", cli_args() == ["friend", "alias", "--", "8812345", "-VIP-"], cli_args())
-fake_world(out="{}")
-r = json.loads(call(P._remove_alias, {"user_id": "8812345"}))
-check("bỏ tên gợi nhớ: đúng lệnh friend alias-remove <id>", cli_args() == ["friend", "alias-remove", "8812345"] and r["ok"],
-      (cli_args(), r))
-fake_world(out=json.dumps({"items": [{"userId": "8812345", "alias": "Chị Lan"}, {"userId": "x", "alias": "rác"}]}))
-r = json.loads(call(P._aliases, {"page": 2}))
-check("xem tên gợi nhớ: đúng lệnh, đọc đúng khuôn, bỏ id sai khuôn",
-      cli_args() == ["friend", "alias-list", "-c", "100", "-p", "2"] and r["aliases"] == [{"user_id": "8812345", "alias": "Chị Lan"}]
-      and r["page"] == 2, (cli_args(), r))
-
-# ============================================================
-# 4. Đăng ký và phân quyền
-# ============================================================
-import yaml  # noqa: E402
-
-y = yaml.safe_load((PACK / "plugins" / "zalo-extras" / "plugin.yaml").read_text(encoding="utf-8"))
+def as_json(handler, args):
+    return json.loads(invoke(handler, args))
 
 
-class Ctx:
-    def __init__(self):
-        self.tools = []
-
-    def register_tool(self, **kw):
-        self.tools.append(kw)
+def words():
+    argv = recorded[-1]["argv"]
+    return argv[argv.index("--json") + 1:]
 
 
-tc = Ctx()
-P.register(tc)
-by = {t["name"]: t for t in tc.tools}
-check("mười ba tool, đều khai trong plugin.yaml", set(by) <= set(y["tools"]) and len(by) == 13, sorted(by))
-check("tool đọc chạy ở mọi mức", all(by[n]["min_mode"] == "readonly" for n in (
-    "zalo_find_user", "zalo_find_phones", "zalo_search_friends", "zalo_friend_status", "zalo_friend_requests",
-    "zalo_sent_friend_requests", "zalo_friend_aliases")))
-check("tool hành động cần mức Toàn quyền, như gửi tin Zalo", all(by[n]["min_mode"] == "full" for n in (
-    "zalo_add_friend", "zalo_accept_friend", "zalo_reject_friend", "zalo_undo_friend_request")))
-check("đổi hay bỏ tên gợi nhớ ở mức safe: không gửi gì cho ai, chỉ tài khoản này thấy, bỏ đi là về tên cũ",
-      by["zalo_set_friend_alias"]["min_mode"] == "safe" and by["zalo_remove_friend_alias"]["min_mode"] == "safe")
-check("mọi tool có check_fn và handler", all(callable(t["check_fn"]) and callable(t["handler"]) for t in tc.tools))
-check("plugin không có hook tự chạy (không luồng tự động nào)", y.get("hooks") == [] and not hasattr(P, "on_event"))
-check("không dùng em dash", chr(0x2014) not in open(__file__, encoding="utf-8").read()
-      and chr(0x2014) not in (PACK / "plugins" / "zalo-extras" / "friend.py").read_text(encoding="utf-8")
-      and chr(0x2014) not in (PACK / "plugins" / "zalo-extras" / "plugin.yaml").read_text(encoding="utf-8"))
+# ---------------------------------------------------------------- looking people up
+def test_find_user():
+    replying({"uid": "8812345", "display_name": "Lan Anh", "avatar": "https://img/x.jpg"})
+    out = as_json(F.find_user, {"query": "0912 345 678"})
+    expect("phone query: `friend find` with spaces removed", words() == ["friend", "find", "0912345678"], words())
+    expect("phone query answer", out["user_id"] == "8812345" and out["name"] == "Lan Anh"
+           and out["avatar"] == "https://img/x.jpg", out)
+    expect("find answer keys", set(out) == {"ok", "account", "query", "user_id", "name", "avatar"}, sorted(out))
+    expect("runs in the account's session HOME", recorded[-1]["home"] == "/state/zalo-a")
+    replying({"data": {"uid": "77", "zaloName": "shopxinh"}})
+    out = as_json(F.find_user, {"query": "@shopxinh"})
+    expect("username query: `friend find-username` without @, wrapped answer read",
+           words() == ["friend", "find-username", "shopxinh"] and out["user_id"] == "77" and out["name"] == "shopxinh",
+           (words(), out))
+    cli_answers()
+    out = invoke(F.find_user, {"query": "chị Lan ở nhóm spa"})
+    expect("free-text name: no CLI call, points to zalo_group_members", out.startswith("ERROR")
+           and "zalo_group_members" in out and not recorded, out)
+    expect("empty query refused", invoke(F.find_user, {}).startswith("ERROR") and not recorded)
+    replying({})
+    out = invoke(F.find_user, {"query": "0900000000"})
+    expect("no match: plain error, no invented id", out.startswith("ERROR") and "không có người dùng" in out, out)
 
-if fails:
-    print("\nFAIL - test_zalo_friend: " + str(len(fails)) + " lỗi: " + ", ".join(fails))
+
+def test_status():
+    replying({"is_friend": 0, "is_requested": 0, "is_requesting": 1})
+    out = as_json(F.friend_status, {"user_id": "8812345"})
+    expect("status runs `friend request-status <id>`", words() == ["friend", "request-status", "8812345"], words())
+    expect("status maps Zalo's two request flags the right way round", out["they_sent_request"] is True
+           and out["i_sent_request"] is False and out["is_friend"] is False, out)
+    expect("status answer keys", set(out) == {"ok", "account", "user_id", "is_friend", "i_sent_request",
+                                              "they_sent_request", "raw"}, sorted(out))
+
+
+def test_search_friends():
+    replying([{"userId": "501", "displayName": "Lan Anh", "zaloName": "lananh"}, {"userId": "502", "displayName": "Lan Vy"}])
+    out = as_json(F.search_friends, {"name": "Lan"})
+    expect("`friend search <name>`", words() == ["friend", "search", "Lan"], words())
+    expect("rows are {user_id, name}", out["count"] == 2 and out["friends"][0] == {"user_id": "501", "name": "Lan Anh"}, out)
+    expect("search answer keys", set(out) == {"ok", "account", "name", "count", "friends", "truncated", "note"})
+    replying([])
+    out = as_json(F.search_friends, {"name": "Không ai"})
+    expect("no friend matches: note points to zalo_find_user", out["count"] == 0 and "zalo_find_user" in out["note"])
+    cli_answers()
+    expect("one-letter name refused before the CLI", invoke(F.search_friends, {"name": "L"}).startswith("ERROR")
+           and not recorded)
+    replying([{"userId": str(600 + n), "displayName": f"Bạn {n}"} for n in range(80)])
+    out = as_json(F.search_friends, {"name": "Bạn"})
+    expect("long result is capped and flagged", len(out["friends"]) == F.LIST_CAP and out["truncated"]
+           and out["count"] == 80)
+
+
+def test_requests():
+    replying({"recommItems": [
+        {"dataInfo": {"userId": "701", "displayName": "Khách A", "recommType": 2, "recommInfo": {"message": "Chào shop"}}},
+        {"dataInfo": {"userId": "702", "displayName": "Gợi ý B", "recommType": 1}}]})
+    out = as_json(F.incoming_requests, {})
+    expect("incoming: `friend recommendations`", words() == ["friend", "recommendations"], words())
+    expect("incoming keeps real requests only (type 2) with their message",
+           out["count"] == 1 and out["requests"] == [{"user_id": "701", "name": "Khách A", "message": "Chào shop"}], out)
+    expect("incoming answer keys", set(out) == {"ok", "account", "count", "requests", "truncated"})
+
+    replying({"8801001": {"displayName": "Anh C"}, "8801002": {"zaloName": "chi_d"}, "rác": {}})
+    out = as_json(F.sent_requests, {})
+    expect("sent: `friend sent-requests`", words() == ["friend", "sent-requests"], words())
+    expect("sent: id taken from the map key; junk keys dropped",
+           sorted(r["user_id"] for r in out["requests"]) == ["8801001", "8801002"] and out["count"] == 2, out)
+    cli_answers(out="", err="  ● No sent friend requests")
+    out = as_json(F.sent_requests, {})
+    expect("nothing sent (code 112) is an empty list", out["ok"] and out["count"] == 0 and out["requests"] == [], out)
+    cli_answers(out="", err="  ✗ network down")
+    expect("other failures stay errors", invoke(F.sent_requests, {}).startswith("ERROR"))
+
+
+def test_find_phones():
+    replying({"84912345678": {"uid": "901", "display_name": "Chị E"}})
+    out = as_json(F.find_phones, {"phones": ["0912 345 678", "0987.654.321", "0912345678"]})
+    expect("phones cleaned and de-duplicated before the CLI",
+           words() == ["friend", "find-phones", "0912345678", "0987654321"], words())
+    expect("84... answer matches a 0... question; the rest go to not_found",
+           [r["user_id"] for r in out["found"]] == ["901"] and out["found"][0]["phone"] == "84912345678"
+           and out["not_found"] == ["0987654321"], out)
+    expect("phones answer keys", set(out) == {"ok", "account", "found", "not_found"})
+    cli_answers()
+    out = invoke(F.find_phones, {"phones": [f"09{n:08d}" for n in range(F.PHONE_BATCH + 1)]})
+    expect("over the per-call limit: refused, no CLI call", out.startswith("ERROR") and str(F.PHONE_BATCH) in out
+           and not recorded, out)
+    out = invoke(F.find_phones, {"phones": ["0912345678", "Lan Anh"]})
+    expect("a non-phone entry is named and nothing runs", out.startswith("ERROR") and "Lan Anh" in out and not recorded)
+    expect("empty list refused", invoke(F.find_phones, {"phones": []}).startswith("ERROR") and not recorded)
+    replying({})
+    invoke(F.find_phones, {"phones": "0912345678, 0987654321"})
+    expect("a comma-separated string is accepted", words() == ["friend", "find-phones", "0912345678", "0987654321"])
+
+
+# ---------------------------------------------------------------- actions
+def test_actions():
+    cli_answers(out='""')
+    out = as_json(F.add_friend, {"user_id": "8812345", "message": "Chào chị, em bên shop"})
+    expect("add: `friend add <id> -m <message>`", words() == ["friend", "add", "8812345", "-m", "Chào chị, em bên shop"])
+    expect("add answer keys", out["ok"] and set(out) == {"ok", "account", "user_id", "message", "result"}, sorted(out))
+    invoke(F.add_friend, {"user_id": "8812345"})
+    expect("no message: no empty -m", words() == ["friend", "add", "8812345"], words())
+    cli_answers(out="", err="  ✗ User 8812345 may have blocked you")
+    out = invoke(F.add_friend, {"user_id": "8812345"})
+    expect("✗ with exit 0 is an error with Zalo's reason", out.startswith("ERROR") and "blocked" in out, out)
+    cli_answers(rc=None, out=None, err="quá 120 " + zalo_cli.TIMEOUT_MARK)
+    out = invoke(F.add_friend, {"user_id": "8812345"})
+    expect("timeout: outcome unknown, check zalo_friend_status first", out.startswith("ERROR") and "KHÔNG rõ" in out
+           and "zalo_friend_status" in out, out)
+    cli_answers()
+    expect("message over 150 chars refused", invoke(F.add_friend, {"user_id": "8812345", "message": "x" * 151})
+           .startswith("ERROR") and not recorded)
+
+    for handler, command, label in ((F.accept_friend, "accept", "accept"), (F.reject_friend, "reject", "reject"),
+                                    (F.undo_request, "undo-request", "undo")):
+        cli_answers(out="undefined", err="  ✓ done for 8812345")
+        out = as_json(handler, {"user_id": "8812345"})
+        expect(f"{label}: `friend {command} <id>`; 'undefined' plus ✓ counts as done",
+               words() == ["friend", command, "8812345"] and out["ok"], (words(), out))
+        expect(f"{label} answer keys", set(out) == {"ok", "account", "user_id", "result"})
+        cli_answers(out="", err="  ✓ half ✗ failed")
+        expect(f"{label}: ✓ together with ✗ is still an error", invoke(handler, {"user_id": "8812345"}).startswith("ERROR"))
+
+    for bad in ("", "abc", "../x", "12", "1" * 26):
+        cli_answers()
+        out = invoke(F.add_friend, {"user_id": bad})
+        expect(f"malformed user_id {bad!r} stopped before Zalo", out.startswith("ERROR") and not recorded, out)
+
+
+def test_aliases():
+    replying({})
+    out = as_json(F.set_alias, {"user_id": "8812345", "alias": "  Chị Lan   khách sỉ  "})
+    expect("set alias: `friend alias <id> <name>` with spaces tidied",
+           words() == ["friend", "alias", "8812345", "Chị Lan khách sỉ"] and out["alias"] == "Chị Lan khách sỉ", words())
+    expect("set alias answer keys", set(out) == {"ok", "account", "user_id", "alias", "result", "note"})
+    cli_answers(out="undefined", err="✓ Alias set")
+    expect("set alias: 'undefined' plus ✓ is done", as_json(F.set_alias, {"user_id": "8812345", "alias": "Lan"})["ok"])
+    cli_answers(out="", err="✗ Set alias failed: not friend")
+    expect("set alias: ✗ is an error", invoke(F.set_alias, {"user_id": "8812345", "alias": "Lan"}).startswith("ERROR"))
+    cli_answers()
+    out = invoke(F.set_alias, {"user_id": "8812345", "alias": "   "})
+    expect("blank alias refused, points to the remove tool", out.startswith("ERROR")
+           and "zalo_remove_friend_alias" in out and not recorded, out)
+    expect("alias over 60 chars refused", invoke(F.set_alias, {"user_id": "8812345", "alias": "x" * 61})
+           .startswith("ERROR") and not recorded)
+    expect("malformed id refused", invoke(F.set_alias, {"user_id": "abc", "alias": "Lan"}).startswith("ERROR")
+           and not recorded)
+    replying({})
+    invoke(F.set_alias, {"user_id": "8812345", "alias": "-VIP-"})
+    expect("an alias starting with '-' is not taken for a flag", words() == ["friend", "alias", "--", "8812345", "-VIP-"],
+           words())
+
+    replying({})
+    out = as_json(F.remove_alias, {"user_id": "8812345"})
+    expect("remove alias: `friend alias-remove <id>`", words() == ["friend", "alias-remove", "8812345"] and out["ok"])
+
+    replying({"items": [{"userId": "8812345", "alias": "Chị Lan"}, {"userId": "x", "alias": "rác"}]})
+    out = as_json(F.list_aliases, {"page": 2})
+    expect("alias list: `friend alias-list -c 100 -p <page>`, junk ids dropped",
+           words() == ["friend", "alias-list", "-c", "100", "-p", "2"]
+           and out["aliases"] == [{"user_id": "8812345", "alias": "Chị Lan"}] and out["page"] == 2, (words(), out))
+    expect("alias list answer keys", set(out) == {"ok", "account", "page", "count", "aliases", "truncated", "note"})
+    replying([])
+    for given in ("abc", 0, -3):
+        out = as_json(F.list_aliases, {"page": given})
+        expect(f"page {given!r} falls back to 1", out["page"] == 1 and words()[-1] == "1", (given, words()))
+
+
+# ---------------------------------------------------------------- registration contract
+def collect_tools(module):
+    """Run `module.register` against a recorder and return the keyword sets it registered."""
+    seen = []
+    recorder = type("Recorder", (), {"register_tool": lambda _self, **kw: seen.append(kw)})()
+    module.register(recorder)
+    return seen
+
+
+USER = {"user_id", "connection_id"}
+EXPECTED = {
+    "zalo_find_user": ("readonly", ["query"], {"query", "connection_id"}),
+    "zalo_friend_status": ("readonly", ["user_id"], USER),
+    "zalo_search_friends": ("readonly", ["name"], {"name", "connection_id"}),
+    "zalo_friend_requests": ("readonly", None, {"connection_id"}),
+    "zalo_sent_friend_requests": ("readonly", None, {"connection_id"}),
+    "zalo_find_phones": ("readonly", ["phones"], {"phones", "connection_id"}),
+    "zalo_friend_aliases": ("readonly", None, {"page", "connection_id"}),
+    "zalo_add_friend": ("full", ["user_id"], USER | {"message"}),
+    "zalo_accept_friend": ("full", ["user_id"], USER),
+    "zalo_reject_friend": ("full", ["user_id"], USER),
+    "zalo_undo_friend_request": ("full", ["user_id"], USER),
+    "zalo_set_friend_alias": ("safe", ["user_id", "alias"], USER | {"alias"}),
+    "zalo_remove_friend_alias": ("safe", ["user_id"], USER),
+}
+
+
+def test_registration():
+    manifest = yaml.safe_load((PLUGIN_DIR / "plugin.yaml").read_text(encoding="utf-8"))
+    registered = collect_tools(F)
+    tools = {t["name"]: t for t in registered}
+    expect("thirteen friend tools, all listed in plugin.yaml", set(tools) == set(EXPECTED)
+           and len(registered) == 13 and set(tools) <= set(manifest["tools"]), sorted(tools))
+    for name, (level, required, props) in EXPECTED.items():
+        schema = tools[name]["schema"]
+        expect(f"{name}: level {level}, required {required}, same parameters", tools[name]["min_mode"] == level
+               and schema["type"] == "object" and schema.get("required") == required
+               and set(schema["properties"]) == props, (tools[name]["min_mode"], schema))
+        expect(f"{name}: callable handler and readiness check", callable(tools[name]["handler"])
+               and callable(tools[name]["check_fn"]))
+    expect("phones is an array of strings, page an integer",
+           tools["zalo_find_phones"]["schema"]["properties"]["phones"] == {
+               "type": "array", "items": {"type": "string"},
+               "description": tools["zalo_find_phones"]["schema"]["properties"]["phones"]["description"]}
+           and tools["zalo_friend_aliases"]["schema"]["properties"]["page"]["type"] == "integer")
+    expect("no automatic hook anywhere", manifest.get("hooks") == [] and not hasattr(F, "on_event"))
+
+
+def test_text_hygiene():
+    for path in (PLUGIN_DIR / "friend.py", PLUGIN_DIR / "plugin.yaml", Path(__file__)):
+        expect(f"no em dash in {path.name}", chr(0x2014) not in path.read_text(encoding="utf-8"))
+
+
+for case in (test_find_user, test_status, test_search_friends, test_requests, test_find_phones, test_actions,
+             test_aliases, test_registration, test_text_hygiene):
+    case()
+
+if problems:
+    print(f"\nFAIL - test_zalo_friend: {len(problems)} lỗi: " + ", ".join(problems))
     sys.exit(1)
 print("\nOK - test_zalo_friend: tất cả pass")

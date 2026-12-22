@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "PDF Engine Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-pdf-engine-architect.md"
+ten_ban_dau: "PDF Engine Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-pdf-engine-architect.md"
 description: Architect and specialist in deterministic HTML-to-PDF document compilation, Playwright browser context pools, dynamic Euclidean page sizing, LayoutNG subpixel budgeting, tagged PDF (PDF/UA-1 & PDF/A-2b), and 1:1 sheet canvas editors.
 color: "#DC2626"
 emoji: 📑

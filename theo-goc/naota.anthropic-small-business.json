@@ -1,32 +1,17 @@
 {
   "repo": "anthropics/knowledge-work-plugins",
   "ref": "main",
-  "chep": [
-    {
-      "tu": "small-business/skills",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Claude cho Doanh nghiệp nhỏ",
-      "en": "Claude for Small Business"
-    },
+  "hien_thi": {
+    "name": {"vi": "Claude cho Doanh nghiệp nhỏ", "en": "Claude for Small Business"},
     "description": {
-      "vi": "44 skill chính chủ Anthropic cho chủ doanh nghiệp nhỏ: tình hình kinh doanh, dòng tiền, đòi công nợ, trả hoá đơn, quảng cáo, nội dung mạng xã hội, tìm khách, tuyển người, tồn kho, chốt sổ tháng và thuế.",
-      "en": "44 official Anthropic skills for small business owners: business pulse, cash flow, invoice chasing, paying bills, ads, social content, finding leads, hiring, inventory, month-end close and taxes."
+      "vi": "Bộ skill Anthropic làm cho chủ doanh nghiệp nhỏ: xem tình hình kinh doanh, dòng tiền, nhắc khách trả nợ, trả hoá đơn, quảng cáo, bài mạng xã hội, tìm khách mới, tuyển người, hàng tồn kho, chốt sổ cuối tháng và thuế.",
+      "en": "Anthropic's skills for small business owners: business check-ins, cash flow, chasing invoices, paying bills, ads, social posts, finding leads, hiring, stock, month-end close and taxes."
     },
     "author": "Anthropic",
+    "license": "Apache-2.0",
     "category": "ban-hang",
-    "category_label": {
-      "vi": "Bán hàng",
-      "en": "Sales"
-    },
-    "license": "Apache-2.0"
-  }
+    "category_label": {"vi": "Bán hàng", "en": "Sales"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [{"thu_muc": "small-business/skills", "kieu": "skills"}]
 }

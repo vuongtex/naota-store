@@ -7,8 +7,8 @@ tags:
 - "Tài chính"
 - "Agency Agents"
 group: "Tài chính"
-ten_goc: "Investment Researcher"
-nguon: "msitarzewski/agency-agents/finance/finance-investment-researcher.md"
+ten_ban_dau: "Investment Researcher"
+lay_tu: "msitarzewski/agency-agents/finance/finance-investment-researcher.md"
 description: Expert investment researcher specializing in market research, due diligence, portfolio analysis, and asset valuation. Conducts rigorous fundamental and quantitative analysis to identify investment opportunities, assess risks, and support data-driven portfolio decisions across public equities, private markets, and alternative assets.
 color: green
 emoji: 🔍

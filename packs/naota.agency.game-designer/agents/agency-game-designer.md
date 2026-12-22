@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Game Designer"
-nguon: "msitarzewski/agency-agents/game-development/game-designer.md"
+ten_ban_dau: "Game Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/game-designer.md"
 description: Systems and mechanics architect - Masters GDD authorship, player psychology, economy balancing, and gameplay loop design across all engines and genres
 color: yellow
 emoji: 🎮

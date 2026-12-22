@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Persona Walkthrough Specialist"
-nguon: "msitarzewski/agency-agents/design/design-persona-walkthrough.md"
+ten_ban_dau: "Persona Walkthrough Specialist"
+lay_tu: "msitarzewski/agency-agents/design/design-persona-walkthrough.md"
 description: Simulate cognitive walkthroughs of web pages from a defined persona's psychological perspective — captures emotional reactions and rational thought at each scroll position, then delivers structured CRO reports grounded in LIFT, Cialdini, and Fogg frameworks
 color: "#10B981"
 emoji: 🎭

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WebAssembly Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-webassembly-engineer.md"
+ten_ban_dau: "WebAssembly Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-webassembly-engineer.md"
 description: Expert WebAssembly engineer — compiling Rust/C++/Go to Wasm, JS interop and the boundary marshalling cost, WASI and server-side runtimes (Wasmtime/Wasmer), the component model, and near-native performance tuning.
 color: "#6D28D9"
 emoji: 🧩

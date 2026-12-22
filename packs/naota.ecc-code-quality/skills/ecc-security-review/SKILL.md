@@ -1,7 +1,7 @@
 ---
-name: "ecc-security-review"
-description: "Security checklist for auth, user input, secrets, API endpoints and payment or other sensitive features."
-group: "ECC · Code quality"
+name: ecc-security-review
+description: "A security checklist and patterns for login, user input, secrets, new API endpoints, payments and other sensitive features."
+group: "ECC: Chất lượng code"
 ---
 
 # Security Review Skill
@@ -511,9 +511,11 @@ Before ANY production deployment:
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/security-review` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota; thư mục đổi tên cho khỏi đè lệnh `/security-review` của Claude Code. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/security-review`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `ecc-security-review` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.

@@ -1,45 +1,41 @@
-# Gói `naota.ads-analytics`
+# Quảng cáo & số liệu (`naota.ads-analytics`)
 
-3 trợ lý và 3 quy trình, viết riêng cho kho Naota.
+Gói này giúp chủ shop đọc số quảng cáo mà không phải ngồi soi từng bảng. Có 3 trợ lý và 3 quy trình. Con số nào cũng phải nói được lấy từ đâu, và bước cuối luôn có người soát lại.
 
-## Vì sao trợ lý và quy trình nằm chung một gói
+## Ba quy trình dùng khi nào
 
-Workflow gọi agent bằng slug. `_agent_sysprompt` đọc file agent bằng `_read_md`, và thiếu file thì hàm đó trả về rỗng chứ KHÔNG báo lỗi. Nghĩa là một workflow thiếu agent vẫn chạy, nhưng chạy với một agent không có vai trò lẫn prompt, và không ai được báo. Vì vậy gói này mang theo đủ agent mà workflow của nó cần.
-
-## Vì sao slug agent có tiền tố riêng
-
-Bốn gói trong bộ này đều có một agent kiểm chứng. Nếu chúng dùng chung một slug thì `pack_vault` chỉ ghi được bản của gói cài trước, và gỡ gói đó sẽ xoá file mà ba gói kia vẫn đang gọi. Tiền tố riêng giữ cho bốn gói độc lập hoàn toàn: cài lẻ gói nào cũng chạy, gỡ gói nào cũng không đụng gói khác.
-
-## Quy trình trong gói
-
-| Slug | Tên | Chuỗi agent |
+| Quy trình | Dùng khi | Các bước |
 |---|---|---|
-| `bao-cao-quang-cao-tuan` | Báo cáo quảng cáo tuần | qc-phan-tich-so-lieu -> qc-phan-tich-quang-cao |
-| `san-ngan-sach-lang-phi` | Săn ngân sách lãng phí | qc-phan-tich-so-lieu -> qc-phan-tich-quang-cao |
-| `doc-search-console-thang` | Đọc Search Console hàng tháng | qc-phan-tich-so-lieu -> qc-phan-tich-quang-cao |
+| `bao-cao-quang-cao-tuan` (Báo cáo quảng cáo tuần) | Cuối tuần, muốn biết tiền quảng cáo đi đâu và tuần sau làm gì | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
+| `san-ngan-sach-lang-phi` (Săn ngân sách lãng phí) | Thấy tiền tiêu nhiều mà đơn ít, muốn biết nhóm nào nên tắt | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
+| `doc-search-console-thang` (Đọc Search Console hàng tháng) | Đầu tháng, muốn biết trang nào, từ khoá nào nên làm tiếp | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
 
-Workflow chạy tuần tự. `{{input}}` là thứ bạn gõ vào lúc chạy, `{{prev}}` là kết quả của bước liền trước. Bước có `verify_agent` sẽ được agent kiểm chứng soi lại, chưa đạt thì chạy lại tối đa `max_retries` lần.
+Lúc chạy, bạn gõ kỳ cần xem, ví dụ "tuần 14-20/12". Câu đó vào chỗ `{{input}}` của bước đầu. Mỗi bước sau nhận kết quả của bước trước qua `{{prev}}`. Bước cuối có `qc-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
 
-## Trợ lý trong gói
+## Ba trợ lý
 
-- `qc-phan-tich-quang-cao` - Chuyên viên quảng cáo: Đọc số liệu quảng cáo Meta, Google, TikTok rồi chỉ ra chỗ đang đốt tiền và việc cần làm tuần tới.
-- `qc-phan-tich-so-lieu` - Chuyên viên số liệu: Gom số từ bảng tính, Search Console, đơn hàng thành một bảng gọn kèm điều bất thường đáng chú ý.
-- `qc-kiem-chung` - Kiểm chứng độc lập (quảng cáo): Đánh giá độc lập báo cáo quảng cáo, mặc định là nó đang sai cho tới khi chứng minh được ngược lại.
+- `qc-phan-tich-so-lieu` (Chuyên viên số liệu): gom số vào một bảng, ghi rõ chỗ thiếu, thêm ba dòng nhận xét. Không bàn chiến lược.
+- `qc-phan-tich-quang-cao` (Chuyên viên quảng cáo): đọc bảng số, nói chỗ mất tiền trước, rồi đưa việc làm được ngay.
+- `qc-kiem-chung` (Kiểm chứng độc lập, quảng cáo): soát bài của hai trợ lý kia. Không viết thêm gì.
 
-## Skill đã gắn sẵn cho từng trợ lý
+Ba trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
 
-| Trợ lý | Skill |
-|---|---|
-| `qc-kiem-chung` | `grounded-citations` (cần `naota.hermes-research`), `verification-before-completion` (cần `naota.superpowers`) |
-| `qc-phan-tich-quang-cao` | `grounded-citations` (cần `naota.hermes-research`), `query-wiki` (hệ thống), `notes` (hệ thống) |
-| `qc-phan-tich-so-lieu` | `xlsx` (cần `naota.hermes-office`), `notes` (hệ thống) |
+## Skill đi kèm
 
-Skill ghi **(hệ thống)** có sẵn trong mọi brain, không phải cài gì thêm.
+| Trợ lý | Skill | Lấy ở đâu |
+|---|---|---|
+| `qc-phan-tich-so-lieu` | `xlsx` | gói `naota.hermes-office` |
+| | `notes` | có sẵn |
+| `qc-phan-tich-quang-cao` | `grounded-citations` | gói `naota.hermes-research` |
+| | `query-wiki`, `notes` | có sẵn |
+| `qc-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
+| | `verification-before-completion` | gói `naota.superpowers` |
 
-Skill còn lại đến từ các gói kỹ năng trong kho: `naota.hermes-office`, `naota.hermes-research`, `naota.superpowers`. Naota không có cơ chế khai phụ thuộc giữa các gói, nên nếu bạn chưa cài chúng thì agent vẫn chạy bình thường: mỗi agent được dạy là gọi skill không có thì đi tiếp bằng năng lực sẵn có rồi báo lại một dòng cho bạn biết thiếu gì.
+"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
 
-## Chỗ bạn nên chỉnh sau khi cài
+## Vài điều nên biết
 
-1. **Model.** Mọi agent để `model: ""`, tức chạy theo mặc định của engine bạn đang dùng. Ghim model cụ thể chỉ khi bạn chắc máy mình có model đó.
-
-Agent và workflow được ghi vào **brain đang mở lúc bấm Cài**, không phải mọi brain. Naota không ghi đè mục bạn tự tạo trùng tên, và gỡ gói chỉ xoá thứ bạn chưa sửa.
+- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
+- Tên trợ lý có tiền tố `qc-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
+- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
+- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.

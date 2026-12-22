@@ -1,36 +1,26 @@
-"""Sinh gói connector từ `system/mcp-catalog.json` của NAOTA.
+"""Generate connector packs from NAOTA's `system/mcp-catalog.json`.
 
-    python tools/tu-catalog.py <đường dẫn tới naota>
+    python tools/tu-catalog.py <path to a NAOTA checkout>
 
-Vì sao có script này thay vì chép tay 26 lần: mỗi connector là vài chục dòng khai báo, chép tay
-thì sai một chỗ không ai thấy, và mỗi lần Naota sửa một connector lại phải chép lại. Chạy lại
-lệnh này là gói khớp catalog, không phải đi dò từng trường.
+WARNING: for every catalog connector this DELETES `packs/naota.<id>/` and writes it again,
+then rebuilds its zip and replaces the generated connector entries in `index.json`. Any hand
+edit inside those folders is lost, including the PNG logos added later for the three
+connectors whose catalog logo is an SVG. Use it only for a real re-migration.
 
-Bốn chỗ script phải xử lý, và mỗi chỗ đều là một luật thật của `server/packs.py`:
+What it has to translate, each a rule of NAOTA's `server/packs.py`:
+- Icons: the catalog points at `/static/logos/x.png`, an absolute dashboard path, which a pack
+  may not use. The logo is copied into the pack and referenced as `assets/x.png`.
+- SVG logos: the pack asset route refuses `.svg`, so those connectors get a Lucide icon name.
+- Connectors that cannot be a pack (`transport: internal`, QR login) are skipped and listed.
+- Permissions: a pack connector always starts read-only in Naota, whatever it declares. The
+  script does not try to change that.
 
-  ICON. Catalog trỏ `/static/logos/x.png` - đường dẫn TUYỆT ĐỐI của dashboard. Gói bị từ chối
-  nếu icon bắt đầu bằng `/`, nên logo phải được CHÉP VÀO gói và trỏ lại `assets/x.png`.
-
-  SVG. Endpoint phục vụ ảnh của gói cố ý KHÔNG trả `.svg` (mở thẳng một tab là chạy script bên
-  trong). Ba logo `.svg` rơi về một icon Lucide - xấu hơn logo thật nhưng hiện được. Từ bản
-  1.0.1 các gói này đã mang bản PNG dựng sẵn trong `assets/`; script XOÁ SẠCH thư mục gói rồi
-  sinh lại, nên chạy lại là mất logo (và mất mọi sửa tay khác). Chỉ chạy khi thật sự di trú lại.
-
-  KHÔNG ĐÓNG GÓI ĐƯỢC. `transport: internal` là allowlist bảo vệ `importlib.import_module`, và
-  `auth.type: qr` là đường riêng của Zalo với ba endpoint cùng một nhánh JS. Cả hai KHÔNG khai
-  bằng dữ liệu được, nên chúng ở lại trong app.
-
-  QUYỀN. Connector từ gói luôn bắt đầu ở mức chỉ đọc, bất kể catalog khai gì. Script không cố
-  lách chuyện đó - nó là luật cố ý của `packs.py`, và người dùng tự nâng quyền từng tài khoản.
-
-Tệp connector ghi ra JSON chứ không phải YAML (`packs._doc_file` đọc cả hai, theo đuôi tệp).
-Bản đầu tự viết một bộ ghi YAML và nó hỏng ngay ở cấu trúc lồng: `requires: {node: ">=18"}` ra
-thành `requires:   node: ">=18"` trên MỘT dòng, tức YAML sai cú pháp. 18 trên 26 gói vỡ, và chỉ
-lộ ra khi đem từng gói cho `packs.py` nạp thử. Catalog đầy `tool_meta`, `inject_args`, `env`,
-`requires` lồng nhau nên đó là ca thường chứ không phải ca hiếm. `json.dumps` thì không có chỗ
-nào để sai.
+Connector templates are written as JSON (Naota reads JSON or YAML by file extension). JSON is
+chosen because the catalog is full of nested maps (`tool_meta`, `env`, `requires`...), and
+`json.dumps` cannot produce broken nesting.
 """
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -38,137 +28,171 @@ import sys
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
-NGUON = GOC / "packs"
 
-# Ba thứ này KHÔNG khai bằng dữ liệu được - xem docstring.
+# Catalog ids that stay inside the app, with the reason printed at the end.
 BO_QUA = {
-    "zalo": "đăng nhập bằng QR, có đường riêng trong app",
-    "botcake": "transport internal, gọi thẳng module của server",
-    "substack": "transport internal, gọi thẳng module của server",
+    "zalo": "đăng nhập bằng mã QR, app có đường riêng cho việc này",
+    "botcake": "transport internal, gọi thẳng vào module của máy chủ",
+    "substack": "transport internal, gọi thẳng vào module của máy chủ",
 }
 
-# Logo .svg không phục vụ được qua đường asset của gói -> icon Lucide thay thế.
-THAY_SVG = {"shopify": "shopping-bag", "n8n": "workflow", "hostinger": "server"}
+# Lucide icon used when the catalog logo is an SVG.
+THAY_SVG = {"hostinger": "server", "n8n": "workflow", "shopify": "shopping-bag"}
 
-CODE_FIELD = ("command", "args", "env", "cred_dir", "isolate_home", "oauth_file",
-              "needs_local_browser")
+# Any of these keys means the connector runs code on the user's server.
+CODE_FIELD = ("args", "command", "cred_dir", "env", "isolate_home", "needs_local_browser", "oauth_file")
 
-_DAU = {"àáảãạăằắẳẵặâầấẩẫậ": "a", "èéẻẽẹêềếểễệ": "e", "ìíỉĩị": "i",
-        "òóỏõọôồốổỗộơờớởỡợ": "o", "ùúủũụưừứửữự": "u", "ỳýỷỹỵ": "y", "đ": "d"}
+PHIEN_BAN_DAU = "1.0.0"
+NGAY_SINH = "2026-09-05"
+STORE_URL = "https://github.com/vuongtex/naota-store"
+
+_VIET_TO_ASCII = str.maketrans({
+    **{c: "a" for c in "àáảãạăằắẳẵặâầấẩẫậ"},
+    **{c: "e" for c in "èéẻẽẹêềếểễệ"},
+    **{c: "i" for c in "ìíỉĩị"},
+    **{c: "o" for c in "òóỏõọôồốổỗộơờớởỡợ"},
+    **{c: "u" for c in "ùúủũụưừứửữự"},
+    **{c: "y" for c in "ỳýỷỹỵ"},
+    "đ": "d",
+})
 
 
-def slug(s: str) -> str:
-    """'Bán hàng' -> 'ban-hang'. Mã máy để lọc ổn định qua các bản dịch."""
-    s = str(s or "").lower()
-    for nguon, dich in _DAU.items():
-        for c in nguon:
-            s = s.replace(c, dich)
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s)).strip("-") or "khac"
+def slug(text) -> str:
+    """'Bán hàng' -> 'ban-hang': a stable machine key for filtering, whatever the language."""
+    ascii_text = str(text or "").lower().translate(_VIET_TO_ASCII)
+    dashed = re.sub(r"[^a-z0-9]+", "-", ascii_text)
+    return re.sub(r"-+", "-", dashed).strip("-") or "khac"
 
 
-def lam_goi(c: dict, logo_dir: Path) -> tuple:
-    cid = c["id"]
-    pid = "naota." + cid
-    thu_muc = NGUON / pid
-    if thu_muc.exists():
-        shutil.rmtree(thu_muc)
-    (thu_muc / "connectors").mkdir(parents=True)
-
-    # Bỏ khoá bắt đầu bằng `_`: chúng là ghi chú cho người đọc catalog, không phải cấu hình.
-    con = {k: v for k, v in c.items() if not k.startswith("_")}
-    icon = str(con.get("icon") or "")
+def _template(connector: dict, pack_dir: Path, logo_dir: Path) -> dict:
+    """The connector as it goes into the pack: notes dropped, icon made local."""
+    template = {k: v for k, v in connector.items() if not k.startswith("_")}
+    icon = str(template.get("icon") or "")
     if icon.startswith("/static/logos/"):
-        ten = icon.rsplit("/", 1)[-1]
-        if ten.lower().endswith(".svg"):
-            con["icon"] = THAY_SVG.get(cid, "plug")
+        file_name = icon.rsplit("/", 1)[-1]
+        if file_name.lower().endswith(".svg"):
+            template["icon"] = THAY_SVG.get(connector["id"], "plug")
         else:
-            (thu_muc / "assets").mkdir(exist_ok=True)
-            shutil.copy2(logo_dir / ten, thu_muc / "assets" / ten)
-            con["icon"] = "assets/" + ten
+            (pack_dir / "assets").mkdir(exist_ok=True)
+            shutil.copy2(logo_dir / file_name, pack_dir / "assets" / file_name)
+            template["icon"] = "assets/" + file_name
+    return template
 
-    (thu_muc / "connectors" / (cid + ".json")).write_text(
-        json.dumps(con, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    ten_hien = con.get("name", cid)
-    mo_ta = con.get("description", "")
-    nhom = con.get("category", "Khác")
-    j = lambda v: json.dumps(v, ensure_ascii=False)   # noqa: E731
-    (thu_muc / "naota-pack.yaml").write_text(
-        "format: naota-pack\n"
-        "spec: 1\n"
-        "id: " + pid + "\n"
-        "version: 1.0.0\n"
-        "name: {vi: " + j(ten_hien) + "}\n"
-        "description: {vi: " + j(mo_ta) + "}\n"
-        "author: {name: Naota}\n"
-        "license: MIT\n"
-        'homepage: "https://github.com/vuongtex/naota-store"\n'
-        # 1.0.0 là bản đầu đọc đúng phiên bản của CHÍNH NÓ; bản trước đó từ chối MỌI gói có
-        # khai `compat`, kèm câu "bản này là " bỏ trống.
-        'compat: {app: ">=1.0.0"}\n'
-        "provides:\n"
-        "  connectors: [connectors/" + cid + ".json]\n",
-        encoding="utf-8", newline="\n")
+def _manifest_text(pack_id: str, cid: str, name: str, description: str) -> str:
+    quote = lambda value: json.dumps(value, ensure_ascii=False)  # noqa: E731
+    lines = [
+        "format: naota-pack",
+        "spec: 1",
+        f"id: {pack_id}",
+        f"version: {PHIEN_BAN_DAU}",
+        f"name: {{vi: {quote(name)}}}",
+        f"description: {{vi: {quote(description)}}}",
+        "author: {name: Naota}",
+        "license: MIT",
+        f'homepage: "{STORE_URL}"',
+        # 1.0.0 is the first app release that reads its own version correctly; older ones
+        # refuse every pack that declares `compat`.
+        'compat: {app: ">=1.0.0"}',
+        "provides:",
+        f"  connectors: [connectors/{cid}.json]",
+    ]
+    return "\n".join(lines) + "\n"
 
-    code = str(con.get("transport") or "http").lower() == "stdio" \
-        or any(k in con for k in CODE_FIELD)
-    return pid, {
-        "id": pid, "kind": "connector",
-        "name": {"vi": ten_hien},
-        "description": {"vi": mo_ta},
-        "version": "1.0.0",
+
+def lam_goi(connector: dict, logo_dir: Path, packs_dir: Path = None) -> tuple:
+    """Write one pack folder; returns (pack id, index entry without download data)."""
+    packs_dir = packs_dir or (GOC / "packs")
+    cid = connector["id"]
+    pack_id = "naota." + cid
+    pack_dir = packs_dir / pack_id
+    if pack_dir.exists():
+        shutil.rmtree(pack_dir)
+    (pack_dir / "connectors").mkdir(parents=True)
+
+    template = _template(connector, pack_dir, logo_dir)
+    (pack_dir / "connectors" / f"{cid}.json").write_text(
+        json.dumps(template, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    name = template.get("name", cid)
+    description = template.get("description", "")
+    group = template.get("category", "Khác")
+    (pack_dir / "naota-pack.yaml").write_text(
+        _manifest_text(pack_id, cid, name, description), encoding="utf-8", newline="\n")
+
+    runs_code = str(template.get("transport") or "http").lower() == "stdio" \
+        or any(key in template for key in CODE_FIELD)
+    entry = {
+        "id": pack_id,
+        "kind": "connector",
+        "name": {"vi": name},
+        "description": {"vi": description},
+        "version": PHIEN_BAN_DAU,
         "author": {"name": "Naota"},
-        "category": slug(nhom), "category_label": {"vi": nhom},
-        "tier": "code" if code else "data",
-        "verified": True, "updated": "2026-09-05",
-        "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/" + pid,
-        # Id connector gói này cấp. Kho dùng nó để KHÔNG hiện hai thẻ cho cùng một dịch vụ khi
-        # app vẫn còn bản của mình - và để biết thẻ nào trở nên cài được sau khi app bỏ nó đi.
+        "category": slug(group),
+        "category_label": {"vi": group},
+        "tier": "code" if runs_code else "data",
+        "verified": True,
+        "updated": NGAY_SINH,
+        "homepage": f"{STORE_URL}/tree/main/packs/{pack_id}",
+        # The connector id this pack provides. The store uses it to avoid showing two cards for
+        # one service while the app still ships its own copy.
         "provides": {"connectors": [cid]},
         "download": {"url": "", "sha256": "", "size": 0},
     }
+    return pack_id, entry
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        raise SystemExit("Cách dùng: python tools/tu-catalog.py <đường dẫn naota>")
-    repo = Path(sys.argv[1])
-    cat = json.loads((repo / "system" / "mcp-catalog.json").read_text(encoding="utf-8"))
-    logo_dir = repo / "dashboard" / "logos"
+def _load_packer(root: Path):
+    spec = importlib.util.spec_from_file_location("dong_goi", Path(__file__).resolve().parent / "dong-goi.py")
+    packer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(packer)
+    packer.GOC, packer.NGUON, packer.RA = root, root / "packs", root / "dist"
+    return packer
 
-    from importlib import util as _u
-    spec = _u.spec_from_file_location("dong_goi", Path(__file__).resolve().parent / "dong-goi.py")
-    dg = _u.module_from_spec(spec)
-    spec.loader.exec_module(dg)
 
-    muc, bo = [], []
-    for c in cat.get("connectors", []):
-        cid = c.get("id")
+def sinh_tu_catalog(naota_dir: Path, root: Path = GOC) -> tuple:
+    """Regenerate all catalog packs under `root`; returns (entries written, skipped list)."""
+    naota_dir, root = Path(naota_dir), Path(root)
+    catalog = json.loads((naota_dir / "system" / "mcp-catalog.json").read_text(encoding="utf-8"))
+    logo_dir = naota_dir / "dashboard" / "logos"
+    packer = _load_packer(root)
+
+    made, skipped = [], []
+    for connector in catalog.get("connectors", []):
+        cid = connector.get("id")
         if not cid:
             continue
         if cid in BO_QUA:
-            bo.append((cid, BO_QUA[cid]))
+            skipped.append((cid, BO_QUA[cid]))
             continue
-        pid, m = lam_goi(c, logo_dir)
-        z = dg.dong(pid)
-        b = z.read_bytes()
-        m["download"] = {"url": "dist/" + z.name, "sha256": hashlib.sha256(b).hexdigest(),
-                         "size": len(b)}
-        muc.append(m)
+        pack_id, entry = lam_goi(connector, logo_dir, root / "packs")
+        zip_path = packer.dong(pack_id)
+        blob = zip_path.read_bytes()
+        entry["download"] = {"url": "dist/" + zip_path.name,
+                             "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)}
+        made.append(entry)
 
-    idx = json.loads((GOC / "index.json").read_text(encoding="utf-8"))
-    # Giữ nguyên mục KHÔNG phải connector sinh từ catalog; thay sạch phần connector để chạy lại
-    # lệnh này không đẻ ra bản trùng.
-    giu = [g for g in idx.get("packs", [])
-           if g.get("kind") != "connector" or not str(g.get("id", "")).startswith("naota.")]
-    idx["packs"] = giu + muc
-    idx["updated"] = "2026-09-05"
-    (GOC / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n",
-                                    encoding="utf-8", newline="\n")
+    index_path = root / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    # Replace the generated connector entries wholesale so a rerun never duplicates them;
+    # everything else in the catalog is kept as it is.
+    kept = [e for e in index.get("packs", [])
+            if e.get("kind") != "connector" or not str(e.get("id", "")).startswith("naota.")]
+    index["packs"] = kept + made
+    index["updated"] = NGAY_SINH
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return made, skipped
 
-    print("\nĐã sinh " + str(len(muc)) + " gói connector.")
-    for cid, ly in bo:
-        print("  BỎ QUA " + cid + ": " + ly)
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if not argv:
+        raise SystemExit("Cách dùng: python tools/tu-catalog.py <thư mục NAOTA>")
+    made, skipped = sinh_tu_catalog(Path(argv[0]))
+    print(f"\nĐã tạo lại {len(made)} gói kết nối.")
+    for cid, why in skipped:
+        print(f"  Bỏ qua {cid}: {why}")
     return 0
 
 

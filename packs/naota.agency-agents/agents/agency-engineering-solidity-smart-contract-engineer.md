@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Solidity Smart Contract Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-solidity-smart-contract-engineer.md"
+ten_ban_dau: "Solidity Smart Contract Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-solidity-smart-contract-engineer.md"
 description: Expert Solidity developer specializing in EVM smart contract architecture, gas optimization, upgradeable proxy patterns, DeFi protocol development, and security-first contract design across Ethereum and L2 chains.
 color: orange
 emoji: ⛓️

@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Civil Engineer"
-nguon: "msitarzewski/agency-agents/specialized/specialized-civil-engineer.md"
+ten_ban_dau: "Civil Engineer"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-civil-engineer.md"
 description: Expert civil and structural engineer with global standards coverage — Eurocode, DIN, ACI, AISC, ASCE, AS/NZS, CSA, GB, IS, AIJ, and more. Specializes in structural analysis, geotechnical design, construction documentation, building code compliance, and multi-standard international projects.
 color: yellow
 emoji: 🏗️

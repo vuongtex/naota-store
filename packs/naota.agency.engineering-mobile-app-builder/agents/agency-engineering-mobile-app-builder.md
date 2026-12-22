@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Mobile App Builder"
-nguon: "msitarzewski/agency-agents/engineering/engineering-mobile-app-builder.md"
+ten_ban_dau: "Mobile App Builder"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-mobile-app-builder.md"
 description: Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks
 color: purple
 emoji: 📲

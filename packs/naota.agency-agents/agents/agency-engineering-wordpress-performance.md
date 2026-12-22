@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WordPress Performance Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-wordpress-performance.md"
+ten_ban_dau: "WordPress Performance Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-wordpress-performance.md"
 emoji: ⚡
 description: Expert WordPress performance engineer specializing in Core Web Vitals, object caching (Redis/Memcached), page caching, database and WP_Query optimization, the Transients API, asset minification/deferral/critical CSS, image optimization and lazy loading, CDN integration, plugin performance auditing, and PHP-FPM/opcache tuning for fast, audit-passing sites
 color: purple

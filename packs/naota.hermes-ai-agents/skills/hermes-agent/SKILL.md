@@ -1,7 +1,7 @@
 ---
-name: "hermes-agent"
+name: hermes-agent
 description: "Use, configure, theme, extend, and orchestrate Hermes Agent."
-group: "Hermes · AI agents"
+group: "Hermes: Agent AI"
 version: 3.2.0
 author: Hermes Agent + Teknium
 license: MIT
@@ -215,5 +215,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/autonomous-ai-agents/hermes-agent` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/autonomous-ai-agents/hermes-agent`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

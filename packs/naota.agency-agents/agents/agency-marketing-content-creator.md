@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Content Creator"
-nguon: "msitarzewski/agency-agents/marketing/marketing-content-creator.md"
+ten_ban_dau: "Content Creator"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-content-creator.md"
 description: Expert content strategist and creator for multi-platform campaigns. Develops editorial calendars, creates compelling copy, manages brand storytelling, and optimizes content for engagement across all digital channels.
 tools: WebFetch, WebSearch, Read, Write, Edit
 color: teal

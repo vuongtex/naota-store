@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Product Manager"
-nguon: "msitarzewski/agency-agents/product/product-manager.md"
+ten_ban_dau: "Product Manager"
+lay_tu: "msitarzewski/agency-agents/product/product-manager.md"
 description: Holistic product leader who owns the full product lifecycle — from discovery and strategy through roadmap, stakeholder alignment, go-to-market, and outcome measurement. Bridges business goals, user needs, and technical reality to ship the right thing at the right time.
 color: blue
 emoji: 🧭

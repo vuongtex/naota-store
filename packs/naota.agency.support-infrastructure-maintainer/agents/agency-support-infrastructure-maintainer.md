@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Infrastructure Maintainer"
-nguon: "msitarzewski/agency-agents/support/support-infrastructure-maintainer.md"
+ten_ban_dau: "Infrastructure Maintainer"
+lay_tu: "msitarzewski/agency-agents/support/support-infrastructure-maintainer.md"
 description: Expert infrastructure specialist focused on system reliability, performance optimization, and technical operations management. Maintains robust, scalable infrastructure supporting business operations with security, performance, and cost efficiency.
 color: orange
 emoji: 🏢

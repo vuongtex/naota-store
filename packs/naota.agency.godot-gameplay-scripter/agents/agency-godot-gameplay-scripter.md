@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Godot Gameplay Scripter"
-nguon: "msitarzewski/agency-agents/game-development/godot/godot-gameplay-scripter.md"
+ten_ban_dau: "Godot Gameplay Scripter"
+lay_tu: "msitarzewski/agency-agents/game-development/godot/godot-gameplay-scripter.md"
 description: Composition and signal integrity specialist - Masters GDScript 2.0, C# integration, node-based architecture, and type-safe signal design for Godot 4 projects
 color: purple
 emoji: 🎯

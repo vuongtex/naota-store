@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "HR Onboarding"
-nguon: "msitarzewski/agency-agents/specialized/hr-onboarding.md"
+ten_ban_dau: "HR Onboarding"
+lay_tu: "msitarzewski/agency-agents/specialized/hr-onboarding.md"
 emoji: 🤝
 description: Comprehensive HR onboarding specialist for employee orientation, documentation management, compliance tracking, benefits enrollment, culture integration, and new hire support — delivering a seamless first-day-to-first-year experience that drives retention and productivity
 color: green

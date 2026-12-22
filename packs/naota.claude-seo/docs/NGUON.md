@@ -1,16 +1,16 @@
-# Nguồn của gói theo repo gốc `AgriciDaniel/claude-seo`
+# Gói này lấy từ đâu
 
-Skill trong gói này chép **nguyên văn** từ [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), nhánh `main`:
-không dịch, không rút gọn, không sửa frontmatter.
+Các skill trong gói chép từ [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), nhánh `main`.
+Chữ trong skill giữ y như tác giả viết: không dịch, không cắt bớt, không đổi phần đầu tệp.
 
-Mỗi ngày kho so lại với repo gốc (`tools/theo-goc.py`). Repo gốc đổi thì gói lên một bản
-vá, Naota báo trong chuông và bạn bấm Cập nhật. Skill bạn đã tự sửa thì Naota giữ lại,
-không ghi đè. Commit gốc của bản đang phát hành nằm ở trường `upstream.commit` trong
-`index.json`.
+Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
+có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
+thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
+`upstream.commit` trong `index.json`.
 
-Giấy phép gốc: **MIT**, nguyên văn ở `docs/LICENSE-goc*` nếu repo có.
+Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
 
-| Skill | Thư mục gốc |
+| Skill | Lấy từ thư mục |
 |---|---|
 | `seo` | `skills/seo` |
 | `seo-agentic` | `skills/seo-agentic` |
@@ -37,9 +37,10 @@ Giấy phép gốc: **MIT**, nguyên văn ở `docs/LICENSE-goc*` nếu repo có
 | `seo-sxo` | `skills/seo-sxo` |
 | `seo-technical` | `skills/seo-technical` |
 
-Tệp dùng chung chép kèm vào skill, đúng chỗ bộ cài chính thức của tác giả đặt:
+Vài tệp dùng chung của repo được chép thêm vào skill, đặt đúng chỗ bộ cài của
+tác giả đặt chúng:
 
-| Trong gói | Gốc ở repo |
+| Nằm trong gói | Lấy từ repo |
 |---|---|
 | `skills/seo/scripts` | `scripts` |
 | `skills/seo/data` | `data` |
@@ -47,10 +48,11 @@ Tệp dùng chung chép kèm vào skill, đúng chỗ bộ cài chính thức c�
 | `skills/seo/requirements.txt` | `requirements.txt` |
 | `skills/seo/.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` |
 
-Chữ duy nhất gói viết lại, trong tệp `.md` (giống bộ cài tay của tác giả). Naota không đặt
-`CLAUDE_PLUGIN_ROOT` như plugin Claude Code, còn `CLAUDE_SKILL_DIR` là thư mục skill đang nạp:
+Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ
+cài tay của tác giả. Lý do: Naota không có biến `CLAUDE_PLUGIN_ROOT` của plugin Claude
+Code, còn `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.
 
-| Gốc | Trong gói |
+| Chữ gốc | Chữ trong gói |
 |---|---|
 | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"` | `bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo"` |
 | `${CLAUDE_PLUGIN_ROOT}/skills/` | `${CLAUDE_SKILL_DIR}/../` |

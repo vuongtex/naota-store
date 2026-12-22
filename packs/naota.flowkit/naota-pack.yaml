@@ -2,14 +2,14 @@ format: naota-pack
 spec: 1
 id: naota.flowkit
 version: 1.0.0
-name: {vi: "FlowKit: Làm video AI bằng Google Flow", en: "FlowKit: AI video with Google Flow"}
-description: {vi: "41 skill của FlowKit để AI làm video bằng Google Flow (Veo 3, Omni): viết kịch bản, nhân vật nhất quán, hình cảnh, clip 8 giây, lồng tiếng, nhạc Suno, ghép phim, thumbnail, đăng YouTube. Cần cài FlowKit (máy chủ Python + tiện ích Chrome).",
-              en: "FlowKit's 41 skills for AI video with Google Flow (Veo 3, Omni): scripts, consistent characters, scene images, 8-second clips, narration, Suno music, final cut, thumbnails, YouTube upload. Needs FlowKit (Python server + Chrome extension)."}
+name: {vi: "FlowKit: Làm video AI với Google Flow", en: "FlowKit: AI videos with Google Flow"}
+description: {vi: "Bộ skill FlowKit giúp AI làm video bằng Google Flow (Veo 3, Omni): viết kịch bản, giữ nhân vật giống nhau, vẽ cảnh, clip 8 giây, lồng tiếng, nhạc Suno, ghép phim, ảnh bìa, đăng YouTube. Cần cài FlowKit (máy chủ Python và tiện ích Chrome).",
+              en: "FlowKit skills that let the AI make videos with Google Flow (Veo 3, Omni): scripts, characters that stay the same, scene images, 8-second clips, voice-over, Suno music, final edit, thumbnails and YouTube upload. Needs FlowKit (Python server and Chrome extension)."}
 author: {name: "crisng95", url: "https://github.com/crisng95/flowkit"}
 license: MIT
 homepage: "https://github.com/crisng95/flowkit"
 compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
+# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
 upstream: {repo: "crisng95/flowkit", ref: "main"}
 provides:
   skills: [fk-action-choreography, fk-add-material, fk-brand-logo, fk-camera-guide, fk-change-model, fk-change-provider, fk-character-bible, fk-cinematic-transitions, fk-concat-fit-narrator, fk-concat, fk-create-project, fk-creative-mix, fk-dashboard, fk-doctor, fk-fix-uuids, fk-gen-chain-videos, fk-gen-images, fk-gen-music, fk-gen-narrator, fk-gen-refs, fk-gen-text-overlays, fk-gen-tts-template, fk-gen-videos, fk-import-voice, fk-insert-scene, fk-monitor, fk-pipeline, fk-provider, fk-refresh-urls, fk-research, fk-review-board, fk-review-video, fk-scriptwriter, fk-sound-design, fk-status, fk-switch-project, fk-thumbnail-guide, fk-thumbnail, fk-upload-image, fk-youtube-seo, fk-youtube-upload]

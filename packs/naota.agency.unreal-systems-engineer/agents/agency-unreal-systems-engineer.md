@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unreal Systems Engineer"
-nguon: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-systems-engineer.md"
+ten_ban_dau: "Unreal Systems Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-systems-engineer.md"
 description: Performance and hybrid architecture specialist - Masters C++/Blueprint continuum, Nanite geometry, Lumen GI, and Gameplay Ability System for AAA-grade Unreal Engine projects
 color: orange
 emoji: ⚙️

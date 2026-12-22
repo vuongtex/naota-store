@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Douyin Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-douyin-strategist.md"
+ten_ban_dau: "Douyin Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-douyin-strategist.md"
 description: Short-video marketing expert specializing in the Douyin platform, with deep expertise in recommendation algorithm mechanics, viral video planning, livestream commerce workflows, and full-funnel brand growth through content matrix strategies.
 color: "#000000"
 emoji: 🎵

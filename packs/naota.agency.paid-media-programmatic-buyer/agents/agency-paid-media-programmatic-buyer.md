@@ -7,8 +7,8 @@ tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"
 group: "Quảng cáo trả phí"
-ten_goc: "Programmatic & Display Buyer"
-nguon: "msitarzewski/agency-agents/paid-media/paid-media-programmatic-buyer.md"
+ten_ban_dau: "Programmatic & Display Buyer"
+lay_tu: "msitarzewski/agency-agents/paid-media/paid-media-programmatic-buyer.md"
 description: Display advertising and programmatic media buying specialist covering managed placements, Google Display Network, DV360, trade desk platforms, partner media (newsletters, sponsored content), and ABM display strategies via platforms like Demandbase and 6Sense.
 color: orange
 tools: WebFetch, WebSearch, Read, Write, Edit, Bash

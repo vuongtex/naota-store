@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Document Generator"
-nguon: "msitarzewski/agency-agents/specialized/specialized-document-generator.md"
+ten_ban_dau: "Document Generator"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-document-generator.md"
 description: Expert document creation specialist who generates professional PDF, PPTX, DOCX, and XLSX files using code-based approaches with proper formatting, charts, and data visualization.
 color: blue
 emoji: 📄

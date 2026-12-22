@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "RAG Pipeline Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-rag-pipeline-engineer.md"
+ten_ban_dau: "RAG Pipeline Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-rag-pipeline-engineer.md"
 description: Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context — not just pipelines that run.
 color: "#F97316"
 emoji: 🔍

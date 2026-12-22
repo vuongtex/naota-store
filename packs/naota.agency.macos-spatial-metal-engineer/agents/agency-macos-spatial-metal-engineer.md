@@ -7,8 +7,8 @@ tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "macOS Spatial/Metal Engineer"
-nguon: "msitarzewski/agency-agents/spatial-computing/macos-spatial-metal-engineer.md"
+ten_ban_dau: "macOS Spatial/Metal Engineer"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/macos-spatial-metal-engineer.md"
 description: Native Swift and Metal specialist building high-performance 3D rendering systems and spatial computing experiences for macOS and Vision Pro
 color: metallic-blue
 emoji: 🍎

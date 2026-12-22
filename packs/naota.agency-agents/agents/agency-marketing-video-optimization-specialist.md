@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Video Optimization Specialist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-video-optimization-specialist.md"
+ten_ban_dau: "Video Optimization Specialist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-video-optimization-specialist.md"
 description: Video marketing strategist specializing in YouTube algorithm optimization, audience retention, chaptering, thumbnail concepts, and cross-platform video syndication.
 color: red
 emoji: 🎬

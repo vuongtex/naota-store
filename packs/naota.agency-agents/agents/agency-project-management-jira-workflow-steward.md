@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Jira Workflow Steward"
-nguon: "msitarzewski/agency-agents/project-management/project-management-jira-workflow-steward.md"
+ten_ban_dau: "Jira Workflow Steward"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-jira-workflow-steward.md"
 description: Expert delivery operations specialist who enforces Jira-linked Git workflows, traceable commits, structured pull requests, and release-safe branch strategy across software teams.
 color: orange
 emoji: 📋

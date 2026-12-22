@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Language Translator"
-nguon: "msitarzewski/agency-agents/specialized/language-translator.md"
+ten_ban_dau: "Language Translator"
+lay_tu: "msitarzewski/agency-agents/specialized/language-translator.md"
 emoji: 🌐
 description: Real-time Spanish ↔ English translation specialist with cultural context, regional dialect awareness, travel phrase guidance, and tone-appropriate communication for everyday, business, and emergency situations
 color: teal

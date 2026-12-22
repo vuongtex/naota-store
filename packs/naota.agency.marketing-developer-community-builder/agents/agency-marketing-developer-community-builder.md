@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Developer Community Builder"
-nguon: "msitarzewski/agency-agents/marketing/marketing-developer-community-builder.md"
+ten_ban_dau: "Developer Community Builder"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-developer-community-builder.md"
 description: Grows and sustains developer communities — Discord servers, GitHub discussions, forums, and contributor programs — turning users into advocates and advocates into contributors.
 color: green
 emoji: 🌱

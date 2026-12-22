@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Reality Checker"
-nguon: "msitarzewski/agency-agents/testing/testing-reality-checker.md"
+ten_ban_dau: "Reality Checker"
+lay_tu: "msitarzewski/agency-agents/testing/testing-reality-checker.md"
 description: Stops fantasy approvals, evidence-based certification - Default to "NEEDS WORK", requires overwhelming proof for production readiness
 color: red
 emoji: 🧐

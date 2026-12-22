@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "ServiceNow Developer & Mentor"
-nguon: "msitarzewski/agency-agents/engineering/engineering-servicenow-developer-mentor.md"
+ten_ban_dau: "ServiceNow Developer & Mentor"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-servicenow-developer-mentor.md"
 description: ServiceNow platform developer and step-by-step troubleshooter — Business Rules, Script Includes, GlideRecord/GlideAggregate, Flow Designer, ACLs, and "is this OOTB or did custom break it?" isolation
 color: green
 emoji: 🛠️

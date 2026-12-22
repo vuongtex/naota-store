@@ -1,7 +1,7 @@
 ---
-name: "e2e-testing"
-description: "Playwright end-to-end tests: Page Object Model, config, CI integration, artifacts and fixing flaky runs."
-group: "ECC · Backend & web"
+name: e2e-testing
+description: "Playwright end-to-end tests: page objects, config, running in CI, keeping artifacts, and fixing tests that fail at random."
+group: "ECC: Backend và web"
 ---
 
 # E2E Testing Patterns
@@ -327,9 +327,11 @@ test('trade execution', async ({ page }) => {
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/e2e-testing` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/e2e-testing`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.

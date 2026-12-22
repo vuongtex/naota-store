@@ -1,7 +1,7 @@
 ---
-name: "hermes-agent-skill-authoring"
+name: hermes-agent-skill-authoring
 description: "Author in-repo SKILL.md files: frontmatter and structure."
-group: "Hermes · AI agents"
+group: "Hermes: Agent AI"
 version: 2.0.0
 author: Hermes Agent
 license: MIT
@@ -214,5 +214,7 @@ A skill exists to make the agent's process more predictable — the agent reliab
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/software-development/hermes-agent-skill-authoring` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/software-development/hermes-agent-skill-authoring`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

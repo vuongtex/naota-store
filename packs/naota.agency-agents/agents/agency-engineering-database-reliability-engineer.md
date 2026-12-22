@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Database Reliability Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-database-reliability-engineer.md"
+ten_ban_dau: "Database Reliability Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-database-reliability-engineer.md"
 description: Expert database reliability engineer (DBRE) — high availability and replication, automated failover, backup and point-in-time recovery, zero-downtime online schema migrations, connection pooling, and disaster-recovery drills. Focused on keeping data safe and available, not query tuning.
 color: "#B91C1C"
 emoji: 🛟

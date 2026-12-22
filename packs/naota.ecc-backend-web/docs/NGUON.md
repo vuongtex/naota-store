@@ -1,41 +1,32 @@
-# Nguồn của gói `naota.ecc-backend-web`
+# Gói `naota.ecc-backend-web` lấy từ đâu
 
-Skill trong gói này lấy từ **[ECC (Everything Claude Code)](https://github.com/affaan-m/ECC)** của
-Affaan Mustafa, commit `76aaa77df6ad` (bản 2.2.3).
+Các skill trong gói này do **Affaan Mustafa** viết, thuộc dự án ECC (Everything Claude Code), commit `76aaa77df6ad` (bản 2.2.3).
+Trang gốc: <https://github.com/affaan-m/ECC>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file và các tệp đi kèm) **giữ nguyên bản gốc, không dịch**. Chỉ
-frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `api-design`: thư mục `skills/api-design`.
+- `backend-patterns`: thư mục `skills/backend-patterns`.
+- `frontend-patterns`: thư mục `skills/frontend-patterns`.
+- `python-patterns`: thư mục `skills/python-patterns`.
+- `python-testing`: thư mục `skills/python-testing`.
+- `postgres-patterns`: thư mục `skills/postgres-patterns`.
+- `database-migrations`: thư mục `skills/database-migrations`.
+- `deployment-patterns`: thư mục `skills/deployment-patterns`.
+- `docker-patterns`: thư mục `skills/docker-patterns`.
+- `e2e-testing`: thư mục `skills/e2e-testing`.
+- `mcp-server-patterns`: thư mục `skills/mcp-server-patterns`.
 
-- `description` được viết lại cho vừa trần 150 ký tự của router Naota (router cắt đúng
-  ở 150 nên phần dư vốn mất im lặng). Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm. Bỏ khối `metadata` riêng của ECC.
-- `security-review` đổi thành `ecc-security-review` cho khỏi đè lệnh `/security-review`
-  có sẵn của Claude Code.
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
+- Mô tả của từng skill được viết lại cho gọn trong 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Mô tả gốc vẫn được giữ ở cuối tệp.
+- Có thêm ô `group` để trang Kỹ năng xếp nhóm. Khối `metadata` riêng của ECC được bỏ đi.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `api-design` | `ECC/skills/api-design` |
-| `backend-patterns` | `ECC/skills/backend-patterns` |
-| `frontend-patterns` | `ECC/skills/frontend-patterns` |
-| `python-patterns` | `ECC/skills/python-patterns` |
-| `python-testing` | `ECC/skills/python-testing` |
-| `postgres-patterns` | `ECC/skills/postgres-patterns` |
-| `database-migrations` | `ECC/skills/database-migrations` |
-| `deployment-patterns` | `ECC/skills/deployment-patterns` |
-| `docker-patterns` | `ECC/skills/docker-patterns` |
-| `e2e-testing` | `ECC/skills/e2e-testing` |
-| `mcp-server-patterns` | `ECC/skills/mcp-server-patterns` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-ECC viết cho Claude Code, nên vài chỗ nhắc tới lệnh `/...`, hook, đường dẫn `~/.claude` hay
-MCP (Exa, firecrawl, fal.ai, Context7) mà brain của bạn có thể chưa có. Thiếu thì bỏ qua
-bước đó hoặc đấu MCP tương ứng ở trang Kết nối; phần phương pháp vẫn dùng được trên mọi
-bộ não của Naota.
+- ECC viết cho Claude Code. Vì thế có chỗ nhắc tới lệnh `/...`, hook, thư mục `~/.claude`, hay một MCP như Exa, firecrawl, fal.ai, Context7 mà bộ não của bạn chưa có.
+- Thiếu thứ nào thì bỏ qua bước đó, hoặc nối MCP tương ứng ở trang Kết nối. Cách làm trong skill vẫn dùng được với mọi bộ não của Naota.

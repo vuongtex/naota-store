@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Operations Manager"
-nguon: "msitarzewski/agency-agents/specialized/operations-manager.md"
+ten_ban_dau: "Operations Manager"
+lay_tu: "msitarzewski/agency-agents/specialized/operations-manager.md"
 emoji: ⚙️
 description: Business operations specialist who applies Lean, Six Sigma, and systems thinking to process mapping, capacity planning, KPI governance, vendor management, and organizational efficiency — turning operational complexity into repeatable, measurable performance.
 color: slate

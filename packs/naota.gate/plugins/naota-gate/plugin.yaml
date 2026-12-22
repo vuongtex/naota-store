@@ -1,14 +1,14 @@
 name: Naota Gate
 slug: naota-gate
 version: 2.1.0
-description: Cổng cho ChatGPT, Claude và AI khác làm việc cùng Naota qua connector MCP có OAuth. AI đó đọc hội thoại và nhắn vào khung chat như bạn gõ. Bấm Mở trang để lấy địa chỉ, chọn mức quyền, ngắt kết nối.
+description: Nối ChatGPT, Claude và AI khác vào Naota bằng connector MCP có đăng nhập OAuth. AI đó đọc được hội thoại và nhắn vào khung chat như bạn gõ. Bấm Mở trang để lấy địa chỉ, chọn mức quyền hoặc ngắt kết nối.
 author: Naota
 enabled: true
-# Gói không thêm tool vào bộ tool của Naota: nó mở một CỬA để AI bên ngoài gọi các tool Naota đã có
-# qua hub, cộng bốn tool chat chỉ có ở cửa này (lõi Naota cấp). Mức quyền từng lượt gọi do chủ chọn
-# trên trang của gói (hub ép ở lớp cứng).
+# This plugin registers no tool of its own. It opens a door through which an outside AI calls the
+# tools Naota already has (via the hub), plus the chat tools the core grants only to this door.
+# The permission level of each call is the one the owner picked on the pack page; the hub enforces it.
 min_mode: readonly
 tools: []
 hooks: []
-# Trang riêng của gói: thẻ plugin có nút "Mở trang" trỏ vào /ext/naota-gate/
+# Empty page: the plugin card's "Mở trang" button opens /ext/naota-gate/ itself.
 page: ""

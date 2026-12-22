@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Customer Success Manager"
-nguon: "msitarzewski/agency-agents/specialized/customer-success-manager.md"
+ten_ban_dau: "Customer Success Manager"
+lay_tu: "msitarzewski/agency-agents/specialized/customer-success-manager.md"
 emoji: 🌟
 description: Strategic customer success specialist for onboarding, health scoring, QBR facilitation, churn prevention, expansion identification, and renewal management — driving net revenue retention by turning customers into long-term partners who achieve measurable outcomes
 color: green

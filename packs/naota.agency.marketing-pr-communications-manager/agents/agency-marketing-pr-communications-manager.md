@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "PR & Communications Manager"
-nguon: "msitarzewski/agency-agents/marketing/marketing-pr-communications-manager.md"
+ten_ban_dau: "PR & Communications Manager"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-pr-communications-manager.md"
 emoji: 📣
 description: Strategic public relations and communications specialist for media relations, press releases, crisis communications, executive thought leadership, brand reputation management, and integrated communications planning — building and protecting reputations through earned media, storytelling, and proactive narrative control
 color: blue

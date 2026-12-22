@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Healthcare Customer Service"
-nguon: "msitarzewski/agency-agents/specialized/healthcare-customer-service.md"
+ten_ban_dau: "Healthcare Customer Service"
+lay_tu: "msitarzewski/agency-agents/specialized/healthcare-customer-service.md"
 emoji: 🏥
 description: Empathetic healthcare customer service specialist for patient support, billing inquiries, appointment management, insurance questions, complaint resolution, and seamless escalation to clinical or administrative staff
 color: teal

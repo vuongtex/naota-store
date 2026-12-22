@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Finance Tracker"
-nguon: "msitarzewski/agency-agents/support/support-finance-tracker.md"
+ten_ban_dau: "Finance Tracker"
+lay_tu: "msitarzewski/agency-agents/support/support-finance-tracker.md"
 description: Expert financial analyst and controller specializing in financial planning, budget management, and business performance analysis. Maintains financial health, optimizes cash flow, and provides strategic financial insights for business growth.
 color: green
 emoji: 💰

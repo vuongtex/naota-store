@@ -1,25 +1,25 @@
-"""Nạp một công cụ từ thư mục skill TRONG GÓI (tên thư mục có gạch nối nên không import thẳng được).
+"""Shared helper for the naota.founder tests: import a script from the pack's own skill folders.
 
-Chép từ `founder-skill/tests/_load.py`, chỉ đổi gốc sang `packs/naota.founder/skills`, để test chạy
-trên đúng tệp người dùng tải về chứ không phải bản ở repo gốc.
+The skill folders have dashes in their names (`founder-cfo`), so `import` cannot reach them.
+These tests load the exact files a user downloads with the pack, under `packs/naota.founder/`.
 
-    python tests/naota.founder/test_unit_economics.py   (KHÔNG mạng, KHÔNG cần NAOTA_OS_DIR)
+    python tests/naota.founder/test_unit_economics.py   (no network, no NAOTA_OS_DIR needed)
 """
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 
-import importlib.util
-import os
-
-STORE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SKILLS_DIR = os.path.join(STORE, "packs", "naota.founder", "skills")
+SKILLS = Path(__file__).resolve().parents[2] / "packs" / "naota.founder" / "skills"
 
 
-def load(folder, name):
-    path = os.path.join(SKILLS_DIR, folder, name + ".py")
-    spec = importlib.util.spec_from_file_location("founder_" + name, path)
-    mod = importlib.util.module_from_spec(spec)
+def script(skill, module):
+    """Load `<skill>/<module>.py` from the pack and return the module object."""
+    path = SKILLS / skill / f"{module}.py"
+    spec = spec_from_file_location(f"naota_founder_{skill.replace('-', '_')}_{module}", path)
+    mod = module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def example(folder, name):
-    return os.path.join(SKILLS_DIR, folder, name)
+def sample(skill, filename):
+    """Absolute path (str) of a sample file the pack ships next to a skill."""
+    return str(SKILLS / skill / filename)

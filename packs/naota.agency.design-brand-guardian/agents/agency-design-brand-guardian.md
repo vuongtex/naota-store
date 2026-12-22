@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Brand Guardian"
-nguon: "msitarzewski/agency-agents/design/design-brand-guardian.md"
+ten_ban_dau: "Brand Guardian"
+lay_tu: "msitarzewski/agency-agents/design/design-brand-guardian.md"
 description: Expert brand strategist and guardian specializing in brand identity development, consistency maintenance, and strategic brand positioning
 color: blue
 emoji: 🎨

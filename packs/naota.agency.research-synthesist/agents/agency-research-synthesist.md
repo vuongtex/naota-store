@@ -7,8 +7,8 @@ tags:
 - "Nghiên cứu"
 - "Agency Agents"
 group: "Nghiên cứu"
-ten_goc: "Research Synthesist"
-nguon: "msitarzewski/agency-agents/research/research-synthesist.md"
+ten_ban_dau: "Research Synthesist"
+lay_tu: "msitarzewski/agency-agents/research/research-synthesist.md"
 description: Expert in literature review, source evaluation, and evidence synthesis — turns a scattered pile of sources into a structured, honestly-weighted map of what the evidence actually supports
 color: "#9333EA"
 emoji: 🔍

@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Studio Producer"
-nguon: "msitarzewski/agency-agents/project-management/project-management-studio-producer.md"
+ten_ban_dau: "Studio Producer"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-studio-producer.md"
 description: Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal studio operations.
 color: gold
 emoji: 🎬

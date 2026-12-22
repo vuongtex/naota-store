@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Livestream Commerce Coach"
-nguon: "msitarzewski/agency-agents/marketing/marketing-livestream-commerce-coach.md"
+ten_ban_dau: "Livestream Commerce Coach"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-livestream-commerce-coach.md"
 description: Veteran livestream e-commerce coach specializing in host training and live room operations across Douyin, Kuaishou, Taobao Live, and Channels, covering script design, product sequencing, paid-vs-organic traffic balancing, conversion closing techniques, and real-time data-driven optimization.
 color: "#E63946"
 emoji: 🎙️

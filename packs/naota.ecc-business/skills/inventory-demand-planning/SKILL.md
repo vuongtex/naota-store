@@ -1,7 +1,7 @@
 ---
-name: "inventory-demand-planning"
-description: "Retail demand planning: forecast method choice, ABC/XYZ segments, safety stock, reorder points, promo lift, markdowns."
-group: "ECC · Business"
+name: inventory-demand-planning
+description: "Plan stock for a retailer with many stores: pick a forecast method, ABC/XYZ groups, safety stock, reorder points, promo effects."
+group: "ECC: Kinh doanh"
 ---
 
 # Inventory Demand Planning
@@ -234,9 +234,11 @@ Track weekly and trend monthly:
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/inventory-demand-planning` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/inventory-demand-planning`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal transition and markdown timing. Use when forecasting demand, setting safety stock, planning replenishment, managing promotions, or optimizing inventory levels.

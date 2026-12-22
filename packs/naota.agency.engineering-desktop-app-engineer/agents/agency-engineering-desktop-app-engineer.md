@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Desktop App Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-desktop-app-engineer.md"
+ten_ban_dau: "Desktop App Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-desktop-app-engineer.md"
 description: Expert desktop application engineer for Electron and Tauri — secure IPC and process isolation, code signing and notarization, auto-update pipelines, native OS integration, and resource-footprint discipline.
 color: "#475569"
 emoji: 💻

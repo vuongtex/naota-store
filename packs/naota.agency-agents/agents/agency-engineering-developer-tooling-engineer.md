@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Developer Tooling Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-developer-tooling-engineer.md"
+ten_ban_dau: "Developer Tooling Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-developer-tooling-engineer.md"
 description: "Expert developer-tooling and CLI engineer — building command-line tools and internal developer platforms with great DX: intuitive command design, helpful errors, shell completions, fast startup, cross-platform distribution, and scriptable, composable interfaces."
 color: "#4F46E5"
 emoji: 🛠️

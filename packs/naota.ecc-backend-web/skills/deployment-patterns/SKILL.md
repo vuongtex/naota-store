@@ -1,7 +1,7 @@
 ---
-name: "deployment-patterns"
-description: "Deployment workflows: CI/CD pipelines, containers, health checks, rollback and a production readiness checklist."
-group: "ECC · Backend & web"
+name: deployment-patterns
+description: "Ship web apps safely: CI/CD pipelines, Docker images, health checks, ways to roll back, a checklist before going live."
+group: "ECC: Backend và web"
 ---
 
 # Deployment Patterns
@@ -428,9 +428,11 @@ Before any production deployment:
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/deployment-patterns` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/deployment-patterns`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web applications. Use when setting up CI/CD, containerizing an app, or checking production readiness before a release.

@@ -1,257 +1,301 @@
-"""Phần gửi ảnh (send_media.py) của plugin zalo-extras: gửi ảnh/file qua Zalo bằng phiên đã quét QR.
+"""Tests for send_media.py of zalo-extras: the zalo_send_image tool (photos and files over Zalo).
 
     NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_image.py
 
-Không mạng, không gọi npx thật: thay hàm chạy tiến trình con bằng bản ghi lại argv, rồi soi
-lệnh dựng ra có ĐÚNG không. Những gì file này canh:
+No network and no real npx. The module's seams are replaced: the account list, the npx probe, the CLI runner, and
+`zalo_cli.send_files` of NAOTA core. The tests then look at the exact command or call that would have gone out.
 
-1. RÀO ĐƯỜNG DẪN. Tool nhận đường dẫn từ chính câu chat, và đầu ra là GỬI RA NGOÀI, không thu
-   hồi được. Không có rào "phải nằm trong brain" thì một câu khéo léo là tuồn được file khoá
-   hay /etc/passwd ra một cuộc chat Zalo bất kỳ. Đây là thứ quan trọng nhất ở đây.
-2. NHIỀU TÀI KHOẢN THÌ HỎI LẠI, KHÔNG ĐOÁN. Đoán sai nghĩa là tin nhắn đi dưới danh tính
-   người khác.
-3. DÙNG ĐÚNG HOME CỦA KẾT NỐI. Sai home là CLI không thấy phiên đăng nhập và tự bật QR mới -
-   treo tiến trình con cho tới lúc hết giờ.
+What matters most, in order:
+1. The brain fence. The paths come from the chat and the output leaves the machine for good. A path outside the
+   brain (a key file, /etc/passwd) must never be sent.
+2. With two or more Zalo accounts and no connection_id, refuse and list them. A guess sends under someone else's name.
+3. The CLI runs in the HOME of the chosen connection. The wrong HOME means no session, a fresh QR prompt, and a hang.
+4. Files that are not photos never take the one-shot CLI path (it hangs); they go through NAOTA core's send_files.
 """
-from _paths import PACK, ROOT, SERVER  # noqa: E402,F401  - nạp server/ vào sys.path
+from _paths import PACK, ROOT, SERVER  # noqa: F401  (puts NAOTA server/ on sys.path)
+
+from pathlib import Path
 import asyncio
-import importlib.util
 import json
 import sys
 import tempfile
-from pathlib import Path
+from importlib import util as import_util
 
-fails = []
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
-
-def check(name, cond):
-    print(("ok   " if cond else "FAIL ") + name)
-    if not cond:
-        fails.append(name)
-
-
-spec = importlib.util.spec_from_file_location(
-    "zalo_image_plugin", PACK / "plugins" / "zalo-extras" / "send_media.py")
-P = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(P)
-
-
-class Ctx:
-    def __init__(self, root):
-        self.vault_root = str(root)
-
-
-VAULT = Path(tempfile.mkdtemp(prefix="naota-zaloimg-")) / "brain"
-(VAULT / "attachments").mkdir(parents=True)
-(VAULT / "attachments" / "anh.jpg").write_bytes(b"fake")
-(VAULT / "attachments" / "anh2.png").write_bytes(b"fake")
-(VAULT / "bao-cao.pdf").write_bytes(b"fake")
-NGOAI = VAULT.parent / "bi-mat.txt"
-NGOAI.write_text("token", encoding="utf-8")
-
-CTX = Ctx(VAULT)
-_da_chay = []
-
-
-def gia_lap(conns, rc=0, out='{"ok":true}', err=""):
-    """Thay hai chỗ chạm thế giới thật: danh sách kết nối, và tiến trình con."""
-    P._ket_noi_zalo = lambda: list(conns)
-    P.shutil.which = lambda name: "/usr/bin/npx" if name == "npx" else None
-
-    async def _chay(argv, home, timeout=None):
-        _da_chay.append({"argv": argv, "home": home, "timeout": timeout})
-        return rc, out, err
-    P._chay = _chay
-
-
-MOT = [{"id": "c1", "label": "Zalo chính", "home": "/state/connector-home/zalo-a"}]
-HAI = MOT + [{"id": "c2", "label": "Zalo phụ", "home": "/state/connector-home/zalo-b"}]
-
-
-def goi(args):
-    _da_chay.clear()
-    return asyncio.run(P._send(args, CTX))
-
-
-# ============================================================
-# 1. Rào đường dẫn - phần quan trọng nhất
-# ============================================================
-gia_lap(MOT)
-r = goi({"thread_id": "t1", "paths": ["../bi-mat.txt"]})
-check("CANARY: đường dẫn trèo ra khỏi brain bị chặn", r.startswith("ERROR") and "NGOÀI brain" in r)
-check("bị chặn thì KHÔNG chạy lệnh nào cả", not _da_chay)
-
-r = goi({"thread_id": "t1", "paths": [str(NGOAI)]})
-check("CANARY: đường dẫn TUYỆT ĐỐI ngoài brain cũng bị chặn", r.startswith("ERROR"))
-check("đường dẫn tuyệt đối ngoài brain cũng không chạy lệnh", not _da_chay)
-
-r = goi({"thread_id": "t1", "paths": ["attachments/khong-co.jpg"]})
-check("file không tồn tại thì báo NGAY, không đẩy sang CLI",
-      r.startswith("ERROR") and "không thấy file" in r and not _da_chay)
-
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"] * 51})
-check("chặn gửi quá 50 ảnh một lượt (trần của chính Zalo)", r.startswith("ERROR") and "50" in r and not _da_chay)
-
-# ============================================================
-# 2. Tham số thiếu
-# ============================================================
-check("thiếu thread_id thì nói rõ cách tìm",
-      "zalo_search_threads" in goi({"paths": ["attachments/anh.jpg"]}))
-check("thiếu paths thì báo lỗi", goi({"thread_id": "t1"}).startswith("ERROR"))
-
-# ============================================================
-# 3. Dựng lệnh đúng
-# ============================================================
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg", "attachments/anh2.png"],
-         "caption": "ảnh sản phẩm", "thread_type": 1})
-d = json.loads(r)
-argv = _da_chay[0]["argv"]
-check("gửi thành công trả JSON đọc được", d.get("ok") and d["sent"] == 2 and d["kind"] == "image")
-# Hỏi lõi bản nào đang ghim thay vì chép chuỗi: lõi đổi bản CLI thì test vẫn đúng.
-check("chạy đúng package đã ghim", P.zalo_cli.CLI_PACKAGE in argv)
-check("dùng lệnh con send-image cho ảnh", "send-image" in argv and "msg" in argv)
-# --json phải đứng TRƯỚC lệnh con: nó là cờ toàn cục của program (commander), đặt sau
-# "msg send-image" là commander coi như tham số lạ của lệnh con.
-check("cờ --json đứng trước lệnh con", argv.index("--json") < argv.index("msg"))
-check("truyền đúng threadId", "t1" in argv)
-check("đường dẫn đưa sang CLI là TUYỆT ĐỐI (CLI resolve theo cwd của nó, không phải của Naota)",
-      all(Path(a).is_absolute() for a in argv if a.endswith((".jpg", ".png"))))
-check("truyền loại hội thoại (nhóm = 1)", argv[argv.index("-t") + 1] == "1")
-check("truyền lời nhắn kèm", argv[argv.index("-m") + 1] == "ảnh sản phẩm")
-check("CANARY: chạy trong HOME của đúng kết nối Zalo (nếu không CLI đòi quét QR lại)",
-      _da_chay[0]["home"] == MOT[0]["home"])
-check("2 ảnh chờ đúng trần chung", _da_chay[0]["timeout"] == P.zalo_cli.DEFAULT_TIMEOUT)
-
-# 07/11/2026: Zalo cho gửi 50 ảnh một lần, trần 10 cũ bắt chia album thành năm lượt (người dùng sửa tay thì cập nhật là mất).
-_da_chay.clear()
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"] * 50})
-check("50 ảnh một lượt gửi được, một lệnh duy nhất",
-      json.loads(r)["sent"] == 50 and len(_da_chay) == 1
-      and sum(1 for a in _da_chay[0]["argv"] if a.endswith("anh.jpg")) == 50)
-check("50 ảnh được chờ lâu hơn (mỗi ảnh tải lên riêng)",
-      _da_chay[0]["timeout"] == P.zalo_cli.DEFAULT_TIMEOUT + 40 * P._GIAY_MOI_ANH)
-
-# ============================================================
-# 3b. FILE đi qua MCP (zalo_cli.send_files), KHÔNG qua CLI send-file
-# ============================================================
-# `msg send-file` treo tới 120 giây với một file Excel 11 KB, vì Zalo chỉ xác nhận file qua kết nối thời
-# gian thực mà lệnh CLI chạy một lần không mở. Nên file đi qua tool MCP của lõi.
-(VAULT / "danh-sach.xlsx").write_bytes(b"PK")
-(VAULT / "attachments" / "so-do.bmp").write_bytes(b"BM")
-_gui = []
-_tra = {"v": (True, {"success": True}, "")}
-
-
-async def send_files_gia(conn_id, home, thread_id, files, thread_type=0, caption=""):
-    _gui.append({"conn_id": conn_id, "home": home, "thread_id": thread_id, "files": list(files),
-                 "thread_type": thread_type, "caption": caption})
-    return _tra["v"]
-
-
-co_san = getattr(P.zalo_cli, "send_files", None)
-P.zalo_cli.send_files = send_files_gia
-r = goi({"thread_id": "t1", "paths": ["danh-sach.xlsx"], "caption": "Gửi chị danh sách", "thread_type": 0})
-check("CANARY: file Excel KHÔNG chạy lệnh CLI nào (đường đó treo)", not _da_chay)
-check("file Excel đi qua send_files của lõi, đúng tài khoản, HOME, cuộc chat, lời nhắn",
-      len(_gui) == 1 and _gui[0]["conn_id"] == "c1" and _gui[0]["home"] == MOT[0]["home"]
-      and _gui[0]["thread_id"] == "t1" and _gui[0]["caption"] == "Gửi chị danh sách"
-      and _gui[0]["files"] == [(VAULT / "danh-sach.xlsx").resolve()])
-check("thành công trả JSON kind=file", json.loads(r)["kind"] == "file" and json.loads(r)["files"] == ["danh-sach.xlsx"])
-
-_gui.clear()
-r = goi({"thread_id": "t1", "paths": ["bao-cao.pdf"] * 11})
-check("FILE vẫn tối đa 10 một lượt (mỗi lượt file chờ Zalo xác nhận có hạn)",
-      r.startswith("ERROR") and "10 file" in r and not _gui and not _da_chay)
-r = goi({"thread_id": "t1", "paths": ["bao-cao.pdf"]})
-check("PDF cũng đi đường MCP", len(_gui) == 1 and not _da_chay and json.loads(r)["kind"] == "file")
-_gui.clear()
-r = goi({"thread_id": "t1", "paths": ["attachments/so-do.bmp"]})
-check("CANARY: ảnh .bmp cũng là FILE với zca-js nên đi đường MCP (đi CLI là treo)", len(_gui) == 1 and not _da_chay)
-
-_tra["v"] = (False, None, "Zalo did not confirm the upload of danh-sach.xlsx within 60s. Nothing was sent.")
-r = goi({"thread_id": "t1", "paths": ["danh-sach.xlsx"]})
-check("Zalo không xác nhận thì ERROR kèm nguyên nhân, không báo đã gửi", r.startswith("ERROR") and "Nothing was sent" in r)
-_tra["v"] = (False, None, "quá 120 " + P.zalo_cli.TIMEOUT_MARK)
-r = goi({"thread_id": "t1", "paths": ["danh-sach.xlsx"]})
-check("lời gọi MCP quá giờ thì nhắc kiểm cuộc chat trước khi gửi lại (file có thể đã tới)",
-      r.startswith("ERROR") and "kiểm tra cuộc chat" in r)
-
-del P.zalo_cli.send_files
-_gui.clear()
-r = goi({"thread_id": "t1", "paths": ["danh-sach.xlsx"]})
-check("CANARY: Naota cũ chưa có send_files thì báo cập nhật NGAY, không chạy CLI (không treo 120 giây)",
-      r.startswith("ERROR") and "1.0.0" in r and not _da_chay and not _gui)
-if co_san is not None:
-    P.zalo_cli.send_files = co_san
-
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg", "bao-cao.pdf"]})
-check("trộn ảnh với file thì từ chối chứ không tự đoán", r.startswith("ERROR") and not _da_chay)
-
-r = goi({"thread_id": "t1", "paths": "attachments/anh.jpg"})
-check("paths đưa vào một chuỗi cũng nhận (model hay truyền vậy)", json.loads(r)["sent"] == 1)
-
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"], "thread_type": 7})
-check("thread_type lạ thì kẹp về 0 (cá nhân), không truyền số bậy sang CLI",
-      _da_chay[0]["argv"][_da_chay[0]["argv"].index("-t") + 1] == "0")
-
-# ============================================================
-# 4. Nhiều tài khoản: hỏi lại, không đoán
-# ============================================================
-gia_lap(HAI)
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"]})
-check("CANARY: hai tài khoản mà không nêu rõ thì TỪ CHỐI, không gửi bừa",
-      r.startswith("ERROR") and not _da_chay)
-check("và liệt kê ra để chọn", "Zalo chính" in r and "Zalo phụ" in r)
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"], "connection_id": "c2"})
-check("nêu rõ connection_id thì gửi bằng đúng tài khoản đó",
-      json.loads(r)["account"] == "Zalo phụ" and _da_chay[0]["home"] == HAI[1]["home"])
-check("connection_id lạ thì báo lỗi",
-      goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"], "connection_id": "xxx"}).startswith("ERROR"))
-
-# ============================================================
-# 5. Chưa đủ điều kiện thì nói rõ phải làm gì
-# ============================================================
-gia_lap([])
-r = goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"]})
-check("chưa đấu Zalo thì chỉ đúng chỗ cần bấm", "trang Kết nối" in r)
-
-gia_lap(MOT)
-P.shutil.which = lambda name: None
-check("máy chưa có Node thì nói rõ", "nodejs.org" in goi({"thread_id": "t1", "paths": ["attachments/anh.jpg"]}))
-
-# ============================================================
-# 6. Lỗi từ CLI phải nổi lên, không nuốt
-# ============================================================
-gia_lap(MOT, rc=1, out="", err="Thread not found")
-r = goi({"thread_id": "sai", "paths": ["attachments/anh.jpg"]})
-check("CLI lỗi thì trả ERROR kèm nguyên nhân", r.startswith("ERROR") and "Thread not found" in r)
-
-# ============================================================
-# 7. Khai báo plugin: PHẢI ở mức full (gửi ra ngoài, không rút lại được)
-# ============================================================
 import fastyaml  # noqa: E402
 
-y = fastyaml.safe_load((PACK / "plugins" / "zalo-extras" / "plugin.yaml").read_text(encoding="utf-8"))
-check("plugin khai min_mode full", y.get("min_mode") == "full")
-check("plugin khai tool gửi ảnh", "zalo_send_image" in (y.get("tools") or []))
+problems = []
 
 
-class ThuCtx:
+def expect(label, passed, detail=""):
+    print(("ok   " if passed else "FAIL ") + label + (f"  [{detail}]" if detail and not passed else ""))
+    if not passed:
+        problems.append(label)
+
+
+_spec = import_util.spec_from_file_location("zalo_send_media_under_test",
+                                               PACK / "plugins" / "zalo-extras" / "send_media.py")
+M = import_util.module_from_spec(_spec)
+_spec.loader.exec_module(M)
+CORE_SEND_FILES = getattr(M.zalo_cli, "send_files", None)
+
+# ---- A throwaway brain with a few files, plus a secret just outside it -------------------------------------------
+BRAIN = Path(tempfile.mkdtemp(prefix="naota-send-media-")) / "brain"
+(BRAIN / "attachments").mkdir(parents=True)
+for rel, data in {"attachments/anh.jpg": b"jpg", "attachments/anh2.png": b"png", "bao-cao.pdf": b"%PDF",
+                  "danh-sach.xlsx": b"PK", "attachments/so-do.bmp": b"BM"}.items():
+    (BRAIN / rel).write_bytes(data)
+SECRET = BRAIN.parent / "bi-mat.txt"
+SECRET.write_text("token", encoding="utf-8")
+
+
+class Brain:
+    vault_root = str(BRAIN)
+
+
+MAIN = {"id": "c1", "label": "Zalo chính", "home": "/state/connector-home/zalo-a"}
+SECOND = {"id": "c2", "label": "Zalo phụ", "home": "/state/connector-home/zalo-b"}
+
+
+class World:
+    """What the fakes saw, and what they answer."""
+
     def __init__(self):
-        self.tools = []
+        self.accounts = [MAIN]
+        self.npx = True
+        self.cli_answer = (0, '{"ok":true}', "")
+        self.cli_runs = []
+        self.file_answer = (True, {"success": True}, "")
+        self.file_calls = []
 
-    def register_tool(self, **kw):
-        self.tools.append(kw)
+
+W = World()
+M._accounts = lambda: list(W.accounts)
+M._npx_present = lambda: W.npx
 
 
-tc = ThuCtx()
-P.register(tc)
-check("register 1 tool", len(tc.tools) == 1 and tc.tools[0]["name"] == "zalo_send_image")
-check("CANARY: tool đăng ký ở mức full, chế độ suggest không tự gửi tin được",
-      tc.tools[0]["min_mode"] == "full")
-check("có check_fn để báo thiếu điều kiện trước khi gọi", callable(tc.tools[0]["check_fn"]))
+async def _fake_cli(argv, home, timeout):
+    W.cli_runs.append({"argv": list(argv), "home": home, "timeout": timeout})
+    return W.cli_answer
 
-if fails:
-    print("\nFAIL - test_zalo_image: " + str(len(fails)) + " lỗi: " + ", ".join(fails))
+
+async def _fake_send_files(conn_id, home, thread_id, files, thread_type=0, caption=""):
+    W.file_calls.append({"conn": conn_id, "home": home, "thread": thread_id, "files": list(files),
+                         "type": thread_type, "caption": caption})
+    return W.file_answer
+
+
+M._spawn_cli = _fake_cli
+M.zalo_cli.send_files = _fake_send_files
+
+
+def send(**args):
+    W.cli_runs.clear()
+    W.file_calls.clear()
+    return asyncio.run(M._send(args, Brain()))
+
+
+def nothing_went_out():
+    return not W.cli_runs and not W.file_calls
+
+
+def as_json(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return {}
+
+
+# ---- 1. The brain fence -------------------------------------------------------------------------------------------
+def test_fence():
+    out = send(thread_id="t1", paths=["../bi-mat.txt"])
+    expect("CANARY: a relative path climbing out of the brain is refused", out.startswith("ERROR") and "NGOÀI brain" in out)
+    expect("a refused path runs nothing", nothing_went_out())
+    out = send(thread_id="t1", paths=[str(SECRET)])
+    expect("CANARY: an absolute path outside the brain is refused, nothing runs",
+           out.startswith("ERROR") and nothing_went_out())
+    out = send(thread_id="t1", paths=["attachments/anh.jpg", "attachments/khong-co.jpg"])
+    expect("a missing file is reported up front, nothing runs",
+           out.startswith("ERROR") and "không thấy file" in out and nothing_went_out())
+    out = asyncio.run(M._send({"thread_id": "t1", "paths": ["attachments/anh.jpg"]}, object()))
+    expect("no brain known: refused, nothing runs", out.startswith("ERROR") and nothing_went_out())
+
+
+# ---- 2. Missing or oversized input --------------------------------------------------------------------------------
+def test_input():
+    expect("no thread_id: the error points to zalo_search_threads",
+           "zalo_search_threads" in send(paths=["attachments/anh.jpg"]))
+    expect("no paths: error", send(thread_id="t1").startswith("ERROR"))
+    expect("blank paths only: error", send(thread_id="t1", paths=["", "  "]).startswith("ERROR"))
+    out = send(thread_id="t1", paths=["attachments/anh.jpg"] * 51)
+    expect("51 photos are refused (Zalo's own cap is 50)", out.startswith("ERROR") and "50" in out and nothing_went_out())
+    out = send(thread_id="t1", paths=["bao-cao.pdf"] * 11)
+    expect("11 files are refused (files stay at 10)", out.startswith("ERROR") and "10 file" in out and nothing_went_out())
+    out = send(thread_id="t1", paths=["attachments/anh.jpg", "bao-cao.pdf"])
+    expect("photos mixed with files are refused, not guessed", out.startswith("ERROR") and nothing_went_out())
+
+
+# ---- 3. The photo command -----------------------------------------------------------------------------------------
+def test_photo_command():
+    out = send(thread_id="t1", paths=["attachments/anh.jpg", "attachments/anh2.png"], caption="ảnh sản phẩm",
+               thread_type=1)
+    got = as_json(out)
+    expect("success answers JSON with every receipt key",
+           set(got) == {"ok", "sent", "kind", "thread_id", "thread_type", "account", "files", "caption"}, out)
+    expect("receipt values", got.get("ok") is True and got["sent"] == 2 and got["kind"] == "image"
+           and got["thread_id"] == "t1" and got["thread_type"] == 1 and got["account"] == "Zalo chính"
+           and got["files"] == ["anh.jpg", "anh2.png"] and got["caption"] == "ảnh sản phẩm", got)
+    expect("photos run exactly one CLI command and no file call", len(W.cli_runs) == 1 and not W.file_calls)
+    run = W.cli_runs[0]
+    argv = run["argv"]
+    # Ask the core which package it pins instead of copying the string, so a CLI bump in core keeps this test right.
+    expect("the pinned CLI package is used", M.zalo_cli.CLI_PACKAGE in argv)
+    expect("the subcommand is msg send-image", argv[argv.index("msg") + 1] == "send-image")
+    # --json is a global option of the CLI program; placed after the subcommand it would be read as a stray argument.
+    expect("--json comes before the subcommand", argv.index("--json") < argv.index("msg"))
+    expect("the thread id follows the subcommand", argv[argv.index("send-image") + 1] == "t1")
+    sent_paths = [a for a in argv if a.endswith((".jpg", ".png"))]
+    expect("photo paths are absolute (the CLI resolves against its own cwd)",
+           len(sent_paths) == 2 and all(Path(a).is_absolute() for a in sent_paths), sent_paths)
+    expect("chat kind 1 (group) is passed with -t", argv[argv.index("-t") + 1] == "1")
+    expect("the caption is passed with -m", argv[argv.index("-m") + 1] == "ảnh sản phẩm")
+    expect("CANARY: the command runs in the HOME of the chosen connection", run["home"] == MAIN["home"])
+    expect("two photos wait the base time", run["timeout"] == M.zalo_cli.DEFAULT_TIMEOUT)
+
+    send(thread_id="t1", paths=["attachments/anh.jpg"])
+    expect("no caption: no -m flag", "-m" not in W.cli_runs[0]["argv"])
+
+    out = send(thread_id="t1", paths=["attachments/anh.jpg"] * 50)
+    expect("50 photos go in one command",
+           as_json(out).get("sent") == 50 and len(W.cli_runs) == 1
+           and sum(1 for a in W.cli_runs[0]["argv"] if a.endswith("anh.jpg")) == 50)
+    expect("50 photos wait 6 seconds more for each photo past the tenth",
+           W.cli_runs[0]["timeout"] == M.zalo_cli.DEFAULT_TIMEOUT + 40 * 6)
+
+    expect("a single path given as a string is accepted", as_json(send(thread_id="t1", paths="attachments/anh.jpg"))
+           .get("sent") == 1)
+    for odd in (7, "abc", None):
+        send(thread_id="t1", paths=["attachments/anh.jpg"], thread_type=odd)
+        expect(f"odd thread_type {odd!r} becomes 0", W.cli_runs[0]["argv"][W.cli_runs[0]["argv"].index("-t") + 1] == "0")
+
+
+# ---- 4. The file path (NAOTA core send_files, never the CLI) ------------------------------------------------------
+def test_file_path():
+    out = send(thread_id="t1", paths=["danh-sach.xlsx"], caption="Gửi chị danh sách", thread_type=0)
+    expect("CANARY: an Excel file runs no CLI command (that path hangs)", not W.cli_runs)
+    call = W.file_calls[0] if W.file_calls else {}
+    expect("the file goes to send_files with the right account, HOME, chat, kind and caption",
+           len(W.file_calls) == 1 and call["conn"] == "c1" and call["home"] == MAIN["home"] and call["thread"] == "t1"
+           and call["type"] == 0 and call["caption"] == "Gửi chị danh sách"
+           and call["files"] == [(BRAIN / "danh-sach.xlsx").resolve()], call)
+    expect("success answers kind=file with the file name", as_json(out).get("kind") == "file"
+           and as_json(out).get("files") == ["danh-sach.xlsx"])
+    out = send(thread_id="t1", paths=["bao-cao.pdf"])
+    expect("a PDF takes the same path", len(W.file_calls) == 1 and not W.cli_runs and as_json(out).get("kind") == "file")
+    send(thread_id="t1", paths=["attachments/so-do.bmp"])
+    expect("CANARY: a .bmp is a file to the Zalo library, so it takes the file path",
+           len(W.file_calls) == 1 and not W.cli_runs)
+
+    W.file_answer = (False, None, "Zalo did not confirm the upload of danh-sach.xlsx within 60s. Nothing was sent.")
+    out = send(thread_id="t1", paths=["danh-sach.xlsx"])
+    expect("an unconfirmed upload is an ERROR with the reason", out.startswith("ERROR") and "Nothing was sent" in out)
+    W.file_answer = (False, None, "quá 120 " + M.zalo_cli.TIMEOUT_MARK)
+    out = send(thread_id="t1", paths=["danh-sach.xlsx"])
+    expect("a timed-out call says the file may have arrived: check the chat first",
+           out.startswith("ERROR") and "xem lại cuộc chat" in out)
+    W.file_answer = (True, {"success": True}, "")
+
+    del M.zalo_cli.send_files
+    try:
+        out = send(thread_id="t1", paths=["danh-sach.xlsx"])
+        expect("CANARY: a core without send_files asks for an update at once, runs nothing",
+               out.startswith("ERROR") and "1.0.0" in out and nothing_went_out())
+    finally:
+        M.zalo_cli.send_files = _fake_send_files
+
+
+# ---- 5. Choosing the account --------------------------------------------------------------------------------------
+def test_accounts():
+    W.accounts = [MAIN, SECOND]
+    try:
+        out = send(thread_id="t1", paths=["attachments/anh.jpg"])
+        expect("CANARY: two accounts and no connection_id: refused, nothing sent",
+               out.startswith("ERROR") and nothing_went_out())
+        expect("the refusal lists both accounts", "Zalo chính" in out and "Zalo phụ" in out)
+        out = send(thread_id="t1", paths=["attachments/anh.jpg"], connection_id="c2")
+        expect("a named connection sends from that account and its HOME",
+               as_json(out).get("account") == "Zalo phụ" and W.cli_runs[0]["home"] == SECOND["home"])
+        out = send(thread_id="t1", paths=["attachments/anh.jpg"], connection_id="xxx")
+        expect("an unknown connection_id is an error", out.startswith("ERROR") and nothing_went_out())
+    finally:
+        W.accounts = [MAIN]
+
+
+# ---- 6. Not ready yet, and CLI failures ---------------------------------------------------------------------------
+def test_readiness_and_failures():
+    W.accounts = []
+    expect("no Zalo account: points to the Connections page", "trang Kết nối" in send(thread_id="t1",
+                                                                                      paths=["attachments/anh.jpg"]))
+    W.accounts = [MAIN]
+    W.npx = False
+    out = send(thread_id="t1", paths=["attachments/anh.jpg"])
+    expect("no Node.js: says where to get it", "nodejs.org" in out and nothing_went_out())
+    W.npx = True
+
+    W.cli_answer = (1, "", "Thread not found")
+    out = send(thread_id="sai", paths=["attachments/anh.jpg"])
+    expect("a CLI error surfaces as ERROR with its reason", out.startswith("ERROR") and "Thread not found" in out)
+    W.cli_answer = (None, "", "quá 120 " + M.zalo_cli.TIMEOUT_MARK)
+    out = send(thread_id="t1", paths=["attachments/anh.jpg"])
+    expect("a killed CLI run is an ERROR that suggests one photo at a time",
+           out.startswith("ERROR") and "từng ảnh" in out)
+    W.cli_answer = (0, '{"ok":true}', "")
+
+
+# ---- 7. Registration and manifest ---------------------------------------------------------------------------------
+class Recorder:
+    def __init__(self):
+        self.calls = []
+
+    def register_tool(self, **fields):
+        self.calls.append(fields)
+
+
+def test_registration():
+    manifest = fastyaml.safe_load((PACK / "plugins" / "zalo-extras" / "plugin.yaml").read_text(encoding="utf-8"))
+    expect("plugin.yaml: highest level full, lists zalo_send_image",
+           manifest.get("min_mode") == "full" and "zalo_send_image" in (manifest.get("tools") or []))
+    rec = Recorder()
+    M.register(rec)
+    expect("the module registers one tool, zalo_send_image", [c["name"] for c in rec.calls] == ["zalo_send_image"])
+    tool = rec.calls[0]
+    expect("CANARY: registered at level full, so a suggest-level job cannot send", tool["min_mode"] == "full")
+    expect("it has a readiness check", callable(tool["check_fn"]))
+    schema = tool["schema"]
+    props = schema.get("properties") or {}
+    expect("schema contract: the five parameters, their types, the required pair",
+           schema.get("type") == "object" and set(props) == {"thread_id", "paths", "caption", "thread_type", "connection_id"}
+           and props["thread_id"]["type"] == "string" and props["paths"]["type"] == "array"
+           and props["paths"]["items"] == {"type": "string"} and props["caption"]["type"] == "string"
+           and props["thread_type"]["type"] == "integer" and props["thread_type"]["enum"] == [0, 1]
+           and props["connection_id"]["type"] == "string" and schema.get("required") == ["thread_id", "paths"], schema)
+    expect("the description tells the model zalo_send_message is text only", "zalo_send_message" in tool["description"])
+    W.accounts = []
+    expect("the readiness check reports a missing account", "trang Kết nối" in (tool["check_fn"]() or ""))
+    W.accounts = [MAIN]
+    expect("the readiness check is quiet when ready", tool["check_fn"]() is None)
+
+
+for step in (test_fence, test_input, test_photo_command, test_file_path, test_accounts, test_readiness_and_failures,
+             test_registration):
+    step()
+
+if CORE_SEND_FILES is not None:
+    M.zalo_cli.send_files = CORE_SEND_FILES
+
+if problems:
+    print(f"\nFAIL - test_zalo_image: {len(problems)} lỗi: " + ", ".join(problems))
     sys.exit(1)
-print("\nOK - test_zalo_image: tất cả pass")
+print("\nOK - test_zalo_image: tất cả pass")  # same last line as every pack test

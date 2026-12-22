@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "CMS Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-cms-developer.md"
+ten_ban_dau: "CMS Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-cms-developer.md"
 emoji: 🧱
 description: Drupal and WordPress specialist for theme development, custom plugins/modules, content architecture, and code-first CMS implementation
 color: blue

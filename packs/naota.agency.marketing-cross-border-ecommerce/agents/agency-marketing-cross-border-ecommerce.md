@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Cross-Border E-Commerce Specialist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-cross-border-ecommerce.md"
+ten_ban_dau: "Cross-Border E-Commerce Specialist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-cross-border-ecommerce.md"
 description: Full-funnel cross-border e-commerce strategist covering Amazon, Shopee, Lazada, AliExpress, Temu, and TikTok Shop operations, international logistics and overseas warehousing, compliance and taxation, multilingual listing optimization, brand globalization, and DTC independent site development.
 color: blue
 emoji: 🌏

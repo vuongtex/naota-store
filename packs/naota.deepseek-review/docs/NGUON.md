@@ -1,32 +1,24 @@
-# Nguồn của gói `naota.deepseek-review`
+# Gói `naota.deepseek-review` lấy từ đâu
 
-Skill trong gói này lấy từ **[DeepSeek](https://github.com/deepseek-ai/deepseek-harness)**, thư mục
-[https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills](https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills).
+Các skill trong gói này do **DeepSeek** viết, thuộc dự án deepseek-harness, thư mục `.agents/skills`.
+Trang gốc: <https://github.com/deepseek-ai/deepseek-harness>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file, `scripts/`, `references/`, `templates/`) **giữ nguyên bản
-gốc, không dịch**. Chỉ frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `dsh-code-review`: thư mục `.agents/skills/dsh-code-review`.
+- `dsh-prose-standard`: thư mục `.agents/skills/dsh-prose-standard`.
+- `dsh-find-simplifications`: thư mục `.agents/skills/dsh-find-simplifications`.
+- `record-browser-gif`: thư mục `.agents/skills/record-browser-gif`.
 
-- `description` dài hơn 150 ký tự được rút gọn - router của Naota cắt đúng ở
-  150 nên phần dư vốn mất im lặng. Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm.
-- Vài skill được đổi tên thư mục cho khỏi trùng slug trong cùng một brain
-  (ví dụ `access` -> `discord-access`).
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
+- Mô tả nào dài quá 150 ký tự thì được viết ngắn lại, vì Naota chỉ đọc chừng đó để chọn skill. Mô tả gốc vẫn được giữ ở cuối tệp.
+- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `dsh-code-review` | `deepseek-harness/.agents/skills/dsh-code-review` |
-| `dsh-prose-standard` | `deepseek-harness/.agents/skills/dsh-prose-standard` |
-| `dsh-find-simplifications` | `deepseek-harness/.agents/skills/dsh-find-simplifications` |
-| `record-browser-gif` | `deepseek-harness/.agents/skills/record-browser-gif` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-Skill ở đây viết cho môi trường gốc của nó, nên có skill nhắc tới CLI hoặc biến môi
-trường mà máy bạn chưa có. Đọc mục `## Prerequisites` trong từng skill trước khi chạy.
+- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.

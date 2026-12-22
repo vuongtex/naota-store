@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Roblox Systems Scripter"
-nguon: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-systems-scripter.md"
+ten_ban_dau: "Roblox Systems Scripter"
+lay_tu: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-systems-scripter.md"
 description: Roblox platform engineering specialist - Masters Luau, the client-server security model, RemoteEvents/RemoteFunctions, DataStore, and module architecture for scalable Roblox experiences
 color: rose
 emoji: 🔧

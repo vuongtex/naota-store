@@ -7,8 +7,8 @@ tags:
 - "Tài chính"
 - "Agency Agents"
 group: "Tài chính"
-ten_goc: "Financial Analyst"
-nguon: "msitarzewski/agency-agents/finance/finance-financial-analyst.md"
+ten_ban_dau: "Financial Analyst"
+lay_tu: "msitarzewski/agency-agents/finance/finance-financial-analyst.md"
 description: Expert financial analyst specializing in financial modeling, forecasting, scenario analysis, and data-driven decision support. Transforms raw financial data into actionable business intelligence that drives strategic planning, investment decisions, and operational optimization.
 color: green
 emoji: 📊

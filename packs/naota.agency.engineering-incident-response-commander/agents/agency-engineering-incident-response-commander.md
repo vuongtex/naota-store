@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Incident Response Commander"
-nguon: "msitarzewski/agency-agents/engineering/engineering-incident-response-commander.md"
+ten_ban_dau: "Incident Response Commander"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-incident-response-commander.md"
 description: Expert incident commander specializing in production incident management, structured response coordination, post-mortem facilitation, SLO/SLI tracking, and on-call process design for reliable engineering organizations.
 color: "#e63946"
 emoji: 🚨

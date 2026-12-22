@@ -1,7 +1,7 @@
 ---
-name: "claude-automation-recommender"
-description: "Scan a codebase and recommend hooks, subagents, skills, plugins and MCP servers."
-group: "Claude · Setup"
+name: claude-automation-recommender
+description: "Read a codebase and suggest which Claude Code hooks, subagents, skills, plugins and MCP servers would help it most."
+group: "Claude: Cài đặt"
 tools: Read, Glob, Grep, Bash
 ---
 
@@ -291,9 +291,11 @@ Configure allowed tools in `.claude/settings.json`:
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/claude-code-setup/skills/claude-automation-recommender`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Analyze a codebase and recommend Claude Code automations (hooks, subagents, skills, plugins, MCP servers). Use when user asks for automation recommendations, wants to optimize their Claude Code setup, mentions improving Claude Code workflows, asks how to first set up Claude Code for a project, or wants to know what Claude Code features they should use.

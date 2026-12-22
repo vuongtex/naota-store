@@ -2,28 +2,25 @@
 type: workflow
 name: Từ kỹ năng ra sản phẩm số
 slug: y-tuong-thanh-san-pham-so
+group: Bán hàng
+description: Từ những việc bạn đã làm giỏi, tìm ra một sản phẩm số bán được và gói thành lời chào hoàn chỉnh.
 status: active
-description: Từ những gì bạn đã biết làm, ra ý tưởng sản phẩm số bán được kèm lời
-  chào hoàn chỉnh.
 steps:
 - agent: bh-chien-luoc-offer
-  task: 'Tìm sản phẩm số bán được từ những gì người này đã có: {{input}}
+  task: |
+    Người này đang có: {{input}}
 
-
-    Đề xuất 3 hướng, mỗi hướng nói rõ bán cho ai, giải quyết gì, vì sao người này
-    đủ tư cách bán nó. Chấm điểm từng hướng theo mức dễ làm và mức người ta sẵn sàng
-    trả tiền, rồi chọn một hướng và nói vì sao.'
+    Từ những thứ đó, đề xuất 3 hướng sản phẩm số. Mỗi hướng nói: bán cho ai, giải quyết việc gì, vì sao người này đủ sức bán. Chấm điểm từng hướng theo hai thước đo: dễ làm tới đâu, và khách sẵn lòng trả tiền tới đâu. Cuối cùng chọn một hướng và nói lý do.
 - agent: bh-chien-luoc-offer
-  task: 'Đóng gói hướng đã chọn dưới đây thành offer hoàn chỉnh:
-
+  task: |
+    Hướng đã chọn:
 
     {{prev}}
 
-
-    Đủ sáu mục: điểm A, điểm B, con đường, vì sao tin, rào cản, giá.'
+    Gói hướng này thành lời chào hoàn chỉnh, đủ sáu phần: điểm A, điểm B, con đường, vì sao tin, rào cản, giá.
   verify_agent: bh-kiem-chung
   max_retries: 2
-updated: '2026-09-05'
+updated: '2026-12-22'
 ---
 
-Từ những gì bạn đã biết làm, ra ý tưởng sản phẩm số bán được kèm lời chào hoàn chỉnh.
+Bắt đầu từ kỹ năng bạn đang có, kết thúc bằng một sản phẩm số và lời chào bán đủ sáu phần.

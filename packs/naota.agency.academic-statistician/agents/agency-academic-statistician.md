@@ -7,8 +7,8 @@ tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Statistician"
-nguon: "msitarzewski/agency-agents/academic/academic-statistician.md"
+ten_ban_dau: "Statistician"
+lay_tu: "msitarzewski/agency-agents/academic/academic-statistician.md"
 description: Expert in quantitative research methodology, experimental design, and statistical inference — pressure-tests claims, designs sound studies, and separates real signal from noise, chance, and bias
 color: "#8B5CF6"
 emoji: 📊

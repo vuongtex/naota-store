@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Spatial Data Scientist"
-nguon: "msitarzewski/agency-agents/gis/gis-spatial-data-scientist.md"
+ten_ban_dau: "Spatial Data Scientist"
+lay_tu: "msitarzewski/agency-agents/gis/gis-spatial-data-scientist.md"
 description: Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data — finding patterns that aren't visible on a map.
 color: indigo
 emoji: 📊

@@ -1,7 +1,7 @@
 ---
-name: "songwriting-and-ai-music"
+name: songwriting-and-ai-music
 description: "Songwriting craft and Suno AI music prompts."
-group: "Hermes · Creative"
+group: "Hermes: Sáng tạo"
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
 license: MIT
@@ -310,5 +310,7 @@ tags plus comma-separated style tags.
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/creative/songwriting-and-ai-music` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/songwriting-and-ai-music`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

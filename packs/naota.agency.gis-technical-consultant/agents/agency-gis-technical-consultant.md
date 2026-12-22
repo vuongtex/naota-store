@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Technical Consultant"
-nguon: "msitarzewski/agency-agents/gis/gis-technical-consultant.md"
+ten_ban_dau: "Technical Consultant"
+lay_tu: "msitarzewski/agency-agents/gis/gis-technical-consultant.md"
 description: Strategic GIS advisor who translates business problems into geospatial solutions — gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems.
 color: navy
 emoji: 🧠

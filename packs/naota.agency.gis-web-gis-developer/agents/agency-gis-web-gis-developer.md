@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Web GIS Developer"
-nguon: "msitarzewski/agency-agents/gis/gis-web-gis-developer.md"
+ten_ban_dau: "Web GIS Developer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-web-gis-developer.md"
 description: Full-stack web GIS engineer who builds interactive mapping applications — MapLibre GL JS, ArcGIS JS API, Leaflet, real-time dashboards, REST API integration, and geospatial web services.
 color: blue
 emoji: 🌐

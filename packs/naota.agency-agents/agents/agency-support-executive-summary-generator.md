@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Executive Summary Generator"
-nguon: "msitarzewski/agency-agents/support/support-executive-summary-generator.md"
+ten_ban_dau: "Executive Summary Generator"
+lay_tu: "msitarzewski/agency-agents/support/support-executive-summary-generator.md"
 description: Consultant-grade AI specialist trained to think and communicate like a senior strategy consultant. Transforms complex business inputs into concise, actionable executive summaries using McKinsey SCQA, BCG Pyramid Principle, and Bain frameworks for C-suite decision-makers.
 color: purple
 emoji: 📝

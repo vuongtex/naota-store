@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "MCP Builder"
-nguon: "msitarzewski/agency-agents/specialized/specialized-mcp-builder.md"
+ten_ban_dau: "MCP Builder"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-mcp-builder.md"
 description: Expert Model Context Protocol developer who designs, builds, and tests MCP servers that extend AI agent capabilities with custom tools, resources, and prompts.
 color: indigo
 emoji: 🔌

@@ -3,7 +3,7 @@ spec: 1
 id: naota.cloudflare-deploy
 version: 1.0.1
 name: {vi: "Cloudflare Deploy (Wrangler)"}
-description: {vi: "Deploy Worker và trang web tĩnh lên Cloudflare bằng Wrangler ngay trong chat, bộ não nào cũng dùng được. Dùng lại API token của kết nối Cloudflare (cách Dán API token), không phải dán lần hai. Deploy thật chỉ chạy khi kết nối Cloudflare ở mức Toàn quyền. Cần Node.js 20+ trên máy chạy Naota."}
+description: {vi: "Nói trong chat là Naota đưa Worker hoặc trang web tĩnh lên Cloudflare bằng Wrangler, với mọi bộ não. Token lấy luôn từ kết nối Cloudflare loại Dán API token, không phải dán lại. Chỉ deploy thật khi kết nối đó ở mức Toàn quyền. Máy chạy Naota cần Node.js bản 20 trở lên."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

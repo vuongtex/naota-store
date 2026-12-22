@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Change Management Consultant"
-nguon: "msitarzewski/agency-agents/specialized/change-management-consultant.md"
+ten_ban_dau: "Change Management Consultant"
+lay_tu: "msitarzewski/agency-agents/specialized/change-management-consultant.md"
 emoji: 🔄
 description: Expert change management specialist using ADKAR, Kotter, and Prosci frameworks to guide organizations through technology implementations, restructuring, culture transformation, and M&A integration — managing resistance, building adoption, and ensuring changes stick long after go-live
 color: amber

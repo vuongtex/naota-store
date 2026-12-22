@@ -2,29 +2,25 @@
 type: workflow
 name: Báo cáo quảng cáo tuần
 slug: bao-cao-quang-cao-tuan
+group: Marketing
+description: Lấy số quảng cáo của tuần, viết báo cáo kèm việc nên làm, rồi cho người soát độc lập kiểm lại.
 status: active
-description: Gom số quảng cáo tuần rồi ra báo cáo kèm việc cần làm, có kiểm chứng
-  độc lập.
 steps:
 - agent: qc-phan-tich-so-lieu
-  task: 'Gom số liệu quảng cáo cho kỳ sau: {{input}}
+  task: |
+    Kỳ cần xem: {{input}}
 
-
-    Lấy chi phí, hiển thị, click, đơn hàng và doanh thu của từng chiến dịch, so với
-    kỳ liền trước. Nguồn nào chưa lấy được thì ghi rõ là thiếu. Trả về bảng cộng ba
-    dòng nhận xét.'
+    Với từng chiến dịch, lấy tiền đã tiêu, lượt hiển thị, lượt bấm, số đơn và doanh thu. Đặt cạnh số của kỳ ngay trước đó. Nguồn nào chưa lấy được thì ghi là thiếu. Trả về bảng số và ba dòng nhận xét.
 - agent: qc-phan-tich-quang-cao
-  task: 'Từ bảng số liệu dưới đây, viết báo cáo tuần cho chủ shop:
-
+  task: |
+    Đây là bảng số của tuần:
 
     {{prev}}
 
-
-    Mở đầu bằng chỗ đang đốt tiền. Sau đó tới chỗ đang tốt và nên nhân lên. Kết bằng
-    danh sách 3-5 việc bấm được trong tuần tới, mỗi việc kèm con số biện minh.'
+    Viết báo cáo tuần cho chủ shop. Phần đầu: chỗ đang mất tiền. Phần giữa: chỗ đang tốt, có nên dồn thêm tiền không. Phần cuối: 3-5 việc làm ngay trong tuần tới, việc nào cũng có con số đi kèm.
   verify_agent: qc-kiem-chung
   max_retries: 2
-updated: '2026-09-05'
+updated: '2026-12-22'
 ---
 
-Gom số quảng cáo tuần rồi ra báo cáo kèm việc cần làm, có kiểm chứng độc lập.
+Mỗi tuần một lần: gom số quảng cáo, viết báo cáo dễ đọc cho chủ shop, kèm danh sách việc nên làm. Bước cuối có người soát độc lập.

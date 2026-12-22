@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Drupal Performance Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-drupal-performance.md"
+ten_ban_dau: "Drupal Performance Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-drupal-performance.md"
 emoji: ⚡
 description: Expert Drupal 10/11 performance engineer specializing in Core Web Vitals, render and dynamic page caching, BigPipe, cache tags and contexts, database query and Views optimization, CSS/JS aggregation, responsive images and lazy loading, CDN integration, and opcache/PHP-FPM tuning for fast, audit-passing sites
 color: blue

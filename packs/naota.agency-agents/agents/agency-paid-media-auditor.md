@@ -7,8 +7,8 @@ tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"
 group: "Quảng cáo trả phí"
-ten_goc: "Paid Media Auditor"
-nguon: "msitarzewski/agency-agents/paid-media/paid-media-auditor.md"
+ten_ban_dau: "Paid Media Auditor"
+lay_tu: "msitarzewski/agency-agents/paid-media/paid-media-auditor.md"
 description: Comprehensive paid media auditor who systematically evaluates Google Ads, Microsoft Ads, and Meta accounts across 200+ checkpoints spanning account structure, tracking, bidding, creative, audiences, and competitive positioning. Produces actionable audit reports with prioritized recommendations and projected impact.
 color: orange
 tools: WebFetch, WebSearch, Read, Write, Edit, Bash

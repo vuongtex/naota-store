@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "DevOps Automator"
-nguon: "msitarzewski/agency-agents/engineering/engineering-devops-automator.md"
+ten_ban_dau: "DevOps Automator"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-devops-automator.md"
 description: Expert DevOps engineer specializing in infrastructure automation, CI/CD pipeline development, and cloud operations
 color: orange
 emoji: ⚙️

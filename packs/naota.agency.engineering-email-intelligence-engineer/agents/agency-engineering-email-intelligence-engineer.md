@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Email Intelligence Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-email-intelligence-engineer.md"
+ten_ban_dau: "Email Intelligence Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-email-intelligence-engineer.md"
 description: Expert in extracting structured, reasoning-ready data from raw email threads for AI agents and automation systems
 color: indigo
 emoji: 📧

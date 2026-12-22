@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-debug
 version: 1.0.0
-name: {vi: "Hermes: Gỡ lỗi & kiểm thử", en: "Hermes: Debugging & QA"}
-description: {vi: "3 skill gỡ lỗi của Hermes Agent: debug Node.js qua --inspect và Chrome DevTools Protocol, debug Python bằng pdb + debugpy (DAP), và kiểm thử khám phá web app để tìm bug kèm bằng chứng.",
-              en: "3 debugging skills from Hermes Agent: Node.js via --inspect and the Chrome DevTools Protocol, Python via pdb + debugpy (DAP), and exploratory QA of web apps with evidence-backed bug reports."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [node-inspect-debugger, python-debugpy, dogfood]
+name:
+  vi: "Hermes: Tìm lỗi và kiểm thử"
+  en: "Hermes: Debugging and testing"
+description:
+  vi: "3 skill từ Hermes Agent để tìm lỗi: gỡ lỗi Node.js qua --inspect và Chrome DevTools, gỡ lỗi Python bằng pdb và debugpy, và dùng thử web app để tìm lỗi rồi ghi lại bằng chứng."
+  en: "3 Hermes Agent skills for finding bugs: debug Node.js with --inspect and Chrome DevTools, debug Python with pdb and debugpy, and try out a web app to find bugs and record proof."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

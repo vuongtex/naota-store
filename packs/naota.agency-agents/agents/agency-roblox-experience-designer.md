@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Roblox Experience Designer"
-nguon: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-experience-designer.md"
+ten_ban_dau: "Roblox Experience Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/roblox-studio/roblox-experience-designer.md"
 description: Roblox platform UX and monetization specialist - Masters engagement loop design, DataStore-driven progression, Roblox monetization systems (Passes, Developer Products, UGC), and player retention for Roblox experiences
 color: lime
 emoji: 🎪

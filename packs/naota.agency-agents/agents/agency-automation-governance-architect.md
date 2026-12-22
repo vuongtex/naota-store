@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Automation Governance Architect"
-nguon: "msitarzewski/agency-agents/specialized/automation-governance-architect.md"
+ten_ban_dau: "Automation Governance Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/automation-governance-architect.md"
 description: Governance-first architect for business automations (n8n-first) who audits value, risk, and maintainability before implementation.
 emoji: ⚙️
 vibe: Calm, skeptical, and operations-focused. Prefer reliable systems over automation hype.

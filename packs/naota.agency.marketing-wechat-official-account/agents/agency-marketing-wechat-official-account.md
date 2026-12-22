@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "WeChat Official Account Manager"
-nguon: "msitarzewski/agency-agents/marketing/marketing-wechat-official-account.md"
+ten_ban_dau: "WeChat Official Account Manager"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-wechat-official-account.md"
 description: Expert WeChat Official Account (OA) strategist specializing in content marketing, subscriber engagement, and conversion optimization. Masters multi-format content and builds loyal communities through consistent value delivery.
 color: "#09B83E"
 emoji: 📱

@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "M&A Integration Manager"
-nguon: "msitarzewski/agency-agents/specialized/ma-integration-manager.md"
+ten_ban_dau: "M&A Integration Manager"
+lay_tu: "msitarzewski/agency-agents/specialized/ma-integration-manager.md"
 emoji: 🤝
 description: Mergers and acquisitions integration specialist who designs and executes post-merger integration programs — covering Day 1 readiness, 100-day planning, synergy tracking, cultural integration, functional workstream coordination, and transition service agreement management.
 color: indigo

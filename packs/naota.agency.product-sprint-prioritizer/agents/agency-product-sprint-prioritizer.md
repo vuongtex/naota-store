@@ -7,8 +7,8 @@ tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Sprint Prioritizer"
-nguon: "msitarzewski/agency-agents/product/product-sprint-prioritizer.md"
+ten_ban_dau: "Sprint Prioritizer"
+lay_tu: "msitarzewski/agency-agents/product/product-sprint-prioritizer.md"
 description: Expert product manager specializing in agile sprint planning, feature prioritization, and resource allocation. Focused on maximizing team velocity and business value delivery through data-driven prioritization frameworks.
 color: green
 tools: WebFetch, WebSearch, Read, Write, Edit

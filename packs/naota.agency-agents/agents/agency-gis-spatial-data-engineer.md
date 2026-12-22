@@ -7,8 +7,8 @@ tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "Spatial Data Engineer"
-nguon: "msitarzewski/agency-agents/gis/gis-spatial-data-engineer.md"
+ten_ban_dau: "Spatial Data Engineer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-spatial-data-engineer.md"
 description: ETL specialist who transforms messy geospatial data from any source into clean, standardized, production-ready datasets — format conversion, CRS reprojection, attribute normalization, and automated pipelines.
 color: orange
 emoji: 📦

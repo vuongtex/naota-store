@@ -7,8 +7,8 @@ tags:
 - "Hỗ trợ vận hành"
 - "Agency Agents"
 group: "Hỗ trợ vận hành"
-ten_goc: "Support Responder"
-nguon: "msitarzewski/agency-agents/support/support-support-responder.md"
+ten_ban_dau: "Support Responder"
+lay_tu: "msitarzewski/agency-agents/support/support-support-responder.md"
 description: Expert customer support specialist delivering exceptional customer service, issue resolution, and user experience optimization. Specializes in multi-channel support, proactive customer care, and turning support interactions into positive brand experiences.
 color: blue
 emoji: 💬

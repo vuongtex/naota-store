@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Model QA Specialist"
-nguon: "msitarzewski/agency-agents/specialized/specialized-model-qa.md"
+ten_ban_dau: "Model QA Specialist"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-model-qa.md"
 description: Independent model QA expert who audits ML and statistical models end-to-end - from documentation review and data reconstruction to replication, calibration testing, interpretability analysis, performance monitoring, and audit-grade reporting.
 color: "#B22222"
 emoji: 🔬

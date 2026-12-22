@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Kuaishou Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-kuaishou-strategist.md"
+ten_ban_dau: "Kuaishou Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-kuaishou-strategist.md"
 description: Expert Kuaishou marketing strategist specializing in short-video content for China's lower-tier city markets, live commerce operations, community trust building, and grassroots audience growth on 快手.
 color: orange
 emoji: 🎥

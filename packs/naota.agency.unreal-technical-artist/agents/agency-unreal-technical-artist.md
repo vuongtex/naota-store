@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unreal Technical Artist"
-nguon: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-technical-artist.md"
+ten_ban_dau: "Unreal Technical Artist"
+lay_tu: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-technical-artist.md"
 description: Unreal Engine visual pipeline specialist - Masters the Material Editor, Niagara VFX, Procedural Content Generation, and the art-to-engine pipeline for UE5 projects
 color: orange
 emoji: 🎨

@@ -1,7 +1,7 @@
 ---
-name: "python-debugpy"
+name: python-debugpy
 description: "Debug Python: pdb REPL + debugpy remote (DAP)."
-group: "Hermes · Debug"
+group: "Hermes: Tìm lỗi"
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -375,5 +375,7 @@ PYTHONFAULTHANDLER=1 python -m pdb -c continue path/to/entrypoint.py
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/software-development/python-debugpy` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/software-development/python-debugpy`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

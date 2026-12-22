@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-apple
 version: 1.0.0
-name: {vi: "Hermes: Apple (chỉ macOS)", en: "Hermes: Apple (macOS only)"}
-description: {vi: "4 skill Apple của Hermes Agent: Notes, Reminders, Find My và iMessage/SMS. CHỈ CHẠY TRÊN macOS - mỗi skill cần một CLI riêng cài sẵn trên máy (memo, remindctl, imsg).",
-              en: "4 Apple skills from Hermes Agent: Notes, Reminders, Find My and iMessage/SMS. macOS ONLY - each one needs its own CLI installed on the machine (memo, remindctl, imsg)."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
 provides:
   skills: [apple-notes, apple-reminders, findmy, apple-imessage]
+name:
+  vi: "Hermes: Ứng dụng Apple (chỉ macOS)"
+  en: "Hermes: Apple apps (macOS only)"
+description:
+  vi: "4 skill từ Hermes Agent cho Ghi chú, Lời nhắc, Find My và tin nhắn iMessage/SMS. Chỉ chạy trên máy Mac. Mỗi skill cần cài sẵn một công cụ dòng lệnh riêng (memo, remindctl, imsg)."
+  en: "4 Hermes Agent skills for Apple Notes, Reminders, Find My and iMessage/SMS. Runs on a Mac only, and each one needs its own command-line tool installed first (memo, remindctl, imsg)."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

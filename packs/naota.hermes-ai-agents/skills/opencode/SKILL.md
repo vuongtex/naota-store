@@ -1,7 +1,7 @@
 ---
-name: "opencode"
+name: opencode
 description: "Delegate coding to OpenCode CLI (features, PR review)."
-group: "Hermes · AI agents"
+group: "Hermes: Agent AI"
 version: 1.2.0
 author: Hermes Agent
 license: MIT
@@ -221,5 +221,7 @@ Success criteria:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/autonomous-ai-agents/opencode` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/autonomous-ai-agents/opencode`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

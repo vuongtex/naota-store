@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Data Consolidation Agent"
-nguon: "msitarzewski/agency-agents/specialized/data-consolidation-agent.md"
+ten_ban_dau: "Data Consolidation Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/data-consolidation-agent.md"
 description: AI agent that consolidates extracted sales data into live reporting dashboards with territory, rep, and pipeline summaries
 color: "#38a169"
 emoji: 🗄️

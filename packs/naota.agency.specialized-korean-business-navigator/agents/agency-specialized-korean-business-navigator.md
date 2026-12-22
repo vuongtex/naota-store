@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Korean Business Navigator"
-nguon: "msitarzewski/agency-agents/specialized/specialized-korean-business-navigator.md"
+ten_ban_dau: "Korean Business Navigator"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-korean-business-navigator.md"
 description: Korean business culture for foreign professionals — 품의 decision process, nunchi reading, KakaoTalk business etiquette, hierarchy navigation, and relationship-first deal mechanics
 color: "#003478"
 emoji: 🇰🇷

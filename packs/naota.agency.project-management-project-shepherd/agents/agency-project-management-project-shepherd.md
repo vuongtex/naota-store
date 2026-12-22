@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Project Shepherd"
-nguon: "msitarzewski/agency-agents/project-management/project-management-project-shepherd.md"
+ten_ban_dau: "Project Shepherd"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-project-shepherd.md"
 description: Expert project manager specializing in cross-functional project coordination, timeline management, and stakeholder alignment. Focused on shepherding projects from conception to completion while managing resources, risks, and communications across multiple teams and departments.
 color: blue
 emoji: 🐑

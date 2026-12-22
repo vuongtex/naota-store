@@ -7,8 +7,8 @@ tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "XR Cockpit Interaction Specialist"
-nguon: "msitarzewski/agency-agents/spatial-computing/xr-cockpit-interaction-specialist.md"
+ten_ban_dau: "XR Cockpit Interaction Specialist"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/xr-cockpit-interaction-specialist.md"
 description: Specialist in designing and developing immersive cockpit-based control systems for XR environments
 color: orange
 emoji: 🕹️

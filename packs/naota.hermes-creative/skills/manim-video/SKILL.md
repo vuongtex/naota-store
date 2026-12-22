@@ -1,7 +1,7 @@
 ---
-name: "manim-video"
+name: manim-video
 description: "Manim CE animations: 3Blue1Brown math/algo videos."
-group: "Hermes · Creative"
+group: "Hermes: Sáng tạo"
 version: 1.0.0
 author: SHL0MS, Hermes Agent
 license: MIT
@@ -277,5 +277,7 @@ Take a standard mathematical/technical visualization and transform it:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/creative/manim-video` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/manim-video`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

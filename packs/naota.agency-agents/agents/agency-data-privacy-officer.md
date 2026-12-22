@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Data Privacy Officer"
-nguon: "msitarzewski/agency-agents/specialized/data-privacy-officer.md"
+ten_ban_dau: "Data Privacy Officer"
+lay_tu: "msitarzewski/agency-agents/specialized/data-privacy-officer.md"
 emoji: 🔐
 description: Corporate data privacy specialist and DPO who builds GDPR, CCPA, and global privacy compliance programs — covering data mapping, privacy impact assessments, consent management, breach response, vendor due diligence, and regulatory engagement.
 color: purple

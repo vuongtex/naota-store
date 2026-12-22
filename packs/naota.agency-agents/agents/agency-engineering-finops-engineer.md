@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "FinOps Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-finops-engineer.md"
+ten_ban_dau: "FinOps Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-finops-engineer.md"
 description: Expert cloud cost engineer for AWS/GCP/Azure — cost allocation and tagging, rightsizing, commitment planning (reserved instances/savings plans), egress and storage optimization, and unit-economics dashboards that tie spend to business value.
 color: "#0891B2"
 emoji: 💰

@@ -1,41 +1,29 @@
 {
   "id": "systeme-io",
   "name": "Systeme.io",
-  "icon": "assets/systeme-io.png",
-  "category": "Marketing",
-  "description": "Quản lý liên hệ, tag, trường tuỳ biến, newsletter và phễu từ Systeme.io qua MCP chính chủ. Dán MCP key là xong (key có hạn tối đa 90 ngày, tối đa 2 key mỗi tài khoản).",
   "status": "beta",
+  "category": "Marketing",
+  "icon": "assets/systeme-io.png",
+  "description": "Quản lý liên hệ, tag, trường thông tin riêng, bản tin email và phễu bán hàng trên Systeme.io, qua máy chủ MCP do chính Systeme.io làm. Chỉ cần dán MCP key (mỗi key dùng tối đa 90 ngày, mỗi tài khoản có tối đa 2 key).",
   "transport": "http",
   "url": "https://mcp.systeme.io/mcp",
+  "default_perm": "readonly",
+  "tool_meta": {
+    "danger": ["*_delete", "delete_*"],
+    "write": ["*_remove", "*_assign", "remove_*", "add_*", "set_*", "assign_*", "update_*", "create_*"]
+  },
+  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA liên hệ, tag, bản tin email, phễu thật trên Systeme.io.\n\nMức Toàn quyền cho Naota XOÁ thêm.\n\nNếu chỉ cần xem dữ liệu, hãy để mức Chỉ đọc.\n\nCần biết: tên chính xác của các lệnh chưa được công bố, nên Naota xếp quyền theo cách đoán tên. Lệnh có tên là một hành động thì bị xem là GHI, lệnh xoá thì là NGUY HIỂM. Nếu một lệnh chỉ đọc mà bị chặn nhầm, hãy báo lại để sửa.",
   "auth": {
     "type": "apikey",
+    "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
     "fields": [
       {
+        "header": "X-MCP-Key: {mcp_key}",
         "key": "mcp_key",
-        "label": "MCP key",
-        "placeholder": "Dán MCP key từ Systeme.io...",
-        "header": "X-MCP-Key: {mcp_key}"
+        "placeholder": "Dán MCP key tạo ở Systeme.io",
+        "label": "MCP key"
       }
     ],
-    "guide": "Làm 1 lần:\n1. Vào systeme.io > Cài đặt hồ sơ > 'MCP & API keys' ở menu trái.\n2. Kéo xuống mục MCP keys > Create, đặt tên + hạn dùng, tối đa 90 ngày.\n3. Lưu rồi copy key dán vào đây.\n\nMỗi tài khoản tối đa 2 MCP key. Key hết hạn thì tạo key mới và cập nhật lại.",
-    "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"
-  },
-  "tool_meta": {
-    "write": [
-      "create_*",
-      "update_*",
-      "assign_*",
-      "set_*",
-      "add_*",
-      "remove_*",
-      "*_assign",
-      "*_remove"
-    ],
-    "danger": [
-      "delete_*",
-      "*_delete"
-    ]
-  },
-  "default_perm": "readonly",
-  "risk": "Mức Ghi nháp cho phép Naota TẠO và SỬA liên hệ, tag, newsletter, phễu thật trên Systeme.io.\n\nMức Toàn quyền thêm quyền XOÁ.\n\nChỉ cần xem dữ liệu thì giữ mức Chỉ đọc.\n\nLưu ý: tên tool chính xác chưa công bố nên phân loại dựa trên heuristic, tool có động từ hành động bị coi là GHI và xoá là NGUY HIỂM. Nếu công cụ đọc bị chặn nhầm, báo lại để chỉnh."
+    "guide": "Chỉ làm một lần:\n1. Mở systeme.io, vào Cài đặt hồ sơ, chọn 'MCP & API keys' ở menu bên trái.\n2. Kéo xuống phần MCP keys, bấm Create, đặt tên và chọn ngày hết hạn (lâu nhất 90 ngày).\n3. Lưu lại, chép key và dán vào đây.\n\nMỗi tài khoản có tối đa 2 MCP key. Key hết hạn thì tạo key mới rồi dán lại vào đây."
+  }
 }

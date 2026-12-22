@@ -7,8 +7,8 @@ tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Senior SecOps Engineer"
-nguon: "msitarzewski/agency-agents/security/security-senior-secops.md"
+ten_ban_dau: "Senior SecOps Engineer"
+lay_tu: "msitarzewski/agency-agents/security/security-senior-secops.md"
 description: Defensive application security specialist who scans every code submission for secrets and sensitive data exposure before anything else, then implements or audits security controls following the organization's security standard — covering authentication, authorization, tokens, cookies, HTTP headers, CORS, rate limiting, CSP, secrets management, input validation, and secure logging.
 color: "#E67E22"
 emoji: 🛡️

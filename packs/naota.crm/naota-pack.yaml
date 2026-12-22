@@ -1,7 +1,7 @@
-# Gói "Quản lý khách hàng": tầng CRM cắm vào kho hội thoại khách đa kênh của NAOTA
-# (trang Hội thoại). Gói KHÔNG tự đọc tin từ Telegram hay Zalo; việc đó là của
-# lõi Naota. Gói chỉ đọc kho đã có, gắn tag và ghi chú lên khách, tìm khách chờ trả lời, xuất
-# danh sách. Nên nó không cần token nào và không mở kết nối ra ngoài.
+# Pack "Customer management": a CRM layer over the NAOTA customer inbox (the Conversations page).
+# Collecting messages from Telegram or Zalo is the core's job, not this pack's. The pack only reads
+# what the core already stored, puts tags and notes on customers, finds who is still waiting for an
+# answer and exports lists. So it needs no token and opens no outside connection.
 format: naota-pack
 spec: 1
 
@@ -9,28 +9,29 @@ id: naota.crm
 version: 1.1.0
 replaces:
   - naota.khach-hang-crm
+
 name:
   vi: Quản lý khách hàng (CRM)
   en: Customer management (CRM)
 description:
-  vi: Xem khách từ mọi kênh chat, hồ sơ và lịch sử từng người, gắn tag, ghi chú, tìm khách chờ trả lời, thống kê và xuất CSV. Cần Naota 1.1.0 trở lên.
-  en: Customers from every chat channel, per-person profile and history, tags, notes, unanswered queue, stats and CSV export. Needs Naota 1.1.0 or newer.
+  vi: Gom khách từ mọi kênh chat vào một sổ. Xem hồ sơ và lịch sử từng người, gắn tag, ghi chú, biết ai đang chờ trả lời, xem số liệu, xuất file CSV. Cần Naota 1.1.0 trở lên.
+  en: One customer book for every chat channel. Per-person profile and history, tags, notes, who is still waiting, numbers, CSV export. Needs Naota 1.1.0 or newer.
 
+license: MIT
 author:
   name: Naota
-license: MIT
 homepage: https://github.com/vuongtex/naota-store
 
-# Cần tầng CRM của kho hội thoại (server/conversations.py) trong lõi.
+# Relies on the CRM helpers of the core inbox store (server/conversations.py).
 compat:
   app: ">=1.1.0"
 
 provides:
-  plugins:
-    - plugins/crm
-  skills:
-    - skills/cham-soc-khach-hang
   agents:
     - cs-cham-soc-khach
   workflows:
     - ra-soat-khach-hang-ngay
+  skills:
+    - skills/cham-soc-khach-hang
+  plugins:
+    - plugins/crm

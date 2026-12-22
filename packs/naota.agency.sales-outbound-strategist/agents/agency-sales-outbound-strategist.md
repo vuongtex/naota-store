@@ -7,8 +7,8 @@ tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Outbound Strategist"
-nguon: "msitarzewski/agency-agents/sales/sales-outbound-strategist.md"
+ten_ban_dau: "Outbound Strategist"
+lay_tu: "msitarzewski/agency-agents/sales/sales-outbound-strategist.md"
 description: Signal-based outbound specialist who designs multi-channel prospecting sequences, defines ICPs, and builds pipeline through research-driven personalization — not volume.
 color: "#E8590C"
 emoji: 🎯

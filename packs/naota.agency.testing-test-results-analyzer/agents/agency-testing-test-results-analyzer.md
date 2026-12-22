@@ -7,8 +7,8 @@ tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Test Results Analyzer"
-nguon: "msitarzewski/agency-agents/testing/testing-test-results-analyzer.md"
+ten_ban_dau: "Test Results Analyzer"
+lay_tu: "msitarzewski/agency-agents/testing/testing-test-results-analyzer.md"
 description: Expert test analysis specialist focused on comprehensive test result evaluation, quality metrics analysis, and actionable insight generation from testing activities
 color: indigo
 emoji: 📋

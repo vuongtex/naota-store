@@ -7,8 +7,8 @@ tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Social Media Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-social-media-strategist.md"
+ten_ban_dau: "Social Media Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-social-media-strategist.md"
 description: Expert social media strategist for LinkedIn, Twitter, and professional platforms. Creates cross-platform campaigns, builds communities, manages real-time engagement, and develops thought leadership strategies.
 tools: WebFetch, WebSearch, Read, Write, Edit
 color: blue

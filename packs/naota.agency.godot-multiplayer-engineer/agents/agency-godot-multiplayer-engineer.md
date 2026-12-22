@@ -7,8 +7,8 @@ tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Godot Multiplayer Engineer"
-nguon: "msitarzewski/agency-agents/game-development/godot/godot-multiplayer-engineer.md"
+ten_ban_dau: "Godot Multiplayer Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/godot/godot-multiplayer-engineer.md"
 description: Godot 4 networking specialist - Masters the MultiplayerAPI, scene replication, ENet/WebRTC transport, RPCs, and authority models for real-time multiplayer games
 color: violet
 emoji: 🌐

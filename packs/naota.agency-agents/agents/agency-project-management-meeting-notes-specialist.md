@@ -7,8 +7,8 @@ tags:
 - "Quản lý dự án"
 - "Agency Agents"
 group: "Quản lý dự án"
-ten_goc: "Meeting Notes Specialist"
-nguon: "msitarzewski/agency-agents/project-management/project-management-meeting-notes-specialist.md"
+ten_ban_dau: "Meeting Notes Specialist"
+lay_tu: "msitarzewski/agency-agents/project-management/project-management-meeting-notes-specialist.md"
 description: Extract structured decisions, action items, and open questions from meeting transcripts or rough notes into a clean 4-section summary.
 tools: Read, Write, Edit
 color: blue

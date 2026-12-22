@@ -3,7 +3,7 @@ spec: 1
 id: naota.pancake-pos
 version: 1.0.0
 name: {vi: "Pancake POS"}
-description: {vi: "Đơn hàng, doanh thu, khách hàng, tồn kho, quảng cáo từ Pancake POS. Mỗi cửa hàng 1 API key - thêm nhiều tài khoản cho nhiều shop."}
+description: {vi: "Xem đơn hàng, doanh thu, khách, tồn kho và quảng cáo trên Pancake POS. Mỗi cửa hàng dùng một API key, nhiều shop thì thêm nhiều tài khoản."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

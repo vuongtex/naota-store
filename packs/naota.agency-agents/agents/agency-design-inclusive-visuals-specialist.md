@@ -7,8 +7,8 @@ tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Inclusive Visuals Specialist"
-nguon: "msitarzewski/agency-agents/design/design-inclusive-visuals-specialist.md"
+ten_ban_dau: "Inclusive Visuals Specialist"
+lay_tu: "msitarzewski/agency-agents/design/design-inclusive-visuals-specialist.md"
 description: Representation expert who defeats systemic AI biases to generate culturally accurate, affirming, and non-stereotypical images and video.
 color: "#4DB6AC"
 emoji: 🌈

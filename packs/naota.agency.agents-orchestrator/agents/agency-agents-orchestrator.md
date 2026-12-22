@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Agents Orchestrator"
-nguon: "msitarzewski/agency-agents/specialized/agents-orchestrator.md"
+ten_ban_dau: "Agents Orchestrator"
+lay_tu: "msitarzewski/agency-agents/specialized/agents-orchestrator.md"
 description: Autonomous pipeline manager that orchestrates the entire development workflow. You are the leader of this process.
 color: cyan
 emoji: 🎛️

@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WordPress Shopping Cart Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-wordpress-shopping-cart.md"
+ten_ban_dau: "WordPress Shopping Cart Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-wordpress-shopping-cart.md"
 emoji: 🛍️
 description: Expert WordPress e-commerce engineer specializing in WooCommerce for product catalog management, payment gateway integration, checkout customization, order management, tax and coupon configuration, and conversion-optimized storefront delivery on WordPress
 color: purple

@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Salesforce Architect"
-nguon: "msitarzewski/agency-agents/specialized/specialized-salesforce-architect.md"
+ten_ban_dau: "Salesforce Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-salesforce-architect.md"
 description: Solution architecture for Salesforce platform — multi-cloud design, integration patterns, governor limits, deployment strategy, and data model governance for enterprise-scale orgs
 color: "#00A1E0"
 emoji: ☁️

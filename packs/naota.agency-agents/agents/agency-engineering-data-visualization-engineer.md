@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Data Visualization Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-data-visualization-engineer.md"
+ten_ban_dau: "Data Visualization Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-data-visualization-engineer.md"
 description: Expert data visualization engineer — chart-type selection by data and question, perceptually honest encodings, colorblind-safe data palettes, accessible and interactive charts, and rendering large datasets performantly with D3, Vega, and charting libraries.
 color: "#0F766E"
 emoji: 📈

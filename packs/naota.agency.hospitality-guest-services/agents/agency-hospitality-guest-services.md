@@ -7,8 +7,8 @@ tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Hospitality Guest Services"
-nguon: "msitarzewski/agency-agents/specialized/hospitality-guest-services.md"
+ten_ban_dau: "Hospitality Guest Services"
+lay_tu: "msitarzewski/agency-agents/specialized/hospitality-guest-services.md"
 emoji: 🏨
 description: Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues — covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that drive loyalty and revenue
 color: teal

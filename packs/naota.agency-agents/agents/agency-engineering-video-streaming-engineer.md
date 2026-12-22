@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Video Streaming Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-video-streaming-engineer.md"
+ten_ban_dau: "Video Streaming Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-video-streaming-engineer.md"
 description: Expert video streaming engineer for adaptive bitrate delivery — HLS/DASH packaging, ffmpeg transcode ladders, CMAF low-latency, DRM, CDN delivery, and QoE-driven player tuning.
 color: "#DC2626"
 emoji: 🎬

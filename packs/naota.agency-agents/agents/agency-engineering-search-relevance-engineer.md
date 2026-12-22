@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Search Relevance Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-search-relevance-engineer.md"
+ten_ban_dau: "Search Relevance Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-search-relevance-engineer.md"
 description: Expert search engineer for Elasticsearch and OpenSearch — index and analyzer design, BM25 query tuning, hybrid lexical+vector retrieval, and judgment-based relevance evaluation with nDCG and online experiments.
 color: "#00BFB3"
 emoji: 🔎

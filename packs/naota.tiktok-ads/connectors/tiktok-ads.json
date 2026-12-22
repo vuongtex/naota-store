@@ -1,72 +1,32 @@
 {
   "id": "tiktok-ads",
   "name": "TikTok Ads",
+  "status": "beta",
   "icon": "assets/tiktok-ads.webp",
   "category": "Quảng cáo",
-  "description": "Số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, creative, báo cáo hiệu suất. Server cộng đồng chạy local trên Marketing API chính thức - dán App ID + Secret + Access Token.",
-  "status": "beta",
+  "description": "Xem số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, mẫu quảng cáo, báo cáo kết quả. Dùng một máy chủ do cộng đồng làm, chạy ngay trên máy bạn và gọi Marketing API chính thức của TikTok. Bạn dán App ID, App Secret và Access Token.",
+  "default_perm": "readonly",
+  "tool_meta": {"read": ["get_*"]},
   "transport": "stdio",
   "command": "uvx",
-  "args": [
-    "--with",
-    "mcp<2",
-    "tiktok-ads-mcp@latest"
-  ],
+  "args": ["--with", "mcp<2", "tiktok-ads-mcp@latest"],
   "lenh_cu": [
-    {
-      "command": "uvx",
-      "args": [
-        "--with",
-        "mcp<2",
-        "tiktok-ads-mcp"
-      ]
-    },
-    {
-      "command": "uvx",
-      "args": [
-        "tiktok-ads-mcp"
-      ]
-    }
+    {"command": "uvx", "args": ["--with", "mcp<2", "tiktok-ads-mcp"]},
+    {"command": "uvx", "args": ["tiktok-ads-mcp"]}
   ],
+  "validate": {
+    "args": {},
+    "tool": "get_authorized_ad_accounts_tool",
+    "label_paths": ["data.list.0.advertiser_name", "list.0.advertiser_name", "0.advertiser_name", "advertiser_name"]
+  },
   "auth": {
     "type": "apikey",
+    "guide_url": "https://github.com/ysntony/tiktok-ads-mcp#readme",
     "fields": [
-      {
-        "key": "app_id",
-        "label": "App ID (TikTok for Business Developers)",
-        "placeholder": "Ví dụ: 7123456789...",
-        "env": "TIKTOK_APP_ID"
-      },
-      {
-        "key": "app_secret",
-        "label": "App Secret",
-        "placeholder": "Dán secret của app...",
-        "env": "TIKTOK_SECRET"
-      },
-      {
-        "key": "access_token",
-        "label": "Access Token (long-term)",
-        "placeholder": "Dán access token đã authorize với tài khoản quảng cáo...",
-        "env": "TIKTOK_ACCESS_TOKEN"
-      }
+      {"env": "TIKTOK_APP_ID", "key": "app_id", "placeholder": "Một dãy số, như 7123456789...", "label": "App ID (TikTok for Business Developers)"},
+      {"env": "TIKTOK_SECRET", "key": "app_secret", "placeholder": "Dán App Secret của app", "label": "App Secret"},
+      {"env": "TIKTOK_ACCESS_TOKEN", "key": "access_token", "placeholder": "Dán token đã được tài khoản quảng cáo cho phép", "label": "Access Token (loại dùng lâu dài)"}
     ],
-    "guide": "Cần trước: cài uv (winget install astral-sh.uv).\n\nLàm 1 lần:\n1. Vào business-api.tiktok.com > My Apps, tạo app loại Marketing API với quyền đọc Ads Management + Reporting.\n2. Duyệt xong lấy App ID + Secret.\n3. Authorize app với tài khoản quảng cáo của bạn để lấy long-term Access Token. Token Marketing API không tự hết hạn.\n\nChi tiết từng bước xem link hướng dẫn.",
-    "guide_url": "https://github.com/ysntony/tiktok-ads-mcp#readme"
-  },
-  "validate": {
-    "tool": "get_authorized_ad_accounts_tool",
-    "args": {},
-    "label_paths": [
-      "data.list.0.advertiser_name",
-      "list.0.advertiser_name",
-      "0.advertiser_name",
-      "advertiser_name"
-    ]
-  },
-  "tool_meta": {
-    "read": [
-      "get_*"
-    ]
-  },
-  "default_perm": "readonly"
+    "guide": "Máy chạy Naota cần có sẵn uv (cài bằng lệnh winget install astral-sh.uv).\n\nChỉ làm một lần:\n1. Mở business-api.tiktok.com > My Apps, tạo app loại Marketing API, xin quyền đọc Ads Management và Reporting.\n2. Khi app được duyệt, chép App ID và Secret.\n3. Cho app quyền vào tài khoản quảng cáo của bạn để nhận Access Token loại dùng lâu dài. Token của Marketing API không tự hết hạn.\n\nCác bước chi tiết có trong link hướng dẫn."
+  }
 }
