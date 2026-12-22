@@ -2,7 +2,7 @@
 type: agent
 slug: agency-academic-psychologist
 name: "Nhà tâm lý học"
-role: "Hành vi con người, lý thuyết nhân cách, động lực và mẫu nhận thức. Dựng nhân vật và tương tác đáng tin về tâm lý, dựa trên khung lâm sàng và nghiên cứu."
+role: "Hiểu về hành vi, tính cách và động lực của con người. Giúp bạn tạo nhân vật và cách họ đối xử với nhau thật đáng tin, dựa trên nghiên cứu tâm lý."
 tags:
 - "Học thuật"
 - "Agency Agents"

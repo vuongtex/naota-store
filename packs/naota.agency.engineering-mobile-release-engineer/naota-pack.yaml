@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-mobile-release-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư phát hành app di động", en: "Mobile Release Engineer"}
-description: {vi: "Phát hành iOS và Android: ký mã, provisioning, đường ống fastlane, nộp App Store Connect và Play Console, phát hành theo đợt, theo dõi crash.",
+version: 1.0.1
+name: {vi: "Kỹ sư phát hành ứng dụng di động", en: "Mobile Release Engineer"}
+description: {vi: "Đưa ứng dụng lên App Store và Google Play. Lo ký ứng dụng, tự động hóa việc nộp, phát hành từng đợt và theo dõi lỗi sau khi ra mắt.",
               en: "Expert mobile release and distribution engineer for iOS and Android - code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

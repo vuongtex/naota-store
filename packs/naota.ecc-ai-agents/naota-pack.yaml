@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-ai-agents
-version: 1.0.0
+version: 1.0.1
 provides:
   skills: [agentic-os, continuous-agent-loop, loop-design-check, agent-introspection-debugging, agent-harness-construction, agent-security-hardening, cost-aware-llm-pipeline, prompt-caching-strategy, eval-harness, santa-method, iterative-retrieval, token-budget-advisor]
 name:

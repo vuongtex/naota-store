@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-backend-architect
-name: "Kiến trúc sư backend"
-role: "Thiết kế hệ thống mở rộng được, kiến trúc cơ sở dữ liệu, phát triển API và hạ tầng đám mây. Xây ứng dụng máy chủ và microservice vững, an toàn, nhanh."
+name: "Kiến trúc sư hệ thống máy chủ (backend)"
+role: "Thiết kế phần chạy phía máy chủ, cơ sở dữ liệu, API và hạ tầng đám mây. Giúp hệ thống chạy ổn định, an toàn, nhanh và chịu được nhiều người dùng."
 tags:
 - "Lập trình"
 - "Agency Agents"

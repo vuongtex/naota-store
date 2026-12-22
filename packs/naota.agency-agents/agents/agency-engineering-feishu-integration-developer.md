@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-feishu-integration-developer
-name: "Lập trình viên tích hợp Feishu"
-role: "Nền tảng mở Feishu (Lark): bot, mini program, quy trình duyệt, Bitable, thẻ tin nhắn tương tác, webhook, đăng nhập SSO và tự động hoá quy trình."
+name: "Lập trình viên tích hợp Feishu (Lark)"
+role: "Kết nối hệ thống của bạn với nền tảng Feishu (Lark). Làm bot, ứng dụng nhỏ, quy trình duyệt, bảng tính và thẻ tin nhắn tương tác."
 tags:
 - "Lập trình"
 - "Agency Agents"

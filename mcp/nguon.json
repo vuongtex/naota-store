@@ -74,8 +74,14 @@
       "ghi_chu": "MCP do kho tự viết, vì chưa có MCP hội thoại Pancake nào dùng được.",
       "thu_muc": "mcp-nguon/pancake-chat-mcp",
       "giay_phep": "Proprietary",
-      "phien_ban": "1.1.0",
-      "sha256": "984baaa9aa6cc9060fc7782cd152f01b1de25fc77983661ab849a4a50666ee0b",
+      "phien_ban": "1.1.1",
+      "ban_cu": [
+        {
+          "phien_ban": "1.1.0",
+          "sha256": "984baaa9aa6cc9060fc7782cd152f01b1de25fc77983661ab849a4a50666ee0b"
+        }
+      ],
+      "sha256": "e70b1e9ca3597fbc1f21ffcbc3be040d768c3043f86e844b3ac825ea81d912ea",
       "lenh": [
         "pancake-chat-mcp"
       ]

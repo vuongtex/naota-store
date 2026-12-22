@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.ui-ux-pro-max
-version: 1.0.0
+version: 1.0.1
 name: {vi: "UI/UX Pro Max: Làm giao diện đẹp", en: "UI/UX Pro Max: Interface design"}
 description: {vi: "Bộ skill thiết kế giao diện: kho phong cách, bảng màu, cặp phông chữ và luật trải nghiệm người dùng, giúp AI làm trang web, trang bán hàng, banner, slide và bộ quy chuẩn thiết kế đẹp ngay từ lần đầu. Cần Python 3.",
               en: "Interface design skills: a library of styles, colour palettes, font pairs and UX rules that help the AI build websites, landing pages, banners, slides and design systems that look good on the first try. Needs Python 3."}

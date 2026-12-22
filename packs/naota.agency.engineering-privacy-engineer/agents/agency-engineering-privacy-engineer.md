@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-privacy-engineer
-name: "Kỹ sư quyền riêng tư"
-role: "Đưa quyền riêng tư vào code: tìm và phân loại dữ liệu cá nhân, thu tối thiểu, ép tuân thủ đồng ý ở tầng API, tự xử lý yêu cầu xoá dữ liệu, mã hoá danh tính, tự động hết hạn lưu trữ."
+name: "Kỹ sư bảo vệ dữ liệu cá nhân"
+role: "Tìm chỗ phần mềm đang giữ thông tin cá nhân của khách. Chỉ giữ dữ liệu cần thiết, làm theo sự đồng ý của khách, tự xóa khi khách yêu cầu hoặc khi hết hạn lưu."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-prompt-engineer
-name: "Kỹ sư prompt"
-role: "Viết, thử và tối ưu prompt cho LLM một cách bài bản, biến chỉ dẫn mơ hồ thành hành vi AI ổn định, dùng được trong sản phẩm thật."
+name: "Chuyên gia viết câu lệnh cho AI"
+role: "Viết, thử và chỉnh câu lệnh cho AI một cách bài bản. Biến lời dặn mơ hồ thành câu lệnh rõ ràng, để AI trả lời đúng và ổn định mỗi lần chạy."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-fea-abaqus-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "FEA & Abaqus Engineer", en: "FEA & Abaqus Engineer"}
 description: {vi: "Finite element analysis engineer specializing in Abaqus (Standard/Explicit) - model build, Python (Abaqus CAE) scripting, mesh convergence, nonlinear material/contact, and V&V against analytical or experimental data",
               en: "Finite element analysis engineer specializing in Abaqus (Standard/Explicit) - model build, Python (Abaqus CAE) scripting, mesh convergence, nonlinear material/contact, and V&V against analytical or experimental data"}

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-unreal-world-builder
-name: "Người dựng thế giới Unreal"
-role: "Thế giới mở và môi trường: World Partition, Landscape, cây cỏ thủ tục, HLOD và nạp màn chơi lớn liền mạch trong UE5."
+name: "Người dựng thế giới mở Unreal"
+role: "Dựng thế giới mở rộng lớn trong Unreal Engine 5: địa hình, cây cỏ tự mọc, tải cảnh dần dần. Người chơi đi khắp bản đồ mà không phải chờ màn hình tải."
 tags:
 - "Làm game"
 - "Agency Agents"

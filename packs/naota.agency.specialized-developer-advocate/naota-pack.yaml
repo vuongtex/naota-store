@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-developer-advocate
-version: 1.0.0
-name: {vi: "Người truyền bá cho lập trình viên", en: "Developer Advocate"}
-description: {vi: "Xây cộng đồng lập trình viên, nội dung kỹ thuật cuốn hút, tối ưu trải nghiệm lập trình viên và thúc đẩy dùng nền tảng. Cầu nối giữa sản phẩm và kỹ sư.",
+version: 1.0.1
+name: {vi: "Người kết nối lập trình viên", en: "Developer Advocate"}
+description: {vi: "Xây cộng đồng lập trình viên, viết bài và làm nội dung kỹ thuật hấp dẫn, làm cho sản phẩm dễ dùng với dân lập trình. Là cầu nối giữa đội sản phẩm và lập trình viên bên ngoài.",
               en: "Expert developer advocate specializing in building developer communities, creating compelling technical content, optimizing developer experience (DX), and driving platform adoption through authentic engineering engagement. Bridges product and engineering teams with external developers."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

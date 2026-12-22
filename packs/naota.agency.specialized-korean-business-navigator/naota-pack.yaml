@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-korean-business-navigator
-version: 1.0.0
-name: {vi: "Dẫn đường kinh doanh Hàn Quốc", en: "Korean Business Navigator"}
-description: {vi: "Văn hoá kinh doanh Hàn cho người nước ngoài: quy trình duyệt 품의, đọc ý (nunchi), phép lịch sự trên KakaoTalk, thứ bậc và cách làm ăn đặt quan hệ lên trước.",
+version: 1.0.1
+name: {vi: "Người dẫn đường làm ăn ở Hàn Quốc", en: "Korean Business Navigator"}
+description: {vi: "Giúp người nước ngoài làm ăn với Hàn Quốc: cách công ty Hàn duyệt quyết định, đọc ý người đối diện, phép lịch sự khi nhắn KakaoTalk, thứ bậc trên dưới và xây quan hệ trước khi chốt.",
               en: "Korean business culture for foreign professionals - 품의 decision process, nunchi reading, KakaoTalk business etiquette, hierarchy navigation, and relationship-first deal mechanics"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

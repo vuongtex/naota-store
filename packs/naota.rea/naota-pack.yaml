@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.rea
-version: 1.0.40
+version: 1.0.41
 name: {vi: "REA: Phân tích ngược phần mềm", en: "REA: Reverse Engineer Anything"}
 description: {vi: "Skill REA (Reverse Engineer Anything): mổ xẻ app Electron/JavaScript, tệp chạy, firmware và trang web khi không có mã nguồn, so sánh các phiên bản, dịch ngược mã. Cần cài công cụ rea (npm rea-agents).",
               en: "The REA (Reverse Engineer Anything) skill: take apart Electron/JavaScript apps, binaries, firmware and web apps with no source at hand, compare versions, decompile. Needs the rea tool (npm rea-agents)."}

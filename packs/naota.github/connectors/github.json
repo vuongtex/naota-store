@@ -45,7 +45,8 @@
       "find_duplicate", "get_*", "list_*", "search_*", "ui_get",
       "actions_get", "actions_list", "projects_get", "projects_list",
       "issue_read", "issue_artifact_read", "issue_dependency_read", "pull_request_read",
-      "repository_ruleset_read", "custom_properties_read", "github_support_docs_search"
+      "repository_ruleset_read", "custom_properties_read", "github_support_docs_search",
+      "pull_request_artifact_read"
     ],
     "write": [
       "add_*", "create_*", "update_*", "set_*", "submit_*", "manage_*", "hide_*", "unhide_*",
@@ -61,7 +62,10 @@
       "*_trigger", "actions_run_trigger",
       "create_repository_ruleset", "custom_properties_write",
       "assign_copilot_to_issue*", "create_pull_request_with_copilot",
-      "discussion_comment_write", "issue_artifact_write", "label_write", "projects_write"
+      "discussion_comment_write", "issue_artifact_write", "label_write", "projects_write",
+      "pull_request_artifact_write",
+      "*automation*", "run_automation",
+      "update_code_scanning_alert", "update_dependabot_alert", "update_secret_scanning_alert"
     ]
   },
   "call_rules": {
@@ -95,9 +99,10 @@
     }
   },
   "ghi_da_can_nhac": [
+    "list_available_automation_triggers",
     "manage_notification_subscription", "manage_repository_notification_subscription",
     "remove_sub_issue", "remove_issue_reaction", "remove_issue_comment_reaction",
     "remove_pull_request_review_comment_reaction", "run_secret_scanning"
   ],
-  "risk": "Mức Chỉ đọc: Naota chỉ đọc code, issue, Pull Request, log CI và tìm kiếm. Không thay đổi gì.\n\nMức Ghi nháp: Naota SỬA THẬT trên GitHub. Ví dụ: đẩy commit thẳng vào nhánh, tạo nhánh, sửa tệp, mở Pull Request, viết issue và bình luận, gửi review, ẩn hay hiện bình luận, mời người review, gỡ reaction, gỡ issue con, tạo và sửa nhãn, thêm và sửa mục trong Project, trả lời thảo luận. Lịch sử git vẫn giữ nên quay lại được, nhưng bình luận và review thì người khác đã đọc rồi.\n\nMức Toàn quyền mở thêm nhóm việc nguy hiểm: TRỘN Pull Request vào nhánh chính, CHẠY lại hoặc huỷ workflow GitHub Actions (có thể đưa bản thật lên mạng và tốn phút chạy Actions), xoá tệp, XOÁ REPO, xoá nhãn, xoá mục và view trong Project, xoá bình luận thảo luận, đặt luật bảo vệ nhánh, giao việc cho Copilot (tốn lượt Copilot trả phí).\n\nToken chính là hàng rào: chỉ chọn những repo và quyền bạn muốn Naota đụng tới. Token không có quyền Administration thì Naota không xoá được repo, kể cả ở mức Toàn quyền."
+  "risk": "Mức Chỉ đọc: Naota chỉ đọc code, issue, Pull Request, log CI và tìm kiếm. Không thay đổi gì.\n\nMức Ghi nháp: Naota SỬA THẬT trên GitHub. Ví dụ: đẩy commit thẳng vào nhánh, tạo nhánh, sửa tệp, mở Pull Request, viết issue và bình luận, gửi review, ẩn hay hiện bình luận, mời người review, gỡ reaction, gỡ issue con, tạo và sửa nhãn, thêm và sửa mục trong Project, trả lời thảo luận. Lịch sử git vẫn giữ nên quay lại được, nhưng bình luận và review thì người khác đã đọc rồi.\n\nMức Toàn quyền mở thêm nhóm việc nguy hiểm: TRỘN Pull Request vào nhánh chính, CHẠY lại hoặc huỷ workflow GitHub Actions (có thể đưa bản thật lên mạng và tốn phút chạy Actions), xoá tệp, XOÁ REPO, xoá nhãn, xoá mục và view trong Project, xoá bình luận thảo luận, đặt luật bảo vệ nhánh, giao việc cho Copilot (tốn lượt Copilot trả phí), tạo, sửa, xoá và chạy automation Copilot trong repo, đóng hoặc mở lại cảnh báo bảo mật (code scanning, Dependabot, secret scanning).\n\nToken chính là hàng rào: chỉ chọn những repo và quyền bạn muốn Naota đụng tới. Token không có quyền Administration thì Naota không xoá được repo, kể cả ở mức Toàn quyền."
 }

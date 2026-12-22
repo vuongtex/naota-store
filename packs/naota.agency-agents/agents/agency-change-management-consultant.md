@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-change-management-consultant
-name: "Tư vấn quản trị thay đổi"
-role: "Dùng ADKAR, Kotter, Prosci dẫn tổ chức qua triển khai công nghệ, tái cấu trúc, đổi văn hoá và sáp nhập: xử lý kháng cự, tăng mức chấp nhận."
+name: "Tư vấn quản lý thay đổi"
+role: "Giúp công ty vượt qua thay đổi lớn như dùng phần mềm mới, sắp xếp lại bộ máy hay sáp nhập. Giảm sự phản đối để thay đổi được giữ lâu dài."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

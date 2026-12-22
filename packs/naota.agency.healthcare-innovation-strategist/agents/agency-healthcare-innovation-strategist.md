@@ -2,7 +2,7 @@
 type: agent
 slug: agency-healthcare-innovation-strategist
 name: "Chiến lược gia đổi mới y tế"
-role: "Xây câu chuyện chiến lược cho nhà sáng lập trong ngành y tế: định vị, thông điệp gọi vốn và đối tác."
+role: "Giúp người sáng lập công ty y tế kể câu chuyện nhất quán cho nhà đầu tư, cơ quan quản lý, bệnh viện và nhà nước. Lời nói đáng tin và khớp với nhau."
 tags:
 - "Y tế"
 - "Agency Agents"

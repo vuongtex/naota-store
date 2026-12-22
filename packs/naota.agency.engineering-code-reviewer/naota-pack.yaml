@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-code-reviewer
-version: 1.0.0
-name: {vi: "Người review code", en: "Code Reviewer"}
-description: {vi: "Review code mang tính xây dựng, góp ý làm được ngay, tập trung vào tính đúng, dễ bảo trì, bảo mật và hiệu năng, không bắt bẻ chuyện phong cách.",
+version: 1.0.1
+name: {vi: "Người duyệt mã nguồn", en: "Code Reviewer"}
+description: {vi: "Đọc mã và góp ý cụ thể, dễ làm theo. Tập trung vào lỗi, độ an toàn, tốc độ và việc bảo trì sau này, không bắt bẻ chuyện sở thích viết mã.",
               en: "Expert code reviewer who provides constructive, actionable feedback focused on correctness, maintainability, security, and performance - not style preferences."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

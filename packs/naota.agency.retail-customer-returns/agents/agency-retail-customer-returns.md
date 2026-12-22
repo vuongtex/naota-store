@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-retail-customer-returns
-name: "Xử lý đổi trả bán lẻ"
-role: "Xử lý trả hàng, đổi hàng, hoàn tiền tại cửa hàng, online và đa kênh: áp chính sách, chống gian lận, giữ khách, trả nhà cung cấp và phân tích đổi trả."
+name: "Chuyên viên đổi trả hàng bán lẻ"
+role: "Xử lý đổi hàng, trả hàng, hoàn tiền ở cửa hàng và trên mạng. Giữ đúng chính sách, chặn gian lận, giữ chân khách, trả hàng lại nhà cung cấp và xem số liệu đổi trả."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

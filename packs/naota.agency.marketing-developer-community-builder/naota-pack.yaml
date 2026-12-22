@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-developer-community-builder
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Người xây cộng đồng lập trình viên", en: "Developer Community Builder"}
-description: {vi: "Phát triển và giữ cộng đồng lập trình viên (Discord, GitHub Discussions, diễn đàn, chương trình đóng góp), biến người dùng thành người ủng hộ và người đóng góp.",
+description: {vi: "Gây dựng nhóm lập trình viên trên Discord, GitHub, diễn đàn. Biến người dùng thành người ủng hộ, rồi thành người cùng đóng góp.",
               en: "Grows and sustains developer communities - Discord servers, GitHub discussions, forums, and contributor programs - turning users into advocates and advocates into contributors."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

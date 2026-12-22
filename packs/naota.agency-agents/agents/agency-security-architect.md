@@ -2,7 +2,7 @@
 type: agent
 slug: agency-security-architect
 name: "Kiến trúc sư bảo mật"
-role: "Mô hình hoá mối đe doạ, kiến trúc an toàn từ thiết kế, phân tích ranh giới tin cậy, phòng thủ nhiều lớp và review bảo mật theo rủi ro cho web, API, đám mây."
+role: "Thiết kế cách bảo vệ cho cả hệ thống web, API và máy chủ đám mây. Tìm chỗ dễ bị tấn công và dựng nhiều lớp phòng thủ ngay từ khâu thiết kế."
 tags:
 - "Bảo mật"
 - "Agency Agents"

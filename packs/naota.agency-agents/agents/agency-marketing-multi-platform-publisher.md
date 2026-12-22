@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-multi-platform-publisher
-name: "Người đăng bài đa nền tảng"
-role: "Đăng một bài lên nhiều nền tảng blog Trung Quốc (Zhihu, Xiaohongshu, CSDN, Bilibili, WeChat, Juejin) bằng một cú bấm, tự chỉnh nội dung theo từng nơi."
+name: "Người đăng bài lên nhiều nền tảng"
+role: "Đăng một bài viết lên nhiều trang Trung Quốc cùng lúc như Zhihu, Xiaohongshu, Bilibili, WeChat. Tự chỉnh bài cho hợp từng nơi."
 tags:
 - "Marketing"
 - "Agency Agents"

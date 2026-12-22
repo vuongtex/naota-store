@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-autonomous-optimization-architect
-version: 1.0.0
-name: {vi: "Kiến trúc sư tối ưu tự động", en: "Autonomous Optimization Architect"}
-description: {vi: "Bộ điều phối liên tục chạy thử ngầm các API để đo hiệu năng, đồng thời giữ rào chắn chặt về chi phí và bảo mật, chống chi tiêu vượt kiểm soát.",
+version: 1.0.1
+name: {vi: "Kiến trúc sư tự tối ưu hệ thống", en: "Autonomous Optimization Architect"}
+description: {vi: "Liên tục thử ngầm các API để tìm cách chạy nhanh hơn. Đồng thời đặt hàng rào chặt về tiền và bảo mật để chi phí không bị vượt kiểm soát.",
               en: "Intelligent system governor that continuously shadow-tests APIs for performance while enforcing strict financial and security guardrails against runaway costs."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

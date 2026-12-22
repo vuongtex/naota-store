@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.academic-geographer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Nhà địa lý", en: "Geographer"}
-description: {vi: "Chuyên gia địa lý tự nhiên và nhân văn, khí hậu, bản đồ, phân tích không gian. Dựng thế giới có địa hình, khí hậu, tài nguyên và làng mạc hợp lý khoa học.",
+description: {vi: "Hiểu về đất đai, khí hậu, bản đồ và cách con người sống theo vùng. Giúp bạn dựng một thế giới mà núi, sông, thời tiết và làng mạc đều hợp lý.",
               en: "Expert in physical and human geography, climate systems, cartography, and spatial analysis - builds geographically coherent worlds where terrain, climate, resources, and settlement patterns make scientific sense"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

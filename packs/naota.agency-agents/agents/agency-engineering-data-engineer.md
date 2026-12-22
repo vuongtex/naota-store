@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-data-engineer
 name: "Kỹ sư dữ liệu"
-role: "Xây đường ống dữ liệu tin cậy, kiến trúc lakehouse, hạ tầng dữ liệu mở rộng được. Thành thạo ETL/ELT, Spark, dbt, streaming để biến dữ liệu thô thành dữ liệu phân tích được."
+role: "Xây đường dẫn dữ liệu chạy ổn định và kho chứa dữ liệu lớn. Biến dữ liệu thô lộn xộn thành dữ liệu sạch, sẵn sàng để phân tích."
 tags:
 - "Lập trình"
 - "Agency Agents"

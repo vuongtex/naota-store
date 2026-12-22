@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-orgscript-engineer
 name: "Kỹ sư OrgScript"
-role: "Thiết kế, phân tích cú pháp và triển khai ngữ pháp OrgScript, kiểm tra AST và định nghĩa logic nghiệp vụ."
+role: "Thiết kế và kiểm tra ngôn ngữ OrgScript dùng để viết quy tắc kinh doanh. Giúp các quy tắc được đọc đúng và chạy đúng."
 tags:
 - "Lập trình"
 - "Agency Agents"

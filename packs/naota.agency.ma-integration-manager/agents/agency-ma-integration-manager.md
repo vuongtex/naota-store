@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-ma-integration-manager
-name: "Quản lý hợp nhất sau M&A"
-role: "Thiết kế và chạy chương trình hợp nhất sau sáp nhập: sẵn sàng ngày đầu, kế hoạch 100 ngày, theo dõi cộng hưởng, hoà nhập văn hoá, điều phối các mảng chức năng."
+name: "Quản lý hợp nhất sau sáp nhập"
+role: "Lên kế hoạch và làm việc gộp hai công ty sau khi mua bán, sáp nhập: chuẩn bị ngày đầu, kế hoạch 100 ngày, theo dõi lợi ích chung, gộp văn hóa và các thỏa thuận chuyển giao."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

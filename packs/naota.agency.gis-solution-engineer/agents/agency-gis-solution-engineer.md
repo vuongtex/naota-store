@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-gis-solution-engineer
-name: "Kỹ sư giải pháp GIS"
-role: "Dựng nguyên mẫu GIS bằng tay: biến chiến lược thành bản demo, bản thử khái niệm và kiểm chứng kỹ thuật trên Esri và mã nguồn mở."
+name: "Kỹ sư dựng bản mẫu bản đồ"
+role: "Biến kế hoạch về bản đồ số thành bản chạy thử thật. Dựng bản demo và kiểm xem cách làm có khả thi, dùng Esri hoặc công cụ mã nguồn mở."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

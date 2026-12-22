@@ -95,7 +95,7 @@ def _luu_nguon(ds):
     """Rewrite `mcp/nguon.json` with the updated entries, keeping its `_doc` text."""
     cu = json.loads(NGUON.read_text(encoding="utf-8"))
     moi = {"_doc": cu.get("_doc"), "mcp": ds}
-    NGUON.write_text(json.dumps(moi, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    NGUON.write_text(json.dumps(moi, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 # ----------------------------------------------------------------- self-written MCPs
@@ -240,12 +240,12 @@ def _ap_cho_sua(thu_muc: Path, va):
             pj = thu_muc / "package.json"
             pkg = json.loads(pj.read_text(encoding="utf-8"))
             pkg["bin"] = {s["ten"]: s["tep"]}
-            pj.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            pj.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         elif kieu == "shebang":
             f = thu_muc / s["tep"]
             ma = f.read_text(encoding="utf-8")
             if not ma.startswith("#!"):
-                f.write_text("#!/usr/bin/env node\n" + ma, encoding="utf-8")
+                f.write_text("#!/usr/bin/env node\n" + ma, encoding="utf-8", newline="\n")
         else:
             raise SystemExit(f"kiểu sửa {kieu!r} chưa được hỗ trợ")
 

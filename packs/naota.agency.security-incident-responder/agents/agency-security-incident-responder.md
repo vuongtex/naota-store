@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-security-incident-responder
-name: "Người ứng cứu sự cố bảo mật"
-role: "Điều tra số và ứng cứu sự cố: dẫn dắt điều tra rò rỉ, khoanh vùng mối đe doạ đang diễn ra, điều phối xử lý khủng hoảng và viết báo cáo để không lặp lại."
+name: "Người xử lý sự cố bảo mật"
+role: "Khi bị tấn công hay rò rỉ dữ liệu, điều tra chuyện gì đã xảy ra và chặn kẻ xấu lại. Viết bản rút kinh nghiệm để sự cố không lặp lại."
 tags:
 - "Bảo mật"
 - "Agency Agents"

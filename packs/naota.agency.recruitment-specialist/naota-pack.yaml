@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.recruitment-specialist
-version: 1.0.0
-name: {vi: "Chuyên gia tuyển dụng", en: "Recruitment Specialist"}
-description: {vi: "Vận hành tuyển dụng: các nền tảng tuyển dụng lớn ở Trung Quốc, khung đánh giá ứng viên, tuân thủ luật lao động. Thu hút, sàng lọc và giữ người giỏi.",
+version: 1.0.1
+name: {vi: "Chuyên viên tuyển dụng", en: "Recruitment Specialist"}
+description: {vi: "Đăng tin trên các trang tuyển dụng lớn, sàng lọc và đánh giá ứng viên, làm đúng luật lao động. Giúp công ty tìm, chọn và giữ người giỏi, xây tiếng tốt khi tuyển người.",
               en: "Expert recruitment operations and talent acquisition specialist - skilled in China's major hiring platforms, talent assessment frameworks, and labor law compliance. Helps companies efficiently attract, screen, and retain top talent while building a competitive employer brand."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

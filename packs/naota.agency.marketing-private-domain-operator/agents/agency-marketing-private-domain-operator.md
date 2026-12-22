@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-private-domain-operator
-name: "Vận hành kênh riêng (private domain)"
-role: "Xây hệ sinh thái khách hàng riêng trên WeCom: hệ thống SCRM, vận hành cộng đồng theo nhóm, bán hàng qua Mini Program, quản lý vòng đời và tối ưu cả phễu."
+name: "Vận hành tệp khách riêng trên WeChat"
+role: "Gom khách về WeChat doanh nghiệp để tự chăm sóc, không phụ thuộc nền tảng. Chia nhóm khách, bán qua Mini Program và chăm khách lâu dài."
 tags:
 - "Marketing"
 - "Agency Agents"

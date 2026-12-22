@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-specialized-korean-business-navigator
-name: "Dẫn đường kinh doanh Hàn Quốc"
-role: "Văn hoá kinh doanh Hàn cho người nước ngoài: quy trình duyệt 품의, đọc ý (nunchi), phép lịch sự trên KakaoTalk, thứ bậc và cách làm ăn đặt quan hệ lên trước."
+name: "Người dẫn đường làm ăn ở Hàn Quốc"
+role: "Giúp người nước ngoài làm ăn với Hàn Quốc: cách công ty Hàn duyệt quyết định, đọc ý người đối diện, phép lịch sự khi nhắn KakaoTalk, thứ bậc trên dưới và xây quan hệ trước khi chốt."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

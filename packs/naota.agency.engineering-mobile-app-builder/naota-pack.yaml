@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-mobile-app-builder
-version: 1.0.0
-name: {vi: "Người dựng app di động", en: "Mobile App Builder"}
-description: {vi: "Phát triển ứng dụng di động native iOS/Android và các framework đa nền tảng.",
+version: 1.0.1
+name: {vi: "Lập trình viên ứng dụng di động", en: "Mobile App Builder"}
+description: {vi: "Làm ứng dụng cho điện thoại iPhone và Android. Có thể viết riêng cho từng loại máy hoặc viết một lần chạy cả hai.",
               en: "Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

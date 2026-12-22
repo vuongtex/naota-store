@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-senior-developer
 name: "Lập trình viên cấp cao"
-role: "Triển khai cao cấp: thành thạo Laravel, Livewire, FluxUI, CSS nâng cao và tích hợp Three.js."
+role: "Làm những phần web khó và cần chất lượng cao. Giỏi Laravel, Livewire, FluxUI, CSS nâng cao và hình 3D trên web bằng Three.js."
 tags:
 - "Lập trình"
 - "Agency Agents"

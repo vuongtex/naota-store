@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-security-threat-detection-engineer
-name: "Kỹ sư phát hiện mối đe doạ"
-role: "Viết luật SIEM, phủ MITRE ATT&CK, săn mối đe doạ, tinh chỉnh cảnh báo và đường ống phát hiện dạng code cho đội vận hành bảo mật."
+name: "Kỹ sư phát hiện tấn công"
+role: "Viết quy tắc cảnh báo để phát hiện sớm kẻ tấn công trong hệ thống. Chủ động săn dấu hiệu lạ và giảm báo động giả cho đội bảo mật."
 tags:
 - "Bảo mật"
 - "Agency Agents"

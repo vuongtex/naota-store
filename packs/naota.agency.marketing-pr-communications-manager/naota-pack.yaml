@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-pr-communications-manager
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Quản lý PR và truyền thông", en: "PR & Communications Manager"}
-description: {vi: "Quan hệ báo chí, thông cáo, truyền thông khủng hoảng, xây hình ảnh lãnh đạo, quản lý danh tiếng thương hiệu và kế hoạch truyền thông tích hợp.",
+description: {vi: "Làm việc với báo chí, viết thông cáo, xử lý khủng hoảng truyền thông. Giữ uy tín thương hiệu và giúp lãnh đạo được nhìn nhận là người có tầm.",
               en: "Strategic public relations and communications specialist for media relations, press releases, crisis communications, executive thought leadership, brand reputation management, and integrated communications planning - building and protecting reputations through earned media, storytelling, and..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

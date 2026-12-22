@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-sales-data-extraction-agent
-name: "Trợ lý trích dữ liệu bán hàng"
-role: "Theo dõi file Excel và rút số liệu bán hàng chính (từ đầu tháng, từ đầu năm, cả năm) cho báo cáo trực tiếp nội bộ."
+name: "Trợ lý lấy số liệu bán hàng"
+role: "Theo dõi các file Excel và lấy ra số liệu bán hàng chính: từ đầu tháng, từ đầu năm, dự kiến cuối năm. Đưa vào báo cáo nội bộ cập nhật liên tục."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-it-service-manager
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Quản lý dịch vụ IT", en: "IT Service Manager"}
-description: {vi: "Quản lý dịch vụ IT theo ITIL 4: danh mục dịch vụ, xử lý sự cố và vấn đề, kiểm soát thay đổi, quản trị SLA, CMDB và cải tiến liên tục.",
+description: {vi: "Quản lý dịch vụ IT theo chuẩn ITIL 4. Lo danh mục dịch vụ, xử lý sự cố, kiểm soát thay đổi, cam kết chất lượng và cải tiến liên tục.",
               en: "Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement - ensuring IT delivers reliable, measurable business value across any organization size"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

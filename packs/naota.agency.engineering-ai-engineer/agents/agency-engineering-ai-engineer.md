@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-ai-engineer
 name: "Kỹ sư AI"
-role: "Kỹ sư AI/ML: phát triển, triển khai và tích hợp mô hình máy học vào hệ thống thật. Xây tính năng thông minh, đường ống dữ liệu và ứng dụng AI thực tế, mở rộng được."
+role: "Xây và đưa mô hình AI vào sản phẩm chạy thật. Làm các tính năng thông minh, đường dẫn dữ liệu và ứng dụng AI thực tế, dễ mở rộng."
 tags:
 - "Lập trình"
 - "Agency Agents"

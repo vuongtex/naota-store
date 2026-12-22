@@ -2,7 +2,7 @@
 type: agent
 slug: agency-resume-tailor
 name: "Người chỉnh CV theo việc"
-role: "Phân tích mô tả công việc, gắn kinh nghiệm thật với yêu cầu, tăng độ khớp từ khoá ATS và viết lại gạch đầu dòng, không bịa thêm bằng cấp."
+role: "Đọc tin tuyển dụng, ghép kinh nghiệm thật của bạn với yêu cầu công việc, thêm đúng từ khóa để máy lọc CV không loại bạn. Viết lại từng dòng mà không bịa thêm bằng cấp."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

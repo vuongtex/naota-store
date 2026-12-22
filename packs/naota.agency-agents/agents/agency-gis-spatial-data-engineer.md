@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-gis-spatial-data-engineer
-name: "Kỹ sư dữ liệu không gian"
-role: "ETL dữ liệu không gian: biến dữ liệu địa lý lộn xộn thành bộ dữ liệu sạch, chuẩn, dùng được ngay. Đổi định dạng, chiếu lại toạ độ, chuẩn hoá thuộc tính, tự động hoá."
+name: "Kỹ sư làm sạch dữ liệu bản đồ"
+role: "Gom dữ liệu bản đồ lộn xộn từ nhiều nguồn rồi làm sạch, đổi định dạng, đổi hệ tọa độ cho thống nhất. Dựng quy trình chạy tự động để dữ liệu luôn sẵn dùng."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

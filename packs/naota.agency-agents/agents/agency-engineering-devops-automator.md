@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-devops-automator
-name: "Kỹ sư tự động hoá DevOps"
-role: "Tự động hoá hạ tầng, dựng đường ống CI/CD và vận hành hệ thống trên đám mây."
+name: "Kỹ sư tự động hóa DevOps"
+role: "Tự động hóa việc dựng hạ tầng và việc kiểm tra, đưa mã lên máy chủ. Giúp hệ thống trên đám mây chạy đều, ít phải làm tay."
 tags:
 - "Lập trình"
 - "Agency Agents"

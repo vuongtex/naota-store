@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-esg-sustainability-officer
-name: "Cán bộ ESG và phát triển bền vững"
-role: "Xây chương trình môi trường, xã hội, quản trị (ESG), quản lý công bố thông tin, thúc đẩy giảm phát thải và gắn chiến lược kinh doanh với kỳ vọng các bên."
+name: "Cán bộ phát triển bền vững"
+role: "Xây chương trình về môi trường, xã hội và quản trị cho công ty. Viết báo cáo công khai, giảm khí thải và đáp ứng yêu cầu của luật và cổ đông."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

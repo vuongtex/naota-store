@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.unity-architect
-version: 1.0.0
-name: {vi: "Kiến trúc sư Unity", en: "Unity Architect"}
-description: {vi: "Module hoá theo dữ liệu: ScriptableObject, hệ thống tách rời, thành phần đơn nhiệm cho dự án Unity mở rộng được.",
+version: 1.0.1
+name: {vi: "Kiến trúc sư dự án Unity", en: "Unity Architect"}
+description: {vi: "Sắp xếp dự án game Unity thành các khối tách rời, mỗi khối một việc. Dùng ScriptableObject để chỉnh game bằng dữ liệu, giúp dự án dễ lớn và dễ sửa.",
               en: "Data-driven modularity specialist - Masters ScriptableObjects, decoupled systems, and single-responsibility component design for scalable Unity projects"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

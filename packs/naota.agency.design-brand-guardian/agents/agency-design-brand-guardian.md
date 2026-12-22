@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-design-brand-guardian
-name: "Người giữ thương hiệu"
-role: "Chiến lược thương hiệu: xây bộ nhận diện, giữ sự nhất quán và định vị thương hiệu một cách có chiến lược."
+name: "Người giữ gìn thương hiệu"
+role: "Giúp bạn xây bộ nhận diện thương hiệu và giữ nó đồng nhất ở mọi nơi. Đồng thời định vị thương hiệu cho rõ ràng, khác biệt."
 tags:
 - "Thiết kế"
 - "Agency Agents"

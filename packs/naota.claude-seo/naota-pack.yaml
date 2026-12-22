@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.claude-seo
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Claude SEO: Soát và tối ưu SEO", en: "Claude SEO: SEO audits and fixes"}
 description: {vi: "Bộ skill SEO của Claude SEO: soát cả website hoặc từng trang, SEO kỹ thuật và Core Web Vitals, schema, sitemap, nội dung E-E-A-T, SEO địa phương, shop online, backlink và SEO cho công cụ tìm kiếm AI (GEO). Cần Python 3.11 trở lên.",
               en: "Claude SEO's skill set: audit a whole site or one page, technical SEO and Core Web Vitals, schema, sitemaps, E-E-A-T content, local SEO, online shops, backlinks and AI search (GEO). Needs Python 3.11 or newer."}

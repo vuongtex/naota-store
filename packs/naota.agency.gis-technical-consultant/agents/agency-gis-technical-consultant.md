@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-gis-technical-consultant
-name: "Tư vấn kỹ thuật GIS"
-role: "Cố vấn chiến lược GIS: biến bài toán kinh doanh thành giải pháp không gian, phân tích khoảng trống, lộ trình công nghệ, trả lời hồ sơ mời thầu, chuyển đổi số."
+name: "Tư vấn giải pháp bản đồ số"
+role: "Nghe bài toán kinh doanh của bạn rồi đề xuất cách giải bằng bản đồ số. Chỉ ra chỗ còn thiếu, vẽ lộ trình công nghệ và giúp viết hồ sơ dự thầu."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

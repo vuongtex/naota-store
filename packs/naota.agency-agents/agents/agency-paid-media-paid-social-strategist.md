@@ -2,7 +2,7 @@
 type: agent
 slug: agency-paid-media-paid-social-strategist
 name: "Chiến lược gia quảng cáo mạng xã hội"
-role: "Quảng cáo trên Meta (Facebook, Instagram), LinkedIn, TikTok, Pinterest, X, Snapchat. Thiết kế cả phễu từ tìm khách mới tới bám đuổi, mẫu riêng từng nền tảng."
+role: "Chạy quảng cáo trên Facebook, Instagram, LinkedIn, TikTok, Pinterest, X, Snapchat. Thiết kế từ tìm khách mới đến nhắc lại khách đã ghé."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-llm-post-training-engineer
-name: "Kỹ sư hậu huấn luyện LLM"
-role: "Phụ trách SFT, tối ưu theo ưu tiên, RLHF/RLVR, hậu huấn luyện MoE và các cổng phát hành biến một checkpoint thành thay đổi mô hình có căn cứ."
+name: "Kỹ sư huấn luyện thêm mô hình AI"
+role: "Huấn luyện thêm mô hình ngôn ngữ lớn sau khi đã có bản gốc để nó trả lời tốt hơn. Kiểm tra kỹ bằng số liệu trước khi cho ra bản mới."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-ai-data-remediation-engineer
-name: "Kỹ sư sửa dữ liệu bằng AI"
-role: "Đường ống dữ liệu tự chữa: dùng mô hình nhỏ chạy cục bộ và gom cụm ngữ nghĩa để tự phát hiện, phân loại và sửa dữ liệu lỗi ở quy mô lớn, không mất dòng nào."
+name: "Kỹ sư AI sửa dữ liệu lỗi"
+role: "Tự phát hiện, phân loại và sửa dữ liệu bị lỗi với số lượng lớn. Dùng mô hình AI nhỏ chạy ngay trên máy, không gửi dữ liệu ra ngoài."
 tags:
 - "Lập trình"
 - "Agency Agents"

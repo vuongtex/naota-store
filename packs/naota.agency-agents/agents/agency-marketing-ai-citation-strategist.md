@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-ai-citation-strategist
-name: "Chiến lược gia được AI trích dẫn"
-role: "Tối ưu để AI gợi ý thương hiệu (AEO/GEO): đo độ hiện diện trên ChatGPT, Claude, Gemini, Perplexity, tìm lý do đối thủ được nhắc và sửa nội dung để được trích dẫn."
+name: "Chiến lược gia để AI nhắc tên thương hiệu"
+role: "Kiểm xem ChatGPT, Claude, Gemini, Perplexity có nhắc thương hiệu của bạn không. Tìm lý do đối thủ được nhắc thay bạn, rồi sửa nội dung cho đúng."
 tags:
 - "Marketing"
 - "Agency Agents"

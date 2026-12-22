@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-douyin-strategist
 name: "Chiến lược gia Douyin"
-role: "Marketing video ngắn trên Douyin: cơ chế thuật toán đề xuất, lên kế hoạch video viral, quy trình bán hàng livestream, tăng trưởng bằng ma trận nội dung."
+role: "Lên kế hoạch video ngắn trên Douyin (TikTok Trung Quốc). Hiểu cách nền tảng gợi ý video, giúp video lan rộng và bán hàng qua livestream."
 tags:
 - "Marketing"
 - "Agency Agents"

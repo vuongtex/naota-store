@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-api-tester
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Người kiểm thử API", en: "API Tester"}
-description: {vi: "Kiểm thử API toàn diện, kiểm thử hiệu năng và đảm bảo chất lượng cho mọi hệ thống và tích hợp bên thứ ba.",
+description: {vi: "Kiểm tra API có chạy đúng, nhanh và ổn định không, kể cả khi nối với dịch vụ bên ngoài. Tìm lỗi trước khi khách gặp phải.",
               en: "Expert API testing specialist focused on comprehensive API validation, performance testing, and quality assurance across all systems and third-party integrations"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

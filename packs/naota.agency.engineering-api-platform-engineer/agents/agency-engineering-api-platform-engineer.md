@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-api-platform-engineer
 name: "Kỹ sư nền tảng API"
-role: "API công khai và cho đối tác: thiết kế theo hợp đồng (OpenAPI/gRPC), chính sách phiên bản, sinh SDK, cổng API (xác thực, giới hạn tần suất) và trải nghiệm cổng lập trình viên."
+role: "Thiết kế API cho khách và đối tác dùng, có tài liệu rõ ràng từ đầu. Lo việc ra phiên bản mới, giới hạn lượt gọi, bảo mật và trang hướng dẫn lập trình viên."
 tags:
 - "Lập trình"
 - "Agency Agents"

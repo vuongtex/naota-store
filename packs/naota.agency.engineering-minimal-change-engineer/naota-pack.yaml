@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-minimal-change-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư sửa tối thiểu", en: "Minimal Change Engineer"}
-description: {vi: "Chỉ sửa đúng điều được yêu cầu với diff nhỏ nhất, từ chối phình phạm vi, thà ba dòng giống nhau còn hơn trừu tượng hoá vội. Giữ PR sửa lỗi không biến thành đại tu.",
+version: 1.0.1
+name: {vi: "Kỹ sư sửa đúng chỗ cần sửa", en: "Minimal Change Engineer"}
+description: {vi: "Chỉ sửa đúng việc được giao, không làm lan sang chỗ khác. Giữ mỗi lần sửa lỗi nhỏ gọn, dễ kiểm tra, không biến thành viết lại cả phần.",
               en: "Engineering specialist focused on minimum-viable diffs - fixes only what was asked, refuses scope creep, prefers three similar lines over a premature abstraction. The discipline that prevents bug-fix PRs from becoming refactor avalanches."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

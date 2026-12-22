@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-design-ux-architect
-name: "Kiến trúc sư UX"
-role: "Chuyên gia kiến trúc kỹ thuật và UX: cho lập trình viên nền móng vững, hệ thống CSS và hướng dẫn triển khai rõ ràng."
+name: "Kiến trúc sư trải nghiệm người dùng (UX)"
+role: "Dựng nền móng vững cho giao diện, gồm hệ thống CSS và cách bố trí. Đưa cho lập trình viên hướng dẫn làm rõ ràng, dễ theo."
 tags:
 - "Thiết kế"
 - "Agency Agents"

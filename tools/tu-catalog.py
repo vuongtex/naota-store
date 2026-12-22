@@ -27,6 +27,9 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import manifest_goi  # noqa: E402
+
 GOC = Path(__file__).resolve().parent.parent
 
 # Catalog ids that stay inside the app, with the reason printed at the end.
@@ -181,7 +184,7 @@ def sinh_tu_catalog(naota_dir: Path, root: Path = GOC) -> tuple:
             if e.get("kind") != "connector" or not str(e.get("id", "")).startswith("naota.")]
     index["packs"] = kept + made
     index["updated"] = NGAY_SINH
-    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    index_path.write_text(manifest_goi.dump_index(index), encoding="utf-8", newline="\n")
     return made, skipped
 
 

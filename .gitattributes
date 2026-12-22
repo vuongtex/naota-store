@@ -1,14 +1,14 @@
-# Mã nguồn gói LUÔN dùng LF, trên mọi hệ điều hành.
-#
-# Không ràng buộc chỗ này thì Windows checkout ra CRLF, `tools/dong-goi.py` đóng gói đúng những
-# byte đó, và tệp .zip ra một `sha256` KHÁC con số trong index.json - dù không ai sửa một chữ
-# nào. Naota đối chiếu dấu vân tay ngay khi tải xong nên nó sẽ từ chối cài, và người đóng góp
-# không tài nào hiểu vì sao.
+# Pack sources are stored and checked out with LF line endings on every OS.
+# A Windows checkout with CRLF would make tools/dong-goi.py zip different bytes,
+# the sha256 would drift from index.json, and NAOTA would refuse the download.
 * text=auto eol=lf
 
-# Tệp phát hành là nhị phân - đụng vào một byte là hỏng cả gói.
+# Release files and images are binary: never touch their bytes.
 *.zip binary
+*.tgz binary
 *.png binary
 *.jpg binary
 *.gif binary
 *.webp binary
+*.ttf binary
+*.mp3 binary

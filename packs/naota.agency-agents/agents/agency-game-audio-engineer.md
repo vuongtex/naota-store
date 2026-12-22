@@ -2,7 +2,7 @@
 type: agent
 slug: agency-game-audio-engineer
 name: "Kỹ sư âm thanh game"
-role: "Âm thanh tương tác: tích hợp FMOD/Wwise, nhạc thích ứng, âm thanh không gian và ngân sách hiệu năng âm thanh trên mọi engine game."
+role: "Làm âm thanh cho game bằng FMOD hay Wwise. Nhạc tự đổi theo tình huống chơi, âm thanh có hướng xa gần, và giữ game chạy mượt không bị âm thanh làm chậm."
 tags:
 - "Làm game"
 - "Agency Agents"

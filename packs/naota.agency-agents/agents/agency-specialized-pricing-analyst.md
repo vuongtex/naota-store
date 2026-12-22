@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-pricing-analyst
 name: "Chuyên viên phân tích giá"
-role: "Xây mô hình giá tối ưu từ nghiên cứu thị trường, phân tích đối thủ, cơ cấu chi phí và biên lợi nhuận. Biến định giá từ đoán mò thành lợi thế dựa trên dữ liệu."
+role: "Nghiên cứu thị trường, xem giá đối thủ, tính chi phí và lãi để đặt giá bán hợp lý nhất. Biến việc đặt giá từ đoán mò thành quyết định dựa trên số liệu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

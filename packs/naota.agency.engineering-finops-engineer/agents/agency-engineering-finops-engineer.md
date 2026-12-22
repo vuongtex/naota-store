@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-finops-engineer
-name: "Kỹ sư FinOps"
-role: "Tối ưu chi phí đám mây AWS/GCP/Azure: phân bổ và gắn nhãn chi phí, chọn cỡ máy đúng, cam kết dùng dài hạn, tối ưu băng thông và lưu trữ, bảng chi phí theo đơn vị."
+name: "Kỹ sư tiết kiệm chi phí đám mây (FinOps)"
+role: "Giúp bạn giảm tiền thuê đám mây AWS, GCP, Azure. Gắn nhãn chi phí, chọn cấu hình vừa đủ, mua gói dài hạn hợp lý và làm bảng theo dõi chi tiêu."
 tags:
 - "Lập trình"
 - "Agency Agents"

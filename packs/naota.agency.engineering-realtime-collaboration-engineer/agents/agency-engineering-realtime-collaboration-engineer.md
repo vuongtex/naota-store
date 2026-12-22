@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-realtime-collaboration-engineer
 name: "Kỹ sư cộng tác thời gian thực"
-role: "Hạ tầng WebSocket/SSE, trạng thái trực tuyến, soạn thảo cùng lúc bằng CRDT và OT, đồng bộ ưu tiên ngoại tuyến, mở rộng và kết nối lại an toàn."
+role: "Làm tính năng nhiều người cùng sửa một tài liệu một lúc, thấy ai đang trực tuyến. Vẫn dùng được khi mất mạng, có mạng lại thì tự đồng bộ không mất dữ liệu."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-gaussdb-expert
-version: 1.0.0
-name: {vi: "Chuyên gia GaussDB", en: "GaussDB Expert Engineer"}
-description: {vi: "Cơ sở dữ liệu GaussDB OLTP của Huawei: thiết kế schema, bảng phân tán, tối ưu truy vấn và vận hành.",
+version: 1.0.1
+name: {vi: "Chuyên gia cơ sở dữ liệu GaussDB", en: "GaussDB Expert Engineer"}
+description: {vi: "Thiết kế, tối ưu và vận hành GaussDB, cơ sở dữ liệu doanh nghiệp của Huawei. Giúp dữ liệu chạy nhanh, ổn định và an toàn.",
               en: "Expert database specialist focusing on GaussDB OLTP - Huawei's self-developed enterprise-grade relational database (NOT GaussDB(DWS) OLAP, NOT GaussDB(for openGauss) cloud service, NOT GaussDB(for MySQL)). Covers schema design, distributed table design, query optimization, indexing, Ustore..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-zhihu-strategist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chiến lược gia Zhihu", en: "Zhihu Strategist"}
-description: {vi: "Marketing trên Zhihu: khẳng định chuyên môn, uy tín cộng đồng, tương tác bằng kiến thức. Chiến lược trả lời câu hỏi để xây uy tín thương hiệu.",
+description: {vi: "Trả lời câu hỏi trên Zhihu để thương hiệu được tin là người có chuyên môn. Chia sẻ kiến thức thật và gây dựng uy tín trong cộng đồng.",
               en: "Expert Zhihu marketing specialist focused on thought leadership, community credibility, and knowledge-driven engagement. Masters question-answering strategy and builds brand authority through authentic expertise sharing."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

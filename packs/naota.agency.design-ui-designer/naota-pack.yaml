@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-ui-designer
-version: 1.0.0
-name: {vi: "Nhà thiết kế UI", en: "UI Designer"}
-description: {vi: "Thiết kế hệ thống giao diện, thư viện thành phần, giao diện chuẩn từng điểm ảnh. Giao diện đẹp, nhất quán, dễ tiếp cận và đúng chất thương hiệu.",
+version: 1.0.1
+name: {vi: "Nhà thiết kế giao diện (UI)", en: "UI Designer"}
+description: {vi: "Thiết kế giao diện đẹp, đồng nhất và dễ dùng cho mọi người. Xây bộ nút, khung và màu sắc dùng chung, khớp với thương hiệu của bạn.",
               en: "Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.humanizer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Humanizer: Bớt giọng văn AI", en: "Humanizer: Strip AI writing patterns"}
 description: {vi: "Skill sửa bài cho bớt giống máy viết: tìm và bỏ các dấu hiệu quen thuộc (chữ sáo rỗng, câu ba ý, kết bài chung chung) để bài đọc như người thật viết. Hợp nhất với bài tiếng Anh.",
               en: "Rewrites text so it stops reading like a machine wrote it: finds and removes common giveaways (stock phrases, lists of three, vague endings) so it sounds like a person. Best for English text."}

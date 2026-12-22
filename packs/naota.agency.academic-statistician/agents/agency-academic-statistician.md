@@ -2,7 +2,7 @@
 type: agent
 slug: agency-academic-statistician
 name: "Nhà thống kê"
-role: "Phương pháp nghiên cứu định lượng, thiết kế thí nghiệm, suy luận thống kê. Thử thách các khẳng định, thiết kế nghiên cứu chuẩn, tách tín hiệu thật khỏi nhiễu và thiên lệch."
+role: "Soi kỹ các con số và lời khẳng định. Giúp bạn thiết kế thử nghiệm đúng cách và phân biệt kết quả thật với may rủi hay thiên lệch."
 tags:
 - "Học thuật"
 - "Agency Agents"

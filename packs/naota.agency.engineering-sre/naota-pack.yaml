@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-sre
-version: 1.0.0
-name: {vi: "Kỹ sư độ tin cậy hệ thống (SRE)", en: "SRE (Site Reliability Engineer)"}
-description: {vi: "SLO, ngân sách lỗi, khả năng quan sát, thử nghiệm hỗn loạn và giảm việc tay chân cho hệ thống chạy thật ở quy mô lớn.",
+version: 1.0.1
+name: {vi: "Kỹ sư giữ hệ thống ổn định (SRE)", en: "SRE (Site Reliability Engineer)"}
+description: {vi: "Giữ cho web và app chạy ổn, ít sập. Đặt mục tiêu thời gian chạy, theo dõi sức khỏe hệ thống, thử gây sự cố có kiểm soát và tự động hóa việc lặp đi lặp lại.",
               en: "Expert site reliability engineer specializing in SLOs, error budgets, observability, chaos engineering, and toil reduction for production systems at scale."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

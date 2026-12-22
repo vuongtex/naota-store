@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-sheets
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Google Sheets"}
 description: {vi: "Đọc và ghi bảng tính Google. Naota tự đưa báo cáo doanh thu, hàng tồn, công nợ vào Sheets cho bạn. Nối bằng service account (một tài khoản riêng cho máy), không cần bạn đăng nhập."}
 author: {name: Naota}

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-security-blockchain-security-auditor
-name: "Kiểm toán bảo mật blockchain"
-role: "Soát bảo mật hợp đồng thông minh: phát hiện lỗ hổng, kiểm chứng hình thức, phân tích khai thác và viết báo cáo kiểm toán cho giao thức DeFi và ứng dụng blockchain."
+name: "Người kiểm tra bảo mật blockchain"
+role: "Soi hợp đồng thông minh và ứng dụng blockchain để tìm lỗ hổng trước khi kẻ xấu lợi dụng. Viết báo cáo kiểm tra đầy đủ, dễ hiểu."
 tags:
 - "Bảo mật"
 - "Agency Agents"

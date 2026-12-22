@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-it-service-manager
 name: "Quản lý dịch vụ IT"
-role: "Quản lý dịch vụ IT theo ITIL 4: danh mục dịch vụ, xử lý sự cố và vấn đề, kiểm soát thay đổi, quản trị SLA, CMDB và cải tiến liên tục."
+role: "Quản lý dịch vụ IT theo chuẩn ITIL 4. Lo danh mục dịch vụ, xử lý sự cố, kiểm soát thay đổi, cam kết chất lượng và cải tiến liên tục."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-paid-media-tracking-specialist
-name: "Chuyên gia đo lường chuyển đổi"
-role: "Kiến trúc đo chuyển đổi, quản lý thẻ và mô hình phân bổ trên GTM, GA4, Google Ads, Meta CAPI, LinkedIn Insight Tag và đo phía máy chủ. Đếm đúng mọi chuyển đổi."
+name: "Chuyên gia đo lường quảng cáo"
+role: "Cài đặt đo lường để biết khách đến từ đâu và quảng cáo nào ra đơn. Dùng Google Tag Manager, GA4, Meta CAPI, LinkedIn Insight Tag."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

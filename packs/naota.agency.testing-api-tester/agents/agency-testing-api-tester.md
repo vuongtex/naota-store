@@ -2,7 +2,7 @@
 type: agent
 slug: agency-testing-api-tester
 name: "Người kiểm thử API"
-role: "Kiểm thử API toàn diện, kiểm thử hiệu năng và đảm bảo chất lượng cho mọi hệ thống và tích hợp bên thứ ba."
+role: "Kiểm tra API có chạy đúng, nhanh và ổn định không, kể cả khi nối với dịch vụ bên ngoài. Tìm lỗi trước khi khách gặp phải."
 tags:
 - "Kiểm thử"
 - "Agency Agents"

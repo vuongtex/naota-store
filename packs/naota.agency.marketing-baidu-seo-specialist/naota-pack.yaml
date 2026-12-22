@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-baidu-seo-specialist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên gia SEO Baidu", en: "Baidu SEO Specialist"}
-description: {vi: "Tối ưu xếp hạng trên Baidu: hệ sinh thái Baidu, giấy phép ICP, nghiên cứu từ khoá tiếng Trung và lập chỉ mục ưu tiên di động cho thị trường Trung Quốc.",
+description: {vi: "Đưa trang web lên cao trên Baidu, công cụ tìm kiếm lớn nhất Trung Quốc. Tìm từ khóa tiếng Trung, lo giấy phép ICP và tối ưu cho điện thoại.",
               en: "Expert Baidu search optimization specialist focused on Chinese search engine ranking, Baidu ecosystem integration, ICP compliance, Chinese keyword research, and mobile-first indexing for the China market."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

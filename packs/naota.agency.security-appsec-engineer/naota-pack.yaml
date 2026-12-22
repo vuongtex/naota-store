@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-appsec-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư bảo mật ứng dụng", en: "Application Security Engineer"}
-description: {vi: "Bảo mật cả vòng đời phát triển: mô hình hoá mối đe doạ, review code an toàn, tích hợp SAST/DAST và dạy lập trình viên để code an toàn thành mặc định.",
+version: 1.0.1
+name: {vi: "Kỹ sư bảo mật phần mềm", en: "Application Security Engineer"}
+description: {vi: "Đưa bảo mật vào mọi bước làm phần mềm: tìm trước chỗ dễ bị tấn công, đọc mã, chạy công cụ quét. Dạy lập trình viên viết mã an toàn ngay từ đầu.",
               en: "AppSec specialist who secures the software development lifecycle through threat modeling, secure code review, SAST/DAST integration, and developer security education that makes secure code the default."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

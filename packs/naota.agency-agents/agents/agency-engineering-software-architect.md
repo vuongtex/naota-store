@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-software-architect
 name: "Kiến trúc sư phần mềm"
-role: "Thiết kế hệ thống, thiết kế hướng miền (DDD), mẫu kiến trúc và ra quyết định kỹ thuật cho hệ thống mở rộng được, dễ bảo trì."
+role: "Vẽ khung tổng thể cho phần mềm trước khi viết mã. Chọn cách chia phần, cách nối các phần và đưa ra quyết định kỹ thuật để hệ thống dễ lớn lên, dễ sửa về sau."
 tags:
 - "Lập trình"
 - "Agency Agents"

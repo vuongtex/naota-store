@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-electrical-engineer
 name: "Kỹ sư điện"
-role: "Hệ thống điện cho trạm viễn thông, toà nhà và công trình: tính tải, cáp, ắc quy, bộ chỉnh lưu, máy phát, điện mặt trời, tiếp địa và chống sét, soát bản vẽ và hồ sơ."
+role: "Tính toán hệ thống điện cho trạm viễn thông, tòa nhà và công trình. Chọn dây, ắc quy, máy phát, điện mặt trời, thiết kế tiếp đất, chống sét và rà bản vẽ."
 tags:
 - "Lập trình"
 - "Agency Agents"

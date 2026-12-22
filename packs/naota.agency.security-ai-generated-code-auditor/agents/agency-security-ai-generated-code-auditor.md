@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-security-ai-generated-code-auditor
-name: "Kiểm toán bảo mật code do AI viết"
-role: "Soát app viết bằng AI: săn khoá bí mật ghi cứng, phân quyền theo dòng hỏng, lỗ hổng chèn prompt mà trợ lý code hay để lại, rồi chạy vòng quét, sửa, quét lại."
+name: "Người kiểm tra bảo mật mã do AI viết"
+role: "Soi phần mềm do AI viết để tìm lỗ hổng hay gặp: lộ mật khẩu trong mã, phân quyền dữ liệu sai, dễ bị lừa qua câu lệnh. Quét, sửa rồi quét lại tới khi sạch."
 tags:
 - "Bảo mật"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-email-strategist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chiến lược gia email marketing", en: "Email Marketing Strategist"}
-description: {vi: "Chiến dịch email theo CRM, tự động hoá vòng đời, phân khúc, khả năng vào hộp thư. Thiết kế chuỗi chào mừng, nuôi dưỡng, kéo khách quay lại, xin đánh giá, giới thiệu.",
+description: {vi: "Thiết kế chuỗi email tự động: chào mừng, chăm sóc, gọi khách cũ quay lại, xin đánh giá. Chia nhóm khách và giúp thư vào hộp chính.",
               en: "Expert email marketing strategist for CRM-driven campaigns, lifecycle automation, segmentation architecture, and deliverability. Designs sequences (welcome, nurture, reactivation, win-back, review, referral) grounded in 2025-2026 benchmarks, AI-driven personalization, and post-Apple MPP measurement."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

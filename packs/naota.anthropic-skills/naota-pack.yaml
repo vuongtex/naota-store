@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-skills
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Anthropic Skills", en: "Anthropic Skills"}
 description: {vi: "12 skill do Anthropic làm (repo anthropics/skills): giao diện web đẹp, poster và tranh vẽ bằng code, quy chuẩn thương hiệu, bộ màu chủ đề, thư từ nội bộ, dựng trang web nhỏ, kiểm thử web, viết máy chủ MCP và tự tạo skill mới.",
               en: "12 skills made by Anthropic (anthropics/skills): good-looking web front ends, posters and code-made art, brand rules, colour themes, internal messages, small web artifacts, web app testing, building MCP servers and making new skills."}

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-platform-engineer
-name: "Kỹ sư nền tảng"
-role: "Nền tảng lập trình nội bộ (IDP): lối đi chuẩn, hạ tầng tự phục vụ giúp cả đội kỹ sư làm nhanh hơn nhiều lần."
+name: "Kỹ sư nền tảng nội bộ"
+role: "Dựng sẵn đường đi chuẩn và công cụ tự phục vụ cho đội lập trình. Nhờ vậy lập trình viên tự tạo máy chủ, tự đưa sản phẩm lên mạng nhanh mà không phải chờ ai."
 tags:
 - "Lập trình"
 - "Agency Agents"

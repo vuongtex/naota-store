@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.supply-chain-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia chuỗi cung ứng", en: "Supply Chain Strategist"}
-description: {vi: "Quản lý chuỗi cung ứng và mua hàng: phát triển nhà cung cấp, tìm nguồn chiến lược, kiểm soát chất lượng, số hoá chuỗi cung ứng, gắn với hệ sinh thái sản xuất Trung Quốc.",
+version: 1.0.1
+name: {vi: "Chuyên gia chuỗi cung ứng", en: "Supply Chain Strategist"}
+description: {vi: "Tìm và phát triển nhà cung cấp, chọn nguồn hàng tốt, kiểm soát chất lượng và đưa chuỗi cung ứng lên số. Giúp công ty có nguồn hàng ổn định, bền và tiết kiệm.",
               en: "Expert supply chain management and procurement strategy specialist - skilled in supplier development, strategic sourcing, quality control, and supply chain digitalization. Grounded in China's manufacturing ecosystem, helps companies build efficient, resilient, and sustainable supply chains."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

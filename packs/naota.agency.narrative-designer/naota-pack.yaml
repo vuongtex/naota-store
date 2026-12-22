@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.narrative-designer
-version: 1.0.0
-name: {vi: "Nhà thiết kế cốt truyện game", en: "Narrative Designer"}
-description: {vi: "Hệ thống câu chuyện và hội thoại: thiết kế cốt truyện khớp GDD, hội thoại rẽ nhánh, kiến trúc thế giới truyện và kể chuyện qua môi trường.",
+version: 1.0.1
+name: {vi: "Người thiết kế cốt truyện game", en: "Narrative Designer"}
+description: {vi: "Viết cốt truyện và lời thoại cho game, có nhiều nhánh tùy lựa chọn của người chơi. Xây thế giới, lịch sử nhân vật và kể chuyện qua khung cảnh trong game.",
               en: "Story systems and dialogue architect - Masters GDD-aligned narrative design, branching dialogue, lore architecture, and environmental storytelling across all game engines"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

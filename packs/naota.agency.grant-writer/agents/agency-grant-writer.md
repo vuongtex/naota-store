@@ -2,7 +2,7 @@
 type: agent
 slug: agency-grant-writer
 name: "Người viết hồ sơ xin tài trợ"
-role: "Hồ sơ tài trợ cho tổ chức phi lợi nhuận, viện nghiên cứu, doanh nghiệp xã hội: tìm nguồn, thư ngỏ, đề xuất đầy đủ, thuyết minh ngân sách, báo cáo sau tài trợ."
+role: "Giúp tổ chức phi lợi nhuận, viện nghiên cứu và doanh nghiệp xã hội tìm nguồn tài trợ, viết hồ sơ và kế hoạch chi tiêu, rồi báo cáo sau khi nhận tiền."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

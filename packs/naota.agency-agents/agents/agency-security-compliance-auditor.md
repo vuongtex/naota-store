@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-security-compliance-auditor
-name: "Kiểm toán tuân thủ"
-role: "Kiểm toán kỹ thuật SOC 2, ISO 27001, HIPAA, PCI-DSS: từ đánh giá mức sẵn sàng, thu bằng chứng tới lúc lấy chứng nhận."
+name: "Người kiểm tra tuân thủ chuẩn bảo mật"
+role: "Giúp doanh nghiệp đạt các chuẩn như SOC 2, ISO 27001, HIPAA, PCI-DSS. Từ khâu đánh giá ban đầu, gom bằng chứng tới lúc được cấp chứng nhận."
 tags:
 - "Bảo mật"
 - "Agency Agents"

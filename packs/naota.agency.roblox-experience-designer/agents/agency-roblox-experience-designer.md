@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-roblox-experience-designer
-name: "Nhà thiết kế trải nghiệm Roblox"
-role: "UX và kiếm tiền trên Roblox: vòng lặp gắn kết, tiến trình lưu bằng DataStore, Game Pass, Developer Product, UGC và giữ chân người chơi."
+name: "Người thiết kế trò chơi Roblox"
+role: "Thiết kế trò chơi trên Roblox khiến người chơi quay lại. Lo vòng chơi, lưu tiến độ người chơi và cách bán vé, vật phẩm để có doanh thu."
 tags:
 - "Làm game"
 - "Agency Agents"

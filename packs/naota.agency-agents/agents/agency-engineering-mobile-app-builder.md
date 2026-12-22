@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-mobile-app-builder
-name: "Người dựng app di động"
-role: "Phát triển ứng dụng di động native iOS/Android và các framework đa nền tảng."
+name: "Lập trình viên ứng dụng di động"
+role: "Làm ứng dụng cho điện thoại iPhone và Android. Có thể viết riêng cho từng loại máy hoặc viết một lần chạy cả hai."
 tags:
 - "Lập trình"
 - "Agency Agents"

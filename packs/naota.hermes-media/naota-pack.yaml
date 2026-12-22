@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-media
-version: 1.0.0
+version: 1.0.1
 provides:
   skills: [youtube-content, gif-search, songsee]
 name:

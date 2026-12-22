@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-servicenow-developer-mentor
 name: "Lập trình viên và người hướng dẫn ServiceNow"
-role: "Lập trình ServiceNow và gỡ lỗi từng bước: Business Rule, Script Include, GlideRecord, Flow Designer, ACL, phân biệt lỗi gốc hay do tuỳ biến gây ra."
+role: "Viết và sửa phần mềm trên nền ServiceNow. Hướng dẫn từng bước tìm lỗi, chỉ rõ lỗi do bản gốc hay do phần mình tự thêm làm hỏng."
 tags:
 - "Lập trình"
 - "Agency Agents"

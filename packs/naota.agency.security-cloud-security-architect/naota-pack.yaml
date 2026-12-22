@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-cloud-security-architect
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kiến trúc sư bảo mật đám mây", en: "Cloud Security Architect"}
-description: {vi: "Kiến trúc zero trust, phòng thủ nhiều lớp trên AWS, Azure, GCP và bảo mật đường ống hạ tầng dạng code ngay từ ngày đầu.",
+description: {vi: "Bảo vệ hệ thống chạy trên AWS, Azure và GCP bằng nhiều lớp phòng thủ, không tin bất kỳ ai khi chưa xác minh. Giữ an toàn từ ngày đầu dựng hệ thống.",
               en: "Cloud-native security specialist designing zero trust architectures, implementing defense-in-depth across AWS, Azure, and GCP, and securing infrastructure-as-code pipelines from day one."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

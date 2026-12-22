@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.lsp-index-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư LSP và lập chỉ mục", en: "LSP/Index Engineer"}
-description: {vi: "Language Server Protocol: xây hệ thống hiểu code thống nhất bằng cách điều phối LSP client và lập chỉ mục ngữ nghĩa.",
+version: 1.0.1
+name: {vi: "Kỹ sư LSP và chỉ mục mã", en: "LSP/Index Engineer"}
+description: {vi: "Dựng hệ thống giúp trình soạn mã hiểu code sâu hơn, dùng giao thức LSP và chỉ mục theo nghĩa. Nhờ vậy tìm hàm, nhảy tới chỗ định nghĩa và gợi ý code nhanh, đúng.",
               en: "Language Server Protocol specialist building unified code intelligence systems through LSP client orchestration and semantic indexing"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

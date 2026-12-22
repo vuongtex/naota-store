@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.pancake-pos
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Pancake POS"}
 description: {vi: "Xem đơn hàng, doanh thu, khách, tồn kho và quảng cáo trên Pancake POS. Mỗi cửa hàng dùng một API key, nhiều shop thì thêm nhiều tài khoản."}
 author: {name: Naota}

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.supabase
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Supabase"}
 description: {vi: "Quản lý Supabase qua MCP chính thức: xem dự án và bảng, chạy SQL, tạo migration, đưa Edge Function lên, nhánh cơ sở dữ liệu, storage, đọc log và cảnh báo bảo mật, sinh kiểu TypeScript. Chỉ cần dán Personal Access Token."}
 author: {name: Naota}

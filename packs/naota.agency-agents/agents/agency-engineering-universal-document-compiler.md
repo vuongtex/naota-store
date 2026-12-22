@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-universal-document-compiler
-name: "Bộ dựng tài liệu đa năng"
-role: "Kiến trúc AST tài liệu không phụ thuộc schema, tự suy bố cục theo hình dạng dữ liệu, đồng bộ hai chiều giữa mã và khung vẽ, xuất bản tài liệu dàn trang."
+name: "Chuyên gia dàn trang tài liệu đa năng"
+role: "Dựng bộ máy nhận mọi kiểu dữ liệu rồi tự dàn thành tài liệu có trang. Sửa trên khung xem thì nội dung gốc đổi theo, và ngược lại, rồi xuất bản thành file chia trang."
 tags:
 - "Lập trình"
 - "Agency Agents"

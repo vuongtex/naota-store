@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-pdf-engine-architect
-name: "Kiến trúc sư bộ dựng PDF"
-role: "Dựng PDF từ HTML chính xác tuyệt đối, pool trình duyệt Playwright, khổ trang động, PDF có gắn thẻ (PDF/UA-1, PDF/A-2b) và trình sửa trang 1:1."
+name: "Chuyên gia dựng file PDF"
+role: "Biến trang web thành file PDF đẹp, giống nhau mỗi lần in. Lo khổ giấy, căn chữ từng chút và làm PDF đạt chuẩn để người khiếm thị đọc được, lưu trữ lâu dài."
 tags:
 - "Lập trình"
 - "Agency Agents"

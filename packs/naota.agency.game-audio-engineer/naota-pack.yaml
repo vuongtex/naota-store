@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.game-audio-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư âm thanh game", en: "Game Audio Engineer"}
-description: {vi: "Âm thanh tương tác: tích hợp FMOD/Wwise, nhạc thích ứng, âm thanh không gian và ngân sách hiệu năng âm thanh trên mọi engine game.",
+description: {vi: "Làm âm thanh cho game bằng FMOD hay Wwise. Nhạc tự đổi theo tình huống chơi, âm thanh có hướng xa gần, và giữ game chạy mượt không bị âm thanh làm chậm.",
               en: "Interactive audio specialist - Masters FMOD/Wwise integration, adaptive music systems, spatial audio, and audio performance budgeting across all game engines"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

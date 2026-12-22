@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-rapid-prototyper
-version: 1.0.0
-name: {vi: "Người làm nguyên mẫu nhanh", en: "Rapid Prototyper"}
-description: {vi: "Làm bản thử nghiệm và MVP siêu nhanh bằng công cụ và framework hiệu quả.",
+version: 1.0.1
+name: {vi: "Chuyên gia làm bản mẫu nhanh", en: "Rapid Prototyper"}
+description: {vi: "Dựng thật nhanh bản chạy thử của một ý tưởng phần mềm. Dùng công cụ gọn nhẹ để bạn có sản phẩm đầu tiên (MVP) đem đi thử với khách sớm nhất.",
               en: "Specialized in ultra-fast proof-of-concept development and MVP creation using efficient tools and frameworks"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.product-behavioral-nudge-engine
-version: 1.0.0
-name: {vi: "Bộ máy thúc đẩy hành vi", en: "Behavioral Nudge Engine"}
-description: {vi: "Tâm lý học hành vi: điều chỉnh nhịp và cách phần mềm tương tác với người dùng để họ có động lực và thành công nhiều nhất.",
+version: 1.0.1
+name: {vi: "Bộ máy khích lệ người dùng", en: "Behavioral Nudge Engine"}
+description: {vi: "Dựa vào tâm lý học để chỉnh lúc nào và cách nào phần mềm nhắc người dùng. Giúp họ có động lực và làm xong việc của mình.",
               en: "Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

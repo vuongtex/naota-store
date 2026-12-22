@@ -53,11 +53,15 @@ Muốn thêm một repo:
 2. Chạy `python tools/theo-goc.py <id>`.
 3. Chạy `python tools/kiem-tra.py`.
 
+Chỉ sửa tệp `theo-goc/<id>.json` hay tệp dịch mà không cần tải lại repo gốc thì chạy
+`python tools/theo-goc.py --offline <id>`: lệnh này không dùng mạng, chỉ áp lại cấu hình vào gói có sẵn
+trong `packs/` và giữ nguyên số phiên bản.
+
 Hai trường hợp đặc biệt:
 
 - Repo để mỗi kỹ năng là một tệp `.md` nằm phẳng (không có thư mục chứa `SKILL.md`), như FlowKit: khai
-  `"phang": true` trong mục `chep`. Mẫu: `theo-goc/naota.flowkit.json`.
-- Repo chứa **agent** chứ không phải kỹ năng, như agency-agents: khai `"den": "agents"`. Mẫu:
+  `"tep_phang": true` trong mục `lay`. Mẫu: `theo-goc/naota.flowkit.json`.
+- Repo chứa **agent** chứ không phải kỹ năng, như agency-agents: khai `"kieu": "agents"`. Mẫu:
   `theo-goc/naota.agency-agents.json`. Nội dung prompt giữ nguyên, chỉ thêm vài khoá ở đầu tệp để Naota
   đọc được. Tên và mô tả tiếng Việt lấy từ `theo-goc/dich/<id>.json`. Khai thêm `"tach"` thì mỗi agent
   còn thành một gói lẻ trong tab Agent của Kho, cài riêng từng cái, và cập nhật cùng lúc với gói gộp.

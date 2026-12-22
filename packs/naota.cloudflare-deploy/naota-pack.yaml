@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.cloudflare-deploy
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Cloudflare Deploy (Wrangler)"}
 description: {vi: "Nói trong chat là Naota đưa Worker hoặc trang web tĩnh lên Cloudflare bằng Wrangler, với mọi bộ não. Token lấy luôn từ kết nối Cloudflare loại Dán API token, không phải dán lại. Chỉ deploy thật khi kết nối đó ở mức Toàn quyền. Máy chạy Naota cần Node.js bản 20 trở lên."}
 author: {name: Naota}

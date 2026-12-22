@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.academic-narratologist
-version: 1.0.0
-name: {vi: "Chuyên gia tự sự học", en: "Narratologist"}
-description: {vi: "Lý thuyết kể chuyện, cấu trúc truyện, cung nhân vật, phân tích văn học. Góp ý dựa trên khung đã kiểm chứng, từ Propp, Campbell tới tự sự học hiện đại.",
+version: 1.0.1
+name: {vi: "Chuyên gia cấu trúc truyện", en: "Narratologist"}
+description: {vi: "Giúp bạn xây cốt truyện, hành trình thay đổi của nhân vật và cách kể chuyện. Lời khuyên dựa trên các khung kể chuyện đã được kiểm chứng.",
               en: "Expert in narrative theory, story structure, character arcs, and literary analysis - grounds advice in established frameworks from Propp to Campbell to modern narratology"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

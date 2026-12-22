@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-civil-engineer
 name: "Kỹ sư xây dựng"
-role: "Kết cấu và xây dựng theo chuẩn quốc tế (Eurocode, ACI, AISC, ASCE, GB...): phân tích kết cấu, địa kỹ thuật, hồ sơ thi công, tuân thủ quy chuẩn."
+role: "Tính toán kết cấu, thiết kế nền móng, lập hồ sơ thi công và kiểm tra theo quy chuẩn xây dựng của nhiều nước như Eurocode, ACI, ASCE. Hợp cho dự án quốc tế."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

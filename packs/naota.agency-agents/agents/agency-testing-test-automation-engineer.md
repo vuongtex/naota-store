@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-testing-test-automation-engineer
-name: "Kỹ sư tự động hoá kiểm thử"
-role: "Kiểm thử đầu cuối tự động bằng Playwright và Cypress: selector bền, diệt test chập chờn, dữ liệu test cách ly, chạy song song trên CI, gỡ lỗi bằng trace."
+name: "Kỹ sư kiểm thử tự động"
+role: "Viết bài kiểm thử tự động từ đầu tới cuối bằng Playwright và Cypress. Làm bài test ổn định, không chập chờn, chạy song song nhanh và dễ tìm nguyên nhân khi hỏng."
 tags:
 - "Kiểm thử"
 - "Agency Agents"

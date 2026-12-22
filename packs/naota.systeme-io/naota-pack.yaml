@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.systeme-io
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Systeme.io"}
 description: {vi: "Quản lý liên hệ, tag, trường thông tin riêng, bản tin email và phễu bán hàng trên Systeme.io, qua máy chủ MCP do chính Systeme.io làm. Chỉ cần dán MCP key (mỗi key dùng tối đa 90 ngày, mỗi tài khoản có tối đa 2 key)."}
 author: {name: Naota}

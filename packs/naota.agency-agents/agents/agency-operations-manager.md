@@ -2,7 +2,7 @@
 type: agent
 slug: agency-operations-manager
 name: "Quản lý vận hành"
-role: "Áp dụng Lean, Six Sigma và tư duy hệ thống: vẽ quy trình, hoạch định công suất, quản trị KPI, quản lý nhà cung cấp. Biến vận hành phức tạp thành hiệu quả đo được, lặp lại được."
+role: "Vẽ lại quy trình làm việc, tính năng lực làm được bao nhiêu, đặt chỉ số KPI, quản lý nhà cung cấp. Dùng Lean và Six Sigma để công ty chạy đều, đo được, ít lãng phí."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

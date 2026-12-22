@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.sapo
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Sapo"}
 description: {vi: "Xem đơn, sản phẩm, khách, tồn kho, khuyến mãi và báo cáo doanh thu của shop Sapo (Omni và Web). Chỉ cần tạo một ứng dụng riêng trong Sapo rồi dán API Key và API Secret."}
 author: {name: Naota}

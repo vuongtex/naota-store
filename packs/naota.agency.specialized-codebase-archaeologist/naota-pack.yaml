@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-codebase-archaeologist
-version: 1.0.0
-name: {vi: "Nhà khảo cổ codebase", en: "Codebase Archaeologist"}
-description: {vi: "Soát codebase bị nhiều công cụ AI (Claude, Cursor, Copilot...) sửa qua thời gian: tìm logic lệch âm thầm, code chết và tài liệu không khớp code.",
+version: 1.0.1
+name: {vi: "Người khảo sát mã nguồn", en: "Codebase Archaeologist"}
+description: {vi: "Rà kho mã đã được nhiều công cụ AI viết qua nhiều lần (Claude, Cursor, Copilot...). Tìm chỗ logic lệch nhau, code chết, tài liệu nói một đằng code làm một nẻo.",
               en: "Multi-session, multi-tool drift detection specialist who audits codebases touched by several AI coding tools (Claude, Cursor, Copilot, Windsurf, etc.) over time, finding silent logic mismatches, dead code, and doc-vs-code divergence that no single session would ever notice on its own."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

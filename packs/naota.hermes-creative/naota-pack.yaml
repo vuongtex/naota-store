@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-creative
-version: 1.0.0
+version: 1.0.1
 provides:
   skills: [architecture-diagram, ascii-video, baoyu-infographic, claude-design, design-md, humanizer, manim-video, p5js, popular-web-designs, songwriting-and-ai-music]
 name:

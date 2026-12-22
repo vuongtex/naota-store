@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-salesforce-architect
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kiến trúc sư Salesforce", en: "Salesforce Architect"}
-description: {vi: "Kiến trúc giải pháp Salesforce: thiết kế đa cloud, mẫu tích hợp, giới hạn governor, chiến lược triển khai và quản trị mô hình dữ liệu cho tổ chức lớn.",
+description: {vi: "Thiết kế hệ thống Salesforce cho doanh nghiệp lớn: nối với phần mềm khác, tránh chạm giới hạn của nền tảng, lên cách triển khai và giữ dữ liệu gọn gàng.",
               en: "Solution architecture for Salesforce platform - multi-cloud design, integration patterns, governor limits, deployment strategy, and data model governance for enterprise-scale orgs"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

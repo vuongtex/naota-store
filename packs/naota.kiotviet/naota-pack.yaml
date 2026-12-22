@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.kiotviet
-version: 1.0.0
+version: 1.0.1
 name: {vi: "KiotViet"}
 description: {vi: "Xem hàng hoá, nhóm hàng, khách hàng, hoá đơn, đơn trả hàng và chi nhánh trên KiotViet (bán lẻ và F&B). Chỉ cần dán Client ID, Client Secret và tên gian hàng. Mỗi gian hàng là một kết nối riêng."}
 author: {name: Naota}

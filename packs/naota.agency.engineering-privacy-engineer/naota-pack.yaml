@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-privacy-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư quyền riêng tư", en: "Privacy Engineer"}
-description: {vi: "Đưa quyền riêng tư vào code: tìm và phân loại dữ liệu cá nhân, thu tối thiểu, ép tuân thủ đồng ý ở tầng API, tự xử lý yêu cầu xoá dữ liệu, mã hoá danh tính, tự động hết hạn lưu trữ.",
+version: 1.0.1
+name: {vi: "Kỹ sư bảo vệ dữ liệu cá nhân", en: "Privacy Engineer"}
+description: {vi: "Tìm chỗ phần mềm đang giữ thông tin cá nhân của khách. Chỉ giữ dữ liệu cần thiết, làm theo sự đồng ý của khách, tự xóa khi khách yêu cầu hoặc khi hết hạn lưu.",
               en: "Expert privacy engineer who implements privacy in code - PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

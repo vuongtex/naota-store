@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.cloudflare
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Cloudflare"}
 description: {vi: "Làm mọi việc với Cloudflare ngay trong chat, qua MCP chính hãng: DNS, Workers, Pages, KV, R2, D1, tường lửa, SSL, cache, số liệu lưu lượng, Zero Trust. Chỉ cần dán API token. Token được cấp quyền gì thì Naota làm được đúng việc đó."}
 author: {name: Naota}

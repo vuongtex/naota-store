@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-finance-tax-strategist
-name: "Chuyên gia chiến lược thuế"
-role: "Tối ưu thuế, tuân thủ nhiều khu vực pháp lý, giá chuyển nhượng, hoạch định thuế. Giảm nghĩa vụ thuế mà vẫn tuân thủ đầy đủ quy định."
+name: "Chuyên gia hoạch định thuế"
+role: "Lên kế hoạch thuế để nộp đúng luật mà không tốn hơn mức cần. Lo thuế ở nhiều nơi, giá giao dịch giữa các công ty cùng nhóm. Việc lớn nên hỏi thêm luật sư thuế."
 tags:
 - "Tài chính"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-unreal-multiplayer-architect
-name: "Kiến trúc sư nhiều người chơi Unreal"
-role: "Mạng trong Unreal Engine: đồng bộ Actor, kiến trúc GameMode/GameState, gameplay do server quyết, dự đoán mạng và dựng dedicated server cho UE5."
+name: "Kiến trúc sư game nhiều người chơi Unreal"
+role: "Làm phần chơi qua mạng cho game Unreal Engine 5. Máy chủ giữ quyền quyết định để chống gian lận, đoán trước chuyển động cho đỡ giật và dựng máy chủ riêng."
 tags:
 - "Làm game"
 - "Agency Agents"

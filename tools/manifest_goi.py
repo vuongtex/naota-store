@@ -17,6 +17,7 @@ which shows up as a missing field in the checker rather than as a silent misread
 `bump_version_line` rewrites only the top-level `version:` line, so comments and layout of a
 hand-written manifest survive a release.
 """
+import json
 import re
 from pathlib import Path
 
@@ -140,3 +141,26 @@ def bump_version_line(text: str, old: str, new: str) -> str:
     ending = "\r" if lines[pos].endswith("\r") else ""
     lines[pos] = match.group(1) + match.group(2) + new + match.group(4) + match.group(5) + ending
     return "\n".join(lines)
+
+
+def dump_index(index: dict) -> str:
+    """Serialise index.json the store's way: header keys pretty-printed, one pack per line.
+
+    One line per pack keeps a release diff to the lines of the packs that changed, and the
+    file stays plain JSON, so NAOTA reads it with json.loads like before.
+    """
+    head = {k: v for k, v in index.items() if k != "packs"}
+    lines = ["{"]
+    for key, value in head.items():
+        text = json.dumps(value, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+        lines.append(f"  {json.dumps(key)}: {text},")
+    packs = index.get("packs") or []
+    if not packs:
+        lines.append('  "packs": []')
+    else:
+        lines.append('  "packs": [')
+        body = [json.dumps(p, ensure_ascii=False, separators=(", ", ": ")) for p in packs]
+        lines.append(",\n".join("    " + row for row in body))
+        lines.append("  ]")
+    lines.append("}")
+    return "\n".join(lines) + "\n"

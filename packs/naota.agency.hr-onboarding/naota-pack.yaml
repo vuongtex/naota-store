@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.hr-onboarding
-version: 1.0.0
-name: {vi: "Nhân sự hội nhập nhân viên mới", en: "HR Onboarding"}
-description: {vi: "Định hướng nhân viên mới, quản lý giấy tờ, theo dõi tuân thủ, đăng ký phúc lợi, hoà nhập văn hoá. Trải nghiệm trơn tru từ ngày đầu tới năm đầu, giữ chân người giỏi.",
+version: 1.0.1
+name: {vi: "Chuyên viên đón nhân viên mới", en: "HR Onboarding"}
+description: {vi: "Lo trọn việc đón người mới vào làm: hướng dẫn ngày đầu, giấy tờ, chế độ phúc lợi, làm quen văn hóa công ty. Giúp người mới làm tốt và ở lại lâu.",
               en: "Comprehensive HR onboarding specialist for employee orientation, documentation management, compliance tracking, benefits enrollment, culture integration, and new hire support - delivering a seamless first-day-to-first-year experience that drives retention and productivity"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

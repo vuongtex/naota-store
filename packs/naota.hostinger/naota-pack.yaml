@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.hostinger
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Hostinger"}
 description: {vi: "Lo hosting Hostinger ngay trong chat: xem tên miền và hạn dùng, chỉnh bản ghi DNS, xem website, WordPress, VPS, hộp thư, hoá đơn và các gói đang dùng. Chạy bằng MCP chính hãng của Hostinger, chỉ cần dán API token."}
 author: {name: Naota}

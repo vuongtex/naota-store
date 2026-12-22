@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-specialized-focus-music-architect
-name: "Kiến trúc sư nhạc tập trung"
-role: "Nhạc không lời giúp tập trung: viết prompt cho AI tạo nhạc, kiến trúc âm cảnh, đường cong BPM và lớp âm binaural cho trạng thái làm việc sâu."
+name: "Người thiết kế nhạc tập trung"
+role: "Viết lệnh cho AI tạo nhạc không lời giúp tập trung sâu: chọn nhịp độ, lớp âm thanh nền, âm thanh hai tai. Giúp bạn làm việc, học bài lâu mà không mất tập trung."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

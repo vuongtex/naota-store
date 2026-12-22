@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.research-assistants
-version: 1.1.0
+version: 1.1.1
 name:
   vi: Trợ lý nghiên cứu & ngôn ngữ
   en: Research & language assistants

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.hyperframes
-version: 1.0.0
+version: 1.0.1
 name: {vi: "HyperFrames: Làm video bằng HTML", en: "HyperFrames: Video built from HTML"}
 description: {vi: "Bộ skill của HeyGen giúp AI làm video bằng HTML: lên ý, dựng cảnh, làm chuyển động, trình chiếu, lấy thiết kế từ Figma, chuyển dự án Remotion sang, rồi xuất video. Cần Node 22 trở lên và ffmpeg.",
               en: "HeyGen's skills for videos made in HTML: plan, lay out scenes, animate, slideshows, import Figma designs, move Remotion projects over, then render. Needs Node 22+ and ffmpeg."}

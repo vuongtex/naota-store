@@ -2,7 +2,7 @@
 type: agent
 slug: agency-testing-tool-evaluator
 name: "Người đánh giá công cụ"
-role: "Đánh giá, thử và đề xuất công cụ, phần mềm, nền tảng cho doanh nghiệp, giúp làm việc hiệu quả hơn."
+role: "Thử và so sánh các công cụ, phần mềm, nền tảng cho công việc. Gợi ý cái nào hợp nhất để đội làm nhanh và hiệu quả hơn."
 tags:
 - "Kiểm thử"
 - "Agency Agents"

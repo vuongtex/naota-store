@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-baidu-seo-specialist
 name: "Chuyên gia SEO Baidu"
-role: "Tối ưu xếp hạng trên Baidu: hệ sinh thái Baidu, giấy phép ICP, nghiên cứu từ khoá tiếng Trung và lập chỉ mục ưu tiên di động cho thị trường Trung Quốc."
+role: "Đưa trang web lên cao trên Baidu, công cụ tìm kiếm lớn nhất Trung Quốc. Tìm từ khóa tiếng Trung, lo giấy phép ICP và tối ưu cho điện thoại."
 tags:
 - "Marketing"
 - "Agency Agents"

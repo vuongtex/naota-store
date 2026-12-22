@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.composio
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Composio"}
 description: {vi: "Composio là một cổng nối nhiều ứng dụng: chỉ một kết nối mà dùng được hơn 500 app (Gmail, Notion, Google Sheets, GitHub, Linear, Slack...). Naota tìm lệnh, nối tài khoản của từng app và làm việc qua Composio, không cần một kết nối riêng cho mỗi app. Chỉ cần dán API key (bắt đầu bằng ck_)."}
 author: {name: Naota}

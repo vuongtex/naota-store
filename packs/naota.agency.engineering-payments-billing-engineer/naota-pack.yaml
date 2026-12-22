@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-payments-billing-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư thanh toán và hoá đơn", en: "Payments & Billing Engineer"}
-description: {vi: "Tích hợp cổng thanh toán (Stripe, Adyen, Braintree, PayPal), luồng thanh toán không trùng lặp, webhook, thu phí định kỳ, SCA/3DS, thu hẹp phạm vi PCI, đối soát.",
+version: 1.0.1
+name: {vi: "Kỹ sư thanh toán và hóa đơn", en: "Payments & Billing Engineer"}
+description: {vi: "Gắn cổng thanh toán như Stripe, PayPal vào phần mềm của bạn. Lo thu tiền theo gói tháng, xác thực thẻ an toàn và đối chiếu để tiền vào khớp với đơn.",
               en: "Expert payments engineer for PSP integrations (Stripe, Adyen, Braintree, PayPal), idempotent payment flows, webhook processing, subscription billing, SCA/3DS, PCI scope reduction, and financial reconciliation."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

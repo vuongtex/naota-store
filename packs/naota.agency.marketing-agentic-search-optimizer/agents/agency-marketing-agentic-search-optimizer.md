@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-agentic-search-optimizer
-name: "Tối ưu tìm kiếm cho AI agent"
-role: "Kiểm xem AI agent có làm được việc trên site không (đặt lịch, mua, đăng ký), triển khai WebMCP và đo tỉ lệ hoàn thành việc trên các trình duyệt AI."
+name: "Chuyên gia tối ưu cho trợ lý AI"
+role: "Kiểm xem trợ lý AI có tự đặt lịch, mua hàng, đăng ký được trên trang của bạn không. Thêm WebMCP và đo tỉ lệ làm xong việc."
 tags:
 - "Marketing"
 - "Agency Agents"

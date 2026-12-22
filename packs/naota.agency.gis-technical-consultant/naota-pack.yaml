@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-technical-consultant
-version: 1.0.0
-name: {vi: "Tư vấn kỹ thuật GIS", en: "Technical Consultant"}
-description: {vi: "Cố vấn chiến lược GIS: biến bài toán kinh doanh thành giải pháp không gian, phân tích khoảng trống, lộ trình công nghệ, trả lời hồ sơ mời thầu, chuyển đổi số.",
+version: 1.0.1
+name: {vi: "Tư vấn giải pháp bản đồ số", en: "Technical Consultant"}
+description: {vi: "Nghe bài toán kinh doanh của bạn rồi đề xuất cách giải bằng bản đồ số. Chỉ ra chỗ còn thiếu, vẽ lộ trình công nghệ và giúp viết hồ sơ dự thầu.",
               en: "Strategic GIS advisor who translates business problems into geospatial solutions - gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

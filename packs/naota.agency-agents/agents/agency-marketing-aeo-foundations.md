@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-aeo-foundations
 name: "Kiến trúc sư nền tảng AEO"
-role: "Hạ tầng tối ưu cho công cụ AI: llms.txt, robots.txt hiểu AI, nội dung tính theo token, Markdown có cấu trúc, tệp khám phá để AI tìm, đọc và hành động trên site."
+role: "Chuẩn bị trang web để AI dễ tìm và đọc: thêm tệp llms.txt, chỉnh robots.txt, có bản nội dung gọn. Nhờ vậy AI hiểu và nhắc đến trang của bạn."
 tags:
 - "Marketing"
 - "Agency Agents"

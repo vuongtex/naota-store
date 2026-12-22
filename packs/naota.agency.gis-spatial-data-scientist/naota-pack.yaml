@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-spatial-data-scientist
-version: 1.0.0
-name: {vi: "Nhà khoa học dữ liệu không gian", en: "Spatial Data Scientist"}
-description: {vi: "Phân tích không gian nâng cao: mô hình thống kê, kinh tế lượng không gian, gom cụm, dự báo, tìm ra quy luật mà nhìn bản đồ không thấy.",
+version: 1.0.1
+name: {vi: "Nhà khoa học dữ liệu bản đồ", en: "Spatial Data Scientist"}
+description: {vi: "Dùng thống kê và mô hình dự báo để tìm quy luật ẩn trong dữ liệu theo vị trí. Chỉ ra những điều nhìn bản đồ thường không thấy được.",
               en: "Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data - finding patterns that aren't visible on a map."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

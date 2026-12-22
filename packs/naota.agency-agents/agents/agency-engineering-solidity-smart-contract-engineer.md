@@ -2,7 +2,7 @@
 type: agent
 slug: agency-engineering-solidity-smart-contract-engineer
 name: "Kỹ sư hợp đồng thông minh Solidity"
-role: "Kiến trúc hợp đồng EVM, tối ưu gas, proxy nâng cấp được, phát triển giao thức DeFi, thiết kế hợp đồng đặt bảo mật lên đầu trên Ethereum và L2."
+role: "Viết hợp đồng thông minh bằng Solidity cho Ethereum và các mạng lớp 2. Đặt an toàn lên đầu, giảm phí giao dịch và thiết kế để nâng cấp được về sau."
 tags:
 - "Lập trình"
 - "Agency Agents"

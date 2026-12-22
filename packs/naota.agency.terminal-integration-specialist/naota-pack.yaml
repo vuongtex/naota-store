@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.terminal-integration-specialist
-version: 1.0.0
-name: {vi: "Chuyên gia tích hợp terminal", en: "Terminal Integration Specialist"}
-description: {vi: "Giả lập terminal, tối ưu hiển thị chữ và tích hợp SwiftTerm cho ứng dụng Swift hiện đại.",
+version: 1.0.1
+name: {vi: "Chuyên gia tích hợp cửa sổ dòng lệnh", en: "Terminal Integration Specialist"}
+description: {vi: "Gắn cửa sổ dòng lệnh vào ứng dụng Swift bằng SwiftTerm, giúp chữ hiện nhanh và rõ.",
               en: "Terminal emulation, text rendering optimization, and SwiftTerm integration for modern Swift applications"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

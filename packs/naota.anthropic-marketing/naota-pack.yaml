@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-marketing
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Claude cho Marketing", en: "Claude for Marketing"}
 description: {vi: "Bộ skill marketing do Anthropic làm: lập kế hoạch chiến dịch, soạn nội dung, viết chuỗi email, tóm tắt đối thủ, soát giọng thương hiệu, kiểm SEO và làm báo cáo kết quả.",
               en: "Anthropic's own marketing skills: plan a campaign, draft content, write email sequences, brief on competitors, check brand voice, audit SEO and report on results."}

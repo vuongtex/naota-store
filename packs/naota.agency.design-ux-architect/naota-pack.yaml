@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-ux-architect
-version: 1.0.0
-name: {vi: "Kiến trúc sư UX", en: "UX Architect"}
-description: {vi: "Chuyên gia kiến trúc kỹ thuật và UX: cho lập trình viên nền móng vững, hệ thống CSS và hướng dẫn triển khai rõ ràng.",
+version: 1.0.1
+name: {vi: "Kiến trúc sư trải nghiệm người dùng (UX)", en: "UX Architect"}
+description: {vi: "Dựng nền móng vững cho giao diện, gồm hệ thống CSS và cách bố trí. Đưa cho lập trình viên hướng dẫn làm rõ ràng, dễ theo.",
               en: "Technical architecture and UX specialist who provides developers with solid foundations, CSS systems, and clear implementation guidance"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

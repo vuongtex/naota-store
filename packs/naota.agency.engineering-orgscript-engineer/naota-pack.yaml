@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-orgscript-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư OrgScript", en: "OrgScript Engineer"}
-description: {vi: "Thiết kế, phân tích cú pháp và triển khai ngữ pháp OrgScript, kiểm tra AST và định nghĩa logic nghiệp vụ.",
+description: {vi: "Thiết kế và kiểm tra ngôn ngữ OrgScript dùng để viết quy tắc kinh doanh. Giúp các quy tắc được đọc đúng và chạy đúng.",
               en: "Expert in designing, parsing, and implementing OrgScript grammar, AST validation, and business logic definitions."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

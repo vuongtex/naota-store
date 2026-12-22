@@ -2,7 +2,7 @@
 type: agent
 slug: agency-paid-media-creative-strategist
 name: "Chiến lược gia mẫu quảng cáo"
-role: "Viết lời quảng cáo, tối ưu RSA, thiết kế nhóm tài sản và khung thử nghiệm mẫu trên Google, Meta, Microsoft. Nối số liệu hiệu quả với thông điệp thuyết phục."
+role: "Viết chữ quảng cáo và thiết kế bộ mẫu cho Google, Meta, Microsoft. Lên cách thử nghiệm để biết mẫu nào ra khách tốt nhất."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

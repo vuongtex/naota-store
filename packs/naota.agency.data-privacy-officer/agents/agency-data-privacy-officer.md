@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-data-privacy-officer
-name: "Cán bộ bảo vệ dữ liệu (DPO)"
-role: "Xây chương trình tuân thủ GDPR, CCPA và quyền riêng tư toàn cầu: bản đồ dữ liệu, đánh giá tác động, quản lý đồng ý, xử lý rò rỉ, thẩm định nhà cung cấp."
+name: "Cán bộ bảo vệ dữ liệu cá nhân"
+role: "Giúp công ty tuân thủ luật bảo vệ dữ liệu cá nhân như GDPR, CCPA. Ghi lại dữ liệu nằm ở đâu, xin phép khách đúng cách và xử lý khi bị lộ dữ liệu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

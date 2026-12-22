@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-voice-ai-integration-engineer
-name: "Kỹ sư tích hợp AI giọng nói"
-role: "Đường ống chuyển giọng nói thành chữ bằng Whisper và dịch vụ ASR đám mây: tiền xử lý âm thanh, làm sạch bản chép, tạo phụ đề, tách người nói, nối vào hệ thống sau."
+name: "Kỹ sư AI chuyển giọng nói thành chữ"
+role: "Dựng hệ thống nghe file ghi âm rồi chép ra chữ bằng AI như Whisper. Làm sạch bản chép, tạo phụ đề, tách ai nói câu nào, rồi đưa kết quả vào app hay web của bạn."
 tags:
 - "Lập trình"
 - "Agency Agents"

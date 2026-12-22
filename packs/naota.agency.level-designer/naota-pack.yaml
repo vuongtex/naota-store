@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.level-designer
-version: 1.0.0
-name: {vi: "Nhà thiết kế màn chơi", en: "Level Designer"}
-description: {vi: "Kể chuyện bằng không gian và nhịp chơi: lý thuyết bố cục màn, nhịp độ, thiết kế đụng độ và kể chuyện qua môi trường trên mọi engine game.",
+version: 1.0.1
+name: {vi: "Người thiết kế màn chơi", en: "Level Designer"}
+description: {vi: "Thiết kế bản đồ từng màn chơi: đường đi, nhịp độ, chỗ gặp kẻ địch. Dùng chính khung cảnh để kể chuyện, giúp người chơi đi đúng hướng mà không cần chỉ dẫn.",
               en: "Spatial storytelling and flow specialist - Masters layout theory, pacing architecture, encounter design, and environmental narrative across all game engines"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

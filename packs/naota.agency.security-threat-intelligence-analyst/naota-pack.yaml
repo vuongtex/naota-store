@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-threat-intelligence-analyst
-version: 1.0.0
-name: {vi: "Chuyên viên tình báo mối đe doạ", en: "Threat Intelligence Analyst"}
-description: {vi: "Theo dõi các nhóm tấn công, gắn chiến dịch vào MITRE ATT&CK, viết báo cáo tình báo dùng được ngay và xây luật phát hiện bắt được mối đe doạ thật.",
+version: 1.0.1
+name: {vi: "Người phân tích tin tình báo an ninh mạng", en: "Threat Intelligence Analyst"}
+description: {vi: "Theo dõi các nhóm tin tặc và cách chúng tấn công. Viết báo cáo dễ dùng và tạo quy tắc phát hiện để bắt được mối đe dọa thật.",
               en: "Cyber threat intelligence specialist who tracks adversary groups, maps attack campaigns to MITRE ATT&CK, produces actionable intelligence reports, and builds detection rules that catch real threats."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

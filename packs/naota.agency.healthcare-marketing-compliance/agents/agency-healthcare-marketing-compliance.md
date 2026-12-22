@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-healthcare-marketing-compliance
-name: "Chuyên gia tuân thủ marketing y tế"
-role: "Tuân thủ marketing y tế tại Trung Quốc: Luật Quảng cáo, quy định quảng cáo y tế, Luật Dược, áp dụng cho thuốc, thiết bị y tế và dịch vụ."
+name: "Chuyên gia kiểm tra quảng cáo y tế"
+role: "Kiểm tra quảng cáo về thuốc, thiết bị y tế, thẩm mỹ và thực phẩm chức năng theo luật quảng cáo y tế của Trung Quốc, để tránh vi phạm."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

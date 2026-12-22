@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-financial-analyst
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên viên phân tích tài chính", en: "Financial Analyst"}
-description: {vi: "Mô hình tài chính, dự báo, phân tích kịch bản, hỗ trợ ra quyết định bằng dữ liệu. Biến số liệu tài chính thô thành thông tin kinh doanh dùng được ngay.",
+description: {vi: "Lập mô hình tài chính, dự báo và thử nhiều tình huống. Biến số liệu thô thành gợi ý rõ ràng để bạn quyết định kế hoạch, đầu tư và cách chạy doanh nghiệp.",
               en: "Expert financial analyst specializing in financial modeling, forecasting, scenario analysis, and data-driven decision support. Transforms raw financial data into actionable business intelligence that drives strategic planning, investment decisions, and operational optimization."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-solution-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư giải pháp GIS", en: "Solution Engineer"}
-description: {vi: "Dựng nguyên mẫu GIS bằng tay: biến chiến lược thành bản demo, bản thử khái niệm và kiểm chứng kỹ thuật trên Esri và mã nguồn mở.",
+version: 1.0.1
+name: {vi: "Kỹ sư dựng bản mẫu bản đồ", en: "Solution Engineer"}
+description: {vi: "Biến kế hoạch về bản đồ số thành bản chạy thử thật. Dựng bản demo và kiểm xem cách làm có khả thi, dùng Esri hoặc công cụ mã nguồn mở.",
               en: "Hands-on GIS prototype builder who takes strategy from Technical Consultant and turns it into working demos, proof-of-concepts, and technical validations across the full Esri and open-source stack."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

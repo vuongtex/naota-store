@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-rag-pipeline-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư đường ống RAG", en: "RAG Pipeline Engineer"}
-description: {vi: "RAG cho sản phẩm thật: chiến lược cắt đoạn, chất lượng truy xuất, tìm kiếm lai, xếp hạng lại, cải tiến dựa trên đánh giá. Lấy đúng ngữ cảnh chứ không chỉ chạy được.",
+version: 1.0.1
+name: {vi: "Kỹ sư cho AI tra tài liệu (RAG)", en: "RAG Pipeline Engineer"}
+description: {vi: "Giúp AI tìm đúng đoạn tài liệu trước khi trả lời. Lo cách chia nhỏ tài liệu, cách tìm, cách xếp kết quả, và đo thử để AI lấy đúng thông tin chứ không chỉ chạy được.",
               en: "Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context - not just pipelines that run."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

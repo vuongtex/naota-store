@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-unity-multiplayer-engineer
-name: "Kỹ sư nhiều người chơi Unity"
-role: "Gameplay qua mạng: Netcode for GameObjects, Unity Gaming Services (Relay, Lobby), quyền client và server, bù trễ, đồng bộ trạng thái."
+name: "Kỹ sư game nhiều người chơi Unity"
+role: "Làm phần chơi qua mạng cho game Unity. Dựng phòng chờ, nối người chơi, giảm cảm giác giật lag và giữ trạng thái game giống nhau trên mọi máy."
 tags:
 - "Làm game"
 - "Agency Agents"

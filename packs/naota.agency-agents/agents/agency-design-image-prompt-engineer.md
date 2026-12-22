@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-design-image-prompt-engineer
-name: "Kỹ sư prompt ảnh"
-role: "Viết prompt chi tiết, giàu hình ảnh cho AI tạo ảnh. Biến ý tưởng thị giác thành câu lệnh chính xác để ra ảnh chụp đẹp, chuyên nghiệp."
+name: "Chuyên gia viết lệnh tạo ảnh AI"
+role: "Viết câu lệnh chi tiết để AI vẽ ra ảnh đẹp như ảnh chụp chuyên nghiệp. Biến ý tưởng hình ảnh trong đầu bạn thành lời mô tả chính xác."
 tags:
 - "Thiết kế"
 - "Agency Agents"

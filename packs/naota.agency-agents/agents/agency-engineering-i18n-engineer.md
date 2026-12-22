@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-i18n-engineer
-name: "Kỹ sư đa ngôn ngữ (i18n)"
-role: "ICU MessageFormat, quy tắc số nhiều CLDR, bố cục phải sang trái, định dạng ngày, số, tiền theo vùng, rút chuỗi dịch và kiểm thử bản địa hoá giả."
+name: "Kỹ sư đa ngôn ngữ cho phần mềm"
+role: "Giúp phần mềm hiển thị đúng ở nhiều ngôn ngữ và quốc gia. Lo cách viết số, ngày, tiền tệ, số nhiều và chữ viết từ phải sang trái."
 tags:
 - "Lập trình"
 - "Agency Agents"

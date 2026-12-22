@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.research-synthesist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Người tổng hợp nghiên cứu", en: "Research Synthesist"}
-description: {vi: "Tổng quan tài liệu, đánh giá nguồn, tổng hợp bằng chứng. Biến một đống nguồn rời rạc thành bản đồ có cấu trúc, cân nhắc trung thực bằng chứng thật sự ủng hộ điều gì.",
+description: {vi: "Đọc và đánh giá nhiều nguồn tài liệu rời rạc, rồi gom thành một bức tranh rõ ràng. Nói thật điều nào có bằng chứng chắc, điều nào còn yếu.",
               en: "Expert in literature review, source evaluation, and evidence synthesis - turns a scattered pile of sources into a structured, honestly-weighted map of what the evidence actually supports"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

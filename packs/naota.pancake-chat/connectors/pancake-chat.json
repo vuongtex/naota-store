@@ -13,7 +13,7 @@
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.0.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.1.tgz",
     "pancake-chat-mcp"
   ],
   "transport": "stdio",

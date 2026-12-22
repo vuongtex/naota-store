@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.github
-version: 1.0.3
+version: 1.0.4
 name: {vi: "GitHub"}
 description: {vi: "Cho Naota làm việc với mã nguồn trên GitHub qua MCP chính chủ của GitHub: đọc và sửa tệp, tạo nhánh, đẩy commit, mở và trộn Pull Request, viết issue, review, xem và chạy GitHub Actions, đọc log CI, xem cảnh báo bảo mật. Mọi bộ công cụ đều bật sẵn, chỉ cần dán Personal Access Token."}
 author: {name: Naota}

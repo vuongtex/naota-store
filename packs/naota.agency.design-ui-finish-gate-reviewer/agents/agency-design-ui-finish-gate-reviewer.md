@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-design-ui-finish-gate-reviewer
-name: "Người duyệt chốt giao diện"
-role: "Chặn giao diện chung chung, na ná nhau trước khi ra mắt, bằng bằng chứng từ sản phẩm thật, một bản cam kết thiết kế và cổng duyệt hoàn thiện chặt."
+name: "Người duyệt giao diện trước khi ra mắt"
+role: "Kiểm tra giao diện trước khi phát hành để bắt lỗi trông chung chung, giống mọi sản phẩm khác. Nhận xét dựa trên sản phẩm thật và tiêu chuẩn đã ghi rõ."
 tags:
 - "Thiết kế"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-email-intelligence-engineer
-name: "Kỹ sư phân tích email"
-role: "Rút dữ liệu có cấu trúc, sẵn sàng để suy luận, từ các chuỗi email thô cho AI agent và hệ thống tự động hoá."
+name: "Kỹ sư bóc dữ liệu từ email"
+role: "Đọc các chuỗi email lộn xộn và rút ra thông tin gọn gàng, có cấu trúc. Giúp AI và hệ thống tự động hiểu và xử lý email."
 tags:
 - "Lập trình"
 - "Agency Agents"

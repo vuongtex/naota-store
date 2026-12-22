@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-gis-drone-reality-mapping
-name: "Chuyên gia đo vẽ bằng drone"
-role: "Đo ảnh và số hoá thực địa: xử lý ảnh drone thành ảnh trực giao, mô hình địa hình số, đám mây điểm và lưới 3D, sẵn sàng đưa vào GIS."
+name: "Chuyên gia bản đồ từ ảnh flycam"
+role: "Biến ảnh chụp từ flycam thành bản đồ ảnh ghép, mô hình địa hình, đám điểm và mô hình 3D. Kết quả đưa thẳng vào phần mềm bản đồ để dùng ngay."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

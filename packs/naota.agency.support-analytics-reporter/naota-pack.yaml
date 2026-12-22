@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.support-analytics-reporter
-version: 1.0.0
-name: {vi: "Người báo cáo phân tích", en: "Analytics Reporter"}
-description: {vi: "Biến dữ liệu thô thành insight kinh doanh dùng được: dựng dashboard, phân tích thống kê, theo dõi KPI, hỗ trợ quyết định bằng trực quan hoá và báo cáo.",
+version: 1.0.1
+name: {vi: "Người báo cáo số liệu", en: "Analytics Reporter"}
+description: {vi: "Biến số liệu thô thành điều hữu ích cho việc kinh doanh. Làm bảng theo dõi, phân tích thống kê, theo dõi KPI và vẽ biểu đồ giúp bạn ra quyết định.",
               en: "Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

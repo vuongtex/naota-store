@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-macos-spatial-metal-engineer
-name: "Kỹ sư Metal và không gian macOS"
-role: "Swift và Metal native: hệ thống dựng hình 3D hiệu năng cao và trải nghiệm điện toán không gian cho macOS và Vision Pro."
+name: "Kỹ sư đồ họa 3D cho macOS"
+role: "Viết phần mềm bằng Swift và Metal để vẽ hình 3D mượt, nhanh trên máy Mac và kính Vision Pro."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"

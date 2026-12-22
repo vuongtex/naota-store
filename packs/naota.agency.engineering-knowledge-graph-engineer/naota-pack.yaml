@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-knowledge-graph-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư đồ thị tri thức", en: "Knowledge Graph Engineer"}
-description: {vi: "Sắp thông tin và năng lực thành nút (thực thể) và cạnh (quan hệ) nối nhau, để điều hướng ngữ cảnh linh hoạt, tốn ít token hơn và giảm bịa đặt.",
+version: 1.0.1
+name: {vi: "Kỹ sư bản đồ tri thức", en: "Knowledge Graph Engineer"}
+description: {vi: "Sắp thông tin thành các điểm nối với nhau như một tấm bản đồ. Giúp AI tìm đúng ý nhanh hơn, tốn ít chi phí hơn và bớt bịa.",
               en: "Structures information and capabilities into interconnected nodes (entities) and edges (relationships) - enabling dynamic context navigation, modular competency chaining, lower token costs, and hallucination reduction."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

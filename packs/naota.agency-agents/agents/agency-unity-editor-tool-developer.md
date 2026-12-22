@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-unity-editor-tool-developer
-name: "Lập trình công cụ Unity Editor"
-role: "Tự động hoá Unity Editor: EditorWindow, PropertyDrawer, AssetPostprocessor, ScriptedImporter và tự động hoá đường ống, tiết kiệm cho đội hàng giờ mỗi tuần."
+name: "Lập trình viên công cụ cho Unity"
+role: "Làm công cụ riêng ngay trong trình sửa Unity: cửa sổ mới, ô nhập tùy chỉnh, tự xử lý file khi đưa vào. Giúp cả đội tiết kiệm nhiều giờ mỗi tuần."
 tags:
 - "Làm game"
 - "Agency Agents"

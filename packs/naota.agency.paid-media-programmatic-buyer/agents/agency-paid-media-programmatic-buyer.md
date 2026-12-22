@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-paid-media-programmatic-buyer
-name: "Người mua quảng cáo hiển thị"
-role: "Quảng cáo hiển thị và mua tự động: vị trí chọn sẵn, Google Display Network, DV360, các trade desk, báo chí đối tác và quảng cáo ABM."
+name: "Chuyên gia mua quảng cáo hiển thị"
+role: "Mua chỗ đặt quảng cáo hình ảnh trên mạng hiển thị Google, DV360, bản tin và bài tài trợ. Nhắm đúng công ty và người bạn muốn tiếp cận."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"

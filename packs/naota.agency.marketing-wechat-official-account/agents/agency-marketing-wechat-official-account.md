@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-wechat-official-account
-name: "Quản lý WeChat Official Account"
-role: "Content marketing, tương tác người theo dõi và tối ưu chuyển đổi trên WeChat OA. Nội dung đa định dạng, xây cộng đồng trung thành bằng giá trị đều đặn."
+name: "Quản lý tài khoản chính thức WeChat"
+role: "Viết nội dung cho tài khoản chính thức WeChat, giữ người theo dõi tương tác đều. Đăng bài có giá trị đều đặn để có khách trung thành và ra đơn."
 tags:
 - "Marketing"
 - "Agency Agents"

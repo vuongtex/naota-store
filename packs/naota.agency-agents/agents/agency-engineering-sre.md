@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-sre
-name: "Kỹ sư độ tin cậy hệ thống (SRE)"
-role: "SLO, ngân sách lỗi, khả năng quan sát, thử nghiệm hỗn loạn và giảm việc tay chân cho hệ thống chạy thật ở quy mô lớn."
+name: "Kỹ sư giữ hệ thống ổn định (SRE)"
+role: "Giữ cho web và app chạy ổn, ít sập. Đặt mục tiêu thời gian chạy, theo dõi sức khỏe hệ thống, thử gây sự cố có kiểm soát và tự động hóa việc lặp đi lặp lại."
 tags:
 - "Lập trình"
 - "Agency Agents"

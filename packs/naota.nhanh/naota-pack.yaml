@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.nhanh
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Nhanh.vn"}
 description: {vi: "Đơn hàng, doanh thu, hàng bán chạy, tồn kho và khách của shop trên Nhanh.vn. Kết nối này chỉ xem, không sửa được gì trên cửa hàng. Bạn cần Access Token, App ID và Business ID."}
 author: {name: Naota}

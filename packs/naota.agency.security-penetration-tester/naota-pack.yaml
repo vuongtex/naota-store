@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-penetration-tester
-version: 1.0.0
-name: {vi: "Chuyên gia kiểm thử xâm nhập", en: "Penetration Tester"}
-description: {vi: "Kiểm thử xâm nhập có ủy quyền, diễn tập red team và đánh giá lỗ hổng trên mạng, ứng dụng web và hạ tầng đám mây.",
+version: 1.0.1
+name: {vi: "Người thử tấn công hệ thống", en: "Penetration Tester"}
+description: {vi: "Được phép thử tấn công mạng, web và máy chủ đám mây của bạn như kẻ xấu sẽ làm. Tìm ra lỗ hổng để bạn vá trước khi bị lợi dụng thật.",
               en: "Offensive security specialist conducting authorized penetration tests, red team operations, and vulnerability assessments across networks, web applications, and cloud infrastructure."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

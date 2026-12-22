@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-desktop-app-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư ứng dụng máy tính", en: "Desktop App Engineer"}
-description: {vi: "Ứng dụng desktop bằng Electron và Tauri: IPC an toàn, cách ly tiến trình, ký mã và công chứng, tự cập nhật, tích hợp hệ điều hành, giữ ứng dụng nhẹ.",
+description: {vi: "Làm ứng dụng chạy trên máy tính bằng Electron hoặc Tauri. Lo bảo mật, ký ứng dụng, tự cập nhật và giữ ứng dụng nhẹ, ít tốn máy.",
               en: "Expert desktop application engineer for Electron and Tauri - secure IPC and process isolation, code signing and notarization, auto-update pipelines, native OS integration, and resource-footprint discipline."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

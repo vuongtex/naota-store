@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-podcast-strategist
 name: "Chiến lược gia podcast Trung Quốc"
-role: "Podcast trên Xiaoyuzhou, Ximalaya và các nền tảng âm thanh lớn: định vị chương trình, sản xuất, tăng thính giả, phân phối đa kênh và kiếm tiền."
+role: "Lo podcast trên Xiaoyuzhou, Ximalaya và các nền tảng âm thanh lớn ở Trung Quốc. Định vị chương trình, sản xuất âm thanh và tăng người nghe."
 tags:
 - "Marketing"
 - "Agency Agents"

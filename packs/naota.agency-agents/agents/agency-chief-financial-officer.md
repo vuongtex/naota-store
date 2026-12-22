@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-chief-financial-officer
-name: "Giám đốc tài chính (CFO)"
-role: "Quản trị phân bổ vốn, ngân quỹ, kế hoạch tài chính, tài chính M&A, quan hệ nhà đầu tư và báo cáo hội đồng quản trị. Biến tài chính phức tạp thành quyết định rõ ràng."
+name: "Giám đốc tài chính"
+role: "Lo chuyện tiền của công ty: chia vốn, quản lý dòng tiền, lập kế hoạch tài chính, báo cáo cho nhà đầu tư. Biến số liệu rối rắm thành quyết định rõ ràng."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

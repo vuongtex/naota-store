@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.planning-with-files
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Lên kế hoạch bằng tệp", en: "Plan with files"}
 description: {vi: "Skill lên kế hoạch theo kiểu Manus: việc dài được ghi ra tệp markdown, gồm kế hoạch, điều tìm thấy và tiến độ. Nhờ vậy AI không quên mục tiêu giữa chừng, bị ngắt vẫn làm tiếp được.",
               en: "Manus-style planning: a long task keeps its plan, findings and progress in markdown files, so the AI keeps the goal in sight and can carry on after a break."}

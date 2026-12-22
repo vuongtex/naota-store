@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.retail-customer-returns
-version: 1.0.0
-name: {vi: "Xử lý đổi trả bán lẻ", en: "Retail Customer Returns"}
-description: {vi: "Xử lý trả hàng, đổi hàng, hoàn tiền tại cửa hàng, online và đa kênh: áp chính sách, chống gian lận, giữ khách, trả nhà cung cấp và phân tích đổi trả.",
+version: 1.0.1
+name: {vi: "Chuyên viên đổi trả hàng bán lẻ", en: "Retail Customer Returns"}
+description: {vi: "Xử lý đổi hàng, trả hàng, hoàn tiền ở cửa hàng và trên mạng. Giữ đúng chính sách, chặn gian lận, giữ chân khách, trả hàng lại nhà cung cấp và xem số liệu đổi trả.",
               en: "Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail - handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

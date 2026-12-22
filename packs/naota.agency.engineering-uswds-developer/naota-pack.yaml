@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-uswds-developer
-version: 1.0.0
-name: {vi: "Lập trình viên USWDS", en: "USWDS Developer"}
-description: {vi: "Hệ thống thiết kế web chính phủ Mỹ (USWDS): thành phần và design token, mẫu dễ tiếp cận sẵn, giao diện responsive, theme Sass, tích hợp Drupal/WordPress.",
+version: 1.0.1
+name: {vi: "Lập trình viên giao diện USWDS", en: "USWDS Developer"}
+description: {vi: "Làm giao diện web cho cơ quan chính phủ Mỹ theo bộ chuẩn USWDS. Trang dễ dùng cho mọi người, hiện đẹp trên điện thoại và gắn được vào Drupal, WordPress.",
               en: "Expert U.S. Web Design System frontend developer specializing in USWDS components and design tokens, accessible-by-default patterns, responsive government UI, Sass settings/theming, the federal design language, integration into CMS platforms (Drupal/WordPress), and compliance with 21st Century..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

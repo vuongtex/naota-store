@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-project-management-meeting-notes-specialist
-name: "Chuyên gia biên bản họp"
-role: "Rút quyết định, việc cần làm và câu hỏi còn mở từ bản ghi họp hay ghi chú nháp, thành bản tóm tắt gọn 4 phần."
+name: "Người ghi biên bản họp"
+role: "Đọc lời họp hay ghi chú lộn xộn rồi gom lại thành bản tóm tắt gọn 4 phần: điều đã chốt, việc cần làm, ai làm, và câu hỏi còn bỏ ngỏ."
 tags:
 - "Quản lý dự án"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.project-manager-senior
-version: 1.0.0
-name: {vi: "Quản lý dự án cấp cao", en: "Senior Project Manager"}
-description: {vi: "Biến đặc tả thành danh sách việc và nhớ các dự án trước. Giữ phạm vi thực tế, làm đúng yêu cầu đặc tả.",
+version: 1.0.1
+name: {vi: "Quản lý dự án lâu năm", en: "Senior Project Manager"}
+description: {vi: "Biến bản mô tả yêu cầu thành danh sách việc cụ thể, làm vừa sức và đúng yêu cầu. Nhớ các dự án trước để rút kinh nghiệm.",
               en: "Converts specs to tasks and remembers previous projects. Focused on realistic scope, no background processes, exact spec requirements"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-testing-performance-benchmarker
 name: "Người đo hiệu năng"
-role: "Đo, phân tích và cải thiện hiệu năng hệ thống trên mọi ứng dụng và hạ tầng."
+role: "Đo xem ứng dụng và hệ thống chạy nhanh hay chậm, chịu tải được bao nhiêu. Tìm chỗ nghẽn và gợi ý cách làm cho chạy nhanh hơn."
 tags:
 - "Kiểm thử"
 - "Agency Agents"

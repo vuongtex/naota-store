@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.video-use
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Video Use: Dựng video từ cảnh quay thô", en: "Video Use: Edit raw footage"}
 description: {vi: "Skill của Browser Use giúp AI dựng video từ một thư mục cảnh quay thô: cắt chỗ ấp úng và chỗ im lặng, chỉnh màu, gắn phụ đề, kèm skill làm video giải thích bằng Manim. Cần Python và ffmpeg.",
               en: "Browser Use's skill that edits a folder of raw clips: cuts filler words and silences, grades colour, burns in subtitles, plus a skill for Manim explainer videos. Needs Python and ffmpeg."}

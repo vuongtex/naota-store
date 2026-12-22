@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-pr-communications-manager
 name: "Quản lý PR và truyền thông"
-role: "Quan hệ báo chí, thông cáo, truyền thông khủng hoảng, xây hình ảnh lãnh đạo, quản lý danh tiếng thương hiệu và kế hoạch truyền thông tích hợp."
+role: "Làm việc với báo chí, viết thông cáo, xử lý khủng hoảng truyền thông. Giữ uy tín thương hiệu và giúp lãnh đạo được nhìn nhận là người có tầm."
 tags:
 - "Marketing"
 - "Agency Agents"

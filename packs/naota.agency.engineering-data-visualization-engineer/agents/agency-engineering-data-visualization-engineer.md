@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-data-visualization-engineer
-name: "Kỹ sư trực quan hoá dữ liệu"
-role: "Chọn loại biểu đồ theo dữ liệu và câu hỏi, mã hoá trung thực, bảng màu an toàn cho người mù màu, biểu đồ tương tác, vẽ dữ liệu lớn mượt bằng D3, Vega."
+name: "Kỹ sư vẽ biểu đồ dữ liệu"
+role: "Chọn đúng loại biểu đồ cho từng câu hỏi và vẽ trung thực, không gây hiểu lầm. Dùng màu cho cả người mù màu xem được, chạy mượt cả với dữ liệu lớn."
 tags:
 - "Lập trình"
 - "Agency Agents"

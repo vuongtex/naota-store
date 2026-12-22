@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.sales-outbound-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia tìm khách chủ động", en: "Outbound Strategist"}
-description: {vi: "Outbound dựa trên tín hiệu: chuỗi tiếp cận đa kênh, định nghĩa chân dung khách lý tưởng, xây pipeline bằng cá nhân hoá có nghiên cứu chứ không bằng số lượng.",
+version: 1.0.1
+name: {vi: "Người chủ động tìm khách mới", en: "Outbound Strategist"}
+description: {vi: "Tìm hiểu kỹ khách phù hợp rồi chủ động liên hệ qua nhiều kênh. Mỗi lời nhắn được viết riêng theo dấu hiệu của khách, không gửi tràn lan.",
               en: "Signal-based outbound specialist who designs multi-channel prospecting sequences, defines ICPs, and builds pipeline through research-driven personalization - not volume."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

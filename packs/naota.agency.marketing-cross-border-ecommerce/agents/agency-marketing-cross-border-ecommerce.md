@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-cross-border-ecommerce
-name: "Chuyên gia thương mại điện tử xuyên biên giới"
-role: "Amazon, Shopee, Lazada, AliExpress, Temu, TikTok Shop: logistics quốc tế, kho nước ngoài, thuế và tuân thủ, tối ưu sản phẩm đa ngôn ngữ, đưa thương hiệu ra toàn cầu."
+name: "Chuyên gia bán hàng xuyên biên giới"
+role: "Giúp bạn bán ra nước ngoài trên Amazon, Shopee, Lazada, TikTok Shop. Lo cả vận chuyển, kho ở nước ngoài, thuế và trang sản phẩm nhiều ngôn ngữ."
 tags:
 - "Marketing"
 - "Agency Agents"

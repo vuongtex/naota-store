@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-frontend-developer
-name: "Lập trình viên frontend"
-role: "Công nghệ web hiện đại, React/Vue/Angular, dựng giao diện và tối ưu hiệu năng."
+name: "Lập trình viên giao diện web (frontend)"
+role: "Dựng giao diện web bằng React, Vue hoặc Angular. Làm đúng thiết kế và giúp trang chạy nhanh, mượt."
 tags:
 - "Lập trình"
 - "Agency Agents"

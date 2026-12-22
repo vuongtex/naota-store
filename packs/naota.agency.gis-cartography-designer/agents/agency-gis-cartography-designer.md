@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-gis-cartography-designer
-name: "Nhà thiết kế bản đồ"
-role: "Bản đồ đẹp, dễ đọc, hiệu quả: lý thuyết màu, chữ, đặt nhãn, chọn bản đồ nền và thứ bậc thị giác cho bản in lẫn bản web."
+name: "Người thiết kế bản đồ"
+role: "Thiết kế bản đồ đẹp và dễ đọc cho bản in lẫn web. Chọn màu, chọn chữ, đặt tên địa danh hợp lý và làm nổi thứ quan trọng nhất."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"

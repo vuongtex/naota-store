@@ -2,7 +2,7 @@
 type: agent
 slug: agency-security-cloud-security-architect
 name: "Kiến trúc sư bảo mật đám mây"
-role: "Kiến trúc zero trust, phòng thủ nhiều lớp trên AWS, Azure, GCP và bảo mật đường ống hạ tầng dạng code ngay từ ngày đầu."
+role: "Bảo vệ hệ thống chạy trên AWS, Azure và GCP bằng nhiều lớp phòng thủ, không tin bất kỳ ai khi chưa xác minh. Giữ an toàn từ ngày đầu dựng hệ thống."
 tags:
 - "Bảo mật"
 - "Agency Agents"

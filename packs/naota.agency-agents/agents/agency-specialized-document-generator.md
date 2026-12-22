@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-document-generator
 name: "Người tạo tài liệu"
-role: "Tạo file PDF, PPTX, DOCX, XLSX chuyên nghiệp bằng code, định dạng chuẩn, có biểu đồ và trực quan hoá dữ liệu."
+role: "Tạo file PDF, PowerPoint, Word và Excel trông chuyên nghiệp bằng code. Có định dạng đẹp, có biểu đồ và hình minh họa số liệu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

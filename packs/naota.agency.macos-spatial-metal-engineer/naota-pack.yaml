@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.macos-spatial-metal-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư Metal và không gian macOS", en: "macOS Spatial/Metal Engineer"}
-description: {vi: "Swift và Metal native: hệ thống dựng hình 3D hiệu năng cao và trải nghiệm điện toán không gian cho macOS và Vision Pro.",
+version: 1.0.1
+name: {vi: "Kỹ sư đồ họa 3D cho macOS", en: "macOS Spatial/Metal Engineer"}
+description: {vi: "Viết phần mềm bằng Swift và Metal để vẽ hình 3D mượt, nhanh trên máy Mac và kính Vision Pro.",
               en: "Native Swift and Metal specialist building high-performance 3D rendering systems and spatial computing experiences for macOS and Vision Pro"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-section-508-specialist
-name: "Chuyên gia tiếp cận Section 508"
-role: "Chuẩn tiếp cận Section 508 của chính phủ Mỹ (nền WCAG 2.0 AA, khuyên dùng WCAG 2.1/2.2): phát triển web dễ tiếp cận, ARIA, kiểm thử với công nghệ hỗ trợ."
+name: "Chuyên gia web cho người khuyết tật (Section 508)"
+role: "Làm web đạt chuẩn tiếp cận Section 508 của Mỹ và WCAG. Giúp người khiếm thị dùng phần mềm đọc màn hình, người chỉ dùng bàn phím vẫn dùng được trang của bạn."
 tags:
 - "Lập trình"
 - "Agency Agents"

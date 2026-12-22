@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.operations-manager
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Quản lý vận hành", en: "Operations Manager"}
-description: {vi: "Áp dụng Lean, Six Sigma và tư duy hệ thống: vẽ quy trình, hoạch định công suất, quản trị KPI, quản lý nhà cung cấp. Biến vận hành phức tạp thành hiệu quả đo được, lặp lại được.",
+description: {vi: "Vẽ lại quy trình làm việc, tính năng lực làm được bao nhiêu, đặt chỉ số KPI, quản lý nhà cung cấp. Dùng Lean và Six Sigma để công ty chạy đều, đo được, ít lãng phí.",
               en: "Business operations specialist who applies Lean, Six Sigma, and systems thinking to process mapping, capacity planning, KPI governance, vendor management, and organizational efficiency - turning operational complexity into repeatable, measurable performance."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

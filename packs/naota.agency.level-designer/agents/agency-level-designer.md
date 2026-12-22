@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-level-designer
-name: "Nhà thiết kế màn chơi"
-role: "Kể chuyện bằng không gian và nhịp chơi: lý thuyết bố cục màn, nhịp độ, thiết kế đụng độ và kể chuyện qua môi trường trên mọi engine game."
+name: "Người thiết kế màn chơi"
+role: "Thiết kế bản đồ từng màn chơi: đường đi, nhịp độ, chỗ gặp kẻ địch. Dùng chính khung cảnh để kể chuyện, giúp người chơi đi đúng hướng mà không cần chỉ dẫn."
 tags:
 - "Làm game"
 - "Agency Agents"

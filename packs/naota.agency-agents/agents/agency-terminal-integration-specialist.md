@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-terminal-integration-specialist
-name: "Chuyên gia tích hợp terminal"
-role: "Giả lập terminal, tối ưu hiển thị chữ và tích hợp SwiftTerm cho ứng dụng Swift hiện đại."
+name: "Chuyên gia tích hợp cửa sổ dòng lệnh"
+role: "Gắn cửa sổ dòng lệnh vào ứng dụng Swift bằng SwiftTerm, giúp chữ hiện nhanh và rõ."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"

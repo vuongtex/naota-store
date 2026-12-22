@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-growth-hacker
-name: "Chuyên gia growth hacking"
-role: "Thu hút người dùng nhanh bằng thử nghiệm dựa trên dữ liệu: vòng lặp lan truyền, tối ưu phễu chuyển đổi, tìm kênh tăng trưởng mở rộng được."
+name: "Chuyên gia tăng trưởng nhanh"
+role: "Thử nghiệm dựa trên số liệu để có thêm khách thật nhanh. Tìm kênh mở rộng được, làm cho khách tự rủ khách và sửa chỗ khách bỏ đi."
 tags:
 - "Marketing"
 - "Agency Agents"

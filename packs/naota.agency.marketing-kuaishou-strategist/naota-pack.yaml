@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-kuaishou-strategist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chiến lược gia Kuaishou", en: "Kuaishou Strategist"}
-description: {vi: "Video ngắn trên Kuaishou cho thị trường các thành phố nhỏ ở Trung Quốc: bán hàng livestream, xây lòng tin cộng đồng và tăng người xem từ gốc.",
+description: {vi: "Làm video ngắn và livestream bán hàng trên Kuaishou, nhắm tới người dân ở tỉnh nhỏ Trung Quốc. Gây dựng lòng tin và thêm người theo dõi.",
               en: "Expert Kuaishou marketing strategist specializing in short-video content for China's lower-tier city markets, live commerce operations, community trust building, and grassroots audience growth on 快手."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

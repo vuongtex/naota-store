@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-apple
-version: 1.0.0
+version: 1.0.1
 provides:
   skills: [apple-notes, apple-reminders, findmy, apple-imessage]
 name:

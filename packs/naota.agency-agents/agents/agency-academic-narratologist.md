@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-academic-narratologist
-name: "Chuyên gia tự sự học"
-role: "Lý thuyết kể chuyện, cấu trúc truyện, cung nhân vật, phân tích văn học. Góp ý dựa trên khung đã kiểm chứng, từ Propp, Campbell tới tự sự học hiện đại."
+name: "Chuyên gia cấu trúc truyện"
+role: "Giúp bạn xây cốt truyện, hành trình thay đổi của nhân vật và cách kể chuyện. Lời khuyên dựa trên các khung kể chuyện đã được kiểm chứng."
 tags:
 - "Học thuật"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-performance-benchmarker
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Người đo hiệu năng", en: "Performance Benchmarker"}
-description: {vi: "Đo, phân tích và cải thiện hiệu năng hệ thống trên mọi ứng dụng và hạ tầng.",
+description: {vi: "Đo xem ứng dụng và hệ thống chạy nhanh hay chậm, chịu tải được bao nhiêu. Tìm chỗ nghẽn và gợi ý cách làm cho chạy nhanh hơn.",
               en: "Expert performance testing and optimization specialist focused on measuring, analyzing, and improving system performance across all applications and infrastructure"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

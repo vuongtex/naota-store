@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.webcake-landing
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Webcake Landing"}
 description: {vi: "Nhờ AI thiết kế và sửa landing page Webcake chỉ bằng lời nói (tạo trang, sửa section, đăng trang...). Chạy trên máy qua npx, mỗi tài khoản dùng một JWT."}
 author: {name: Naota}

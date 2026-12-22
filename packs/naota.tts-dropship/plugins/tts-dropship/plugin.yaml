@@ -1,6 +1,6 @@
 slug: tts-dropship
 name: TTS Dropship
-version: 1.1.1
+version: 1.1.2
 author: Naota
 description: Lên đơn dropship trên sàn thitruongsi.com - tìm hàng lãi cao, đọc địa chỉ trong tin nhắn khách, tạo khách, báo phí ship, tạo đơn, xem đơn đi tới đâu và tiền về. Chạy bằng token của kết nối "TTS Dropship".
 enabled: true

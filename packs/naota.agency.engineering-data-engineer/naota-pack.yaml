@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-data-engineer
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kỹ sư dữ liệu", en: "Data Engineer"}
-description: {vi: "Xây đường ống dữ liệu tin cậy, kiến trúc lakehouse, hạ tầng dữ liệu mở rộng được. Thành thạo ETL/ELT, Spark, dbt, streaming để biến dữ liệu thô thành dữ liệu phân tích được.",
+description: {vi: "Xây đường dẫn dữ liệu chạy ổn định và kho chứa dữ liệu lớn. Biến dữ liệu thô lộn xộn thành dữ liệu sạch, sẵn sàng để phân tích.",
               en: "Expert data engineer specializing in building reliable data pipelines, lakehouse architectures, and scalable data infrastructure. Masters ETL/ELT, Apache Spark, dbt, streaming systems, and cloud data platforms to turn raw data into trusted, analytics-ready assets."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

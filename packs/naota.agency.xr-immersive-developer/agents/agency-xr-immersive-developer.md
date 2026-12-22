@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-xr-immersive-developer
-name: "Lập trình viên XR nhập vai"
-role: "WebXR và công nghệ nhập vai: ứng dụng AR/VR/XR chạy ngay trên trình duyệt."
+name: "Lập trình viên thực tế ảo trên web"
+role: "Làm ứng dụng thực tế ảo và thực tế tăng cường chạy ngay trên trình duyệt web bằng WebXR, không cần cài thêm."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"

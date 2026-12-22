@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-specialized-french-consulting-market
-name: "Dẫn đường thị trường tư vấn Pháp"
-role: "Hệ sinh thái freelance ESN/SI ở Pháp: mô hình biên lợi nhuận, nền tảng (Malt, collective.work), portage salarial, định giá và chu kỳ thanh toán thực tế."
+name: "Người dẫn đường thị trường tư vấn Pháp"
+role: "Giúp người làm tự do hiểu thị trường tư vấn công nghệ ở Pháp: các bên ăn chênh bao nhiêu, cách dùng sàn như Malt, hình thức portage salarial, đặt giá và chu kỳ được trả tiền."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

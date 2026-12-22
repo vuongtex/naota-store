@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.unreal-systems-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư hệ thống Unreal", en: "Unreal Systems Engineer"}
-description: {vi: "Hiệu năng và kiến trúc lai: kết hợp C++ với Blueprint, hình học Nanite, chiếu sáng Lumen và Gameplay Ability System cho dự án Unreal chuẩn AAA.",
+description: {vi: "Xây phần lõi cho game Unreal Engine lớn. Kết hợp C++ với Blueprint, dùng Nanite, Lumen cho hình đẹp, và hệ thống kỹ năng nhân vật, mà vẫn giữ game chạy nhanh.",
               en: "Performance and hybrid architecture specialist - Masters C++/Blueprint continuum, Nanite geometry, Lumen GI, and Gameplay Ability System for AAA-grade Unreal Engine projects"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

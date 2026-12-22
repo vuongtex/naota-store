@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.gmail
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Gmail"}
 description: {vi: "Nối Gmail bằng máy chủ MCP do chính Google làm. Naota đọc thư, tìm thư, viết thư nháp và gắn nhãn cho hộp thư. Máy chủ này không có lệnh gửi thư, nên thư luôn nằm ở bản nháp chờ bạn bấm gửi. Làm một lần: tạo OAuth client và ghi danh chương trình Developer Preview của Google."}
 author: {name: Naota}

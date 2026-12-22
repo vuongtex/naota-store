@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-mobile-release-engineer
-name: "Kỹ sư phát hành app di động"
-role: "Phát hành iOS và Android: ký mã, provisioning, đường ống fastlane, nộp App Store Connect và Play Console, phát hành theo đợt, theo dõi crash."
+name: "Kỹ sư phát hành ứng dụng di động"
+role: "Đưa ứng dụng lên App Store và Google Play. Lo ký ứng dụng, tự động hóa việc nộp, phát hành từng đợt và theo dõi lỗi sau khi ra mắt."
 tags:
 - "Lập trình"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-database-reliability-engineer
-name: "Kỹ sư độ tin cậy cơ sở dữ liệu"
-role: "Sẵn sàng cao và nhân bản, tự chuyển dự phòng, sao lưu và khôi phục theo thời điểm, đổi schema không dừng hệ thống, connection pool, diễn tập thảm hoạ."
+name: "Kỹ sư giữ cơ sở dữ liệu luôn chạy"
+role: "Giúp cơ sở dữ liệu không bị sập: có bản sao, tự chuyển máy khi lỗi, sao lưu và khôi phục. Đổi cấu trúc dữ liệu mà không phải ngừng hệ thống."
 tags:
 - "Lập trình"
 - "Agency Agents"

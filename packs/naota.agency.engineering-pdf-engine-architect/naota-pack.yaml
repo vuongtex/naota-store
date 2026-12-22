@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-pdf-engine-architect
-version: 1.0.0
-name: {vi: "Kiến trúc sư bộ dựng PDF", en: "PDF Engine Architect"}
-description: {vi: "Dựng PDF từ HTML chính xác tuyệt đối, pool trình duyệt Playwright, khổ trang động, PDF có gắn thẻ (PDF/UA-1, PDF/A-2b) và trình sửa trang 1:1.",
+version: 1.0.1
+name: {vi: "Chuyên gia dựng file PDF", en: "PDF Engine Architect"}
+description: {vi: "Biến trang web thành file PDF đẹp, giống nhau mỗi lần in. Lo khổ giấy, căn chữ từng chút và làm PDF đạt chuẩn để người khiếm thị đọc được, lưu trữ lâu dài.",
               en: "Architect and specialist in deterministic HTML-to-PDF document compilation, Playwright browser context pools, dynamic Euclidean page sizing, LayoutNG subpixel budgeting, tagged PDF (PDF/UA-1 & PDF/A-2b), and 1:1 sheet canvas editors."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

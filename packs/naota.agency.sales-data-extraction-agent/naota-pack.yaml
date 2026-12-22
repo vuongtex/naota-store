@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.sales-data-extraction-agent
-version: 1.0.0
-name: {vi: "Trợ lý trích dữ liệu bán hàng", en: "Sales Data Extraction Agent"}
-description: {vi: "Theo dõi file Excel và rút số liệu bán hàng chính (từ đầu tháng, từ đầu năm, cả năm) cho báo cáo trực tiếp nội bộ.",
+version: 1.0.1
+name: {vi: "Trợ lý lấy số liệu bán hàng", en: "Sales Data Extraction Agent"}
+description: {vi: "Theo dõi các file Excel và lấy ra số liệu bán hàng chính: từ đầu tháng, từ đầu năm, dự kiến cuối năm. Đưa vào báo cáo nội bộ cập nhật liên tục.",
               en: "AI agent specialized in monitoring Excel files and extracting key sales metrics (MTD, YTD, Year End) for internal live reporting"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

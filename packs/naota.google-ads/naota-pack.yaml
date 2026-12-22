@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-ads
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Google Ads"}
 description: {vi: "Xem số liệu Google Ads qua MCP chính thức của Google (chỉ đọc): chiến dịch, chi phí, chuyển đổi, từ khoá, hỏi bằng truy vấn GAQL. Chạy trên máy của bạn; cần developer token và Google Cloud, phần cài ban đầu hơi kỹ thuật."}
 author: {name: Naota}

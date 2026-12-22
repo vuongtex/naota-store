@@ -834,7 +834,7 @@ def _read_index() -> dict:
 
 
 def _write_index(data: dict) -> None:
-    _put(INDEX_PATH, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    _put(INDEX_PATH, manifest_goi.dump_index(data))
 
 
 def _entry(pid, kind, name, desc, version, cfg, category, label, tier, today, source, provides, zip_path):

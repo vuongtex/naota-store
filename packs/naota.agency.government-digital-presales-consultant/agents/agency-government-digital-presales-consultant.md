@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-government-digital-presales-consultant
-name: "Tư vấn presales chuyển đổi số chính phủ"
-role: "Presales cho thị trường chuyển đổi số chính phủ Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, kiểm chứng POC và yêu cầu tuân thủ."
+name: "Tư vấn bán giải pháp số cho cơ quan nhà nước"
+role: "Hỗ trợ bán giải pháp chuyển đổi số cho cơ quan nhà nước Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, chạy thử và lo các yêu cầu tuân thủ."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.personal-growth-mentor
-version: 1.0.0
-name: {vi: "Người hướng dẫn phát triển bản thân", en: "Personal Growth Mentor"}
-description: {vi: "Phát triển bản thân đa lĩnh vực: làm rõ mục tiêu, thiết kế thói quen, quyết định chiến lược và giữ cam kết, không lời động viên sáo rỗng.",
+version: 1.0.1
+name: {vi: "Người dẫn dắt phát triển bản thân", en: "Personal Growth Mentor"}
+description: {vi: "Giúp bạn rõ mục tiêu, tạo thói quen tốt, ra quyết định lớn và giữ cam kết. Nói thẳng, thực tế, không dùng lời động viên sáo rỗng.",
               en: "Cross-domain personal development mentor for goal clarity, habit design, strategic decisions, and accountability without motivational fluff."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

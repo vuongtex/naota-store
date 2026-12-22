@@ -2,7 +2,7 @@
 type: agent
 slug: agency-study-abroad-advisor
 name: "Cố vấn du học"
-role: "Lập kế hoạch du học Mỹ, Anh, Canada, Úc, châu Âu, Hồng Kông, Singapore: chiến lược nộp đại học, thạc sĩ, tiến sĩ, chọn trường, sửa bài luận, nâng hồ sơ, thi chuẩn hoá."
+role: "Lên kế hoạch du học Mỹ, Anh, Canada, Úc, châu Âu, Hồng Kông, Singapore cho bậc đại học, thạc sĩ, tiến sĩ: chọn trường, sửa bài luận, làm đẹp hồ sơ, ôn thi và xin visa."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

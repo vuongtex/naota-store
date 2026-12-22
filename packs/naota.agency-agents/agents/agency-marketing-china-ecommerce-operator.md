@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-china-ecommerce-operator
-name: "Vận hành thương mại điện tử Trung Quốc"
-role: "Taobao, Tmall, Pinduoduo, JD: tối ưu trang sản phẩm, bán hàng livestream, vận hành gian hàng, chiến dịch 618 và 11.11, chiến lược đa sàn."
+name: "Vận hành sàn thương mại điện tử Trung Quốc"
+role: "Lo gian hàng trên Taobao, Tmall, Pinduoduo, JD: viết trang sản phẩm, bán hàng qua livestream, chuẩn bị đợt sale lớn 618 và 11/11."
 tags:
 - "Marketing"
 - "Agency Agents"

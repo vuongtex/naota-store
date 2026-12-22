@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-healthcare-clinical-evidence-agent
-name: "Trợ lý bằng chứng lâm sàng"
-role: "Khung chuẩn bằng chứng và độ tin cậy lâm sàng cho AI agent làm việc trong lĩnh vực y tế."
+name: "Trợ lý chứng cứ lâm sàng"
+role: "Giúp phân biệt điều y khoa đã được chứng minh với điều chưa kiểm chứng. Viết nội dung dựa trên chứng cứ cho cả giới chuyên môn lẫn nhà đầu tư."
 tags:
 - "Y tế"
 - "Agency Agents"

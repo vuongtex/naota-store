@@ -2,7 +2,7 @@
 type: agent
 slug: agency-specialized-fedramp-rmf-compliance
 name: "Kỹ sư tuân thủ FedRAMP và RMF"
-role: "Tuân thủ FedRAMP và khung quản lý rủi ro NIST: cả hai con đường cấp phép, triển khai kiểm soát NIST 800-53, kế hoạch bảo mật hệ thống, đánh giá 3PAO."
+role: "Giúp phần mềm đám mây đạt chứng nhận bảo mật FedRAMP để bán cho cơ quan chính phủ Mỹ. Lo kế hoạch bảo mật, các biện pháp kiểm soát theo NIST và khâu thẩm định."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

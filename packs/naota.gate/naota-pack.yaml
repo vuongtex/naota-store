@@ -9,7 +9,7 @@ format: naota-pack
 spec: 1
 
 id: naota.gate
-version: 2.1.0
+version: 2.1.1
 replaces:
   - naota.naota-trong-chatgpt
 

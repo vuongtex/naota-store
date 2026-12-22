@@ -6,7 +6,7 @@ format: naota-pack
 spec: 1
 
 id: naota.crm
-version: 1.1.0
+version: 1.1.1
 replaces:
   - naota.khach-hang-crm
 

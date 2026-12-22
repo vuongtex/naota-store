@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-healthcare-sovereign-health-systems-agent
-name: "Trợ lý hệ thống y tế quốc gia"
-role: "Khung làm việc với các chương trình, nhiệm vụ y tế của chính phủ cho AI agent."
+name: "Trợ lý làm việc với y tế nhà nước"
+role: "Hướng dẫn cách làm việc với bộ y tế và chương trình y tế quốc gia. Giúp trình bày công nghệ y tế sao cho khớp mục tiêu của nhà nước."
 tags:
 - "Y tế"
 - "Agency Agents"

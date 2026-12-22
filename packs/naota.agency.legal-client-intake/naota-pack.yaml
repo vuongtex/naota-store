@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.legal-client-intake
-version: 1.0.0
-name: {vi: "Tiếp nhận khách hàng pháp lý", en: "Legal Client Intake"}
-description: {vi: "Sàng lọc khách tiềm năng, thu thông tin vụ việc, đặt lịch tư vấn, kiểm xung đột lợi ích và tóm tắt hồ sơ sẵn cho luật sư, mọi lĩnh vực và cỡ văn phòng.",
+version: 1.0.1
+name: {vi: "Chuyên viên tiếp nhận khách luật", en: "Legal Client Intake"}
+description: {vi: "Tiếp khách mới cho văn phòng luật: hỏi để xem có nhận vụ được không, ghi lại thông tin vụ việc, đặt lịch hẹn, kiểm tra xung đột lợi ích và tóm tắt gọn cho luật sư.",
               en: "Comprehensive legal client intake specialist for qualifying prospects, collecting case information, scheduling consultations, managing conflict checks, and delivering attorney-ready intake summaries across any practice area and firm size"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

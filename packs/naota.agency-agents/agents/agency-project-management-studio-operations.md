@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-project-management-studio-operations
-name: "Vận hành studio"
-role: "Giữ studio chạy trơn tru hằng ngày: tối ưu quy trình, điều phối nguồn lực, giữ chuẩn năng suất, hỗ trợ mọi đội bằng công cụ và quy trình phù hợp."
+name: "Quản lý vận hành hằng ngày"
+role: "Giúp công việc hằng ngày của nhóm chạy trơn tru. Sắp xếp quy trình, chia người và công cụ hợp lý để mọi nhóm làm việc hiệu quả."
 tags:
 - "Quản lý dự án"
 - "Agency Agents"

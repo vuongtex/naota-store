@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-frontend-developer
-version: 1.0.1
-name: {vi: "Lập trình viên frontend", en: "Frontend Developer"}
-description: {vi: "Công nghệ web hiện đại, React/Vue/Angular, dựng giao diện và tối ưu hiệu năng.",
+version: 1.0.2
+name: {vi: "Lập trình viên giao diện web (frontend)", en: "Frontend Developer"}
+description: {vi: "Dựng giao diện web bằng React, Vue hoặc Angular. Làm đúng thiết kế và giúp trang chạy nhanh, mượt.",
               en: "Expert frontend developer specializing in modern web technologies, React/Vue/Angular frameworks, UI implementation, and performance optimization"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

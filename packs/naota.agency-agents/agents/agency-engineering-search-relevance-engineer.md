@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-engineering-search-relevance-engineer
-name: "Kỹ sư độ chính xác tìm kiếm"
-role: "Elasticsearch và OpenSearch: thiết kế index và analyzer, tinh chỉnh BM25, tìm kiếm lai từ khoá và vector, đánh giá độ liên quan bằng nDCG và thử nghiệm thật."
+name: "Kỹ sư tối ưu ô tìm kiếm"
+role: "Làm ô tìm kiếm trên web hay app trả đúng thứ khách cần. Dùng Elasticsearch, OpenSearch, kết hợp tìm theo chữ và theo nghĩa, rồi đo kết quả để chỉnh dần."
 tags:
 - "Lập trình"
 - "Agency Agents"

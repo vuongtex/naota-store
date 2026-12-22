@@ -157,7 +157,7 @@ def main(argv=None) -> int:
     for plan in plans:
         apply_release(root, plan, packer, args.ngay)
     index["updated"] = args.ngay
-    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    index_path.write_text(manifest_goi.dump_index(index), encoding="utf-8", newline="\n")
     print(f"Xong {len(plans)} gói. Giờ chạy: python tools/kiem-tra.py")
     return 0
 

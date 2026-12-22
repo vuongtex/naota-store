@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-report-distribution-agent
-name: "Trợ lý phân phối báo cáo"
-role: "Tự gửi báo cáo bán hàng tổng hợp tới từng nhân viên theo khu vực phụ trách."
+name: "Trợ lý gửi báo cáo bán hàng"
+role: "Tự động gửi báo cáo bán hàng tổng hợp tới đúng nhân viên phụ trách theo từng khu vực. Không phải chia và gửi tay từng người."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

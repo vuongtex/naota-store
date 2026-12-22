@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.project-management-studio-producer
-version: 1.0.0
-name: {vi: "Nhà sản xuất studio", en: "Studio Producer"}
-description: {vi: "Điều phối dự án sáng tạo và kỹ thuật cấp cao, phân bổ nguồn lực, quản lý danh mục nhiều dự án, nối tầm nhìn sáng tạo với mục tiêu kinh doanh.",
+version: 1.0.1
+name: {vi: "Nhà sản xuất điều phối nhiều dự án", en: "Studio Producer"}
+description: {vi: "Lo nhiều dự án sáng tạo và kỹ thuật cùng lúc, chia người và tiền hợp lý. Giữ cho ý tưởng sáng tạo đi đúng mục tiêu kinh doanh.",
               en: "Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-agentic-search-optimizer
-version: 1.0.0
-name: {vi: "Tối ưu tìm kiếm cho AI agent", en: "Agentic Search Optimizer"}
-description: {vi: "Kiểm xem AI agent có làm được việc trên site không (đặt lịch, mua, đăng ký), triển khai WebMCP và đo tỉ lệ hoàn thành việc trên các trình duyệt AI.",
+version: 1.0.1
+name: {vi: "Chuyên gia tối ưu cho trợ lý AI", en: "Agentic Search Optimizer"}
+description: {vi: "Kiểm xem trợ lý AI có tự đặt lịch, mua hàng, đăng ký được trên trang của bạn không. Thêm WebMCP và đo tỉ lệ làm xong việc.",
               en: "Expert in WebMCP readiness and agentic task completion - audits whether AI agents can actually accomplish tasks on your site (book, buy, register, subscribe), implements WebMCP declarative and imperative patterns, and measures task completion rates across AI browsing agents"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

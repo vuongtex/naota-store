@@ -102,6 +102,29 @@ class ReviewedSet(unittest.TestCase):
                   if lab in ("write", "destructive") and classify(con, t, {}) == "read"]
         self.assertEqual(leaked, [])
 
+    def test_v2_4_2_tools_have_the_reviewed_class(self):
+        # Reviewed 2026-12-22. run_automation was the case that forced this: GitHub marks it
+        # destructive, while the name rules alone filed it under read.
+        con = _connector()
+        want = {
+            "danger": ["run_automation", "create_automation", "create_automation_group",
+                       "update_automation", "add_automation_to_group", "delete_automation",
+                       "remove_automation_from_group", "pull_request_artifact_write",
+                       "update_code_scanning_alert", "update_dependabot_alert",
+                       "update_secret_scanning_alert", "enable_pull_request_auto_merge"],
+            "read": ["pull_request_artifact_read", "get_automation", "get_automation_group",
+                     "get_automation_revision", "list_automations", "list_automation_groups",
+                     "list_automation_revisions", "list_available_automation_tools",
+                     "list_available_automation_triggers", "list_code_quality_findings",
+                     "get_automations_configuration_for_repository", "get_copilot_task_status"],
+            "write": ["update_issue_status"],
+        }
+        for cls, tools in want.items():
+            for t in tools:
+                self.assertEqual(classify(con, t, {}), cls, t)
+                self.assertIn(t, _watch()["tools"], f"{t} missing from the reviewed set")
+        self.assertIn("list_available_automation_triggers", con["ghi_da_can_nhac"])
+
     def test_per_command_tools_match_call_rules(self):
         d, con = _watch(), _connector()
         tracked = chinh_chu.lenh_can_theo_doi(con)

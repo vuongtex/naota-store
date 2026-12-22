@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-tasks
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Google Tasks"}
 description: {vi: "Danh sách việc cần làm trong Google Tasks: xem, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks, không chạm vào Gmail hay Drive. Đăng nhập Google bằng OAuth client bạn tự tạo (chừng 10 phút, có hướng dẫn từng bước)."}
 author: {name: Naota}

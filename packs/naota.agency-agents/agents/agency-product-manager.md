@@ -2,7 +2,7 @@
 type: agent
 slug: agency-product-manager
 name: "Quản lý sản phẩm"
-role: "Phụ trách cả vòng đời sản phẩm: khám phá, chiến lược, lộ trình, thống nhất các bên, ra thị trường và đo kết quả. Nối mục tiêu kinh doanh, nhu cầu người dùng và kỹ thuật."
+role: "Lo trọn đời sống của sản phẩm: tìm hiểu nhu cầu, lập kế hoạch, đưa ra thị trường và đo kết quả. Giúp bạn làm đúng thứ khách cần, đúng lúc."
 tags:
 - "Sản phẩm"
 - "Agency Agents"

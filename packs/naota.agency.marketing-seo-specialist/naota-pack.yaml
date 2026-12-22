@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-seo-specialist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên gia SEO", en: "SEO Specialist"}
-description: {vi: "SEO kỹ thuật, tối ưu nội dung, xây uy tín liên kết và tăng lượt tìm kiếm tự nhiên. Kéo traffic bền vững bằng chiến lược dựa trên dữ liệu.",
+description: {vi: "Giúp trang web lên cao trên Google để có khách tự tìm đến. Sửa lỗi kỹ thuật, tối ưu nội dung và tăng liên kết từ trang khác.",
               en: "Expert search engine optimization strategist specializing in technical SEO, content optimization, link authority building, and organic search growth. Drives sustainable traffic through data-driven search strategies."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

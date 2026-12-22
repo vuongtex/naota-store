@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-marketing-content-creator
-name: "Người sáng tạo nội dung"
-role: "Chiến lược và sáng tạo nội dung đa nền tảng: lịch biên tập, viết bài cuốn hút, kể chuyện thương hiệu, tối ưu tương tác trên mọi kênh số."
+name: "Người làm nội dung"
+role: "Lên lịch đăng bài, viết chữ hấp dẫn, kể câu chuyện thương hiệu. Chỉnh nội dung để có nhiều tương tác trên mọi kênh."
 tags:
 - "Marketing"
 - "Agency Agents"

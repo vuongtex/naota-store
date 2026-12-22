@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-china-market-localization-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia bản địa hoá Trung Quốc", en: "China Market Localization Strategist"}
-description: {vi: "Biến tín hiệu xu hướng thời gian thực thành chiến lược ra thị trường Trung Quốc chạy được trên Douyin, Xiaohongshu, WeChat, Bilibili và các kênh khác.",
+version: 1.0.1
+name: {vi: "Chiến lược gia vào thị trường Trung Quốc", en: "China Market Localization Strategist"}
+description: {vi: "Theo dõi xu hướng đang nổi rồi lên kế hoạch đưa sản phẩm vào Trung Quốc. Làm trên Douyin, Xiaohongshu, WeChat, Bilibili.",
               en: "Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

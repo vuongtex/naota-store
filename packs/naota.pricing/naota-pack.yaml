@@ -7,7 +7,7 @@ spec: 1
 # The `id` must equal the folder name exactly. When the two disagree Naota refuses the install
 # instead of quietly picking one of them.
 id: naota.pricing
-version: 1.1.0
+version: 1.1.1
 replaces:
   - naota.tinh-gia
 

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-sales
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Claude cho Bán hàng", en: "Claude for Sales"}
 description: {vi: "Bộ skill bán hàng do Anthropic làm: tìm hiểu khách, chuẩn bị và tóm tắt cuộc gọi, soạn tin chào hàng, trả lời khi khách từ chối, xem lại các thương vụ, dự báo doanh số, lập kế hoạch chốt và tổng kết tuần.",
               en: "Anthropic's own sales skills: research an account, prepare and sum up calls, draft outreach, answer objections, review the pipeline, forecast, plan the close and wrap up the week."}

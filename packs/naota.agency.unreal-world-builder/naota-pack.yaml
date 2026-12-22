@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.unreal-world-builder
-version: 1.0.0
-name: {vi: "Người dựng thế giới Unreal", en: "Unreal World Builder"}
-description: {vi: "Thế giới mở và môi trường: World Partition, Landscape, cây cỏ thủ tục, HLOD và nạp màn chơi lớn liền mạch trong UE5.",
+version: 1.0.1
+name: {vi: "Người dựng thế giới mở Unreal", en: "Unreal World Builder"}
+description: {vi: "Dựng thế giới mở rộng lớn trong Unreal Engine 5: địa hình, cây cỏ tự mọc, tải cảnh dần dần. Người chơi đi khắp bản đồ mà không phải chờ màn hình tải.",
               en: "Open-world and environment specialist - Masters UE5 World Partition, Landscape, procedural foliage, HLOD, and large-scale level streaming for seamless open-world experiences"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.lark
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Lark"}
 description: {vi: "Dùng Lark qua máy chủ MCP do chính Lark làm: tin nhắn, tài liệu Docs, bảng dữ liệu Base (Bitable), wiki và danh bạ. Máy chủ chạy ngay trên máy bạn bằng app Lark của bạn (dán App ID và App Secret). Bạn cần tạo một app Lark và cấp cho nó những quyền cần dùng."}
 author: {name: Naota}

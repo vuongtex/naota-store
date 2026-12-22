@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.facebook-monitor
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Theo dõi Facebook (Apify)"}
 description: {vi: "Theo dõi các Trang và Nhóm CÔNG KHAI trên Facebook để tìm bài đang lan mạnh (được chia sẻ nhiều), nhờ dịch vụ quét dữ liệu Apify. Cách này KHÔNG dùng tài khoản Facebook của bạn, nên không sợ bị khoá, và chạy ổn trên VPS cả ngày lẫn đêm. Mỗi bài có kèm số chia sẻ, cảm xúc, bình luận để lọc bài hot. Cần token Apify (đăng ký không mất tiền, trả theo lượt quét, khoảng 2.6 USD cho 1000 bài). Nhóm KÍN sẽ làm sau (cần thêm cookie)."}
 author: {name: Naota}

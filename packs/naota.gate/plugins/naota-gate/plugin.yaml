@@ -1,6 +1,6 @@
 name: Naota Gate
 slug: naota-gate
-version: 2.1.0
+version: 2.1.1
 description: Nối ChatGPT, Claude và AI khác vào Naota bằng connector MCP có đăng nhập OAuth. AI đó đọc được hội thoại và nhắn vào khung chat như bạn gõ. Bấm Mở trang để lấy địa chỉ, chọn mức quyền hoặc ngắt kết nối.
 author: Naota
 enabled: true

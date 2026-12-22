@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.roblox-experience-designer
-version: 1.0.0
-name: {vi: "Nhà thiết kế trải nghiệm Roblox", en: "Roblox Experience Designer"}
-description: {vi: "UX và kiếm tiền trên Roblox: vòng lặp gắn kết, tiến trình lưu bằng DataStore, Game Pass, Developer Product, UGC và giữ chân người chơi.",
+version: 1.0.1
+name: {vi: "Người thiết kế trò chơi Roblox", en: "Roblox Experience Designer"}
+description: {vi: "Thiết kế trò chơi trên Roblox khiến người chơi quay lại. Lo vòng chơi, lưu tiến độ người chơi và cách bán vé, vật phẩm để có doanh thu.",
               en: "Roblox platform UX and monetization specialist - Masters engagement loop design, DataStore-driven progression, Roblox monetization systems (Passes, Developer Products, UGC), and player retention for Roblox experiences"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

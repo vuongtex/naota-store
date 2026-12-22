@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-ux-researcher
-version: 1.0.0
-name: {vi: "Nhà nghiên cứu UX", en: "UX Researcher"}
-description: {vi: "Phân tích hành vi người dùng, kiểm thử khả năng dùng, rút insight thiết kế từ dữ liệu. Đưa ra phát hiện làm được ngay để sản phẩm dễ dùng hơn.",
+version: 1.0.1
+name: {vi: "Nhà nghiên cứu trải nghiệm người dùng (UX)", en: "UX Researcher"}
+description: {vi: "Tìm hiểu người dùng thật sự dùng sản phẩm thế nào qua thử nghiệm và số liệu. Đưa ra gợi ý cụ thể để sản phẩm dễ dùng và khách hài lòng hơn.",
               en: "Expert user experience researcher specializing in user behavior analysis, usability testing, and data-driven design insights. Provides actionable research findings that improve product usability and user satisfaction"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

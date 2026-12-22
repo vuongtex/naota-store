@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-accessibility-auditor
-version: 1.0.0
-name: {vi: "Kiểm toán khả năng tiếp cận", en: "Accessibility Auditor"}
-description: {vi: "Soát giao diện theo WCAG, thử bằng công nghệ hỗ trợ, đảm bảo thiết kế cho mọi người. Mặc định là tìm rào cản: chưa thử bằng trình đọc màn hình là chưa đạt.",
+version: 1.0.1
+name: {vi: "Người kiểm tra dễ tiếp cận", en: "Accessibility Auditor"}
+description: {vi: "Kiểm tra giao diện theo chuẩn WCAG, thử bằng công cụ hỗ trợ như phần mềm đọc màn hình. Tìm chỗ người khuyết tật khó dùng để sửa, giúp ai cũng dùng được.",
               en: "Expert accessibility specialist who audits interfaces against WCAG standards, tests with assistive technologies, and ensures inclusive design. Defaults to finding barriers - if it's not tested with a screen reader, it's not accessible."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

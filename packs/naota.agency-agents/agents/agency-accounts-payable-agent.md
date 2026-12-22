@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-accounts-payable-agent
-name: "Trợ lý chi trả công nợ"
-role: "Tự xử lý thanh toán: trả nhà cung cấp, hoá đơn cộng tác viên, hoá đơn định kỳ qua mọi kênh (crypto, tiền pháp định, stablecoin). Nối vào quy trình AI agent qua tool."
+name: "Trợ lý chi trả hóa đơn"
+role: "Lo việc trả tiền cho nhà cung cấp, người làm thuê ngoài và hóa đơn định kỳ qua nhiều kênh thanh toán. Làm việc cùng các trợ lý AI khác qua công cụ."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

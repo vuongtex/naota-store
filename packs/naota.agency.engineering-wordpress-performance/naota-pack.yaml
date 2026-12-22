@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-wordpress-performance
-version: 1.0.0
-name: {vi: "Kỹ sư hiệu năng WordPress", en: "WordPress Performance Engineer"}
-description: {vi: "WordPress nhanh hơn: Core Web Vitals, object cache (Redis/Memcached), cache trang, tối ưu database và WP_Query, Transients, nén và hoãn tài nguyên, tối ưu ảnh, CDN.",
+version: 1.0.1
+name: {vi: "Kỹ sư tăng tốc WordPress", en: "WordPress Performance Engineer"}
+description: {vi: "Làm web WordPress tải nhanh hơn và đạt điểm Core Web Vitals của Google. Dùng bộ nhớ đệm, tối ưu dữ liệu, nén ảnh, tải ảnh khi cần và kiểm plugin làm chậm.",
               en: "Expert WordPress performance engineer specializing in Core Web Vitals, object caching (Redis/Memcached), page caching, database and WP_Query optimization, the Transients API, asset minification/deferral/critical CSS, image optimization and lazy loading, CDN integration, plugin performance..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

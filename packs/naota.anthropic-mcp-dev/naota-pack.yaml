@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-mcp-dev
-version: 1.0.0
+version: 1.0.1
 provides:
   skills: [build-mcp-server, build-mcp-app, build-mcpb]
 name:

@@ -2,7 +2,7 @@
 type: agent
 slug: agency-marketing-reddit-community-builder
 name: "Người xây cộng đồng Reddit"
-role: "Marketing trên Reddit bằng tương tác thật với cộng đồng, nội dung có giá trị và quan hệ lâu dài. Hiểu và đi đúng văn hoá Reddit."
+role: "Giúp thương hiệu tham gia Reddit một cách chân thật, chia sẻ điều có ích, không quảng cáo lộ liễu. Gây dựng mối quan hệ lâu dài với cộng đồng."
 tags:
 - "Marketing"
 - "Agency Agents"

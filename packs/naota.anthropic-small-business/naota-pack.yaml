@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-small-business
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Claude cho Doanh nghiệp nhỏ", en: "Claude for Small Business"}
 description: {vi: "Bộ skill Anthropic làm cho chủ doanh nghiệp nhỏ: xem tình hình kinh doanh, dòng tiền, nhắc khách trả nợ, trả hoá đơn, quảng cáo, bài mạng xã hội, tìm khách mới, tuyển người, hàng tồn kho, chốt sổ cuối tháng và thuế.",
               en: "Anthropic's skills for small business owners: business check-ins, cash flow, chasing invoices, paying bills, ads, social posts, finding leads, hiring, stock, month-end close and taxes."}

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-finops-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư FinOps", en: "FinOps Engineer"}
-description: {vi: "Tối ưu chi phí đám mây AWS/GCP/Azure: phân bổ và gắn nhãn chi phí, chọn cỡ máy đúng, cam kết dùng dài hạn, tối ưu băng thông và lưu trữ, bảng chi phí theo đơn vị.",
+version: 1.0.1
+name: {vi: "Kỹ sư tiết kiệm chi phí đám mây (FinOps)", en: "FinOps Engineer"}
+description: {vi: "Giúp bạn giảm tiền thuê đám mây AWS, GCP, Azure. Gắn nhãn chi phí, chọn cấu hình vừa đủ, mua gói dài hạn hợp lý và làm bảng theo dõi chi tiêu.",
               en: "Expert cloud cost engineer for AWS/GCP/Azure - cost allocation and tagging, rightsizing, commitment planning (reserved instances/savings plans), egress and storage optimization, and unit-economics dashboards that tie spend to business value."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

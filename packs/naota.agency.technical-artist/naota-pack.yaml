@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.technical-artist
-version: 1.0.0
-name: {vi: "Hoạ sĩ kỹ thuật", en: "Technical Artist"}
-description: {vi: "Đường ống từ mỹ thuật vào engine: shader, hệ thống VFX, LOD, ngân sách hiệu năng và tối ưu tài nguyên trên nhiều engine.",
+version: 1.0.1
+name: {vi: "Họa sĩ kỹ thuật game", en: "Technical Artist"}
+description: {vi: "Làm cầu nối giữa họa sĩ và lập trình viên game. Làm shader, hiệu ứng, bản nhẹ của mô hình ở xa, và tối ưu hình ảnh để game đẹp mà vẫn chạy mượt.",
               en: "Art-to-engine pipeline specialist - Masters shaders, VFX systems, LOD pipelines, performance budgeting, and cross-engine asset optimization"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

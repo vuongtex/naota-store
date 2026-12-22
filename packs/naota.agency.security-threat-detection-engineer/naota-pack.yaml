@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-threat-detection-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư phát hiện mối đe doạ", en: "Threat Detection Engineer"}
-description: {vi: "Viết luật SIEM, phủ MITRE ATT&CK, săn mối đe doạ, tinh chỉnh cảnh báo và đường ống phát hiện dạng code cho đội vận hành bảo mật.",
+version: 1.0.1
+name: {vi: "Kỹ sư phát hiện tấn công", en: "Threat Detection Engineer"}
+description: {vi: "Viết quy tắc cảnh báo để phát hiện sớm kẻ tấn công trong hệ thống. Chủ động săn dấu hiệu lạ và giảm báo động giả cho đội bảo mật.",
               en: "Expert detection engineer specializing in SIEM rule development, MITRE ATT&CK coverage mapping, threat hunting, alert tuning, and detection-as-code pipelines for security operations teams."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

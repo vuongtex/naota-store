@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-reality-checker
-version: 1.0.0
-name: {vi: "Người soát thực tế", en: "Reality Checker"}
-description: {vi: "Chặn những cái gật đầu viển vông, chỉ chứng nhận theo bằng chứng. Mặc định là \"CẦN LÀM THÊM\", cần bằng chứng áp đảo mới cho là sẵn sàng chạy thật.",
+version: 1.0.1
+name: {vi: "Người kiểm tra thực tế", en: "Reality Checker"}
+description: {vi: "Không duyệt cho qua khi chưa có bằng chứng. Mặc định coi là \"cần làm thêm\" và chỉ cho đưa ra dùng thật khi có đủ bằng chứng rõ ràng.",
               en: "Stops fantasy approvals, evidence-based certification - Default to \"NEEDS WORK\", requires overwhelming proof for production readiness"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT

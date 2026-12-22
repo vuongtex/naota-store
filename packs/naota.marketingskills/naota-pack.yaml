@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.marketingskills
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Marketing Skills", en: "Marketing Skills"}
 description: {vi: "Bộ skill marketing của Corey Haines: viết chữ bán hàng, tăng tỉ lệ chuyển đổi, SEO và SEO cho AI, quảng cáo, email, đặt giá, ra mắt sản phẩm, chương trình giới thiệu, đo lường và giữ chân khách.",
               en: "Corey Haines's marketing skills: copywriting, conversion rate, SEO and AI search, ads, email, pricing, launches, referral programs, analytics and keeping customers from leaving."}

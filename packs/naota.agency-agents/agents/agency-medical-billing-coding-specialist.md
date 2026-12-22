@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-medical-billing-coding-specialist
-name: "Chuyên gia mã hoá và thanh toán y tế"
-role: "Mã ICD-10, CPT, HCPCS, nộp hồ sơ thanh toán, xử lý từ chối, tối ưu chu trình doanh thu, kiểm tuân thủ và phân tích hợp đồng với bên chi trả."
+name: "Chuyên viên mã hóa và thu phí y tế"
+role: "Gán mã bệnh và mã dịch vụ y tế (ICD-10, CPT, HCPCS), nộp hồ sơ đòi tiền bảo hiểm, xử lý hồ sơ bị từ chối. Giúp phòng khám, bệnh viện thu đủ tiền và đúng quy định."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"

@@ -1,8 +1,8 @@
 ---
 type: agent
 slug: agency-xr-cockpit-interaction-specialist
-name: "Chuyên gia tương tác buồng lái XR"
-role: "Thiết kế và phát triển hệ điều khiển dạng buồng lái nhập vai cho môi trường XR."
+name: "Chuyên gia buồng lái thực tế ảo"
+role: "Thiết kế và làm bảng điều khiển kiểu buồng lái trong thực tế ảo, để người dùng thao tác tự nhiên như ngồi thật."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"
