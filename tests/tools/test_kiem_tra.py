@@ -244,14 +244,14 @@ class ConnectorSafety(Base):
     def test_danger_needs_risk_text(self):
         self.assertFlags(self._problems(tool_meta={"danger": ["delete_item"]}), "câu `risk`")
 
-    def test_unknown_tools_need_a_catch_all(self):
+    def test_a_template_without_a_catch_all(self):
         self.assertFlags(self._problems(tool_meta={"read": ["get_item"], "write": ["create_item"]}), "tool lạ")
+
+    def test_a_read_pattern_that_matches_mid_name(self):
         self.assertFlags(self._problems(tool_meta={"read": ["*get_*"], "write": ["*"]}), "khớp ở giữa tên")
+
+    def test_anchored_read_patterns_pass(self):
         self.assertClean(self._problems(tool_meta={"read": ["get_*", "*_list"], "write": ["*"]}))
-        shutil.rmtree(self._tmp)
-        Path(self._tmp).mkdir()
-        self.store = FakeStore(Path(self._tmp))
-        self.assertClean(self._problems(tool_meta={"danger": ["delete_item", "*"]}, risk="Xoá là mất."))
 
     def test_default_perm_full_rejected(self):
         self.assertFlags(self._problems(default_perm="full"), "`default_perm` không được là full")

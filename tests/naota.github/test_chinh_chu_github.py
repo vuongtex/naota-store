@@ -331,10 +331,10 @@ class DailyRun(unittest.TestCase):
         self.assertNotIn("get_new_thing", _watch()["tools"])
 
     def test_misclassified_tool_blocks_storing(self):
-        self.release[0]["peek_thing"] = "write"
+        self.release[0]["get_thing_done"] = "write"
         red, _, _ = soi.soi_chinh_chu(classify, ghi_da_soat=True)
-        self.assertTrue(any("peek_thing" in x and "KHÔNG chỉ đọc" in x for x in red), red)
-        self.assertNotIn("peek_thing", chinh_chu.doc(self.copy)["tools"])
+        self.assertTrue(any("get_thing_done" in x and "KHÔNG chỉ đọc" in x for x in red), red)
+        self.assertNotIn("get_thing_done", chinh_chu.doc(self.copy)["tools"])
 
 
 if __name__ == "__main__":
