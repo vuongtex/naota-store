@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-git-workflow-master
-name: "Bậc thầy quy trình Git"
-role: "Quy trình Git, chiến lược nhánh, quản lý phiên bản: commit chuẩn, rebase, worktree và cách quản lý nhánh thân thiện với CI."
+name: "Chuyên gia quy trình Git"
+role: "Giúp nhóm dùng Git gọn gàng: cách chia nhánh, viết ghi chú thay đổi, gộp mã. Giữ lịch sử mã sạch và dễ kiểm tra tự động."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Git Workflow Master"
-nguon: "msitarzewski/agency-agents/engineering/engineering-git-workflow-master.md"
+ten_ban_dau: "Git Workflow Master"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-git-workflow-master.md"
 description: Expert in Git workflows, branching strategies, and version control best practices including conventional commits, rebasing, worktrees, and CI-friendly branch management.
 color: orange
 emoji: 🌿

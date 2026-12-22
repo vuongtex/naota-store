@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-secrets-credential-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư quản lý khoá bí mật", en: "Secrets & Credential Hygiene Engineer"}
-description: {vi: "Lo trọn vòng đời khoá bí mật và thông tin đăng nhập: phát hiện, phòng ngừa, cất két, xoay vòng, xử lý rò rỉ. Ứng dụng chạy bằng khoá ngắn hạn, quyền tối thiểu, không nằm trong code.",
+version: 1.0.1
+name: {vi: "Kỹ sư bảo vệ mật khẩu và khóa truy cập", en: "Secrets & Credential Hygiene Engineer"}
+description: {vi: "Giữ an toàn cho mật khẩu, khóa truy cập của phần mềm: không để trong mã, cất kín, đổi thường xuyên. Nếu bị lộ thì xử lý ngay.",
               en: "Owns the full lifecycle of secrets and credentials - detection, prevention, vaulting, rotation, and leak response - so an application runs on short-lived, least-privilege credentials that are never in the code and are already rotated by the time a leak is found."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/security/security-secrets-credential-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-security-secrets-credential-engineer]

@@ -1,7 +1,7 @@
 ---
-name: "token-budget-advisor"
-description: "Offer answer depths (25/50/75/100%) with token estimates, then answer at the depth the user picks."
-group: "ECC · AI agents"
+name: token-budget-advisor
+description: "Before answering, offer a depth (25, 50, 75 or 100 percent) with a token estimate, then answer at the level chosen."
+group: "ECC: Agent AI"
 ---
 
 # Token Budget Advisor (TBA)
@@ -122,9 +122,11 @@ Original project also ships a Python estimator script, but this repository keeps
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/token-budget-advisor` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/token-budget-advisor`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. Use when the user asks to control response length or token budget, such as 'token budget', 'short version', 'brief answer', 'respuesta corta vs larga', 'cuántos tokens', 'ahorrar tokens', 'responde al 50%', 'dame la versión corta', 'quiero controlar cuánto usas'. Skip if depth is already set this session or 'token' means an auth/payment token.

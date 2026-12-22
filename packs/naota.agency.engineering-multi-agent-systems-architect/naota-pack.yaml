@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-multi-agent-systems-architect
-version: 1.0.0
-name: {vi: "Kiến trúc sư hệ đa agent", en: "Multi-Agent Systems Architect"}
-description: {vi: "Thiết kế, điều phối và quản trị đường ống nhiều AI agent: chọn cấu trúc, quản lý ngữ cảnh, tin cậy giữa agent, phục hồi lỗi, chốt duyệt của người, giám sát.",
+version: 1.0.1
+name: {vi: "Kiến trúc sư hệ thống nhiều AI cùng làm", en: "Multi-Agent Systems Architect"}
+description: {vi: "Thiết kế cách nhiều AI phối hợp làm chung một việc. Lo chia việc, truyền thông tin, xử lý khi hỏng và chỗ cần người duyệt.",
               en: "Systems architect specializing in the design, coordination, and governance of multi-agent AI pipelines - covering topology selection, context management, inter-agent trust, failure recovery, human-in-the-loop gating, and observability for production-grade agent systems."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-multi-agent-systems-architect.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-multi-agent-systems-architect]

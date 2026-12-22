@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-ats-validator-architect
-name: "Kiến trúc sư kiểm định ATS"
-role: "Kiểm định hệ thống lọc hồ sơ (ATS) và trình đọc CV: truy xuất thông tin không dùng AI (BM25, TF-IDF), heuristic X-Y-Z theo cấp bậc, xử lý bố cục và văn bản PDF."
+name: "Chuyên gia kiểm tra CV qua máy lọc hồ sơ"
+role: "Kiểm tra xem CV của bạn có được phần mềm lọc hồ sơ tuyển dụng đọc đúng không. Chấm điểm nội dung, bố cục và lớp chữ trong file PDF."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "ATS Validator Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-ats-validator-architect.md"
+ten_ban_dau: "ATS Validator Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-ats-validator-architect.md"
 description: Architect and validator for Applicant Tracking Systems (ATS) and resume parsers. Combines deterministic information retrieval (BM25/TF-IDF and n-grams without AI), quantified Google/IBM X-Y-Z heuristics calibrated by seniority, layout linearization and PDF text layer integrity auditing, regulatory compliance (EU AI Act, NYC LL 144), sub-5ms client-side execution, and Agent-Native BYOK architecture.
 color: "#2563EB"
 emoji: 🎯

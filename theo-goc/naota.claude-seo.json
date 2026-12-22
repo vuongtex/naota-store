@@ -1,69 +1,46 @@
 {
-  "_doc": "Claude SEO của AgriciDaniel. Skill chép nguyên văn từ skills/. Bộ script Python dùng chung ở gốc repo (scripts/, data/, schema/, requirements.txt) đi theo `kem` vào skills/seo/, đúng chỗ bản cài tay của tác giả (install.sh) đặt. plugin.json đặt ở skills/seo/.claude-plugin/ để runtime.py coi là bản plugin và dựng môi trường Python ở ~/.local/share/claude-seo, không phải trong brain. Bỏ seo-image-gen và seo-dataforseo: chúng chỉ là bản gương của extension cần MCP riêng (nanobanana, DataForSEO) mà gói không mang theo bộ cài. Không chép agents/: đó là subagent của Claude Code, trùng tên với skill, và mỗi agent chỉ gói lại skill cùng tên. `thay` làm đúng việc install.sh của tác giả làm cho bản cài tay: Naota không đặt CLAUDE_PLUGIN_ROOT (chỉ plugin Claude Code mới có), nên lệnh \"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" thành /scripts/claude-seo và chết (review PR #53). Viết lại sang ${CLAUDE_SKILL_DIR}, thư mục skill đang nạp (Claude Code tự thay), rồi đi ngang sang skills/seo nơi `kem` đặt script. Gọi qua `bash` vì Naota cài mọi tệp của gói ở mode 0644 (pack_install.py không nghe bit thực thi trong zip), gọi thẳng launcher là exit 126; launcher là script bash, tự định vị bằng BASH_SOURCE nên chạy kiểu này y hệt. Từ 1.0.2 lệnh tự lùi về skills/seo tính từ cwd khi biến rỗng: Naota bản đang chạy chưa thay ${CLAUDE_SKILL_DIR} cho engine khác Claude Code (API, Codex, Grok, Antigravity), engine đó nhận nguyên chữ và bash thay biến rỗng; cwd mặc định của terminal Naota và các CLI engine là gốc brain, nơi skill được cài vào skills/. Chữ ${CLAUDE_SKILL_DIR} vẫn giữ nguyên để Claude Code thay bằng đường dẫn tuyệt đối như cũ. Đường dẫn tham chiếu ${CLAUDE_PLUGIN_ROOT}/skills/ thành thư mục anh em của skill.",
+  "ghi_chu": [
+    "Claude SEO của AgriciDaniel. Skill lấy nguyên văn từ skills/.",
+    "Bộ script Python dùng chung nằm ở gốc repo (scripts/, data/, schema/, requirements.txt). Chúng được `chep_them` vào skills/seo/, đúng chỗ bản cài tay install.sh của tác giả đặt. plugin.json nằm ở skills/seo/.claude-plugin/ để runtime.py nhận ra đây là bản plugin và dựng môi trường Python ở ~/.local/share/claude-seo, không dựng trong bộ não.",
+    "Bỏ seo-image-gen và seo-dataforseo: hai skill này chỉ là bản sao của phần mở rộng cần MCP riêng (nanobanana, DataForSEO), mà gói không mang bộ cài đó. Không lấy agents/: đó là subagent của Claude Code, trùng tên với skill, mỗi cái chỉ bọc lại skill cùng tên.",
+    "`viet_lai` làm đúng việc install.sh làm cho bản cài tay. Naota không có biến CLAUDE_PLUGIN_ROOT (chỉ plugin Claude Code có), nên lệnh \"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" sẽ thành /scripts/claude-seo và chạy lỗi (review PR #53). Lệnh được viết lại theo ${CLAUDE_SKILL_DIR}, là thư mục của skill đang chạy, rồi đi sang skills/seo, nơi có script.",
+    "Gọi qua bash vì Naota cài mọi tệp của gói với quyền 0644 (pack_install.py bỏ qua bit chạy trong zip), gọi thẳng sẽ lỗi 126. Script tự tìm chỗ của nó bằng BASH_SOURCE, nên chạy kiểu này vẫn đúng.",
+    "Từ bản 1.0.2: khi biến rỗng, lệnh lùi về skills/seo tính từ thư mục đang đứng. Lý do: bản Naota đang chạy chưa điền ${CLAUDE_SKILL_DIR} cho engine khác Claude Code (API, Codex, Grok, Antigravity), nên bash thay biến bằng chuỗi rỗng. Thư mục mặc định của terminal Naota và các CLI engine là gốc bộ não, nơi skill nằm trong skills/. Claude Code vẫn điền ${CLAUDE_SKILL_DIR} bằng đường dẫn đầy đủ như cũ.",
+    "Đường dẫn ${CLAUDE_PLUGIN_ROOT}/skills/ đổi thành thư mục bên cạnh của skill."
+  ],
   "repo": "AgriciDaniel/claude-seo",
   "ref": "main",
-  "chep": [
-    {
-      "tu": "skills",
-      "den": "skills",
-      "bo": [
-        "seo-image-gen",
-        "seo-dataforseo"
-      ],
-      "kem": [
-        {
-          "tu": "scripts",
-          "vao": "seo/scripts"
-        },
-        {
-          "tu": "data",
-          "vao": "seo/data"
-        },
-        {
-          "tu": "schema",
-          "vao": "seo/schema"
-        },
-        {
-          "tu": "requirements.txt",
-          "vao": "seo/requirements.txt"
-        },
-        {
-          "tu": ".claude-plugin/plugin.json",
-          "vao": "seo/.claude-plugin/plugin.json"
-        }
-      ],
-      "thay": [
-        {
-          "tu": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\"",
-          "thanh": "bash \"$(d=\"${CLAUDE_SKILL_DIR}\"; echo \"${d:-skills/seo}\")/../seo/scripts/claude-seo\""
-        },
-        {
-          "tu": "${CLAUDE_PLUGIN_ROOT}/skills/",
-          "thanh": "${CLAUDE_SKILL_DIR}/../"
-        }
-      ]
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Claude SEO: Kiểm tra và tối ưu SEO",
-      "en": "Claude SEO: Audit and optimise SEO"
-    },
+  "hien_thi": {
+    "name": {"vi": "Claude SEO: Soát và tối ưu SEO", "en": "Claude SEO: SEO audits and fixes"},
     "description": {
-      "vi": "24 skill SEO của Claude SEO: kiểm tra cả website, phân tích từng trang, SEO kỹ thuật và Core Web Vitals, schema, sitemap, nội dung E-E-A-T, SEO địa phương, thương mại điện tử, backlink, SEO cho AI (GEO). Cần Python 3.11 trở lên.",
-      "en": "24 Claude SEO skills: full site audits, single-page analysis, technical SEO and Core Web Vitals, schema, sitemaps, E-E-A-T content, local SEO, ecommerce, backlinks and AI search (GEO). Needs Python 3.11 or newer."
+      "vi": "Bộ skill SEO của Claude SEO: soát cả website hoặc từng trang, SEO kỹ thuật và Core Web Vitals, schema, sitemap, nội dung E-E-A-T, SEO địa phương, shop online, backlink và SEO cho công cụ tìm kiếm AI (GEO). Cần Python 3.11 trở lên.",
+      "en": "Claude SEO's skill set: audit a whole site or one page, technical SEO and Core Web Vitals, schema, sitemaps, E-E-A-T content, local SEO, online shops, backlinks and AI search (GEO). Needs Python 3.11 or newer."
     },
     "author": "AgriciDaniel",
+    "license": "MIT",
     "category": "marketing",
-    "category_label": {
-      "vi": "Marketing",
-      "en": "Marketing"
-    },
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Marketing", "en": "Marketing"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [
+    {
+      "thu_muc": "skills",
+      "kieu": "skills",
+      "bo_qua": ["seo-image-gen", "seo-dataforseo"],
+      "chep_them": [
+        {"nguon": "scripts", "dich": "seo/scripts"},
+        {"nguon": "data", "dich": "seo/data"},
+        {"nguon": "schema", "dich": "seo/schema"},
+        {"nguon": "requirements.txt", "dich": "seo/requirements.txt"},
+        {"nguon": ".claude-plugin/plugin.json", "dich": "seo/.claude-plugin/plugin.json"}
+      ],
+      "viet_lai": [
+        {
+          "cu": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\"",
+          "moi": "bash \"$(d=\"${CLAUDE_SKILL_DIR}\"; echo \"${d:-skills/seo}\")/../seo/scripts/claude-seo\""
+        },
+        {"cu": "${CLAUDE_PLUGIN_ROOT}/skills/", "moi": "${CLAUDE_SKILL_DIR}/../"}
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 ---
-name: "dsh-code-review"
-description: "Review a pull request correctness-first: lifecycle, security, broken required behavior."
-group: "DeepSeek"
+name: dsh-code-review
+description: "Review a deepseek-harness pull request against its rules (AGENTS.md, defensive patterns, ADRs, quality gates) plus checks code alone hides."
+group: "DeepSeek: Soát code"
 ---
 
 # Reviewing a DeepSeek-Harness PR
@@ -54,9 +54,11 @@ State the defect, location, impact, and evidence. Place a localized defect inlin
 
 ---
 
-*Nguồn: [DeepSeek](https://github.com/deepseek-ai/deepseek-harness) - `deepseek-harness/.agents/skills/dsh-code-review` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/dsh-code-review`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Use when reviewing a pull request in the deepseek-harness repo — orients the reviewer to this codebase's standards (AGENTS.md conventions, defensive patterns, ADRs, quality gates) and the review-specific checks that code alone can't show

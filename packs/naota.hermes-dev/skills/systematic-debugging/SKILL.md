@@ -1,7 +1,7 @@
 ---
-name: "systematic-debugging"
+name: systematic-debugging
 description: "4-phase root cause debugging: understand bugs before fixing."
-group: "Hermes · Dev"
+group: "Hermes: Lập trình"
 version: 1.1.0
 author: Hermes Agent (adapted from obra/superpowers)
 license: MIT
@@ -413,5 +413,7 @@ From debugging sessions:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/software-development/systematic-debugging` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/software-development/systematic-debugging`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

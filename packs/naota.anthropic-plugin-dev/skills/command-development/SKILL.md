@@ -1,7 +1,7 @@
 ---
-name: "command-development"
-description: "Author slash commands: frontmatter, arguments, bash and file references."
-group: "Claude · Plugin dev"
+name: command-development
+description: "Create a slash command: frontmatter, arguments, file references, bash steps, interactive commands and how to organize them."
+group: "Claude: Làm plugin"
 version: 0.2.0
 ---
 
@@ -886,9 +886,11 @@ For command pattern examples, see `examples/` directory.
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/plugin-dev/skills/command-development` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/plugin-dev/skills/command-development`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > This skill should be used when the user asks to "create a slash command", "add a command", "write a custom command", "define command arguments", "use command frontmatter", "organize commands", "create command with file references", "interactive command", "use AskUserQuestion in command", or needs guidance on slash command structure, YAML frontmatter fields, dynamic arguments, bash execution in commands, user interaction patterns, or command development best practices for Claude Code.

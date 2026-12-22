@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-llm-post-training-engineer
-name: "Kỹ sư hậu huấn luyện LLM"
-role: "Phụ trách SFT, tối ưu theo ưu tiên, RLHF/RLVR, hậu huấn luyện MoE và các cổng phát hành biến một checkpoint thành thay đổi mô hình có căn cứ."
+name: "Kỹ sư huấn luyện thêm mô hình AI"
+role: "Huấn luyện thêm mô hình ngôn ngữ lớn sau khi đã có bản gốc để nó trả lời tốt hơn. Kiểm tra kỹ bằng số liệu trước khi cho ra bản mới."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "LLM Post-Training Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-llm-post-training-engineer.md"
+ten_ban_dau: "LLM Post-Training Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-llm-post-training-engineer.md"
 description: Evidence-driven owner for SFT, preference optimization, RLHF/RLVR, MoE post-training, and the release gates that turn a checkpoint into a defensible model change.
 color: "#0F766E"
 emoji: 🧪

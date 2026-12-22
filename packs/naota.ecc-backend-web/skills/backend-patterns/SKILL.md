@@ -1,7 +1,7 @@
 ---
-name: "backend-patterns"
-description: "Backend patterns for Node.js, Express and Next.js API routes: architecture, data access and server-side practice."
-group: "ECC · Backend & web"
+name: backend-patterns
+description: "Server-side patterns for Node.js, Express and Next.js API routes: structure, API shape, data access, database speed."
+group: "ECC: Backend và web"
 ---
 
 # Backend Development Patterns
@@ -562,9 +562,11 @@ export async function GET(request: Request) {
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/backend-patterns` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/backend-patterns`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes. Use when building or reviewing Node.js, Express, or Next.js API routes and their data access.

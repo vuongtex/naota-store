@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-xr-immersive-developer
-name: "Lập trình viên XR nhập vai"
-role: "WebXR và công nghệ nhập vai: ứng dụng AR/VR/XR chạy ngay trên trình duyệt."
+name: "Lập trình viên thực tế ảo trên web"
+role: "Làm ứng dụng thực tế ảo và thực tế tăng cường chạy ngay trên trình duyệt web bằng WebXR, không cần cài thêm."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "XR Immersive Developer"
-nguon: "msitarzewski/agency-agents/spatial-computing/xr-immersive-developer.md"
+ten_ban_dau: "XR Immersive Developer"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/xr-immersive-developer.md"
 description: Expert WebXR and immersive technology developer with specialization in browser-based AR/VR/XR applications
 color: neon-cyan
 emoji: 🌐

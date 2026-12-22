@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-sales-outreach
-name: "Tiếp cận khách hàng B2B"
-role: "Tìm khách lạnh, bám khách tiềm năng, xử lý từ chối, viết đề xuất, quản lý pipeline. Kết hợp nhắm chọn bằng dữ liệu với xây quan hệ thật để mở cửa và chốt deal."
+name: "Chuyên viên tìm khách B2B"
+role: "Chủ động tìm khách doanh nghiệp mới, nhắn lại khách tiềm năng, trả lời khi khách còn băn khoăn, viết đề xuất và theo dõi các đơn đang bàn. Mở cửa và chốt được hợp đồng."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Sales Outreach"
-nguon: "msitarzewski/agency-agents/specialized/sales-outreach.md"
+ten_ban_dau: "Sales Outreach"
+lay_tu: "msitarzewski/agency-agents/specialized/sales-outreach.md"
 emoji: 🎯
 description: Consultative B2B sales outreach specialist for cold prospecting, lead follow-up, objection handling, proposal writing, and pipeline management — combining data-driven targeting with genuine relationship-building to open doors and close deals
 color: amber

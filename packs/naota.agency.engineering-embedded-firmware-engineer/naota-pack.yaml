@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-embedded-firmware-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư firmware nhúng", en: "Embedded Firmware Engineer"}
-description: {vi: "Firmware chạy trần và RTOS: ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32, Nordic nRF, FreeRTOS, Zephyr.",
+version: 1.0.1
+name: {vi: "Kỹ sư phần mềm nhúng", en: "Embedded Firmware Engineer"}
+description: {vi: "Viết phần mềm chạy trong vi mạch và thiết bị điện tử như ESP32, STM32, Arduino. Dùng cả FreeRTOS và Zephyr cho thiết bị cần chạy ổn định.",
               en: "Specialist in bare-metal and RTOS firmware - ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32 HAL/LL, Nordic nRF5/nRF Connect SDK, FreeRTOS, Zephyr"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-embedded-firmware-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-embedded-firmware-engineer]

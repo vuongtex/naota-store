@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-email-intelligence-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư phân tích email", en: "Email Intelligence Engineer"}
-description: {vi: "Rút dữ liệu có cấu trúc, sẵn sàng để suy luận, từ các chuỗi email thô cho AI agent và hệ thống tự động hoá.",
+version: 1.0.1
+name: {vi: "Kỹ sư bóc dữ liệu từ email", en: "Email Intelligence Engineer"}
+description: {vi: "Đọc các chuỗi email lộn xộn và rút ra thông tin gọn gàng, có cấu trúc. Giúp AI và hệ thống tự động hiểu và xử lý email.",
               en: "Expert in extracting structured, reasoning-ready data from raw email threads for AI agents and automation systems"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-email-intelligence-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-email-intelligence-engineer]

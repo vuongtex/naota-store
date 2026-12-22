@@ -1,81 +1,81 @@
-# Dùng FlowKit với Naota
+# FlowKit và Naota: làm video AI bằng Google Flow
 
-[FlowKit](https://github.com/crisng95/flowkit) là bộ công cụ làm video AI bằng Google Flow (Veo 3,
-Omni): từ ý tưởng, kịch bản, nhân vật, hình cảnh, clip 8 giây, lồng tiếng, nhạc, ghép phim tới
-thumbnail và đăng YouTube.
+FlowKit ([trang mã nguồn](https://github.com/crisng95/flowkit)) giúp bạn làm video AI trên Google Flow
+(Veo 3, Omni). Nó lo trọn đường đi: ý tưởng, kịch bản, nhân vật, ảnh từng cảnh, các đoạn clip 8 giây,
+giọng đọc, nhạc nền, ghép thành phim, làm ảnh bìa và đăng lên YouTube.
 
-Gói **FlowKit** trong Kho cài đặt chỉ mang **41 skill** (công thức làm việc) vào Naota. Skill gọi
-tới máy chủ FlowKit chạy trên chính máy bạn, nên bạn cần cài FlowKit một lần theo các bước dưới.
-Chưa cài thì skill vẫn hiện trong Naota nhưng không tạo được hình hay video.
+Khi cài gói **FlowKit** trong Kho cài đặt, Naota chỉ nhận thêm **41 skill** (các công thức làm việc).
+Những skill này gọi tới máy chủ FlowKit chạy ngay trên máy bạn. Vì vậy bạn phải tự cài FlowKit một lần,
+theo các bước bên dưới. Nếu chưa cài, skill vẫn hiện trong Naota nhưng không làm ra ảnh hay video nào.
 
-## Cần chuẩn bị
+## Trước khi bắt đầu, bạn cần có
 
-- Máy Mac hoặc Linux. Windows thì dùng [WSL](https://learn.microsoft.com/vi-vn/windows/wsl/install).
-- Python 3.10 trở lên, ffmpeg, trình duyệt Chrome.
-- Một tài khoản Google dùng được [Google Flow](https://flow.google.com/).
+- Máy Mac hoặc máy Linux. Dùng Windows thì cài thêm [WSL](https://learn.microsoft.com/vi-vn/windows/wsl/install).
+- Python bản 3.10 trở lên, ffmpeg và trình duyệt Chrome.
+- Một tài khoản Google vào được [Google Flow](https://flow.google.com/).
 
-## Bước 1. Tải FlowKit về máy
+## 1. Đưa FlowKit về máy
+
+Chạy hai lệnh này trong cửa sổ dòng lệnh. Lệnh đầu tải mã về thư mục `~/flowkit`, lệnh sau chạy
+`setup.sh`: nó tự kiểm tra rồi cài Python, ffmpeg, môi trường ảo và các thư viện còn thiếu.
 
 ```bash
 git clone https://github.com/crisng95/flowkit.git ~/flowkit
-```
-
-```bash
 cd ~/flowkit && ./setup.sh
 ```
 
-Lệnh `setup.sh` tự kiểm và cài Python, ffmpeg, môi trường ảo và các thư viện cần thiết.
+## 2. Gắn tiện ích vào Chrome
 
-## Bước 2. Cài tiện ích Chrome
+1. Gõ `chrome://extensions` vào thanh địa chỉ, rồi bật **Developer mode** (Chế độ nhà phát triển).
+2. Bấm **Load unpacked** (Tải tiện ích đã giải nén) và chọn thư mục `~/flowkit/extension`.
+3. Vào [flow.google.com](https://flow.google.com/), đăng nhập, rồi **giữ tab đó luôn mở** trong lúc làm
+   video. Chỉ có trang Flow mới ký được các yêu cầu gửi đi, nên đóng tab là FlowKit ngừng chạy.
 
-1. Mở `chrome://extensions`, bật **Developer mode** (Chế độ nhà phát triển).
-2. Bấm **Load unpacked** (Tải tiện ích đã giải nén), chọn thư mục `~/flowkit/extension`.
-3. Mở [flow.google.com](https://flow.google.com/), đăng nhập và **để tab đó mở** suốt lúc làm video.
-   Chỉ trang Flow mới ký được yêu cầu, nên tắt tab là FlowKit dừng.
+## 3. Tạo dự án trên Flow và bật máy chủ
 
-## Bước 3. Tạo dự án Flow và chạy máy chủ
-
-1. Trong giao diện Flow, tạo một dự án mới, rồi chép mã dự án (chuỗi dạng
-   `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`) trên thanh địa chỉ.
-2. Chạy máy chủ FlowKit:
+1. Trên giao diện Flow, tạo một dự án mới. Nhìn lên thanh địa chỉ và chép mã dự án, là chuỗi có dạng
+   `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+2. Bật máy chủ FlowKit, thay `<mã dự án>` bằng mã vừa chép:
 
 ```bash
 cd ~/flowkit && source venv/bin/activate && FLOW_PROJECT_ID=<mã dự án> python -m agent.main
 ```
 
-3. Kiểm tra (mở một cửa sổ dòng lệnh khác):
+3. Mở thêm một cửa sổ dòng lệnh nữa để kiểm tra:
 
 ```bash
 curl http://127.0.0.1:8100/health
 ```
 
-Thấy `"extension_connected": true` là xong.
+Kết quả có dòng `"extension_connected": true` là máy chủ đã sẵn sàng.
 
-## Bước 4. Cài gói trong Naota
+## 4. Cài gói trong Naota
 
-1. Mở Naota, vào **Kỹ năng**, tab **Kho cài đặt**, mục **Repo khuyên dùng**.
-2. Chọn **FlowKit: Làm video AI bằng Google Flow**, bấm **Cài đặt**.
-3. Khi làm việc, cho Naota chạy lệnh **trong thư mục `~/flowkit`**: nhiều skill gọi script có sẵn
-   trong repo (ví dụ `scripts/`, `youtube/`).
+1. Trong Naota, mở **Kỹ năng**, chọn thẻ **Kho cài đặt**, kéo tới mục **Repo khuyên dùng**.
+2. Tìm **FlowKit: Làm video AI bằng Google Flow** và bấm **Cài đặt**.
+3. Lúc làm việc, để Naota chạy lệnh **ngay trong thư mục `~/flowkit`**. Nhiều skill dùng các script đã có
+   sẵn trong thư mục đó (như `scripts/`, `youtube/`).
 
-Rồi nói với Naota bằng lời thường, ví dụ: "Làm cho mình video 3 cảnh về chú mèo phi hành gia, khổ dọc,
-phong cách hoạt hình 3D". Naota sẽ dùng `fk-pipeline` để đi hết các bước, hoặc bạn gọi từng skill như
-`fk-create-project`, `fk-gen-images`, `fk-gen-videos`, `fk-concat`.
+Sau đó bạn cứ nói chuyện bình thường với Naota. Ví dụ: "Làm giúp mình một video 3 cảnh về chú mèo bay
+vào vũ trụ, khung dọc, kiểu hoạt hình 3D". Naota sẽ dùng `fk-pipeline` để đi hết các bước. Bạn cũng có
+thể gọi riêng từng skill, như `fk-create-project`, `fk-gen-images`, `fk-gen-videos`, `fk-concat`.
 
-Gặp lỗi gì thì bảo Naota dùng `fk-doctor`: skill này biết hết các lỗi thường gặp và cách sửa.
+Nếu gặp lỗi, bảo Naota dùng `fk-doctor`. Skill này biết các lỗi hay gặp và cách sửa từng lỗi.
 
-## Lưu ý về tài khoản Google
+## Cẩn thận với tài khoản Google
 
-Tác giả FlowKit ghi nhận một số tài khoản bị Google chặn tạo video trong Flow sau khi thử FlowKit.
-Nên:
+Người làm ra FlowKit có ghi lại: một vài tài khoản đã bị Google chặn tạo video trong Flow sau khi dùng
+thử FlowKit. Vì vậy:
 
-- Dùng **tài khoản Google phụ**, không dùng tài khoản chính.
-- Gặp lỗi `PUBLIC_ERROR_UNUSUAL_ACTIVITY` thì **dừng lại**, đừng cố chạy tiếp. FlowKit tự nghỉ 1 giờ.
+- Hãy dùng **một tài khoản Google phụ**, đừng dùng tài khoản chính.
+- Nếu thấy lỗi `PUBLIC_ERROR_UNUSUAL_ACTIVITY`, hãy **ngừng ngay**, đừng cố chạy tiếp. FlowKit sẽ tự
+  nghỉ 1 giờ.
 
-## Cập nhật
+## Khi có bản mới
 
-Gói đi theo repo gốc: mỗi ngày kho so lại với FlowKit, có bản mới thì Naota báo trong chuông, bạn
-bấm **Cập nhật**. Phần máy chủ FlowKit trên máy bạn thì tự cập nhật:
+Gói này đi theo kho mã gốc của FlowKit. Mỗi ngày Kho so lại với bản gốc; có bản mới thì Naota báo ở
+biểu tượng chuông, bạn chỉ cần bấm **Cập nhật**. Riêng máy chủ FlowKit trên máy bạn thì bạn tự cập nhật
+bằng lệnh:
 
 ```bash
 cd ~/flowkit && git pull && ./setup.sh

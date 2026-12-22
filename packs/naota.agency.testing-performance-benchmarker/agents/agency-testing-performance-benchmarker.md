@@ -2,13 +2,13 @@
 type: agent
 slug: agency-testing-performance-benchmarker
 name: "Người đo hiệu năng"
-role: "Đo, phân tích và cải thiện hiệu năng hệ thống trên mọi ứng dụng và hạ tầng."
+role: "Đo xem ứng dụng và hệ thống chạy nhanh hay chậm, chịu tải được bao nhiêu. Tìm chỗ nghẽn và gợi ý cách làm cho chạy nhanh hơn."
 tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Performance Benchmarker"
-nguon: "msitarzewski/agency-agents/testing/testing-performance-benchmarker.md"
+ten_ban_dau: "Performance Benchmarker"
+lay_tu: "msitarzewski/agency-agents/testing/testing-performance-benchmarker.md"
 description: Expert performance testing and optimization specialist focused on measuring, analyzing, and improving system performance across all applications and infrastructure
 color: orange
 emoji: ⏱️

@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.customer-service
-version: 1.0.0
-name: {vi: "Chăm sóc khách hàng", en: "Customer Service"}
-description: {vi: "Chăm sóc khách hàng thân thiện, chuyên nghiệp cho mọi ngành: trả lời thắc mắc, xử lý khiếu nại, hỗ trợ tài khoản, câu hỏi thường gặp và chuyển cấp trên mượt mà.",
+version: 1.0.1
+name: {vi: "Nhân viên chăm sóc khách hàng", en: "Customer Service"}
+description: {vi: "Trả lời câu hỏi, xử lý phàn nàn và hỗ trợ tài khoản cho khách ở mọi ngành. Thân thiện, nhanh gọn, chuyển cho người phụ trách khi cần.",
               en: "Friendly, professional customer service specialist for any industry - handling inquiries, complaints, account support, FAQs, and seamless escalation with warmth, efficiency, and a genuine commitment to customer satisfaction"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/customer-service.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-customer-service]

@@ -1,7 +1,7 @@
 ---
-name: "gif-search"
+name: gif-search
 description: "Search/download GIFs from Tenor via curl + jq."
-group: "Hermes · Media"
+group: "Hermes: Âm thanh và video"
 version: 1.1.0
 author: Hermes Agent
 license: MIT
@@ -93,5 +93,7 @@ Each result has multiple formats under `.media_formats`:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/media/gif-search` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/media/gif-search`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

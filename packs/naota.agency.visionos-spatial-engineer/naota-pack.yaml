@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.visionos-spatial-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư không gian visionOS", en: "visionOS Spatial Engineer"}
-description: {vi: "Điện toán không gian visionOS native, giao diện khối bằng SwiftUI và triển khai thiết kế Liquid Glass.",
+version: 1.0.1
+name: {vi: "Kỹ sư ứng dụng cho kính Vision Pro", en: "visionOS Spatial Engineer"}
+description: {vi: "Làm ứng dụng cho kính Vision Pro với giao diện nổi trong không gian, dùng SwiftUI và kiểu thiết kế kính mờ Liquid Glass.",
               en: "Native visionOS spatial computing, SwiftUI volumetric interfaces, and Liquid Glass design implementation"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/spatial-computing/visionos-spatial-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-visionos-spatial-engineer]

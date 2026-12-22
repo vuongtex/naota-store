@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.shopify
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Shopify"}
-description: {vi: "Tra cứu sản phẩm, giá, tồn kho và dựng sẵn giỏ hàng của MỘT cửa hàng Shopify qua MCP chính chủ (chuẩn UCP). Không cần API key, không cần cài app, không cần là chủ shop - chỉ cần địa chỉ cửa hàng."}
+description: {vi: "Xem sản phẩm, giá, hàng còn trong kho và làm sẵn giỏ hàng ở MỘT cửa hàng Shopify, qua máy chủ MCP do chính Shopify làm (theo chuẩn UCP). Không cần API key, không cần cài app, không cần là chủ shop. Chỉ cần địa chỉ cửa hàng."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

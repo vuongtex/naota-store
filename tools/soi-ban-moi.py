@@ -1,296 +1,327 @@
-"""Chạy thử BẢN MỚI NHẤT của từng MCP bên thứ 3 và soi tên tool thật nó trả về.
+"""Start the NEWEST release of every third-party MCP and check the tool names it really serves.
 
     NAOTA_OS_DIR=../naota python tools/soi-ban-moi.py
+    python tools/soi-ban-moi.py --chi-chinh-chu                 # only the hosted first-party MCPs
+    python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat   # store the reviewed set afterwards
 
-Cần mạng, `npx` và `uvx`. CI chạy mỗi ngày (xem `.github/workflows/kiem-tra.yml`).
+Needs the network plus `npx` and `uvx`. CI runs it once a day (`.github/workflows/kiem-tra.yml`).
 
-Vì sao có script này
---------------------
-Từ 2026-10-05 connector chạy MCP bên thứ 3 đi theo bản chính thức mới nhất (`@latest`, xem
-`ban_chinh_thuc.py`). Cái giá: bên thứ 3 ra bản mới là mọi máy chạy bản đó ngay, kể cả khi bản
-đó thêm tool mới mà khuôn chưa phân loại. Và `mcp_catalog.classify` của Naota xếp một tool
-KHÔNG khai, tên không chứa từ gợi ý ghi nào, vào nhóm ĐỌC, tức chạy được ở mức Chỉ đọc. Vụ có
-thật lúc viết script: `workspace-mcp` 2.x thêm `run_script_function` (chạy Apps Script) và Naota
-xếp nó vào nhóm đọc.
+The problem it guards against
+-----------------------------
+Since 2026-10-05 a connector that launches a third-party MCP follows the vendor's newest official
+build (`@latest`, see `ban_chinh_thuc.py`). So the day a vendor ships, every machine runs the new
+build, including any tool the template has never classified. Naota's `mcp_catalog.classify` puts
+an undeclared tool whose name has no write hint into the READ group, which means it runs at the
+Read only level. That happened for real: `workspace-mcp` 2.x added `run_script_function` (runs an
+Apps Script) and Naota treated it as a read.
 
-`kiem-tra.py` chỉ soi được tên tool mà khuôn KHAI. Script này soi tên tool mà bản mới nhất THẬT
-SỰ có, phân loại bằng đúng hàm `classify` của Naota, rồi áp cùng bộ luật tên (`luat_ten_tool.py`):
+`kiem-tra.py` only sees the tools a template DECLARES. This script asks the newest build which
+tools it HAS, classifies each one with Naota's own `classify`, and applies the same name rules
+(`luat_ten_tool.py`):
 
-- ĐỎ: tool nghe như đụng tiền, hoặc phá huỷ / tác động ra ngoài, mà Naota không xếp vào nhóm
-  nguy hiểm (trừ khi khuôn liệt kê nó trong `ghi_da_can_nhac`). Sửa bằng cách khai nó trong
-  `tool_meta` của khuôn rồi ra bản gói mới.
-- Cảnh báo: MCP không khởi động được khi thiếu tài khoản đăng nhập (vài server đòi credential
-  ngay lúc mở), và tool chưa khai nằm ở nhóm đọc nhờ đoán theo tên, để người review liếc qua.
+- RED: a tool that sounds like money, or like deleting / acting on the outside world, that Naota
+  does not put in the danger group (unless the template lists it under `ghi_da_can_nhac`). Fix it
+  by declaring the tool in the template's `tool_meta` and releasing a new pack version.
+- WARNING: an MCP that would not start without a login (some ask for credentials at boot), and
+  undeclared tools that land in the read group only because of a name guess, for a quick look.
 
-MCP CHÍNH CHỦ chạy từ xa (GitHub) không chạy thử được vì cần đăng nhập. Với chúng script đọc
-danh sách tool bên đó công bố trong mã nguồn của bản phát hành mới nhất, áp cùng luật trên cộng
-nhãn đọc/ghi/phá huỷ của chính bên đó, và đỏ khi bộ tool khác bộ kho đã soát. Chi tiết và cách
-ghi lại bộ đã soát ở `chinh_chu.py`.
-
-    python tools/soi-ban-moi.py --chi-chinh-chu                 # chỉ soi phần chính chủ, khỏi npx/uvx
-    python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat   # soát xong thì ghi lại
+Hosted first-party MCPs (GitHub) cannot be started without a login. For those the tool list comes
+from the vendor's newest release source, read by `chinh_chu.py`; the same rules apply, plus the
+vendor's own read/write/destructive labels, and the run is red when that list differs from the
+set the store has reviewed.
 """
-import json
-import os
-import shutil
-import subprocess
-import sys
-import tempfile
-import threading
 from fnmatch import fnmatch
 from pathlib import Path
+import json, os, shutil, subprocess, sys, tempfile, threading  # noqa: E401
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import chinh_chu  # noqa: E402
-import mcp_dong_goi  # noqa: E402
-from ban_chinh_thuc import LENH  # noqa: E402
-from luat_ten_tool import PHA, TIEN, _khop  # noqa: E402
+_CONG_CU = Path(__file__).resolve().parent
+sys.path.insert(0, str(_CONG_CU))  # sibling modules in tools/
+from luat_ten_tool import _khop, PHA, TIEN  # noqa: E402 (needs the path above)
+from ban_chinh_thuc import LENH  # noqa: E402 (needs the path above)
+import mcp_dong_goi  # noqa: E402 (needs the path above)
+import chinh_chu  # noqa: E402 (needs the path above)
 
-GOC = Path(__file__).resolve().parent.parent
-TRAN_GIAY = 180   # lần đầu npx/uvx phải tải gói, nên rộng tay
+GOC = _CONG_CU.parent  # the store checkout
+# The first run of npx / uvx downloads the package, so allow plenty of time.
+_HAN_GIAY = 180
+_TRANG_TOI_DA = 50  # tools/list pages per server before we stop asking
+
+# A FAKE Google service account: the right shape, an empty key. Some servers refuse to boot
+# without one even just to list tools; it can never sign in anywhere.
+_TAI_KHOAN_GIA = json.dumps({
+    "type": "service_account",
+    "client_id": "1",
+    "client_email": "soi@naota-soi.iam.gserviceaccount.com",
+    "project_id": "naota-soi",
+    "private_key_id": "x",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIB\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token",
+})
 
 
 def _nap_classify():
-    os_dir = Path(os.environ.get("NAOTA_OS_DIR") or GOC.parent / "naota").resolve()
-    server = os_dir / "server"
-    if not (server / "mcp_catalog.py").is_file():
-        sys.exit(f"không thấy NAOTA ở {os_dir}: đặt NAOTA_OS_DIR trỏ tới bản checkout naota")
+    """Import `classify` from the Naota checkout named by NAOTA_OS_DIR (default ../naota)."""
+    naota = Path(os.environ.get("NAOTA_OS_DIR") or GOC.parent / "naota").resolve()
+    may_chu = naota / "server"
+    if not (may_chu / "mcp_catalog.py").is_file():
+        sys.exit(f"không tìm thấy mã NAOTA ở {naota}: đặt biến NAOTA_OS_DIR chỉ tới bản NAOTA")
     os.environ.setdefault("NAOTA_STATE_DIR", tempfile.mkdtemp(prefix="naota-soi-"))
-    sys.path.insert(0, str(server))
-    import mcp_catalog
-    return mcp_catalog.classify
-
-
-# Service account GIẢ, đúng hình dạng nhưng khoá rỗng: đủ để vài server chịu khởi động và liệt
-# kê tool, không bao giờ đăng nhập được vào đâu.
-_SA_GIA = ('{"type": "service_account", "project_id": "naota-soi", "private_key_id": "x", '
-           '"private_key": "-----BEGIN PRIVATE KEY-----\\nMIIB\\n-----END PRIVATE KEY-----\\n", '
-           '"client_email": "soi@naota-soi.iam.gserviceaccount.com", "client_id": "1", '
-           '"token_uri": "https://oauth2.googleapis.com/token"}')
+    sys.path.insert(0, str(may_chu))
+    from mcp_catalog import classify
+    return classify
 
 
 def _env_gia(con, thu_muc):
-    """Biến môi trường GIẢ cho mọi ô đăng nhập của khuôn. Vài server đòi credential ngay lúc mở
-    (Search Console, Lark), dù chỉ để liệt kê tool. Giá trị giả nên không gọi được API nào."""
+    """Environment with a FAKE value for every login field of the template. Values are junk on
+    purpose, so no real API can ever be reached with them."""
     env = dict(os.environ)
-    for f in ((con.get("auth") or {}).get("fields") or []):
-        ten = f.get("env")
-        if not ten:
+    for o in ((con.get("auth") or {}).get("fields") or []):
+        bien = o.get("env")
+        if not bien:
             continue
-        if f.get("file"):
-            tep = Path(thu_muc) / f"{ten}.json"
-            tep.write_text(_SA_GIA, encoding="utf-8")
-            env[ten] = str(tep)
-        elif ten.upper().endswith("_URL"):
-            # Vài server kiểm định dạng URL ngay lúc mở (Sapo: SAPO_STORE_URL).
-            env[ten] = "https://naota-soi-gia.invalid"
+        if o.get("file"):
+            tep = Path(thu_muc) / f"{bien}.json"
+            tep.write_text(_TAI_KHOAN_GIA, encoding="utf-8")
+            env[bien] = str(tep)
+        elif bien.upper().endswith("_URL"):
+            # A few servers validate URL fields at boot (Sapo: SAPO_STORE_URL).
+            env[bien] = "https://naota-soi-gia.invalid"
         else:
-            env[ten] = "naota-soi-gia"
+            env[bien] = "naota-soi-gia"
     return env
 
 
+class _PhienMcp:
+    """One stdio MCP process, spoken to with newline-delimited JSON-RPC."""
+
+    def __init__(self, lenh, env):
+        self.p = subprocess.Popen(lenh, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, text=True, env=env)
+        self._stderr = []
+        threading.Thread(target=lambda: self._stderr.append(self.p.stderr.read()),
+                         daemon=True).start()
+        self._hen_gio = threading.Timer(_HAN_GIAY, self.p.kill)
+        self._hen_gio.start()
+
+    def gui(self, goi):
+        self.p.stdin.write(json.dumps(goi) + "\n")
+        self.p.stdin.flush()
+
+    def hoi(self, so, method, params):
+        """Send a request and wait for the reply with id `so`. `(reply, "")` or `(None, why)`."""
+        self.gui({"jsonrpc": "2.0", "id": so, "method": method, "params": params})
+        for dong in self.p.stdout:
+            try:
+                tra = json.loads(dong)
+            except ValueError:
+                continue  # servers sometimes log to stdout
+            if isinstance(tra, dict) and tra.get("id") == so:
+                return tra, ""
+        self.p.wait()
+        cuoi = (self._stderr[0] if self._stderr else "").strip().splitlines()
+        return None, f"thoát với mã {self.p.returncode}: {(cuoi[-1] if cuoi else '')[:300]}"
+
+    def dong(self):
+        self._hen_gio.cancel()
+        self.p.kill()
+
+
 def liet_ke_tool(con):
-    """(danh sách tên tool, lỗi). Chạy lệnh của khuôn với credential giả, xem `_env_gia`."""
-    cmd = shutil.which(con["command"]) or con["command"]
-    # MCP kho tự build (`mcp/`): chạy tệp trong bản checkout này thay vì URL trên nhánh main, để
-    # Pull Request thêm tệp mới soi được chính tệp đó trước khi trộn.
-    args = [str(a).replace(mcp_dong_goi.URL_GOC, str(mcp_dong_goi.THU_MUC) + os.sep)
-            for a in con.get("args") or []]
-    p = subprocess.Popen([cmd] + args, stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                         env=_env_gia(con, tempfile.mkdtemp(prefix="naota-soi-env-")))
-    loi = []
-    threading.Thread(target=lambda: loi.append(p.stderr.read()), daemon=True).start()
-    hen = threading.Timer(TRAN_GIAY, p.kill)
-    hen.start()
+    """`(sorted tool names, "")`, or `(None, reason)` when the server cannot be listed. Runs the
+    template's command with fake credentials (see `_env_gia`)."""
+    lenh = shutil.which(con["command"]) or con["command"]
+    # Store-built MCPs (`mcp/`): run the file in THIS checkout rather than the URL on main, so a
+    # pull request that adds a new file gets that very file checked before it is merged.
+    tai_cho = str(mcp_dong_goi.THU_MUC) + os.sep
+    args = [str(a).replace(mcp_dong_goi.URL_GOC, tai_cho) for a in con.get("args") or []]
+    phien = _PhienMcp([lenh] + args, _env_gia(con, tempfile.mkdtemp(prefix="naota-soi-env-")))
     try:
-        def gui(o):
-            p.stdin.write(json.dumps(o) + "\n")
-            p.stdin.flush()
-
-        def nhan(mid):
-            while True:
-                dong = p.stdout.readline()
-                if not dong:
-                    p.wait()
-                    duoi = (loi[0] if loi else "").strip().splitlines()[-1:] or [""]
-                    return None, f"thoát mã {p.returncode}: {duoi[0][:300]}"
-                try:
-                    m = json.loads(dong)
-                except ValueError:
-                    continue
-                if m.get("id") == mid:
-                    return m, ""
-
-        gui({"jsonrpc": "2.0", "id": 1, "method": "initialize",
-             "params": {"protocolVersion": "2025-06-18", "capabilities": {},
-                        "clientInfo": {"name": "naota-store-soi", "version": "1"}}})
-        m, e = nhan(1)
-        if not m:
-            return None, e
-        gui({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        ten, con_tro = [], None
-        for lan in range(50):
-            gui({"jsonrpc": "2.0", "id": 2 + lan, "method": "tools/list",
-                 "params": {"cursor": con_tro} if con_tro else {}})
-            m, e = nhan(2 + lan)
-            if not m:
-                return None, e
-            kq = m.get("result") or {}
-            ten += [t["name"] for t in kq.get("tools") or []]
-            con_tro = kq.get("nextCursor")
-            if not con_tro:
+        tra, loi = phien.hoi(1, "initialize", {
+            "protocolVersion": "2025-06-18", "capabilities": {},
+            "clientInfo": {"name": "naota-store-soi", "version": "1"}})
+        if tra is None:
+            return None, loi
+        phien.gui({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        ten, trang = set(), None
+        for i in range(_TRANG_TOI_DA):
+            tra, loi = phien.hoi(2 + i, "tools/list", {"cursor": trang} if trang else {})
+            if tra is None:
+                return None, loi
+            ket_qua = tra.get("result") or {}
+            ten.update(t["name"] for t in ket_qua.get("tools") or [])
+            trang = ket_qua.get("nextCursor")
+            if not trang:
                 break
-        return sorted(set(ten)), ""
-    except (BrokenPipeError, OSError) as e:
+        return sorted(ten), ""
+    except OSError as e:  # includes a broken pipe when the server dies early
         return None, str(e)
     finally:
-        hen.cancel()
-        p.kill()
+        phien.dong()
 
 
 def soi_ten(classify, con, nhan_goi, ten, nhan=None):
-    """(lỗi đỏ, tool chưa khai đang được đoán là đọc) cho bộ tên tool THẬT của một MCP.
+    """`(red lines, undeclared tools guessed as read)` for the REAL tool names of one MCP.
 
-    `nhan`: {tên: nhãn} do bên chính chủ gắn (xem `chinh_chu.py`), nếu có. Nhãn đó mạnh hơn mọi
-    luật tên: vụ có thật lúc viết là `hide_issue_comment` của GitHub, tên không chứa từ ghi nào
-    nên Naota xếp vào nhóm đọc, trong khi chính GitHub ghi rõ nó không chỉ đọc."""
-    meta = con.get("tool_meta") or {}
-    da_can_nhac = {str(x) for x in (con.get("ghi_da_can_nhac") or [])}
-    khai = [str(p).lower() for k in ("read", "write", "danger") for p in (meta.get(k) or [])]
-    do, chua_khai_doc = [], []
+    `nhan` is the vendor's own `{tool: label}` when there is one (see `chinh_chu.py`). It beats
+    every name rule. The case that taught us: GitHub's `hide_issue_comment` has no write word in
+    its name, so Naota filed it as a read, while GitHub itself marks it as not read-only."""
+    meta = dict(con.get("tool_meta") or {})
+    da_can_nhac = {str(x) for x in con.get("ghi_da_can_nhac") or []}
+    mau_khai = [str(m).lower() for nhom in ("read", "write", "danger") for m in meta.get(nhom) or []]
+    nhan = nhan or {}
+    do, doan_doc = [], []
     for t in ten:
-        # args={} chứ không phải None: phân loại như LÚC GỌI THẬT. Với args=None, tool cổng
-        # (`call_rules`) và tool đa hành động (`arg_rules`) tạm coi là đọc để còn liệt kê
-        # được; lúc gọi, args thiếu tên lệnh con thì chúng rơi về mức fail-closed.
+        # Classify with args={} as in a REAL call. With args=None a gateway tool (`call_rules`)
+        # or a multi-action tool (`arg_rules`) is treated as read so it can be listed; a real
+        # call without its command argument falls to the fail-closed class instead.
         nhom = classify(con, t, {})
         if nhom == "danger":
             continue
-        cua_ho = (nhan or {}).get(t, "?")
+        cua_ho = nhan.get(t, "?")
         if _khop(t, TIEN):
-            do.append(f"{nhan_goi}: tool '{t}' đụng tới TIỀN mà Naota xếp vào nhóm {nhom}")
-        elif cua_ho in ("write", "destructive") and nhom == "read":
-            do.append(f"{nhan_goi}: tool '{t}' được bên chính chủ ghi là KHÔNG chỉ đọc mà Naota xếp "
-                      f"vào nhóm đọc, tức chạy được ở mức Chỉ đọc. Khai nó trong tool_meta")
-        elif (cua_ho == "destructive" or _khop(t, PHA)) and t not in da_can_nhac:
-            ly_do = ("được bên chính chủ ghi là có thể PHÁ HUỶ" if cua_ho == "destructive"
-                     else "nghe như phá huỷ hay tác động ra ngoài")
-            do.append(f"{nhan_goi}: tool '{t}' {ly_do} mà Naota xếp vào nhóm {nhom}. Khai nó là "
-                      f"danger trong tool_meta, hoặc thêm vào `ghi_da_can_nhac` nếu đã cân nhắc "
-                      f"và thấy nó nhẹ")
-        elif nhom == "read" and not any(fnmatch(t.lower(), p) for p in khai):
-            chua_khai_doc.append(t)
-    return do, chua_khai_doc
+            do.append(f"{nhan_goi}: tool '{t}' dính tới TIỀN nhưng Naota đang để ở nhóm {nhom}")
+        elif nhom == "read" and cua_ho in ("write", "destructive"):
+            do.append(f"{nhan_goi}: tool '{t}' bị Naota xếp vào nhóm đọc (chạy được ở mức Chỉ đọc) "
+                      f"trong khi bên chính chủ ghi rõ nó KHÔNG chỉ đọc. Hãy khai nó trong tool_meta")
+        elif t not in da_can_nhac and (cua_ho == "destructive" or _khop(t, PHA)):
+            vi_sao = ("bên chính chủ ghi là có thể PHÁ HUỶ" if cua_ho == "destructive"
+                      else "tên nghe như xoá hoặc tác động ra bên ngoài")
+            do.append(f"{nhan_goi}: tool '{t}' ({vi_sao}) đang ở nhóm {nhom}. Khai nó là danger "
+                      f"trong tool_meta, hoặc ghi vào `ghi_da_can_nhac` nếu đã xem và thấy nhẹ")
+        elif nhom == "read" and not any(fnmatch(t.lower(), m) for m in mau_khai):
+            doan_doc.append(t)
+    return do, doan_doc
+
+
+def _canh_bao_doan(nhan_goi, doan_doc):
+    return (f"{nhan_goi}: có {len(doan_doc)} tool chưa khai, Naota đang ĐOÁN là đọc: "
+            + ", ".join(doan_doc))
+
+
+def _lenh_chua_khai(con, moi_lenh, nhan_goi):
+    """Warnings for commands of per-command tools that `call_rules` does not list yet."""
+    canh = []
+    for tool, ds in sorted(moi_lenh.items()):
+        luat = (con.get("call_rules") or {}).get(tool) or {}
+        da_khai = {str(x).lower() for k in ("read_values", "write_values", "danger_values")
+                   for x in luat.get(k) or []}
+        thieu = [v for v in ds if v.lower() not in da_khai]
+        if thieu:
+            canh.append(f"{nhan_goi}: {tool} có lệnh chưa khai trong call_rules, đang rơi về mức "
+                        f"{luat.get('else') or 'danger'}: " + ", ".join(thieu))
+    return canh
+
+
+def _mo_ta_khac(d, moi, them, bot, doi, doi_lenh):
+    """One readable sentence listing every difference against the reviewed set."""
+    cu = d["tools"]
+    nhom = [("tool mới", [f"{t} ({moi[t]})" for t in them]),
+            ("tool bị bỏ", list(bot)),
+            ("tool đổi nhãn", [f"{t} ({cu[t]} -> {moi[t]})" for t in doi])]
+    phan = list(doi_lenh) + [f"{ten} " + ", ".join(ds) for ten, ds in nhom if ds]
+    return "; ".join(phan)
+
+
+def _doc_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def soi_chinh_chu(classify, ghi_da_soat=False):
-    """(lỗi đỏ, cảnh báo, số MCP đã soi) cho các MCP chính chủ chạy từ xa, xem `chinh_chu.py`."""
-    do, canh, so = [], [], 0
+    """`(red lines, warnings, servers checked)` for the hosted first-party MCPs."""
+    ket = {"do": [], "canh": [], "so": 0}
+    do, canh = ket["do"], ket["canh"]
     for tep in chinh_chu.cac_tep():
         d = chinh_chu.doc(tep)
-        loi_ct = chinh_chu.loi_cau_truc(d)
-        if loi_ct:
-            do += [f"{tep.name}: {l}" for l in loi_ct]
+        sai_cau_truc = [f"{tep.name}: {x}" for x in chinh_chu.loi_cau_truc(d)]
+        if sai_cau_truc:
+            do += sai_cau_truc
             continue
-        so += 1
-        con = json.loads((GOC / d["connector"]).read_text(encoding="utf-8"))
-        nhan_goi = f"{Path(d['connector']).parts[1]}/{con.get('id')} (chính chủ {d['repo']})"
+        ket["so"] += 1
+        con = _doc_json(GOC / d["connector"])
+        repo = d["repo"]
+        goi = Path(d["connector"]).parts[1]
+        nhan_goi = f"{goi}/{con.get('id')} (chính chủ {repo})"
         try:
-            the = chinh_chu.ban_moi_nhat(d["repo"])
-            moi, moi_lenh = chinh_chu.bo_tool(d["repo"], the, d["snapshots"],
-                                              chinh_chu.lenh_can_theo_doi(con))
-        except Exception as e:  # mạng, GitHub đổi cấu trúc thư mục...
-            canh.append(f"{nhan_goi}: không đọc được bản mới nhất ({e})")
+            the = chinh_chu.ban_moi_nhat(repo)
+            moi, moi_lenh = chinh_chu.bo_tool(repo, the, d["snapshots"],
+                                              lenh_can=chinh_chu.lenh_can_theo_doi(con))
+        except Exception as e:  # network trouble, the vendor moved the snapshot folder...
+            canh.append(f"{nhan_goi}: chưa đọc được bản mới nhất ({e})")
             print(f"?? {nhan_goi}: {e}")
             continue
-        ten = sorted(set(moi) | set(d.get("tool_chi_o_ban_tu_xa") or []))
-        do_ten, chua_khai_doc = soi_ten(classify, con, nhan_goi, ten, moi)
+
+        ten = sorted(set(moi).union(d.get("tool_chi_o_ban_tu_xa") or []))
+        do_ten, doan_doc = soi_ten(classify, con, nhan_goi, ten, moi)
         do += do_ten
-        if chua_khai_doc:
-            canh.append(f"{nhan_goi}: {len(chua_khai_doc)} tool chưa khai, đang được ĐOÁN là đọc: "
-                        + ", ".join(chua_khai_doc))
+        if doan_doc:
+            canh.append(_canh_bao_doan(nhan_goi, doan_doc))
+        canh += _lenh_chua_khai(con, moi_lenh, nhan_goi)
 
-        for t, ds in sorted(moi_lenh.items()):
-            luat = (con.get("call_rules") or {}).get(t) or {}
-            khai = {str(x).lower() for k in ("read_values", "write_values", "danger_values")
-                    for x in luat.get(k) or []}
-            chua = [v for v in ds if v.lower() not in khai]
-            if chua:
-                canh.append(f"{nhan_goi}: {t} có lệnh chưa khai trong call_rules, đang rơi về mức "
-                            f"{luat.get('else') or 'danger'}: " + ", ".join(chua))
+        them, bot, doi = chinh_chu.khac_biet(cu=d["tools"], moi=moi)
+        doi_lenh = chinh_chu.khac_biet_lenh(d.get("lenh") or {}, moi_lenh)
+        co_khac = bool(them or bot or doi or doi_lenh)
+        if ghi_da_soat and do_ten:
+            print(f"!! {nhan_goi}: CHƯA ghi bộ đã soát vì còn tool xếp sai nhóm, sửa tool_meta trước")
+        elif ghi_da_soat and (co_khac or d["da_soat"] != the):
+            d.update(da_soat=the, tools=dict(sorted(moi.items())), lenh=dict(sorted(moi_lenh.items())))
+            if not d["lenh"]:
+                del d["lenh"]  # no per-command tools: keep the file free of an empty key
+            chinh_chu.ghi(tep, d)
+            print(f"ghi {tep.name}: đã soát tới {the}, {len(moi)} tool")
+            co_khac = False
 
-        them, bot, doi = chinh_chu.khac_biet(d["tools"], moi)
-        doi_lenh =chinh_chu.khac_biet_lenh(d.get("lenh") or {}, moi_lenh)
-        if ghi_da_soat:
-            if do_ten:
-                print(f"!! {nhan_goi}: KHÔNG ghi bộ đã soát vì còn lỗi phân loại, sửa tool_meta trước")
-            elif (them or bot or doi or doi_lenh or d["da_soat"] != the):
-                d["da_soat"], d["tools"] = the, dict(sorted(moi.items()))
-                if moi_lenh:
-                    d["lenh"] = dict(sorted(moi_lenh.items()))
-                else:
-                    d.pop("lenh", None)
-                chinh_chu.ghi(tep, d)
-                print(f"ghi {tep.name}: đã soát {the}, {len(moi)} tool")
-                them = bot = doi = doi_lenh = []
-        if them or bot or doi or doi_lenh:
-            phan = list(doi_lenh)
-            if them:
-                phan.append("thêm " + ", ".join(f"{t} ({moi[t]})" for t in them))
-            if bot:
-                phan.append("bớt " + ", ".join(bot))
-            if doi:
-                phan.append("đổi nhãn " + ", ".join(f"{t} ({d['tools'][t]} -> {moi[t]})" for t in doi))
-            do.append(f"{nhan_goi}: bản chính chủ {the} (kho mới soát tới {d['da_soat']}) đổi bộ tool: "
-                      + "; ".join(phan) + f". Đọc ghi chú phát hành https://github.com/{d['repo']}"
-                      f"/releases/tag/{the}, sửa tool_meta hay call_rules nếu cần (ra bản gói mới), rồi ghi lại "
-                      f"bộ đã soát: python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat")
+        if co_khac:
+            do.append(f"{nhan_goi}: bản chính chủ {the} đổi bộ tool so với bản kho đã soát "
+                      f"({d['da_soat']}): {_mo_ta_khac(d, moi, them, bot, doi, doi_lenh)}. "
+                      f"Đọc ghi chú phát hành https://github.com/{d['repo']}/releases/tag/{the}, "
+                      f"sửa tool_meta hoặc call_rules nếu cần (ra bản gói mới), rồi ghi lại bộ đã "
+                      f"soát: python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat")
         elif d["da_soat"] != the:
-            print(f"ok {nhan_goi}: bản mới {the} không đổi tool so với {d['da_soat']} đã soát")
-        print(f"ok {nhan_goi}: {the}, {len(ten)} tool")
+            print(f"ok {nhan_goi}: bản {the} giữ nguyên bộ tool của {d['da_soat']} đã soát")
+        print(f"ok {nhan_goi}: {the}, có {len(ten)} tool")
+    return do, canh, ket["so"]
+
+
+def _soi_npx_uvx(classify):
+    """`(red lines, warnings, servers checked)` for every npx / uvx connector in the store."""
+    do, canh, so = [], [], 0
+    for f in sorted(GOC.joinpath("packs").glob("*/connectors/*.json")):
+        con = _doc_json(f)
+        lenh = str(con.get("command") or "").lower()
+        if lenh not in LENH:
+            continue  # remote or local-binary connectors are not started here
+        so += 1
+        nhan_goi = "/".join((f.parent.parent.name, str(con.get("id"))))
+        ten, loi = liet_ke_tool(con)
+        if ten is None:
+            canh.append(f"{nhan_goi}: không mở được server để soi ({loi})")
+            print(f"?? {nhan_goi}: {loi}")
+            continue
+        do_ten, doan_doc = soi_ten(classify, con, nhan_goi, ten)
+        do += do_ten
+        if doan_doc:
+            canh.append(_canh_bao_doan(nhan_goi, doan_doc))
+        print(f"ok {nhan_goi}: có {len(ten)} tool")
     return do, canh, so
 
 
 def main():
     classify = _nap_classify()
-    chi_chinh_chu = "--chi-chinh-chu" in sys.argv[1:]
-    do, canh = [], []
-    so = 0
-    for f in sorted((GOC / "packs").glob("*/connectors/*.json")):
-        if chi_chinh_chu:
-            break
-        con = json.loads(f.read_text(encoding="utf-8"))
-        if str(con.get("command") or "").lower() not in LENH:
-            continue
-        so += 1
-        nhan_goi = f"{f.parent.parent.name}/{con.get('id')}"
-        ten, e = liet_ke_tool(con)
-        if ten is None:
-            canh.append(f"{nhan_goi}: không mở được để soi ({e})")
-            print(f"?? {nhan_goi}: {e}")
-            continue
-        do_ten, chua_khai_doc = soi_ten(classify, con, nhan_goi, ten)
-        do += do_ten
-        if chua_khai_doc:
-            canh.append(f"{nhan_goi}: {len(chua_khai_doc)} tool chưa khai, đang được ĐOÁN là đọc: "
-                        + ", ".join(chua_khai_doc))
-        print(f"ok {nhan_goi}: {len(ten)} tool")
-
-    do_cc, canh_cc, so_cc = soi_chinh_chu(classify, "--ghi-da-soat" in sys.argv[1:])
-    do += do_cc
-    canh += canh_cc
-    so += so_cc
+    co = set(sys.argv[1:])
+    do, canh, so = ([], [], 0) if "--chi-chinh-chu" in co else _soi_npx_uvx(classify)
+    do_cc, canh_cc, so_cc = soi_chinh_chu(classify, "--ghi-da-soat" in co)
+    do, canh, so = do + do_cc, canh + canh_cc, so + so_cc
 
     print()
     for c in canh:
         print("canh bao: " + c)
     if do:
-        print(f"ĐỎ {len(do)} lỗi:")
-        for l in do:
-            print("  - " + l)
+        print(f"ĐỎ: {len(do)} lỗi")
+        for x in do:
+            print("  - " + x)
         sys.exit(1)
-    print(f"XANH - soi {so} MCP bên thứ 3 ở bản mới nhất, không tool nguy hiểm nào lọt nhóm, "
-          f"bộ tool chính chủ khớp bản đã soát")
+    print(f"XANH: đã soi {so} MCP bên thứ 3 ở bản mới nhất. Không tool nguy hiểm nào nằm sai "
+          f"nhóm, bộ tool chính chủ khớp bản kho đã soát")
 
 
 if __name__ == "__main__":

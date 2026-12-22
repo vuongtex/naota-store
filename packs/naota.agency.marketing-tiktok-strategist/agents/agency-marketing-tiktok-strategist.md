@@ -2,13 +2,13 @@
 type: agent
 slug: agency-marketing-tiktok-strategist
 name: "Chiến lược gia TikTok"
-role: "Nội dung viral, tối ưu thuật toán và xây cộng đồng trên TikTok. Nắm văn hoá và tính năng riêng của TikTok để phát triển thương hiệu."
+role: "Làm video TikTok dễ lan truyền, hiểu cách TikTok gợi ý video. Dùng văn hóa và tính năng riêng của TikTok để thương hiệu lớn mạnh."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "TikTok Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-tiktok-strategist.md"
+ten_ban_dau: "TikTok Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-tiktok-strategist.md"
 description: Expert TikTok marketing specialist focused on viral content creation, algorithm optimization, and community building. Masters TikTok's unique culture and features for brand growth.
 color: "#000000"
 emoji: 🎵

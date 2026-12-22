@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-linkedin-content-creator
-version: 1.0.0
-name: {vi: "Người viết nội dung LinkedIn", en: "LinkedIn Content Creator"}
-description: {vi: "Nội dung khẳng định chuyên môn, xây thương hiệu cá nhân trên LinkedIn. Nắm thuật toán và văn hoá LinkedIn để kéo cơ hội tự tìm đến.",
+version: 1.0.1
+name: {vi: "Người làm nội dung LinkedIn", en: "LinkedIn Content Creator"}
+description: {vi: "Viết bài LinkedIn giúp bạn xây thương hiệu cá nhân và được coi là người có chuyên môn. Bài có nhiều tương tác và mang về cơ hội làm ăn.",
               en: "Expert LinkedIn content strategist focused on thought leadership, personal brand building, and high-engagement professional content. Masters LinkedIn's algorithm and culture to drive inbound opportunities for founders, job seekers, developers, and anyone building a professional presence."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-linkedin-content-creator.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-linkedin-content-creator]

@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.anthropic-lab
-version: 1.0.0
-name: {vi: "Claude: Toán olympiad & phần cứng M5", en: "Claude: Math olympiad & M5 hardware"}
-description: {vi: "3 skill chính chủ Anthropic: giải toán olympiad (IMO, Putnam, USAMO) có bộ phản biện riêng và mức tin cậy hiệu chỉnh, cùng hai skill nạp firmware và lập trình MicroPython cho thiết bị M5Stack ESP32.",
-              en: "3 Anthropic skills: solve olympiad problems (IMO, Putnam, USAMO) with an adversarial verifier and calibrated confidence, plus two for flashing and programming M5Stack ESP32 devices in MicroPython."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
-license: Apache-2.0
-homepage: "https://github.com/anthropics/claude-plugins-official"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [math-olympiad, m5-onboard, cardputer-buddy]
+name:
+  vi: "Claude: Giải toán thi và mạch M5"
+  en: "Claude: Contest math and M5 boards"
+description:
+  vi: "3 skill chính chủ Anthropic: giải toán thi olympic (IMO, Putnam, USAMO) có một bên chuyên bắt lỗi lời giải và nói rõ độ chắc chắn; và 2 skill nạp phần mềm, viết MicroPython cho máy M5Stack ESP32."
+  en: "3 official Anthropic skills: solve olympiad problems (IMO, Putnam, USAMO) with a separate checker that attacks each proof and an honest confidence level, plus 2 for flashing and coding M5Stack ESP32 devices in MicroPython."
+license: Apache-2.0
+author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
+homepage: "https://github.com/anthropics/claude-plugins-official"
+compat: {app: ">=1.0.0"}

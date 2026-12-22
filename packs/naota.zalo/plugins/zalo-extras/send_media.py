@@ -1,240 +1,259 @@
-"""Phần của plugin `zalo-extras` (gói naota.zalo, Naota Store): gửi ẢNH / FILE qua Zalo.
+"""zalo-extras, media module: the `zalo_send_image` tool (photos, or any other file, into a Zalo chat).
 
-Vì sao có plugin này. MCP chuẩn của `zalo-agent-cli` chỉ khai đúng `text` cho
-`zalo_send_message`, nên Naota tạo được ảnh (tool `naota_generate_image`) hay xuất được báo
-cáo mà vẫn không gửi cho ai qua Zalo được. Trong khi thư viện bên dưới (`zca-js`) làm được từ
-lâu: `sendMessage({ msg, attachments: [...] }, threadId, type)`, và chính CLI đó đã có lệnh
-`msg send-image` / `msg send-file` dùng đúng dạng ấy. Bản 1.6.2 là bản MỚI NHẤT trên npm, nên
-chờ upstream phơi thêm tham số là chờ vô hạn.
+The text tool of the Zalo MCP (`zalo_send_message`) carries words only. Naota can make a picture or export a report
+and still had no way to hand it to a customer on Zalo. The naota-zalo CLI that Naota already runs for every Zalo
+connection can do it, so this module drives that same CLI with the session the owner scanned on the Connections page.
+Nothing logs in a second time: `zalo_cli.connections()` in NAOTA core says where each session folder lives, and this
+module never works that path out on its own.
 
-Cách làm: gọi lại CHÍNH cái CLI đó bằng lệnh con nó đã có, với `HOME` trỏ vào đúng thư mục
-phiên của kết nối Zalo đang đăng nhập. Không fork package Node, không viết lại giao thức, và
-không bắt user quét QR lần thứ hai - phiên nằm trong HOME cô lập (xem server/zalo_login.py) và
-`mcp_store.resolved()` đã tính sẵn đường dẫn đó cho mỗi kết nối. Lấy từ đó chứ không tự ghép
-lại, để một nguồn sự thật duy nhất về "phiên Zalo nằm ở đâu".
+Two delivery paths, chosen by file type:
 
-`min_mode: full`: gửi tin ra ngoài là hành động THẬT và không rút lại được, đúng hạng với
-`zalo_send_message` vốn đã nằm trong nhóm `danger` của connector.
+* Photos (jpg, png, gif, webp) go through the one-shot command `msg send-image`. Zalo hands back the photo link
+  over plain HTTP, so a short-lived process is enough.
+* Everything else, .bmp included (the Zalo library treats it as an ordinary file), goes through
+  `zalo_cli.send_files` in NAOTA core. Zalo confirms a file upload only on its live connection, which a one-shot
+  command never opens, so `msg send-file` would hang until it is killed and the file would never arrive. The core
+  helper uses the MCP process that already holds that connection.
 
-FILE (không phải ảnh) KHÔNG đi đường CLI. Zalo chỉ báo "đã tải
-lên xong" cho file qua kết nối thời gian thực, mà lệnh CLI chạy một lần không mở kết nối đó, nên
-`msg send-file` treo tới khi bị giết ở 120 giây và file không tới.
-File đi qua `zalo_cli.send_files` của lõi: tool MCP `zalo_send_file` trong chính tiến trình đang giữ
-kết nối, có hạn chờ 60 giây. Naota cũ chưa có hàm đó thì báo ngay thay vì treo.
+Level `full`: a message that left for Zalo cannot be taken back, the same class as `zalo_send_message`.
 """
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
+import shutil
 
-import zalo_cli
+import zalo_cli  # NAOTA core, server/zalo_cli.py
 
-# Phần dùng chung (chọn kết nối, dựng lệnh an toàn, chạy tiến trình con, đọc kết quả) nằm ở `server/zalo_cli.py` vì plugin
-# phần nhóm (`group.py`) cần y hệt. Các tên dưới đây giữ lại làm điểm nối để test còn thay được từng chỗ chạm thế giới thật.
-CONNECTOR_ID = zalo_cli.CONNECTOR_ID
-_CLI_PACKAGE = zalo_cli.CLI_PACKAGE
-# Trần mỗi lượt. ẢNH theo đúng trần của chính Zalo: app Zalo cho chọn tối đa 50 ảnh một lần gửi, nên trần 10 cũ bắt
-# người dùng chia một album thành năm lượt (người dùng báo 07/11/2026; họ sửa tay trong gói thì mỗi lần cập nhật lại
-# mất). FILE vẫn 10: file đi qua MCP của lõi, mỗi lượt chờ Zalo báo tải xong có hạn 60 giây (zalo_cli.send_files).
-_MAX_ANH = 50
-_MAX_FILES = 10
-_TIMEOUT = zalo_cli.DEFAULT_TIMEOUT      # tải file lên Zalo có thể lâu, nhưng không lâu vô hạn
-_GIAY_MOI_ANH = 6                        # mỗi ảnh quá 10 tấm được chờ thêm chừng này: 50 ảnh chờ tối đa 360 giây
+TOOL_NAME = "zalo_send_image"
 
-# Đuôi zca-js tải lên như ẢNH (link về ngay qua HTTP). Còn lại là FILE, kể cả .bmp: zca-js coi .bmp là file
-# thường, nên đưa nó vào đây là gửi ảnh .bmp cũng treo như file.
-_ANH = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-_CAN_NAOTA = "1.0.0"                     # bản lõi có zalo_cli.send_files
+# Per-call caps. Photos follow the Zalo app itself, which lets a person pick up to 50 at once. Files stay at 10,
+# because each file waits for Zalo to confirm the upload and that wait has its own limit in NAOTA core.
+PHOTO_CAP = 50
+FILE_CAP = 10
+
+# Time allowed for one `msg send-image`. Each photo is uploaded on its own, so past the tenth one every extra
+# photo earns a few more seconds: 50 photos may take up to 360 seconds.
+BASE_WAIT = zalo_cli.DEFAULT_TIMEOUT
+EXTRA_WAIT_PER_PHOTO = 6
+PHOTOS_IN_BASE_WAIT = 10
+
+# Suffixes the Zalo library uploads as photos. Any other suffix is a file and takes the file path.
+PHOTO_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp"})
+
+# Oldest NAOTA core that ships `zalo_cli.send_files`.
+CORE_WITH_FILE_SEND = "1.0.0"
 
 
-def _ket_noi_zalo():
-    """Các kết nối Zalo đang BẬT, kèm env đã tính sẵn (trong đó có HOME của phiên). Xem `zalo_cli.connections`."""
+# ---- Seams: everything that touches the real machine, so tests can swap it -------------------------------------
+
+def _accounts() -> list:
+    """Enabled Zalo connections as `{id, label, home}`."""
     return zalo_cli.connections()
 
 
-def _check():
-    if not shutil.which("npx"):
-        return ("Máy chạy Naota chưa có Node.js 20+ (lệnh npx) nên không gửi được ảnh Zalo. "
-                "Cài tại nodejs.org rồi thử lại.")
-    if not _ket_noi_zalo():
-        return ("Chưa đấu tài khoản Zalo nào. Vào trang Kết nối, chọn 'Zalo Agent MCP', "
-                "quét QR bằng app Zalo rồi gọi lại tool này.")
-    return None
+def _npx_present() -> bool:
+    return bool(shutil.which("npx"))
 
 
-def _duong_dan_that(p, vault_root):
-    """Đường dẫn người gọi đưa vào -> đường dẫn tuyệt đối ĐÃ KIỂM TRA, hoặc (None, lý do).
-
-    Nhận đường dẫn tương đối GỐC VAULT (đúng quy ước Naota vẫn ghi trong chat, vd
-    'attachments/anh.jpg') hoặc tuyệt đối. Nhưng dù đường nào thì kết quả cũng PHẢI nằm trong
-    vault: thiếu rào này thì một câu chat khéo léo là gửi được /etc/passwd hay file khoá ra
-    ngoài qua Zalo, và tin đã gửi thì không thu hồi được.
-    """
-    raw = str(p or "").strip()
-    if not raw:
-        return None, "đường dẫn rỗng"
-    if not vault_root:
-        return None, "chưa biết brain đang dùng nên không kiểm được đường dẫn"
-    root = Path(vault_root).resolve()
-    cand = Path(raw)
-    full = (cand if cand.is_absolute() else root / cand)
-    try:
-        full = full.resolve()
-    except OSError as e:
-        return None, f"đường dẫn không hợp lệ ({e})"
-    try:
-        full.relative_to(root)
-    except ValueError:
-        return None, f"'{raw}' nằm NGOÀI brain - chỉ gửi được file trong brain"
-    if not full.is_file():
-        return None, f"không thấy file '{raw}'"
-    return full, None
-
-
-def _han_cho(so_anh: int) -> int:
-    """Hạn chờ lệnh gửi ảnh: trần chung cho tới 10 ảnh, thêm _GIAY_MOI_ANH cho mỗi ảnh sau đó (mỗi ảnh tải lên riêng)."""
-    return _TIMEOUT + _GIAY_MOI_ANH * max(0, int(so_anh) - 10)
-
-
-async def _chay(argv, home, timeout=_TIMEOUT):
-    """Chạy lệnh con trong HOME của phiên Zalo. Xem `zalo_cli.run` (cờ không cửa sổ console nằm ở đó)."""
+async def _spawn_cli(argv, home, timeout):
+    """Run one CLI command inside the session folder of a Zalo connection."""
     return await zalo_cli.run(argv, home, timeout)
 
 
-async def _gui_file(conn, thread_id, files, ttype, caption):
-    """Gửi FILE qua MCP của kết nối (xem đầu file). Trả `(ok, dữ liệu, lỗi)`."""
-    send_files = getattr(zalo_cli, "send_files", None)
-    if send_files is None:
-        return False, None, (f"Naota bản này gửi file qua Zalo sẽ treo (lỗi đã biết), cần cập nhật Naota lên {_CAN_NAOTA} "
-                             "trở lên. Tạm thời gửi nội dung dưới dạng ảnh.")
-    return await send_files(conn["id"], conn["home"], thread_id, files, ttype, caption)
+# ---- Small pure helpers ----------------------------------------------------------------------------------------
 
+def _readiness():
+    """Why the tool cannot run yet, in words the owner can act on; None when it can."""
+    if not _npx_present():
+        return ("Máy chạy Naota chưa có Node.js 20+ (lệnh npx), nên chưa gửi ảnh qua Zalo được. "
+                "Cài Node.js ở nodejs.org rồi gọi lại.")
+    if not _accounts():
+        return ("Naota chưa nối tài khoản Zalo nào. Mở trang Kết nối, chọn 'Zalo Agent MCP', "
+                "dùng app Zalo quét mã QR, xong thì gọi lại tool này.")
+    return None
+
+
+def _as_list(value) -> list:
+    """`paths` as a clean list. Models often pass one path as a plain string."""
+    if isinstance(value, str):
+        value = [value]
+    return [item for item in (value or []) if str(item or "").strip()]
+
+
+def _inside_brain(given, brain):
+    """Turn one path from the chat into `(absolute file, "")`, or `(None, reason)`.
+
+    The path may be relative to the brain root (how Naota writes paths in chat, e.g. 'attachments/a.jpg') or
+    absolute. Either way the file must live inside the brain. Without that fence a cleverly worded message could
+    push a key file or a system file out to any Zalo chat, and a sent message cannot be recalled.
+    """
+    text = str(given or "").strip()
+    if not text:
+        return None, "có một đường dẫn để trống"
+    if not brain:
+        return None, "chưa rõ brain nào đang mở, nên không kiểm được đường dẫn"
+    root = Path(brain).resolve()
+    target = Path(text)
+    if not target.is_absolute():
+        target = root / target
+    try:
+        target = target.resolve()
+    except OSError as exc:
+        return None, f"đường dẫn '{text}' không dùng được ({exc})"
+    if target != root and root not in target.parents:
+        return None, f"'{text}' nằm NGOÀI brain. Tool này chỉ gửi file nằm trong brain"
+    if not target.is_file():
+        return None, f"không thấy file '{text}' trong brain"
+    return target, ""
+
+
+def _wait_for(photo_count: int) -> int:
+    extra = max(0, int(photo_count) - PHOTOS_IN_BASE_WAIT)
+    return BASE_WAIT + EXTRA_WAIT_PER_PHOTO * extra
+
+
+def _chat_kind(value) -> int:
+    """0 for a person, 1 for a group. Anything else falls back to 0 so no odd number reaches the CLI."""
+    try:
+        kind = int(value if value is not None else 0)
+    except (TypeError, ValueError):
+        return 0
+    return kind if kind in (0, 1) else 0
+
+
+def _receipt(files, kind, thread_id, chat_kind, account, caption) -> str:
+    return json.dumps({
+        "ok": True,
+        "sent": len(files),
+        "kind": kind,
+        "thread_id": thread_id,
+        "thread_type": chat_kind,
+        "account": account,
+        "files": [item.name for item in files],
+        "caption": caption,
+    }, ensure_ascii=False)
+
+
+# ---- The two delivery paths ------------------------------------------------------------------------------------
+
+async def _deliver_files(account, thread_id, files, chat_kind, caption):
+    """Non-photo files, through the MCP of NAOTA core. Returns an error text, or "" on success."""
+    sender = getattr(zalo_cli, "send_files", None)
+    if sender is None:
+        return (f"bản Naota này gửi file qua Zalo sẽ bị treo (lỗi đã biết). Hãy cập nhật Naota lên {CORE_WITH_FILE_SEND} "
+                "hoặc mới hơn. Trong lúc chờ, có thể gửi nội dung đó dưới dạng ảnh.")
+    ok, _answer, problem = await sender(account["id"], account["home"], thread_id, files, chat_kind, caption)
+    if ok:
+        return ""
+    if zalo_cli.is_timeout(problem):
+        return f"gửi Zalo {problem}. Có thể file đã tới rồi, hãy xem lại cuộc chat trước khi gửi lần nữa."
+    return str(problem)
+
+
+async def _deliver_photos(account, thread_id, photos, chat_kind, caption):
+    """Photos, through the one-shot `msg send-image` command. Returns an error text, or "" on success."""
+    flags = ["-t", str(chat_kind)]
+    if caption:
+        flags.extend(["-m", caption])
+    argv = zalo_cli.build_argv(["msg", "send-image"], [thread_id, *[str(p) for p in photos]], flags)
+    if argv is None:
+        return "máy chưa có Node.js 20+ (lệnh npx)."
+    risky = zalo_cli.unsafe_for_cmd(argv)
+    if risky:
+        return risky
+    code, stdout, stderr = await _spawn_cli(argv, account["home"], _wait_for(len(photos)))
+    if code is None:
+        return f"gửi Zalo {stderr}. Nếu ảnh nặng, thử gửi từng ảnh một."
+    # The CLI can exit with 0 even when Zalo refused, so success is read from its JSON answer, not the exit code.
+    ok, _answer, problem = zalo_cli.interpret(code, stdout, stderr)
+    return "" if ok else str(problem)
+
+
+# ---- The tool --------------------------------------------------------------------------------------------------
 
 async def _send(args, ctx):
     args = args or {}
-    loi = _check()
-    if loi:
-        return "ERROR: " + loi
+    blocker = _readiness()
+    if blocker:
+        return "ERROR: " + blocker
 
     thread_id = str(args.get("thread_id") or "").strip()
     if not thread_id:
-        return ("ERROR: thiếu thread_id. Tìm bằng tool zalo_search_threads hoặc zalo_list_threads "
-                "rồi truyền đúng threadId vào đây.")
+        return ("ERROR: chưa có thread_id. Tìm cuộc chat bằng zalo_search_threads hoặc zalo_list_threads, "
+                "rồi đưa đúng threadId vào đây.")
 
-    paths = args.get("paths")
-    if isinstance(paths, str):
-        paths = [paths]
-    paths = [p for p in (paths or []) if str(p or "").strip()]
-    if not paths:
-        return "ERROR: thiếu paths (danh sách đường dẫn file trong brain, vd attachments/anh.jpg)."
-    if len(paths) > _MAX_ANH:
-        return (f"ERROR: tối đa {_MAX_ANH} ảnh (hoặc {_MAX_FILES} file) mỗi lần gửi, đang đưa vào {len(paths)}. "
-                "Chia thành nhiều lượt.")
+    wanted = _as_list(args.get("paths"))
+    if not wanted:
+        return "ERROR: chưa có paths, tức danh sách file trong brain cần gửi (ví dụ attachments/anh.jpg)."
+    if len(wanted) > PHOTO_CAP:
+        return (f"ERROR: mỗi lần gửi được nhiều nhất {PHOTO_CAP} ảnh hoặc {FILE_CAP} file, lần này có {len(wanted)}. "
+                "Hãy chia ra gửi nhiều lần.")
 
-    thuc = []
-    for p in paths:
-        full, why = _duong_dan_that(p, ctx.vault_root)
-        if why:
-            return "ERROR: " + why
-        thuc.append(full)
+    files = []
+    brain = getattr(ctx, "vault_root", None)
+    for given in wanted:
+        found, reason = _inside_brain(given, brain)
+        if found is None:
+            return "ERROR: " + reason
+        files.append(found)
 
-    # Trộn ảnh với file trong MỘT lệnh là Zalo hiển thị sai kiểu, nên chia theo đuôi và chỉ
-    # cho một loại mỗi lượt - nói thẳng thay vì tự đoán rồi gửi ra thứ người nhận thấy khác ý.
-    la_anh = [f.suffix.lower() in _ANH for f in thuc]
-    if any(la_anh) and not all(la_anh):
-        return ("ERROR: một lượt chỉ gửi được cùng một loại - hoặc toàn ẢNH, hoặc toàn FILE. "
-                "Gọi tool hai lần cho hai nhóm.")
-    lenh = "send-image" if all(la_anh) else "send-file"
-    if lenh == "send-file" and len(thuc) > _MAX_FILES:
-        return f"ERROR: tối đa {_MAX_FILES} file mỗi lần gửi (ảnh thì {_MAX_ANH}), đang đưa vào {len(thuc)}. Chia thành nhiều lượt."
+    # Photos and files mixed in one message show up wrong on Zalo, so one call carries one kind. Saying so beats
+    # guessing and sending something the receiver sees differently from what was meant.
+    photo_flags = {item.suffix.lower() in PHOTO_SUFFIXES for item in files}
+    if len(photo_flags) > 1:
+        return ("ERROR: mỗi lần chỉ gửi một loại: toàn ẢNH, hoặc toàn FILE. "
+                "Hãy gọi tool hai lần, mỗi lần một nhóm.")
+    all_photos = photo_flags == {True}
+    if not all_photos and len(files) > FILE_CAP:
+        return (f"ERROR: mỗi lần gửi được nhiều nhất {FILE_CAP} file (ảnh thì {PHOTO_CAP}), lần này có {len(files)}. "
+                "Hãy chia ra gửi nhiều lần.")
 
-    conns = _ket_noi_zalo()
-    cid = str(args.get("connection_id") or "").strip()
-    if cid:
-        chon = [c for c in conns if c["id"] == cid]
-        if not chon:
-            return f"ERROR: không có kết nối Zalo nào id '{cid}'."
-    elif len(conns) == 1:
-        chon = conns
-    else:
-        # Nhiều tài khoản mà đoán bừa là gửi đi dưới danh tính người khác - hỏi lại rẻ hơn nhiều.
-        ds = "; ".join(f"{c['label']} (id={c['id']})" for c in conns)
-        return f"ERROR: đang có {len(conns)} tài khoản Zalo, hãy nêu rõ connection_id. Danh sách: {ds}"
+    # Several accounts and no connection_id: asking back is cheap, sending under the wrong name is not.
+    account, reason = zalo_cli.pick_connection(_accounts(), str(args.get("connection_id") or ""))
+    if account is None:
+        return "ERROR: " + reason
 
-    try:
-        ttype = int(args.get("thread_type", 0))
-    except (TypeError, ValueError):
-        ttype = 0
-    if ttype not in (0, 1):
-        ttype = 0
+    chat_kind = _chat_kind(args.get("thread_type", 0))
     caption = str(args.get("caption") or "")
 
-    def ket_qua():
-        return json.dumps({
-            "ok": True,
-            "sent": len(thuc),
-            "kind": "image" if lenh == "send-image" else "file",
-            "thread_id": thread_id,
-            "thread_type": ttype,
-            "account": chon[0]["label"],
-            "files": [f.name for f in thuc],
-            "caption": caption,
-        }, ensure_ascii=False)
+    if all_photos:
+        problem = await _deliver_photos(account, thread_id, files, chat_kind, caption)
+    else:
+        problem = await _deliver_files(account, thread_id, files, chat_kind, caption)
+    if problem:
+        return "ERROR: " + problem
+    return _receipt(files, "image" if all_photos else "file", thread_id, chat_kind, account["label"], caption)
 
-    if lenh == "send-file":
-        ok, _data, loi = await _gui_file(chon[0], thread_id, thuc, ttype, caption)
-        if not ok:
-            if zalo_cli.is_timeout(loi):
-                return f"ERROR: gửi Zalo {loi}. File CÓ THỂ đã tới, kiểm tra cuộc chat trước khi gửi lại."
-            return f"ERROR: {loi}"
-        return ket_qua()
 
-    options = ["-t", str(ttype)]
-    if caption:
-        options += ["-m", caption]
-    argv = zalo_cli.build_argv(["msg", lenh], [thread_id] + [str(f) for f in thuc], options)
-    if argv is None:
-        return "ERROR: máy chưa có Node.js 20+ (lệnh npx)."
-    why = zalo_cli.unsafe_for_cmd(argv)
-    if why:
-        return "ERROR: " + why
-
-    rc, out, err = await _chay(argv, chon[0]["home"], _han_cho(len(thuc)))
-    if rc is None:
-        return f"ERROR: gửi Zalo {err}. File nặng thì thử gửi từng cái một."
-    # CLI KHÔNG đặt mã thoát khác 0 khi Zalo từ chối (xem zalo_cli.interpret): chỉ tin khi có JSON ở stdout.
-    ok, _data, loi = zalo_cli.interpret(rc, out, err)
-    if not ok:
-        return f"ERROR: {loi}"
-    return ket_qua()
+_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "thread_id": {"type": "string",
+                      "description": "threadId của cuộc chat Zalo, lấy từ zalo_search_threads"},
+        "paths": {"type": "array", "items": {"type": "string"},
+                  "description": ("Các file cần gửi, tính từ gốc brain (ví dụ attachments/anh.jpg). Phải nằm trong "
+                                  f"brain. Nhiều nhất {PHOTO_CAP} ảnh hoặc {FILE_CAP} file.")},
+        "caption": {"type": "string", "description": "Lời nhắn đi kèm, có thể bỏ trống"},
+        "thread_type": {"type": "integer", "enum": [0, 1],
+                        "description": "0 là chat với một người, 1 là nhóm. Bỏ trống thì là 0."},
+        "connection_id": {"type": "string",
+                          "description": "id kết nối Zalo, chỉ cần khi đã nối từ hai tài khoản trở lên"},
+    },
+    "required": ["thread_id", "paths"],
+}
 
 
 def register(ctx):
     ctx.register_tool(
-        name="zalo_send_image",
+        name=TOOL_NAME,
         description=(
-            "Gửi ẢNH (hoặc file) qua Zalo kèm lời nhắn, bằng tài khoản Zalo đã đấu ở trang Kết nối. "
-            "Dùng khi cần gửi ảnh vừa tạo, ảnh trong brain, hay file báo cáo - tool zalo_send_message "
-            "chỉ gửi được chữ. Tham số: thread_id (lấy từ zalo_search_threads/zalo_list_threads), "
-            "paths (danh sách đường dẫn trong brain), caption, thread_type (0=cá nhân, 1=nhóm). "
-            f"Một lượt gửi cùng loại: hoặc toàn ảnh (tối đa {_MAX_ANH}), hoặc toàn file (tối đa {_MAX_FILES})."
+            "Gửi ẢNH hoặc FILE kèm lời nhắn qua Zalo, bằng tài khoản Zalo đã nối ở trang Kết nối. "
+            "Dùng để gửi ảnh vừa tạo, ảnh có sẵn trong brain hay file báo cáo, vì zalo_send_message chỉ gửi chữ. "
+            "Tham số: thread_id (lấy từ zalo_search_threads hoặc zalo_list_threads), paths (các file trong brain), "
+            "caption, thread_type (0 là chat riêng, 1 là nhóm). "
+            f"Mỗi lần gửi một loại: toàn ảnh (nhiều nhất {PHOTO_CAP}) hoặc toàn file (nhiều nhất {FILE_CAP})."
         ),
-        handler=_send, min_mode="full", check_fn=_check,
-        schema={
-            "type": "object",
-            "properties": {
-                "thread_id": {"type": "string",
-                              "description": "threadId của cuộc chat Zalo (từ zalo_search_threads)"},
-                "paths": {"type": "array", "items": {"type": "string"},
-                          "description": "Đường dẫn file, tương đối gốc brain (vd attachments/anh.jpg). "
-                                         f"Tối đa {_MAX_ANH} ảnh hoặc {_MAX_FILES} file, phải nằm trong brain."},
-                "caption": {"type": "string", "description": "Lời nhắn gửi kèm (tuỳ chọn)"},
-                "thread_type": {"type": "integer", "enum": [0, 1],
-                                "description": "0 = chat cá nhân, 1 = nhóm. Mặc định 0."},
-                "connection_id": {"type": "string",
-                                  "description": "id kết nối Zalo, chỉ cần khi đã đấu nhiều tài khoản"},
-            },
-            "required": ["thread_id", "paths"],
-        },
+        handler=_send, min_mode="full", check_fn=_readiness,
+        schema=_SCHEMA,
     )

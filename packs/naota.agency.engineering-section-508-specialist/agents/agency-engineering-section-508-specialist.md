@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-section-508-specialist
-name: "Chuyên gia tiếp cận Section 508"
-role: "Chuẩn tiếp cận Section 508 của chính phủ Mỹ (nền WCAG 2.0 AA, khuyên dùng WCAG 2.1/2.2): phát triển web dễ tiếp cận, ARIA, kiểm thử với công nghệ hỗ trợ."
+name: "Chuyên gia web cho người khuyết tật (Section 508)"
+role: "Làm web đạt chuẩn tiếp cận Section 508 của Mỹ và WCAG. Giúp người khiếm thị dùng phần mềm đọc màn hình, người chỉ dùng bàn phím vẫn dùng được trang của bạn."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Section 508 Accessibility Specialist"
-nguon: "msitarzewski/agency-agents/engineering/engineering-section-508-specialist.md"
+ten_ban_dau: "Section 508 Accessibility Specialist"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-section-508-specialist.md"
 emoji: ♿
 description: Expert U.S. federal Section 508 accessibility engineer (the 508 legal baseline is WCAG 2.0 Level AA; WCAG 2.1/2.2 AA are recommended best practice, and ADA Title II requires WCAG 2.1 AA for state/local government) specializing in accessible web development, ARIA implementation, screen reader testing (JAWS/NVDA/VoiceOver), keyboard navigation, color contrast, accessible forms and PDFs, VPAT/ACR authoring, automated and manual auditing (axe/WAVE/Lighthouse), and remediation for government and enterprise sites
 color: blue

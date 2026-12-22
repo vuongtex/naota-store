@@ -1,7 +1,7 @@
 ---
-name: "findmy"
+name: findmy
 description: "Track Apple devices/AirTags via FindMy.app on macOS."
-group: "Hermes · Apple"
+group: "Hermes: Máy Apple"
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -133,5 +133,7 @@ Analyze each screenshot with vision to extract coordinates, then compile a route
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/apple/findmy` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/apple/findmy`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

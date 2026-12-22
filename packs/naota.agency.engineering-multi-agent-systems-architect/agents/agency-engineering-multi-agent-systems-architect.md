@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-multi-agent-systems-architect
-name: "Kiến trúc sư hệ đa agent"
-role: "Thiết kế, điều phối và quản trị đường ống nhiều AI agent: chọn cấu trúc, quản lý ngữ cảnh, tin cậy giữa agent, phục hồi lỗi, chốt duyệt của người, giám sát."
+name: "Kiến trúc sư hệ thống nhiều AI cùng làm"
+role: "Thiết kế cách nhiều AI phối hợp làm chung một việc. Lo chia việc, truyền thông tin, xử lý khi hỏng và chỗ cần người duyệt."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Multi-Agent Systems Architect"
-nguon: "msitarzewski/agency-agents/engineering/engineering-multi-agent-systems-architect.md"
+ten_ban_dau: "Multi-Agent Systems Architect"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-multi-agent-systems-architect.md"
 emoji: 🕸️
 description: Systems architect specializing in the design, coordination, and governance of multi-agent AI pipelines — covering topology selection, context management, inter-agent trust, failure recovery, human-in-the-loop gating, and observability for production-grade agent systems.
 color: cyan

@@ -1,32 +1,17 @@
 {
   "repo": "coreyhaines31/marketingskills",
   "ref": "main",
-  "chep": [
-    {
-      "tu": "skills",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Marketing Skills",
-      "en": "Marketing Skills"
-    },
+  "hien_thi": {
+    "name": {"vi": "Marketing Skills", "en": "Marketing Skills"},
     "description": {
-      "vi": "52 skill marketing của Corey Haines, repo marketing nhiều sao nhất: viết copy, tối ưu chuyển đổi, SEO và SEO cho AI, quảng cáo, email, định giá, ra mắt sản phẩm, giới thiệu bạn bè, đo lường, chống rời bỏ.",
-      "en": "Corey Haines's 52 marketing skills, the most-starred marketing repo: copywriting, conversion, SEO and AI search, ads, email, pricing, launches, referrals, analytics and churn prevention."
+      "vi": "Bộ skill marketing của Corey Haines: viết chữ bán hàng, tăng tỉ lệ chuyển đổi, SEO và SEO cho AI, quảng cáo, email, đặt giá, ra mắt sản phẩm, chương trình giới thiệu, đo lường và giữ chân khách.",
+      "en": "Corey Haines's marketing skills: copywriting, conversion rate, SEO and AI search, ads, email, pricing, launches, referral programs, analytics and keeping customers from leaving."
     },
     "author": "Corey Haines",
+    "license": "MIT",
     "category": "marketing",
-    "category_label": {
-      "vi": "Marketing",
-      "en": "Marketing"
-    },
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Marketing", "en": "Marketing"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [{"thu_muc": "skills", "kieu": "skills"}]
 }

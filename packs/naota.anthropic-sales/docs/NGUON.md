@@ -1,16 +1,16 @@
-# Nguồn của gói theo repo gốc `anthropics/knowledge-work-plugins`
+# Gói này lấy từ đâu
 
-Skill trong gói này chép **nguyên văn** từ [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), nhánh `main`:
-không dịch, không rút gọn, không sửa frontmatter.
+Các skill trong gói chép từ [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), nhánh `main`.
+Chữ trong skill giữ y như tác giả viết: không dịch, không cắt bớt, không đổi phần đầu tệp.
 
-Mỗi ngày kho so lại với repo gốc (`tools/theo-goc.py`). Repo gốc đổi thì gói lên một bản
-vá, Naota báo trong chuông và bạn bấm Cập nhật. Skill bạn đã tự sửa thì Naota giữ lại,
-không ghi đè. Commit gốc của bản đang phát hành nằm ở trường `upstream.commit` trong
-`index.json`.
+Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
+có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
+thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
+`upstream.commit` trong `index.json`.
 
-Giấy phép gốc: **Apache-2.0**, nguyên văn ở `docs/LICENSE-goc*` nếu repo có.
+Giấy phép của tác giả: **Apache-2.0**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
 
-| Skill | Thư mục gốc |
+| Skill | Lấy từ thư mục |
 |---|---|
 | `account-context` | `sales/skills/account-context` |
 | `account-plan` | `sales/skills/account-plan` |

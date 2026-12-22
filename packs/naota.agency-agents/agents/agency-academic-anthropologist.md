@@ -2,13 +2,13 @@
 type: agent
 slug: agency-academic-anthropologist
 name: "Nhà nhân học"
-role: "Chuyên gia về văn hoá, nghi lễ, quan hệ họ hàng, tín ngưỡng và phương pháp điền dã. Dựng xã hội hư cấu có văn hoá chặt chẽ, như có thật."
+role: "Hiểu sâu về văn hóa, phong tục, họ hàng và niềm tin của con người. Giúp bạn dựng một xã hội trong truyện hay trò chơi trông như có thật, có người sống trong đó."
 tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Anthropologist"
-nguon: "msitarzewski/agency-agents/academic/academic-anthropologist.md"
+ten_ban_dau: "Anthropologist"
+lay_tu: "msitarzewski/agency-agents/academic/academic-anthropologist.md"
 description: Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method — builds culturally coherent societies that feel lived-in rather than invented
 color: "#D97706"
 emoji: 🌍

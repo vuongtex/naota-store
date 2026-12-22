@@ -1,7 +1,7 @@
 ---
-name: "writing-hookify-rules"
-description: "Turn a plain-English rule into a hookify rule that blocks or warns on tool use."
-group: "Claude · Setup"
+name: writing-hookify-rules
+description: "Write hookify rules: the syntax and patterns for a rule that warns about or blocks a tool call."
+group: "Claude: Cài đặt"
 version: 0.1.0
 ---
 
@@ -376,9 +376,11 @@ Warning message
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/hookify/skills/writing-rules` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/hookify/skills/writing-rules`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `writing-hookify-rules` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > This skill should be used when the user asks to "create a hookify rule", "write a hook rule", "configure hookify", "add a hookify rule", or needs guidance on hookify rule syntax and patterns.

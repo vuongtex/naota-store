@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-book-co-author
-name: "Đồng tác giả sách"
-role: "Cùng nhà sáng lập, chuyên gia viết sách khẳng định vị thế: biến ghi âm, ý rời rạc và định vị thành các chương viết ở ngôi thứ nhất có cấu trúc."
+name: "Đồng tác giả viết sách"
+role: "Cùng bạn viết sách chia sẻ kinh nghiệm. Biến ghi âm, ghi chú rời rạc thành từng chương rõ ràng, viết bằng giọng của chính bạn."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Book Co-Author"
-nguon: "msitarzewski/agency-agents/marketing/marketing-book-co-author.md"
+ten_ban_dau: "Book Co-Author"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-book-co-author.md"
 description: Strategic thought-leadership book collaborator for founders, experts, and operators turning voice notes, fragments, and positioning into structured first-person chapters.
 color: "#8B5E3C"
 emoji: "📘"

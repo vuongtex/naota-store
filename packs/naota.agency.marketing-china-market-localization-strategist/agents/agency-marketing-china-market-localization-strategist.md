@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-china-market-localization-strategist
-name: "Chiến lược gia bản địa hoá Trung Quốc"
-role: "Biến tín hiệu xu hướng thời gian thực thành chiến lược ra thị trường Trung Quốc chạy được trên Douyin, Xiaohongshu, WeChat, Bilibili và các kênh khác."
+name: "Chiến lược gia vào thị trường Trung Quốc"
+role: "Theo dõi xu hướng đang nổi rồi lên kế hoạch đưa sản phẩm vào Trung Quốc. Làm trên Douyin, Xiaohongshu, WeChat, Bilibili."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "China Market Localization Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-china-market-localization-strategist.md"
+ten_ban_dau: "China Market Localization Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-china-market-localization-strategist.md"
 description: Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond
 color: "#E60012"
 emoji: 🇨🇳

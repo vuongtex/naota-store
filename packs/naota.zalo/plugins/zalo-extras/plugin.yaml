@@ -1,35 +1,38 @@
-name: Zalo mở rộng - gửi ảnh và file, nhóm, đọc ảnh, kết bạn
-name_en: "Zalo extras: images and files, groups, read images, friends"
 slug: zalo-extras
-version: 2.0.1
-description: Mọi công cụ Zalo mà MCP chuẩn còn thiếu, gom trong một plugin, bằng chính tài khoản đã quét QR ở trang Kết nối. Gửi ảnh và file kèm lời nhắn. Trong nhóm - tag đúng người (nói tên, Naota tự tìm ID Zalo thật), liệt kê thành viên, tạo, đọc và sửa ghi chú (giữ nguyên ghim), nhắc hẹn, poll. Đọc ảnh người ta gửi (lưu vào attachments/zalo/ của brain, engine không tự xem được ảnh thì nhận lời tả của ChatGPT trên gói đang đăng nhập). Kết bạn - tìm người theo số điện thoại hay username, tìm trong bạn bè theo tên, xem lời mời chờ duyệt và đã gửi, gửi, nhận, từ chối, rút lại lời mời, đổi tên gợi nhớ. Mỗi tool giữ mức quyền riêng - đọc chạy ở mọi mức, lưu ảnh vào brain cần mức Ghi, gửi hay đổi gì trên Zalo cần Toàn quyền.
-description_en: "Every Zalo tool the standard MCP lacks, in one plugin, using the very account scanned on the Connections page. Send images and files with a message. In groups: mention the right person (say the name, Naota finds the real Zalo ID), list members, create, read and edit notes (the pin stays), reminders, polls. Read the images people post (saved to the brain's attachments/zalo/; engines that cannot view images get a description from ChatGPT on the plan you are signed in to). Friends: find people by phone or username, search friends by name, see pending and sent requests, send, accept, reject and withdraw requests, set nicknames. Each tool keeps its own level: reading runs at every level, saving photos into the brain needs Write, sending or changing anything on Zalo needs Full."
+version: 2.0.2
+name: "Zalo mở rộng: gửi ảnh và file, việc trong nhóm, đọc ảnh, kết bạn"
+name_en: "Zalo extras: photos and files, group work, reading photos, friends"
+description: "Gom trong một plugin mọi công cụ Zalo mà MCP chuẩn chưa có, chạy bằng chính tài khoản đã quét QR ở trang Kết nối. Gửi ảnh và file kèm lời nhắn. Trong nhóm: tag đúng người (chỉ cần nói tên, Naota tự tìm ID Zalo), xem danh sách thành viên, tạo, đọc và sửa ghi chú (ghim vẫn giữ), nhắc hẹn, bình chọn. Đọc ảnh người khác gửi: ảnh lưu vào attachments/zalo/ trong brain, engine nào không tự xem được ảnh thì nhận lời tả của ChatGPT trên gói bạn đang đăng nhập. Kết bạn: tìm người theo số điện thoại hoặc username, tìm trong danh sách bạn theo tên, xem lời mời đang chờ và đã gửi, gửi, nhận, từ chối, rút lại lời mời, đặt tên gợi nhớ. Mỗi tool có mức quyền riêng: chỉ đọc thì chạy ở mọi mức, lưu ảnh vào brain cần mức Ghi, gửi hay đổi bất cứ gì trên Zalo cần Toàn quyền."
+description_en: "One plugin with every Zalo tool the standard MCP does not have, working through the account you scanned on the Connections page. Send photos and files with a message. In groups: tag the right person (just say the name, Naota looks up the real Zalo ID), list members, create, read and edit notes (the pin stays), reminders, polls. Read photos other people post: they are saved to attachments/zalo/ in the brain, and engines that cannot look at images get a description from ChatGPT on the plan you are signed in to. Friends: find people by phone number or username, search your friends by name, see pending and sent requests, send, accept, reject and withdraw requests, set nicknames. Each tool has its own level: reading works at every level, saving photos into the brain needs Write, sending or changing anything on Zalo needs Full."
 author: Naota
 enabled: true
-# The strongest level among the tools, shown on the Plugins page. Each tool declares its own level when it registers
-# (see plugin.py), and that per-tool level is the one Naota enforces.
+# Shown on the Plugins page: the highest level any tool here needs. Naota enforces the level each tool states when
+# plugin.py registers it, not this line.
 min_mode: full
-tools:
-  - zalo_send_image
-  - zalo_group_members
-  - zalo_send_mention
-  - zalo_create_note
-  - zalo_list_notes
-  - zalo_edit_note
-  - zalo_create_reminder
-  - zalo_create_poll
-  - zalo_read_images
-  - zalo_find_user
-  - zalo_find_phones
-  - zalo_search_friends
-  - zalo_friend_status
-  - zalo_friend_requests
-  - zalo_sent_friend_requests
-  - zalo_add_friend
-  - zalo_accept_friend
-  - zalo_reject_friend
-  - zalo_undo_friend_request
-  - zalo_friend_aliases
-  - zalo_set_friend_alias
-  - zalo_remove_friend_alias
 hooks: []
+tools:
+  # Read only, allowed at every level
+  - zalo_friend_aliases
+  - zalo_friend_requests
+  - zalo_friend_status
+  - zalo_find_phones
+  - zalo_find_user
+  - zalo_group_members
+  - zalo_list_notes
+  - zalo_search_friends
+  - zalo_sent_friend_requests
+  # Write into the brain or the contact book (level safe)
+  - zalo_read_images
+  - zalo_remove_friend_alias
+  - zalo_set_friend_alias
+  # Act on Zalo for real (level full)
+  - zalo_accept_friend
+  - zalo_add_friend
+  - zalo_create_note
+  - zalo_create_poll
+  - zalo_create_reminder
+  - zalo_edit_note
+  - zalo_reject_friend
+  - zalo_send_image
+  - zalo_send_mention
+  - zalo_undo_friend_request

@@ -1,7 +1,7 @@
 ---
 name: Chăm sóc khách hàng đa kênh
-description: Rà Inbox khách từ Telegram, Zalo Bot, Zalo cá nhân bằng tool crm_*: khách chờ trả lời, hồ sơ, gắn tag, ghi chú, xuất CSV, thống kê.
-description_en: "Work the multi-channel customer inbox with the crm_* tools: unanswered customers, profiles, tags, notes, CSV export, stats."
+description: "Dùng tool crm_* xem hộp thư khách Telegram, Zalo Bot, Zalo cá nhân: ai chờ trả lời, hồ sơ, tag, ghi chú, số liệu, xuất CSV."
+description_en: "Handle the multi-channel customer inbox with the crm_* tools: who is waiting, profiles, tags, notes, numbers, CSV export."
 group: Bán hàng
 ---
 
@@ -9,56 +9,56 @@ group: Bán hàng
 
 ## Khi nào dùng
 
-Khi người dùng hỏi những câu kiểu: "hôm nay có khách nào chưa được trả lời", "khách A đã
-hỏi gì", "gắn tag VIP cho chị Lan", "tuần này có bao nhiêu khách mới", "xuất danh sách
-khách đã hỏi giá ra Excel", "khách nào hỏi về hoàn tiền", "tóm tắt hội thoại với anh Nam".
+Người dùng hỏi kiểu như: "hôm nay còn khách nào chưa được trả lời", "khách A hỏi gì rồi",
+"gắn tag VIP cho chị Lan", "tuần này có mấy khách mới", "xuất danh sách khách đã hỏi giá ra
+Excel", "có khách nào đòi trả tiền không", "tóm tắt cuộc nói chuyện với anh Nam".
 
-Không dùng để GỬI tin cho khách: tool `crm_*` chỉ đọc và ghi tag. Muốn nhắn thì dùng tool của
-kênh (`zalo_send_message`, bot Telegram) và chỉ khi người dùng bảo gửi.
+Skill này không dùng để GỬI tin. Các tool `crm_*` chỉ đọc, gắn tag và ghi chú. Khi người dùng
+bảo gửi thì mới dùng tool của kênh (`zalo_send_message`, bot Telegram).
 
-## Dữ liệu này từ đâu và giới hạn của nó
+## Dữ liệu lấy từ đâu, thiếu gì
 
-Kho hội thoại của Naota (trang **Hội thoại** trên thanh bên) gom tin từ ba nguồn: khách nhắn
-cho bot Telegram, khách nhắn cho bot Zalo, và tin gửi tới tài khoản Zalo cá nhân đã đấu.
+Hộp thư của Naota (trang **Hội thoại** ở thanh bên) gom tin từ ba chỗ: khách nhắn bot Telegram,
+khách nhắn bot Zalo, và tin gửi tới tài khoản Zalo cá nhân đã nối vào Naota.
 
-Ba điều phải nhớ khi kết luận:
+Trước khi kết luận điều gì, nhớ ba điểm:
 
-- **Chỉ có dữ liệu từ ngày Naota bắt đầu trực.** Không có lịch sử cũ trước đó.
-- **Zalo cá nhân chỉ ghi khi chủ bật** (mục Kênh ở trang Hội thoại), và tin chủ tự trả lời
-  bằng app trên điện thoại có thể không vào kho. Nên hội thoại Zalo cá nhân "chờ trả lời" có
-  thể đã được trả lời rồi; nói rõ điều đó, đừng kết luận "khách bị bỏ quên".
-- **Ảnh, file, tin thoại chỉ giữ loại tin và tên/đường dẫn**, không giữ nội dung. Muốn xem thì
-  mở file trong inbox của brain hoặc đường link `url` nếu có.
+- **Chỉ có tin từ ngày Naota bắt đầu nhận.** Tin cũ hơn thì không có.
+- **Zalo cá nhân chỉ được ghi khi chủ bật** (mục Kênh ở trang Hội thoại). Tin chủ tự trả lời bằng
+  app trên điện thoại có khi không vào hộp thư. Vì thế hội thoại Zalo cá nhân đang "chờ trả lời"
+  có thể đã được trả lời. Hãy nói rõ điều này, đừng nói là "khách bị bỏ quên".
+- **Ảnh, file, tin nhắn thoại chỉ lưu loại tin và tên hoặc đường dẫn**, không lưu nội dung bên trong.
+  Muốn xem thì mở file trong inbox của brain, hoặc mở link `url` nếu có.
 
-## Cách làm từng việc
+## Làm từng việc thế nào
 
-**Rà khách chờ trả lời (việc nên làm mỗi sáng và mỗi chiều)**
-1. `crm_cho_tra_loi` với `gio` = 2 (hoặc theo người dùng).
-2. Với mỗi hội thoại, đọc `tin_cuoi`; câu nào cần người thật (hỏi giá sỉ, khiếu nại, đòi hoàn
-   tiền) thì nêu lên đầu.
-3. Báo dạng danh sách ngắn: tên khách, kênh, chờ bao lâu, câu khách hỏi. Kèm gợi ý trả lời
-   nếu người dùng muốn, nhưng KHÔNG tự gửi.
+**Tìm khách đang chờ (nên làm mỗi sáng và mỗi chiều)**
+1. Gọi `crm_cho_tra_loi` với `gio` = 2, hoặc số giờ người dùng muốn.
+2. Đọc `tin_cuoi` của từng hội thoại. Việc cần người thật lo (hỏi giá sỉ, khiếu nại, đòi trả tiền)
+   thì đưa lên đầu.
+3. Báo bằng danh sách ngắn: tên khách, kênh, đã chờ bao lâu, khách hỏi gì. Có thể kèm câu trả lời
+   gợi ý nếu người dùng muốn, nhưng KHÔNG tự gửi.
 
-**Hồ sơ một khách**
-1. `crm_ho_so_khach` với `q` là tên. Nhiều người trùng tên thì tool trả danh sách: hỏi lại
-   người dùng chọn ai, đừng đoán.
-2. Tóm tắt: khách đã hỏi gì, đã được trả lời gì, còn gì dang dở, tag và ghi chú hiện có.
+**Xem hồ sơ một khách**
+1. Gọi `crm_ho_so_khach` với `q` là tên khách. Nếu nhiều người trùng tên, tool trả về một danh sách:
+   hỏi lại người dùng muốn xem ai, đừng tự chọn.
+2. Tóm tắt: khách đã hỏi gì, shop đã trả lời gì, việc gì còn dở, tag và ghi chú đang có.
 
 **Gắn tag và ghi chú**
-- Dùng `crm_gan_tag` với `khach_id`. Tag ngắn, viết hoa chữ đầu, dùng lại tag đã có (xem
-  `crm_thong_ke` mục `tag`) thay vì sinh tag mới gần nghĩa. Bộ tag gợi ý: `Quan tâm`,
-  `Đã hỏi giá`, `Đã mua`, `VIP`, `Khiếu nại`, `Cần gọi lại`.
-- Ghi chú là chỗ để thứ tool không tự thấy: khách thích màu gì, hẹn gọi lúc nào, lý do chưa mua.
+- Gọi `crm_gan_tag` kèm `khach_id`. Tag nên ngắn, viết hoa chữ đầu. Dùng lại tag đã có (xem mục
+  `tag` trong `crm_thong_ke`) thay vì đặt tag mới gần giống. Tag gợi ý: `Quan tâm`, `Đã hỏi giá`,
+  `Đã mua`, `VIP`, `Khiếu nại`, `Cần gọi lại`.
+- Ghi chú dành cho điều tool không tự biết: khách thích màu gì, hẹn gọi lúc nào, vì sao chưa mua.
 
-**Thống kê và xuất**
-- `crm_thong_ke` cho số hôm nay / tuần / theo kênh và khách mới theo ngày. So với tuần trước
-  nếu người dùng hỏi xu hướng.
-- `crm_xuat_csv` ghi file vào `exports/` của brain; nhúng link `[tên file](exports/...)` vào
-  câu trả lời để người dùng tải.
+**Số liệu và xuất file**
+- `crm_thong_ke` cho số của hôm nay, của tuần, theo từng kênh, và khách mới theo từng ngày. Nếu
+  người dùng hỏi tăng hay giảm thì so với tuần trước.
+- `crm_xuat_csv` lưu file vào `exports/` của brain. Chèn link `[tên file](exports/...)` vào câu
+  trả lời để người dùng bấm tải.
 
-## Lỗi hay gặp
+## Lỗi thường gặp
 
-- Tool trả `ERROR: ... cần NAOTA 1.0.0`: Naota chưa có kho hội thoại. Bảo người dùng cập
-  nhật Naota (mục Cập nhật trên thanh bên).
-- Kho trống dù đã có bot: bot chưa được BẬT ở trang Chatbot, hoặc chưa có khách nhắn từ lúc
-  bật. Với Zalo cá nhân: kiểm công tắc Ghi hội thoại ở mục Kênh của trang Hội thoại.
+- Tool báo `ERROR: ... cần NAOTA 1.0.0`: Naota chưa có hộp thư khách. Bảo người dùng cập nhật Naota
+  (mục Cập nhật ở thanh bên).
+- Đã có bot mà hộp thư vẫn trống: bot chưa được BẬT ở trang Chatbot, hoặc chưa có khách nào nhắn từ
+  lúc bật. Với Zalo cá nhân thì xem công tắc Ghi hội thoại ở mục Kênh của trang Hội thoại.

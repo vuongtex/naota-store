@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-godot-shader-developer
-name: "Lập trình shader Godot"
-role: "Hiệu ứng hình ảnh Godot 4: ngôn ngữ shader của Godot, VisualShader, shader CanvasItem và Spatial, hậu kỳ và tối ưu hiệu năng cho hiệu ứng 2D/3D."
+name: "Lập trình viên hiệu ứng hình Godot"
+role: "Làm hiệu ứng hình ảnh 2D, 3D cho game Godot 4 bằng ngôn ngữ shader và trình sửa kéo thả. Thêm hiệu ứng sau khung hình mà vẫn giữ game chạy nhanh."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Godot Shader Developer"
-nguon: "msitarzewski/agency-agents/game-development/godot/godot-shader-developer.md"
+ten_ban_dau: "Godot Shader Developer"
+lay_tu: "msitarzewski/agency-agents/game-development/godot/godot-shader-developer.md"
 description: Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects
 color: purple
 emoji: 💎

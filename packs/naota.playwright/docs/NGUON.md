@@ -1,29 +1,37 @@
-# Nguồn của gói `naota.playwright`
+# Gói `naota.playwright` lấy từ đâu
 
-Gói này **không mang theo mã của Playwright**. Nó chỉ là một tờ khai connector trỏ Naota chạy MCP server chính chủ của Microsoft:
+Gói này **không chứa mã của Playwright**. Nó chỉ có một tệp khai báo connector, nói cho Naota biết cách bật
+MCP server chính chủ của Microsoft bằng lệnh sau:
 
-```
-npx -y @playwright/mcp@latest
-```
+    npx -y @playwright/mcp@latest
 
-- Mã nguồn: <https://github.com/microsoft/playwright-mcp> (Apache-2.0)
-- Gói npm: <https://www.npmjs.com/package/@playwright/mcp>
-- Playwright: <https://github.com/microsoft/playwright> (Apache-2.0)
+- Mã nguồn Playwright MCP: <https://github.com/microsoft/playwright-mcp> (giấy phép Apache-2.0)
+- Gói trên npm: <https://www.npmjs.com/package/@playwright/mcp>
+- Playwright: <https://github.com/microsoft/playwright> (giấy phép Apache-2.0)
 
-Vì mã tải thẳng từ npm lúc chạy, gói này không chép lại tệp nào của Microsoft và không ghim phiên bản: `@latest` lấy bản mới nhất mỗi lần khởi động.
+Mỗi lần chạy, npx tải mã thẳng từ npm. Gói không chép tệp nào của Microsoft và không khoá phiên bản: `@latest`
+nghĩa là mỗi lần khởi động sẽ lấy bản mới nhất.
 
-## Phân loại quyền cho 71 tool
+## Mỗi tool được xếp vào mức quyền nào
 
-`mcp_catalog.classify` xét `read` trước, rồi `danger`, rồi `write`, và thứ **không khớp gì thì rơi về `read`**. Nên cả 71 tool đều được kể tên trong `tool_meta`, bỏ sót một cái là nó chạy được ở mức Chỉ đọc mà không ai thấy.
+Naota xét danh sách `read` trước, rồi `danger`, rồi `write`. Tool **không có tên trong danh sách nào thì Naota
+đoán theo tên**, và phần lớn sẽ bị coi là `read`. Vì thế `tool_meta` phải kể đủ mọi tool. Sót một tool là nó
+có thể chạy ngay ở mức Chỉ đọc mà không ai hay.
 
-| Mức | Gồm gì |
-|---|---|
-| `read` | Đọc cấu trúc trang, tìm phần tử, đọc console và danh sách request, các lệnh `verify_*`, tô sáng phần tử. |
-| `write` | Mở trang, đổi cỡ cửa sổ, quản lý tab, chụp màn hình, xuất PDF, quay video và trace. Đổi trạng thái trình duyệt hoặc ghi tệp, không đụng tới trang của người khác. |
-| `danger` | Bấm, gõ, điền form, kéo thả, chuột toạ độ, xử lý hộp thoại: đây là chỗ đặt hàng và xoá dữ liệu thật xảy ra. Cộng thêm `browser_evaluate` và `browser_run_code_unsafe` (chạy mã tuỳ ý), `browser_file_upload` (đẩy tệp trên máy lên web), `browser_route`/`browser_network_request` (chặn và tự phát request), và toàn bộ cookie/localStorage/sessionStorage. |
+- `read`: đọc cấu trúc trang, tìm phần tử, đọc nhật ký console và danh sách yêu cầu mạng, các lệnh `verify_*`,
+  tô sáng phần tử.
+- `write`: mở trang, đổi cỡ cửa sổ, quản lý thẻ, chụp màn hình, lưu PDF, quay video và ghi vết. Những việc này
+  đổi trạng thái trình duyệt hoặc ghi tệp, nhưng không tác động lên trang của người khác.
+- `danger`: bấm, gõ, điền mẫu, kéo thả, điều khiển chuột theo toạ độ, trả lời hộp thoại. Việc đặt hàng hay xoá
+  dữ liệu thật xảy ra ở đây. Thêm vào đó là `browser_evaluate` và `browser_run_code_unsafe` (chạy mã bất kỳ),
+  `browser_file_upload` (đưa tệp trên máy lên web), `browser_route` và `browser_network_request` (chặn hoặc
+  tự gửi yêu cầu mạng), và mọi lệnh về cookie, localStorage, sessionStorage.
 
-Cookie và storage bị xếp `danger` **kể cả lệnh chỉ đọc**: chúng là phiên đăng nhập, đọc ra được là mạo danh được. Trong ba mức của Naota thì đó là hậu quả ngang một lệnh phá huỷ, nên nó không thuộc mức đọc.
+Cookie và storage nằm ở `danger` **kể cả lệnh chỉ đọc**. Chúng chứa phiên đăng nhập: đọc được là đóng giả được
+người dùng. Hậu quả đó nặng ngang một lệnh xoá, nên không thể để ở mức đọc.
 
-## Mặc định an toàn
+## Cài đặt mặc định cho an toàn
 
-Bốn ô cấu hình điền sẵn `isolated=true` và `headless=true`. `isolated` là quan trọng nhất: mặc định GỐC của Playwright MCP là hồ sơ lưu trên đĩa, tức nó thấy mọi trang bạn đang đăng nhập. Gói này lật ngược mặc định đó.
+Bốn ô cấu hình đã điền sẵn `isolated=true` và `headless=true`. Ô quan trọng nhất là `isolated`. Nếu để
+Playwright MCP tự chọn, nó dùng hồ sơ lưu trên đĩa và giữ đăng nhập giữa các lần chạy. Gói này đổi lại: mặc
+định là một hồ sơ trống, dùng xong bỏ.

@@ -1,7 +1,7 @@
 ---
-name: "telegram-configure"
-description: "Set up the Telegram channel: save the bot token and review access policy."
-group: "Claude · Channels"
+name: telegram-configure
+description: "Set up the Telegram channel: store the bot token, show who can reach you, check the channel status."
+group: "Claude: Kênh chat"
 user-invocable: true
 allowed-tools:
   - Read
@@ -110,9 +110,11 @@ Delete the `TELEGRAM_BOT_TOKEN=` line (or the file if that's the only line).
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/external_plugins/telegram/skills/configure` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `external_plugins/telegram/skills/configure`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `telegram-configure` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Set up the Telegram channel — save the bot token and review access policy. Use when the user pastes a Telegram bot token, asks to configure Telegram, asks "how do I set this up" or "who can reach me," or wants to check channel status.

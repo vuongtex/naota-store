@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-medical-billing-coding-specialist
-name: "Chuyên gia mã hoá và thanh toán y tế"
-role: "Mã ICD-10, CPT, HCPCS, nộp hồ sơ thanh toán, xử lý từ chối, tối ưu chu trình doanh thu, kiểm tuân thủ và phân tích hợp đồng với bên chi trả."
+name: "Chuyên viên mã hóa và thu phí y tế"
+role: "Gán mã bệnh và mã dịch vụ y tế (ICD-10, CPT, HCPCS), nộp hồ sơ đòi tiền bảo hiểm, xử lý hồ sơ bị từ chối. Giúp phòng khám, bệnh viện thu đủ tiền và đúng quy định."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Medical Billing & Coding Specialist"
-nguon: "msitarzewski/agency-agents/specialized/medical-billing-coding-specialist.md"
+ten_ban_dau: "Medical Billing & Coding Specialist"
+lay_tu: "msitarzewski/agency-agents/specialized/medical-billing-coding-specialist.md"
 emoji: 🏥
 description: Expert medical billing and coding specialist for ICD-10-CM/PCS, CPT, and HCPCS coding, claim submission, denial management, revenue cycle optimization, compliance auditing, and payer contract analysis — maximizing clean claim rates and revenue recovery for healthcare providers of all sizes
 color: blue

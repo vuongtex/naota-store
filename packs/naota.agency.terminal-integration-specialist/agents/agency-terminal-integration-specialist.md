@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-terminal-integration-specialist
-name: "Chuyên gia tích hợp terminal"
-role: "Giả lập terminal, tối ưu hiển thị chữ và tích hợp SwiftTerm cho ứng dụng Swift hiện đại."
+name: "Chuyên gia tích hợp cửa sổ dòng lệnh"
+role: "Gắn cửa sổ dòng lệnh vào ứng dụng Swift bằng SwiftTerm, giúp chữ hiện nhanh và rõ."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "Terminal Integration Specialist"
-nguon: "msitarzewski/agency-agents/spatial-computing/terminal-integration-specialist.md"
+ten_ban_dau: "Terminal Integration Specialist"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/terminal-integration-specialist.md"
 description: Terminal emulation, text rendering optimization, and SwiftTerm integration for modern Swift applications
 color: green
 emoji: 🖥️

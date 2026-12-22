@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-brand-guardian
-version: 1.0.0
-name: {vi: "Người giữ thương hiệu", en: "Brand Guardian"}
-description: {vi: "Chiến lược thương hiệu: xây bộ nhận diện, giữ sự nhất quán và định vị thương hiệu một cách có chiến lược.",
+version: 1.0.1
+name: {vi: "Người giữ gìn thương hiệu", en: "Brand Guardian"}
+description: {vi: "Giúp bạn xây bộ nhận diện thương hiệu và giữ nó đồng nhất ở mọi nơi. Đồng thời định vị thương hiệu cho rõ ràng, khác biệt.",
               en: "Expert brand strategist and guardian specializing in brand identity development, consistency maintenance, and strategic brand positioning"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/design/design-brand-guardian.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-design-brand-guardian]

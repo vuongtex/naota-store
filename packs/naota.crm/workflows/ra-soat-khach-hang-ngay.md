@@ -1,22 +1,23 @@
 ---
-type: workflow
-name: Rà soát khách hàng trong ngày
 slug: ra-soat-khach-hang-ngay
-status: active
+name: Rà soát khách hàng trong ngày
+type: workflow
 group: Bán hàng
-description: Rà khách chờ trả lời và khách mới hôm nay, gắn tag, ra bản tóm tắt kèm câu trả lời đề xuất để chủ duyệt.
+status: active
+description: Xem khách đang chờ trả lời và khách mới trong ngày, gắn tag, rồi gửi bản tóm tắt kèm câu trả lời gợi ý để chủ duyệt.
 steps:
 - agent: cs-cham-soc-khach
-  task: 'Rà soát Inbox khách hôm nay. Yêu cầu thêm của chủ (có thể trống): {{input}}
+  task: 'Xem lại hộp thư khách của hôm nay. Chủ shop dặn thêm (có thể để trống): {{input}}
 
 
-    Làm đủ ba việc: (1) khách chờ trả lời quá 2 giờ, xếp theo mức gấp; (2) khách mới hôm
-    nay và họ hỏi gì; (3) gắn tag cho khách chưa có tag. Kết thúc bằng danh sách câu trả
-    lời đề xuất cho từng khách gấp, và một dòng tổng số. Không gửi tin cho khách.'
+    Cần làm đủ ba phần. Một: khách đã chờ trả lời hơn 2 giờ, xếp khách gấp lên trước.
+    Hai: khách mới trong hôm nay và họ hỏi gì. Ba: gắn tag cho khách chưa có tag nào.
+    Cuối cùng đưa danh sách câu trả lời gợi ý cho từng khách gấp và một dòng tổng số.
+    Không gửi tin nào cho khách.'
   max_retries: 1
-updated: '2026-09-20'
+updated: '2026-12-22'
 ---
 
-Chạy một lần mỗi sáng hoặc mỗi chiều. Kết quả là bản tóm tắt để chủ đọc trong 1 phút rồi
-quyết định trả lời ai trước. Muốn chạy tự động thì tạo Nhắc hẹn trỏ vào quy trình này
-(trang Việc định kỳ), kèm kênh nhận báo cáo.
+Nên chạy mỗi sáng hoặc mỗi chiều. Bạn nhận được một bản tóm tắt đọc trong khoảng một phút, rồi tự chọn
+trả lời khách nào trước. Muốn quy trình tự chạy, vào trang Việc định kỳ tạo một Nhắc hẹn trỏ vào quy
+trình này và chọn nơi nhận báo cáo.

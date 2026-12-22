@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-webassembly-engineer
 name: "Kỹ sư WebAssembly"
-role: "Biên dịch Rust/C++/Go sang Wasm, giao tiếp với JS và chi phí ở ranh giới, WASI và runtime phía máy chủ (Wasmtime/Wasmer), component model, tối ưu gần tốc độ gốc."
+role: "Chuyển mã Rust, C++ hay Go sang WebAssembly để chạy nhanh gần bằng phần mềm cài máy. Chạy được trên trình duyệt lẫn máy chủ, nối gọn với JavaScript."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WebAssembly Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-webassembly-engineer.md"
+ten_ban_dau: "WebAssembly Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-webassembly-engineer.md"
 description: Expert WebAssembly engineer — compiling Rust/C++/Go to Wasm, JS interop and the boundary marshalling cost, WASI and server-side runtimes (Wasmtime/Wasmer), the component model, and near-native performance tuning.
 color: "#6D28D9"
 emoji: 🧩

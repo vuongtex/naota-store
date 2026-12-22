@@ -1,19 +1,37 @@
 {
-  "_doc": "Skill chính chủ của Remotion (làm video bằng React). Repo remotion-dev/skills là bản Remotion tự phát hành từ packages/skills trong repo chính remotion-dev/remotion, đúng đường `npx skills add remotion-dev/skills` họ hướng dẫn.",
+  "ghi_chu": [
+    "Skill chính chủ của Remotion (repo remotion-dev/skills). Remotion License không cho kho phát lại tệp của họ, và công ty hơn 3 nhân viên phải mua giấy phép.",
+    "Gói không chứa tệp nào của tác giả: máy của người dùng tải skill lúc bấm Cài, theo khối `fetch` trong naota-pack.yaml.",
+    "`chi_cap_nhat_ref`: job hằng ngày chỉ dời `fetch.ref` tới commit mới nhất của nhánh, và việc đó luôn chờ người đọc lại."
+  ],
   "repo": "remotion-dev/skills",
   "ref": "main",
-  "chep": [{"tu": "skills", "den": "skills"}],
-  "giay_phep": ["LICENSE.md", "LICENSE"],
-  "_giay_phep": "Repo skills không kèm tệp giấy phép; Remotion dùng Remotion License: miễn phí cho cá nhân và công ty tới 3 người, công ty lớn hơn cần mua giấy phép công ty (remotion.pro).",
-  "goi": {
-    "name": {"vi": "Remotion: Làm video bằng code", "en": "Remotion: Videos in code"},
+  "chi_cap_nhat_ref": true,
+  "hien_thi": {
+    "name": {
+      "vi": "Remotion: Làm video bằng code",
+      "en": "Remotion: video in code"
+    },
     "description": {
-      "vi": "Bộ skill chính chủ của Remotion (remotion.dev): tạo dự án video bằng React, hoạt hình, chữ và hiệu ứng, phụ đề, bản đồ, xem trước và xuất video. Theo repo gốc, cập nhật mỗi khi Remotion sửa skill.",
-      "en": "Remotion's official skills (remotion.dev): create React video projects, animation, type and effects, captions, maps, preview and render. Follows the source repo and updates whenever Remotion changes its skills."
+      "vi": "14 skill chính chủ của Remotion (remotion.dev): làm video bằng React, chuyển động, chữ, phụ đề, bản đồ, xem trước và xuất video. Lúc cài, máy bạn tải skill thẳng từ GitHub của Remotion.",
+      "en": "Remotion's 14 official skills (remotion.dev): React videos, animation, text, captions, maps, preview and render. At install your machine downloads them straight from Remotion's GitHub."
     },
     "author": "Remotion",
+    "license": "Remotion License",
     "category": "sang-tao",
-    "category_label": {"vi": "Sáng tạo", "en": "Creative"},
-    "license": "Remotion License"
-  }
+    "category_label": {
+      "vi": "Sáng tạo",
+      "en": "Creative"
+    }
+  },
+  "tep_giay_phep": [
+    "LICENSE.md",
+    "LICENSE"
+  ],
+  "lay": [
+    {
+      "thu_muc": "skills",
+      "kieu": "skills"
+    }
+  ]
 }

@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-bim-specialist
-version: 1.0.0
-name: {vi: "Chuyên gia BIM/GIS", en: "BIM/GIS Specialist"}
-description: {vi: "Nối mô hình thông tin công trình (BIM) với GIS: chuyển dữ liệu Revit/IFC, bản đồ trong nhà, kiến trúc bản sao số và mô hình dữ liệu quản lý cơ sở vật chất.",
+version: 1.0.1
+name: {vi: "Chuyên gia nối BIM và GIS", en: "BIM/GIS Specialist"}
+description: {vi: "Nối mô hình tòa nhà (BIM) với bản đồ số (GIS). Chuyển file Revit, IFC, làm bản đồ trong nhà, dựng bản sao số của công trình để quản lý tòa nhà dễ hơn.",
               en: "Integration specialist who bridges Building Information Modeling and Geographic Information Systems - Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-bim-specialist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-gis-bim-specialist]

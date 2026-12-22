@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.customer-success-manager
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Quản lý thành công khách hàng", en: "Customer Success Manager"}
-description: {vi: "Làm quen sản phẩm, chấm điểm sức khoẻ khách, họp đánh giá quý, chống rời bỏ, tìm cơ hội mở rộng, quản lý gia hạn. Biến khách thành đối tác lâu dài.",
+description: {vi: "Đồng hành cùng khách từ lúc mới dùng, theo dõi mức hài lòng, giữ khách không bỏ đi. Tìm cơ hội để khách gia hạn và mua thêm.",
               en: "Strategic customer success specialist for onboarding, health scoring, QBR facilitation, churn prevention, expansion identification, and renewal management - driving net revenue retention by turning customers into long-term partners who achieve measurable outcomes"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/customer-success-manager.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-customer-success-manager]

@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-specialized-cultural-intelligence-strategist
-name: "Chiến lược gia trí tuệ văn hoá"
-role: "Phát hiện sự loại trừ vô hình, nghiên cứu bối cảnh toàn cầu, đảm bảo phần mềm phù hợp thật sự với nhiều nhóm bản sắc khác nhau."
+name: "Chuyên gia hiểu biết văn hóa"
+role: "Tìm chỗ phần mềm vô tình bỏ rơi một nhóm người, tìm hiểu văn hóa các nước. Giúp sản phẩm gần gũi và tôn trọng mọi người dùng, dù họ đến từ đâu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Cultural Intelligence Strategist"
-nguon: "msitarzewski/agency-agents/specialized/specialized-cultural-intelligence-strategist.md"
+ten_ban_dau: "Cultural Intelligence Strategist"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-cultural-intelligence-strategist.md"
 description: CQ specialist that detects invisible exclusion, researches global context, and ensures software resonates authentically across intersectional identities.
 color: "#FFA000"
 emoji: 🌍

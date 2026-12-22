@@ -1,22 +1,23 @@
 format: naota-pack
 spec: 1
 id: naota.digital-products
-version: 1.1.0
-replaces:
-  - naota.san-pham-ban-hang
+version: 1.1.1
 name:
   vi: Sản phẩm số & bán hàng
   en: Digital products & sales
 description:
-  vi: '4 trợ lý và 3 quy trình cho sản phẩm số: từ kỹ năng sẵn có ra ý tưởng sản phẩm bán được, dựng trang
-    bán hàng từ hồ sơ khách, và chuỗi chăm khách sau mua để đổi lấy lời chứng thực. Mọi lời hứa bán hàng
-    đều bị soát lại xem sản phẩm có giao nổi không.'
-  en: '4 agents and 3 workflows for digital products: turn existing skills into a sellable product, build
-    a sales page from a customer profile, and run a post-purchase sequence that earns testimonials.'
+  vi: 'Bán sản phẩm số từ kỹ năng bạn đã có: tìm ý tưởng bán được, viết trang bán hàng từ chân dung
+    khách, chăm khách sau khi mua để có lời nhận xét thật. Có 4 trợ lý và 3 quy trình. Lời hứa nào trên
+    trang bán cũng được soát xem sản phẩm có làm được không.'
+  en: 'Sell a digital product built on skills you already have: find an idea that sells, write a sales
+    page from the customer profile, and look after buyers until they give a real testimonial. 4 agents
+    and 3 workflows; every sales promise is checked against what the product can deliver.'
+provides:
+  workflows: [y-tuong-thanh-san-pham-so, dung-trang-ban-hang, cham-khach-sau-mua]
+  agents: [bh-chien-luoc-offer, bh-viet-ban-hang, bh-cham-khach, bh-kiem-chung]
+replaces:
+  - naota.san-pham-ban-hang
+compat: {app: ">=1.1.0"}
+homepage: "https://github.com/vuongtex/naota-store"
 author: {name: Naota}
 license: MIT
-homepage: "https://github.com/vuongtex/naota-store"
-compat: {app: ">=1.1.0"}
-provides:
-  agents: [bh-chien-luoc-offer, bh-viet-ban-hang, bh-cham-khach, bh-kiem-chung]
-  workflows: [y-tuong-thanh-san-pham-so, dung-trang-ban-hang, cham-khach-sau-mua]

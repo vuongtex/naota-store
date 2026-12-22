@@ -1,36 +1,20 @@
 {
   "repo": "mattpocock/skills",
   "ref": "main",
-  "chep": [
-    {
-      "tu": "skills/engineering",
-      "den": "skills"
-    },
-    {
-      "tu": "skills/productivity",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Matt Pocock: Skill kỹ sư",
-      "en": "Matt Pocock: Engineering skills"
-    },
+  "hien_thi": {
+    "name": {"vi": "Matt Pocock: Skill cho kỹ sư", "en": "Matt Pocock: Skills for engineers"},
     "description": {
-      "vi": "Bộ skill của Matt Pocock: thiết kế codebase, chẩn đoán lỗi, TDD, viết spec và chia ticket, review code, nguyên mẫu nhanh, cùng các skill làm việc như hỏi vặn ý tưởng (grill-me), bàn giao, viết cho AI agent.",
-      "en": "Matt Pocock's skills: codebase design, diagnosing bugs, TDD, writing specs and splitting tickets, code review, quick prototypes, plus working skills such as grill-me, handoffs and writing for agents."
+      "vi": "Bộ skill của Matt Pocock: thiết kế mã nguồn, tìm nguyên nhân lỗi, TDD, viết đặc tả và chia việc, xem lại mã, làm bản thử nhanh, cùng các skill làm việc như hỏi dồn cho rõ ý (grill-me), bàn giao việc, viết hướng dẫn cho AI agent.",
+      "en": "Matt Pocock's skills: codebase design, finding root causes, TDD, specs and ticket splitting, code review, quick prototypes, and work habits such as grill-me questioning, handoffs and writing for agents."
     },
     "author": "Matt Pocock",
+    "license": "MIT",
     "category": "lap-trinh",
-    "category_label": {
-      "vi": "Lập trình",
-      "en": "Development"
-    },
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Lập trình", "en": "Development"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [
+    {"thu_muc": "skills/engineering", "kieu": "skills"},
+    {"thu_muc": "skills/productivity", "kieu": "skills"}
+  ]
 }

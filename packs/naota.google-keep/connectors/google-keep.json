@@ -1,163 +1,128 @@
 {
   "id": "google-keep",
+  "category": "Văn phòng",
   "name": "Google Keep",
   "icon": "assets/google-keep.png",
-  "group": "google",
-  "group_line": "Ghi chú Keep: tìm, tạo, ghim. Dùng token TOÀN QUYỀN tài khoản - cân nhắc kỹ.",
-  "category": "Văn phòng",
-  "description": "Đọc và sửa ghi chú Google Keep: tìm note, tạo note và danh sách việc, gắn nhãn, ghim, lưu trữ. LƯU Ý: Keep không có API chính chủ nên phải dùng master token có TOÀN QUYỀN tài khoản Google, không phải OAuth giới hạn phạm vi như Gmail hay Lịch. Naota chỉ thao tác được ghi chú, nhưng token thì mở cả tài khoản nếu bị lộ.",
   "status": "beta",
-  "transport": "stdio",
-  "command": "uvx",
-  "args": [
-    "--from",
-    "keep-mcp@latest",
-    "python",
-    "-m",
-    "server"
-  ],
-  "lenh_cu": [
-    {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "keep-mcp",
-        "python",
-        "-m",
-        "server"
-      ]
-    }
-  ],
+  "default_perm": "readonly",
+  "group": "google",
+  "group_line": "Ghi chú Keep: tìm, tạo, ghim. Token này mở TOÀN BỘ tài khoản Google, nghĩ kỹ trước khi dùng.",
+  "description": "Đọc và sửa ghi chú Google Keep: tìm ghi chú, tạo ghi chú và danh sách việc, gắn nhãn, ghim, lưu trữ. CHÚ Ý: Keep không có API chính thức, nên phải dùng master token mở TOÀN BỘ tài khoản Google, không phải OAuth có giới hạn quyền như Gmail hay Lịch. Naota chỉ đụng tới ghi chú, nhưng token mà lộ thì cả tài khoản bị lộ.",
+  "risk": "Kết nối này dùng MASTER TOKEN của Google. Loại token này mở TOÀN BỘ tài khoản Google (Gmail, Drive, Photos), không bị giới hạn quyền như OAuth của Gmail hay Lịch.\n\nGhi nháp: Naota tạo và sửa ghi chú, ghim, lưu trữ, gắn nhãn thật trong Keep.\n\nToàn quyền: thêm việc BỎ VÀO THÙNG RÁC, XOÁ ghi chú và CHIA SẺ ghi chú cho người khác.\n\nNếu ô UNSAFE_MODE đã gõ true, Naota sửa được cả ghi chú bạn tự viết, không chỉ ghi chú do nó tạo.",
   "requires": {
     "uv": true
   },
+  "command": "uvx",
+  "args": ["--from", "keep-mcp@latest", "python", "-m", "server"],
+  "lenh_cu": [
+    {
+      "command": "uvx",
+      "args": ["--from", "keep-mcp", "python", "-m", "server"]
+    }
+  ],
+  "transport": "stdio",
+  "tool_meta": {
+    "danger": ["add_note_collaborator", "remove_note_collaborator", "delete_label", "delete_note", "trash_note"],
+    "write": [
+      "set_note_color",
+      "add_list_item",
+      "delete_list_item",
+      "update_list_item",
+      "create_label",
+      "create_list",
+      "archive_note",
+      "create_note",
+      "remove_label_from_note",
+      "pin_note",
+      "restore_note",
+      "add_label_to_note",
+      "update_note"
+    ],
+    "read": ["list_note_collaborators", "find", "list_labels", "list_note_media", "get_note"]
+  },
+  "ghi_da_can_nhac": ["delete_list_item", "remove_label_from_note", "restore_note"],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "google_email",
-        "label": "Email Google",
-        "placeholder": "Ví dụ: ten@gmail.com",
-        "env": "GOOGLE_EMAIL"
+        "env": "GOOGLE_EMAIL",
+        "label": "Email tài khoản Google",
+        "placeholder": "Dạng ten@gmail.com"
       },
       {
         "key": "app_password",
-        "label": "App Password 16 ký tự (Naota tự đổi thành token, KHÔNG lưu lại chuỗi này)",
-        "placeholder": "Ví dụ: abcd efgh ijkl mnop",
+        "label": "App Password gồm 16 ký tự (Naota đổi nó thành token và KHÔNG giữ lại chuỗi này)",
+        "placeholder": "Dạng abcd efgh ijkl mnop",
         "optional": true
       },
       {
         "key": "oauth_token",
-        "label": "Hoặc dán oauth_token lấy từ trình duyệt (đường lui khi Google từ chối App Password - xem cuối hướng dẫn)",
-        "placeholder": "Ví dụ: oauth2_4/...",
+        "label": "Hoặc dán oauth_token lấy trong trình duyệt (dùng khi Google không nhận App Password, xem cuối phần hướng dẫn)",
+        "placeholder": "Dạng oauth2_4/...",
         "optional": true
       },
       {
         "key": "master_token",
-        "label": "Hoặc dán sẵn master token nếu bạn đã tự lấy (bỏ trống nếu dùng App Password ở trên)",
-        "placeholder": "Ví dụ: aas_et/...",
-        "optional": true,
-        "env": "GOOGLE_MASTER_TOKEN"
+        "env": "GOOGLE_MASTER_TOKEN",
+        "label": "Hoặc dán master token bạn đã tự lấy (dùng App Password ở trên thì để trống ô này)",
+        "placeholder": "Dạng aas_et/...",
+        "optional": true
       },
       {
         "key": "unsafe_mode",
-        "label": "Cho sửa MỌI note - gõ true nếu muốn (để trống = chỉ sửa note do Naota tạo)",
-        "placeholder": "Để trống cho an toàn",
-        "optional": true,
-        "env": "UNSAFE_MODE"
+        "env": "UNSAFE_MODE",
+        "label": "Cho sửa MỌI ghi chú: gõ true nếu muốn (để trống thì Naota chỉ sửa ghi chú do nó tạo)",
+        "placeholder": "Để trống là an toàn nhất",
+        "optional": true
       }
     ],
-    "guide": "Google Keep không có API chính chủ cho gmail thường, nên Naota phải đăng nhập bằng App Password rồi tự đổi thành token.\n\nCẢNH BÁO: token đổi ra có TOÀN QUYỀN tài khoản Google của bạn (Gmail, Drive, Photos...), tương đương mật khẩu.\n\nLàm 1 lần:\n1. Bật xác minh 2 bước cho tài khoản Google.\n2. Bấm nút bên dưới, tạo App Password rồi copy chuỗi 16 ký tự.\n3. Dán email + chuỗi đó vào ô dưới, bấm Kết nối.\n\nNaota đổi lấy token, lưu token, và KHÔNG lưu lại App Password. Copy cả dấu cách cũng được.\n\nNếu Google từ chối (hay gặp khi Naota chạy trên VPS), hãy tự lấy master token ở máy cá nhân rồi dán vào ô Master token.\n\nÔ unsafe_mode để trống thì Naota chỉ sửa được note do chính nó tạo. Gõ true thì Naota sửa được mọi note, kể cả note bạn viết tay.\n\nNếu báo 'Google từ chối đăng nhập' dù chuỗi đúng: Google đang siết dần đường App Password. Đường lui oauth_token:\n1. Bấm nút 'Mở trang lấy oauth_token' bên dưới trong TAB ẨN DANH, đăng nhập đúng tài khoản, bấm Tôi đồng ý.\n2. Ngay tab đó bấm F12 > Application > Cookies > accounts.google.com, tìm cookie tên oauth_token (giá trị bắt đầu oauth2_4/).\n3. Copy giá trị đó dán vào ô oauth_token rồi bấm Kết nối NGAY (cookie dùng một lần, hết hạn nhanh). Naota đổi lấy master token và không lưu cookie.",
     "exchange": {
       "handler": "google_master_token",
-      "inputs": [
-        "google_email",
-        "app_password",
-        "oauth_token"
-      ],
+      "inputs": ["google_email", "app_password", "oauth_token"],
       "output": "master_token",
-      "drop": [
-        "app_password",
-        "oauth_token"
-      ]
+      "drop": ["app_password", "oauth_token"]
     },
+    "steps": [
+      {
+        "text": "CẢNH BÁO: Keep không có API chính thức, nên phải dùng token mở TOÀN BỘ tài khoản Google (nặng ngang mật khẩu). Nghĩ kỹ trước khi kết nối."
+      },
+      {
+        "text": "Bật xác minh 2 bước cho tài khoản Google. Có bước này mới tạo được App Password.",
+        "link_label": "Vào mục Bảo mật",
+        "link": "https://myaccount.google.com/security"
+      },
+      {
+        "text": "Tạo App Password và sao chép chuỗi 16 ký tự (để nguyên dấu cách cũng được).",
+        "link_label": "Trang tạo App Password",
+        "link": "https://myaccount.google.com/apppasswords"
+      },
+      {
+        "text": "Dán email và App Password vào các ô bên dưới, bấm Kết nối. Naota tự đổi ra token và KHÔNG giữ lại App Password."
+      },
+      {
+        "text": "Google không nhận App Password? Mở trang EmbeddedSetup trong tab ẩn danh, đăng nhập, bấm Tôi đồng ý. Sau đó lấy cookie oauth_token (F12 > Application > Cookies, giá trị bắt đầu bằng oauth2_4/), dán vào ô oauth_token và bấm Kết nối NGAY, vì cookie chỉ dùng được một lần.",
+        "link_label": "Vào EmbeddedSetup",
+        "link": "https://accounts.google.com/EmbeddedSetup"
+      }
+    ],
+    "guide_url": "https://github.com/feuerdev/keep-mcp",
+    "guide": "Với tài khoản gmail thường, Google Keep không có API chính thức. Vì vậy Naota đăng nhập bằng App Password rồi tự đổi ra token.\n\nCẢNH BÁO: token đổi ra mở TOÀN BỘ tài khoản Google của bạn (Gmail, Drive, Photos...), nặng ngang mật khẩu.\n\nChỉ làm một lần:\n1. Bật xác minh 2 bước cho tài khoản Google của bạn.\n2. Bấm nút bên dưới để tạo App Password, rồi sao chép chuỗi 16 ký tự.\n3. Dán email và chuỗi đó vào các ô bên dưới, bấm Kết nối.\n\nNaota đổi chuỗi đó lấy token, cất token, và KHÔNG giữ lại App Password. Sao chép cả dấu cách cũng không sao.\n\nNếu Google không nhận (hay gặp khi Naota chạy trên VPS), hãy tự lấy master token trên máy cá nhân rồi dán vào ô Master token.\n\nĐể trống ô unsafe_mode thì Naota chỉ sửa được ghi chú do chính nó tạo. Gõ true thì Naota sửa được mọi ghi chú, cả ghi chú bạn tự viết.\n\nNếu chuỗi đúng mà vẫn báo 'Google từ chối đăng nhập': Google đang dần đóng đường App Password. Khi đó dùng đường oauth_token:\n1. Bấm nút 'Trang lấy oauth_token' bên dưới, mở nó trong TAB ẨN DANH, đăng nhập đúng tài khoản, bấm Tôi đồng ý.\n2. Ngay trong tab đó, bấm F12 > Application > Cookies > accounts.google.com, tìm cookie có tên oauth_token (giá trị bắt đầu bằng oauth2_4/).\n3. Sao chép giá trị đó, dán vào ô oauth_token và bấm Kết nối NGAY (cookie chỉ dùng được một lần và hết hạn rất nhanh). Naota đổi nó lấy master token và không giữ cookie.",
     "setup": {
       "links": [
         {
-          "label": "Tạo App Password",
+          "label": "Trang tạo App Password",
           "url": "https://myaccount.google.com/apppasswords"
         },
         {
-          "label": "Mở trang lấy oauth_token",
+          "label": "Trang lấy oauth_token",
           "url": "https://accounts.google.com/EmbeddedSetup"
         }
       ]
-    },
-    "guide_url": "https://github.com/feuerdev/keep-mcp",
-    "steps": [
-      {
-        "text": "CẢNH BÁO: Keep không có API chính chủ, phải dùng token TOÀN QUYỀN tài khoản Google (tương đương mật khẩu). Cân nhắc trước khi đấu."
-      },
-      {
-        "text": "Bật xác minh 2 bước cho tài khoản Google (điều kiện để tạo App Password).",
-        "link": "https://myaccount.google.com/security",
-        "link_label": "Mở phần Bảo mật"
-      },
-      {
-        "text": "Tạo App Password, copy chuỗi 16 ký tự (copy cả dấu cách cũng được).",
-        "link": "https://myaccount.google.com/apppasswords",
-        "link_label": "Tạo App Password"
-      },
-      {
-        "text": "Dán Email + App Password vào ô bên dưới rồi bấm Kết nối. Naota tự đổi thành token và KHÔNG lưu lại App Password."
-      },
-      {
-        "text": "Nếu Google từ chối App Password: mở trang EmbeddedSetup trong tab ẩn danh, đăng nhập, bấm Tôi đồng ý, rồi lấy cookie oauth_token (F12 > Application > Cookies, giá trị bắt đầu oauth2_4/) dán vào ô oauth_token và bấm Kết nối NGAY - cookie chỉ dùng một lần.",
-        "link": "https://accounts.google.com/EmbeddedSetup",
-        "link_label": "Mở EmbeddedSetup"
-      }
-    ]
+    }
   },
   "validate": {
-    "tool": "list_labels",
-    "args": {}
-  },
-  "tool_meta": {
-    "read": [
-      "find",
-      "get_note",
-      "list_labels",
-      "list_note_collaborators",
-      "list_note_media"
-    ],
-    "write": [
-      "create_note",
-      "create_list",
-      "update_note",
-      "add_list_item",
-      "update_list_item",
-      "delete_list_item",
-      "set_note_color",
-      "pin_note",
-      "archive_note",
-      "restore_note",
-      "create_label",
-      "add_label_to_note",
-      "remove_label_from_note"
-    ],
-    "danger": [
-      "trash_note",
-      "delete_note",
-      "delete_label",
-      "add_note_collaborator",
-      "remove_note_collaborator"
-    ]
-  },
-  "default_perm": "readonly",
-  "risk": "Kết nối này dùng Google MASTER TOKEN, loại token có TOÀN QUYỀN tài khoản Google (Gmail, Drive, Photos), không phải OAuth giới hạn phạm vi như Gmail hay Lịch.\n\nMức Ghi nháp cho Naota tạo và sửa note, ghim, lưu trữ, gắn nhãn thật trong Keep.\n\nMức Toàn quyền thêm quyền VỨT, XOÁ note và CHIA SẺ note cho người khác.\n\nNếu đã gõ true vào ô UNSAFE_MODE thì Naota đụng được cả note bạn viết tay, không riêng note nó tạo.",
-  "ghi_da_can_nhac": [
-    "delete_list_item",
-    "restore_note",
-    "remove_label_from_note"
-  ]
+    "args": {},
+    "tool": "list_labels"
+  }
 }

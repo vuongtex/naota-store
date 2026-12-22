@@ -1,22 +1,23 @@
 format: naota-pack
 spec: 1
 id: naota.email-funnel
-version: 1.1.0
-replaces:
-  - naota.email-pheu
+version: 1.1.1
 name:
   vi: Email & phễu
   en: Email & funnel
 description:
-  vi: '3 trợ lý và 3 quy trình cho email marketing: chuỗi email nuôi dưỡng sau khi khách tải tài liệu
-    miễn phí, chuỗi kích hoạt lại danh sách đã nguội, và chẩn đoán phễu đang rò ở khâu nào. Viết chuỗi
-    mà không lộ hết nội dung sản phẩm trả phí.'
-  en: '3 agents and 3 workflows for email marketing: a nurture sequence after a lead magnet, a re-engagement
-    sequence for a cold list, and a funnel leak diagnosis.'
+  vi: 'Email bán hàng có đầu có cuối: chuỗi thư nuôi khách sau khi họ nhận quà miễn phí, chuỗi thư gọi
+    lại danh sách đã nguội, và xem phễu đang lọt khách ở khâu nào. Có 3 trợ lý và 3 quy trình. Thư tặng
+    kiến thức nhưng không tặng mất phần lõi của sản phẩm trả phí.'
+  en: 'Sales email end to end: a nurture sequence after a free lead magnet, a win-back sequence for a
+    cold list, and a check of where the funnel loses people. 3 agents and 3 workflows; the emails give
+    value without giving away the core of the paid product.'
+provides:
+  workflows: [chuoi-email-sau-lead-magnet, kich-hoat-lai-danh-sach, chan-doan-pheu]
+  agents: [em-chien-luoc-pheu, em-viet-email, em-kiem-chung]
+replaces:
+  - naota.email-pheu
+compat: {app: ">=1.1.0"}
+homepage: "https://github.com/vuongtex/naota-store"
 author: {name: Naota}
 license: MIT
-homepage: "https://github.com/vuongtex/naota-store"
-compat: {app: ">=1.1.0"}
-provides:
-  agents: [em-chien-luoc-pheu, em-viet-email, em-kiem-chung]
-  workflows: [chuoi-email-sau-lead-magnet, kich-hoat-lai-danh-sach, chan-doan-pheu]

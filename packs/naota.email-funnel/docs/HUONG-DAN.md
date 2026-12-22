@@ -1,45 +1,41 @@
-# Gói `naota.email-funnel`
+# Email & phễu (`naota.email-funnel`)
 
-3 trợ lý và 3 quy trình, viết riêng cho kho Naota.
+Gói này giúp bạn viết email bán hàng và xem phễu đang lọt khách ở đâu. Có 3 trợ lý và 3 quy trình. Thư nào cũng tặng được kiến thức, nhưng không tặng mất phần lõi của sản phẩm trả phí.
 
-## Vì sao trợ lý và quy trình nằm chung một gói
+## Ba quy trình dùng khi nào
 
-Workflow gọi agent bằng slug. `_agent_sysprompt` đọc file agent bằng `_read_md`, và thiếu file thì hàm đó trả về rỗng chứ KHÔNG báo lỗi. Nghĩa là một workflow thiếu agent vẫn chạy, nhưng chạy với một agent không có vai trò lẫn prompt, và không ai được báo. Vì vậy gói này mang theo đủ agent mà workflow của nó cần.
-
-## Vì sao slug agent có tiền tố riêng
-
-Bốn gói trong bộ này đều có một agent kiểm chứng. Nếu chúng dùng chung một slug thì `pack_vault` chỉ ghi được bản của gói cài trước, và gỡ gói đó sẽ xoá file mà ba gói kia vẫn đang gọi. Tiền tố riêng giữ cho bốn gói độc lập hoàn toàn: cài lẻ gói nào cũng chạy, gỡ gói nào cũng không đụng gói khác.
-
-## Quy trình trong gói
-
-| Slug | Tên | Chuỗi agent |
+| Quy trình | Dùng khi | Các bước |
 |---|---|---|
-| `chuoi-email-sau-lead-magnet` | Chuỗi email sau tài liệu miễn phí | em-chien-luoc-pheu -> em-viet-email |
-| `kich-hoat-lai-danh-sach` | Kích hoạt lại danh sách nguội | em-chien-luoc-pheu -> em-viet-email |
-| `chan-doan-pheu` | Chẩn đoán phễu đang rò | em-chien-luoc-pheu |
+| `chuoi-email-sau-lead-magnet` (Chuỗi email sau tài liệu miễn phí) | Có quà miễn phí để thu email, cần chuỗi thư dẫn tới sản phẩm trả phí | em-chien-luoc-pheu, rồi em-viet-email |
+| `kich-hoat-lai-danh-sach` (Kích hoạt lại danh sách nguội) | Nhiều người lâu rồi không mở thư | em-chien-luoc-pheu, rồi em-viet-email |
+| `chan-doan-pheu` (Chẩn đoán phễu đang rò) | Có số liệu từng khâu, muốn biết khâu nào yếu nhất | em-chien-luoc-pheu |
 
-Workflow chạy tuần tự. `{{input}}` là thứ bạn gõ vào lúc chạy, `{{prev}}` là kết quả của bước liền trước. Bước có `verify_agent` sẽ được agent kiểm chứng soi lại, chưa đạt thì chạy lại tối đa `max_retries` lần.
+Lúc chạy, bạn tả món quà và sản phẩm, tả danh sách, hoặc dán số liệu phễu. Thứ bạn gõ vào chỗ `{{input}}` của bước đầu. Bước sau nhận kết quả bước trước qua `{{prev}}`. Bước cuối có `em-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
 
-## Trợ lý trong gói
+## Ba trợ lý
 
-- `em-chien-luoc-pheu` - Chiến lược phễu: Vạch đường từ tài liệu miễn phí tới sản phẩm trả phí, và chỉ ra khâu đang rò khách.
-- `em-viet-email` - Người viết email: Viết email dạng thư tay, mỗi email một ý, có lý do mở và lý do đọc tiếp.
-- `em-kiem-chung` - Kiểm chứng độc lập (email): Đánh giá độc lập chuỗi email, mặc định là nó đang lộ quá nhiều hoặc hứa quá tay.
+- `em-chien-luoc-pheu` (Chiến lược phễu): vẽ đường đi từ quà miễn phí tới sản phẩm trả phí, kê lý do khách chưa mua, đọc số của phễu đang chạy.
+- `em-viet-email` (Người viết email): viết từng thư như thư tay, mỗi thư một ý, ghi đủ ngày gửi, tiêu đề, dòng xem trước.
+- `em-kiem-chung` (Kiểm chứng độc lập, email): soát chuỗi thư, chặn thư tặng quá tay hoặc hứa quá tay.
 
-## Skill đã gắn sẵn cho từng trợ lý
+Ba trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
 
-| Trợ lý | Skill |
-|---|---|
-| `em-chien-luoc-pheu` | `brainstorming` (cần `naota.superpowers`), `query-wiki` (hệ thống), `notes` (hệ thống) |
-| `em-kiem-chung` | `grounded-citations` (cần `naota.hermes-research`), `verification-before-completion` (cần `naota.superpowers`) |
-| `em-viet-email` | `humanizer` (cần `naota.hermes-creative`), `query-wiki` (hệ thống) |
+## Skill đi kèm
 
-Skill ghi **(hệ thống)** có sẵn trong mọi brain, không phải cài gì thêm.
+| Trợ lý | Skill | Lấy ở đâu |
+|---|---|---|
+| `em-chien-luoc-pheu` | `brainstorming` | gói `naota.superpowers` |
+| | `query-wiki`, `notes` | có sẵn |
+| `em-viet-email` | `humanizer` | gói `naota.hermes-creative` |
+| | `query-wiki` | có sẵn |
+| `em-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
+| | `verification-before-completion` | gói `naota.superpowers` |
 
-Skill còn lại đến từ các gói kỹ năng trong kho: `naota.hermes-creative`, `naota.hermes-research`, `naota.superpowers`. Naota không có cơ chế khai phụ thuộc giữa các gói, nên nếu bạn chưa cài chúng thì agent vẫn chạy bình thường: mỗi agent được dạy là gọi skill không có thì đi tiếp bằng năng lực sẵn có rồi báo lại một dòng cho bạn biết thiếu gì.
+"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
 
-## Chỗ bạn nên chỉnh sau khi cài
+## Vài điều nên biết
 
-1. **Model.** Mọi agent để `model: ""`, tức chạy theo mặc định của engine bạn đang dùng. Ghim model cụ thể chỉ khi bạn chắc máy mình có model đó.
-
-Agent và workflow được ghi vào **brain đang mở lúc bấm Cài**, không phải mọi brain. Naota không ghi đè mục bạn tự tạo trùng tên, và gỡ gói chỉ xoá thứ bạn chưa sửa.
+- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
+- Tên trợ lý có tiền tố `em-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
+- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
+- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.

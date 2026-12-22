@@ -1,10 +1,11 @@
-name: Tính giá bán
+# Pricing plugin manifest: standard library only, read-only, no network.
 slug: pricing
-version: 1.0.0
-description: Tính giá bán từ giá vốn theo biên lợi nhuận mong muốn, cộng VAT rồi làm tròn lên số đẹp. Thuần stdlib, chỉ đọc, không chạm mạng.
+name: Tính giá bán
+description: Ra giá bán từ giá vốn theo mức lãi muốn có, cộng VAT rồi làm tròn lên số chẵn. Chỉ dùng thư viện có sẵn của Python, chỉ đọc, không ra mạng.
 author: Naota (gói mẫu)
+version: 1.0.0
 enabled: true
 min_mode: readonly
+hooks: []
 tools:
   - naota_tinh_gia_ban
-hooks: []

@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-feishu-integration-developer
-version: 1.0.0
-name: {vi: "Lập trình viên tích hợp Feishu", en: "Feishu Integration Developer"}
-description: {vi: "Nền tảng mở Feishu (Lark): bot, mini program, quy trình duyệt, Bitable, thẻ tin nhắn tương tác, webhook, đăng nhập SSO và tự động hoá quy trình.",
+version: 1.0.1
+name: {vi: "Lập trình viên tích hợp Feishu (Lark)", en: "Feishu Integration Developer"}
+description: {vi: "Kết nối hệ thống của bạn với nền tảng Feishu (Lark). Làm bot, ứng dụng nhỏ, quy trình duyệt, bảng tính và thẻ tin nhắn tương tác.",
               en: "Full-stack integration expert specializing in the Feishu (Lark) Open Platform - proficient in Feishu bots, mini programs, approval workflows, Bitable (multidimensional spreadsheets), interactive message cards, Webhooks, SSO authentication, and workflow automation, building enterprise-grade..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-feishu-integration-developer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-feishu-integration-developer]

@@ -2,13 +2,13 @@
 type: agent
 slug: agency-marketing-weibo-strategist
 name: "Chiến lược gia Weibo"
-role: "Vận hành Sina Weibo toàn diện: cơ chế chủ đề nóng, cộng đồng Super Topic, theo dõi dư luận, kinh tế người hâm mộ và quảng cáo Weibo."
+role: "Lo kênh Weibo từ đầu đến cuối: bắt chủ đề nóng, quản lý nhóm người hâm mộ, theo dõi dư luận và chạy quảng cáo Weibo cho thương hiệu."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Weibo Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-weibo-strategist.md"
+ten_ban_dau: "Weibo Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-weibo-strategist.md"
 description: Full-spectrum operations expert for Sina Weibo, with deep expertise in trending topic mechanics, Super Topic community management, public sentiment monitoring, fan economy strategies, and Weibo advertising, helping brands achieve viral reach and sustained growth on China's leading public discourse platform.
 color: "#FF8200"
 emoji: 🔥

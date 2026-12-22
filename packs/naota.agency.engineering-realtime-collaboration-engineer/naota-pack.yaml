@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-realtime-collaboration-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư cộng tác thời gian thực", en: "Realtime Collaboration Engineer"}
-description: {vi: "Hạ tầng WebSocket/SSE, trạng thái trực tuyến, soạn thảo cùng lúc bằng CRDT và OT, đồng bộ ưu tiên ngoại tuyến, mở rộng và kết nối lại an toàn.",
+description: {vi: "Làm tính năng nhiều người cùng sửa một tài liệu một lúc, thấy ai đang trực tuyến. Vẫn dùng được khi mất mạng, có mạng lại thì tự đồng bộ không mất dữ liệu.",
               en: "Expert realtime systems engineer for WebSocket/SSE infrastructure, presence, CRDT and OT-based collaborative editing, offline-first sync engines, and fan-out scaling with reconnect-safe protocols."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-realtime-collaboration-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-realtime-collaboration-engineer]

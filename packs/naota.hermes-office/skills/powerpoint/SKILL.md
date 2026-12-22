@@ -1,7 +1,7 @@
 ---
-name: "powerpoint"
+name: powerpoint
 description: "Create, read, edit .pptx decks with python-pptx."
-group: "Hermes · Office"
+group: "Hermes: Văn phòng"
 version: 1.1.0
 author: Nous Research
 license: MIT
@@ -222,5 +222,7 @@ say so rather than approximating.
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/productivity/powerpoint` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/powerpoint`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

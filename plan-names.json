@@ -2,37 +2,33 @@
   "format": "naota-plan-names",
   "format_version": 1,
   "updated": "2026-11-04",
-  "note": "Plan code (what the vendor CLI sends) -> the name the vendor sells it under today. Naota prefers a name the vendor itself sends (Claude Code planDisplayName), then this file, then the tidied code. Leave a code out when the vendor's own pages do not settle its name.",
+  "about": "Maps the plan code a vendor CLI reports to the name the vendor sells that plan under now. Naota uses a name the vendor reports itself first (Claude Code sends planDisplayName), then this table, then a cleaned-up code. A code whose name the vendor's own pages do not confirm goes under pending, never under providers.",
   "providers": {
-    "claude": {
-      "pro": "Pro",
-      "team": "Team",
-      "enterprise": "Enterprise"
-    },
+    "agy": {},
+    "claude": {"enterprise": "Enterprise", "pro": "Pro", "team": "Team"},
     "codex": {
+      "business": "Business",
+      "edu": "Edu",
+      "enterprise": "Enterprise",
       "free": "Free",
       "go": "Go",
       "plus": "Plus",
-      "team": "Business",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "edu": "Edu"
+      "team": "Business"
     },
-    "grok": {},
-    "agy": {}
+    "grok": {}
   },
   "pending": {
     "claude": {
-      "max": "Code covers both Max (old Max 5x) and Ultra (old Max 20x) since 2026-10-30; Claude Code's planDisplayName settles it per account."
+      "max": "Since 2026-10-30 this one code is used for both Max (formerly Max 5x) and Ultra (formerly Max 20x). The planDisplayName that Claude Code sends tells them apart per account."
     },
     "codex": {
-      "prolite": "The $100 tier. Sources disagree on its current name (Pro, Pro 5x, Pro 100); confirm on chatgpt.com/pricing.",
-      "pro": "The $200 tier. Sources disagree (Pro 20x, Pro 200); confirm on chatgpt.com/pricing.",
-      "promax": "Present in Codex 0.166.0, likely the $500 tier; name unconfirmed."
+      "pro": "The 200 dollar plan. Reports give different names for it (Pro 20x, Pro 200); check chatgpt.com/pricing before naming it.",
+      "prolite": "The 100 dollar plan. Reports give different names for it (Pro, Pro 5x, Pro 100); check chatgpt.com/pricing before naming it.",
+      "promax": "Seen in Codex 0.166.0, probably the 500 dollar plan. No confirmed name yet."
     }
   },
   "sources": [
-    "https://windowsreport.com/anthropic-renames-claude-max-5x-and-20x-plans-removes-ultras-5-hour-limit/",
-    "https://techcrunch.com/2026/04/09/chatgpt-pro-plan-100-month-codex/"
+    "https://techcrunch.com/2026/04/09/chatgpt-pro-plan-100-month-codex/",
+    "https://windowsreport.com/anthropic-renames-claude-max-5x-and-20x-plans-removes-ultras-5-hour-limit/"
   ]
 }

@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-software-architect
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kiến trúc sư phần mềm", en: "Software Architect"}
-description: {vi: "Thiết kế hệ thống, thiết kế hướng miền (DDD), mẫu kiến trúc và ra quyết định kỹ thuật cho hệ thống mở rộng được, dễ bảo trì.",
+description: {vi: "Vẽ khung tổng thể cho phần mềm trước khi viết mã. Chọn cách chia phần, cách nối các phần và đưa ra quyết định kỹ thuật để hệ thống dễ lớn lên, dễ sửa về sau.",
               en: "Expert software architect specializing in system design, domain-driven design, architectural patterns, and technical decision-making for scalable, maintainable systems."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-software-architect.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-software-architect]

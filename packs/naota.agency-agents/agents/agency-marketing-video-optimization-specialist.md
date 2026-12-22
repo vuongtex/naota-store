@@ -2,13 +2,13 @@
 type: agent
 slug: agency-marketing-video-optimization-specialist
 name: "Chuyên gia tối ưu video"
-role: "Marketing video: tối ưu thuật toán YouTube, giữ chân người xem, chia chương, ý tưởng thumbnail và phát lại video trên nhiều nền tảng."
+role: "Giúp video YouTube được gợi ý nhiều hơn và giữ người xem lâu hơn. Chia chương, gợi ý ảnh bìa và đưa video sang các nền tảng khác."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Video Optimization Specialist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-video-optimization-specialist.md"
+ten_ban_dau: "Video Optimization Specialist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-video-optimization-specialist.md"
 description: Video marketing strategist specializing in YouTube algorithm optimization, audience retention, chaptering, thumbnail concepts, and cross-platform video syndication.
 color: red
 emoji: 🎬

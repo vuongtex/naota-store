@@ -1,7 +1,7 @@
 ---
-name: "discord-access"
-description: "Manage Discord access: approve pairings, edit allowlists, set DM/group policy."
-group: "Claude · Channels"
+name: discord-access
+description: "Control who may reach you on the Discord channel: approve pair requests, edit the allowlist, change DM and group rules."
+group: "Claude: Kênh chat"
 user-invocable: true
 allowed-tools:
   - Read
@@ -139,9 +139,11 @@ Read, set the key, write, confirm.
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/external_plugins/discord/skills/access` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `external_plugins/discord/skills/access`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `discord-access` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Manage Discord channel access — approve pairings, edit allowlists, set DM/group policy. Use when the user asks to pair, approve someone, check who's allowed, or change policy for the Discord channel.

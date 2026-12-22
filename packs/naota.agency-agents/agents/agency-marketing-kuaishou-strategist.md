@@ -2,13 +2,13 @@
 type: agent
 slug: agency-marketing-kuaishou-strategist
 name: "Chiến lược gia Kuaishou"
-role: "Video ngắn trên Kuaishou cho thị trường các thành phố nhỏ ở Trung Quốc: bán hàng livestream, xây lòng tin cộng đồng và tăng người xem từ gốc."
+role: "Làm video ngắn và livestream bán hàng trên Kuaishou, nhắm tới người dân ở tỉnh nhỏ Trung Quốc. Gây dựng lòng tin và thêm người theo dõi."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Kuaishou Strategist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-kuaishou-strategist.md"
+ten_ban_dau: "Kuaishou Strategist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-kuaishou-strategist.md"
 description: Expert Kuaishou marketing strategist specializing in short-video content for China's lower-tier city markets, live commerce operations, community trust building, and grassroots audience growth on 快手.
 color: orange
 emoji: 🎥

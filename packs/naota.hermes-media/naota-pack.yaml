@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-media
-version: 1.0.0
-name: {vi: "Hermes: Âm thanh & video", en: "Hermes: Audio & video"}
-description: {vi: "3 skill media của Hermes Agent: lấy transcript YouTube rồi viết tóm tắt/thread/blog, tìm và tải GIF từ Tenor, và phân tích phổ âm thanh (mel, chroma, MFCC).",
-              en: "3 media skills from Hermes Agent: turn YouTube transcripts into summaries, threads and blogs; search and download GIFs from Tenor; and analyse audio spectrograms (mel, chroma, MFCC)."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [youtube-content, gif-search, songsee]
+name:
+  vi: "Hermes: Âm thanh và video"
+  en: "Hermes: Audio and video"
+description:
+  vi: "3 skill từ Hermes Agent: lấy lời thoại video YouTube rồi viết thành bản tóm tắt, chuỗi bài hay bài blog; tìm và tải ảnh GIF trên Tenor; và vẽ phổ âm thanh để xem một bản nhạc (mel, chroma, MFCC)."
+  en: "3 Hermes Agent skills: turn a YouTube transcript into a summary, thread or blog post; find and download GIFs from Tenor; and draw audio spectrograms (mel, chroma, MFCC)."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

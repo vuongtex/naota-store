@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.google-calendar
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Google Calendar"}
-description: {vi: "Lịch Google qua MCP chính chủ của Google: xem lịch, tìm chỗ trống, tạo/sửa sự kiện, nhắc hẹn. Đăng nhập Google trong dashboard, chạy được cả trên VPS. Cần tạo OAuth client + ghi danh Developer Preview của Google 1 lần (~10 phút)."}
+description: {vi: "Lịch Google qua MCP chính thức của Google: xem lịch, tìm giờ rảnh, tạo và sửa sự kiện, nhắc hẹn. Đăng nhập Google ngay trên dashboard, chạy được cả trên VPS. Cần làm một lần (chừng 10 phút): tạo OAuth client và ghi danh chương trình Developer Preview của Google."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

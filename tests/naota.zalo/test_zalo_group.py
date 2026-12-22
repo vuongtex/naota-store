@@ -1,433 +1,514 @@
-"""Phần nhóm (group.py) của plugin zalo-extras: tag ĐÚNG người trong nhóm Zalo, ghi chú, nhắc hẹn, poll.
+"""Group tools of zalo-extras (group.py): tagging, members, notes, reminders, polls. Runs offline.
 
-    NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_group.py   (KHÔNG mạng: thay chỗ chạy CLI bằng bản ghi lại lệnh)
+    NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_group.py
 
-Naota phải tag được đúng tên trong nhóm (như @minhtam), có cả ghi chú, nhắc hẹn, poll. Thứ dễ hỏng
-và không rút lại được nên được canh kỹ nhất:
-  1. TAG NHẦM NGƯỜI. Zalo tag bằng uid, người dùng chỉ nói tên. Trùng tên hoặc không thấy thì phải HỎI LẠI kèm ứng viên, không đoán.
-  2. VỊ TRÍ CHỮ. Zalo đọc pos/len theo đơn vị UTF-16 như JavaScript: emoji chiếm 2. Tính theo ký tự Python là vệt tô lệch chữ.
-  3. GIỜ NHẮC HẸN. CLI đọc --time theo múi giờ của MÁY; người dùng nói theo giờ của Naota. VPS ở UTC thì "9 giờ sáng" thành 16 giờ.
-  4. CLI KHÔNG thoát mã khác 0 khi Zalo từ chối: lỗi phải nổi lên chứ không được báo "đã gửi".
+The CLI process is replaced by a recorder, so every scenario sees the exact argv the plugin would have run and can
+script what the CLI answers. What matters most, because none of it can be taken back once it reaches a group:
+
+* the right person is tagged, and an ambiguous or unknown name makes the tool ask instead of guess;
+* mention offsets are UTF-16 code units (an emoji is two), as Zalo reads them;
+* reminder time is converted from Naota's timezone to the machine clock the CLI uses;
+* a "✗" from the CLI (which still exits 0) is an error, and a timeout on a write is reported as an unknown outcome;
+* the public contract (tool names, levels, schemas, answer keys) stays as NAOTA core and skills expect.
 """
-from _paths import PACK, ROOT, SERVER  # noqa: E402,F401
+from _paths import PACK  # noqa: E402 (importing _paths also puts NAOTA server/ on sys.path)
+from datetime import datetime, timedelta, timezone
 import asyncio
 import importlib.util
 import json
+import os
 import re
 import sys
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
     pass
 
+import yaml  # noqa: E402
+
 import zalo_cli  # noqa: E402
 
-fails = []
+PLUGIN_DIR = PACK / "plugins" / "zalo-extras"
+_spec = importlib.util.spec_from_file_location("zalo_extras_group_under_test", PLUGIN_DIR / "group.py")
+G = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(G)
+
+problems = []
 
 
-def check(name, cond, them=""):
-    print(("ok   " if cond else "FAIL ") + name + (("  [" + str(them) + "]") if them and not cond else ""))
-    if not cond:
-        fails.append(name)
+def expect(label, condition, detail=""):
+    print(("ok   " if condition else "FAIL ") + label + (f"  [{detail}]" if detail and not condition else ""))
+    if not condition:
+        problems.append(label)
 
 
-spec = importlib.util.spec_from_file_location("zalo_group_plugin", PACK / "plugins" / "zalo-extras" / "group.py")
-P = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(P)
-
-ESC = chr(27)
-MOT = [{"id": "c1", "label": "Zalo chính", "home": "/state/zalo-a"}]
-HAI = MOT + [{"id": "c2", "label": "Zalo phụ", "home": "/state/zalo-b"}]
-
-RAN = []          # mỗi lệnh CLI đã "chạy": {"argv", "home"}
-REPLY = {"rc": 0, "out": "{}", "err": ""}
-QUEUE = []        # trả lời theo thứ tự từng lệnh (nếu có), rồi mới rơi về REPLY
+ONE_ACCOUNT = [{"id": "c1", "label": "Shop chính", "home": "/state/zalo-a"}]
+TWO_ACCOUNTS = ONE_ACCOUNT + [{"id": "c2", "label": "Shop phụ", "home": "/state/zalo-b"}]
+RED = chr(27) + "[31m"
+RESET = chr(27) + "[39m"
 
 
-def fake_world(conns=MOT, local=None, replies=None):
-    zalo_cli.AUTO_INSTALL = False      # không cài thật bản ghim trong test
-    zalo_cli.connections = lambda: list(conns)
-    zalo_cli.check = lambda: None
-    zalo_cli.shutil = type("S", (), {"which": staticmethod(lambda n: "/usr/bin/npx" if n == "npx" else None)})
-    zalo_cli.os = type("O", (), {"name": "posix", "environ": {}, "path": __import__("os").path})
-    P.local_members = lambda conn, thread: [dict(m) for m in (local or [])]
-    QUEUE.clear()
-    QUEUE.extend(replies or [])
-    REPLY.update(rc=0, out="{}", err="")
+class FakeCli:
+    """Stands in for the real subprocess. `answers` are consumed in order; after that every call gets `{}`."""
 
-    async def run(argv, home, timeout=120):
-        RAN.append({"argv": argv, "home": home})
-        r = QUEUE.pop(0) if QUEUE else REPLY
-        return r["rc"], r["out"], r["err"]
-    zalo_cli.run = run
-
-
-def call(fn, args):
-    RAN.clear()
-    return asyncio.run(fn(args, None))
-
-
-def ans(out):
-    return json.loads(out)
-
-
-def cli_args():
-    """Phần sau `--json` của lệnh cuối cùng đã chạy."""
-    a = RAN[-1]["argv"]
-    return a[a.index("--json") + 1:]
-
-
-def m(uid, name):
-    return {"uid": uid, "name": name, "source": "hop_thu"}
-
-
-MEMBERS = [m("1001", "Minh Tâm"), m("1002", "Lan Anh"), m("1003", "Hùng"), m("1004", "Tâm Nguyễn")]
-
-# ============================================================
-# 1. Chuẩn hoá và tìm tên
-# ============================================================
-check("norm bỏ dấu, hoa thường, dấu cách và @", P.norm("@Minh Tâm") == "minhtam" and P.norm("Đặng  Văn") == "dangvan")
-check("clean_uid bỏ hậu tố phiên bản của Zalo", P.clean_uid("123_0") == "123" and P.clean_uid("123") == "123" and P.clean_uid(None) == "")
-check("utf16_len: emoji chiếm 2 đơn vị (như JavaScript)", P.utf16_len("a🎉b") == 4 and P.utf16_len("Tâm") == 3)
-check("tìm KHÔNG phân biệt dấu/hoa thường: 'minhtam' ra Minh Tâm",
-      [x["uid"] for x in P.find_members("minhtam", MEMBERS)] == ["1001"])
-check("khớp chính xác thì thắng khớp chứa: 'Hùng' chỉ ra Hùng",
-      [x["uid"] for x in P.find_members("hung", MEMBERS)] == ["1003"])
-check("'tâm' vừa khớp Minh Tâm vừa Tâm Nguyễn (khớp chứa) = 2 người, để hỏi lại",
-      sorted(x["uid"] for x in P.find_members("tâm", MEMBERS)) == ["1001", "1004"])
-check("không thấy thì rỗng, chuỗi rỗng thì rỗng", P.find_members("khong co", MEMBERS) == [] and P.find_members("@", MEMBERS) == [])
-
-# ============================================================
-# 2. Dựng tin có tag: vị trí chữ
-# ============================================================
-T1 = {"uid": "1001", "display": "Minh Tâm", "typed": ["minhtam", "Minh Tâm"]}
-T2 = {"uid": "1002", "display": "Lan Anh", "typed": ["lan", "Lan Anh"]}
-txt, ms = P.build_mention_message("@minhtam họp lúc 9h nhé", [T1])
-check("@minhtam trong tin được thay bằng tên thật và tính đúng vị trí", txt == "@Minh Tâm họp lúc 9h nhé"
-      and ms == [{"uid": "1001", "pos": 0, "len": 9, "display": "Minh Tâm"}], (txt, ms))
-txt, ms = P.build_mention_message("Nhờ @lan gửi báo cáo cho @MINH TÂM giúp", [T1, T2])
-check("hai người, thứ tự trong tin khác thứ tự yêu cầu: vị trí đúng và tăng dần",
-      txt == "Nhờ @Lan Anh gửi báo cáo cho @Minh Tâm giúp" and [x["uid"] for x in ms] == ["1002", "1001"]
-      and txt[ms[0]["pos"]:ms[0]["pos"] + ms[0]["len"]] == "@Lan Anh" and txt[ms[1]["pos"]:ms[1]["pos"] + ms[1]["len"]] == "@Minh Tâm", (txt, ms))
-txt, ms = P.build_mention_message("Họp lúc 9h nhé", [T1])
-check("không có @ trong tin thì chèn tên ở ĐẦU tin", txt == "@Minh Tâm Họp lúc 9h nhé" and ms[0]["pos"] == 0 and ms[0]["len"] == 9, (txt, ms))
-txt, ms = P.build_mention_message("🎉 chúc mừng @minhtam nhé", [T1])
-check("CANARY: có emoji trước tên thì pos tính theo UTF-16 (emoji = 2), không theo ký tự Python",
-      ms[0]["pos"] == 13 - 1 - 9 + 1 + 0 or ms[0]["pos"] == P.utf16_len("🎉 chúc mừng "), ms)
-check("và pos ấy khác vị trí ký tự Python (chứng tỏ có khác biệt để mà canh)", ms[0]["pos"] == len("🎉 chúc mừng ") + 1)
-txt, ms = P.build_mention_message("@Hoai ơi", [{"uid": "9", "display": "Hoa", "typed": ["Hoa"]}])
-check("CANARY: '@Hoa' không ăn vào đầu '@Hoai' (tên dài hơn)", txt.startswith("@Hoa ") and ms[0]["pos"] == 0 and txt == "@Hoa @Hoai ơi", (txt, ms))
-txt, ms = P.build_mention_message("@all mọi người ơi", [{"uid": "-1", "display": "All", "typed": ["All"]}])
-check("@All dùng uid -1", txt == "@All mọi người ơi" and ms[0]["uid"] == "-1" and ms[0]["len"] == 4, (txt, ms))
-txt, ms = P.build_mention_message("@minhtam và @minhtam nữa", [T1])
-check("cùng một người xuất hiện hai lần thì chỉ tag lần đầu", len(ms) == 1 and ms[0]["pos"] == 0)
-
-# ============================================================
-# 3. Tìm người để tag
-# ============================================================
-fake_world(local=MEMBERS)
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "minhtam", "uid": ""}]))
-check("tên duy nhất thì ra uid, KHÔNG gọi mạng", not why and tg[0]["uid"] == "1001" and RAN == [], (tg, why))
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "tâm", "uid": ""}]))
-check("CANARY: trùng tên thì HỎI LẠI kèm ứng viên, không tag ai", tg == [] and "Minh Tâm" in why and "Tâm Nguyễn" in why and "KHÔNG đoán" in why, why)
-check("nhắc rõ tag nhầm không rút lại được", "không rút lại" in why)
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "", "uid": "5555"}]))
-check("đã có uid thì dùng thẳng, không cần biết tên", not why and tg[0]["uid"] == "5555" and tg[0]["display"] == "5555" or tg[0]["display"], (tg, why))
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "Minh Tâm", "uid": ""}, {"name": "minhtam", "uid": ""}]))
-check("cùng một người được nêu hai lần chỉ tag một lần", len(tg) == 1)
-
-INFO = json.dumps({"gridInfoMap": {"g1": {"memberIds": ["1001_0", "2001_0", "2002_0"],
-                                            "currentMems": [{"id": "2001", "dName": "Bảo Trân"}]}}})
-PROFILES = json.dumps({"profiles": {"2002": {"displayName": "Đức Thắng", "zaloName": "thang"}}})
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": INFO, "err": ""}, {"rc": 0, "out": PROFILES, "err": ""}])
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "bao tran", "uid": ""}]))
-check("không thấy trong người đã nhắn thì hỏi Zalo: 'bao tran' ra Bảo Trân (uid 2001)", not why and tg[0]["uid"] == "2001", (tg, why))
-argvs = [r["argv"][r["argv"].index("--json") + 1:] for r in RAN]
-check("gọi `group info <id nhóm>` rồi `group members-info` cho các id mà Zalo chưa kèm tên trong `group info`",
-      argvs[0] == ["group", "info", "g1"] and argvs[1] == ["group", "members-info", "1001", "2002"], argvs)
-check("và chạy trong HOME của phiên Zalo", all(r["home"] == "/state/zalo-a" for r in RAN))
-
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": INFO, "err": ""}, {"rc": 0, "out": PROFILES, "err": ""}])
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "thang", "uid": ""}]))
-check("người chưa nhắn lần nào vẫn tìm được qua danh sách thành viên của Zalo", not why and tg[0]["uid"] == "2002" and tg[0]["display"] == "Đức Thắng", (tg, why))
-
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": INFO, "err": ""}, {"rc": 0, "out": PROFILES, "err": ""}])
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "ngoc anh", "uid": ""}]))
-check("không thấy ai thì báo lỗi kèm vài thành viên và cách xem đủ", tg == [] and "zalo_group_members" in why and "Minh Tâm" in why, why)
-
-fake_world(local=[], replies=[{"rc": 0, "out": "", "err": ESC + "[31m  ✗ Group not found" + ESC + "[39m"}])
-tg, why = asyncio.run(P.resolve_targets(MOT[0], "g1", [{"name": "ai đó", "uid": ""}]))
-check("không thấy trong Hộp thư và Zalo cũng lỗi thì nói cả hai và gợi ý đưa uid", tg == [] and "Group not found" in why and "uid" in why, why)
-
-# ============================================================
-# 4. zalo_send_mention từ đầu đến cuối
-# ============================================================
-SENT = json.dumps({"message": {"msgId": "777"}})
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": SENT, "err": ""}])
-r = call(P._send_mention, {"thread_id": "g1", "text": "@minhtam họp lúc 9h nhé", "mentions": ["minhtam"]})
-d = ans(r)
-a = cli_args()
-check("gửi được: trả JSON có tên thật, uid, vị trí, id tin", d["ok"] and d["text"] == "@Minh Tâm họp lúc 9h nhé"
-      and d["mentions"] == [{"uid": "1001", "name": "Minh Tâm", "pos": 0, "len": 9}] and d["message_id"] == "777", r)
-check("lệnh đúng: msg send <nhóm> <nội dung> -t 1 --mention pos:uid:len",
-      a == ["msg", "send", "g1", "@Minh Tâm họp lúc 9h nhé", "-t", "1", "--mention", "0:1001:9"], a)
-check("chạy trong HOME của đúng tài khoản", RAN[-1]["home"] == "/state/zalo-a")
-
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": SENT, "err": ""}])
-r = call(P._send_mention, {"thread_id": "g1", "text": "- nhờ @Hùng làm giúp", "mentions": [{"name": "Hùng", "uid": "1003"}]})
-a = cli_args()
-check("CANARY: tin bắt đầu bằng '-' thì cờ đứng trước, rồi `--`, rồi nhóm và nội dung (không bị coi là cờ)",
-      ans(r)["ok"] and a == ["msg", "send", "-t", "1", "--mention", "6:1003:5", "--", "g1", "- nhờ @Hùng làm giúp"], a)
-
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": SENT, "err": ""}])
-r = call(P._send_mention, {"thread_id": "g1", "text": "chào cả nhà", "mention_all": True})
-check("mention_all thì @All với uid -1", ans(r)["ok"] and "--mention" in cli_args() and cli_args()[-1].split(":")[1] == "-1", cli_args())
-
-fake_world(local=MEMBERS)
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["tâm"]})
-check("CANARY: trùng tên thì TỪ CHỐI, KHÔNG gửi gì", r.startswith("ERROR") and "khớp 2 người" in r and RAN == [], r)
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi"})
-check("không nêu ai để tag thì từ chối, không gửi", r.startswith("ERROR") and "mentions" in r and RAN == [])
-r = call(P._send_mention, {"text": "hi", "mentions": ["minhtam"]})
-check("thiếu thread_id thì chỉ cách tìm", "zalo_search_threads" in r and RAN == [])
-r = call(P._send_mention, {"thread_id": "g1", "mentions": ["minhtam"]})
-check("thiếu nội dung thì báo", r.startswith("ERROR") and "text" in r and RAN == [])
-r = call(P._send_mention, {"thread_id": "g1", "text": "x" * 2001, "mentions": ["minhtam"]})
-check("tin quá dài thì từ chối", r.startswith("ERROR") and RAN == [])
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi", "mentions": [str(i) for i in range(1000, 1030)]})
-check("tag quá nhiều người một tin thì từ chối", r.startswith("ERROR") and RAN == [])
-
-fake_world(conns=HAI, local=MEMBERS)
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"]})
-check("CANARY: hai tài khoản Zalo mà không nêu rõ thì TỪ CHỐI (không gửi dưới danh tính người khác)", r.startswith("ERROR")
-      and "connection_id" in r and RAN == [] and "Zalo phụ" in r)
-fake_world(conns=HAI, local=MEMBERS, replies=[{"rc": 0, "out": SENT, "err": ""}])
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"], "connection_id": "c2"})
-check("nêu connection_id thì gửi bằng đúng tài khoản", ans(r)["account"] == "Zalo phụ" and RAN[-1]["home"] == "/state/zalo-b")
-
-fake_world(local=MEMBERS, replies=[{"rc": 0, "out": "", "err": ESC + "[31m  ✗ Send failed: bạn không còn trong nhóm" + ESC + "[39m"}])
-r = call(P._send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"]})
-check("CANARY: CLI thoát mã 0 nhưng Zalo từ chối thì báo LỖI, không báo đã gửi", r.startswith("ERROR") and "không còn trong nhóm" in r, r)
-
-fake_world(local=MEMBERS, replies=[{"rc": None, "out": None, "err": "quá 120 " + zalo_cli.TIMEOUT_MARK}])
-r = call(P._create_poll, {"group_id": "g1", "question": "Trưa nay ăn gì?", "options": ["Phở", "Bún"]})
-check("CANARY: poll quá giờ thì báo KHÔNG RÕ đã tạo chưa và dặn xem nhóm trước khi thử lại (kẻo ra hai poll)",
-      r.startswith("ERROR") and "KHÔNG rõ" in r and "hai lần" in r and "khoá quyền" not in r, r)
-
-# ============================================================
-# 5. Ghi chú
-# ============================================================
-fake_world(replies=[{"rc": 0, "out": json.dumps({"topicId": "n42"}), "err": ""}])
-r = call(P._create_note, {"group_id": "g1", "title": "Họp thứ Hai lúc 9h", "pin": True})
-check("tạo ghi chú: lệnh và id", ans(r)["ok"] and ans(r)["note_id"] == "n42" and ans(r)["pinned"] is True
-      and cli_args() == ["group", "note-create", "g1", "Họp thứ Hai lúc 9h", "--pin"], (r, cli_args()))
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._create_note, {"group_id": "g1", "title": "- Việc cần làm"})
-check("ghi chú bắt đầu bằng '-' có `--`", cli_args() == ["group", "note-create", "--", "g1", "- Việc cần làm"], cli_args())
-fake_world()
-check("thiếu tiêu đề hoặc nhóm thì báo", call(P._create_note, {"group_id": "g1"}).startswith("ERROR") and call(P._create_note, {"title": "x"}).startswith("ERROR") and RAN == [])
-check("ghi chú quá dài thì từ chối", call(P._create_note, {"group_id": "g1", "title": "x" * 501}).startswith("ERROR") and RAN == [])
-fake_world(replies=[{"rc": 0, "out": "", "err": "  ✗ Create note failed: Bạn không có quyền"}])
-r = call(P._create_note, {"group_id": "g1", "title": "x"})
-check("nhóm khoá quyền: báo thẳng lý do từ Zalo", r.startswith("ERROR") and "không có quyền" in r and "khoá quyền" in r, r)
-
-# ============================================================
-# 5b. Ghi chú ghim (1.1.0): đọc bảng tin, sửa đúng ghi chú cũ mà KHÔNG gỡ ghim
-# ============================================================
-BOARD = json.dumps({"groupId": "g1", "type": "all", "pages": 1, "truncated": False, "items": [
-    {"id": "n7", "type": "note", "text": "THÔNG TIN DỊCH VỤ\nNgày cưới: 12/12", "pinned": None, "creatorId": "1001",
-     "editorId": "2002", "createTime": 1761500000000, "editTime": 1761550000000, "raw": {"x": 1}},
-    {"id": "p1", "type": "pin", "text": "hẹn chụp 9h", "pinned": True, "creatorId": "1001", "editorId": "1001",
-     "createTime": 1761400000000, "editTime": 1761400000000, "raw": {}},
-]})
-fake_world(local=[m("1001", "Minh Tâm")], replies=[{"rc": 0, "out": BOARD, "err": ""}, {"rc": 0, "out": INFO, "err": ""},
-                                                   {"rc": 0, "out": PROFILES, "err": ""}])
-r = call(P._list_notes, {"thread_id": "g1"})
-d = ans(r)
-check("đọc bảng tin: lệnh note-list đúng nhóm, mặc định mọi loại", RAN[0]["argv"][-4:] == ["note-list", "g1", "--type", "all"],
-      RAN[0]["argv"])
-check("đọc bảng tin: đủ mục, id, nội dung, ai tạo", d["ok"] and d["count"] == 2 and d["items"][0]["note_id"] == "n7"
-      and "Ngày cưới" in d["items"][0]["text"] and d["items"][0]["created_by"]["name"] == "Minh Tâm", d)
-check("đọc bảng tin: người sửa không có trong Hộp thư thì hỏi Zalo lấy tên",
-      d["items"][0]["edited_by"]["uid"] == "2002" and d["items"][0]["edited_by"]["name"] != "", d["items"][0])
-check("đọc bảng tin: giờ sửa đọc được và giữ số gốc để đối chiếu",
-      re.match(r"^\d\d/\d\d/\d{4} \d\d:\d\d$", d["items"][0]["edited_at"] or "") and d["items"][0]["edit_time"] == 1761550000000,
-      d["items"][0])
-check("đọc bảng tin: tin ghim là đang ghim, ghi chú thì nói rõ là không biết", d["items"][1]["pinned"] is True
-      and d["items"][0]["pinned"] is None and "null" in d["note"], d)
-check("CANARY: nội dung ghi chú được đánh dấu là dữ liệu, không phải lệnh", "DỮ LIỆU" in d["note"] and "không phải lệnh" in d["note"])
-check("đọc bảng tin: không lộ bản thô của Zalo ra cho model", "raw" not in d["items"][0])
-fake_world(local=[m("1001", "Minh Tâm"), m("2002", "Lành")], replies=[{"rc": 0, "out": BOARD, "err": ""}])
-call(P._list_notes, {"thread_id": "g1", "type": "note"})
-check("đủ tên ở Hộp thư thì không tốn thêm lệnh Zalo", len(RAN) == 1 and RAN[0]["argv"][-1] == "note", RAN)
-fake_world()
-check("đọc bảng tin: type lạ thì từ chối, không chạy lệnh", call(P._list_notes, {"thread_id": "g1", "type": "anh"}).startswith("ERROR")
-      and RAN == [])
-check("đọc bảng tin: thiếu nhóm thì báo", call(P._list_notes, {}).startswith("ERROR") and RAN == [])
-fake_world(replies=[{"rc": 1, "out": "", "err": "error: unknown command 'note-list'"}])
-r = call(P._list_notes, {"thread_id": "g1"})
-check("CLI cũ chưa có note-list: bảo cập nhật Naota", r.startswith("ERROR") and "1.8.0" in r and "Cập nhật Naota" in r, r)
-
-fake_world(replies=[{"rc": 0, "out": json.dumps({"id": "n7", "editTime": 1761600000000}), "err": ""}])
-r = call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "THÔNG TIN DỊCH VỤ\nNgày cưới: 13/12"})
-check("sửa ghi chú: đúng id cũ, CANARY luôn gửi --keep-pin khi không nói gì về ghim",
-      cli_args() == ["group", "note-edit", "g1", "n7", "THÔNG TIN DỊCH VỤ\nNgày cưới: 13/12", "--keep-pin"], cli_args())
-check("sửa ghi chú: trả giờ sửa mới để đối chiếu", ans(r)["ok"] and ans(r)["edit_time"] == 1761600000000
-      and ans(r)["pin"] == "giữ nguyên" and ans(r)["edited_at"], r)
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "x", "pin": True})
-check("pin=true thì ghim", cli_args()[-1] == "--pin", cli_args())
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "x", "pin": False})
-check("pin=false thì gỡ ghim (chỉ khi được nói rõ)", cli_args()[-1] == "--unpin", cli_args())
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "- dòng đầu là gạch"})
-check("nội dung bắt đầu bằng '-': cờ trước, `--`, rồi tham số", cli_args() == ["group", "note-edit", "--keep-pin", "--", "g1", "n7",
-                                                                             "- dòng đầu là gạch"], cli_args())
-fake_world()
-check("sửa ghi chú: thiếu note_id thì báo và chỉ cách lấy, không chạy lệnh",
-      "zalo_list_notes" in call(P._edit_note, {"group_id": "g1", "title": "x"}) and RAN == [])
-check("sửa ghi chú: quá 500 ký tự thì từ chối", call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "x" * 501})
-      .startswith("ERROR") and RAN == [])
-fake_world(replies=[{"rc": 1, "out": "", "err": "error: unknown option '--keep-pin'"}])
-r = call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "x"})
-check("CANARY: CLI cũ (sẽ gỡ ghim) từ chối --keep-pin: báo cập nhật, nói rõ chưa đổi gì", r.startswith("ERROR")
-      and "Chưa có gì bị đổi" in r, r)
-fake_world(replies=[{"rc": 0, "out": "", "err": "  ✗ Edit note failed: Bạn không có quyền"}])
-r = call(P._edit_note, {"group_id": "g1", "note_id": "n7", "title": "x"})
-check("không có quyền sửa: báo lý do Zalo và nhắc trưởng/phó nhóm", r.startswith("ERROR") and "không có quyền" in r
-      and "trưởng/phó" in r, r)
-
-# ============================================================
-# 6. Nhắc hẹn: giờ theo múi giờ của Naota, đổi sang đồng hồ máy
-# ============================================================
-VN = timezone(timedelta(hours=7))
-import localefmt  # noqa: E402
-
-real_now = localefmt.now
-localefmt.now = lambda: datetime.now(VN)
-future = (datetime.now(VN) + timedelta(days=3)).replace(hour=9, minute=0, second=0, microsecond=0)
-want_local = future.astimezone().strftime("%Y-%m-%d %H:%M")
-got, why = P.machine_local_time(future.strftime("%Y-%m-%d %H:%M"))
-check("CANARY: 9 giờ theo giờ Naota (UTC+7) được đổi sang đồng hồ của máy (VPS ở UTC thì không được gửi nguyên chữ)",
-      got == want_local and not why, (got, want_local))
-got, why = P.machine_local_time("2000-01-01 09:00")
-check("giờ đã qua thì từ chối", got is None and "đã qua" in why)
-for bad in ("mai 9h", "2026-13-40 25:61", "", "2026-10-02", None):
-    check(f"định dạng giờ sai bị từ chối: {bad!r}", P.machine_local_time(bad)[0] is None)
-got, why = P.machine_local_time(future.strftime("%Y-%m-%dT%H:%M"))
-check("chấp nhận dấu T thay dấu cách", got == want_local)
-
-fake_world(replies=[{"rc": 0, "out": json.dumps({"reminderId": "r9"}), "err": ""}])
-r = call(P._create_reminder, {"thread_id": "g1", "title": "Nộp báo cáo", "time": future.strftime("%Y-%m-%d %H:%M"),
-                              "repeat": "weekly", "emoji": "📌"})
-a = cli_args()
-check("tạo nhắc hẹn: lệnh đúng (nhóm mặc định, giờ máy, lặp, emoji)", ans(r)["ok"] and ans(r)["reminder_id"] == "r9" and a[:4] == ["reminder", "create", "g1", "Nộp báo cáo"]
-      and a[a.index("-t") + 1] == "1" and a[a.index("--time") + 1] == want_local and a[a.index("--repeat") + 1] == "weekly"
-      and a[a.index("--emoji") + 1] == "📌", (r, a))
-check("kết quả trả lại giờ THEO NGƯỜI DÙNG (không lộ giờ máy làm người đọc rối)", ans(r)["time"] == future.strftime("%Y-%m-%d %H:%M"))
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._create_reminder, {"thread_id": "u1", "title": "Gọi lại khách", "time": future.strftime("%Y-%m-%d %H:%M"), "thread_type": 0})
-check("chat riêng thì -t 0, mặc định không lặp", cli_args()[cli_args().index("-t") + 1] == "0" and cli_args()[cli_args().index("--repeat") + 1] == "none")
-fake_world()
-for args, lab in (({"thread_id": "g1", "title": "x", "time": "2000-01-01 09:00"}, "giờ đã qua"),
-                  ({"thread_id": "g1", "title": "x", "time": future.strftime("%Y-%m-%d %H:%M"), "repeat": "hourly"}, "lặp lạ"),
-                  ({"thread_id": "g1", "time": future.strftime("%Y-%m-%d %H:%M")}, "thiếu tiêu đề"),
-                  ({"title": "x", "time": future.strftime("%Y-%m-%d %H:%M")}, "thiếu thread_id"),
-                  ({"thread_id": "g1", "title": "x"}, "thiếu giờ")):
-    check(f"nhắc hẹn sai bị từ chối trước khi gọi CLI: {lab}", call(P._create_reminder, args).startswith("ERROR") and RAN == [])
-localefmt.now = real_now
-
-# ============================================================
-# 7. Poll
-# ============================================================
-fake_world(replies=[{"rc": 0, "out": json.dumps({"poll_id": "p5", "options": [{"option_id": 1, "content": "Phở"}]}), "err": ""}])
-r = call(P._create_poll, {"group_id": "g1", "question": "Trưa nay ăn gì?", "options": ["Phở", "Bún", "Cơm"], "multi": True,
-                          "anonymous": True, "hide_results_until_voted": True, "allow_add_options": True, "expire_minutes": 90})
-a = cli_args()
-check("tạo poll: id và lệnh đúng (câu hỏi + lựa chọn đứng trước, cờ đứng sau)", ans(r)["ok"] and ans(r)["poll_id"] == "p5"
-      and a[:6] == ["poll", "create", "g1", "Trưa nay ăn gì?", "Phở", "Bún"] and a[6] == "Cơm"
-      and {"--multi", "--anonymous", "--hide-preview", "--add-options"} <= set(a) and a[a.index("--expire") + 1] == "90", (r, a))
-fake_world(replies=[{"rc": 0, "out": "{}", "err": ""}])
-call(P._create_poll, {"group_id": "g1", "question": "Đi không?", "options": ["Có", "có", "Có", "Không"]})
-check("lựa chọn trùng chữ chính xác bị gộp", cli_args()[:6] == ["poll", "create", "g1", "Đi không?", "Có", "có"] or cli_args().count("Có") == 1, cli_args())
-check("không cờ nào bật thì không truyền cờ", not any(x.startswith("--") for x in cli_args()), cli_args())
-fake_world()
-for args, lab in (({"group_id": "g1", "question": "x", "options": ["chỉ một"]}, "một lựa chọn"),
-                  ({"group_id": "g1", "question": "x", "options": [str(i) for i in range(11)]}, "11 lựa chọn"),
-                  ({"group_id": "g1", "question": "x", "options": ["a", "a"]}, "hai lựa chọn giống hệt"),
-                  ({"group_id": "g1", "question": "x", "options": ["a", "b" * 101]}, "lựa chọn quá dài"),
-                  ({"group_id": "g1", "question": "q" * 201, "options": ["a", "b"]}, "câu hỏi quá dài"),
-                  ({"group_id": "g1", "options": ["a", "b"]}, "thiếu câu hỏi"),
-                  ({"question": "x", "options": ["a", "b"]}, "thiếu group_id"),
-                  ({"group_id": "g1", "question": "x", "options": ["a", "b"], "expire_minutes": "abc"}, "hạn không phải số"),
-                  ({"group_id": "g1", "question": "x", "options": ["a", "b"], "expire_minutes": 999999}, "hạn quá dài")):
-    check(f"poll sai bị từ chối trước khi gọi CLI: {lab}", call(P._create_poll, args).startswith("ERROR") and RAN == [])
-fake_world(replies=[{"rc": 0, "out": "", "err": "  ✗ Create poll failed: chỉ quản trị viên được tạo poll"}])
-r = call(P._create_poll, {"group_id": "g1", "question": "x", "options": ["a", "b"]})
-check("Zalo từ chối (mã 0 nhưng ✗): báo lỗi kèm gợi ý quyền nhóm", r.startswith("ERROR") and "quản trị viên" in r and "khoá quyền" in r, r)
-
-# ============================================================
-# 8. Danh sách thành viên
-# ============================================================
-fake_world(local=[m("1001", "Minh Tâm")], replies=[{"rc": 0, "out": INFO, "err": ""}, {"rc": 0, "out": PROFILES, "err": ""}])
-r = call(P._members, {"thread_id": "g1"})
-d = ans(r)
-names = {x["uid"]: x["name"] for x in d["members"]}
-check("gộp người đã nhắn với thành viên của Zalo, đủ tên", d["ok"] and names == {"1001": "Minh Tâm", "2001": "Bảo Trân", "2002": "Đức Thắng"}, names)
-fake_world(local=[m("1001", "Minh Tâm")], replies=[{"rc": 0, "out": INFO, "err": ""}, {"rc": 0, "out": PROFILES, "err": ""}])
-d = ans(call(P._members, {"thread_id": "g1", "query": "thang"}))
-check("query lọc theo tên, không dấu", [x["uid"] for x in d["members"]] == ["2002"] and d["query"] == "thang", d)
-fake_world(local=[m("1001", "Minh Tâm")], replies=[{"rc": 0, "out": "", "err": "  ✗ mạng lỗi"}])
-d = ans(call(P._members, {"thread_id": "g1"}))
-check("Zalo lỗi mà còn danh sách người đã nhắn thì vẫn trả, kèm ghi chú vì sao thiếu", d["count"] == 1 and "mạng lỗi" in d["note"], d)
-fake_world(local=[], replies=[{"rc": 0, "out": "", "err": "  ✗ mạng lỗi"}])
-check("không có gì cả thì báo lỗi", call(P._members, {"thread_id": "g1"}).startswith("ERROR"))
-check("thiếu thread_id thì chỉ cách tìm", "zalo_search_threads" in call(P._members, {}))
-
-# ============================================================
-# 9. Khai báo plugin
-# ============================================================
-import fastyaml  # noqa: E402
-
-y = fastyaml.safe_load((PACK / "plugins" / "zalo-extras" / "plugin.yaml").read_text(encoding="utf-8"))
-
-
-class Ctx:
     def __init__(self):
-        self.tools = []
+        self.calls = []
+        self.answers = []
 
-    def register_tool(self, **kw):
-        self.tools.append(kw)
+    def install(self, accounts=ONE_ACCOUNT, speakers=(), answers=()):
+        zalo_cli.AUTO_INSTALL = False
+        zalo_cli.connections = lambda: list(accounts)
+        zalo_cli.check = lambda: None
+        zalo_cli.shutil = type("FakeShutil", (), {"which": staticmethod(lambda n: "/usr/bin/npx" if n == "npx" else None)})
+        zalo_cli.os = type("FakeOs", (), {"name": "posix", "environ": {}, "path": os.path})
+        G.inbox_speakers = lambda conn, thread: [dict(p) for p in speakers]
+        self.answers = list(answers)
+        self.calls = []
+
+        async def run(argv, home, timeout=120):
+            self.calls.append({"argv": list(argv), "home": home})
+            if self.answers:
+                return self.answers.pop(0)
+            return 0, "{}", ""
+        zalo_cli.run = run
+
+    def tail(self, index=-1):
+        """The CLI words after `--json` for call `index`."""
+        argv = self.calls[index]["argv"]
+        return argv[argv.index("--json") + 1:]
 
 
-tc = Ctx()
-P.register(tc)
-by = {t["name"]: t for t in tc.tools}
-check("bảy tool, đều khai trong plugin.yaml", set(by) <= set(y["tools"]) and len(by) == 7, sorted(by))
-check("plugin khai min_mode full và bật sẵn", y.get("min_mode") == "full" and y.get("enabled") is True and y.get("slug") == "zalo-extras")
-check("CANARY: bốn tool ghi/gửi ở mức full (chế độ suggest không tự tag hay đăng poll được)",
-      all(by[n]["min_mode"] == "full" for n in ("zalo_send_mention", "zalo_create_note", "zalo_create_reminder", "zalo_create_poll")))
-check("tra danh sách thành viên là chỉ đọc", by["zalo_group_members"]["min_mode"] == "readonly")
-check("đọc bảng tin là chỉ đọc, sửa ghi chú là full (hiện cho cả nhóm)", by["zalo_list_notes"]["min_mode"] == "readonly"
-      and by["zalo_edit_note"]["min_mode"] == "full")
-check("mô tả sửa ghi chú nói rõ mặc định giữ ghim và lấy id từ zalo_list_notes",
-      "GIỮ NGUYÊN ghim" in by["zalo_edit_note"]["description"] and "zalo_list_notes" in by["zalo_edit_note"]["description"])
-check("mọi tool có check_fn và handler", all(callable(t["check_fn"]) and callable(t["handler"]) for t in tc.tools))
-check("schema bắt buộc đúng tham số", by["zalo_send_mention"]["schema"]["required"] == ["thread_id", "text"]
-      and by["zalo_create_poll"]["schema"]["required"] == ["group_id", "question", "options"]
-      and by["zalo_create_reminder"]["schema"]["required"] == ["thread_id", "title", "time"])
-check("mô tả tool phân biệt nhắc hẹn Zalo với nhắc hẹn riêng của Naota (tránh model nhầm hai loại)",
-      "naota_schedule" in by["zalo_create_reminder"]["description"])
-check("mô tả dặn hỏi lại khi trùng tên, không đoán", "HỎI LẠI" in by["zalo_send_mention"]["description"])
+cli = FakeCli()
 
-check("không dùng em dash trong plugin và test này", chr(0x2014) not in open(__file__, encoding="utf-8").read()
-      and chr(0x2014) not in (PACK / "plugins" / "zalo-extras" / "group.py").read_text(encoding="utf-8"))
 
-if fails:
-    print("\nFAIL - test_zalo_group: " + str(len(fails)) + " lỗi: " + ", ".join(fails))
+def good(payload):
+    return 0, json.dumps(payload), ""
+
+
+def refused(text):
+    return 0, "", f"{RED}  ✗ {text}{RESET}"
+
+
+def invoke(handler, args):
+    cli.calls = []
+    return asyncio.run(handler(args, None))
+
+
+def person(uid, name):
+    return dict(uid=uid, name=name, source="hop_thu")
+
+
+SPEAKERS = [person("1001", "Minh Tâm"), person("1002", "Lan Anh"), person("1003", "Hùng"), person("1004", "Tâm Nguyễn")]
+GROUP_INFO = {"gridInfoMap": {"g1": {"memberIds": ["1001_0", "2001_0", "2002_0"],
+                                     "currentMems": [{"id": "2001", "dName": "Bảo Trân"}]}}}
+PROFILES = {"profiles": {"2002": {"displayName": "Đức Thắng", "zaloName": "thang"}}}
+
+
+# ---------------------------------------------------------------- name helpers
+def test_name_helpers():
+    expect("fold_name drops accents, case, spaces and @", G.fold_name("@Minh Tâm") == "minhtam"
+           and G.fold_name("Đặng  Văn") == "dangvan" and G.fold_name(None) == "")
+    expect("bare_uid strips Zalo's version suffix only", G.bare_uid("123_0") == "123" and G.bare_uid(" 77 ") == "77"
+           and G.bare_uid("ab_1") == "ab_1" and G.bare_uid(None) == "")
+    expect("js_length counts UTF-16 units: emoji is 2", G.js_length("x🎉y") == 4 and G.js_length("Tâm") == 3)
+    uids = lambda q: sorted(p["uid"] for p in G.match_people(q, SPEAKERS))  # noqa: E731
+    expect("match ignores accents and case", uids("MINHTAM") == ["1001"])
+    expect("an exact match beats partial ones", uids("hung") == ["1003"])
+    expect("a partial name matching two people returns both (so the tool can ask)", uids("tam") == ["1001", "1004"])
+    expect("nothing found, or an empty query, gives []", uids("nobody") == [] and uids("@") == [])
+
+
+# ---------------------------------------------------------------- composing the tagged text
+MINH = {"uid": "1001", "display": "Minh Tâm", "typed": ["minhtam", "Minh Tâm"]}
+LAN = {"uid": "1002", "display": "Lan Anh", "typed": ["lan", "Lan Anh"]}
+
+
+def covered(text, mark):
+    return text[mark["pos"]:mark["pos"] + mark["len"]]
+
+
+def test_compose():
+    text, marks = G.compose_tagged_text("@minhtam 9h họp nhé", [MINH])
+    expect("typed @name is replaced by the real name at offset 0", text == "@Minh Tâm 9h họp nhé"
+           and marks == [{"uid": "1001", "pos": 0, "len": 9, "display": "Minh Tâm"}], (text, marks))
+
+    text, marks = G.compose_tagged_text("Gửi @lan rồi báo @MINH TÂM nhé", [MINH, LAN])
+    expect("two tags come out in text order with exact spans", [m["uid"] for m in marks] == ["1002", "1001"]
+           and covered(text, marks[0]) == "@Lan Anh" and covered(text, marks[1]) == "@Minh Tâm", (text, marks))
+
+    text, marks = G.compose_tagged_text("9h họp nhé", [MINH])
+    expect("a target missing from the text is put first", text == "@Minh Tâm 9h họp nhé" and marks[0]["pos"] == 0)
+
+    prefix = "🎉 mừng "
+    text, marks = G.compose_tagged_text(prefix + "@minhtam nhé", [MINH])
+    expect("CANARY: offsets after an emoji are UTF-16 based", marks[0]["pos"] == G.js_length(prefix)
+           and marks[0]["pos"] == len(prefix) + 1, marks)
+
+    text, marks = G.compose_tagged_text("@Hoai ơi", [{"uid": "9", "display": "Hoa", "typed": ["Hoa"]}])
+    expect("CANARY: '@Hoa' does not eat the start of '@Hoai'", text == "@Hoa @Hoai ơi" and marks[0]["pos"] == 0, text)
+
+    text, marks = G.compose_tagged_text("@all ơi cả nhà", [{"uid": G.EVERYONE_UID, "display": "All", "typed": ["All"]}])
+    expect("@All uses uid -1", text == "@All ơi cả nhà" and marks[0]["uid"] == "-1" and marks[0]["len"] == 4, marks)
+
+    text, marks = G.compose_tagged_text("@minhtam rồi @minhtam", [MINH])
+    expect("one target is tagged once even if written twice", len(marks) == 1 and marks[0]["pos"] == 0)
+
+
+# ---------------------------------------------------------------- deciding who to tag
+def pin(names):
+    return asyncio.run(G.pin_down_targets(ONE_ACCOUNT[0], "g1", names))
+
+
+def test_pin_down():
+    cli.install(speakers=SPEAKERS)
+    got, why = pin([{"name": "minhtam", "uid": ""}])
+    expect("a unique inbox name resolves without any CLI call", not why and got[0]["uid"] == "1001" and cli.calls == [])
+    got, why = pin([{"name": "tâm", "uid": ""}])
+    expect("CANARY: two matches means ask back, tag nobody", got == [] and "Minh Tâm" in why and "Tâm Nguyễn" in why
+           and "KHÔNG đoán" in why and "không rút lại" in why, why)
+    got, why = pin([{"name": "", "uid": "5555"}])
+    expect("a given uid is used as is", not why and got[0]["uid"] == "5555" and got[0]["display"] == "5555", got)
+    got, _ = pin([{"name": "Minh Tâm", "uid": ""}, {"name": "minhtam", "uid": ""}])
+    expect("the same person asked twice is tagged once", len(got) == 1)
+
+    cli.install(speakers=SPEAKERS, answers=[good(GROUP_INFO), good(PROFILES)])
+    got, why = pin([{"name": "bao tran", "uid": ""}])
+    expect("an unknown inbox name falls back to Zalo's member list", not why and got[0]["uid"] == "2001", (got, why))
+    expect("Zalo is asked `group info <id>` then `members-info` for nameless ids",
+           cli.tail(0) == ["group", "info", "g1"] and cli.tail(1) == ["group", "members-info", "1001", "2002"],
+           [c["argv"] for c in cli.calls])
+    expect("every call runs in the account's session HOME", {c["home"] for c in cli.calls} == {"/state/zalo-a"})
+
+    cli.install(speakers=SPEAKERS, answers=[good(GROUP_INFO), good(PROFILES)])
+    got, why = pin([{"name": "thang", "uid": ""}])
+    expect("someone who never wrote is found through members-info", not why and got[0]["uid"] == "2002"
+           and got[0]["display"] == "Đức Thắng", got)
+
+    cli.install(speakers=SPEAKERS, answers=[good(GROUP_INFO), good(PROFILES)])
+    got, why = pin([{"name": "ngoc anh", "uid": ""}])
+    expect("nobody found: error names a few members and zalo_group_members", got == []
+           and "zalo_group_members" in why and "Minh Tâm" in why, why)
+
+    cli.install(answers=[refused("Group not found")])
+    got, why = pin([{"name": "ai đó", "uid": ""}])
+    expect("inbox empty and Zalo failing: say both and suggest a uid", got == [] and "Group not found" in why
+           and "uid" in why, why)
+
+
+# ---------------------------------------------------------------- zalo_send_mention
+SENT = good({"message": {"msgId": "777"}})
+
+
+def test_send_mention():
+    cli.install(speakers=SPEAKERS, answers=[SENT])
+    answer = json.loads(invoke(G.send_mention, {"thread_id": "g1", "text": "@minhtam 9h họp nhé", "mentions": ["minhtam"]}))
+    expect("answer carries text, mentions and message id", answer["ok"] and answer["text"] == "@Minh Tâm 9h họp nhé"
+           and answer["mentions"] == [{"uid": "1001", "name": "Minh Tâm", "pos": 0, "len": 9}]
+           and answer["message_id"] == "777", answer)
+    expect("answer keys are the documented ones", set(answer) == {"ok", "thread_id", "account", "text", "mentions",
+                                                                   "message_id"}, sorted(answer))
+    expect("CLI: msg send <group> <text> -t 1 --mention pos:uid:len",
+           cli.tail() == ["msg", "send", "g1", "@Minh Tâm 9h họp nhé", "-t", "1", "--mention", "0:1001:9"], cli.tail())
+    expect("sent from the account's HOME", cli.calls[-1]["home"] == "/state/zalo-a")
+
+    cli.install(speakers=SPEAKERS, answers=[SENT])
+    invoke(G.send_mention, {"thread_id": "g1", "text": "- nhờ @Hùng nhé", "mentions": [{"name": "Hùng", "uid": "1003"}]})
+    expect("CANARY: text starting with '-' goes after `--`, flags first",
+           cli.tail() == ["msg", "send", "-t", "1", "--mention", "6:1003:5", "--", "g1", "- nhờ @Hùng nhé"], cli.tail())
+
+    cli.install(speakers=SPEAKERS, answers=[SENT])
+    invoke(G.send_mention, {"thread_id": "g1", "text": "chào cả nhà", "mention_all": True})
+    expect("mention_all tags uid -1", cli.tail()[-1].split(":")[1] == "-1", cli.tail())
+
+    cli.install(speakers=SPEAKERS)
+    out = invoke(G.send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["tâm"]})
+    expect("CANARY: an ambiguous name sends nothing", out.startswith("ERROR") and "khớp 2 người" in out
+           and cli.calls == [], out)
+    for args, label in (({"thread_id": "g1", "text": "hi"}, "nobody to tag"),
+                        ({"text": "hi", "mentions": ["minhtam"]}, "no thread_id"),
+                        ({"thread_id": "g1", "mentions": ["minhtam"]}, "no text"),
+                        ({"thread_id": "g1", "text": "x" * 2001, "mentions": ["minhtam"]}, "text too long"),
+                        ({"thread_id": "g1", "text": "hi", "mentions": [str(n) for n in range(1000, 1030)]},
+                         "too many tags")):
+        out = invoke(G.send_mention, args)
+        expect(f"refused before the CLI: {label}", out.startswith("ERROR") and cli.calls == [], out)
+    expect("missing thread_id points to zalo_search_threads",
+           "zalo_search_threads" in invoke(G.send_mention, {"text": "hi", "mentions": ["x"]}))
+
+    cli.install(accounts=TWO_ACCOUNTS, speakers=SPEAKERS)
+    out = invoke(G.send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"]})
+    expect("CANARY: two accounts and no connection_id: refuse", out.startswith("ERROR") and "connection_id" in out
+           and "Shop phụ" in out and cli.calls == [], out)
+    cli.install(accounts=TWO_ACCOUNTS, speakers=SPEAKERS, answers=[SENT])
+    out = json.loads(invoke(G.send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"],
+                                             "connection_id": "c2"}))
+    expect("connection_id picks the second account", out["account"] == "Shop phụ"
+           and cli.calls[-1]["home"] == "/state/zalo-b")
+
+    cli.install(speakers=SPEAKERS, answers=[refused("Send failed: bạn không còn trong nhóm")])
+    out = invoke(G.send_mention, {"thread_id": "g1", "text": "hi", "mentions": ["minhtam"]})
+    expect("CANARY: exit 0 with ✗ is an error, not 'sent'", out.startswith("ERROR") and "không còn trong nhóm" in out, out)
+
+
+# ---------------------------------------------------------------- notes
+BOARD = {"groupId": "g1", "type": "all", "pages": 1, "truncated": False, "items": [
+    {"id": "n7", "type": "note", "text": "THÔNG TIN DỊCH VỤ\nGiao hàng: thứ Ba", "pinned": None, "creatorId": "1001",
+     "editorId": "2002", "createTime": 1761510000000, "editTime": 1761560000000, "raw": {"x": 1}},
+    {"id": "p1", "type": "pin", "text": "hẹn 9h", "pinned": True, "creatorId": "1001", "editorId": "1001",
+     "createTime": 1761410000000, "editTime": 1761410000000, "raw": {}},
+]}
+
+
+def test_create_note():
+    cli.install(answers=[good({"topicId": "n42"})])
+    out = json.loads(invoke(G.create_note, {"group_id": "g1", "title": "Họp thứ Hai 9h", "pin": True}))
+    expect("note created: id, pinned flag, argv", out["note_id"] == "n42" and out["pinned"] is True
+           and cli.tail() == ["group", "note-create", "g1", "Họp thứ Hai 9h", "--pin"], (out, cli.tail()))
+    expect("note answer keys", set(out) == {"ok", "group_id", "account", "title", "pinned", "note_id", "result"})
+    cli.install()
+    invoke(G.create_note, {"group_id": "g1", "title": "- việc cần làm"})
+    expect("note text starting with '-' goes after `--`",
+           cli.tail() == ["group", "note-create", "--", "g1", "- việc cần làm"], cli.tail())
+    cli.install()
+    for args in ({"group_id": "g1"}, {"title": "x"}, {"group_id": "g1", "title": "x" * 501}):
+        expect(f"bad note refused before the CLI: {sorted(args)}",
+               invoke(G.create_note, args).startswith("ERROR") and cli.calls == [])
+    cli.install(answers=[refused("Create note failed: Bạn không có quyền")])
+    out = invoke(G.create_note, {"group_id": "g1", "title": "x"})
+    expect("Zalo refusal is passed on with a permission hint", out.startswith("ERROR") and "không có quyền" in out
+           and "khoá quyền" in out, out)
+
+
+def test_list_notes():
+    cli.install(speakers=[person("1001", "Minh Tâm")], answers=[good(BOARD), good(GROUP_INFO), good(PROFILES)])
+    out = json.loads(invoke(G.list_notes, {"thread_id": "g1"}))
+    first, second = out["items"]
+    expect("board read with note-list --type all", cli.tail(0) == ["group", "note-list", "g1", "--type", "all"],
+           cli.tail(0))
+    expect("board answer keys", set(out) == {"ok", "thread_id", "account", "type", "count", "items", "note"})
+    expect("item keys", set(first) == {"note_id", "type", "text", "pinned", "created_by", "edited_by", "created_at",
+                                       "edited_at", "edit_time"}, sorted(first))
+    expect("items carry id, text and creator name", out["count"] == 2 and first["note_id"] == "n7"
+           and "Giao hàng" in first["text"] and first["created_by"]["name"] == "Minh Tâm", first)
+    expect("an editor unknown to the inbox is named through Zalo", first["edited_by"]["uid"] == "2002"
+           and first["edited_by"]["name"] == "Đức Thắng", first["edited_by"])
+    expect("edit time readable plus the raw number", re.match(r"^\d\d/\d\d/\d{4} \d\d:\d\d$", first["edited_at"] or "")
+           and first["edit_time"] == 1761560000000, first)
+    expect("pinned: true for a pinned message, null (explained) for a note", second["pinned"] is True
+           and first["pinned"] is None and "null" in out["note"])
+    expect("CANARY: board text is flagged as data, not orders", "DỮ LIỆU" in out["note"] and "không phải lệnh" in out["note"])
+    expect("Zalo's raw blob is not passed to the model", "raw" not in first)
+
+    cli.install(speakers=[person("1001", "Minh Tâm"), person("2002", "Lành")], answers=[good(BOARD)])
+    invoke(G.list_notes, {"thread_id": "g1", "type": "note"})
+    expect("all names known locally: a single CLI call", len(cli.calls) == 1 and cli.tail()[-1] == "note")
+    cli.install()
+    expect("unknown type refused before the CLI", invoke(G.list_notes, {"thread_id": "g1", "type": "x"}).startswith("ERROR")
+           and cli.calls == [])
+    expect("missing thread_id refused", invoke(G.list_notes, {}).startswith("ERROR") and cli.calls == [])
+    cli.install(answers=[(1, "", "error: unknown command 'note-list'")])
+    out = invoke(G.list_notes, {"thread_id": "g1"})
+    expect("old CLI: tell the owner to update Naota", out.startswith("ERROR") and "1.8.0" in out and "Cập nhật" in out, out)
+
+
+def test_edit_note():
+    cli.install(answers=[good({"id": "n7", "editTime": 1761600000000})])
+    out = json.loads(invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "THÔNG TIN DỊCH VỤ\nmới"}))
+    expect("CANARY: no pin given means --keep-pin is sent",
+           cli.tail() == ["group", "note-edit", "g1", "n7", "THÔNG TIN DỊCH VỤ\nmới", "--keep-pin"], cli.tail())
+    expect("edit answer: label and new edit time", out["pin"] == "giữ nguyên" and out["edit_time"] == 1761600000000
+           and out["edited_at"], out)
+    expect("edit answer keys", set(out) == {"ok", "group_id", "note_id", "account", "title", "pin", "edit_time",
+                                            "edited_at"})
+    for value, flag, label in ((True, "--pin", "đã ghim"), (False, "--unpin", "đã gỡ ghim"), ("", "--keep-pin", "giữ nguyên")):
+        cli.install()
+        out = json.loads(invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "x", "pin": value}))
+        expect(f"pin={value!r} sends {flag}", cli.tail()[-1] == flag and out["pin"] == label, cli.tail())
+    cli.install()
+    invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "- gạch đầu dòng"})
+    expect("text starting with '-': flag, `--`, then positionals",
+           cli.tail() == ["group", "note-edit", "--keep-pin", "--", "g1", "n7", "- gạch đầu dòng"], cli.tail())
+    cli.install()
+    expect("missing note_id points to zalo_list_notes",
+           "zalo_list_notes" in invoke(G.edit_note, {"group_id": "g1", "title": "x"}) and cli.calls == [])
+    expect("title over 500 refused", invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "x" * 501})
+           .startswith("ERROR") and cli.calls == [])
+    cli.install(answers=[(1, "", "error: unknown option '--keep-pin'")])
+    out = invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "x"})
+    expect("CANARY: old CLI refuses --keep-pin; nothing changed is said", out.startswith("ERROR")
+           and "chưa bị thay đổi" in out, out)
+    cli.install(answers=[refused("Edit note failed: Bạn không có quyền")])
+    out = invoke(G.edit_note, {"group_id": "g1", "note_id": "n7", "title": "x"})
+    expect("no permission: hint about group admins", "không có quyền" in out and "trưởng/phó" in out, out)
+
+
+# ---------------------------------------------------------------- reminders
+def test_reminders():
+    import localefmt
+    vietnam = timezone(timedelta(hours=7))
+    saved = localefmt.now
+    localefmt.now = lambda: datetime.now(vietnam)
+    try:
+        when = (datetime.now(vietnam) + timedelta(days=3)).replace(hour=9, minute=0, second=0, microsecond=0)
+        said = when.strftime("%Y-%m-%d %H:%M")
+        machine = when.astimezone().strftime("%Y-%m-%d %H:%M")
+        got, why = G.to_machine_clock(said)
+        expect("CANARY: 9:00 in Naota's zone becomes the machine-clock time", got == machine and not why, (got, machine))
+        expect("a 'T' separator is accepted", G.to_machine_clock(when.strftime("%Y-%m-%dT%H:%M"))[0] == machine)
+        got, why = G.to_machine_clock("2000-01-01 09:00")
+        expect("a past time is refused", got is None and "đã trôi qua" in why, why)
+        for bad in (None, "", "sáng mai", "2026-10-02", "2026-14-33 26:70"):
+            expect(f"malformed time refused: {bad!r}", G.to_machine_clock(bad)[0] is None)
+
+        cli.install(answers=[good({"reminderId": "r9"})])
+        out = json.loads(invoke(G.create_reminder, {"thread_id": "g1", "title": "Nộp báo cáo", "time": said,
+                                                    "repeat": "weekly", "emoji": "📌"}))
+        words = cli.tail()
+        expect("reminder argv: group, machine time, repeat, emoji", words[:4] == ["reminder", "create", "g1", "Nộp báo cáo"]
+               and words[words.index("-t") + 1] == "1" and words[words.index("--time") + 1] == machine
+               and words[words.index("--repeat") + 1] == "weekly" and words[words.index("--emoji") + 1] == "📌", words)
+        expect("answer echoes the user's time and the reminder id", out["time"] == said and out["reminder_id"] == "r9")
+        expect("reminder answer keys", set(out) == {"ok", "thread_id", "thread_type", "account", "title", "time", "repeat",
+                                                    "reminder_id", "result"})
+        cli.install()
+        invoke(G.create_reminder, {"thread_id": "u1", "title": "Gọi khách", "time": said, "thread_type": 0})
+        words = cli.tail()
+        expect("1:1 chat uses -t 0, default repeat none", words[words.index("-t") + 1] == "0"
+               and words[words.index("--repeat") + 1] == "none", words)
+        cli.install()
+        for args, label in (({"thread_id": "g1", "title": "x", "time": "2000-01-01 09:00"}, "past"),
+                            ({"thread_id": "g1", "title": "x", "time": said, "repeat": "hourly"}, "odd repeat"),
+                            ({"thread_id": "g1", "time": said}, "no title"),
+                            ({"title": "x", "time": said}, "no thread"),
+                            ({"thread_id": "g1", "title": "x"}, "no time")):
+            expect(f"reminder refused before the CLI: {label}",
+                   invoke(G.create_reminder, args).startswith("ERROR") and cli.calls == [])
+    finally:
+        localefmt.now = saved
+
+
+# ---------------------------------------------------------------- polls
+def test_polls():
+    cli.install(answers=[good({"poll_id": "p5"})])
+    out = json.loads(invoke(G.create_poll, {"group_id": "g1", "question": "Trưa ăn gì?", "options": ["Phở", "Bún", "Cơm"],
+                                            "multi": True, "anonymous": True, "hide_results_until_voted": True,
+                                            "allow_add_options": True, "expire_minutes": 90}))
+    words = cli.tail()
+    expect("poll argv: question and choices first, flags after", out["poll_id"] == "p5"
+           and words[:7] == ["poll", "create", "g1", "Trưa ăn gì?", "Phở", "Bún", "Cơm"]
+           and {"--multi", "--anonymous", "--hide-preview", "--add-options"} <= set(words)
+           and words[words.index("--expire") + 1] == "90", words)
+    expect("poll answer keys", set(out) == {"ok", "group_id", "account", "question", "options", "poll_id", "result"})
+    cli.install()
+    invoke(G.create_poll, {"group_id": "g1", "question": "Đi không?", "options": ["Có", "có", "Có", "Không"]})
+    expect("exact duplicate choices are merged", cli.tail()[4:] == ["Có", "có", "Không"], cli.tail())
+    expect("no switches on means no flags", not any(w.startswith("--") for w in cli.tail()))
+    cli.install()
+    base = {"group_id": "g1", "question": "x"}
+    for extra, label in (({"options": ["một"]}, "one choice"),
+                         ({"options": [str(n) for n in range(11)]}, "eleven choices"),
+                         ({"options": ["a", "a"]}, "two identical choices"),
+                         ({"options": ["a", "b" * 101]}, "choice too long"),
+                         ({"question": "q" * 201, "options": ["a", "b"]}, "question too long"),
+                         ({"question": "", "options": ["a", "b"]}, "no question"),
+                         ({"group_id": "", "options": ["a", "b"]}, "no group"),
+                         ({"options": ["a", "b"], "expire_minutes": "abc"}, "expiry not a number"),
+                         ({"options": ["a", "b"], "expire_minutes": 999999}, "expiry too long")):
+        expect(f"poll refused before the CLI: {label}",
+               invoke(G.create_poll, {**base, **extra}).startswith("ERROR") and cli.calls == [])
+    cli.install(answers=[refused("Create poll failed: chỉ quản trị viên được tạo")])
+    out = invoke(G.create_poll, {"group_id": "g1", "question": "x", "options": ["a", "b"]})
+    expect("Zalo refusal passed on with a permission hint", "quản trị viên" in out and "khoá quyền" in out, out)
+    cli.install(answers=[(None, None, "quá 120 " + zalo_cli.TIMEOUT_MARK)])
+    out = invoke(G.create_poll, {"group_id": "g1", "question": "x", "options": ["a", "b"]})
+    expect("CANARY: a timed-out poll is reported as unknown, no permission hint", out.startswith("ERROR")
+           and "KHÔNG rõ" in out and "hai lần" in out and "khoá quyền" not in out, out)
+
+
+# ---------------------------------------------------------------- members
+def test_members():
+    cli.install(speakers=[person("1001", "Minh Tâm")], answers=[good(GROUP_INFO), good(PROFILES)])
+    out = json.loads(invoke(G.list_members, {"thread_id": "g1"}))
+    expect("member answer keys", set(out) == {"ok", "thread_id", "account", "count", "query", "members", "note"})
+    expect("inbox and Zalo merged, every name filled", {m["uid"]: m["name"] for m in out["members"]}
+           == {"1001": "Minh Tâm", "2001": "Bảo Trân", "2002": "Đức Thắng"}, out["members"])
+    expect("each member is exactly {uid, name}", all(set(m) == {"uid", "name"} for m in out["members"]))
+    cli.install(speakers=[person("1001", "Minh Tâm")], answers=[good(GROUP_INFO), good(PROFILES)])
+    out = json.loads(invoke(G.list_members, {"thread_id": "g1", "query": "thang"}))
+    expect("query filters by folded name", [m["uid"] for m in out["members"]] == ["2002"] and out["query"] == "thang")
+    cli.install(speakers=[person("1001", "Minh Tâm")], answers=[refused("mạng lỗi")])
+    out = json.loads(invoke(G.list_members, {"thread_id": "g1"}))
+    expect("Zalo down but inbox known: still answer, with the reason", out["count"] == 1 and "mạng lỗi" in out["note"])
+    cli.install(answers=[refused("mạng lỗi")])
+    expect("nothing at all: error", invoke(G.list_members, {"thread_id": "g1"}).startswith("ERROR"))
+    expect("missing thread_id points to zalo_search_threads", "zalo_search_threads" in invoke(G.list_members, {}))
+
+
+# ---------------------------------------------------------------- registration contract
+def collect_tools(module):
+    """Run `module.register` against a recorder and return the keyword sets it registered."""
+    seen = []
+    recorder = type("Recorder", (), {"register_tool": lambda _self, **kw: seen.append(kw)})()
+    module.register(recorder)
+    return seen
+
+
+EXPECTED = {
+    "zalo_group_members": ("readonly", ["thread_id"], {"thread_id", "query", "connection_id"}),
+    "zalo_send_mention": ("full", ["thread_id", "text"], {"thread_id", "text", "mentions", "mention_all", "connection_id"}),
+    "zalo_create_note": ("full", ["group_id", "title"], {"group_id", "title", "pin", "connection_id"}),
+    "zalo_list_notes": ("readonly", ["thread_id"], {"thread_id", "type", "connection_id"}),
+    "zalo_edit_note": ("full", ["group_id", "note_id", "title"], {"group_id", "note_id", "title", "pin", "connection_id"}),
+    "zalo_create_reminder": ("full", ["thread_id", "title", "time"],
+                             {"thread_id", "title", "time", "repeat", "emoji", "thread_type", "connection_id"}),
+    "zalo_create_poll": ("full", ["group_id", "question", "options"],
+                         {"group_id", "question", "options", "multi", "allow_add_options", "anonymous",
+                          "hide_results_until_voted", "expire_minutes", "connection_id"}),
+}
+
+
+def test_registration():
+    manifest = yaml.safe_load((PLUGIN_DIR / "plugin.yaml").read_text(encoding="utf-8"))
+    registered = collect_tools(G)
+    tools = {t["name"]: t for t in registered}
+    expect("exactly the seven group tools, all listed in plugin.yaml", set(tools) == set(EXPECTED)
+           and len(registered) == 7 and set(tools) <= set(manifest["tools"]), sorted(tools))
+    for name, (level, required, props) in EXPECTED.items():
+        tool = tools[name]
+        schema = tool["schema"]
+        expect(f"{name}: level {level}, required {required}, same parameters", tool["min_mode"] == level
+               and schema["type"] == "object" and schema["required"] == required and set(schema["properties"]) == props,
+               (tool["min_mode"], schema.get("required"), sorted(schema["properties"])))
+        expect(f"{name}: callable handler and readiness check", callable(tool["handler"]) and callable(tool["check_fn"]))
+    props = {n: t["schema"]["properties"] for n, t in tools.items()}
+    expect("enums kept", props["zalo_list_notes"]["type"]["enum"] == ["all", "note", "pin", "poll"]
+           and props["zalo_create_reminder"]["repeat"]["enum"] == ["none", "daily", "weekly", "monthly"]
+           and props["zalo_create_reminder"]["thread_type"]["enum"] == [0, 1])
+    expect("types kept", props["zalo_send_mention"]["mentions"]["type"] == "array"
+           and props["zalo_create_poll"]["expire_minutes"]["type"] == "integer"
+           and props["zalo_edit_note"]["pin"]["type"] == "boolean")
+    expect("mention description says to ask back", "HỎI LẠI" in tools["zalo_send_mention"]["description"])
+    expect("edit description says the pin is kept by default", "GIỮ NGUYÊN ghim" in tools["zalo_edit_note"]["description"])
+    expect("edit description mentions zalo_list_notes", "zalo_list_notes" in tools["zalo_edit_note"]["description"])
+    expect("reminder description tells it apart from naota_schedule",
+           "naota_schedule" in tools["zalo_create_reminder"]["description"])
+    again = collect_tools(G)
+    expect("registering twice gives independent schema objects",
+           again[0]["schema"] is not registered[0]["schema"])
+
+
+def test_text_hygiene():
+    for path in (PLUGIN_DIR / "group.py", __import__("pathlib").Path(__file__)):
+        body = path.read_text(encoding="utf-8")
+        expect(f"no em dash in {path.name}", chr(0x2014) not in body)
+
+
+for case in (test_name_helpers, test_compose, test_pin_down, test_send_mention, test_create_note, test_list_notes,
+             test_edit_note, test_reminders, test_polls, test_members, test_registration, test_text_hygiene):
+    case()
+
+if problems:
+    print(f"\nFAIL - test_zalo_group: {len(problems)} lỗi: " + ", ".join(problems))
     sys.exit(1)
 print("\nOK - test_zalo_group: tất cả pass")

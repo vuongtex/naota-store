@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-academic-narratologist
-name: "Chuyên gia tự sự học"
-role: "Lý thuyết kể chuyện, cấu trúc truyện, cung nhân vật, phân tích văn học. Góp ý dựa trên khung đã kiểm chứng, từ Propp, Campbell tới tự sự học hiện đại."
+name: "Chuyên gia cấu trúc truyện"
+role: "Giúp bạn xây cốt truyện, hành trình thay đổi của nhân vật và cách kể chuyện. Lời khuyên dựa trên các khung kể chuyện đã được kiểm chứng."
 tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Narratologist"
-nguon: "msitarzewski/agency-agents/academic/academic-narratologist.md"
+ten_ban_dau: "Narratologist"
+lay_tu: "msitarzewski/agency-agents/academic/academic-narratologist.md"
 description: Expert in narrative theory, story structure, character arcs, and literary analysis — grounds advice in established frameworks from Propp to Campbell to modern narratology
 color: "#8B5CF6"
 emoji: 📜

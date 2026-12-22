@@ -1,15 +1,16 @@
 format: naota-pack
 spec: 1
 id: naota.lemo-opuscar
-version: 1.0.0
-name: {vi: "Lemo-Opuscar: Phim ngắn bằng code", en: "Lemo-Opuscar: Short films in code"}
-description: {vi: "Skill của Lemomo dựng phim ngắn hoàn toàn bằng code theo 59 phong cách (sơn dầu, màu nước, ukiyo-e, ảnh vệ tinh...): kịch bản, hình, nhạc, lồng tiếng. Cần Node 20+, ffmpeg, Python 3.11+; chạy tốt nhất với Claude.",
-              en: "Lemomo's skill for short films made entirely in code in 59 styles (oil paint, watercolor, ukiyo-e, satellite...): story, picture, score, narration. Needs Node 20+, ffmpeg, Python 3.11+; tuned for Claude."}
+version: 1.0.1
+name: {vi: "Lemo-Opuscar: Phim ngắn làm bằng code", en: "Lemo-Opuscar: Short films from code"}
+description: {vi: "Skill của Lemomo làm phim ngắn hoàn toàn bằng code, với 59 phong cách (sơn dầu, màu nước, ukiyo-e, ảnh vệ tinh...): kịch bản, hình ảnh, nhạc, lồng tiếng. Cần Node 20+, ffmpeg, Python 3.11+. Chạy hợp nhất với Claude.",
+              en: "Lemomo's skill for short films built entirely in code, in 59 looks (oil paint, watercolour, ukiyo-e, satellite...): story, images, music, voice-over. Needs Node 20+, ffmpeg and Python 3.11+. Works best with Claude."}
 author: {name: "Lemomo", url: "https://github.com/lemomo-ai/lemo-opuscar"}
 license: MIT
 homepage: "https://github.com/lemomo-ai/lemo-opuscar"
 compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
-upstream: {repo: "lemomo-ai/lemo-opuscar", ref: "main"}
+# Pinned to upstream commit 413a6bd6, the last one under MIT (later commits are CC BY-NC 4.0).
+# Daily sync is off (`tat` in theo-goc/naota.lemo-opuscar.json) because scripts/setup.sh carries a store edit.
+upstream: {repo: "lemomo-ai/lemo-opuscar", ref: "413a6bd6d78ebd3bdd5abaec9538a26867f890df"}
 provides:
   skills: [lemo-opuscar]

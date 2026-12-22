@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-spatial-data-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư dữ liệu không gian", en: "Spatial Data Engineer"}
-description: {vi: "ETL dữ liệu không gian: biến dữ liệu địa lý lộn xộn thành bộ dữ liệu sạch, chuẩn, dùng được ngay. Đổi định dạng, chiếu lại toạ độ, chuẩn hoá thuộc tính, tự động hoá.",
+version: 1.0.1
+name: {vi: "Kỹ sư làm sạch dữ liệu bản đồ", en: "Spatial Data Engineer"}
+description: {vi: "Gom dữ liệu bản đồ lộn xộn từ nhiều nguồn rồi làm sạch, đổi định dạng, đổi hệ tọa độ cho thống nhất. Dựng quy trình chạy tự động để dữ liệu luôn sẵn dùng.",
               en: "ETL specialist who transforms messy geospatial data from any source into clean, standardized, production-ready datasets - format conversion, CRS reprojection, attribute normalization, and automated pipelines."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-spatial-data-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-gis-spatial-data-engineer]

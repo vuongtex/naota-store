@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-book-co-author
-version: 1.0.0
-name: {vi: "Đồng tác giả sách", en: "Book Co-Author"}
-description: {vi: "Cùng nhà sáng lập, chuyên gia viết sách khẳng định vị thế: biến ghi âm, ý rời rạc và định vị thành các chương viết ở ngôi thứ nhất có cấu trúc.",
+version: 1.0.1
+name: {vi: "Đồng tác giả viết sách", en: "Book Co-Author"}
+description: {vi: "Cùng bạn viết sách chia sẻ kinh nghiệm. Biến ghi âm, ghi chú rời rạc thành từng chương rõ ràng, viết bằng giọng của chính bạn.",
               en: "Strategic thought-leadership book collaborator for founders, experts, and operators turning voice notes, fragments, and positioning into structured first-person chapters."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-book-co-author.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-book-co-author]

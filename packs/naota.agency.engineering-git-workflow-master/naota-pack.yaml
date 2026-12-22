@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-git-workflow-master
-version: 1.0.0
-name: {vi: "Bậc thầy quy trình Git", en: "Git Workflow Master"}
-description: {vi: "Quy trình Git, chiến lược nhánh, quản lý phiên bản: commit chuẩn, rebase, worktree và cách quản lý nhánh thân thiện với CI.",
+version: 1.0.1
+name: {vi: "Chuyên gia quy trình Git", en: "Git Workflow Master"}
+description: {vi: "Giúp nhóm dùng Git gọn gàng: cách chia nhánh, viết ghi chú thay đổi, gộp mã. Giữ lịch sử mã sạch và dễ kiểm tra tự động.",
               en: "Expert in Git workflows, branching strategies, and version control best practices including conventional commits, rebasing, worktrees, and CI-friendly branch management."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-git-workflow-master.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-git-workflow-master]

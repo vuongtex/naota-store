@@ -1,7 +1,7 @@
 ---
-name: "codex"
+name: codex
 description: "Delegate coding to OpenAI Codex CLI (features, PRs)."
-group: "Hermes · AI agents"
+group: "Hermes: Agent AI"
 version: 1.0.1
 author: Hermes Agent
 license: MIT
@@ -153,5 +153,7 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/autonomous-ai-agents/codex` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/autonomous-ai-agents/codex`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

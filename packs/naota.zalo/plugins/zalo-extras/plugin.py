@@ -1,23 +1,21 @@
-"""The single plugin of the naota.zalo store pack: every Zalo tool the standard MCP lacks.
+"""Entry point of `zalo-extras`, the one plugin of the naota.zalo store pack.
 
-Why one plugin. Until pack 1.5.1 each new Zalo feature came as a plugin of its own (send images and files, group tools,
-read group images, friends), so the Plugins page showed four Zalo entries for what the owner sees as one thing. The
-owner asked on 2026-11-08 to stop the fragmentation: one plugin, and new Zalo tools go into it.
+Every Zalo tool the standard Zalo MCP does not offer lives in this single plugin. Up to pack 1.5.1 each new feature
+shipped as a plugin folder of its own, and the Plugins page listed four Zalo entries for what the owner sees as one
+thing. On 2026-11-08 the owner asked for one plugin, so the areas became modules side by side in this folder:
 
-How. The code of each former plugin stays as it was, one module per area next to this file:
+    send_media.py    zalo_send_image: photos and files
+    group.py         group work: member list, tagging people, notes, reminders, polls
+    read_images.py   zalo_read_images: photos posted in a chat, saved into the brain
+    friend.py        finding people, friend requests, nicknames
 
-    send_media.py    zalo_send_image (images and files)
-    group.py         members, mentions, group notes, reminders, polls
-    read_images.py   zalo_read_images (fetch the photos posted in a chat into the brain)
-    friend.py        find people, friend requests, nicknames
+Every module exposes its own `register(ctx)` and states the permission level (`min_mode`) of each tool it adds, so
+the merge left every level as it was. The rule for later work: a new Zalo feature is a new module here (or a new
+function in the module it belongs to), listed in `MODULES` below and in `tools` of plugin.yaml. It is never a new
+plugin folder; tests/naota.zalo/test_zalo_extras.py fails when a second folder appears.
 
-Each module keeps its own `register(ctx)` and declares the permission level of every tool it registers
-(`min_mode`), so merging changes no tool's level: reading stays readonly, saving photos into the brain stays safe,
-anything sent to Zalo stays full. A NEW Zalo feature is a new module here (or a function in the matching one), added
-to `_PARTS` and to `tools` in plugin.yaml, never a new plugin folder.
-
-The modules are loaded by path rather than with relative imports, so this works with every Naota loader since 1.0.0
-(older ones did not treat a plugin folder as a package).
+Modules are imported by file path, not with relative imports, because the oldest Naota loaders did not treat a
+plugin folder as a package.
 """
 from __future__ import annotations
 
@@ -25,25 +23,31 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parent
-_PARTS = ("send_media", "group", "read_images", "friend")
+FOLDER = Path(__file__).resolve().parent
+
+# Order of registration. It only decides the order tools appear in; each tool name is unique across modules.
+MODULES = ("send_media", "group", "read_images", "friend")
 
 
-def _load(part: str):
-    name = f"{__name__}__{part}"
-    spec = importlib.util.spec_from_file_location(name, _HERE / f"{part}.py")
-    if not spec or not spec.loader:
-        raise ImportError(f"zalo-extras: cannot load {part}.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
+def _import_module(stem: str):
+    """Import `<stem>.py` from this folder under a name private to this plugin."""
+    qualified = f"{__name__}__{stem}"
+    location = FOLDER / f"{stem}.py"
+    spec = importlib.util.spec_from_file_location(qualified, location)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"zalo-extras: {location.name} could not be imported")
+    module = importlib.util.module_from_spec(spec)  # empty module, filled below
+    # Registered before running, so code that looks itself up in sys.modules works; dropped again on failure, so a
+    # broken module never lingers half loaded.
+    sys.modules[qualified] = module
     try:
         spec.loader.exec_module(module)
     except BaseException:
-        sys.modules.pop(name, None)
+        sys.modules.pop(qualified, None)
         raise
     return module
 
 
 def register(ctx):
-    for part in _PARTS:
-        _load(part).register(ctx)
+    for stem in MODULES:
+        _import_module(stem).register(ctx)

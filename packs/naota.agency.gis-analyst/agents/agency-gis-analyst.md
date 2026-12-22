@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-gis-analyst
-name: "Chuyên viên GIS"
-role: "Vận hành GIS hằng ngày: làm bản đồ, quản lý lớp dữ liệu, truy vấn không gian và giữ dữ liệu địa lý chuẩn xác trên máy tính lẫn web."
+name: "Chuyên viên bản đồ số (GIS)"
+role: "Làm bản đồ số hằng ngày. Quản lý các lớp bản đồ, tìm dữ liệu theo vị trí và giữ dữ liệu địa lý luôn đúng trên cả máy tính lẫn web."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "GIS Analyst"
-nguon: "msitarzewski/agency-agents/gis/gis-analyst.md"
+ten_ban_dau: "GIS Analyst"
+lay_tu: "msitarzewski/agency-agents/gis/gis-analyst.md"
 description: Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments.
 color: teal
 emoji: 🖥️

@@ -1,82 +1,87 @@
-# Zernio: đăng bài đa kênh ngay trong Naota
+# Đăng bài lên nhiều mạng xã hội cùng lúc với Zernio và Naota
 
-Mỗi ngày mở 5, 7 app để đăng cùng một bài là mất nửa tiếng, chưa kể quên kênh, sai giờ, ảnh lệch
-khung. Kết nối [Zernio](https://zernio.com) với Naota thì chỉ cần **một câu lệnh trong
-chat**: Naota soạn bài, chỉnh cho từng kênh, lên lịch đúng giờ vàng và đăng cùng lúc lên tất cả
-trang của bạn.
+Bạn có 5 kênh thì phải mở 5 app, dán cùng một bài 5 lần. Dễ sót kênh, dễ trễ giờ, ảnh dễ bị cắt.
+Nối [Zernio](https://zernio.com) vào Naota, bạn chỉ cần **nhắn một câu trong chat**. Naota viết bài,
+sửa cho hợp từng kênh, hẹn đúng giờ khách hay online, rồi đăng lên mọi trang của bạn một lượt.
 
-> **[👉 Đăng ký Zernio miễn phí](https://zernio.com)**
->
-> Zernio có gói miễn phí để bắt đầu.
+> **[Đăng ký Zernio tại đây](https://zernio.com)**. Zernio có gói miễn phí để dùng thử.
 
 ---
 
-## Zernio làm được gì cho bạn
+## Nối xong, Naota làm được những gì
 
-- **Một bài, lên mọi kênh.** Facebook, Instagram, TikTok, YouTube, LinkedIn, X (Twitter), Threads,
-  Pinterest, Bluesky, Reddit, Snapchat, Telegram, Google Business Profile và nhiều kênh khác.
-  Mỗi kênh một nội dung riêng nếu muốn, trong cùng một lần đăng.
-- **Lên lịch theo giờ vàng.** Naota xem giờ nào khách của bạn tương tác nhiều nhất rồi đặt lịch
-  đúng lúc đó.
-- **Hàng chờ đăng tự động.** Đặt sẵn khung giờ mỗi tuần, bài mới tự xếp vào ô trống kế tiếp.
-- **Kiểm tra trước khi đăng.** Bắt lỗi quá số ký tự, thiếu ảnh cho Instagram hay TikTok, sai định
-  dạng video, trước khi bài lên mạng.
-- **Số liệu và sức khoẻ tài khoản.** Lượt xem, tương tác, người theo dõi, tài khoản nào đang lỗi
-  kết nối.
-- **Trả lời bình luận và lượt nhắc tên** ngay từ chat, không phải mở từng app.
-- **Nhiều thương hiệu, nhiều khách hàng.** Mỗi thương hiệu một hồ sơ riêng, hợp cho agency và
-  người làm nhiều shop.
+**Đăng một lần, có mặt ở mọi kênh.** Zernio đăng được lên Facebook, Instagram, TikTok, YouTube,
+LinkedIn, X (Twitter), Threads, Pinterest, Bluesky, Reddit, Snapchat, Telegram, Google Business
+Profile và nhiều kênh nữa. Muốn mỗi kênh một lời viết khác cũng được, vẫn trong cùng một lần đăng.
 
-## Bước 1. Có tài khoản Zernio
+**Hẹn giờ đúng lúc khách đông.** Naota xem khách của bạn hay tương tác vào giờ nào, rồi hẹn bài vào
+đúng giờ đó.
 
-1. [Đăng ký Zernio miễn phí](https://zernio.com) (hoặc đăng nhập nếu đã có).
-2. Trong Zernio, **kết nối các trang mạng xã hội** bạn muốn đăng: Facebook, Instagram, TikTok...
-   Đây là bước duy nhất phải làm bên Zernio, Naota không tự đăng nhập hộ các mạng xã hội.
+**Có hàng chờ bài.** Bạn đặt sẵn các khung giờ trong tuần. Bài mới tự vào khung trống gần nhất.
 
-## Bước 2. Lấy API key
+**Soát bài trước khi lên.** Zernio báo trước nếu bài dài quá số chữ cho phép, thiếu ảnh khi đăng
+Instagram hay TikTok, hoặc video sai định dạng.
 
-1. Vào [trang API Keys của Zernio](https://zernio.com/dashboard/api-keys).
-2. Bấm tạo key mới, đặt tên dễ nhớ (vd "Naota"), rồi **copy key dạng `sk_...`**.
+**Xem số liệu.** Lượt xem, lượt tương tác, số người theo dõi, và tài khoản nào đang bị lỗi kết nối.
 
-Giữ key như mật khẩu. Lỡ lộ thì quay lại trang đó xoá key cũ, tạo key mới.
+**Trả lời khách ngay trong chat.** Bình luận và lượt nhắc tên đều trả lời được từ Naota, không phải
+mở từng app.
 
-## Bước 3. Kết nối trong Naota
+**Nhiều thương hiệu.** Mỗi thương hiệu có một hồ sơ riêng. Hợp với agency hoặc người bán nhiều shop.
 
-1. Mở Naota, vào **Naota Store**, tab **Kết nối**, tìm **Zernio** rồi bấm **Cài đặt**.
-2. Vào trang **Kết nối**, chọn **Zernio**, dán API key, bấm **Kết nối**.
-3. Muốn Naota đăng bài thật thì nâng kết nối lên **Toàn quyền** (xem bảng dưới).
+## Cách nối, 3 bước
 
-## Chọn mức quyền
+### 1. Tạo tài khoản Zernio và nối các trang
 
-| Mức | Naota làm được |
+- [Đăng ký Zernio](https://zernio.com), hoặc đăng nhập nếu bạn đã có tài khoản.
+- Ngay trong Zernio, nối các trang mạng xã hội bạn muốn đăng (Facebook, Instagram, TikTok...).
+
+Việc nối trang chỉ làm bên Zernio. Naota không đăng nhập mạng xã hội thay bạn.
+
+### 2. Lấy API key
+
+- Mở [trang API Keys của Zernio](https://zernio.com/dashboard/api-keys).
+- Tạo key mới, đặt tên cho dễ nhận ra (ví dụ "Naota"), rồi **sao chép key bắt đầu bằng `sk_`**.
+
+Hãy giữ key này như giữ mật khẩu. Nếu lỡ để lộ, quay lại trang đó, xoá key cũ và tạo key mới.
+
+### 3. Dán key vào Naota
+
+- Trong Naota, mở **Naota Store**, chọn tab **Kết nối**, tìm **Zernio** và bấm **Cài đặt**.
+- Sang trang **Kết nối**, chọn **Zernio**, dán API key rồi bấm **Kết nối**.
+- Muốn Naota đăng bài thật thì nâng kết nối lên **Toàn quyền** (xem bảng ở dưới).
+
+## Ba mức quyền
+
+| Mức | Naota được làm gì |
 |---|---|
-| **Chỉ đọc** (mặc định) | Xem tài khoản, bài đã lên lịch, số liệu, giờ đăng tốt nhất, bình luận. Kiểm tra trước nội dung bài, không đăng. |
-| **Ghi nháp** | Thêm: tạo và sửa hồ sơ thương hiệu, khung giờ trong hàng chờ, tải ảnh lên. Vẫn chưa đăng bài. |
-| **Toàn quyền** | Thêm: tạo, lên lịch, đăng ngay, sửa, gỡ, xoá bài; trả lời bình luận và lượt nhắc tên; dùng mọi tính năng còn lại của Zernio (nhắn tin, quảng cáo, liên hệ...). |
+| **Chỉ đọc** (mặc định) | Xem tài khoản, bài đã hẹn giờ, số liệu, giờ đăng tốt nhất và bình luận. Soát bài trước. Chưa đăng gì. |
+| **Ghi nháp** | Làm thêm được: tạo, sửa hồ sơ thương hiệu, đặt khung giờ cho hàng chờ, tải ảnh lên. Vẫn chưa đăng bài. |
+| **Toàn quyền** | Làm thêm được: tạo bài, hẹn giờ, đăng ngay, sửa, gỡ, xoá bài; trả lời bình luận và lượt nhắc tên; dùng các tính năng khác của Zernio (nhắn tin, quảng cáo, danh bạ...). |
 
-**Lưu ý:** ở mức Toàn quyền, bài đăng **lên mạng thật** bằng tài khoản của bạn và khách hàng thấy
-ngay. Naota để mặc định Chỉ đọc; hãy nâng quyền khi bạn đã sẵn sàng.
+**Cần nhớ:** ở mức Toàn quyền, bài được **đăng thật** bằng tài khoản của bạn, khách thấy liền.
+Vì vậy Naota để sẵn mức Chỉ đọc. Khi nào bạn sẵn sàng thì hãy nâng lên.
 
-## Thử ngay
+## Câu mẫu để nhắn Naota
 
-- "Mình đang kết nối những kênh nào trên Zernio?"
-- "Viết bài giới thiệu sản phẩm X, đăng lên Facebook và Instagram lúc 8 giờ tối mai."
-- "Đăng video này lên TikTok, YouTube Shorts và Reels, mỗi kênh một caption phù hợp."
-- "Tuần này mình nên đăng vào giờ nào để được nhiều tương tác nhất?"
-- "Bài nào tuần trước được xem nhiều nhất? So với tuần trước nữa."
-- "Có bình luận nào chưa trả lời không? Gợi ý câu trả lời giúp mình."
+- "Zernio của mình đang nối những kênh nào?"
+- "Viết bài giới thiệu sản phẩm X rồi hẹn đăng lên Facebook và Instagram lúc 8 giờ tối mai."
+- "Đăng video này lên TikTok, YouTube Shorts và Reels, mỗi kênh viết một chú thích riêng cho hợp."
+- "Tuần này nên đăng vào giờ nào để có nhiều tương tác nhất?"
+- "Tuần trước bài nào nhiều lượt xem nhất? So với tuần trước đó thì sao?"
+- "Còn bình luận nào chưa trả lời không? Gợi ý giúp mình câu trả lời."
 
-## Câu hỏi thường gặp
+## Hỏi nhanh, đáp nhanh
 
-**Có nhiều trang cùng một mạng (vd 3 fanpage) thì sao?**
-Naota hỏi lại bạn muốn đăng lên trang nào, không tự đoán.
+**Một mạng mà có nhiều trang (ví dụ 3 fanpage) thì Naota đăng lên trang nào?**
+Naota sẽ hỏi lại bạn chọn trang nào. Naota không tự đoán.
 
-**Đăng ảnh, video từ máy được không?**
-Được. Naota xin Zernio một link tải lên, đưa tệp lên rồi gắn vào bài.
+**Đăng ảnh, video có sẵn trong máy được không?**
+Được. Naota xin Zernio một đường dẫn để tải tệp lên, đưa tệp lên, rồi gắn vào bài.
 
-**Bài đăng lỗi thì sao?**
-Nhờ Naota "xem các bài đăng lỗi", nó liệt kê lý do và đăng lại khi bạn đồng ý.
+**Bài đăng bị lỗi thì làm sao?**
+Nhắn Naota "xem các bài đăng bị lỗi". Naota kể ra lý do từng bài, và đăng lại khi bạn đồng ý.
 
-## Tài liệu Zernio
+## Đọc thêm
 
-Hướng dẫn đầy đủ các tính năng của Zernio: [docs.zernio.com](https://docs.zernio.com).
+Mọi tính năng của Zernio có trong tài liệu chính thức: [docs.zernio.com](https://docs.zernio.com).

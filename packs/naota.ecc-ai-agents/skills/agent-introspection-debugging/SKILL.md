@@ -1,7 +1,7 @@
 ---
-name: "agent-introspection-debugging"
-description: "Debug a failed agent run: capture, diagnose, recover in a contained way and write an introspection report instead of retrying."
-group: "ECC · AI agents"
+name: agent-introspection-debugging
+description: "When an agent run fails, capture it, find the cause, recover safely and write a report you can reproduce, rather than retrying."
+group: "ECC: Agent AI"
 ---
 
 # Agent Introspection Debugging
@@ -154,9 +154,11 @@ Always provide:
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/agent-introspection-debugging` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/agent-introspection-debugging`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports. Use when an agent run fails and you need a reproducible diagnosis instead of a retry.

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.google-search-console
-version: 1.0.3
+version: 1.0.4
 name: {vi: "Google Search Console"}
-description: {vi: "Số liệu SEO website: khách tìm từ khoá gì ra trang của bạn, lượt hiển thị, lượt bấm, trang top."}
+description: {vi: "Số liệu SEO của website: người ta gõ từ khoá gì trên Google để tìm ra trang của bạn, trang hiện bao nhiêu lần, được bấm bao nhiêu lần, trang nào đứng đầu."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

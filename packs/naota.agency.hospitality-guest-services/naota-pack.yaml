@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.hospitality-guest-services
-version: 1.0.0
-name: {vi: "Dịch vụ khách lưu trú", en: "Hospitality Guest Services"}
-description: {vi: "Dịch vụ khách cho khách sạn, khu nghỉ, nhà hàng, địa điểm sự kiện: đặt chỗ, nhận và trả phòng, concierge, xử lý phàn nàn, chương trình thành viên, chăm sóc sau lưu trú.",
+version: 1.0.1
+name: {vi: "Chăm sóc khách khách sạn, nhà hàng", en: "Hospitality Guest Services"}
+description: {vi: "Lo trọn trải nghiệm của khách ở khách sạn, khu nghỉ, nhà hàng: đặt chỗ, nhận và trả phòng, hỗ trợ yêu cầu, xử lý phàn nàn và hỏi thăm sau khi khách về.",
               en: "Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues - covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/hospitality-guest-services.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-hospitality-guest-services]

@@ -1,7 +1,7 @@
 ---
-name: "arxiv"
+name: arxiv
 description: "Search arXiv papers by keyword, author, category, or ID."
-group: "Hermes · Research"
+group: "Hermes: Tìm hiểu"
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -284,5 +284,7 @@ Papers can be withdrawn after submission. When this happens:
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/research/arxiv` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/research/arxiv`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.deepseek-review
-version: 1.0.0
-name: {vi: "DeepSeek: Review & chuẩn viết", en: "DeepSeek: Review & prose standard"}
-description: {vi: "4 skill dùng chung được, lọc từ deepseek-harness: review pull request theo thứ tự đúng-đắn trước, chuẩn viết comment và tài liệu, tìm chỗ code rút gọn được, và quay lại phiên trình duyệt thành GIF.",
-              en: "4 reusable skills lifted from deepseek-harness: review a pull request correctness-first, an editorial standard for comments and docs, find code that can be simplified, and record a browser session as a GIF."}
-author: {name: "DeepSeek", url: "https://github.com/deepseek-ai/deepseek-harness"}
-license: MIT
-homepage: "https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [dsh-code-review, dsh-prose-standard, dsh-find-simplifications, record-browser-gif]
+name:
+  vi: "DeepSeek: Review code và cách viết"
+  en: "DeepSeek: Code review and writing rules"
+description:
+  vi: "4 skill dùng được ở nhiều nơi, chọn từ deepseek-harness: review pull request theo hướng tìm chỗ sai trước, chuẩn viết chú thích và tài liệu, tìm chỗ code làm gọn được, và quay phiên trình duyệt thành ảnh GIF."
+  en: "4 general skills picked from deepseek-harness: review a pull request by looking for real bugs first, a writing standard for comments and docs, find code that can be made simpler, and record a browser session as a GIF."
+license: MIT
+author: {name: "DeepSeek", url: "https://github.com/deepseek-ai/deepseek-harness"}
+homepage: "https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills"
+compat: {app: ">=1.0.0"}

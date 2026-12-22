@@ -2,13 +2,13 @@
 type: agent
 slug: agency-product-manager
 name: "Quản lý sản phẩm"
-role: "Phụ trách cả vòng đời sản phẩm: khám phá, chiến lược, lộ trình, thống nhất các bên, ra thị trường và đo kết quả. Nối mục tiêu kinh doanh, nhu cầu người dùng và kỹ thuật."
+role: "Lo trọn đời sống của sản phẩm: tìm hiểu nhu cầu, lập kế hoạch, đưa ra thị trường và đo kết quả. Giúp bạn làm đúng thứ khách cần, đúng lúc."
 tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Product Manager"
-nguon: "msitarzewski/agency-agents/product/product-manager.md"
+ten_ban_dau: "Product Manager"
+lay_tu: "msitarzewski/agency-agents/product/product-manager.md"
 description: Holistic product leader who owns the full product lifecycle — from discovery and strategy through roadmap, stakeholder alignment, go-to-market, and outcome measurement. Bridges business goals, user needs, and technical reality to ship the right thing at the right time.
 color: blue
 emoji: 🧭

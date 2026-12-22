@@ -1,12 +1,12 @@
-name: Cloudflare Deploy (Wrangler)
 slug: cloudflare-deploy
-version: 1.0.0
-description: Deploy Worker và trang web tĩnh lên Cloudflare bằng Wrangler, dùng lại API token của kết nối Cloudflare. Chạy được ở mọi bộ não, kể cả bộ não API không có lệnh shell.
+name: Cloudflare Deploy (Wrangler)
 author: Naota
-enabled: true
+version: 1.0.0
+description: Đưa Worker và trang web tĩnh lên Cloudflare bằng Wrangler, dùng luôn API token đã lưu trong kết nối Cloudflare. Bộ não nào cũng dùng được, kể cả bộ não API không có lệnh shell.
 min_mode: full
+enabled: true
+hooks: []
 tools:
   - cf_deploy_check
   - cf_worker_deploy
   - cf_pages_deploy
-hooks: []

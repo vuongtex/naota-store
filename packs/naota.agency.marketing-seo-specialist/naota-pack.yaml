@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-seo-specialist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên gia SEO", en: "SEO Specialist"}
-description: {vi: "SEO kỹ thuật, tối ưu nội dung, xây uy tín liên kết và tăng lượt tìm kiếm tự nhiên. Kéo traffic bền vững bằng chiến lược dựa trên dữ liệu.",
+description: {vi: "Giúp trang web lên cao trên Google để có khách tự tìm đến. Sửa lỗi kỹ thuật, tối ưu nội dung và tăng liên kết từ trang khác.",
               en: "Expert search engine optimization strategist specializing in technical SEO, content optimization, link authority building, and organic search growth. Drives sustainable traffic through data-driven search strategies."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-seo-specialist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-seo-specialist]

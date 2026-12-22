@@ -1,80 +1,67 @@
 {
   "id": "webcake-landing",
+  "category": "Marketing",
   "name": "Webcake Landing",
   "icon": "assets/webcake.jpg",
-  "category": "Marketing",
-  "description": "Để AI tự thiết kế và sửa landing page Webcake bằng lời nói (tạo trang, sửa section, publish...). Chạy local qua npx, mỗi tài khoản 1 JWT.",
-  "group": "webcake",
-  "group_line": "Chạy trên máy: dán JWT, token nằm lại máy bạn và đi thẳng tới Webcake, không qua máy chủ trung gian. Cần máy có Node.js.",
   "status": "ready",
-  "transport": "stdio",
-  "command": "npx",
-  "args": [
-    "-y",
-    "webcake-landing-mcp@latest"
-  ],
-  "lenh_cu": [
-    {
-      "command": "npx",
-      "args": [
-        "-y",
-        "webcake-landing-mcp"
-      ]
-    }
-  ],
+  "default_perm": "safe",
+  "group": "webcake",
+  "group_line": "Chạy ngay trên máy bạn: dán JWT, token ở lại trên máy và gửi thẳng tới Webcake, không đi qua máy chủ nào khác. Máy cần có Node.js.",
+  "description": "Nhờ AI thiết kế và sửa landing page Webcake chỉ bằng lời nói (tạo trang, sửa section, đăng trang...). Chạy trên máy qua npx, mỗi tài khoản dùng một JWT.",
+  "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang có sẵn.\n\nToàn quyền: thêm việc ĐĂNG trang ra công khai. Trang đã đăng thì người ngoài vào xem được ngay.\n\nGiữ JWT kỹ như mật khẩu, vì có nó là vào thẳng tài khoản Webcake của bạn.",
   "requires": {
     "node": ">=18"
   },
+  "command": "npx",
+  "args": ["-y", "webcake-landing-mcp@latest"],
+  "lenh_cu": [
+    {
+      "command": "npx",
+      "args": ["-y", "webcake-landing-mcp"]
+    }
+  ],
+  "transport": "stdio",
   "env": {
     "WEBCAKE_ENV": "prod"
+  },
+  "tool_meta": {
+    "danger": ["publish_page"],
+    "write": [
+      "new_element",
+      "ingest_html",
+      "upload_images",
+      "layout",
+      "create_page",
+      "patch_page",
+      "update_page",
+      "add_section",
+      "new_page_skeleton",
+      "ingest_url"
+    ]
   },
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "api_key",
-        "label": "JWT / API key Webcake",
-        "placeholder": "Dán JWT từ webcake.io...",
-        "env": "WEBCAKE_JWT"
+        "env": "WEBCAKE_JWT",
+        "label": "JWT (API key) của Webcake",
+        "placeholder": "Dán JWT lấy từ webcake.io..."
       },
       {
         "key": "org_id",
-        "label": "Org ID (tuỳ chọn - khi tài khoản có nhiều tổ chức)",
-        "placeholder": "Để trống nếu chỉ có 1 tổ chức",
         "env": "WEBCAKE_ORG_ID",
+        "label": "Org ID (không bắt buộc, dùng khi tài khoản có nhiều tổ chức)",
+        "placeholder": "Chỉ có 1 tổ chức thì để trống",
         "optional": true
       }
     ],
-    "guide": "Vào webcake.io > Cài đặt > Mã truy cập > Tạo API keys (JWT), rồi dán vào đây.\n\nCoi JWT như mật khẩu.",
-    "guide_url": "https://docs.pancake.biz/landing/st-f7/st-p3?lang=vi"
+    "guide_url": "https://docs.pancake.biz/landing/st-f7/st-p3?lang=vi",
+    "guide": "Mở webcake.io > Cài đặt > Mã truy cập > Tạo API keys (JWT), sao chép rồi dán vào đây.\n\nGiữ JWT kỹ như mật khẩu."
   },
   "validate": {
-    "tool": "list_organizations",
     "args": {},
-    "label_paths": [
-      "organizations.0.name",
-      "data.0.name",
-      "0.name",
-      "name"
-    ]
-  },
-  "tool_meta": {
-    "write": [
-      "create_page",
-      "update_page",
-      "patch_page",
-      "add_section",
-      "new_element",
-      "new_page_skeleton",
-      "layout",
-      "ingest_html",
-      "ingest_url",
-      "upload_images"
-    ],
-    "danger": [
-      "publish_page"
-    ]
-  },
-  "risk": "Mức Ghi nháp (mặc định) cho phép Naota TẠO và SỬA trang landing thật trong tài khoản của bạn, kể cả trang đang có.\n\nMức Toàn quyền thêm quyền ĐĂNG trang lên công khai. Trang đã đăng là người ngoài xem được ngay.\n\nCoi JWT như mật khẩu: nó vào thẳng tài khoản Webcake của bạn.",
-  "default_perm": "safe"
+    "tool": "list_organizations",
+    "label_paths": ["organizations.0.name", "data.0.name", "0.name", "name"]
+  }
 }

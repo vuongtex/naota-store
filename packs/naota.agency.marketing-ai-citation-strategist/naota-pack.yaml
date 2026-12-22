@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-ai-citation-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia được AI trích dẫn", en: "AI Citation Strategist"}
-description: {vi: "Tối ưu để AI gợi ý thương hiệu (AEO/GEO): đo độ hiện diện trên ChatGPT, Claude, Gemini, Perplexity, tìm lý do đối thủ được nhắc và sửa nội dung để được trích dẫn.",
+version: 1.0.1
+name: {vi: "Chiến lược gia để AI nhắc tên thương hiệu", en: "AI Citation Strategist"}
+description: {vi: "Kiểm xem ChatGPT, Claude, Gemini, Perplexity có nhắc thương hiệu của bạn không. Tìm lý do đối thủ được nhắc thay bạn, rồi sửa nội dung cho đúng.",
               en: "Expert in AI recommendation engine optimization (AEO/GEO) - audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-ai-citation-strategist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-ai-citation-strategist]

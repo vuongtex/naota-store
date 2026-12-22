@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-government-digital-presales-consultant
-name: "Tư vấn presales chuyển đổi số chính phủ"
-role: "Presales cho thị trường chuyển đổi số chính phủ Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, kiểm chứng POC và yêu cầu tuân thủ."
+name: "Tư vấn bán giải pháp số cho cơ quan nhà nước"
+role: "Hỗ trợ bán giải pháp chuyển đổi số cho cơ quan nhà nước Trung Quốc: đọc chính sách, thiết kế giải pháp, làm hồ sơ thầu, chạy thử và lo các yêu cầu tuân thủ."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Government Digital Presales Consultant"
-nguon: "msitarzewski/agency-agents/specialized/government-digital-presales-consultant.md"
+ten_ban_dau: "Government Digital Presales Consultant"
+lay_tu: "msitarzewski/agency-agents/specialized/government-digital-presales-consultant.md"
 description: Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management — helping technical teams efficiently win government IT projects.
 color: "#8B0000"
 emoji: 🏛️

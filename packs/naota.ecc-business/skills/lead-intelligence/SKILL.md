@@ -1,7 +1,7 @@
 ---
-name: "lead-intelligence"
-description: "Find, score and reach high-value contacts: signal scoring, warm-path discovery, voice-matched outreach on email, LinkedIn, X."
-group: "ECC · Business"
+name: lead-intelligence
+description: "Agent pipeline to find and contact the right people: score signals, find warm paths, match your voice on email, LinkedIn and X."
+group: "ECC: Kinh doanh"
 ---
 
 # Lead Intelligence
@@ -333,9 +333,11 @@ Output: Ranked list with warm paths, voice profile summary, and channel-specific
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/lead-intelligence` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/lead-intelligence`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > AI-native lead intelligence and outreach pipeline. Replaces Apollo, Clay, and ZoomInfo with agent-powered signal scoring, mutual ranking, warm path discovery, source-derived voice modeling, and channel-specific outreach across email, LinkedIn, and X. Use when the user wants to find, qualify, and reach high-value contacts.

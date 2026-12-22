@@ -1,7 +1,7 @@
 ---
-name: "build-mcp-app"
-description: "Add interactive UI widgets to an MCP server (MCP apps, embedded resources)."
-group: "Claude · MCP dev"
+name: build-mcp-app
+description: "Make an MCP app: tools that show interactive UI in the chat, such as forms, pickers, dashboards or confirm dialogs."
+group: "Claude: Làm MCP"
 version: 0.1.0
 ---
 
@@ -394,9 +394,11 @@ Open `http://localhost:3000/widget-preview?payload={"rows":[...]}` in a normal b
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/mcp-server-dev/skills/build-mcp-app`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > This skill should be used when the user wants to build an "MCP app", add "interactive UI" or "widgets" to an MCP server, "render components in chat", build "MCP UI resources", make a tool that shows a "form", "picker", "dashboard" or "confirmation dialog" inline in the conversation, or mentions "apps SDK" in the context of MCP. Use AFTER the build-mcp-server skill has settled the deployment model, or when the user already knows they want UI widgets.

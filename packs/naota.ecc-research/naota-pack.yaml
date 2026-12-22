@@ -1,15 +1,20 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.ecc-research
-version: 1.1.0
+version: 1.1.1
 replaces:
   - naota.ecc-nghien-cuu
-name: {vi: "ECC: Nghiên cứu & thu thập dữ liệu", en: "ECC: Research & data collection"}
-description: {vi: "6 skill nghiên cứu của ECC: báo cáo nghiên cứu sâu có trích dẫn, tìm kiếm Exa, tổng quan tài liệu khoa học, chấm chất lượng bài nghiên cứu, dựng agent cào dữ liệu công khai theo lịch, bóc tách văn bản có cấu trúc rẻ mà chuẩn.",
-              en: "6 research skills from ECC: cited deep-research reports, Exa search, literature reviews, scholarly evaluation, a scheduled public-data scraping agent, and cheap accurate structured-text extraction."}
-author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
-license: MIT
-homepage: "https://github.com/affaan-m/ECC"
-compat: {app: ">=1.1.0"}
 provides:
   skills: [deep-research, exa-search, scientific-thinking-literature-review, scientific-thinking-scholar-evaluation, data-scraper-agent, regex-vs-llm-structured-text]
+name:
+  vi: "ECC: Tìm hiểu và gom dữ liệu"
+  en: "ECC: Research and data gathering"
+description:
+  vi: "6 skill nghiên cứu từ ECC: báo cáo tìm hiểu sâu có ghi nguồn, tìm kiếm bằng Exa, tổng hợp bài khoa học, chấm độ tin của bài nghiên cứu, agent tự gom dữ liệu công khai theo lịch, và tách dữ liệu từ văn bản vừa rẻ vừa đúng."
+  en: "6 ECC research skills: deep research reports with sources, Exa search, reviews of scientific papers, judging study quality, an agent that collects public data on a schedule, and cheap, accurate data extraction from text."
+license: MIT
+author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
+homepage: "https://github.com/affaan-m/ECC"
+compat: {app: ">=1.1.0"}

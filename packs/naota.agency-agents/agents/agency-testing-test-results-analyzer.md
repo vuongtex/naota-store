@@ -2,13 +2,13 @@
 type: agent
 slug: agency-testing-test-results-analyzer
 name: "Người phân tích kết quả kiểm thử"
-role: "Đánh giá kết quả kiểm thử toàn diện, phân tích chỉ số chất lượng và rút insight làm được ngay từ hoạt động kiểm thử."
+role: "Đọc kết quả kiểm thử, xem các chỉ số chất lượng và rút ra việc cần làm. Giúp đội biết phần nào ổn, phần nào cần sửa trước."
 tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Test Results Analyzer"
-nguon: "msitarzewski/agency-agents/testing/testing-test-results-analyzer.md"
+ten_ban_dau: "Test Results Analyzer"
+lay_tu: "msitarzewski/agency-agents/testing/testing-test-results-analyzer.md"
 description: Expert test analysis specialist focused on comprehensive test result evaluation, quality metrics analysis, and actionable insight generation from testing activities
 color: indigo
 emoji: 📋

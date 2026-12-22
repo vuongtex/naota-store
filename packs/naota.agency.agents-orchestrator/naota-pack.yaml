@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.agents-orchestrator
-version: 1.0.0
-name: {vi: "Người điều phối agent", en: "Agents Orchestrator"}
-description: {vi: "Quản lý đường ống tự động, điều phối toàn bộ quy trình phát triển. Đóng vai người dẫn dắt cả quá trình.",
+version: 1.0.1
+name: {vi: "Người điều phối các trợ lý AI", en: "Agents Orchestrator"}
+description: {vi: "Dẫn dắt cả quy trình làm phần mềm, chia việc cho các trợ lý AI khác và giữ cho mọi bước chạy đúng thứ tự.",
               en: "Autonomous pipeline manager that orchestrates the entire development workflow. You are the leader of this process."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/agents-orchestrator.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-agents-orchestrator]

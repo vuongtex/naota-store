@@ -1,7 +1,7 @@
 ---
-name: "meeting-action-items"
+name: meeting-action-items
 description: "Turn meeting notes into cited decisions, owners, tickets."
-group: "Hermes · Office"
+group: "Hermes: Văn phòng"
 version: 0.1.0
 author: Ben Barclay (benbarclay), Hermes Agent
 license: MIT
@@ -89,5 +89,7 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/productivity/meeting-action-items` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/meeting-action-items`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

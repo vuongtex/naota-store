@@ -1,7 +1,7 @@
 ---
-name: "himalaya"
+name: himalaya
 description: "Himalaya CLI: IMAP/SMTP email from terminal."
-group: "Hermes · Inbox & web"
+group: "Hermes: Thư và web"
 version: 1.1.0
 author: community
 license: MIT
@@ -306,5 +306,7 @@ RUST_LOG=trace RUST_BACKTRACE=1 himalaya envelope list
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/email/himalaya` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/email/himalaya`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

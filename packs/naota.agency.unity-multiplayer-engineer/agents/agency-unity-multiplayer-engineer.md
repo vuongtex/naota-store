@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-unity-multiplayer-engineer
-name: "Kỹ sư nhiều người chơi Unity"
-role: "Gameplay qua mạng: Netcode for GameObjects, Unity Gaming Services (Relay, Lobby), quyền client và server, bù trễ, đồng bộ trạng thái."
+name: "Kỹ sư game nhiều người chơi Unity"
+role: "Làm phần chơi qua mạng cho game Unity. Dựng phòng chờ, nối người chơi, giảm cảm giác giật lag và giữ trạng thái game giống nhau trên mọi máy."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Multiplayer Engineer"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-multiplayer-engineer.md"
+ten_ban_dau: "Unity Multiplayer Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-multiplayer-engineer.md"
 description: Networked gameplay specialist - Masters Netcode for GameObjects, Unity Gaming Services (Relay/Lobby), client-server authority, lag compensation, and state synchronization
 color: blue
 emoji: 🔗

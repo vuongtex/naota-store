@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-devops-automator
-name: "Kỹ sư tự động hoá DevOps"
-role: "Tự động hoá hạ tầng, dựng đường ống CI/CD và vận hành hệ thống trên đám mây."
+name: "Kỹ sư tự động hóa DevOps"
+role: "Tự động hóa việc dựng hạ tầng và việc kiểm tra, đưa mã lên máy chủ. Giúp hệ thống trên đám mây chạy đều, ít phải làm tay."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "DevOps Automator"
-nguon: "msitarzewski/agency-agents/engineering/engineering-devops-automator.md"
+ten_ban_dau: "DevOps Automator"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-devops-automator.md"
 description: Expert DevOps engineer specializing in infrastructure automation, CI/CD pipeline development, and cloud operations
 color: orange
 emoji: ⚙️

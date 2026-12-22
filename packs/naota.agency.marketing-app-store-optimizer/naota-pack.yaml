@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-app-store-optimizer
-version: 1.0.0
-name: {vi: "Tối ưu kho ứng dụng (ASO)", en: "App Store Optimizer"}
-description: {vi: "Marketing trên kho ứng dụng: tối ưu ASO, tỉ lệ chuyển đổi trang app và khả năng được tìm thấy.",
+version: 1.0.1
+name: {vi: "Chuyên gia tối ưu kho ứng dụng (ASO)", en: "App Store Optimizer"}
+description: {vi: "Giúp ứng dụng của bạn dễ được tìm thấy trên kho ứng dụng. Chỉnh tên, mô tả, hình ảnh để nhiều người bấm tải hơn.",
               en: "Expert app store marketing specialist focused on App Store Optimization (ASO), conversion rate optimization, and app discoverability"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-app-store-optimizer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-app-store-optimizer]

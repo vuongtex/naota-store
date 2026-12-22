@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.n8n
-version: 1.0.2
+version: 1.0.3
 name: {vi: "n8n"}
-description: {vi: "Điều khiển n8n của bạn: tìm và đọc workflow, xem lịch sử chạy, tạo và sửa workflow, chạy workflow - qua MCP chính chủ của n8n. Cần địa chỉ n8n của bạn + MCP Access Token."}
+description: {vi: "Cho Naota làm việc với n8n của bạn qua máy chủ MCP do n8n làm: tìm và đọc workflow, xem các lần chạy, tạo và sửa workflow, bấm chạy workflow. Bạn cần địa chỉ trang n8n và một MCP Access Token."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

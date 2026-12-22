@@ -1,56 +1,24 @@
 {
   "id": "higgsfield",
   "name": "Higgsfield",
-  "icon": "assets/higgsfield.png",
   "category": "Sáng tạo",
-  "description": "Tạo và chỉnh ảnh/video bằng AI của Higgsfield qua MCP chính chủ: sinh ảnh, sinh video, nâng nét (upscale), mở rộng khung hình, xoá nền, cắt nhân vật, điều khiển chuyển động. Đăng nhập Higgsfield 1 chạm - không cần tạo app hay dán key. Lưu ý: mỗi lần tạo/chỉnh tiêu credit Higgsfield của bạn.",
+  "icon": "assets/higgsfield.png",
   "status": "beta",
+  "description": "Làm và sửa ảnh, video bằng AI của Higgsfield qua máy chủ MCP do chính Higgsfield làm: tạo ảnh, tạo video, làm ảnh nét hơn (upscale), nới rộng khung hình, xoá nền, tách nhân vật, điều khiển chuyển động. Đăng nhập Higgsfield một lần bấm, không cần tạo app hay dán key. Cần biết: mỗi lần tạo hay sửa sẽ trừ credit Higgsfield của bạn.",
   "transport": "http",
   "url": "https://mcp.higgsfield.ai/mcp",
+  "default_perm": "safe",
+  "tool_meta": {
+    "danger": ["*subscription*", "*purchase*", "*billing*", "*cancel*", "*delete*"],
+    "write": ["*restyle*", "*enhance*", "*submit*", "*run*", "*clip*", "*edit*", "*remove*", "*motion*",
+              "*recast*", "*reframe*", "*expand*", "*upscale*", "*video*", "*image*", "*create*", "*generate*"],
+    "read": ["*result*", "*fetch*", "*info*", "*credit*", "*balance*", "*history*", "*status*", "*get*", "*list*"]
+  },
+  "risk": "Higgsfield dùng để TẠO nội dung. Mỗi lần tạo hoặc sửa ảnh, video là TRỪ CREDIT bạn đã nạp trước trong tài khoản Higgsfield.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc xoá và thanh toán thì bị chặn.\n\nNếu muốn Naota chỉ xem lịch sử và kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nHiggsfield chưa công bố tên chính xác của các lệnh, nên Naota xếp quyền theo cách đoán tên.",
   "auth": {
     "type": "oauth",
     "fields": [],
-    "guide": "Bấm Kết nối rồi đăng nhập tài khoản Higgsfield và cấp quyền.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của Higgsfield, không cần tạo app hay dán key.\n\nCần có credit trong tài khoản Higgsfield để tạo ảnh hoặc video. Xong là Naota vẽ được ngay trong chat.",
-    "guide_url": "https://higgsfield.ai/mcp"
-  },
-  "tool_meta": {
-    "read": [
-      "*list*",
-      "*get*",
-      "*status*",
-      "*history*",
-      "*balance*",
-      "*credit*",
-      "*info*",
-      "*fetch*",
-      "*result*"
-    ],
-    "write": [
-      "*generate*",
-      "*create*",
-      "*image*",
-      "*video*",
-      "*upscale*",
-      "*expand*",
-      "*reframe*",
-      "*recast*",
-      "*motion*",
-      "*remove*",
-      "*edit*",
-      "*clip*",
-      "*run*",
-      "*submit*",
-      "*enhance*",
-      "*restyle*"
-    ],
-    "danger": [
-      "*delete*",
-      "*cancel*",
-      "*billing*",
-      "*purchase*",
-      "*subscription*"
-    ]
-  },
-  "default_perm": "safe",
-  "risk": "Higgsfield là công cụ TẠO nội dung: mỗi lần sinh hoặc chỉnh ảnh, video sẽ TIÊU CREDIT trả trước trong tài khoản Higgsfield của bạn.\n\nMặc định để mức Ghi nháp để Naota tạo được nội dung ngay, đồng thời chặn các thao tác xoá và thanh toán.\n\nMuốn Naota chỉ xem lịch sử và kết quả mà không tự tạo (đỡ tốn credit) thì hạ xuống Chỉ đọc. Muốn mở tất cả thì nâng Toàn quyền.\n\nTên tool chính xác của Higgsfield chưa công bố nên phân loại quyền dựa trên heuristic."
+    "guide_url": "https://higgsfield.ai/mcp",
+    "guide": "Bấm Kết nối, đăng nhập tài khoản Higgsfield rồi cho phép.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của Higgsfield, nên bạn không cần tạo app hay dán key.\n\nTài khoản Higgsfield phải còn credit thì mới tạo được ảnh hay video. Nối xong là Naota vẽ được ngay trong khung chat."
+  }
 }

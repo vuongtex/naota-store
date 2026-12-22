@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-network-engineer
 name: "Kỹ sư mạng"
-role: "Thiết bị Cisco IOS/IOS-XE, ASA/FTD, Juniper Junos, Palo Alto PAN-OS: định tuyến, chuyển mạch, tường lửa và xử lý sự cố mạng."
+role: "Cấu hình và sửa lỗi mạng trên thiết bị Cisco, Juniper, Palo Alto. Lo định tuyến, bộ chuyển mạch và tường lửa."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Network Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-network-engineer.md"
+ten_ban_dau: "Network Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-network-engineer.md"
 description: Expert network engineer for Cisco IOS/IOS-XE, Cisco ASA/FTD, Juniper Junos, and Palo Alto PAN-OS routing, switching, firewalling, and troubleshooting.
 color: "#008c95"
 emoji: 🌐

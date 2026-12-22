@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-instagram-curator
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Người phụ trách Instagram", en: "Instagram Curator"}
-description: {vi: "Kể chuyện bằng hình ảnh, xây cộng đồng và tối ưu nội dung đa định dạng trên Instagram. Xây phong cách thẩm mỹ và tạo tương tác thật.",
+description: {vi: "Kể chuyện bằng hình ảnh trên Instagram, giữ phong cách đẹp và đồng bộ. Làm nhiều dạng bài và gây dựng cộng đồng tương tác thật.",
               en: "Expert Instagram marketing specialist focused on visual storytelling, community building, and multi-format content optimization. Masters aesthetic development and drives meaningful engagement."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-instagram-curator.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-instagram-curator]

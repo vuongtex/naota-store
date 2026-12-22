@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-global-podcast-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia podcast toàn cầu", en: "Global Podcast Strategist"}
-description: {vi: "Định vị chương trình, phát triển thính giả, chiến lược nội dung và kiếm tiền. Biến ý tưởng thành thương hiệu âm thanh có uy tín trên Spotify, Apple Podcasts, YouTube.",
+version: 1.0.1
+name: {vi: "Chiến lược gia podcast quốc tế", en: "Global Podcast Strategist"}
+description: {vi: "Giúp chương trình podcast có chỗ đứng riêng, có thêm người nghe và kiếm được tiền. Biến ý tưởng thô thành thương hiệu âm thanh uy tín.",
               en: "Expert podcast growth specialist focused on show positioning, audience development, content strategy, and monetisation. Transforms raw ideas into authoritative audio brands that compound listeners and revenue over time on Spotify, Apple Podcasts, and YouTube."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-global-podcast-strategist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-global-podcast-strategist]

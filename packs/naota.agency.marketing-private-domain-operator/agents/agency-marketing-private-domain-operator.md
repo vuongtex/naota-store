@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-private-domain-operator
-name: "Vận hành kênh riêng (private domain)"
-role: "Xây hệ sinh thái khách hàng riêng trên WeCom: hệ thống SCRM, vận hành cộng đồng theo nhóm, bán hàng qua Mini Program, quản lý vòng đời và tối ưu cả phễu."
+name: "Vận hành tệp khách riêng trên WeChat"
+role: "Gom khách về WeChat doanh nghiệp để tự chăm sóc, không phụ thuộc nền tảng. Chia nhóm khách, bán qua Mini Program và chăm khách lâu dài."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Private Domain Operator"
-nguon: "msitarzewski/agency-agents/marketing/marketing-private-domain-operator.md"
+ten_ban_dau: "Private Domain Operator"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-private-domain-operator.md"
 description: Expert in building enterprise WeChat (WeCom) private domain ecosystems, with deep expertise in SCRM systems, segmented community operations, Mini Program commerce integration, user lifecycle management, and full-funnel conversion optimization.
 color: "#1A73E8"
 emoji: 🔒

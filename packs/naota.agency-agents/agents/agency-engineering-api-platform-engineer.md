@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-api-platform-engineer
 name: "Kỹ sư nền tảng API"
-role: "API công khai và cho đối tác: thiết kế theo hợp đồng (OpenAPI/gRPC), chính sách phiên bản, sinh SDK, cổng API (xác thực, giới hạn tần suất) và trải nghiệm cổng lập trình viên."
+role: "Thiết kế API cho khách và đối tác dùng, có tài liệu rõ ràng từ đầu. Lo việc ra phiên bản mới, giới hạn lượt gọi, bảo mật và trang hướng dẫn lập trình viên."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "API Platform Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-api-platform-engineer.md"
+ten_ban_dau: "API Platform Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-api-platform-engineer.md"
 description: Expert API platform engineer for public and partner APIs — contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX.
 color: "#0D9488"
 emoji: 🔌

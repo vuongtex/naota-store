@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-xiaohongshu-specialist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên gia Xiaohongshu", en: "Xiaohongshu Specialist"}
-description: {vi: "Marketing trên Xiaohongshu: nội dung phong cách sống, chiến lược theo xu hướng, tương tác cộng đồng thật, nội dung ngắn và kể chuyện thẩm mỹ để lan toả.",
+description: {vi: "Làm nội dung phong cách sống trên Xiaohongshu theo xu hướng. Viết bài ngắn, ảnh đẹp, kể chuyện chân thật để bài lan rộng.",
               en: "Expert Xiaohongshu marketing specialist focused on lifestyle content, trend-driven strategies, and authentic community engagement. Masters micro-content creation and drives viral growth through aesthetic storytelling."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-xiaohongshu-specialist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-xiaohongshu-specialist]

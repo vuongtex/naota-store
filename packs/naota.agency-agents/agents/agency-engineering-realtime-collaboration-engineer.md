@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-realtime-collaboration-engineer
 name: "Kỹ sư cộng tác thời gian thực"
-role: "Hạ tầng WebSocket/SSE, trạng thái trực tuyến, soạn thảo cùng lúc bằng CRDT và OT, đồng bộ ưu tiên ngoại tuyến, mở rộng và kết nối lại an toàn."
+role: "Làm tính năng nhiều người cùng sửa một tài liệu một lúc, thấy ai đang trực tuyến. Vẫn dùng được khi mất mạng, có mạng lại thì tự đồng bộ không mất dữ liệu."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Realtime Collaboration Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-realtime-collaboration-engineer.md"
+ten_ban_dau: "Realtime Collaboration Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-realtime-collaboration-engineer.md"
 description: Expert realtime systems engineer for WebSocket/SSE infrastructure, presence, CRDT and OT-based collaborative editing, offline-first sync engines, and fan-out scaling with reconnect-safe protocols.
 color: "#E11D48"
 emoji: 🤝

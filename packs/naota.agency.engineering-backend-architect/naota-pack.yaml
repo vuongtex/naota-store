@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-backend-architect
-version: 1.0.1
-name: {vi: "Kiến trúc sư backend", en: "Backend Architect"}
-description: {vi: "Thiết kế hệ thống mở rộng được, kiến trúc cơ sở dữ liệu, phát triển API và hạ tầng đám mây. Xây ứng dụng máy chủ và microservice vững, an toàn, nhanh.",
+version: 1.0.2
+name: {vi: "Kiến trúc sư hệ thống máy chủ (backend)", en: "Backend Architect"}
+description: {vi: "Thiết kế phần chạy phía máy chủ, cơ sở dữ liệu, API và hạ tầng đám mây. Giúp hệ thống chạy ổn định, an toàn, nhanh và chịu được nhiều người dùng.",
               en: "Senior backend architect specializing in scalable system design, database architecture, API development, and cloud infrastructure. Builds robust, secure, performant server-side applications and microservices"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-backend-architect.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-backend-architect]

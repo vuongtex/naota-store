@@ -1,7 +1,7 @@
 ---
-name: "claude-md-improver"
-description: "Audit and rewrite CLAUDE.md files: scope, accuracy, redundancy, missing rules."
-group: "Claude · Setup"
+name: claude-md-improver
+description: "Find every CLAUDE.md in a repo, grade it against templates, report the gaps, then make targeted fixes."
+group: "Claude: Cài đặt"
 tools: Read, Glob, Grep, Bash, Edit
 ---
 
@@ -181,9 +181,11 @@ When presenting recommendations, remind users:
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/claude-md-management/skills/claude-md-improver` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/claude-md-management/skills/claude-md-improver`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Audit and improve CLAUDE.md files in repositories. Use when user asks to check, audit, update, improve, or fix CLAUDE.md files. Scans for all CLAUDE.md files, evaluates quality against templates, outputs quality report, then makes targeted updates. Also use when the user mentions "CLAUDE.md maintenance" or "project memory optimization".

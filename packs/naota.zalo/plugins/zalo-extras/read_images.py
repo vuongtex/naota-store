@@ -1,22 +1,25 @@
-"""Part of the `zalo-extras` plugin (naota.zalo store pack): read the IMAGES people post in a Zalo group.
+"""zalo-extras, image reading module: the `zalo_read_images` tool.
 
-Why this exists: the Zalo MCP alone cannot read images in group chats. There are three gaps stacked on top of each other:
-  1. A group photo arrives with `msgType: "chat.photo"`, which is not on the MCP's auto-download list (`image`, `video`...), so it is
-     never fetched. The buffered message only carries the CDN link.
-  2. `zalo_view_media` downloads to `~/.zalo-agent-cli/media/` (outside the brain, so the brain's file tools refuse it), pops the image
-     open in the server machine's own viewer (a window on Windows, an error on a VPS), and answers with a bare path.
-  3. The hub only forwards text, and the six API engines never send image input, so even a path inside the brain shows them nothing.
-On top of that the MCP buffer forgets everything after 2 hours and only holds what arrived since the MCP process started.
+Problem. A model on Naota could not see the photos people post in a Zalo group, for several reasons at once:
 
-What this tool does instead:
-  - asks Zalo itself for the group's recent messages through the same CLI the other Zalo plugins rerun (`group history`, see
-    `server/zalo_cli.py`), so it is not bounded by the MCP buffer; for a private chat (no group history command) or when the CLI fails it
-    falls back to the MCP buffer;
-  - downloads each photo into `attachments/zalo/<thread>/` of the brain, so it can be embedded in chat and opened by any engine;
-  - lets ChatGPT on the signed-in plan look at the photos and describe them (`server/image_vision.py`), so engines without eyes still
-    learn what is in them. Claude Code and Codex can skip that and open the file themselves.
+* A group photo arrives as message type `chat.photo`. The Zalo MCP only auto-downloads a few other types, so the
+  photo itself is never fetched; the buffered message holds just a CDN link.
+* `zalo_view_media` saves into the CLI's own media folder (outside the brain, where brain file tools will not go),
+  tries to open a viewer window on the server, and replies with a bare path.
+* Tool results reach the API engines as text only, so even a path inside the brain shows them nothing.
+* The MCP buffer keeps two hours of messages, and only since its process started.
 
-`min_mode: safe`: it writes files into the brain (and spends ChatGPT quota when describing), it sends nothing to Zalo.
+What the tool does.
+
+1. Reads the recent messages of the chat straight from Zalo with `group history` of the naota-zalo CLI (the same
+   CLI and session as the other Zalo tools, see `server/zalo_cli.py`). A private chat has no such command, and the
+   command can fail, so the MCP buffer is the fallback.
+2. Saves every chosen photo under `attachments/zalo/<thread>/` in the brain, where every engine can open it and the
+   chat can embed it.
+3. Asks ChatGPT on the owner's signed-in plan to look at the saved photos (`server/image_vision.py`), so engines
+   without eyes still learn what they show. Claude Code and Codex may skip that and open the files themselves.
+
+Level `safe`: files are written into the brain (and ChatGPT quota may be spent); nothing is sent to Zalo.
 """
 from __future__ import annotations
 
@@ -24,397 +27,494 @@ import asyncio
 import ipaddress
 import json
 import re
-from datetime import datetime
 from pathlib import Path
-from typing import Any, List, Optional, Tuple
 from urllib.parse import urlparse
+from datetime import datetime
+from typing import Any, Optional
 
-import httpx
-
+# Modules of NAOTA core (server/ is on sys.path when a plugin runs), then the HTTP client NAOTA itself depends on.
 import image_gen
 import image_vision
 import zalo_cli
+import httpx
 
-DEFAULT_COUNT = 30            # recent messages scanned for photos
-MAX_COUNT = 100               # `group history -n` beyond this is slow and rarely what was meant
-DEFAULT_IMAGES = 4
-MAX_IMAGES = 8
-MAX_BYTES = image_gen.MAX_REF_BYTES     # same cap ChatGPT accepts, so every saved photo can also be described
-DOWNLOAD_TIMEOUT = 60
-MAX_REDIRECTS = 3
-HISTORY_TIMEOUT = 60
-# #1221: Zalo answers `group history` with a 404 now and then, for one group and not another in the same run, while the
-# photos are still there. One more try after a short pause is cheap; a loop every 30 minutes covers the rest.
-HISTORY_RETRY_PAUSE = 3
-# A timeout is not retried: the history read already waits up to HISTORY_TIMEOUT, a second one would double that.
-_TRANSIENT = ("404", "econnreset", "socket hang up", "network")
-_EXT_BY_TYPE = {"image/jpeg": ".jpg", "image/jpg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}
-_EXT_RE = re.compile(r"\.(jpe?g|png|webp|gif)$", re.IGNORECASE)
-_SAFE_ID = re.compile(r"[^0-9A-Za-z_-]")
+TOOL_NAME = "zalo_read_images"
 
+SCAN_DEFAULT = 30             # how many recent messages are searched for photos
+SCAN_MAX = 100                # a longer `group history -n` is slow and is rarely what the caller meant
+PHOTOS_DEFAULT = 4
+PHOTOS_MAX = 8
+BYTE_CAP = image_gen.MAX_REF_BYTES      # the size ChatGPT accepts, so any saved photo can also be described
+FETCH_TIMEOUT = 60
+REDIRECT_LIMIT = 3
+HISTORY_WAIT = 60
+# Issue 1221: now and then Zalo answers `group history` with a 404 for one group while another works in the same run,
+# and the photos are still there. One retry after a short pause costs little; a 30 minute loop covers the rest.
+RETRY_PAUSE = 3
+# Words that mark a history failure as passing. A timeout is not among them: the read already waited HISTORY_WAIT,
+# and a second wait would double it.
+_PASSING_FAILURE_WORDS = ("404", "econnreset", "socket hang up", "network")
 
-# ============================================================
-# Reading messages (pure, tested without network)
-# ============================================================
-def _content_dict(content: Any) -> dict:
-    """Attachment content as a dict. Text messages carry a plain string; some payloads wrap the object as a JSON string."""
-    if isinstance(content, dict):
-        return content
-    if isinstance(content, str) and content.strip().startswith("{"):
-        try:
-            got = json.loads(content)
-            return got if isinstance(got, dict) else {}
-        except ValueError:
-            return {}
-    return {}
+_SUFFIX_FOR_TYPE = {"image/jpeg": ".jpg", "image/jpg": ".jpg", "image/png": ".png",
+                    "image/webp": ".webp", "image/gif": ".gif"}
+_SUFFIX_IN_PATH = re.compile(r"\.(jpe?g|png|webp|gif)$", re.IGNORECASE)
+_UNSAFE_CHARS = re.compile(r"[^0-9A-Za-z_-]")
+_REDIRECT_CODES = frozenset({301, 302, 303, 307, 308})
+_BLOCKED_HOST_ENDINGS = (".localhost", ".local", ".internal")
+_SELF_LABEL = "(chính tài khoản này)"
 
 
-def is_photo_type(msg_type: Any) -> bool:
-    t = str(msg_type or "").lower()
-    return "photo" in t or t in ("image", "chat.image")
+def _clean_id(value: Any, width: int) -> str:
+    return _UNSAFE_CHARS.sub("_", str(value or ""))[:width]
 
 
-def photo_url(content: Any) -> str:
-    """Best link to a photo: `href` (full size), then the HD link inside `params`, then the thumbnail."""
-    c = _content_dict(content)
-    for k in ("href", "hdUrl", "normalUrl", "url"):
-        v = str(c.get(k) or "").strip()
-        if v.startswith("http"):
-            return v
-    params = _content_dict(c.get("params"))
-    for k in ("hd", "rawUrl", "url"):
-        v = str(params.get(k) or "").strip()
-        if v.startswith("http"):
-            return v
-    v = str(c.get("thumb") or "").strip()
-    return v if v.startswith("http") else ""
+# ---- Turning raw messages into photo records (pure, no network) ------------------------------------------------
+
+def _as_mapping(raw: Any) -> dict:
+    """Attachment content as a dict. Text messages carry a plain string; some payloads wrap the object in JSON text."""
+    if isinstance(raw, dict):
+        return raw
+    if not (isinstance(raw, str) and raw.strip().startswith("{")):
+        return {}
+    try:
+        decoded = json.loads(raw)
+    except ValueError:
+        return {}
+    return decoded if isinstance(decoded, dict) else {}
 
 
-def _caption(content: Any) -> str:
-    c = _content_dict(content)
-    for k in ("title", "description"):
-        v = str(c.get(k) or "").strip()
-        if v and not v.startswith("{") and not v.startswith("http"):
-            return v[:500]
+def looks_like_photo(kind: Any) -> bool:
+    name = str(kind or "").lower()
+    return "photo" in name or name in ("image", "chat.image")
+
+
+def _first_link(source: dict, keys) -> str:
+    for key in keys:
+        link = str(source.get(key) or "").strip()
+        if link.startswith("http"):
+            return link
     return ""
 
 
-def _ms(v: Any) -> int:
+def best_link(content: Any) -> str:
+    """Full-size link first (`href` and friends), then the HD link packed in `params`, the thumbnail last."""
+    body = _as_mapping(content)
+    return (_first_link(body, ("href", "hdUrl", "normalUrl", "url"))
+            or _first_link(_as_mapping(body.get("params")), ("hd", "rawUrl", "url"))
+            or _first_link(body, ("thumb",)))
+
+
+def _usable_caption(text: Any) -> str:
+    """A caption, unless it is empty, a link or JSON; at most 500 characters."""
+    text = str(text or "").strip()
+    if not text or text.startswith(("{", "http")):
+        return ""
+    return text[:500]
+
+
+def caption_of(content: Any) -> str:
+    body = _as_mapping(content)
+    for key in ("title", "description"):
+        found = _usable_caption(body.get(key))
+        if found:
+            return found
+    return ""
+
+
+def to_millis(value: Any) -> int:
+    """Zalo timestamps come in seconds or in milliseconds; always answer milliseconds (0 when unreadable)."""
     try:
-        n = int(float(v))
+        number = int(float(value))
     except (TypeError, ValueError):
         return 0
-    return n if n > 10**11 else n * 1000      # seconds -> ms
+    return number if number > 10 ** 11 else number * 1000
 
 
-def _messages(data: Any) -> list:
-    msgs = data.get("messages") if isinstance(data, dict) else None
-    return msgs if isinstance(msgs, list) else []
+def _message_list(answer: Any) -> list:
+    items = answer.get("messages") if isinstance(answer, dict) else None
+    return items if isinstance(items, list) else []
 
 
-def photos_from_history(data: Any) -> List[dict]:
-    """Photos in a `group history --json` answer, oldest first."""
-    out = []
-    for m in _messages(data):
-        if not isinstance(m, dict) or not is_photo_type(m.get("msgType")):
+def _record(message_id, sender_id, sender_name, mine, at_ms, caption, link) -> dict:
+    return {"message_id": str(message_id or ""), "sender_id": str(sender_id or ""),
+            "sender_name": str(sender_name or ""), "is_self": bool(mine), "ts": at_ms,
+            "caption": caption, "url": link}
+
+
+def _oldest_first(records: list) -> list:
+    return sorted(records, key=lambda rec: rec["ts"])
+
+
+def history_photos(answer: Any) -> list:
+    """Photo records from a `group history --json` answer, oldest first."""
+    found = []
+    for msg in _message_list(answer):
+        if not isinstance(msg, dict) or not looks_like_photo(msg.get("msgType")):
             continue
-        url = photo_url(m.get("content"))
-        if not url:
-            continue
-        out.append({"message_id": str(m.get("msgId") or m.get("cliMsgId") or ""),
-                    "sender_id": str(m.get("fromUid") or ""), "sender_name": "",
-                    "is_self": bool(m.get("isSelf")), "ts": _ms(m.get("timestamp")),
-                    "caption": _caption(m.get("content")), "url": url})
-    out.sort(key=lambda p: p["ts"])
-    return out
+        link = best_link(msg.get("content"))
+        if link:
+            found.append(_record(msg.get("msgId") or msg.get("cliMsgId"), msg.get("fromUid"), "",
+                                 msg.get("isSelf"), to_millis(msg.get("timestamp")),
+                                 caption_of(msg.get("content")), link))
+    return _oldest_first(found)
 
 
-def photos_from_buffer(data: Any) -> List[dict]:
-    """Photos in a `zalo_get_messages` answer of the MCP (normalized messages with `attachment.url`), oldest first."""
-    out = []
-    for m in _messages(data):
-        if not isinstance(m, dict):
+def buffer_photos(answer: Any) -> list:
+    """Photo records from the MCP's `zalo_get_messages` answer (messages carry `attachment.url`), oldest first."""
+    found = []
+    for msg in _message_list(answer):
+        if not isinstance(msg, dict):
             continue
-        att = m.get("attachment") if isinstance(m.get("attachment"), dict) else {}
-        if not (is_photo_type(m.get("type")) or is_photo_type(att.get("type"))):
+        extra = msg.get("attachment")
+        extra = extra if isinstance(extra, dict) else {}
+        if not (looks_like_photo(msg.get("type")) or looks_like_photo(extra.get("type"))):
             continue
-        url = str(att.get("url") or "").strip()
-        if not url.startswith("http"):
-            continue
-        cap = str(att.get("description") or "").strip()
-        out.append({"message_id": str(m.get("id") or ""), "sender_id": str(m.get("senderId") or ""),
-                    "sender_name": str(m.get("senderName") or ""), "is_self": False, "ts": _ms(m.get("timestamp")),
-                    "caption": "" if cap.startswith(("{", "http")) else cap[:500], "url": url})
-    out.sort(key=lambda p: p["ts"])
-    return out
+        link = str(extra.get("url") or "").strip()
+        if link.startswith("http"):
+            found.append(_record(msg.get("id"), msg.get("senderId"), msg.get("senderName"), False,
+                                 to_millis(msg.get("timestamp")), _usable_caption(extra.get("description")), link))
+    return _oldest_first(found)
 
 
-def pick(photos: List[dict], message_id: str, limit: int) -> List[dict]:
-    """One named message, or the newest `limit` photos (kept oldest first so they read in order)."""
+def choose(records: list, message_id: str, how_many: int) -> list:
+    """The one named message, or else the newest `how_many` records, still in reading order."""
     if message_id:
-        return [p for p in photos if p["message_id"] == message_id]
-    return photos[-limit:] if limit > 0 else []
+        return [rec for rec in records if rec["message_id"] == message_id]
+    if how_many <= 0:
+        return []
+    return records[-how_many:]
 
 
-def url_allowed(url: str) -> bool:
-    """Only https, and never a local or private address: the link comes from a chat message, so it is untrusted input."""
+def link_is_safe(link: str) -> bool:
+    """https to a host name only. The link comes out of a chat message, so local names and raw IPs are refused."""
     try:
-        u = urlparse(url)
+        parts = urlparse(link)
     except ValueError:
         return False
-    host = (u.hostname or "").lower()
-    if u.scheme != "https" or not host or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+    host = (parts.hostname or "").lower()
+    if parts.scheme != "https" or not host:
+        return False
+    if host == "localhost" or host.endswith(_BLOCKED_HOST_ENDINGS):
         return False
     try:
         ipaddress.ip_address(host)
-        return False                    # Zalo's CDN is always a name; a literal IP is not a Zalo photo
     except ValueError:
         return True
+    return False                         # the Zalo CDN always uses names; a bare IP is not one of its photos
 
 
-def extension(url: str, content_type: str = "") -> str:
-    ct = str(content_type or "").split(";")[0].strip().lower()
-    if ct in _EXT_BY_TYPE:
-        return _EXT_BY_TYPE[ct]
-    m = _EXT_RE.search(urlparse(url).path or "")
-    if m:
-        e = m.group(1).lower()
-        return ".jpg" if e == "jpeg" else "." + e
-    return ".jpg"
+def suffix_for(link: str, content_type: str = "") -> str:
+    media = str(content_type or "").split(";")[0].strip().lower()
+    if media in _SUFFIX_FOR_TYPE:
+        return _SUFFIX_FOR_TYPE[media]
+    hit = _SUFFIX_IN_PATH.search(urlparse(link).path or "")
+    if not hit:
+        return ".jpg"
+    ending = hit.group(1).lower()
+    return ".jpg" if ending == "jpeg" else "." + ending
 
 
-def folder_for(vault_root: Optional[str], thread_id: str) -> Tuple[Path, Path]:
-    """(brain root, attachments/zalo/<thread>/). The thread id is reduced to safe characters, so it can never climb out."""
-    vault = image_gen._resolve_vault(vault_root)
-    safe = _SAFE_ID.sub("_", str(thread_id or ""))[:64] or "unknown"
-    return vault, image_gen._attachments_dir(vault) / "zalo" / safe
+def target_folder(vault_root: Optional[str], thread_id: str):
+    """`(brain root, attachments/zalo/<thread>/)`. Only safe characters of the thread id are kept, so it cannot climb out."""
+    brain = image_gen._resolve_vault(vault_root)
+    leaf = _clean_id(thread_id, 64) or "unknown"
+    return brain, image_gen._attachments_dir(brain) / "zalo" / leaf
 
 
-def _stamp(ts_ms: int) -> str:
-    return datetime.fromtimestamp(ts_ms / 1000).strftime("%Y-%m-%d %H:%M") if ts_ms else ""
+def _clock(at_ms: int) -> str:
+    if not at_ms:
+        return ""
+    return datetime.fromtimestamp(at_ms / 1000).strftime("%Y-%m-%d %H:%M")
 
 
-# ============================================================
-# Touching the world (each one replaceable in tests)
-# ============================================================
-async def fetch_history(conn: dict, thread_id: str, count: int) -> Tuple[bool, Any, str]:
-    return await zalo_cli.run_cli(conn, ["group", "history"], [thread_id], ["-n", str(count)], timeout=HISTORY_TIMEOUT)
+def _file_stem(rec: dict) -> str:
+    moment = datetime.fromtimestamp((rec["ts"] or 0) / 1000).strftime("%Y%m%d-%H%M%S")
+    return moment + "_" + (_clean_id(rec["message_id"], 40) or "anh")
 
 
-def transient(err: Any) -> bool:
-    """A history failure worth one more try: Zalo's own 404 or a network hiccup, not "not a group" (a private chat)
-    nor a timeout."""
-    e = str(err or "").lower()
-    return any(k in e for k in _TRANSIENT)
+def is_passing_failure(problem: Any) -> bool:
+    """A history failure worth one more try (Zalo's 404, a network blip). "Not a group" and timeouts are not."""
+    lowered = str(problem or "").lower()
+    return any(word in lowered for word in _PASSING_FAILURE_WORDS)
 
 
-async def fetch_buffer(conn: dict, thread_id: str, count: int) -> Tuple[bool, Any, str]:
-    """Messages the MCP buffered for this thread (private chats, or when the CLI cannot answer)."""
+# ---- Seams to the outside world (each one swapped out in tests) ------------------------------------------------
+
+async def read_history(conn: dict, thread_id: str, count: int):
+    """`(ok, answer, error)` of `group history` for this chat."""
+    return await zalo_cli.run_cli(conn, ["group", "history"], [thread_id], ["-n", str(count)], timeout=HISTORY_WAIT)
+
+
+async def read_buffer(conn: dict, thread_id: str, count: int):
+    """`(ok, answer, error)` from what the MCP buffered for this chat (private chats, or when the CLI fails)."""
     try:
-        import zalo_personal_channel as zc
-        full = zc.ket_noi_theo_id(conn["id"])
-        if not full:
-            return False, None, "kết nối Zalo này chưa bật"
-        data = await zc._goi(full, "zalo_get_messages", {"threadId": thread_id, "since": 0, "limit": max(1, min(count, 100))})
-        return True, data, ""
-    except Exception as e:      # noqa: BLE001 - a fallback that fails is reported, not raised
-        return False, None, f"{type(e).__name__}: {e}"
+        import zalo_personal_channel as channel
+        live = channel.ket_noi_theo_id(conn["id"])
+        if not live:
+            return False, None, "kết nối Zalo này đang tắt"
+        request = {"threadId": thread_id, "since": 0, "limit": max(1, min(count, 100))}
+        return True, await channel._goi(live, "zalo_get_messages", request), ""
+    except Exception as exc:      # noqa: BLE001 - a failed fallback is reported to the caller, not raised
+        return False, None, f"{type(exc).__name__}: {exc}"
 
 
-def sender_names(conn: dict, thread_id: str) -> dict:
-    """uid -> name of people who have written in this chat, from Naota's own inbox (instant, no network)."""
+def known_names(conn: dict, thread_id: str) -> dict:
+    """uid -> name for people who wrote in this chat, from Naota's own inbox (local, instant)."""
     try:
         import conversations
         rows = conversations.group_speakers(f"zalo_personal:{conn['id']}", thread_id)
-    except Exception:      # noqa: BLE001 - names are a nicety; the photos still come back without them
+    except Exception:      # noqa: BLE001 - names are a bonus; the photos come back without them
         return {}
-    return {str(r["uid"]): str(r["name"]) for r in rows if r.get("uid")}
+    return {str(row["uid"]): str(row["name"]) for row in rows if row.get("uid")}
 
 
-async def download(url: str, dest_dir: Path, stem: str) -> Tuple[Optional[Path], str]:
-    """Save one photo as `<dest_dir>/<stem>.<ext>`. Reuses a copy saved earlier for the same message."""
-    for old in dest_dir.glob(stem + ".*") if dest_dir.is_dir() else []:
-        if old.is_file() and old.stat().st_size > 0:
-            return old, ""
-    if not url_allowed(url):
-        return None, "link ảnh không phải https của Zalo nên không tải"
-    # Redirects are followed by hand so every hop is checked BEFORE it is requested: letting httpx follow them and checking the
-    # final URL afterwards would already have sent a request to whatever internal address a hop pointed at.
+def _http_client(**options):
+    return httpx.AsyncClient(**options)
+
+
+def _earlier_copy(folder: Path, stem: str) -> Optional[Path]:
+    if not folder.is_dir():
+        return None
+    for item in folder.glob(stem + ".*"):
+        if item.is_file() and item.stat().st_size > 0:
+            return item
+    return None
+
+
+async def save_photo(link: str, folder: Path, stem: str):
+    """Download one photo to `<folder>/<stem>.<suffix>`; `(path, "")` or `(None, reason)`.
+
+    A copy already saved for the same message is reused. Redirects are followed by hand: each hop is checked
+    BEFORE it is requested, because letting httpx follow them and checking the end only would already have hit
+    whatever internal address a hop pointed to.
+    """
+    kept = _earlier_copy(folder, stem)
+    if kept is not None:
+        return kept, ""
+    if not link_is_safe(link):
+        return None, "link ảnh không phải link https của Zalo, nên không tải"
+    body = bytearray()
+    media = ""
+    limits = httpx.Timeout(FETCH_TIMEOUT, connect=15)
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(DOWNLOAD_TIMEOUT, connect=15), follow_redirects=False) as client:
-            for _hop in range(MAX_REDIRECTS + 1):
-                async with client.stream("GET", url) as r:
-                    if r.status_code in (301, 302, 303, 307, 308):
-                        nxt = str(r.url.join(r.headers.get("location") or ""))
-                        if not url_allowed(nxt):
-                            return None, "link ảnh chuyển hướng ra ngoài Zalo nên không tải"
-                        url = nxt
+        async with _http_client(timeout=limits, follow_redirects=False) as client:
+            hops = 0
+            while True:
+                async with client.stream("GET", link) as reply:
+                    if reply.status_code in _REDIRECT_CODES:
+                        hops += 1
+                        if hops > REDIRECT_LIMIT:
+                            return None, "link ảnh bị chuyển hướng quá nhiều lần"
+                        nxt = str(reply.url.join(reply.headers.get("location") or ""))
+                        if not link_is_safe(nxt):
+                            return None, "link ảnh chuyển hướng sang chỗ không phải Zalo, nên không tải"
+                        link = nxt
                         continue
-                    if r.status_code != 200:
-                        return None, f"Zalo trả HTTP {r.status_code} (link ảnh có thể đã hết hạn)"
-                    ctype = r.headers.get("content-type") or ""
-                    if ctype and not ctype.lower().startswith("image/"):
-                        return None, f"link không phải ảnh ({ctype.split(';')[0]})"
-                    buf = bytearray()
-                    async for chunk in r.aiter_bytes():
-                        buf.extend(chunk)
-                        if len(buf) > MAX_BYTES:
-                            return None, f"ảnh lớn hơn {MAX_BYTES // (1024 * 1024)}MB nên không tải"
+                    if reply.status_code != 200:
+                        return None, f"Zalo trả mã HTTP {reply.status_code} (có thể link ảnh đã hết hạn)"
+                    media = reply.headers.get("content-type") or ""
+                    if media and not media.lower().startswith("image/"):
+                        return None, f"link này không phải ảnh ({media.split(';')[0]})"
+                    async for piece in reply.aiter_bytes():
+                        body.extend(piece)
+                        if len(body) > BYTE_CAP:
+                            return None, f"ảnh nặng hơn {BYTE_CAP // (1024 * 1024)}MB, nên không tải"
                     break
-            else:
-                return None, "link ảnh chuyển hướng quá nhiều lần"
-    except Exception as e:      # noqa: BLE001
-        return None, f"tải ảnh lỗi: {type(e).__name__}: {e}"
-    if not buf:
-        return None, "ảnh rỗng"
-    dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / (stem + extension(url, ctype))
-    dest.write_bytes(bytes(buf))
+    except Exception as exc:      # noqa: BLE001
+        return None, f"tải ảnh bị lỗi: {type(exc).__name__}: {exc}"
+    if not body:
+        return None, "ảnh tải về bị rỗng"
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / (stem + suffix_for(link, media))
+    dest.write_bytes(bytes(body))
     return dest, ""
 
 
-# ============================================================
-# The tool
-# ============================================================
-def _int(v: Any, default: int, lo: int, hi: int) -> int:
+# ---- Argument helpers ------------------------------------------------------------------------------------------
+
+def _bounded(value: Any, fallback: int, low: int, high: int) -> int:
     try:
-        n = int(v)
+        number = int(value)
     except (TypeError, ValueError):
-        n = default
-    return max(lo, min(n, hi))
+        number = fallback
+    return min(max(number, low), high)
 
 
-def _want_describe(v: Any) -> Optional[bool]:
-    if v is None or str(v).strip() == "":
+def _describe_wish(value: Any) -> Optional[bool]:
+    """None when the caller did not say; otherwise whether ChatGPT should describe the photos."""
+    if value is None or not str(value).strip():
         return None
-    return v is True or str(v).strip().lower() in ("1", "true", "yes", "co", "có")
+    if value is True:
+        return True
+    return str(value).strip().lower() in ("1", "true", "yes", "co", "có")
+
+
+# ---- The steps of one call -------------------------------------------------------------------------------------
+
+async def _gather(conn, thread_id, message_id, count, how_many):
+    """Collect photo records. Returns `(records, source, history_ok, history_error, stop)`; `stop` is an ERROR text."""
+    ok, answer, problem = await read_history(conn, thread_id, count)
+    if not ok and is_passing_failure(problem):
+        await asyncio.sleep(RETRY_PAUSE)
+        ok, answer, problem = await read_history(conn, thread_id, count)
+    records = history_photos(answer) if ok else []
+    source = "zalo"
+    if ok and not (message_id and not choose(records, message_id, how_many)):
+        return records, source, ok, problem, ""
+
+    buf_ok, buf_answer, buf_problem = await read_buffer(conn, thread_id, count)
+    extra = buffer_photos(buf_answer) if buf_ok else []
+    if extra:
+        seen = {rec["message_id"] for rec in records}
+        records = _oldest_first(records + [rec for rec in extra if rec["message_id"] not in seen])
+        source = "zalo+mcp" if ok else "mcp"
+        return records, source, ok, problem, ""
+    if ok:
+        return records, source, ok, problem, ""
+    buffer_note = buf_problem or "không có ảnh nào"
+    if is_passing_failure(problem):
+        # Issue 1221: name the cause, rather than a bare "status code 404" the model then guesses about.
+        return [], source, ok, problem, (
+            f"ERROR: lúc này Zalo không trả lịch sử của cuộc chat {thread_id} (đã thử thêm một lần). Lỗi nằm ở "
+            "phía máy chủ Zalo, không phải do cài đặt, thiếu quyền hay sai thread_id. Ảnh vẫn còn trên Zalo, "
+            "thường lần chạy sau sẽ đọc được. "
+            f"Bộ đệm MCP (chỉ giữ tin trong 2 giờ gần nhất): {buffer_note}. Lỗi Zalo báo về: {problem}.")
+    return [], source, ok, problem, (
+        f"ERROR: không đọc được tin của cuộc chat {thread_id}. Đọc lịch sử nhóm từ Zalo: {problem}. "
+        f"Bộ đệm MCP: {buffer_note}.")
+
+
+def _labels(batch: list) -> list:
+    out = []
+    for item in batch:
+        text = f"tin {item['message_id']}, {item['sender']}, {item['time']}"
+        if item["caption"]:
+            text += f", chú thích: {item['caption']}"
+        out.append(text)
+    return out
+
+
+async def _add_descriptions(result: dict, images: list, question: str, brain) -> None:
+    """Let ChatGPT look at the saved photos, a few per call, and put its words in `description`."""
+    if not image_vision.connected():
+        result["description_error"] = image_vision.not_connected_reason()
+        return
+    per_call = image_vision.MAX_IMAGES
+    parts = []
+    for start in range(0, len(images), per_call):
+        batch = images[start:start + per_call]
+        answer = await image_vision.describe_images([item["path"] for item in batch], question,
+                                                    vault_root=str(brain), labels=_labels(batch))
+        if not answer.get("ok"):
+            result["description_error"] = answer.get("error") or "ChatGPT không xem được ảnh"
+            break
+        text = answer["text"]
+        if len(images) > per_call:
+            text = f"(Ảnh {start + 1} đến {start + len(batch)})\n" + text
+        parts.append(text)
+    if parts:
+        result["description"] = "\n\n".join(parts)
 
 
 async def _read_images(args, ctx):
     args = args or {}
-    why = zalo_cli.check()
-    if why:
-        return "ERROR: " + why
-    conn, why = zalo_cli.pick_connection(zalo_cli.connections(), str(args.get("connection_id") or ""))
+    blocker = zalo_cli.check()
+    if blocker:
+        return "ERROR: " + blocker
+    conn, reason = zalo_cli.pick_connection(zalo_cli.connections(), str(args.get("connection_id") or ""))
     if not conn:
-        return "ERROR: " + why
+        return "ERROR: " + reason
     thread_id = str(args.get("thread_id") or args.get("group_id") or "").strip()
     if not thread_id:
-        return "ERROR: thiếu thread_id (id nhóm). Tìm bằng zalo_search_threads hoặc zalo_list_threads."
+        return "ERROR: chưa có thread_id (id của nhóm). Tìm bằng zalo_search_threads hoặc zalo_list_threads."
     message_id = str(args.get("message_id") or "").strip()
-    count = _int(args.get("count"), DEFAULT_COUNT, 1, MAX_COUNT)
-    limit = _int(args.get("max_images"), DEFAULT_IMAGES, 1, MAX_IMAGES)
+    count = _bounded(args.get("count"), SCAN_DEFAULT, 1, SCAN_MAX)
+    how_many = _bounded(args.get("max_images"), PHOTOS_DEFAULT, 1, PHOTOS_MAX)
     question = str(args.get("question") or "").strip()
 
-    ok, data, err = await fetch_history(conn, thread_id, count)
-    if not ok and transient(err):
-        await asyncio.sleep(HISTORY_RETRY_PAUSE)
-        ok, data, err = await fetch_history(conn, thread_id, count)
-    source = "zalo"
-    photos = photos_from_history(data) if ok else []
-    if not ok or (message_id and not pick(photos, message_id, limit)):
-        ok2, data2, err2 = await fetch_buffer(conn, thread_id, count)
-        more = photos_from_buffer(data2) if ok2 else []
-        if more:
-            have = {p["message_id"] for p in photos}
-            photos = sorted(photos + [p for p in more if p["message_id"] not in have], key=lambda p: p["ts"])
-            source = "zalo+mcp" if ok else "mcp"
-        elif not ok and transient(err):
-            # #1221: say what it is, instead of a bare "Request failed with status code 404" the model then guesses about.
-            return (f"ERROR: Zalo tạm thời không trả lịch sử của cuộc chat {thread_id} (đã thử lại một lần). Đây là lỗi "
-                    "phía máy chủ Zalo, không phải lỗi cấu hình, thiếu quyền hay sai thread_id; ảnh vẫn còn trên Zalo và "
-                    "thường đọc được ở lần chạy sau. "
-                    f"Bộ đệm MCP (chỉ giữ tin 2 giờ gần nhất): {err2 or 'không có ảnh nào'}. Lỗi gốc từ Zalo: {err}.")
-        elif not ok:
-            return (f"ERROR: không lấy được tin của cuộc chat {thread_id}. Lịch sử nhóm qua Zalo: {err}. "
-                    f"Bộ đệm MCP: {err2 or 'không có ảnh nào'}.")
-    chosen = pick(photos, message_id, limit)
-    if not chosen:
+    records, source, history_ok, history_problem, stop = await _gather(conn, thread_id, message_id, count, how_many)
+    if stop:
+        return stop
+    picked = choose(records, message_id, how_many)
+    if not picked:
         if message_id:
-            return (f"ERROR: không thấy tin ảnh {message_id} trong {count} tin gần nhất. Tăng count (tối đa {MAX_COUNT}) "
-                    "hoặc kiểm lại message_id.")
-        return json.dumps({"ok": True, "thread_id": thread_id, "account": conn["label"], "scanned": count, "images": [],
-                           "note": f"Không có ảnh nào trong {count} tin gần nhất của cuộc chat này."}, ensure_ascii=False)
+            return (f"ERROR: trong {count} tin gần nhất không có tin ảnh {message_id}. Thử tăng count (tối đa "
+                    f"{SCAN_MAX}) hoặc xem lại message_id.")
+        return json.dumps({"ok": True, "thread_id": thread_id, "account": conn["label"], "scanned": count,
+                           "images": [], "note": f"Trong {count} tin gần nhất của cuộc chat này không có ảnh nào."},
+                          ensure_ascii=False)
 
-    names = sender_names(conn, thread_id)
-    vault, folder = folder_for(getattr(ctx, "vault_root", None), thread_id)
+    names = known_names(conn, thread_id)
+    brain, folder = target_folder(getattr(ctx, "vault_root", None), thread_id)
     images, failed = [], []
-    for p in chosen:
-        stem = datetime.fromtimestamp((p["ts"] or 0) / 1000).strftime("%Y%m%d-%H%M%S") + "_" + (
-            _SAFE_ID.sub("_", p["message_id"])[:40] or "anh")
-        saved, why = await download(p["url"], folder, stem)
-        sender = ("(chính tài khoản này)" if p["is_self"] else
-                  p["sender_name"] or names.get(p["sender_id"]) or p["sender_id"])
-        if not saved:
-            failed.append({"message_id": p["message_id"], "sender": sender, "error": why})
-            continue
-        rel = saved.relative_to(vault).as_posix()
-        images.append({"message_id": p["message_id"], "sender": sender, "sender_id": p["sender_id"],
-                       "time": _stamp(p["ts"]), "caption": p["caption"], "path": rel,
-                       "embed": f"![Ảnh Zalo {_stamp(p['ts'])}]({rel})"})
-
-    out = {"ok": bool(images), "thread_id": thread_id, "account": conn["label"], "source": source,
-           "scanned": count, "images": images}
-    if not ok and transient(err):
-        # Photos came from the MCP buffer alone because Zalo refused the history for now: older ones (past 2 hours) may be
-        # missing, and a loop should know it. A private chat has no history at all, so nothing is said there.
-        out["history_error"] = (f"Lịch sử nhóm qua Zalo lỗi ({err}); ảnh chỉ lấy từ bộ đệm MCP 2 giờ gần nhất, có thể thiếu "
-                                "ảnh cũ hơn. Chạy lại sau để lấy đủ.")
-    if failed:
-        out["failed"] = failed
-    if not images:
-        out["error"] = "không tải được ảnh nào"
-        return "ERROR: " + json.dumps(out, ensure_ascii=False)
-
-    describe = _want_describe(args.get("describe"))
-    if describe is None:
-        describe = image_vision.connected()
-    if describe:
-        if not image_vision.connected():
-            out["description_error"] = image_vision.not_connected_reason()
+    for rec in picked:
+        if rec["is_self"]:
+            sender = _SELF_LABEL
         else:
-            texts = []
-            step = image_vision.MAX_IMAGES
-            for i in range(0, len(images), step):
-                batch = images[i:i + step]
-                labels = [f"tin {im['message_id']}, {im['sender']}, {im['time']}"
-                          + (f", chú thích: {im['caption']}" if im["caption"] else "") for im in batch]
-                res = await image_vision.describe_images([im["path"] for im in batch], question,
-                                                         vault_root=str(vault), labels=labels)
-                if res.get("ok"):
-                    if len(images) > step:
-                        res["text"] = f"(Ảnh {i + 1} đến {i + len(batch)})\n" + res["text"]
-                    texts.append(res["text"])
-                else:
-                    out["description_error"] = res.get("error") or "ChatGPT không xem được ảnh"
-                    break
-            if texts:
-                out["description"] = "\n\n".join(texts)
-    out["note"] = ("Ảnh đã lưu trong brain. Engine tự xem được ảnh (Claude Code, Codex) thì mở file ở 'path'. Không tự xem được "
-                   "thì dựa vào 'description' (ChatGPT đã nhìn ảnh thật) hoặc gọi naota_describe_image. Muốn người dùng thấy ảnh "
-                   "thì nhúng nguyên chuỗi 'embed' vào câu trả lời.")
-    return json.dumps(out, ensure_ascii=False)
+            sender = rec["sender_name"] or names.get(rec["sender_id"]) or rec["sender_id"]
+        saved, why = await save_photo(rec["url"], folder, _file_stem(rec))
+        if saved is None:
+            failed.append({"message_id": rec["message_id"], "sender": sender, "error": why})
+            continue
+        rel = saved.relative_to(brain).as_posix()
+        when = _clock(rec["ts"])
+        images.append({"message_id": rec["message_id"], "sender": sender, "sender_id": rec["sender_id"],
+                       "time": when, "caption": rec["caption"], "path": rel,
+                       "embed": f"![Ảnh Zalo {when}]({rel})"})
+
+    result = {"ok": bool(images), "thread_id": thread_id, "account": conn["label"], "source": source,
+              "scanned": count, "images": images}
+    if not history_ok and is_passing_failure(history_problem):
+        # Zalo refused the history for now and the photos came from the two-hour buffer alone, so older ones may be
+        # missing; a loop should know. A private chat has no history at all, so nothing is said for it.
+        result["history_error"] = (f"Đọc lịch sử nhóm từ Zalo bị lỗi ({history_problem}). Ảnh chỉ lấy từ bộ đệm MCP "
+                                   "trong 2 giờ gần nhất, có thể thiếu ảnh cũ hơn. Chạy lại sau để lấy đủ.")
+    if failed:
+        result["failed"] = failed
+    if not images:
+        result["error"] = "không tải được ảnh nào"
+        return "ERROR: " + json.dumps(result, ensure_ascii=False)
+
+    wish = _describe_wish(args.get("describe"))
+    if wish is None:
+        wish = image_vision.connected()
+    if wish:
+        await _add_descriptions(result, images, question, brain)
+    result["note"] = ("Ảnh đã nằm trong brain. Engine tự xem được ảnh (Claude Code, Codex) thì mở file ở 'path'. "
+                      "Engine không tự xem được thì dùng 'description' (ChatGPT đã nhìn ảnh thật) hoặc gọi "
+                      "naota_describe_image. Muốn người dùng thấy ảnh thì chèn nguyên chuỗi 'embed' vào câu trả lời.")
+    return json.dumps(result, ensure_ascii=False)
+
+
+_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "thread_id": {"type": "string", "description": "id nhóm Zalo, lấy từ zalo_search_threads hoặc zalo_list_threads"},
+        "message_id": {"type": "string", "description": "id của đúng một tin ảnh (không bắt buộc)"},
+        "count": {"type": "integer", "description": "quét bao nhiêu tin gần nhất để tìm ảnh, mặc định 30, tối đa 100"},
+        "max_images": {"type": "integer", "description": "lấy bao nhiêu ảnh mới nhất, mặc định 4, tối đa 8"},
+        "question": {"type": "string", "description": "muốn biết gì trong ảnh, ví dụ 'tổng tiền trên hoá đơn'"},
+        "describe": {"type": "boolean",
+                     "description": "nhờ ChatGPT tả ảnh (mặc định là có, khi đã đăng nhập ChatGPT)"},
+        "connection_id": {"type": "string",
+                          "description": "id kết nối Zalo, chỉ cần khi đã nối từ hai tài khoản trở lên"},
+    },
+    "required": ["thread_id"],
+}
 
 
 def register(ctx):
     ctx.register_tool(
-        name="zalo_read_images",
+        name=TOOL_NAME,
         description=(
-            "ĐỌC ẢNH người ta gửi trong một NHÓM Zalo (chat riêng cũng được, nhưng chỉ ảnh trong 2 giờ gần nhất). Tải ảnh về "
-            "brain (attachments/zalo/) rồi trả đường dẫn, người gửi, giờ, chú thích và lời tả nội dung ảnh do ChatGPT nhìn ảnh "
-            "thật (chép nguyên văn chữ/số trong ảnh). Dùng thay zalo_view_media: tool đó chỉ mở ảnh trên máy chủ, bạn không "
-            "thấy gì. Tham số: thread_id (id nhóm, từ zalo_search_threads), message_id (tuỳ chọn, một tin ảnh cụ thể), count "
-            "(số tin gần nhất để quét, mặc định 30, tối đa 100), max_images (mặc định 4, tối đa 8), question (cần tìm gì trong "
-            "ảnh), describe (false = chỉ tải, không nhờ ChatGPT tả; engine tự xem được ảnh có thể đặt false rồi mở file)."
+            "ĐỌC ẢNH mà người khác gửi trong một NHÓM Zalo (chat riêng cũng được, nhưng chỉ có ảnh trong 2 giờ gần "
+            "nhất). Ảnh được tải vào brain (attachments/zalo/), tool trả đường dẫn, người gửi, giờ gửi, chú thích, và "
+            "lời tả nội dung do ChatGPT nhìn ảnh thật (chép đúng chữ và số trong ảnh). Dùng tool này thay cho "
+            "zalo_view_media: tool kia chỉ mở ảnh trên máy chủ, bạn không thấy gì. Tham số: thread_id (id nhóm, từ "
+            "zalo_search_threads), message_id (không bắt buộc, một tin ảnh cụ thể), count (quét bao nhiêu tin gần "
+            "nhất, mặc định 30, tối đa 100), max_images (mặc định 4, tối đa 8), question (cần tìm gì trong ảnh), "
+            "describe (false là chỉ tải về, không nhờ ChatGPT tả; engine tự xem được ảnh có thể đặt false rồi mở file)."
         ),
         handler=_read_images, min_mode="safe", check_fn=zalo_cli.check,
-        schema={"type": "object", "properties": {
-            "thread_id": {"type": "string", "description": "id nhóm Zalo (từ zalo_search_threads/zalo_list_threads)"},
-            "message_id": {"type": "string", "description": "id một tin ảnh cụ thể (tuỳ chọn)"},
-            "count": {"type": "integer", "description": "số tin gần nhất để quét tìm ảnh, mặc định 30, tối đa 100"},
-            "max_images": {"type": "integer", "description": "số ảnh mới nhất lấy về, mặc định 4, tối đa 8"},
-            "question": {"type": "string", "description": "cần biết gì trong ảnh, vd 'tổng tiền trên hoá đơn'"},
-            "describe": {"type": "boolean", "description": "nhờ ChatGPT tả ảnh (mặc định có, nếu đã đăng nhập ChatGPT)"},
-            "connection_id": {"type": "string", "description": "id kết nối Zalo, chỉ cần khi đã đấu nhiều tài khoản"}},
-            "required": ["thread_id"]},
+        schema=_SCHEMA,
     )

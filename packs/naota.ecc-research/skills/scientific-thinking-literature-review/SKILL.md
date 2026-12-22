@@ -1,7 +1,7 @@
 ---
-name: "scientific-thinking-literature-review"
-description: "Systematic literature review: plan the search, screen sources, synthesize, check citations and keep an evidence log."
-group: "ECC · Research"
+name: scientific-thinking-literature-review
+description: "Do a systematic literature review: plan searches, screen sources, combine findings, check citations, log the evidence."
+group: "ECC: Tìm hiểu"
 ---
 
 # Literature Review
@@ -193,9 +193,11 @@ Databases: <list>
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/scientific-thinking-literature-review` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/scientific-thinking-literature-review`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Systematic literature-review workflow for academic, biomedical, technical, and scientific topics, including search planning, source screening, synthesis, citation checks, and evidence logging. Use when the task is to find, screen, synthesize, and cite a body of academic or technical literature.

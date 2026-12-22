@@ -1,52 +1,24 @@
 {
   "id": "capcut",
   "name": "CapCut",
+  "status": "beta",
   "icon": "assets/capcut.png",
   "category": "Sáng tạo",
-  "description": "Tạo ảnh và video bằng AI của CapCut từ mô tả chữ, tìm template CapCut theo ý tưởng, qua MCP chính chủ của CapCut. Đăng nhập CapCut 1 chạm - không cần tạo app hay dán key. Lưu ý: mỗi lần tạo tiêu credit CapCut của bạn, CapCut không phục vụ mạng đặt ở Mỹ, và chưa hỗ trợ tải file từ máy lên để dựng.",
-  "status": "beta",
+  "description": "Tạo ảnh và video bằng AI của CapCut từ lời mô tả, và tìm template CapCut hợp với ý tưởng, qua máy chủ MCP do chính CapCut làm. Đăng nhập CapCut một lần bấm, không cần tạo app hay dán key. Cần biết: mỗi lần tạo sẽ trừ credit CapCut của bạn, CapCut không phục vụ khi mạng đặt ở Mỹ, và chưa nhận file tải từ máy lên để dựng.",
   "transport": "http",
   "url": "https://www.capcut.com/api/external_mcp",
+  "default_perm": "safe",
+  "tool_meta": {
+    "danger": ["*subscription*", "*payment*", "*purchase*", "*billing*", "*remove*", "*delete*", "*cancel*"],
+    "write": ["*export*", "*save*", "*update*", "*apply*", "*edit*", "*create*", "*upload*", "*submit*",
+              "*check_stdraft*", "*push_*", "*start_*", "*generate*"],
+    "read": ["*list*", "*progress*", "*status*", "*batch_media_url*", "*get_*", "*search*", "*poll*"]
+  },
+  "risk": "CapCut dùng để TẠO nội dung. Mỗi lần tạo ảnh hoặc video là TRỪ lượt miễn phí hoặc credit trong tài khoản CapCut của bạn. CapCut có tự hỏi lại số credit trước khi trừ, nhưng câu hỏi đó nằm trong lời dặn cho mô hình AI, Naota không chặn được.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc huỷ tác vụ, xoá và thanh toán thì bị chặn. Mua credit hay nâng gói chỉ làm được trên trang web CapCut, Naota không tự mua.\n\nNếu muốn Naota chỉ tìm template và xem kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nTên các lệnh được lấy từ gói plugin chính thức mà CapCut làm cho Codex, nên Naota xếp quyền theo những tên đó. Kết nối này chưa được thử với tài khoản CapCut thật.",
   "auth": {
     "type": "oauth",
     "fields": [],
-    "guide": "Bấm Kết nối rồi đăng nhập tài khoản CapCut và cấp quyền.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của CapCut, không cần tạo app hay dán key.\n\nLưu ý quan trọng: CapCut chỉ chấp nhận địa chỉ quay về là localhost hoặc 127.0.0.1. Naota chạy trên máy của bạn thì mở bằng http://localhost:7777 là được. Naota chạy trên VPS qua tên miền thì CapCut sẽ báo redirect URI is not allowed; khi đó hãy mở cổng Naota về máy bằng SSH (ví dụ ssh -L 7777:localhost:7777 người-dùng@máy-chủ) rồi mở http://localhost:7777 để bấm Kết nối.\n\nCapCut không cho cấp quyền từ mạng đặt ở Mỹ. Tài khoản cần có credit hoặc lượt miễn phí để tạo ảnh, video.",
-    "guide_url": "https://www.capcut.com/tools/capcut-x-codex"
-  },
-  "tool_meta": {
-    "read": [
-      "*poll*",
-      "*search*",
-      "*get_*",
-      "*batch_media_url*",
-      "*status*",
-      "*progress*",
-      "*list*"
-    ],
-    "write": [
-      "*generate*",
-      "*start_*",
-      "*push_*",
-      "*check_stdraft*",
-      "*submit*",
-      "*upload*",
-      "*create*",
-      "*edit*",
-      "*apply*",
-      "*update*",
-      "*save*",
-      "*export*"
-    ],
-    "danger": [
-      "*cancel*",
-      "*delete*",
-      "*remove*",
-      "*billing*",
-      "*purchase*",
-      "*payment*",
-      "*subscription*"
-    ]
-  },
-  "default_perm": "safe",
-  "risk": "CapCut là công cụ TẠO nội dung: mỗi lần sinh ảnh hoặc video sẽ TIÊU lượt miễn phí hoặc credit trong tài khoản CapCut của bạn. CapCut tự hỏi xác nhận số credit trước khi trừ, nhưng việc đó nằm ở lời nhắc của mô hình chứ Naota không chặn được.\n\nMặc định để mức Ghi nháp để Naota tạo được nội dung ngay, đồng thời chặn huỷ tác vụ, xoá và thanh toán. Mua credit hoặc nâng gói chỉ làm được trên trang web của CapCut, Naota không tự mua.\n\nMuốn Naota chỉ tìm template và xem kết quả mà không tự tạo (đỡ tốn credit) thì hạ xuống Chỉ đọc. Muốn mở tất cả thì nâng Toàn quyền.\n\nTên tool lấy từ gói plugin chính chủ của CapCut dành cho Codex nên phân loại quyền dựa trên các tên đó; kết nối này chưa được thử với tài khoản CapCut thật."
+    "guide_url": "https://www.capcut.com/tools/capcut-x-codex",
+    "guide": "Bấm Kết nối, đăng nhập tài khoản CapCut rồi cho phép.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của CapCut, nên bạn không cần tạo app hay dán key.\n\nĐiều quan trọng: CapCut chỉ nhận địa chỉ quay về là localhost hoặc 127.0.0.1. Naota chạy trên máy bạn thì cứ mở bằng http://localhost:7777. Naota chạy trên VPS bằng tên miền thì CapCut sẽ báo redirect URI is not allowed. Lúc đó, hãy đưa cổng của Naota về máy mình bằng SSH (ví dụ ssh -L 7777:localhost:7777 người-dùng@máy-chủ), rồi mở http://localhost:7777 và bấm Kết nối.\n\nCapCut không cho cấp quyền khi mạng của bạn đặt ở Mỹ. Tài khoản cần còn credit hoặc lượt miễn phí mới tạo được ảnh và video."
+  }
 }

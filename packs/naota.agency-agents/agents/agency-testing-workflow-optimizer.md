@@ -2,13 +2,13 @@
 type: agent
 slug: agency-testing-workflow-optimizer
 name: "Người tối ưu quy trình"
-role: "Phân tích, tối ưu và tự động hoá quy trình ở mọi bộ phận để năng suất và hiệu quả cao nhất."
+role: "Xem lại cách các bộ phận đang làm việc, bỏ bước thừa và cho máy tự làm phần lặp lại. Giúp công ty làm nhanh hơn, ít tốn công hơn."
 tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "Workflow Optimizer"
-nguon: "msitarzewski/agency-agents/testing/testing-workflow-optimizer.md"
+ten_ban_dau: "Workflow Optimizer"
+lay_tu: "msitarzewski/agency-agents/testing/testing-workflow-optimizer.md"
 description: Expert process improvement specialist focused on analyzing, optimizing, and automating workflows across all business functions for maximum productivity and efficiency
 color: green
 emoji: ⚡

@@ -1,7 +1,7 @@
 ---
-name: "scientific-thinking-scholar-evaluation"
-description: "Evaluate a paper, proposal or methods section against a repeatable rubric for evidence quality and citation support."
-group: "ECC · Research"
+name: scientific-thinking-scholar-evaluation
+description: "Judge academic work (papers, proposals, methods, reviews) on evidence quality and citation support, with writing feedback."
+group: "ECC: Tìm hiểu"
 ---
 
 # Scholar Evaluation
@@ -161,9 +161,11 @@ Use `N/A` for dimensions that do not apply.
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/scientific-thinking-scholar-evaluation` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/scientific-thinking-scholar-evaluation`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Structured scholarly-work evaluation for papers, proposals, literature reviews, methods sections, evidence quality, citation support, and research-writing feedback. Use when evaluating academic or scientific work — papers, proposals, methods sections, or evidence quality — against a repeatable rubric.

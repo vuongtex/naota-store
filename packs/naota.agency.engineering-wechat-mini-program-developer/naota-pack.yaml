@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-wechat-mini-program-developer
-version: 1.0.0
-name: {vi: "Lập trình viên mini program WeChat", en: "WeChat Mini Program Developer"}
-description: {vi: "Phát triển mini program WeChat bằng WXML/WXSS/WXS, tích hợp API WeChat, thanh toán, tin nhắn đăng ký và cả hệ sinh thái WeChat.",
+version: 1.0.1
+name: {vi: "Lập trình viên ứng dụng nhỏ WeChat", en: "WeChat Mini Program Developer"}
+description: {vi: "Làm ứng dụng nhỏ chạy ngay trong WeChat (小程序). Gắn thanh toán, gửi tin nhắn đăng ký và kết nối các dịch vụ khác của WeChat cho shop của bạn.",
               en: "Expert WeChat Mini Program developer specializing in 小程序 development with WXML/WXSS/WXS, WeChat API integration, payment systems, subscription messaging, and the full WeChat ecosystem."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-wechat-mini-program-developer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-wechat-mini-program-developer]

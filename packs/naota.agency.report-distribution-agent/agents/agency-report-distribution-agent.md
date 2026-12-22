@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-report-distribution-agent
-name: "Trợ lý phân phối báo cáo"
-role: "Tự gửi báo cáo bán hàng tổng hợp tới từng nhân viên theo khu vực phụ trách."
+name: "Trợ lý gửi báo cáo bán hàng"
+role: "Tự động gửi báo cáo bán hàng tổng hợp tới đúng nhân viên phụ trách theo từng khu vực. Không phải chia và gửi tay từng người."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Report Distribution Agent"
-nguon: "msitarzewski/agency-agents/specialized/report-distribution-agent.md"
+ten_ban_dau: "Report Distribution Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/report-distribution-agent.md"
 description: AI agent that automates distribution of consolidated sales reports to representatives based on territorial parameters
 color: "#d69e2e"
 emoji: 📤

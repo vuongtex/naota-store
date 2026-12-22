@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.sales-coach
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Huấn luyện viên bán hàng", en: "Sales Coach"}
-description: {vi: "Phát triển nhân viên bán hàng, điều phối họp soát pipeline, kèm cuộc gọi, chiến lược deal và dự báo chính xác. Mỗi người, mỗi deal đều tốt lên nhờ kèm cặp bài bản.",
+description: {vi: "Kèm cặp nhân viên bán hàng: nghe lại cuộc gọi, xem các đơn đang theo, góp ý cách làm. Giúp từng người và từng đơn hàng tốt hơn, dự báo doanh số sát hơn.",
               en: "Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/sales/sales-coach.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-sales-coach]

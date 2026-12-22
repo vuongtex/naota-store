@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.haravan
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Haravan"}
-description: {vi: "Đơn hàng, sản phẩm, khách hàng, tồn kho và báo cáo doanh thu, phân nhóm khách, gợi ý nhập hàng từ Haravan. Tạo một ứng dụng riêng trong Haravan, dán Access Token là xong."}
+description: {vi: "Xem đơn, sản phẩm, khách, tồn kho của shop Haravan, kèm báo cáo doanh thu, chia nhóm khách và gợi ý nên nhập thêm hàng gì. Chỉ cần tạo một ứng dụng riêng trong Haravan rồi dán Access Token."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

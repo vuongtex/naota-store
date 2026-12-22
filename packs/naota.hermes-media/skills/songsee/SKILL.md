@@ -1,7 +1,7 @@
 ---
-name: "songsee"
+name: songsee
 description: "Audio spectrograms/features (mel, chroma, MFCC) via CLI."
-group: "Hermes · Media"
+group: "Hermes: Âm thanh và video"
 version: 1.0.0
 author: community
 license: MIT
@@ -85,5 +85,7 @@ Multiple `--viz` types render as a grid in a single image.
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/media/songsee` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/media/songsee`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

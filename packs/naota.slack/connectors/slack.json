@@ -1,58 +1,31 @@
 {
   "id": "slack",
   "name": "Slack",
+  "status": "beta",
   "icon": "assets/slack.webp",
   "category": "Nhắn tin",
-  "description": "Tìm kiếm và đọc/gửi tin nhắn Slack, xem kênh và thành viên, quản lý canvas qua MCP chính chủ của Slack. Cần tạo một Slack app trong workspace và được admin duyệt (đây là yêu cầu bắt buộc của Slack).",
-  "status": "beta",
+  "description": "Dùng Slack qua máy chủ MCP do chính Slack làm: tìm và đọc tin nhắn, gửi tin, xem kênh và thành viên, làm việc với canvas. Slack bắt buộc bạn tạo một app Slack trong workspace, và app đó cần quản trị viên duyệt.",
   "transport": "http",
   "url": "https://mcp.slack.com/mcp",
-  "auth": {
-    "type": "oauth",
-    "provider": "slack",
-    "authorize_url": "https://slack.com/oauth/v2_user/authorize",
-    "token_url": "https://slack.com/api/oauth.v2.user.access",
-    "scope_param": "user_scope",
-    "scope_sep": ",",
-    "scopes": [
-      "openid",
-      "email",
-      "profile",
-      "search:read.public",
-      "channels:read",
-      "channels:history",
-      "groups:read",
-      "users:read",
-      "chat:write",
-      "canvases:read"
-    ],
-    "fields": [
-      {
-        "key": "client_id",
-        "label": "Client ID (từ Slack app)",
-        "placeholder": "Ví dụ: 1234567890.1234567890"
-      },
-      {
-        "key": "client_secret",
-        "label": "Client Secret",
-        "placeholder": "Dán client secret của app..."
-      }
-    ],
-    "guide": "Slack yêu cầu MCP đi qua một app của chính bạn, không cho tự đăng ký.\n\nLàm 1 lần:\n1. Vào api.slack.com/apps > Create New App (from scratch) trong workspace của bạn.\n2. OAuth & Permissions: thêm 'Redirect URL' đúng địa chỉ này:\nhttp://localhost:7777/connect/oauth/callback\nChạy trên VPS thì thêm https://<tên-miền>/connect/oauth/callback\n3. Thêm các 'User Token Scopes' khớp với quyền cần dùng (search:read.public, channels:read, channels:history, users:read, chat:write, canvases:read...).\n4. Ở Basic Information copy Client ID + Client Secret dán vào đây.\n5. Bấm Kết nối để đăng nhập Slack và cấp quyền.\n\nNếu workspace yêu cầu admin duyệt app thì cần admin chấp thuận.",
-    "guide_url": "https://docs.slack.dev/ai/slack-mcp-server/"
-  },
-  "tool_meta": {
-    "danger": [
-      "*send*",
-      "*post*",
-      "*add_message*",
-      "*create*",
-      "*update*",
-      "*archive*",
-      "*upload*",
-      "*invite*"
-    ]
-  },
   "default_perm": "readonly",
-  "risk": "Mức Toàn quyền cho phép Naota GỬI TIN NHẮN THẬT và tạo, sửa canvas bằng tài khoản Slack của bạn.\n\nChỉ cần đọc và tìm tin thì giữ mức Chỉ đọc.\n\nLưu ý: tên tool chính xác của Slack MCP chưa công bố nên phân loại quyền dựa trên heuristic, mọi tool có động từ hành động đều bị coi là GHI.\n\nNếu một công cụ đọc bị chặn nhầm ở mức Chỉ đọc, nâng quyền hoặc báo lại để chỉnh."
+  "tool_meta": {
+    "danger": ["*invite*", "*upload*", "*archive*", "*update*", "*create*", "*add_message*", "*post*", "*send*"]
+  },
+  "risk": "Ở mức Toàn quyền, Naota GỬI TIN NHẮN THẬT và tạo, sửa canvas bằng tài khoản Slack của bạn.\n\nNếu chỉ cần đọc và tìm tin, hãy để mức Chỉ đọc.\n\nCần biết: Slack chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo cách đoán tên. Lệnh nào có tên là một hành động thì bị xem là GHI.\n\nNếu một lệnh chỉ đọc mà bị chặn nhầm ở mức Chỉ đọc, hãy nâng quyền hoặc báo lại để sửa.",
+  "auth": {
+    "provider": "slack",
+    "type": "oauth",
+    "scope_sep": ",",
+    "scope_param": "user_scope",
+    "scopes": ["openid", "email", "profile", "search:read.public", "channels:read", "channels:history",
+               "groups:read", "users:read", "chat:write", "canvases:read"],
+    "token_url": "https://slack.com/api/oauth.v2.user.access",
+    "authorize_url": "https://slack.com/oauth/v2_user/authorize",
+    "guide_url": "https://docs.slack.dev/ai/slack-mcp-server/",
+    "fields": [
+      {"key": "client_id", "placeholder": "Hai dãy số nối bằng dấu chấm, như 1234567890.1234567890", "label": "Client ID (của app Slack)"},
+      {"key": "client_secret", "placeholder": "Dán Client Secret của app", "label": "Client Secret"}
+    ],
+    "guide": "Slack chỉ cho nối MCP qua một app do chính bạn tạo, không có đường tự đăng ký.\n\nChỉ làm một lần:\n1. Mở api.slack.com/apps, bấm Create New App (from scratch), chọn workspace của bạn.\n2. Trong OAuth & Permissions, thêm 'Redirect URL' là địa chỉ sau, gõ đúng từng chữ:\nhttp://localhost:7777/connect/oauth/callback\nNaota chạy trên VPS thì thêm https://<tên-miền>/connect/oauth/callback\n3. Thêm các 'User Token Scopes' đúng với việc bạn cần (search:read.public, channels:read, channels:history, users:read, chat:write, canvases:read...).\n4. Trong Basic Information, chép Client ID và Client Secret vào đây.\n5. Bấm Kết nối, đăng nhập Slack và cho phép.\n\nNếu workspace của bạn đòi duyệt app, hãy nhờ quản trị viên đồng ý."
+  }
 }

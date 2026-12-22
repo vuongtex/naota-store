@@ -1,42 +1,29 @@
 {
   "id": "google-search-console",
   "name": "Google Search Console",
-  "icon": "assets/google-search-console.png",
   "category": "Marketing",
-  "description": "Số liệu SEO website: khách tìm từ khoá gì ra trang của bạn, lượt hiển thị, lượt bấm, trang top.",
   "status": "beta",
+  "icon": "assets/google-search-console.png",
+  "description": "Số liệu SEO của website: người ta gõ từ khoá gì trên Google để tìm ra trang của bạn, trang hiện bao nhiêu lần, được bấm bao nhiêu lần, trang nào đứng đầu.",
+  "default_perm": "readonly",
+  "requires": {"node": ">=18"},
   "transport": "stdio",
   "command": "npx",
-  "args": [
-    "-y",
-    "mcp-server-gsc@latest"
-  ],
-  "lenh_cu": [
-    {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-server-gsc"
-      ]
-    }
-  ],
-  "requires": {
-    "node": ">=18"
-  },
+  "args": ["-y", "mcp-server-gsc@latest"],
+  "lenh_cu": [{"command": "npx", "args": ["-y", "mcp-server-gsc"]}],
   "auth": {
     "type": "apikey",
+    "guide_url": "https://github.com/ahonn/mcp-server-gsc",
     "fields": [
       {
-        "key": "service_account",
-        "label": "Service account JSON (dán TOÀN BỘ nội dung file key)",
-        "placeholder": "Ví dụ: { \"type\": \"service_account\", ... }",
+        "multiline": true,
         "file": true,
         "env": "GOOGLE_APPLICATION_CREDENTIALS",
-        "multiline": true
+        "key": "service_account",
+        "placeholder": "Bắt đầu như { \"type\": \"service_account\", ... }",
+        "label": "File JSON của service account (dán HẾT nội dung file khoá)"
       }
     ],
-    "guide": "Làm 1 lần:\n1. Tạo service account + key JSON trong Google Cloud Console, nhớ bật Search Console API.\n2. Vào Search Console > Cài đặt > Người dùng và quyền, thêm email của service account.\n3. Dán nội dung file JSON vào đây.",
-    "guide_url": "https://github.com/ahonn/mcp-server-gsc"
-  },
-  "default_perm": "readonly"
+    "guide": "Chỉ làm một lần:\n1. Trong Google Cloud Console, tạo một service account và một khoá JSON cho nó. Nhớ bật Search Console API.\n2. Mở Search Console > Cài đặt > Người dùng và quyền, thêm email của service account vào.\n3. Dán nội dung file JSON vào đây."
+  }
 }

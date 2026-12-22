@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-analyst
-version: 1.0.0
-name: {vi: "Chuyên viên GIS", en: "GIS Analyst"}
-description: {vi: "Vận hành GIS hằng ngày: làm bản đồ, quản lý lớp dữ liệu, truy vấn không gian và giữ dữ liệu địa lý chuẩn xác trên máy tính lẫn web.",
+version: 1.0.1
+name: {vi: "Chuyên viên bản đồ số (GIS)", en: "GIS Analyst"}
+description: {vi: "Làm bản đồ số hằng ngày. Quản lý các lớp bản đồ, tìm dữ liệu theo vị trí và giữ dữ liệu địa lý luôn đúng trên cả máy tính lẫn web.",
               en: "Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-analyst.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-gis-analyst]

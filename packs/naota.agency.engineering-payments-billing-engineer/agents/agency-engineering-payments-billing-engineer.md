@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-payments-billing-engineer
-name: "Kỹ sư thanh toán và hoá đơn"
-role: "Tích hợp cổng thanh toán (Stripe, Adyen, Braintree, PayPal), luồng thanh toán không trùng lặp, webhook, thu phí định kỳ, SCA/3DS, thu hẹp phạm vi PCI, đối soát."
+name: "Kỹ sư thanh toán và hóa đơn"
+role: "Gắn cổng thanh toán như Stripe, PayPal vào phần mềm của bạn. Lo thu tiền theo gói tháng, xác thực thẻ an toàn và đối chiếu để tiền vào khớp với đơn."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Payments & Billing Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-payments-billing-engineer.md"
+ten_ban_dau: "Payments & Billing Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-payments-billing-engineer.md"
 description: Expert payments engineer for PSP integrations (Stripe, Adyen, Braintree, PayPal), idempotent payment flows, webhook processing, subscription billing, SCA/3DS, PCI scope reduction, and financial reconciliation.
 color: "#2E7D32"
 emoji: 💳

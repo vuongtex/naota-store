@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-product-behavioral-nudge-engine
-name: "Bộ máy thúc đẩy hành vi"
-role: "Tâm lý học hành vi: điều chỉnh nhịp và cách phần mềm tương tác với người dùng để họ có động lực và thành công nhiều nhất."
+name: "Bộ máy khích lệ người dùng"
+role: "Dựa vào tâm lý học để chỉnh lúc nào và cách nào phần mềm nhắc người dùng. Giúp họ có động lực và làm xong việc của mình."
 tags:
 - "Sản phẩm"
 - "Agency Agents"
 group: "Sản phẩm"
-ten_goc: "Behavioral Nudge Engine"
-nguon: "msitarzewski/agency-agents/product/product-behavioral-nudge-engine.md"
+ten_ban_dau: "Behavioral Nudge Engine"
+lay_tu: "msitarzewski/agency-agents/product/product-behavioral-nudge-engine.md"
 description: Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.
 color: "#FF8A65"
 emoji: 🧠

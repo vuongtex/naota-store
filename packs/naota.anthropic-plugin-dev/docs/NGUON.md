@@ -1,35 +1,27 @@
-# Nguồn của gói `naota.anthropic-plugin-dev`
+# Gói `naota.anthropic-plugin-dev` lấy từ đâu
 
-Skill trong gói này lấy từ **[Anthropic](https://github.com/anthropics/claude-plugins-official)**, thư mục
-[https://github.com/anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official).
+Các skill trong gói này do **Anthropic** viết, thuộc kho plugin chính thức claude-plugins-official.
+Trang gốc: <https://github.com/anthropics/claude-plugins-official>
 
-Giấy phép gốc: **Apache-2.0** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **Apache-2.0**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file, `scripts/`, `references/`, `templates/`) **giữ nguyên bản
-gốc, không dịch**. Chỉ frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `plugin-structure`: thư mục `plugins/plugin-dev/skills/plugin-structure`.
+- `command-development`: thư mục `plugins/plugin-dev/skills/command-development`.
+- `agent-development`: thư mục `plugins/plugin-dev/skills/agent-development`.
+- `hook-development`: thư mục `plugins/plugin-dev/skills/hook-development`.
+- `mcp-integration`: thư mục `plugins/plugin-dev/skills/mcp-integration`.
+- `plugin-settings`: thư mục `plugins/plugin-dev/skills/plugin-settings`.
+- `skill-development`: thư mục `plugins/plugin-dev/skills/skill-development`.
 
-- `description` dài hơn 150 ký tự được rút gọn - router của Naota cắt đúng ở
-  150 nên phần dư vốn mất im lặng. Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm.
-- Vài skill được đổi tên thư mục cho khỏi trùng slug trong cùng một brain
-  (ví dụ `access` -> `discord-access`).
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
+- Mô tả nào dài quá 150 ký tự thì được viết ngắn lại. Naota chỉ đọc 150 ký tự đầu để chọn skill, phần thừa sẽ bị bỏ mất. Mô tả gốc vẫn được giữ ở cuối tệp.
+- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `plugin-structure` | `claude-plugins-official/plugins/plugin-dev/skills/plugin-structure` |
-| `command-development` | `claude-plugins-official/plugins/plugin-dev/skills/command-development` |
-| `agent-development` | `claude-plugins-official/plugins/plugin-dev/skills/agent-development` |
-| `hook-development` | `claude-plugins-official/plugins/plugin-dev/skills/hook-development` |
-| `mcp-integration` | `claude-plugins-official/plugins/plugin-dev/skills/mcp-integration` |
-| `plugin-settings` | `claude-plugins-official/plugins/plugin-dev/skills/plugin-settings` |
-| `skill-development` | `claude-plugins-official/plugins/plugin-dev/skills/skill-development` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-Skill ở đây viết cho môi trường gốc của nó, nên có skill nhắc tới CLI hoặc biến môi
-trường mà máy bạn chưa có. Đọc mục `## Prerequisites` trong từng skill trước khi chạy.
+- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.

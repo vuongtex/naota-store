@@ -1,35 +1,26 @@
-# Nguồn của gói `naota.hermes-ai-agents`
+# Gói `naota.hermes-ai-agents` lấy từ đâu
 
-Skill trong gói này lấy từ **[Nous Research](https://github.com/NousResearch/hermes-agent)**, thư mục
-[https://github.com/NousResearch/hermes-agent/tree/main/skills](https://github.com/NousResearch/hermes-agent/tree/main/skills).
+Các skill trong gói này do **Nous Research** viết, thuộc dự án Hermes Agent.
+Trang gốc: <https://github.com/NousResearch/hermes-agent>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file, `scripts/`, `references/`, `templates/`) **giữ nguyên bản
-gốc, không dịch**. Chỉ frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `claude-code`: thư mục `skills/autonomous-ai-agents/claude-code`.
+- `codex`: thư mục `skills/autonomous-ai-agents/codex`.
+- `opencode`: thư mục `optional-skills/autonomous-ai-agents/opencode` (lúc lấy về nằm trong `skills/`).
+- `computer-use`: thư mục `skills/autonomous-ai-agents/computer-use`.
+- `hermes-agent`: thư mục `skills/autonomous-ai-agents/hermes-agent`.
+- `hermes-agent-skill-authoring`: thư mục `optional-skills/software-development/hermes-agent-skill-authoring` (lúc lấy về nằm trong `skills/`).
+- `inspecting-hermes-desktop-dom`: thư mục `optional-skills/software-development/inspecting-hermes-desktop-dom` (lúc lấy về nằm trong `skills/`).
 
-- `description` dài hơn 150 ký tự được rút gọn - router của Naota cắt đúng ở
-  150 nên phần dư vốn mất im lặng. Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm.
-- Vài skill được đổi tên thư mục cho khỏi trùng slug trong cùng một brain
-  (ví dụ `access` -> `discord-access`).
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn, `scripts/`, `references/`, `templates/`.
+- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `claude-code` | `hermes-agent/skills/autonomous-ai-agents/claude-code` |
-| `codex` | `hermes-agent/skills/autonomous-ai-agents/codex` |
-| `opencode` | `hermes-agent/skills/autonomous-ai-agents/opencode` |
-| `computer-use` | `hermes-agent/skills/autonomous-ai-agents/computer-use` |
-| `hermes-agent` | `hermes-agent/skills/autonomous-ai-agents/hermes-agent` |
-| `hermes-agent-skill-authoring` | `hermes-agent/skills/software-development/hermes-agent-skill-authoring` |
-| `inspecting-hermes-desktop-dom` | `hermes-agent/skills/software-development/inspecting-hermes-desktop-dom` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-Skill ở đây viết cho môi trường gốc của nó, nên có skill nhắc tới CLI hoặc biến môi
-trường mà máy bạn chưa có. Đọc mục `## Prerequisites` trong từng skill trước khi chạy.
+- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.

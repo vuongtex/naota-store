@@ -1,128 +1,117 @@
 {
   "id": "notebooklm",
+  "category": "Văn phòng",
   "name": "Google NotebookLM",
   "icon": "assets/notebooklm.png",
-  "category": "Văn phòng",
-  "description": "Đọc và thao tác notebook trên Google NotebookLM: liệt kê notebook, đọc nguồn, hỏi đáp ngay trong notebook, thêm nguồn, lưu ghi chú, tạo tóm tắt/audio ở Studio. LƯU Ý: NotebookLM chưa có API chính chủ nên phải mượn PHIÊN ĐĂNG NHẬP trình duyệt (cookie Google), không phải OAuth giới hạn phạm vi như Gmail hay Lịch.",
   "status": "beta",
-  "transport": "stdio",
-  "command": "uvx",
-  "args": [
-    "--from",
-    "notebooklm-py[mcp]@latest",
-    "notebooklm-mcp"
-  ],
-  "lenh_cu": [
-    {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "notebooklm-py[mcp]",
-        "notebooklm-mcp"
-      ]
-    }
-  ],
+  "default_perm": "readonly",
+  "description": "Làm việc với notebook trên Google NotebookLM: xem danh sách notebook, đọc nguồn, hỏi đáp trong notebook, thêm nguồn, lưu ghi chú, tạo bản tóm tắt hay audio ở Studio. CHÚ Ý: NotebookLM chưa có API chính thức, nên kết nối này dùng PHIÊN ĐĂNG NHẬP của trình duyệt (cookie Google), không phải OAuth có giới hạn quyền như Gmail hay Lịch.",
+  "risk": "Kết nối này dùng COOKIE PHIÊN Google. Có nó là coi như đang đăng nhập tài khoản Google của bạn, không bị giới hạn quyền như OAuth của Gmail hay Lịch.\n\nChỉ đọc: xem danh sách notebook, đọc nguồn, xem trạng thái. Không đổi gì.\n\nGhi nháp: thêm việc tạo notebook, thêm nguồn, lưu ghi chú, hỏi đáp trong notebook, tạo tóm tắt hay audio ở Studio. Các việc này dùng vào hạn mức NotebookLM của bạn.\n\nToàn quyền: thêm việc XOÁ notebook, xoá nguồn và CHIA SẺ notebook cho người khác. Chia sẻ nhầm thì gỡ được, nhưng người kia có thể đã đọc rồi, nên việc này nằm ở mức cao nhất.\n\nnotebooklm-py là thư viện KHÔNG chính thức, dựa trên cách NotebookLM trao đổi dữ liệu nội bộ. Google đổi cách đó lúc nào thì kết nối này có thể hỏng lúc đó.",
+  "purge_warning": "Xoá kết nối này thì phiên Google đã dán cũng mất. Muốn dùng lại, bạn phải lấy cookie từ trình duyệt thêm một lần.",
   "requires": {
     "uv": true
   },
+  "command": "uvx",
+  "args": ["--from", "notebooklm-py[mcp]@latest", "notebooklm-mcp"],
+  "lenh_cu": [
+    {
+      "command": "uvx",
+      "args": ["--from", "notebooklm-py[mcp]", "notebooklm-mcp"]
+    }
+  ],
+  "transport": "stdio",
   "isolate_home": true,
-  "auth": {
-    "type": "apikey",
-    "_fields_doc": "KHÔNG có ô hồ sơ (NOTEBOOKLM_PROFILE) và ĐỪNG thêm lại: thư viện hễ thấy biến đó là BỎ QUA NOTEBOOKLM_AUTH_JSON, đi tìm file storage_state.json của hồ sơ trong HOME cô lập (trống trơn vì isolate_home) rồi chết FileNotFoundError, user chỉ thấy 'process đóng stdout'. Tái hiện cả hai chiều 14/08/2026. Đa tài khoản đã phân biệt sẵn bằng isolate_home: mỗi kết nối một HOME riêng theo slug.",
-    "fields": [
-      {
-        "key": "auth_json",
-        "label": "Phiên đăng nhập (dán toàn bộ nội dung storage_state.json)",
-        "placeholder": "Ví dụ: {\"cookies\":[{\"name\":\"SID\",\"value\":\"...\"}],\"origins\":[]}",
-        "env": "NOTEBOOKLM_AUTH_JSON"
-      }
-    ],
-    "guide": "NotebookLM chưa có API chính thức, nên Naota phải mượn PHIÊN ĐĂNG NHẬP trình duyệt của bạn.\n\nCẢNH BÁO: chuỗi dán vào đây là cookie phiên Google, tương đương đang đăng nhập tài khoản Google, KHÔNG phải OAuth giới hạn phạm vi. Chỉ làm trên máy bạn tin tưởng.\n\nLàm 1 lần, TRÊN MÁY CÁ NHÂN có trình duyệt (không làm được trên VPS):\n1. Cài uv nếu chưa có.\n2. Chạy: uvx --from \"notebooklm-py[browser]\" notebooklm login\n   Trình duyệt mở ra, đăng nhập Google rồi vào notebooklm.google.com một lần.\n3. Mở file vừa sinh ra: ~/.notebooklm/profiles/default/storage_state.json (Windows: %USERPROFILE%\\.notebooklm\\profiles\\default\\storage_state.json). Copy TOÀN BỘ nội dung.\n4. Dán vào ô trên rồi bấm Kết nối.\n\nPhiên Google hết hạn thì chạy lại bước 2 và dán chuỗi mới. Muốn đấu nhiều tài khoản thì thêm kết nối nữa rồi dán phiên của tài khoản đó - mỗi kết nối tự có chỗ chứa phiên riêng.",
-    "guide_url": "https://github.com/teng-lin/notebooklm-py#readme",
-    "setup": {
-      "links": [
-        {
-          "label": "Mở NotebookLM",
-          "url": "https://notebooklm.google.com/"
-        },
-        {
-          "label": "Cài uv",
-          "url": "https://docs.astral.sh/uv/getting-started/installation/"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "text": "CẢNH BÁO: đây là cookie phiên Google (tương đương đang đăng nhập), không phải OAuth giới hạn phạm vi. Cân nhắc trước khi đấu."
-      },
-      {
-        "text": "Cài uv trên máy chạy Naota - Naota dùng uvx để chạy server MCP của notebooklm-py.",
-        "link": "https://docs.astral.sh/uv/getting-started/installation/",
-        "link_label": "Cài uv"
-      },
-      {
-        "text": "Trên MÁY CÁ NHÂN có trình duyệt, chạy: uvx --from \"notebooklm-py[browser]\" notebooklm login rồi đăng nhập Google và mở NotebookLM một lần.",
-        "link": "https://notebooklm.google.com/",
-        "link_label": "Mở NotebookLM"
-      },
-      {
-        "text": "Mở ~/.notebooklm/profiles/default/storage_state.json, copy toàn bộ nội dung dán vào ô bên dưới rồi bấm Kết nối."
-      }
-    ]
-  },
-  "validate": {
-    "tool": "notebook_list",
-    "args": {}
-  },
-  "tool_meta": {
-    "read": [
-      "notebook_list",
-      "notebook_describe",
-      "source_list",
-      "source_read",
-      "source_wait",
-      "await_upload",
-      "studio_list",
-      "studio_status",
-      "research_status",
-      "share_status",
-      "suggest_prompts",
-      "server_info"
-    ],
-    "write": [
-      "notebook_create",
-      "notebook_rename",
-      "source_add",
-      "source_add_drive_file",
-      "source_rename",
-      "note_save",
-      "chat_ask",
-      "chat_configure",
-      "studio_generate",
-      "studio_rename",
-      "studio_retry",
-      "studio_download",
-      "research_start",
-      "research_import",
-      "research_cancel"
-    ],
-    "danger": [
-      "notebook_delete",
-      "source_delete",
-      "studio_delete",
-      "share_set_access",
-      "share_set_user",
-      "share_remove_user"
-    ]
-  },
-  "default_perm": "readonly",
-  "purge_warning": "Xoá kết nối này là mất phiên Google đã dán. Muốn dùng lại phải lấy lại cookie từ trình duyệt một lần nữa.",
-  "risk": "Kết nối này dùng COOKIE PHIÊN Google, credential tương đương đang đăng nhập tài khoản Google của bạn, không phải OAuth giới hạn phạm vi như Gmail hay Lịch.\n\nMức Chỉ đọc: liệt kê notebook, đọc nguồn, xem trạng thái. Không đụng gì.\n\nMức Ghi nháp: thêm quyền tạo notebook, thêm nguồn, lưu ghi chú, hỏi đáp trong notebook và tạo tóm tắt/audio ở Studio - những thứ này tiêu quota NotebookLM của bạn.\n\nMức Toàn quyền: thêm quyền XOÁ notebook, xoá nguồn, và CHIA SẺ notebook cho người khác. Chia sẻ nhầm thì gỡ lại được nhưng người ta đã đọc rồi, nên nó nằm ở mức cao nhất.\n\nnotebooklm-py là thư viện KHÔNG chính thức, chạy trên giao thức nội bộ của NotebookLM. Google đổi giao thức lúc nào cũng có thể làm kết nối này gãy.",
   "rate_limit": {
     "calls_per_min": 20
   },
-  "ghi_da_can_nhac": [
-    "chat_cancel",
-    "research_cancel"
-  ]
+  "tool_meta": {
+    "danger": [
+      "share_set_access",
+      "notebook_delete",
+      "source_delete",
+      "studio_delete",
+      "share_remove_user",
+      "share_set_user"
+    ],
+    "write": [
+      "source_add",
+      "chat_ask",
+      "research_cancel",
+      "chat_configure",
+      "notebook_create",
+      "studio_download",
+      "source_add_drive_file",
+      "studio_generate",
+      "research_import",
+      "notebook_rename",
+      "source_rename",
+      "studio_rename",
+      "studio_retry",
+      "note_save",
+      "research_start"
+    ],
+    "read": [
+      "notebook_describe",
+      "server_info",
+      "notebook_list",
+      "source_list",
+      "studio_list",
+      "suggest_prompts",
+      "source_read",
+      "research_status",
+      "share_status",
+      "studio_status",
+      "await_upload",
+      "source_wait"
+    ]
+  },
+  "ghi_da_can_nhac": ["chat_cancel", "research_cancel"],
+  "auth": {
+    "type": "apikey",
+    "fields": [
+      {
+        "key": "auth_json",
+        "env": "NOTEBOOKLM_AUTH_JSON",
+        "label": "Phiên đăng nhập: dán cả nội dung file storage_state.json",
+        "placeholder": "Dạng {\"cookies\":[{\"name\":\"SID\",\"value\":\"...\"}],\"origins\":[]}"
+      }
+    ],
+    "_fields_doc": "Cố ý KHÔNG có ô hồ sơ (NOTEBOOKLM_PROFILE), đừng thêm vào. Hễ có biến đó, thư viện bỏ qua NOTEBOOKLM_AUTH_JSON, đi tìm storage_state.json của hồ sơ trong HOME riêng (HOME này trống vì isolate_home) rồi dừng với lỗi FileNotFoundError; người dùng chỉ thấy báo 'process đóng stdout'. Đã thử lại cả hai chiều ngày 14/08/2026. Nhiều tài khoản đã được tách nhờ isolate_home: mỗi kết nối có HOME riêng theo slug.",
+    "steps": [
+      {
+        "text": "CẢNH BÁO: đây là cookie phiên Google, có nó là coi như đang đăng nhập. Không phải OAuth có giới hạn quyền. Nghĩ kỹ trước khi kết nối."
+      },
+      {
+        "text": "Cài uv trên máy chạy Naota. Naota dùng uvx để chạy máy chủ MCP của notebooklm-py.",
+        "link_label": "Hướng dẫn cài uv",
+        "link": "https://docs.astral.sh/uv/getting-started/installation/"
+      },
+      {
+        "text": "Trên MÁY CÁ NHÂN có trình duyệt, chạy: uvx --from \"notebooklm-py[browser]\" notebooklm login, đăng nhập Google và mở NotebookLM một lần.",
+        "link_label": "Vào NotebookLM",
+        "link": "https://notebooklm.google.com/"
+      },
+      {
+        "text": "Mở file ~/.notebooklm/profiles/default/storage_state.json, sao chép hết nội dung, dán vào ô bên dưới rồi bấm Kết nối."
+      }
+    ],
+    "guide_url": "https://github.com/teng-lin/notebooklm-py#readme",
+    "guide": "NotebookLM chưa có API chính thức, vì vậy Naota cần mượn PHIÊN ĐĂNG NHẬP trên trình duyệt của bạn.\n\nCẢNH BÁO: thứ bạn dán vào đây là cookie phiên Google. Ai có nó coi như đang đăng nhập tài khoản Google của bạn. Đây KHÔNG phải OAuth có giới hạn quyền. Chỉ làm trên máy bạn tin.\n\nChỉ làm một lần, trên MÁY CÁ NHÂN có trình duyệt (VPS không làm được):\n1. Cài uv nếu máy chưa có.\n2. Chạy lệnh: uvx --from \"notebooklm-py[browser]\" notebooklm login\n   Trình duyệt sẽ mở. Đăng nhập Google rồi vào notebooklm.google.com một lần.\n3. Mở file mới tạo: ~/.notebooklm/profiles/default/storage_state.json (trên Windows: %USERPROFILE%\\.notebooklm\\profiles\\default\\storage_state.json). Sao chép HẾT nội dung.\n4. Dán vào ô phía trên rồi bấm Kết nối.\n\nKhi phiên Google hết hạn, chạy lại bước 2 và dán chuỗi mới. Muốn dùng nhiều tài khoản thì tạo thêm kết nối và dán phiên của tài khoản kia; mỗi kết nối giữ phiên riêng.",
+    "setup": {
+      "links": [
+        {
+          "label": "Vào NotebookLM",
+          "url": "https://notebooklm.google.com/"
+        },
+        {
+          "label": "Hướng dẫn cài uv",
+          "url": "https://docs.astral.sh/uv/getting-started/installation/"
+        }
+      ]
+    }
+  },
+  "validate": {
+    "args": {},
+    "tool": "notebook_list"
+  }
 }

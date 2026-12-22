@@ -1,7 +1,7 @@
 ---
-name: "obsidian"
+name: obsidian
 description: "Read, search, create, and edit notes in the Obsidian vault."
-group: "Hermes · Productivity"
+group: "Hermes: Sắp xếp công việc"
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
 license: MIT
@@ -70,5 +70,7 @@ Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/note-taking/obsidian` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/note-taking/obsidian`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

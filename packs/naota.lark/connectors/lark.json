@@ -2,71 +2,30 @@
   "id": "lark",
   "name": "Lark",
   "icon": "assets/lark.png",
-  "category": "Văn phòng",
-  "description": "Nhắn tin, tài liệu (Docs), bảng dữ liệu (Base/Bitable), wiki và danh bạ trong Lark qua MCP chính chủ. Chạy local bằng app của bạn (dán App ID + App Secret). Cần tạo một Lark app và cấp quyền tương ứng.",
   "status": "beta",
+  "category": "Văn phòng",
+  "description": "Dùng Lark qua máy chủ MCP do chính Lark làm: tin nhắn, tài liệu Docs, bảng dữ liệu Base (Bitable), wiki và danh bạ. Máy chủ chạy ngay trên máy bạn bằng app Lark của bạn (dán App ID và App Secret). Bạn cần tạo một app Lark và cấp cho nó những quyền cần dùng.",
+  "requires": {"node": ">=18"},
   "transport": "stdio",
   "command": "npx",
-  "args": [
-    "-y",
-    "@larksuiteoapi/lark-mcp@latest",
-    "mcp",
-    "-d",
-    "https://open.larksuite.com"
-  ],
+  "args": ["-y", "@larksuiteoapi/lark-mcp@latest", "mcp", "-d", "https://open.larksuite.com"],
   "lenh_cu": [
-    {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@larksuiteoapi/lark-mcp",
-        "mcp",
-        "-d",
-        "https://open.larksuite.com"
-      ]
-    }
+    {"command": "npx", "args": ["-y", "@larksuiteoapi/lark-mcp", "mcp", "-d", "https://open.larksuite.com"]}
   ],
-  "requires": {
-    "node": ">=18"
+  "default_perm": "readonly",
+  "tool_meta": {
+    "danger": ["drive_v1_permissionMember_create", "im_v1_message_create"],
+    "write": ["docx_builtin_import", "*_update", "*_create"],
+    "read": ["*getNode", "*rawContent", "*batchGetId", "*_get", "*_search", "*_list"]
   },
+  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA bảng dữ liệu, tài liệu và nhóm chat thật trong Lark.\n\nMức Toàn quyền cho Naota GỬI TIN NHẮN vào các cuộc chat và MỞ QUYỀN xem file cho người khác.\n\nNếu chỉ cần xem và tìm, hãy để mức Chỉ đọc. Naota chỉ làm được trong đúng những quyền bạn đã cấp cho app Lark.",
   "auth": {
     "type": "apikey",
+    "guide_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction",
     "fields": [
-      {
-        "key": "app_id",
-        "label": "App ID (Lark app)",
-        "placeholder": "Ví dụ: cli_xxxxxxxxxxxx",
-        "env": "APP_ID"
-      },
-      {
-        "key": "app_secret",
-        "label": "App Secret",
-        "placeholder": "Dán app secret...",
-        "env": "APP_SECRET"
-      }
+      {"env": "APP_ID", "key": "app_id", "placeholder": "Bắt đầu bằng cli_, như cli_xxxxxxxxxxxx", "label": "App ID (app Lark)"},
+      {"env": "APP_SECRET", "key": "app_secret", "placeholder": "Dán App Secret của app Lark", "label": "App Secret"}
     ],
-    "guide": "Cần trước: Node.js 18+ trên máy chạy Naota.\n\nLàm 1 lần:\n1. Vào open.larksuite.com/app > Create custom app.\n2. Ở 'Credentials & Basic Info' lấy App ID + App Secret.\n3. Vào 'Permissions & Scopes' cấp các quyền cần dùng (vd im:message, im:chat, docx:document, bitable:app, contact:user.id).\n4. Bấm 'Create version' để phát hành app. Có thể cần admin duyệt.\n5. Dán App ID + App Secret vào đây.\n\nNaota chỉ đọc và làm được đúng những quyền bạn đã cấp cho app.",
-    "guide_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction"
-  },
-  "tool_meta": {
-    "read": [
-      "*_list",
-      "*_search",
-      "*_get",
-      "*batchGetId",
-      "*rawContent",
-      "*getNode"
-    ],
-    "write": [
-      "*_create",
-      "*_update",
-      "docx_builtin_import"
-    ],
-    "danger": [
-      "im_v1_message_create",
-      "drive_v1_permissionMember_create"
-    ]
-  },
-  "default_perm": "readonly",
-  "risk": "Mức Ghi nháp cho phép Naota TẠO và SỬA bảng dữ liệu, tài liệu, nhóm chat thật trong Lark.\n\nMức Toàn quyền thêm quyền GỬI TIN NHẮN vào chat và CẤP QUYỀN truy cập file.\n\nChỉ cần xem và tìm thì giữ mức Chỉ đọc. Naota chỉ làm được đúng phạm vi quyền bạn cấp cho Lark app."
+    "guide": "Máy chạy Naota cần có sẵn Node.js bản 18 trở lên.\n\nChỉ làm một lần:\n1. Mở open.larksuite.com/app, bấm Create custom app.\n2. Trong 'Credentials & Basic Info', chép App ID và App Secret.\n3. Trong 'Permissions & Scopes', cấp những quyền bạn sẽ dùng (ví dụ im:message, im:chat, docx:document, bitable:app, contact:user.id).\n4. Bấm 'Create version' để phát hành app. Có khi phải chờ quản trị viên duyệt.\n5. Dán App ID và App Secret vào đây.\n\nNaota chỉ xem và làm được những việc nằm trong các quyền bạn đã cấp cho app."
+  }
 }

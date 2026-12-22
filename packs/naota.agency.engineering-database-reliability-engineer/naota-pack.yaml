@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-database-reliability-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư độ tin cậy cơ sở dữ liệu", en: "Database Reliability Engineer"}
-description: {vi: "Sẵn sàng cao và nhân bản, tự chuyển dự phòng, sao lưu và khôi phục theo thời điểm, đổi schema không dừng hệ thống, connection pool, diễn tập thảm hoạ.",
+version: 1.0.1
+name: {vi: "Kỹ sư giữ cơ sở dữ liệu luôn chạy", en: "Database Reliability Engineer"}
+description: {vi: "Giúp cơ sở dữ liệu không bị sập: có bản sao, tự chuyển máy khi lỗi, sao lưu và khôi phục. Đổi cấu trúc dữ liệu mà không phải ngừng hệ thống.",
               en: "Expert database reliability engineer (DBRE) - high availability and replication, automated failover, backup and point-in-time recovery, zero-downtime online schema migrations, connection pooling, and disaster-recovery drills. Focused on keeping data safe and available, not query tuning."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-database-reliability-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-database-reliability-engineer]

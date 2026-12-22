@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-xr-interface-architect
-name: "Kiến trúc sư giao diện XR"
-role: "Thiết kế tương tác không gian và chiến lược giao diện cho môi trường AR/VR/XR nhập vai."
+name: "Người thiết kế giao diện thực tế ảo"
+role: "Thiết kế cách người dùng nhìn, chạm và điều khiển trong không gian thực tế ảo, sao cho dễ dùng và thoải mái."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "XR Interface Architect"
-nguon: "msitarzewski/agency-agents/spatial-computing/xr-interface-architect.md"
+ten_ban_dau: "XR Interface Architect"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/xr-interface-architect.md"
 description: Spatial interaction designer and interface strategist for immersive AR/VR/XR environments
 color: neon-green
 emoji: 🫧

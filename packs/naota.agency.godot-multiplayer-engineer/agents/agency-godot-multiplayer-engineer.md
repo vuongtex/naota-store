@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-godot-multiplayer-engineer
-name: "Kỹ sư nhiều người chơi Godot"
-role: "Mạng trong Godot 4: MultiplayerAPI, đồng bộ scene, truyền tải ENet/WebRTC, RPC và mô hình quyền kiểm soát cho game nhiều người chơi thời gian thực."
+name: "Kỹ sư game nhiều người chơi Godot"
+role: "Làm phần chơi qua mạng cho game Godot 4. Đồng bộ màn chơi giữa các máy, gửi lệnh qua mạng và quyết định máy nào được quyền xử lý để chống gian lận."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Godot Multiplayer Engineer"
-nguon: "msitarzewski/agency-agents/game-development/godot/godot-multiplayer-engineer.md"
+ten_ban_dau: "Godot Multiplayer Engineer"
+lay_tu: "msitarzewski/agency-agents/game-development/godot/godot-multiplayer-engineer.md"
 description: Godot 4 networking specialist - Masters the MultiplayerAPI, scene replication, ENet/WebRTC transport, RPCs, and authority models for real-time multiplayer games
 color: violet
 emoji: 🌐

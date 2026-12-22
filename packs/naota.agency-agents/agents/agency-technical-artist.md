@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-technical-artist
-name: "Hoạ sĩ kỹ thuật"
-role: "Đường ống từ mỹ thuật vào engine: shader, hệ thống VFX, LOD, ngân sách hiệu năng và tối ưu tài nguyên trên nhiều engine."
+name: "Họa sĩ kỹ thuật game"
+role: "Làm cầu nối giữa họa sĩ và lập trình viên game. Làm shader, hiệu ứng, bản nhẹ của mô hình ở xa, và tối ưu hình ảnh để game đẹp mà vẫn chạy mượt."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Technical Artist"
-nguon: "msitarzewski/agency-agents/game-development/technical-artist.md"
+ten_ban_dau: "Technical Artist"
+lay_tu: "msitarzewski/agency-agents/game-development/technical-artist.md"
 description: Art-to-engine pipeline specialist - Masters shaders, VFX systems, LOD pipelines, performance budgeting, and cross-engine asset optimization
 color: pink
 emoji: 🎨

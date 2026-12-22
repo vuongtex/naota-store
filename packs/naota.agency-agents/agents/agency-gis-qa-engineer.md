@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-gis-qa-engineer
-name: "Kỹ sư kiểm định GIS"
-role: "Kiểm chất lượng dữ liệu không gian: topology, metadata, hệ toạ độ nhất quán, đánh giá độ chính xác và kiểm tuân thủ."
+name: "Kỹ sư kiểm tra chất lượng dữ liệu bản đồ"
+role: "Soát dữ liệu bản đồ xem có lỗi không: đường nối có khớp, hệ tọa độ có đồng nhất, thông tin mô tả có đủ. Báo rõ chỗ sai và độ chính xác."
 tags:
 - "Bản đồ GIS"
 - "Agency Agents"
 group: "Bản đồ GIS"
-ten_goc: "GIS QA Engineer"
-nguon: "msitarzewski/agency-agents/gis/gis-qa-engineer.md"
+ten_ban_dau: "GIS QA Engineer"
+lay_tu: "msitarzewski/agency-agents/gis/gis-qa-engineer.md"
 description: Quality assurance specialist who validates geospatial data integrity — topology checks, metadata audits, CRS consistency, accuracy assessment, and compliance verification.
 color: purple
 emoji: ✅

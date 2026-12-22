@@ -2,24 +2,25 @@
 type: workflow
 name: Chuỗi email sau tài liệu miễn phí
 slug: chuoi-email-sau-lead-magnet
+group: Marketing
+description: Từ quà miễn phí và sản phẩm trả phí, viết chuỗi email nuôi khách, có soát phần được phép tặng.
 status: active
-description: Từ tài liệu miễn phí và sản phẩm trả phí, ra chuỗi email nuôi dưỡng có
-  kiểm chứng phần được phép cho đi.
 steps:
 - agent: em-chien-luoc-pheu
-  task: 'Vạch đường từ miễn phí sang trả phí cho trường hợp sau: {{input}}'
-- agent: em-viet-email
-  task: 'Viết chuỗi email theo chiến lược dưới đây:
+  task: |
+    Quà miễn phí và sản phẩm trả phí: {{input}}
 
+    Vẽ đường đi từ món quà miễn phí tới sản phẩm trả phí.
+- agent: em-viet-email
+  task: |
+    Đường đi đã vẽ:
 
     {{prev}}
 
-
-    Mỗi lý do chưa mua thành một email. Email đầu gửi ngay sau khi tải, các email
-    sau giãn dần. Ghi rõ ngày gửi của từng email.'
+    Viết chuỗi email theo đường đi này, mỗi lý do chưa mua thành một thư. Thư đầu gửi ngay khi khách nhận quà. Các thư sau giãn dần ra. Thư nào cũng ghi ngày gửi.
   verify_agent: em-kiem-chung
   max_retries: 2
-updated: '2026-09-05'
+updated: '2026-12-22'
 ---
 
-Từ tài liệu miễn phí và sản phẩm trả phí, ra chuỗi email nuôi dưỡng có kiểm chứng phần được phép cho đi.
+Viết chuỗi email gửi sau khi khách nhận quà miễn phí, dẫn dần tới sản phẩm trả phí. Bước cuối soát xem có tặng quá tay không.

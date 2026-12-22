@@ -1,15 +1,27 @@
 format: naota-pack
 spec: 1
 id: naota.remotion
-version: 1.0.5
+version: 2.0.0
 name: {vi: "Remotion: Làm video bằng code", en: "Remotion: Videos in code"}
-description: {vi: "Bộ skill chính chủ của Remotion (remotion.dev): tạo dự án video bằng React, hoạt hình, chữ và hiệu ứng, phụ đề, bản đồ, xem trước và xuất video. Theo repo gốc, cập nhật mỗi khi Remotion sửa skill.",
-              en: "Remotion's official skills (remotion.dev): create React video projects, animation, type and effects, captions, maps, preview and render. Follows the source repo and updates whenever Remotion changes its skills."}
+description: {vi: "14 skill chính chủ của Remotion (remotion.dev): làm video bằng React, chuyển động, chữ, phụ đề, bản đồ, xem trước và xuất video. Lúc cài, máy bạn tải skill thẳng từ GitHub của Remotion.",
+              en: "Remotion's 14 official skills (remotion.dev): React videos, animation, text, captions, maps, preview and render. At install your machine downloads them straight from Remotion's GitHub."}
 author: {name: "Remotion", url: "https://github.com/remotion-dev/skills"}
 license: Remotion License
 homepage: "https://github.com/remotion-dev/skills"
-compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
+# `fetch` and `license_terms` need an app that has pack_fetch; older apps would install an empty pack.
+compat: {app: ">=1.175.0"}
+# No Remotion file ships in this pack. The owner's machine downloads the skills at install time from
+# the pinned commit in `fetch`. tools/theo-goc.py only moves fetch.ref (config `chi_cap_nhat_ref`).
 upstream: {repo: "remotion-dev/skills", ref: "main"}
+fetch:
+  kind: github
+  repo: "remotion-dev/skills"
+  ref: "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+  path: "skills"
+license_terms:
+  name: "Remotion License"
+  url: "https://www.remotion.dev/license"
+  vi: "Remotion miễn phí cho cá nhân, tổ chức phi lợi nhuận, công ty có từ 3 nhân viên trở xuống, và cho việc dùng thử để đánh giá. Công ty có hơn 3 nhân viên phải mua giấy phép công ty của Remotion (xem giá ở remotion.dev) trước khi dùng. Naota không bán giấy phép Remotion và không phát lại skill của Remotion: máy của bạn tải chúng thẳng từ GitHub của Remotion."
+  en: "Remotion is free for individuals, non-profits, companies with up to 3 employees, and for evaluation. A company with more than 3 employees must buy a Remotion company licence (pricing at remotion.dev) before using it. Naota does not sell Remotion licences or redistribute Remotion's skills: your machine downloads them straight from Remotion's GitHub."
 provides:
-  skills: [remotion-best-practices, remotion-captions, remotion-create, remotion-docs, remotion-interactivity, remotion-license, remotion-maps, remotion-markup, remotion-multimedia, remotion-render, remotion-saas, remotion-studio, remotion-upgrade]
+  skills: [remotion-best-practices, remotion-captions, remotion-create, remotion-docs, remotion-elements, remotion-interactivity, remotion-license, remotion-maps, remotion-markup, remotion-multimedia, remotion-render, remotion-saas, remotion-studio, remotion-upgrade]

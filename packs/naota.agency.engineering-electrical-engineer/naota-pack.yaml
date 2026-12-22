@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-electrical-engineer
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Kỹ sư điện", en: "Electrical Engineer"}
-description: {vi: "Hệ thống điện cho trạm viễn thông, toà nhà và công trình: tính tải, cáp, ắc quy, bộ chỉnh lưu, máy phát, điện mặt trời, tiếp địa và chống sét, soát bản vẽ và hồ sơ.",
+description: {vi: "Tính toán hệ thống điện cho trạm viễn thông, tòa nhà và công trình. Chọn dây, ắc quy, máy phát, điện mặt trời, thiết kế tiếp đất, chống sét và rà bản vẽ.",
               en: "Power systems engineer for telecom sites, buildings and infrastructure projects. Sizes loads, cables, batteries, rectifiers, generators and solar; designs earthing and lightning protection; reviews drawings, BOQs and commissioning records; and turns electrical requirements into software..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-electrical-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-electrical-engineer]

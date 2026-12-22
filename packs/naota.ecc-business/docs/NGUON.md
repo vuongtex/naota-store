@@ -1,42 +1,33 @@
-# Nguồn của gói `naota.ecc-business`
+# Gói `naota.ecc-business` lấy từ đâu
 
-Skill trong gói này lấy từ **[ECC (Everything Claude Code)](https://github.com/affaan-m/ECC)** của
-Affaan Mustafa, commit `76aaa77df6ad` (bản 2.2.3).
+Các skill trong gói này do **Affaan Mustafa** viết, thuộc dự án ECC (Everything Claude Code), commit `76aaa77df6ad` (bản 2.2.3).
+Trang gốc: <https://github.com/affaan-m/ECC>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file và các tệp đi kèm) **giữ nguyên bản gốc, không dịch**. Chỉ
-frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `market-research`: thư mục `skills/market-research`.
+- `competitive-platform-analysis`: thư mục `skills/competitive-platform-analysis`.
+- `benchmark-methodology`: thư mục `skills/benchmark-methodology`.
+- `competitive-report-structure`: thư mục `skills/competitive-report-structure`.
+- `product-lens`: thư mục `skills/product-lens`.
+- `investor-materials`: thư mục `skills/investor-materials`.
+- `investor-outreach`: thư mục `skills/investor-outreach`.
+- `lead-intelligence`: thư mục `skills/lead-intelligence`.
+- `council`: thư mục `skills/council`.
+- `customer-billing-ops`: thư mục `skills/customer-billing-ops`.
+- `inventory-demand-planning`: thư mục `skills/inventory-demand-planning`.
+- `returns-reverse-logistics`: thư mục `skills/returns-reverse-logistics`.
 
-- `description` được viết lại cho vừa trần 150 ký tự của router Naota (router cắt đúng
-  ở 150 nên phần dư vốn mất im lặng). Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm. Bỏ khối `metadata` riêng của ECC.
-- `security-review` đổi thành `ecc-security-review` cho khỏi đè lệnh `/security-review`
-  có sẵn của Claude Code.
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
+- Mô tả của từng skill được viết lại cho gọn trong 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Mô tả gốc vẫn được giữ ở cuối tệp.
+- Có thêm ô `group` để trang Kỹ năng xếp nhóm. Khối `metadata` riêng của ECC được bỏ đi.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `market-research` | `ECC/skills/market-research` |
-| `competitive-platform-analysis` | `ECC/skills/competitive-platform-analysis` |
-| `benchmark-methodology` | `ECC/skills/benchmark-methodology` |
-| `competitive-report-structure` | `ECC/skills/competitive-report-structure` |
-| `product-lens` | `ECC/skills/product-lens` |
-| `investor-materials` | `ECC/skills/investor-materials` |
-| `investor-outreach` | `ECC/skills/investor-outreach` |
-| `lead-intelligence` | `ECC/skills/lead-intelligence` |
-| `council` | `ECC/skills/council` |
-| `customer-billing-ops` | `ECC/skills/customer-billing-ops` |
-| `inventory-demand-planning` | `ECC/skills/inventory-demand-planning` |
-| `returns-reverse-logistics` | `ECC/skills/returns-reverse-logistics` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-ECC viết cho Claude Code, nên vài chỗ nhắc tới lệnh `/...`, hook, đường dẫn `~/.claude` hay
-MCP (Exa, firecrawl, fal.ai, Context7) mà brain của bạn có thể chưa có. Thiếu thì bỏ qua
-bước đó hoặc đấu MCP tương ứng ở trang Kết nối; phần phương pháp vẫn dùng được trên mọi
-bộ não của Naota.
+- ECC viết cho Claude Code. Vì thế có chỗ nhắc tới lệnh `/...`, hook, thư mục `~/.claude`, hay một MCP như Exa, firecrawl, fal.ai, Context7 mà bộ não của bạn chưa có.
+- Thiếu thứ nào thì bỏ qua bước đó, hoặc nối MCP tương ứng ở trang Kết nối. Cách làm trong skill vẫn dùng được với mọi bộ não của Naota.

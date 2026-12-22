@@ -1,118 +1,85 @@
 {
   "id": "google-workspace",
   "name": "Google Workspace (Gmail, Lịch, Drive, Docs)",
-  "icon": "assets/google-workspace.png",
   "group": "google",
-  "group_line": "Gộp Gmail, Lịch, Drive, Docs, Sheets vào MỘT kết nối. Cần máy có màn hình; VPS thì dùng thẻ Lịch và Gmail riêng.",
   "category": "Văn phòng",
-  "description": "Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks... trong MỘT kết nối. Tạo OAuth client 1 lần, khoảng 10 phút, có hướng dẫn từng bước. Lần đầu gọi tool Google, trình duyệt TRÊN MÁY CHẠY NAOTA mở ra để bấm đồng ý, nên máy phải có màn hình.",
+  "icon": "assets/google-workspace.png",
   "status": "beta",
+  "description": "Một lần kết nối dùng được cả Gmail, Lịch, Drive, Docs, Sheets, Slides, Forms, Tasks và hơn nữa. Bạn tạo OAuth client một lần, mất chừng 10 phút, có chỉ dẫn từng bước. Lần đầu Naota dùng Google, trình duyệt sẽ mở ra NGAY TRÊN MÁY CHẠY NAOTA để bạn bấm đồng ý, nên máy đó cần có màn hình.",
+  "group_line": "Gmail, Lịch, Drive, Docs, Sheets trong MỘT kết nối. Máy cần có màn hình; Naota chạy trên VPS thì dùng thẻ Lịch và thẻ Gmail riêng.",
   "transport": "stdio",
-  "command": "uvx",
-  "args": [
-    "workspace-mcp@latest",
-    "--tool-tier",
-    "core"
-  ],
-  "lenh_cu": [
-    {
-      "command": "uvx",
-      "args": [
-        "workspace-mcp",
-        "--tool-tier",
-        "core"
-      ]
-    }
-  ],
-  "env": {
-    "OAUTHLIB_INSECURE_TRANSPORT": "1"
-  },
   "needs_local_browser": true,
-  "cred_dir": {
-    "env": "WORKSPACE_MCP_CREDENTIALS_DIR"
+  "command": "uvx",
+  "args": ["workspace-mcp@latest", "--tool-tier", "core"],
+  "lenh_cu": [{"command": "uvx", "args": ["workspace-mcp", "--tool-tier", "core"]}],
+  "cred_dir": {"env": "WORKSPACE_MCP_CREDENTIALS_DIR"},
+  "env": {"OAUTHLIB_INSECURE_TRANSPORT": "1"},
+  "default_perm": "safe",
+  "ghi_da_can_nhac": ["generate_trigger_code"],
+  "tool_meta": {
+    "danger": ["run_*", "*delete*", "*send*"],
+    "write": ["import_*", "*manage*", "*set*", "*add*", "*move*", "*modify*", "*draft*", "*upload*",
+              "*update*", "*create*"]
   },
+  "risk": "Mức Ghi nháp là mức mặc định. Ở mức này Naota được viết thư nháp, tạo lịch hẹn, tạo tài liệu, SỬA tài liệu đang có và CHUYỂN file sang thư mục khác trong Drive.\nCác lệnh gom nhiều việc (manage_event, manage_task...) cũng nằm ở mức này. Vì vậy Naota sửa và xoá được từng lịch hẹn hay từng việc cần làm.\n\nMức Toàn quyền cho Naota GỬI EMAIL THẬT và XOÁ file, xoá thư bằng tài khoản Google của bạn.\n\nNếu chỉ cần đọc, hãy hạ về Chỉ đọc.",
   "auth": {
     "type": "apikey",
+    "guide_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
     "fields": [
       {
+        "env": "GOOGLE_OAUTH_CLIENT_ID",
         "key": "client_id",
-        "label": "OAuth Client ID",
-        "placeholder": "Ví dụ: xxxx.apps.googleusercontent.com",
-        "env": "GOOGLE_OAUTH_CLIENT_ID"
+        "placeholder": "Dạng xxxx.apps.googleusercontent.com",
+        "label": "OAuth Client ID"
       },
       {
+        "env": "GOOGLE_OAUTH_CLIENT_SECRET",
         "key": "client_secret",
-        "label": "OAuth Client Secret",
-        "placeholder": "Ví dụ: GOCSPX-...",
-        "env": "GOOGLE_OAUTH_CLIENT_SECRET"
+        "placeholder": "Thường bắt đầu bằng GOCSPX-",
+        "label": "OAuth Client Secret"
       },
       {
-        "key": "user_email",
-        "label": "Email Google của bạn (nên điền - bỏ trống thì mỗi lần gọi tool lại phải khai email)",
-        "placeholder": "Ví dụ: ten@gmail.com",
+        "optional": true,
         "env": "USER_GOOGLE_EMAIL",
-        "optional": true
+        "key": "user_email",
+        "placeholder": "Như ten@gmail.com",
+        "label": "Email Google của bạn (nên điền: để trống thì lần nào dùng cũng phải báo lại email)"
       }
     ],
-    "guide": "Kết nối này chạy TRÊN MÁY CÀI NAOTA: lần đầu gọi tool Google, trình duyệt của chính máy đó\nmở ra để bạn bấm đồng ý. Máy không có màn hình (VPS) thì dùng hai thẻ Lịch và Gmail riêng,\nhai thẻ đó đăng nhập gọn trong dashboard.\n\nLàm 1 lần, khoảng 10 phút:\n1. Vào console.cloud.google.com tạo project mới, hoặc dùng lại project đã tạo cho thẻ Lịch/Gmail.\n2. Bật API cho từng dịch vụ muốn dùng. Bốn cái cơ bản: Gmail API, Google Calendar API,\nGoogle Drive API, Google Docs API.\nMuốn Naota đụng tới Sheets, Slides, Forms, Danh bạ, Việc cần làm thì bật thêm Google Sheets API,\nGoogle Slides API, Google Forms API, People API, Google Tasks API.\nQuên bật cái nào thì đúng nhóm tool đó báo lỗi, phần còn lại vẫn chạy bình thường.\n3. Màn hình đồng ý OAuth: chọn External rồi thêm email Google của bạn vào Test users.\nBỏ bước này là Google chặn ngay lúc đăng nhập.\n4. Tạo OAuth client, chọn loại 'Ứng dụng dành cho máy tính' (Desktop app).\nLoại này KHÔNG phải khai URI chuyển hướng nào cả - khác thẻ Lịch/Gmail, thấy trống là đúng.\n5. Tải file JSON của client rồi kéo thả vào ô bên dưới (tự điền Client ID + Secret),\nhoặc copy tay hai giá trị đó.\n6. Điền luôn ô email Google rồi bấm Kết nối.\n\nLần đầu Naota gọi tool Google, trình duyệt trên máy chạy Naota mở ra. Gặp cảnh báo 'ứng dụng chưa\nđược xác minh' thì bấm Nâng cao rồi Tiếp tục, vì đây là app của chính bạn. Nhớ TICK HẾT các ô\nquyền: bỏ ô nào là đúng nhóm tool đó chết.",
-    "guide_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
+    "guide": "Kết nối này chạy NGAY TRÊN MÁY CÀI NAOTA. Lần đầu Naota dùng Google, trình duyệt của chính máy đó\nsẽ mở ra để bạn bấm đồng ý. Máy không có màn hình (như VPS) thì hãy dùng thẻ Lịch và thẻ Gmail riêng:\nhai thẻ đó đăng nhập ngay trong dashboard.\n\nChỉ làm một lần, chừng 10 phút:\n1. Mở console.cloud.google.com, tạo project mới, hoặc dùng lại project bạn đã làm cho thẻ Lịch hay Gmail.\n2. Bật API cho từng dịch vụ bạn cần. Bốn API chính là: Gmail API, Google Calendar API,\nGoogle Drive API, Google Docs API.\nNếu muốn Naota làm cả Sheets, Slides, Forms, Danh bạ, Việc cần làm thì bật thêm Google Sheets API,\nGoogle Slides API, Google Forms API, People API, Google Tasks API.\nQuên bật API nào thì chỉ nhóm lệnh của dịch vụ đó báo lỗi, các phần khác vẫn chạy.\n3. Ở màn hình đồng ý OAuth, chọn External và thêm email Google của bạn vào Test users.\nKhông làm bước này thì Google chặn ngay khi bạn đăng nhập.\n4. Tạo OAuth client loại 'Ứng dụng dành cho máy tính' (Desktop app).\nLoại này KHÔNG cần điền URI chuyển hướng. Thẻ Lịch và Gmail thì có, còn ở đây để trống là đúng.\n5. Tải file JSON của client rồi kéo thả vào ô dưới (Naota tự điền Client ID và Secret),\nhoặc chép tay hai giá trị đó.\n6. Điền thêm email Google, rồi bấm Kết nối.\n\nLần đầu Naota dùng Google, trình duyệt trên máy chạy Naota sẽ mở ra. Nếu Google báo 'ứng dụng chưa\nđược xác minh', bấm Nâng cao rồi Tiếp tục: app này do chính bạn tạo. Nhớ TICK TẤT CẢ các ô\nquyền, vì bỏ ô nào thì nhóm lệnh đó không chạy.",
     "steps": [
       {
-        "text": "TRƯỚC KHI LÀM: kết nối chạy trên chính máy cài Naota, lần đầu gọi tool nó mở trình duyệt CỦA MÁY ĐÓ để bạn bấm đồng ý. Naota trên VPS không màn hình thì bỏ thẻ này, dùng hai thẻ Google Calendar và Gmail riêng, hai thẻ đó đăng nhập gọn trong dashboard."
+        "text": "ĐỌC TRƯỚC: kết nối này chạy trên chính máy cài Naota. Lần đầu dùng, nó mở trình duyệt CỦA MÁY ĐÓ để bạn bấm đồng ý. Naota chạy trên VPS không có màn hình thì đừng dùng thẻ này. Hãy dùng hai thẻ Google Calendar và Gmail riêng: hai thẻ đó đăng nhập ngay trong dashboard."
       },
       {
-        "text": "Vào Google Cloud tạo một project mới, hoặc dùng lại project bạn đã tạo cho thẻ Lịch/Gmail.",
+        "link_label": "Tạo project",
         "link": "https://console.cloud.google.com/projectcreate",
-        "link_label": "Tạo project"
+        "text": "Mở Google Cloud và tạo một project mới. Hoặc dùng lại project bạn đã làm cho thẻ Lịch hay Gmail."
       },
       {
-        "text": "Bật API cho từng dịch vụ bạn muốn dùng. Bốn cái cơ bản: Gmail API, Google Calendar API, Google Drive API, Google Docs API. Muốn Naota đụng tới Sheets, Slides, Forms, Danh bạ hay Việc cần làm thì bật thêm Google Sheets API, Google Slides API, Google Forms API, People API, Google Tasks API. Quên bật cái nào thì đúng nhóm tool đó báo lỗi, phần còn lại vẫn chạy.",
+        "link_label": "Mở thư viện API",
         "link": "https://console.cloud.google.com/apis/library",
-        "link_label": "Mở thư viện API"
+        "text": "Bật API cho từng dịch vụ bạn cần. Bốn API chính: Gmail API, Google Calendar API, Google Drive API, Google Docs API. Muốn Naota làm cả Sheets, Slides, Forms, Danh bạ hay Việc cần làm thì bật thêm Google Sheets API, Google Slides API, Google Forms API, People API, Google Tasks API. Quên bật API nào thì chỉ nhóm lệnh đó báo lỗi, phần còn lại vẫn chạy."
       },
       {
-        "text": "Màn hình đồng ý OAuth: chọn External rồi thêm email Google của bạn vào Test users. Bỏ bước này là Google chặn ngay lúc đăng nhập.",
+        "link_label": "Mở màn hình đồng ý",
         "link": "https://console.cloud.google.com/auth/audience",
-        "link_label": "Mở màn hình đồng ý"
+        "text": "Ở màn hình đồng ý OAuth: chọn External, rồi thêm email Google của bạn vào Test users. Không làm bước này thì Google chặn ngay khi đăng nhập."
       },
       {
-        "text": "Tạo OAuth client, chọn loại 'Ứng dụng dành cho máy tính' (Desktop app). Loại này KHÔNG phải khai URI chuyển hướng nào cả - khác thẻ Lịch/Gmail, nên thấy phần đó trống là đúng, đừng đi tìm.",
+        "link_label": "Tạo OAuth client",
         "link": "https://console.cloud.google.com/apis/credentials/oauthclient",
-        "link_label": "Tạo OAuth client"
+        "text": "Tạo OAuth client loại 'Ứng dụng dành cho máy tính' (Desktop app). Loại này KHÔNG cần điền URI chuyển hướng. Khác với thẻ Lịch và Gmail, nên thấy phần đó trống là đúng, không cần đi tìm."
       },
       {
-        "text": "Tải file JSON của client rồi kéo thả vào ô bên dưới, Naota tự điền Client ID + Secret. Hoặc copy tay hai giá trị đó vào hai ô."
+        "text": "Tải file JSON của client về rồi kéo thả vào ô dưới: Naota tự điền Client ID và Secret. Hoặc chép tay hai giá trị đó vào hai ô."
       },
       {
-        "text": "Điền luôn ô email Google rồi bấm Kết nối. Bỏ trống ô email thì mỗi lần gọi tool, server lại hỏi ngược xem dùng tài khoản nào."
+        "text": "Điền thêm email Google rồi bấm Kết nối. Nếu để trống ô email, lần nào Naota dùng Google, máy chủ cũng hỏi lại xem dùng tài khoản nào."
       },
       {
-        "text": "Lần đầu Naota gọi tool Google, trình duyệt trên máy chạy Naota mở ra. Gặp cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao rồi Tiếp tục, vì đây là app của chính bạn. Nhớ TICK HẾT các ô quyền, bỏ ô nào là đúng nhóm tool đó chết."
+        "text": "Lần đầu Naota dùng Google, trình duyệt trên máy chạy Naota sẽ mở ra. Nếu Google báo 'ứng dụng chưa được xác minh', bấm Nâng cao rồi Tiếp tục: app này do chính bạn tạo. Nhớ TICK TẤT CẢ các ô quyền, bỏ ô nào thì nhóm lệnh đó không chạy."
       }
     ]
-  },
-  "tool_meta": {
-    "write": [
-      "*create*",
-      "*update*",
-      "*upload*",
-      "*draft*",
-      "*modify*",
-      "*move*",
-      "*add*",
-      "*set*",
-      "*manage*",
-      "import_*"
-    ],
-    "danger": [
-      "*send*",
-      "*delete*",
-      "run_*"
-    ]
-  },
-  "default_perm": "safe",
-  "risk": "Mức Ghi nháp (mặc định) cho phép Naota soạn nháp thư, tạo lịch, tạo tài liệu, và cả SỬA tài liệu có sẵn lẫn DI CHUYỂN file trong Drive.\nCác tool gộp (manage_event, manage_task...) cũng thuộc mức này, nên Naota sửa và xoá được từng sự kiện lịch hay việc cần làm lẻ.\n\nMức Toàn quyền thêm quyền GỬI EMAIL THẬT và XOÁ file, thư bằng tài khoản Google của bạn.\n\nChỉ cần đọc thì hạ xuống Chỉ đọc.",
-  "ghi_da_can_nhac": [
-    "generate_trigger_code"
-  ]
+  }
 }

@@ -1,0 +1,25 @@
+format: naota-pack
+spec: 1
+id: naota.claude-security
+version: 1.0.0
+name: {vi: "Claude Security: Quét bảo mật mã nguồn", en: "Claude Security: Code security scans"}
+description: {vi: "Công cụ quét bảo mật của Anthropic cho Claude Code: tìm lỗ hổng trong mã nguồn và trong từng thay đổi. Lúc cài, Claude Code trên máy bạn tự cài nó từ kho chính thức của Anthropic. Chỉ dùng với Claude Code.",
+              en: "Anthropic's security scanner for Claude Code: finds weak spots in a codebase and in each change. At install, Claude Code on your machine installs it from Anthropic's official marketplace. Claude Code only."}
+author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
+license: "Proprietary (Anthropic)"
+homepage: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security"
+# `fetch` and `license_terms` need an app that has pack_fetch; older apps would install an empty pack.
+compat: {app: ">=1.175.0"}
+# No Anthropic file ships in this pack: Anthropic forbids passing the plugin on. At install time
+# Naota asks Claude Code on the owner's machine to install it from Anthropic's own marketplace.
+fetch:
+  kind: claude-plugin
+  plugin: "claude-security"
+  marketplace: "anthropics/claude-plugins-official"
+license_terms:
+  name: "Anthropic proprietary licence (claude-security)"
+  url: "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/LICENSE"
+  vi: "claude-security là phần mềm độc quyền của Anthropic. Anthropic chỉ cho dùng nó cùng sản phẩm của Anthropic, cụ thể là Claude Code, và cấm phát lại. Naota không phát lại plugin này: Claude Code trên máy bạn tự cài nó từ kho chính thức của Anthropic. Chỉ dùng nó khi chạy bằng Claude Code."
+  en: "claude-security is Anthropic's proprietary software. Anthropic allows it only with Anthropic products, namely Claude Code, and forbids redistribution. Naota does not redistribute it: Claude Code on your machine installs it from Anthropic's official marketplace. Use it only when running on Claude Code."
+provides:
+  skills: []

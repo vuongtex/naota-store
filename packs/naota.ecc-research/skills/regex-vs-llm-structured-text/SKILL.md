@@ -1,7 +1,7 @@
 ---
-name: "regex-vs-llm-structured-text"
-description: "Parse forms, invoices and tables regex-first, flag low-confidence items, and send only those edge cases to an LLM."
-group: "ECC · Research"
+name: regex-vs-llm-structured-text
+description: "Parse forms, receipts or tables with regex first, score how sure each result is, and hand only the unsure ones to an LLM."
+group: "ECC: Tìm hiểu"
 ---
 
 # Regex vs LLM for Structured Text Parsing
@@ -221,9 +221,11 @@ From a production quiz parsing pipeline (410 items):
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/regex-vs-llm-structured-text` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/regex-vs-llm-structured-text`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Decision framework for parsing structured text (quizzes, forms, invoices, receipts, tables) with a hybrid regex-first pipeline — regex extraction handles 95%+ cheaply, a confidence scorer flags low-confidence items, and an LLM validator fixes only the edge cases. Use when choosing between regex and LLM for text extraction, building a cheap document parser, or optimizing extraction cost and accuracy.

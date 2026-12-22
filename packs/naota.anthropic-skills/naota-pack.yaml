@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-skills
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Anthropic Skills", en: "Anthropic Skills"}
-description: {vi: "12 skill chính chủ Anthropic (anthropics/skills): thiết kế giao diện đẹp, poster và ảnh nghệ thuật, nhận diện thương hiệu, bộ theme, văn bản nội bộ, dựng trang web, kiểm thử web, viết MCP và tự tạo skill mới.",
-              en: "12 official Anthropic skills (anthropics/skills): polished front-end design, posters and generative art, brand guidelines, theme sets, internal comms, web artifacts, web app testing, building MCP servers and creating new skills."}
+description: {vi: "12 skill do Anthropic làm (repo anthropics/skills): giao diện web đẹp, poster và tranh vẽ bằng code, quy chuẩn thương hiệu, bộ màu chủ đề, thư từ nội bộ, dựng trang web nhỏ, kiểm thử web, viết máy chủ MCP và tự tạo skill mới.",
+              en: "12 skills made by Anthropic (anthropics/skills): good-looking web front ends, posters and code-made art, brand rules, colour themes, internal messages, small web artifacts, web app testing, building MCP servers and making new skills."}
 author: {name: "Anthropic", url: "https://github.com/anthropics/skills"}
 license: Apache-2.0
 homepage: "https://github.com/anthropics/skills"
 compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
+# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
 upstream: {repo: "anthropics/skills", ref: "main"}
 provides:
   skills: [algorithmic-art, brand-guidelines, canvas-design, claude-api, frontend-design, internal-comms, mcp-builder, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing]

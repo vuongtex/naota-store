@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.blender-addon-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư add-on Blender", en: "Blender Add-on Engineer"}
-description: {vi: "Viết add-on Python cho Blender, công cụ kiểm tài nguyên, bộ xuất file và tự động hoá đường ống, biến việc lặp lại thành thao tác một cú bấm.",
+version: 1.0.1
+name: {vi: "Kỹ sư công cụ cho Blender", en: "Blender Add-on Engineer"}
+description: {vi: "Viết tiện ích Python cho Blender. Tự kiểm tra file mẫu, xuất file và tự động hóa việc lặp lại, để việc dựng hình 3D chỉ cần một cú bấm.",
               en: "Blender tooling specialist - Builds Python add-ons, asset validators, exporters, and pipeline automations that turn repetitive DCC work into reliable one-click workflows"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/blender/blender-addon-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-blender-addon-engineer]

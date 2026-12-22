@@ -1,113 +1,121 @@
-"""Lệnh trong skill của naota.claude-seo phải chạy được ở nơi Naota cài skill.
+"""The launcher commands written in naota.claude-seo's skills must run where Naota installs skills.
 
     python tests/naota.claude-seo/test_duong_dan_script.py
 
-Repo gốc viết lệnh dạng `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run x.py`. Biến đó chỉ có khi
-skill chạy như plugin Claude Code. Naota cài skill vào `skills/<slug>/` của brain và KHÔNG đặt
-`CLAUDE_PLUGIN_ROOT`, nên lệnh thành `/scripts/claude-seo` và chết với exit 127 (review PR #53).
-Bộ cài tay của chính tác giả (install.sh) cũng gặp đúng chuyện này và viết lại token trong mọi
-tệp `.md`. Gói này viết lại sang `${CLAUDE_SKILL_DIR}`, biến mà Claude Code thay bằng thư mục của
-skill đang nạp.
+Three ways this broke before, each covered here:
 
-Lỗi thứ hai cùng đường chạy: Naota cài MỌI tệp của gói ở mode 0644 (`pack_install.py` không nghe bit
-thực thi trong zip), nên gọi thẳng launcher là exit 126 dù đường dẫn đúng. Lệnh phải gọi qua `bash`.
+1. The upstream repo calls `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run x.py`. That variable
+   only exists when the skill runs as a Claude Code plugin. Naota copies skills to
+   `skills/<slug>/` in the brain and never sets it, so the command became `/scripts/claude-seo`
+   and failed with exit 127 (review of PR #53). The pack rewrites it to `${CLAUDE_SKILL_DIR}`,
+   which Claude Code replaces with the folder of the loaded skill.
+2. Naota installs every pack file with mode 0644 (`pack_install.py` ignores exec bits in the
+   zip), so calling the launcher directly fails with exit 126 even on the right path. Commands
+   therefore go through `bash`.
+3. (1.0.2) Engines other than Claude Code (API, Codex, Grok, Antigravity) may receive the text
+   `${CLAUDE_SKILL_DIR}` unreplaced. bash expands it to nothing and the path turns into
+   `/../seo/scripts/claude-seo` (exit 127). The command must fall back to `skills/seo` under
+   the brain root (the default working folder of Naota's terminal and of the CLI engines) when
+   the variable is empty, while still spelling `${CLAUDE_SKILL_DIR}` so Claude Code can put the
+   absolute path in as before.
 
-Lỗi thứ ba (1.0.2): Naota bản đang chạy chưa thay `${CLAUDE_SKILL_DIR}` cho engine khác Claude Code
-(API, Codex, Grok, Antigravity). Engine đó nhận NGUYÊN chữ, bash thay biến rỗng, lệnh thành
-`/../seo/scripts/claude-seo` và chết exit 127. Lệnh phải tự lùi về `skills/seo` tính từ gốc brain
-(cwd mặc định của terminal Naota và các CLI engine) khi biến rỗng, mà vẫn giữ nguyên chữ
-`${CLAUDE_SKILL_DIR}` để Claude Code (và Naota bản mới) thay bằng đường dẫn tuyệt đối như cũ.
-
-Test dựng đúng điều kiện đó: chép skill vào `skills/` của một brain tạm (tên có dấu cách) với mọi tệp
-0644 như Naota cài, không có `CLAUDE_PLUGIN_ROOT`, rồi chạy NGUYÊN lệnh viết trong SKILL.md với
-`--help` (argparse của launcher: không dựng môi trường, không ghi gì) theo ba cách engine nhận lệnh:
-biến môi trường có đặt; Claude Code thay chữ, cwd ở chỗ khác; engine khác nhận nguyên chữ, cwd là gốc brain.
+The test rebuilds that setting: the skills copied into `skills/` of a temporary brain whose name
+has a space, every file 0644, no `CLAUDE_PLUGIN_ROOT`. Then it runs each command exactly as
+SKILL.md spells it, with `--help` (the launcher's argparse: no environment is built, nothing is
+written), in the three ways an engine may receive it.
 """
-import os
-import re
-import shutil
-import subprocess
-import sys
-import tempfile
-import unittest
 from pathlib import Path
+import os, re, shutil, subprocess, sys, tempfile, unittest  # noqa: E401
 
-GOI = Path(__file__).resolve().parents[2] / "packs" / "naota.claude-seo" / "skills"
-# `bash "<đường dẫn>"`, đường dẫn có thể gồm một `$(...)` (dạng tự lùi khi biến rỗng, xem docstring).
-LENH = re.compile(r'(bash "(?:\$\([^)]*\)|[^"\s])*?/claude-seo")')
-DUONG = re.compile(r"\$\{CLAUDE_SKILL_DIR\}(/[A-Za-z0-9_./-]+)")
-# Skill repo gốc có mà gói cố ý không mang (theo-goc/naota.claude-seo.json, `bo`): tham chiếu "xem thêm"
-# tới chúng không có đích ở đâu cả, kể cả trước khi viết lại.
-BO = ("seo-image-gen", "seo-dataforseo")
+SKILLS = Path(__file__).resolve().parents[2] / "packs" / "naota.claude-seo" / "skills"
+SKILL_VAR = "${CLAUDE_SKILL_DIR}"
+
+# `bash "<path>/claude-seo"`, where the path may contain one `$(...)` (the empty-variable
+# fallback described in point 3) but no quote or whitespace otherwise.
+_FALLBACK = r"\$\([^)]*\)"
+_PATH_CHAR = r'[^"\s]'
+LAUNCHER = re.compile(rf'bash "(?:{_FALLBACK}|{_PATH_CHAR})*?/claude-seo"')
+REFERENCE = re.compile(re.escape(SKILL_VAR) + r"(/[-A-Za-z0-9_./]+)")
+# Upstream skills the pack leaves out on purpose (theo-goc/naota.claude-seo.json, `bo`). "See
+# also" links to them never had a target, even before the rewrite.
+LEFT_OUT = ("seo-image-gen", "seo-dataforseo")
+HELP_BANNER = "Claude SEO managed Python runtime"
 
 
-def _md():
-    return sorted(GOI.rglob("*.md"))
+def markdown_files():
+    return sorted(SKILLS.rglob("*.md"))
 
 
-def _skill_cua(p: Path) -> Path:
-    return GOI / p.relative_to(GOI).parts[0]
+def owning_skill(md: Path) -> Path:
+    return SKILLS / md.relative_to(SKILLS).parts[0]
 
 
-class DuongDanScript(unittest.TestCase):
-    def test_khong_con_bien_chi_plugin_moi_co(self):
-        # Dùng làm ĐƯỜNG DẪN (`${CLAUDE_PLUGIN_ROOT}/...`). Một câu giải thích nhắc tên biến thì vô hại.
-        con = [p.relative_to(GOI).as_posix() for p in _md()
-               if "${CLAUDE_PLUGIN_ROOT}/" in p.read_text(encoding="utf-8")]
-        self.assertEqual(con, [], "Naota không đặt CLAUDE_PLUGIN_ROOT: lệnh sẽ thành /scripts/claude-seo")
+def _clean_env():
+    return {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_")}
 
-    def _chay_moi_lenh(self, cach: str):
-        """Chạy mọi lệnh launcher trong mọi SKILL.md theo một `cach` engine nhận lệnh."""
-        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_")}
-        da_chay, can_chay = set(), set()
+
+class LauncherPaths(unittest.TestCase):
+    def test_no_plugin_only_variable_used_as_a_path(self):
+        # Mentioning the variable in prose is harmless; using it as `${...}/` is not.
+        offenders = [md.relative_to(SKILLS).as_posix() for md in markdown_files()
+                     if "${CLAUDE_PLUGIN_ROOT}/" in md.read_text(encoding="utf-8")]
+        self.assertEqual(offenders, [], "Naota never sets CLAUDE_PLUGIN_ROOT")
+
+    def _run_all(self, mode):
+        """Run every launcher command of every SKILL.md the way engine `mode` would."""
+        mentions, ran = set(), set()
         with tempfile.TemporaryDirectory() as tmp:
-            goc_brain = Path(tmp) / "My Brain"
-            brain = goc_brain / "skills"
-            shutil.copytree(GOI, brain)
-            for f in brain.rglob("*"):
+            brain = Path(tmp) / "My Brain"
+            installed = brain / "skills"
+            shutil.copytree(SKILLS, installed)
+            for f in installed.rglob("*"):
                 if f.is_file():
-                    f.chmod(0o644)          # đúng như pack_install.py của Naota đặt
-            for p in sorted(brain.glob("*/SKILL.md")):
-                if "scripts/claude-seo" in p.read_text(encoding="utf-8"):
-                    can_chay.add(p.parent.name)
-                for lenh in sorted(set(LENH.findall(p.read_text(encoding="utf-8")))):
-                    e, cwd = dict(env), str(goc_brain)
-                    if cach == "bien":                  # biến môi trường có đặt
-                        e["CLAUDE_SKILL_DIR"] = str(p.parent)
-                    elif cach == "claude-code":         # Claude Code thay chữ, cwd không phải gốc brain
-                        lenh = lenh.replace("${CLAUDE_SKILL_DIR}", str(p.parent))
-                        cwd = tmp
-                    with self.subTest(cach=cach, skill=p.parent.name, lenh=lenh):
-                        kq = subprocess.run(["bash", "-c", f"{lenh} --help"], env=e, cwd=cwd,
-                                            capture_output=True, text=True, timeout=60)
-                        self.assertEqual(kq.returncode, 0, kq.stderr[-500:])
-                        self.assertIn("Claude SEO managed Python runtime", kq.stdout)
-                        da_chay.add(p.parent.name)
-        # Skill nào nhắc launcher thì phải có ít nhất một lệnh khớp dạng trên và chạy được: lệnh viết
-        # dạng khác (thiếu ngoặc kép, biến khác) sẽ lọt khỏi regex và lộ ra ở đây thay vì im lặng qua.
-        self.assertTrue(can_chay)
-        self.assertEqual(sorted(can_chay - da_chay), [])
+                    f.chmod(0o644)  # what Naota's pack_install.py does
+            for skill_md in sorted(installed.glob("*/SKILL.md")):
+                skill = skill_md.parent
+                text = skill_md.read_text(encoding="utf-8")
+                if "scripts/claude-seo" in text:
+                    mentions.add(skill.name)
+                for command in sorted(set(LAUNCHER.findall(text))):
+                    env, cwd = _clean_env(), brain
+                    if mode == "env-set":
+                        env["CLAUDE_SKILL_DIR"] = str(skill)
+                    elif mode == "claude-code":
+                        command = command.replace(SKILL_VAR, str(skill))
+                        cwd = Path(tmp)  # not the brain root
+                    # mode "raw": the text as written, run from the brain root
+                    with self.subTest(mode=mode, skill=skill.name, command=command):
+                        done = subprocess.run(["bash", "-c", command + " --help"], env=env,
+                                              cwd=str(cwd), capture_output=True, text=True,
+                                              timeout=60)
+                        self.assertEqual(done.returncode, 0, done.stderr[-500:])
+                        self.assertIn(HELP_BANNER, done.stdout)
+                        ran.add(skill.name)
+        # A skill that mentions the launcher must have at least one command in the form above
+        # that ran: a differently written command would slip past the regex unnoticed otherwise.
+        self.assertTrue(mentions)
+        self.assertEqual(sorted(mentions - ran), [])
 
-    def test_lenh_chay_khi_bien_co_dat(self):
-        self._chay_moi_lenh("bien")
+    def test_runs_with_the_variable_in_the_environment(self):
+        self._run_all("env-set")
 
-    def test_lenh_chay_khi_claude_code_thay_chu(self):
-        self._chay_moi_lenh("claude-code")
+    def test_runs_after_claude_code_replaces_the_text(self):
+        self._run_all("claude-code")
 
-    def test_lenh_chay_khi_engine_khong_thay_bien(self):
-        # API, Codex, Grok, Antigravity trên Naota chưa thay biến: nhận nguyên chữ, cwd là gốc brain.
-        self._chay_moi_lenh("nguyen-chu")
+    def test_runs_when_the_engine_passes_the_text_unchanged(self):
+        self._run_all("raw")
 
-    def test_duong_dan_tham_chieu_ton_tai(self):
-        thieu = []
-        for p in _md():
-            for duoi in DUONG.findall(p.read_text(encoding="utf-8")):
-                if "claude-seo" in duoi.rsplit("/", 1)[-1] or any(f"/../{b}/" in duoi for b in BO):
+    def test_referenced_files_exist(self):
+        missing = []
+        for md in markdown_files():
+            for tail in REFERENCE.findall(md.read_text(encoding="utf-8")):
+                if "claude-seo" in tail.rsplit("/", 1)[-1]:
+                    continue  # the launcher itself, checked by running it
+                if any(f"/../{name}/" in tail for name in LEFT_OUT):
                     continue
-                dich = (_skill_cua(p) / duoi.lstrip("/")).resolve()
-                if not dich.exists():
-                    thieu.append(f"{p.relative_to(GOI).as_posix()}: {duoi}")
-        self.assertEqual(thieu, [])
+                if not (owning_skill(md) / tail.lstrip("/")).resolve().exists():
+                    missing.append(f"{md.relative_to(SKILLS).as_posix()}: {tail}")
+        self.assertEqual(missing, [])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
-# Nguồn của agent `agency-esg-sustainability-officer`
+# Agent `agency-esg-sustainability-officer` lấy từ đâu
 
-Một agent lẻ của gói `naota.agency-agents`, lấy từ [msitarzewski/agency-agents/specialized/esg-sustainability-officer.md](https://github.com/msitarzewski/agency-agents/blob/main/specialized/esg-sustainability-officer.md).
-Thân prompt chép nguyên văn, phần đầu tệp thêm khoá cho Naota (xem `docs/NGUON.md` của gói gộp).
-Repo gốc đổi agent này thì gói lên một bản vá, Naota báo trong chuông.
+Đây là một agent lẻ, tách ra từ gói `naota.agency-agents`.
+Tệp gốc: [msitarzewski/agency-agents/specialized/esg-sustainability-officer.md](https://github.com/msitarzewski/agency-agents/blob/main/specialized/esg-sustainability-officer.md).
+Lời dặn giữ y như tác giả viết. Đầu tệp có thêm vài dòng cho Naota, xem `docs/NGUON.md`
+của gói `naota.agency-agents`. Tác giả sửa agent này thì gói có bản mới, Naota báo ở cái chuông.
 
-Giấy phép gốc: **MIT**, nguyên văn ở `docs/LICENSE-goc*`.
+Giấy phép của tác giả: **MIT**, bản gốc ở `docs/LICENSE-goc*`.

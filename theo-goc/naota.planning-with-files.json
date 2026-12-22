@@ -1,32 +1,17 @@
 {
   "repo": "OthmanAdi/planning-with-files",
   "ref": "master",
-  "chep": [
-    {
-      "tu": "skills",
-      "den": "skills"
-    }
-  ],
-  "giay_phep": [
-    "LICENSE",
-    "LICENSE.md",
-    "LICENSE.txt"
-  ],
-  "goi": {
-    "name": {
-      "vi": "Lập kế hoạch bằng tệp",
-      "en": "Planning with files"
-    },
+  "hien_thi": {
+    "name": {"vi": "Lên kế hoạch bằng tệp", "en": "Plan with files"},
     "description": {
-      "vi": "Skill lập kế hoạch kiểu Manus: việc dài được chia thành kế hoạch, ghi chú và tiến độ trong tệp markdown, nên AI không quên mục tiêu giữa chừng và làm tiếp được sau khi gián đoạn.",
-      "en": "Manus-style planning: long tasks keep their plan, findings and progress in markdown files, so the AI does not lose the goal halfway and can pick up after an interruption."
+      "vi": "Skill lên kế hoạch theo kiểu Manus: việc dài được ghi ra tệp markdown, gồm kế hoạch, điều tìm thấy và tiến độ. Nhờ vậy AI không quên mục tiêu giữa chừng, bị ngắt vẫn làm tiếp được.",
+      "en": "Manus-style planning: a long task keeps its plan, findings and progress in markdown files, so the AI keeps the goal in sight and can carry on after a break."
     },
     "author": "Ahmad Othman Adi",
+    "license": "MIT",
     "category": "tro-ly-ai",
-    "category_label": {
-      "vi": "Trợ lý AI",
-      "en": "AI assistants"
-    },
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Trợ lý AI", "en": "AI assistants"}
+  },
+  "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
+  "lay": [{"thu_muc": "skills", "kieu": "skills"}]
 }

@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-image-prompt-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư prompt ảnh", en: "Image Prompt Engineer"}
-description: {vi: "Viết prompt chi tiết, giàu hình ảnh cho AI tạo ảnh. Biến ý tưởng thị giác thành câu lệnh chính xác để ra ảnh chụp đẹp, chuyên nghiệp.",
+version: 1.0.1
+name: {vi: "Chuyên gia viết lệnh tạo ảnh AI", en: "Image Prompt Engineer"}
+description: {vi: "Viết câu lệnh chi tiết để AI vẽ ra ảnh đẹp như ảnh chụp chuyên nghiệp. Biến ý tưởng hình ảnh trong đầu bạn thành lời mô tả chính xác.",
               en: "Expert photography prompt engineer specializing in crafting detailed, evocative prompts for AI image generation. Masters the art of translating visual concepts into precise language that produces stunning, professional-quality photography through generative AI tools."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/design/design-image-prompt-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-design-image-prompt-engineer]

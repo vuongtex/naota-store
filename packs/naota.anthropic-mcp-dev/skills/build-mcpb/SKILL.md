@@ -1,7 +1,7 @@
 ---
-name: "build-mcpb"
-description: "Package an MCP server as an .mcpb bundle for one-click local install."
-group: "Claude · MCP dev"
+name: build-mcpb
+description: "Pack a local MCP server into a .mcpb file, including a bundled Node or Python runtime, so users install it in one click."
+group: "Claude: Làm MCP"
 version: 0.1.0
 ---
 
@@ -201,9 +201,11 @@ Test on a machine **without** your dev toolchain before shipping. "Works on my m
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/mcp-server-dev/skills/build-mcpb`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > This skill should be used when the user wants to "package an MCP server", "bundle an MCP", "make an MCPB", "ship a local MCP server", "distribute a local MCP", discusses ".mcpb files", mentions bundling a Node or Python runtime with their MCP server, or needs an MCP server that interacts with the local filesystem, desktop apps, or OS and must be installable without the user having Node/Python set up.

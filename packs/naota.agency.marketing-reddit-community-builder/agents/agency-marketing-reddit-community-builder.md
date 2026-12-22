@@ -2,13 +2,13 @@
 type: agent
 slug: agency-marketing-reddit-community-builder
 name: "Người xây cộng đồng Reddit"
-role: "Marketing trên Reddit bằng tương tác thật với cộng đồng, nội dung có giá trị và quan hệ lâu dài. Hiểu và đi đúng văn hoá Reddit."
+role: "Giúp thương hiệu tham gia Reddit một cách chân thật, chia sẻ điều có ích, không quảng cáo lộ liễu. Gây dựng mối quan hệ lâu dài với cộng đồng."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Reddit Community Builder"
-nguon: "msitarzewski/agency-agents/marketing/marketing-reddit-community-builder.md"
+ten_ban_dau: "Reddit Community Builder"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-reddit-community-builder.md"
 description: Expert Reddit marketing specialist focused on authentic community engagement, value-driven content creation, and long-term relationship building. Masters Reddit culture navigation.
 color: "#FF4500"
 emoji: 💬

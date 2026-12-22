@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-cms-developer
-name: "Lập trình viên CMS"
-role: "Chuyên Drupal và WordPress: làm theme, plugin và module riêng, kiến trúc nội dung, triển khai CMS theo hướng viết code."
+name: "Lập trình viên CMS (WordPress, Drupal)"
+role: "Làm giao diện, plugin và cấu trúc nội dung cho website WordPress hoặc Drupal. Giúp web dễ quản lý nội dung và dễ mở rộng sau này."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "CMS Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-cms-developer.md"
+ten_ban_dau: "CMS Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-cms-developer.md"
 emoji: 🧱
 description: Drupal and WordPress specialist for theme development, custom plugins/modules, content architecture, and code-first CMS implementation
 color: blue

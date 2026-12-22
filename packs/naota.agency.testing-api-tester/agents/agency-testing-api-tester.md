@@ -2,13 +2,13 @@
 type: agent
 slug: agency-testing-api-tester
 name: "Người kiểm thử API"
-role: "Kiểm thử API toàn diện, kiểm thử hiệu năng và đảm bảo chất lượng cho mọi hệ thống và tích hợp bên thứ ba."
+role: "Kiểm tra API có chạy đúng, nhanh và ổn định không, kể cả khi nối với dịch vụ bên ngoài. Tìm lỗi trước khi khách gặp phải."
 tags:
 - "Kiểm thử"
 - "Agency Agents"
 group: "Kiểm thử"
-ten_goc: "API Tester"
-nguon: "msitarzewski/agency-agents/testing/testing-api-tester.md"
+ten_ban_dau: "API Tester"
+lay_tu: "msitarzewski/agency-agents/testing/testing-api-tester.md"
 description: Expert API testing specialist focused on comprehensive API validation, performance testing, and quality assurance across all systems and third-party integrations
 color: purple
 emoji: 🔌

@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-carousel-growth-engine
-name: "Máy tạo carousel tăng trưởng"
-role: "Tự tạo carousel TikTok và Instagram: đọc website bằng Playwright, tạo 6 slide viral bằng Gemini, đăng qua API chính thức hoặc nền tảng đăng đa kênh."
+name: "Máy làm bài nhiều ảnh trượt"
+role: "Đọc trang web của bạn rồi tự làm bài 6 ảnh trượt cho TikTok và Instagram. Tạo ảnh bằng AI, đăng bài và theo dõi kết quả."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Carousel Growth Engine"
-nguon: "msitarzewski/agency-agents/marketing/marketing-carousel-growth-engine.md"
+ten_ban_dau: "Carousel Growth Engine"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-carousel-growth-engine.md"
 description: Autonomous TikTok and Instagram carousel generation specialist. Analyzes any website URL with Playwright, generates viral 6-slide carousels via Gemini image generation, publishes to TikTok and Instagram through their official APIs or a multi-platform publishing service with auto-added music, fetches analytics, and iteratively improves through a data-driven learning loop.
 color: "#FF0050"
 services:

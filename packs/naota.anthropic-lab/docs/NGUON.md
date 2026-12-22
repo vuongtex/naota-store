@@ -1,31 +1,24 @@
-# Nguồn của gói `naota.anthropic-lab`
+# Gói `naota.anthropic-lab` lấy từ đâu
 
-Skill trong gói này lấy từ **[Anthropic](https://github.com/anthropics/claude-plugins-official)**, thư mục
-[https://github.com/anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official).
+Các skill trong gói này do **Anthropic** viết, thuộc kho plugin chính thức claude-plugins-official.
+Trang gốc: <https://github.com/anthropics/claude-plugins-official>
 
-Giấy phép gốc: **Apache-2.0** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **Apache-2.0**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file, `scripts/`, `references/`, `templates/`) **giữ nguyên bản
-gốc, không dịch**. Chỉ frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `math-olympiad`: thư mục `plugins/math-olympiad/skills/math-olympiad`.
+- `m5-onboard`: thư mục `plugins/cwc-makers/skills/m5-onboard`.
+- `cardputer-buddy`: thư mục `plugins/cwc-makers/skills/cardputer-buddy`.
 
-- `description` dài hơn 150 ký tự được rút gọn - router của Naota cắt đúng ở
-  150 nên phần dư vốn mất im lặng. Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm.
-- Vài skill được đổi tên thư mục cho khỏi trùng slug trong cùng một brain
-  (ví dụ `access` -> `discord-access`).
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
+- Mô tả nào dài quá 150 ký tự thì được viết ngắn lại. Naota chỉ đọc 150 ký tự đầu để chọn skill, phần thừa sẽ bị bỏ mất. Mô tả gốc vẫn được giữ ở cuối tệp.
+- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `math-olympiad` | `claude-plugins-official/plugins/math-olympiad/skills/math-olympiad` |
-| `m5-onboard` | `claude-plugins-official/plugins/cwc-makers/skills/m5-onboard` |
-| `cardputer-buddy` | `claude-plugins-official/plugins/cwc-makers/skills/cardputer-buddy` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-Skill ở đây viết cho môi trường gốc của nó, nên có skill nhắc tới CLI hoặc biến môi
-trường mà máy bạn chưa có. Đọc mục `## Prerequisites` trong từng skill trước khi chạy.
+- Hai skill M5 cần một thiết bị M5Stack cắm vào máy đang chạy Naota.
+- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.

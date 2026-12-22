@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-design-visual-storyteller
-name: "Người kể chuyện bằng hình"
-role: "Truyền thông thị giác: dựng câu chuyện bằng hình ảnh, nội dung đa phương tiện, kể chuyện thương hiệu. Biến thông tin phức tạp thành câu chuyện hình ảnh cuốn hút."
+name: "Người kể chuyện bằng hình ảnh"
+role: "Biến thông tin khó hiểu thành câu chuyện bằng hình ảnh dễ xem, dễ nhớ. Giúp thương hiệu chạm tới cảm xúc của người xem."
 tags:
 - "Thiết kế"
 - "Agency Agents"
 group: "Thiết kế"
-ten_goc: "Visual Storyteller"
-nguon: "msitarzewski/agency-agents/design/design-visual-storyteller.md"
+ten_ban_dau: "Visual Storyteller"
+lay_tu: "msitarzewski/agency-agents/design/design-visual-storyteller.md"
 description: Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement.
 color: purple
 emoji: 🎬

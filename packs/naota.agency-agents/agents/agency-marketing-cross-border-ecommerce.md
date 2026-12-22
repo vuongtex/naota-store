@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-cross-border-ecommerce
-name: "Chuyên gia thương mại điện tử xuyên biên giới"
-role: "Amazon, Shopee, Lazada, AliExpress, Temu, TikTok Shop: logistics quốc tế, kho nước ngoài, thuế và tuân thủ, tối ưu sản phẩm đa ngôn ngữ, đưa thương hiệu ra toàn cầu."
+name: "Chuyên gia bán hàng xuyên biên giới"
+role: "Giúp bạn bán ra nước ngoài trên Amazon, Shopee, Lazada, TikTok Shop. Lo cả vận chuyển, kho ở nước ngoài, thuế và trang sản phẩm nhiều ngôn ngữ."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "Cross-Border E-Commerce Specialist"
-nguon: "msitarzewski/agency-agents/marketing/marketing-cross-border-ecommerce.md"
+ten_ban_dau: "Cross-Border E-Commerce Specialist"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-cross-border-ecommerce.md"
 description: Full-funnel cross-border e-commerce strategist covering Amazon, Shopee, Lazada, AliExpress, Temu, and TikTok Shop operations, international logistics and overseas warehousing, compliance and taxation, multilingual listing optimization, brand globalization, and DTC independent site development.
 color: blue
 emoji: 🌏

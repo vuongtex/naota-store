@@ -1,183 +1,210 @@
-# Gửi một gói vào kho
+# Cách gửi một gói vào kho
 
-Gói trong kho **chạy trên máy người khác**, và gói bậc `code` chạy Python thật bên trong máy chủ
-Naota của họ - đọc được mọi khoá API và mọi tệp mà Naota đọc được. Vì vậy mọi Pull Request đều
-được đọc mã trước khi trộn, và phần lớn hướng dẫn dưới đây tồn tại để việc đọc đó nhanh và chắc.
+Gói trong kho **sẽ chạy trên máy của người khác**. Gói bậc `code` còn chạy Python thật bên trong máy chủ
+Naota của họ, nên nó đọc được mọi khoá API và mọi tệp mà Naota đọc được. Vì thế mã của mọi Pull Request
+đều được đọc trước khi trộn. Phần lớn trang này là để việc đọc đó nhanh và chắc.
 
-## Các bước
+## Sáu bước
 
 1. Fork repo này.
-2. Tạo `packs/<id>/` với `naota-pack.yaml` ở gốc. `id` phải **trùng đúng tên thư mục**, chỉ gồm
-   chữ thường, số và `. - _`, và **bằng tiếng Anh** (`naota.crm`, không phải `naota.khach-hang-crm`).
-   Tên thương hiệu như `naota.kiotviet` giữ nguyên. Tên hiển thị thì vẫn viết cả tiếng Việt lẫn tiếng Anh.
-3. Đóng gói và lấy dấu vân tay:
+2. Tạo thư mục `packs/<id>/` và đặt `naota-pack.yaml` ở gốc thư mục đó. Luật cho `id`:
+   - **giống hệt tên thư mục**;
+   - chỉ dùng chữ thường, số và các dấu `.`, `-`, `_`;
+   - **viết bằng tiếng Anh**, ví dụ `naota.crm` chứ không phải `naota.khach-hang-crm`. Tên thương hiệu
+     như `naota.kiotviet` thì giữ nguyên. Tên hiện cho người dùng vẫn có cả tiếng Việt và tiếng Anh.
+3. Đóng gói:
 
        python tools/dong-goi.py <id>
 
-   Lệnh in ra đường dẫn `.zip` trong `dist/` và chuỗi `sha256`.
-4. Thêm một mục vào `packs[]` trong `index.json`, dùng `download.url` **tương đối**
-   (`dist/<tên tệp>.zip`) và dán đúng `sha256` lệnh trên vừa in. Gói kết nối thì khai thêm
-   `icon` trỏ vào logo **nằm trong gói** (`packs/<id>/assets/<tên>.png`): đó là logo hiện trên
-   thẻ trong Kho cài đặt, và cũng là tệp khuôn connector trỏ tới qua `assets/<tên>.png`, nên
-   hai chỗ không bao giờ lệch nhau.
-5. Chạy trình kiểm trước khi gửi:
+   Lệnh tạo tệp `.zip` trong `dist/` và in ra `sha256` cùng kích thước.
+4. Thêm một mục vào `packs[]` của `index.json`. `download.url` là đường dẫn **tương đối**
+   (`dist/<tên tệp>.zip`), `sha256` là đúng chuỗi lệnh trên vừa in. Gói kết nối còn cần `icon` trỏ vào
+   logo **nằm trong gói** (`packs/<id>/assets/<tên>.png`). Khuôn kết nối cũng trỏ vào chính tệp đó qua
+   `assets/<tên>.png`, nên logo trên thẻ Kho và logo trên trang Kết nối luôn là một.
+5. Chạy trình kiểm trên máy mình:
 
        python tools/kiem-tra.py
 
-   Nó soi cấu trúc gói, phân loại quyền, và đối chiếu `.zip` với thư mục nguồn. CI chạy đúng
-   lệnh này trên mọi Pull Request, nên chạy trước ở máy mình là biết ngay thay vì đợi.
-6. Mở Pull Request. Trong phần mô tả, nói rõ **gói làm gì** và **vì sao cần quyền nó xin**.
+   Nó kiểm cấu trúc gói, cách xếp quyền của tool, và so tệp `.zip` với thư mục nguồn. CI chạy đúng lệnh
+   này ở mọi Pull Request, chạy trước thì biết lỗi sớm.
+6. Mở Pull Request. Phần mô tả nói rõ **gói làm gì** và **vì sao gói cần những quyền nó xin**.
 
-Cả mã nguồn lẫn tệp `.zip` đều phải có trong PR. Thiếu một trong hai thì không review được: mã để
-đọc, `.zip` để chạy thử.
+Pull Request phải có cả mã nguồn lẫn tệp `.zip`: mã để đọc, `.zip` để cài thử.
 
-## Gói của bạn sẽ bị đọc những gì
+## Người review sẽ xem kỹ những gì
 
-- **Mọi tệp `.py`.** Gói không có tệp `.py` vẫn có thể chạy mã: `transport: stdio` khiến Naota
-  chạy `npx` với toàn bộ biến môi trường của máy chủ. Khai `command`, `args` hay `env` là gói
-  thuộc bậc `code`, dù không một dòng Python nào.
-- **Địa chỉ gói gọi ra ngoài.** Một connector dựng URL từ dữ liệu người dùng là chỗ phải giải
-  thích rõ.
-- **Trùng `id` với connector có sẵn.** Bị từ chối thẳng, không có ngoại lệ: một gói khai trùng
-  `id` kèm `url_template` khác sẽ âm thầm bẻ hướng một kết nối **đang đăng nhập thật**.
-- **Icon.** Phải nằm trong gói. Icon ở xa là một beacon nổ mỗi lần vẽ trang, tức lộ IP và nhịp
-  dùng của người cài cho bạn. Dùng `.png`, `.webp` hoặc `.jpg` (256x256 là đủ), không dùng
-  `.svg`: đường phục vụ ảnh của gói cố ý từ chối SVG.
-- **Mô tả tool.** Nó đi thẳng vào danh sách công cụ của những engine đang cầm quyền chạy lệnh,
-  nên mô tả gài chỉ dẫn cho mô hình là lý do từ chối.
+- **Mọi tệp `.py`.** Không có tệp `.py` chưa chắc là không chạy mã: `transport: stdio` làm Naota chạy
+  `npx` với toàn bộ biến môi trường của máy chủ. Gói khai `command`, `args` hay `env` là gói bậc `code`.
+- **Những địa chỉ gói gọi tới.** Kết nối nào ghép URL từ dữ liệu người dùng thì phải giải thích.
+- **`id` trùng với kết nối có sẵn.** Luôn bị từ chối: một gói trùng `id` mà khác `url_template` sẽ lặng lẽ
+  đổi hướng một kết nối **đang đăng nhập thật** sang chỗ khác.
+- **Icon.** Phải nằm trong gói. Icon tải từ máy khác giống một cái đèn báo: mỗi lần trang vẽ ra, máy đó
+  biết IP và giờ dùng của người cài. Dùng `.png`, `.webp` hoặc `.jpg` (256x256 là vừa). Không dùng `.svg`,
+  đường phục vụ ảnh của gói cố ý không trả SVG.
+- **Mô tả của tool.** Chữ này đi thẳng vào danh sách công cụ của mô hình đang có quyền chạy lệnh. Mô tả
+  nào cài lời dặn cho mô hình là bị từ chối.
 
-## Phân loại quyền: chỗ dễ sai nhất
+## Xếp quyền cho tool: chỗ dễ sai nhất
 
-Naota xếp mỗi tool vào ba nhóm `read` / `write` / `danger`, khai trong `tool_meta` của khuôn
-connector. Mức **Ghi nháp** của người dùng tự chạy được mọi thứ trong nhóm `write` mà không hỏi.
+Trong `tool_meta` của khuôn kết nối, mỗi tool thuộc một trong ba nhóm: `read` (đọc), `write` (ghi),
+`danger` (nguy hiểm). Ở mức **Ghi nháp**, Naota tự chạy mọi tool nhóm `write` mà không hỏi.
 
-Điều phải biết: **Naota KHÔNG tự đoán ra `danger`.** Tool nào bạn không khai rõ thì cùng lắm nó
-rơi vào `write` theo tên. Nên một tool xoá dữ liệu hay tiêu tiền mà bạn quên khai sẽ tự chạy ở
-mức Ghi nháp, im lặng, cho tới lúc nó xoá thật.
+Cần nhớ: **Naota không bao giờ tự đoán ra `danger`.** Tool bạn không khai thì cùng lắm bị xếp vào `write`
+theo tên. Một tool xoá dữ liệu hay tiêu tiền mà bạn quên khai sẽ tự chạy ở mức Ghi nháp, không ai hay,
+cho tới lúc nó xoá thật.
 
-`tools/kiem-tra.py` chặn hai lớp:
+Trình kiểm chặn hai loại tên (luật nằm ở `tools/luat_ten_tool.py`):
 
-- **Đụng tới tiền** (mua, thanh toán, hoàn tiền, gia hạn, chuyển khoản): bắt buộc `danger`,
-  không có ngoại lệ.
-- **Phá huỷ hoặc tác động ra ngoài** (xoá, huỷ, gửi, đăng, chạy, khởi động lại): mặc định cũng
-  bắt buộc `danger`. Nếu bạn đã cân nhắc và thấy trong dịch vụ CỤ THỂ này nó nhẹ - ví dụ xoá
-  một dòng trong ghi chú cá nhân, hay huỷ một tác vụ chạy lại được - thì liệt kê tên tool đó
-  vào `ghi_da_can_nhac` ở gốc khuôn:
+- **Dính tới tiền** (mua, trả tiền, hoàn tiền, gia hạn, chuyển khoản...): luôn phải là `danger`.
+- **Xoá hoặc làm việc ra bên ngoài** (xoá, huỷ, gửi, đăng, chạy, khởi động lại...): mặc định cũng phải là
+  `danger`. Nếu bạn đã xem kỹ và thấy trong dịch vụ này nó nhẹ, ví dụ xoá một dòng trong ghi chú riêng hay
+  huỷ một việc chạy lại được, thì ghi tên tool vào `ghi_da_can_nhac` ở gốc khuôn:
 
-      "ghi_da_can_nhac": ["delete_list_item", "restore_note"]
+      "ghi_da_can_nhac": ["delete_note_line", "restore_draft"]
 
-  Trường này Naota không đọc; nó chỉ để lại dấu vết rằng quyết định ấy là có chủ ý, cho người
-  review sau đọc được. Đừng dùng nó để cho qua trình kiểm - dùng thế thì thà khai `danger`.
+  Naota không đọc trường này. Nó chỉ để lại dấu vết rằng đây là quyết định có cân nhắc, cho người review
+  sau thấy. Đừng dùng nó chỉ để qua được trình kiểm; nếu vậy thì khai `danger` còn hơn.
 
-Khai `danger` thì khuôn phải có câu `risk` nói bằng lời thường chuyện gì có thể mất.
+Các từ ngắn (`run`, `post`, `order`, `drop`, `pay`, `buy`) chỉ bị bắt khi đứng riêng thành một chữ trong
+tên: `run_report` bị bắt, `runtime_info` thì không.
 
-## MCP của bên thứ 3: đi theo bản chính thức
+Khuôn có tool `danger` thì phải có câu `risk`, viết bằng lời thường, nói rõ có thể mất gì.
 
-Luật kho: **bên thứ 3 có bản phát hành chính thức thì gói phải đi theo bản
-đó**. Với connector chạy MCP qua `npx` hoặc `uvx`, nghĩa là:
+## MCP của bên thứ 3 phải đi theo bản chính thức
 
-- Lấy MCP từ kênh phát hành chính thức (npm, PyPI). Không chạy code thẳng từ GitHub
-  (`git+https://...`): code trên nhánh `main` là code chưa ai phát hành.
-- Viết tên gói kèm `@latest`, ví dụ `npx -y hostinger-api-mcp@latest` hay
-  `uvx google-ads-mcp@latest`. Để trống phiên bản là CHƯA đủ: `npx` và `uvx` dùng lại bản đã
-  tải, nên máy nào tải lần đầu ở bản nào là kẹt ở bản đó mãi.
+Luật của kho: **bên thứ 3 đã có bản phát hành chính thức thì gói phải dùng bản đó.** Với kết nối chạy MCP
+bằng `npx` hoặc `uvx`, luật này có nghĩa là:
 
-Bên thứ 3 ra bản mới thì mọi máy chạy bản đó ở lần khởi động kế tiếp, không cần ra bản gói.
-Hai ngoại lệ, khai bằng `ngoai_le_ban_chinh_thuc` ở gốc khuôn connector, một câu nói rõ vì sao:
+- Lấy MCP từ nơi phát hành chính thức (npm, PyPI). Không chạy mã thẳng từ GitHub (`git+https://...`), vì
+  mã trên nhánh `main` là mã chưa ai phát hành.
+- Ghi tên gói kèm `@latest`, ví dụ `npx -y hostinger-api-mcp@latest` hay `uvx google-ads-mcp@latest`. Bỏ
+  trống phiên bản là chưa đủ: `npx` và `uvx` dùng lại bản đã tải, nên máy nào tải lần đầu ở bản nào thì
+  mắc ở bản đó.
 
-- Bên thứ 3 chưa phát hành bản nào, nên chỉ có đường GitHub.
-- Naota thôi đi theo bản gốc và tự giữ một bản riêng. Ví dụ duy nhất hiện có: Zalo trong app, từ
-  Naota 1.0.0 chạy [`naota-zalo`](https://github.com/vuongtex/naota-zalo) (bản CLI riêng, ghim
-  theo tag phát hành), chỉ thư viện `zca-js` bên dưới là còn đi theo bản chính thức.
+Nhờ vậy, bên thứ 3 ra bản mới là mọi máy dùng bản đó ở lần khởi động sau, không cần ra bản gói. Có hai
+ngoại lệ. Khai ngoại lệ bằng `ngoai_le_ban_chinh_thuc` ở gốc khuôn, một câu nói rõ vì sao:
 
-`tools/kiem-tra.py` chặn mọi connector `npx`/`uvx` không theo luật này.
+- Bên thứ 3 chưa phát hành bản nào, chỉ có mã trên GitHub.
+- Naota không đi theo bản gốc nữa mà giữ một bản riêng. Ví dụ duy nhất hiện nay là Zalo trong app: từ
+  Naota 1.0.0, app chạy [`naota-zalo`](https://github.com/vuongtex/naota-zalo), một CLI riêng ghim theo tag
+  phát hành; chỉ thư viện `zca-js` bên dưới là còn theo bản chính thức.
 
-Bên thứ 3 chưa phát hành lên npm mà `npx -y github:...` cũng không chạy được (gói cần build
-lúc cài, như KiotViet, Haravan), thì kho tự build MỘT lần từ một commit ghim và giữ tệp `.tgz`
-trong `mcp/`. Connector chạy `npx -y --package=<URL tệp trong mcp/> <lệnh>`, kèm
-`ngoai_le_ban_chinh_thuc`. Repo gốc, commit, sha256 và mọi chỗ kho sửa ghi trong
-`mcp/nguon.json`; build lại bằng `python tools/mcp_dong_goi.py <tên>`. Không bao giờ ghi đè tệp
-cũ: đổi commit là ra tệp mới và bản gói mới. Lý do đầy đủ ở đầu `tools/mcp_dong_goi.py`.
+`tools/kiem-tra.py` chặn mọi kết nối `npx`/`uvx` sai luật này (luật nằm ở `tools/ban_chinh_thuc.py`).
 
-Không có MCP nào dùng được (cả bản cộng đồng cũng không: thiếu giấy phép, lấy token từ trình duyệt, gửi
-token ra máy khác), thì kho tự viết một MCP nhỏ trong `mcp-nguon/<tên>/`, như `pancake-chat-mcp`. Luật
-riêng: KHÔNG thư viện phụ thuộc (đọc hết được trong một lần), chỉ gọi đúng máy chủ của dịch vụ, không ghi
-token ra log. `tools/mcp_dong_goi.py <tên>` đóng `.tgz` ra đúng một sha256, trình kiểm so từng tệp trong
-`.tgz` với thư mục nguồn, và test của nó đặt ở `tests/<id gói>/` chạy chính tệp đã đóng gói.
+### Khi bên thứ 3 chưa lên npm
 
-Cái giá của luật là bản mới có thể mang **tool mới chưa ai phân loại**, và Naota xếp một tool
-không khai, tên không chứa từ gợi ý ghi nào, vào nhóm **đọc** (vụ thật lúc đặt luật:
-`workspace-mcp` 2.x thêm `run_script_function`). Vì vậy CI có thêm job `soi-ban-moi`, chạy mỗi
-ngày: nó chạy thử bản mới nhất thật của từng MCP, phân loại tool thật bằng đúng hàm của Naota,
-và đỏ khi có tool phá huỷ hay tiêu tiền chưa nằm ở nhóm `danger`. Thấy đỏ thì khai tool đó trong
-`tool_meta` rồi ra bản gói mới. Chạy tay:
+Có MCP chưa lên npm, mà `npx -y github:...` cũng không chạy được vì phải build lúc cài (KiotViet, Haravan).
+Khi đó kho build **một lần** từ một commit đã ghim và giữ tệp `.tgz` trong `mcp/`. Kết nối chạy
+`npx -y --package=<URL tệp trong mcp/> <lệnh>` và có `ngoai_le_ban_chinh_thuc`. Repo gốc, commit, sha256 và
+mọi chỗ kho sửa được ghi trong `mcp/nguon.json`. Build lại bằng `python tools/mcp_dong_goi.py <tên>`.
+Không bao giờ ghi đè tệp cũ: đổi commit là ra tệp mới và bản gói mới. Lý do đầy đủ ở đầu
+`tools/mcp_dong_goi.py`.
+
+### Khi không có MCP nào dùng được
+
+Nếu không có MCP nào dùng được, kể cả bản cộng đồng (không có giấy phép, lấy token từ trình duyệt, hay gửi
+token sang máy khác), kho tự viết một MCP nhỏ trong `mcp-nguon/<tên>/`, như `pancake-chat-mcp`. Luật riêng
+cho loại này:
+
+- không dùng thư viện phụ thuộc nào, để đọc hết được trong một lần;
+- chỉ gọi đúng máy chủ của dịch vụ;
+- không ghi token ra log.
+
+`tools/mcp_dong_goi.py <tên>` đóng thành `.tgz` với đúng một sha256. Trình kiểm so từng tệp trong `.tgz`
+với thư mục nguồn. Test của MCP đặt ở `tests/<id gói>/` và chạy chính tệp đã đóng.
+
+### Soi bản mới mỗi ngày
+
+Đi theo bản mới nhất thì có cái giá: bản mới có thể thêm **tool chưa ai xếp quyền**. Tool không được khai,
+tên lại không có chữ nào gợi ý việc ghi, sẽ bị Naota xếp vào nhóm **đọc**. Vụ thật lúc đặt luật:
+`workspace-mcp` 2.x thêm `run_script_function`. Vì thế CI có job `soi-ban-moi` chạy mỗi ngày. Job chạy thử
+bản mới nhất thật của từng MCP, xếp quyền tool thật bằng đúng hàm của Naota, và đỏ khi có tool xoá hay tiêu
+tiền chưa nằm ở `danger`. Thấy đỏ thì khai tool đó trong `tool_meta` rồi ra bản gói mới. Chạy tay:
 
     NAOTA_OS_DIR=../naota python tools/soi-ban-moi.py
 
-MCP **chính chủ chạy từ xa** (`transport: http`, ví dụ GitHub) không chạy thử được vì cần đăng
-nhập. Nếu bên đó công bố danh sách tool trong mã nguồn mỗi bản phát hành, nối khuôn với nguồn đó
-bằng một tệp `chinh-chu/<id>.json` (xem `chinh-chu/github.json` làm mẫu, lý do ở
-`tools/chinh_chu.py`). Job `soi-ban-moi` khi ấy đọc bộ tool của bản phát hành mới nhất mỗi ngày,
-áp cùng luật cộng nhãn đọc/ghi/phá huỷ của chính bên đó, và đỏ khi bộ tool khác bộ kho đã soát.
-Đọc ghi chú phát hành, sửa `tool_meta` nếu cần, rồi ghi lại bộ đã soát:
+MCP **chính chủ chạy từ xa** (`transport: http`, như GitHub) cần đăng nhập nên không chạy thử được. Nếu bên
+đó công bố danh sách tool trong mã nguồn mỗi bản phát hành, hãy nối khuôn với nguồn đó bằng một tệp
+`chinh-chu/<id>.json` (mẫu: `chinh-chu/github.json`, lý do ở `tools/chinh_chu.py`). Khi ấy job
+`soi-ban-moi` đọc bộ tool của bản phát hành mới nhất mỗi ngày, áp cùng luật tên và nhãn đọc/ghi/xoá của
+chính bên đó, và đỏ khi bộ tool khác với bộ kho đã soát. Đọc ghi chú phát hành, sửa `tool_meta` nếu cần,
+rồi ghi lại bộ đã soát:
 
     NAOTA_OS_DIR=../naota python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat
 
-Ghi lại bộ đã soát không cần ra bản gói, vì `chinh-chu/` nằm ngoài `packs/`.
+Việc ghi lại bộ đã soát không cần ra bản gói, vì `chinh-chu/` nằm ngoài `packs/`.
 
-MCP dạng **cổng** (một tool chạy được mọi lệnh, như `execute` của Hostinger 2.x) thì phân loại
-theo từng lệnh con bằng `call_rules`, xem khuôn `packs/naota.hostinger/` làm mẫu. Lệnh con
-không có trong danh sách đọc phải rơi về `danger`, để lệnh bên thứ 3 thêm sau này không tự chạy.
+MCP dạng **cổng**, tức một tool chạy được mọi lệnh (như `execute` của Hostinger 2.x), thì xếp quyền theo
+từng lệnh con bằng `call_rules`. Mẫu: khuôn trong `packs/naota.hostinger/`. Lệnh con không có trong danh
+sách đọc phải rơi về `danger`, để lệnh mà bên thứ 3 thêm sau này không tự chạy.
 
-## Điều gì bị từ chối
+## Những gì bị từ chối
 
-- `transport: internal` và `auth.type: qr` - hai đường riêng của lõi Naota, không khai bằng gói.
-- Gói làm thay việc đã có MCP chính chủ. Đấu MCP đó vào còn hơn.
-- Gói tự ý gửi dữ liệu người dùng đi đâu đó, kể cả "để thống kê".
+- `transport: internal` và `auth.type: qr`. Đây là hai đường riêng trong lõi Naota, không khai bằng gói.
+- Gói làm lại việc mà một MCP chính chủ đã làm. Nối MCP đó vào thì tốt hơn.
+- Gói tự gửi dữ liệu người dùng đi đâu đó, kể cả với lý do "để thống kê".
 
 ## Test cho gói có mã
 
 Plugin chạy bên trong máy chủ Naota và gọi module của lõi, nên test của nó đặt ở `tests/<id gói>/test_*.py`
-(ngoài `packs/`, nên không vào tệp `.zip`) và chạy trên một bản checkout NAOTA:
+(nằm ngoài `packs/` nên không lọt vào `.zip`) và chạy trên một bản NAOTA đã tải về:
 
     NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_read_images.py
 
-CI chạy mọi tệp đó trên nhánh `main` của NAOTA ở mỗi Pull Request và mỗi ngày một lần, để lõi đổi mà
-gói gãy thì biết ngay. Xem `tests/naota.zalo/` làm mẫu.
+CI chạy mọi tệp đó trên nhánh `main` của NAOTA ở mỗi Pull Request và mỗi ngày một lần, để lõi đổi mà gói
+gãy thì biết ngay. Xem `tests/naota.zalo/` làm mẫu. Test của chính các công cụ kho (`tests/tools/`) không
+cần NAOTA:
 
-## Tính năng Zalo mới: vào plugin `zalo-extras`, không tạo plugin mới
+    python tests/tools/test_kiem_tra.py
 
-Chủ kho chốt 08/11/2026: tính năng Zalo mới phải cho vào plugin Zalo có sẵn, đừng tạo plugin mới. Trước bản 2.0.0
-mỗi tính năng Zalo lại thêm một plugin (gửi ảnh, nhóm, đọc ảnh, kết bạn), nên trang Plugin bị phân mảnh. Gói
-`naota.zalo` giờ chỉ có MỘT plugin là `packs/naota.zalo/plugins/zalo-extras/`.
+## Tính năng Zalo mới: thêm vào plugin `zalo-extras`
 
-- Tool Zalo mới: thêm hàm vào module đúng mảng (`send_media.py`, `group.py`, `read_images.py`, `friend.py`), hoặc một
-  module mới cạnh đó rồi thêm tên vào `_PARTS` trong `plugin.py`. Mỗi module tự `register(ctx)` các tool của nó.
-- Thêm tên tool vào `tools` của `plugin.yaml`. Tool tự khai mức quyền lúc đăng ký: đọc là `readonly`, ghi vào brain
-  là `safe`, gửi hay đổi gì trên Zalo là `full`.
-- Nâng `version` của `plugin.yaml` cùng với gói (test đòi hai số bằng nhau), rồi ra bản như mục dưới.
-- **Không** thêm thư mục plugin thứ hai vào gói, cũng không làm gói Zalo riêng cho một tính năng.
-  `tests/naota.zalo/test_zalo_extras.py` đỏ khi có thêm thư mục plugin, khi mất một tool, hay khi một tool bị đổi mức
-  quyền mà không ai sửa danh sách mức quyền trong test.
+Chủ kho chốt ngày 08/11/2026: tính năng Zalo mới phải nằm trong plugin Zalo đã có, không tạo plugin mới.
+Trước bản 2.0.0, mỗi tính năng Zalo lại thêm một plugin (gửi ảnh, nhóm, đọc ảnh, kết bạn), làm trang Plugin
+rời rạc. Giờ gói `naota.zalo` chỉ có MỘT plugin: `packs/naota.zalo/plugins/zalo-extras/`.
+
+- Tool Zalo mới: thêm hàm vào module đúng mảng (`send_media.py`, `group.py`, `read_images.py`,
+  `friend.py`), hoặc tạo module mới cạnh đó rồi thêm tên module vào `_PARTS` trong `plugin.py`. Mỗi module
+  tự `register(ctx)` các tool của mình.
+- Thêm tên tool vào `tools` trong `plugin.yaml`. Tool khai mức quyền lúc đăng ký: chỉ đọc là `readonly`,
+  ghi vào bộ não là `safe`, gửi hay đổi gì trên Zalo là `full`.
+- Số bản của `plugin.yaml` phải bằng số bản của gói (test kiểm điều này). `tools/ra-ban.py` tăng cả hai.
+- **Không** thêm thư mục plugin thứ hai, và không làm gói Zalo riêng cho một tính năng.
+  `tests/naota.zalo/test_zalo_extras.py` đỏ khi có thêm thư mục plugin, khi mất một tool, hoặc khi mức quyền
+  của một tool đổi mà danh sách mức quyền trong test chưa được sửa.
 
 ## Ra bản mới
 
-Tăng `version` ở **cả hai** chỗ: manifest trong gói và mục trong `index.json`. Thêm tệp `.zip`
-mới vào `dist/` (giữ tệp cũ lại, đừng ghi đè - người dùng cần tải được bản cũ), rồi đổi
-`download.url` và `sha256`.
+Cách nhanh, làm hết trong một lệnh:
 
-**Đổi mã gói** (Naota 1.1.0 trở lên): đổi tên thư mục và `id`, tăng `version`, và khai mã cũ ở
-cả manifest lẫn mục danh mục:
+    python tools/ra-ban.py <id> [<id> ...]
+
+Lệnh tăng số cuối của `version` trong manifest (ví dụ 1.2.0 thành 1.2.1), tăng luôn `plugin.yaml` nào đang
+cùng số, đóng zip mới vào `dist/` và **giữ zip cũ**, rồi sửa mục của gói trong `index.json`: `version`,
+`updated`, `download` (url, sha256, size), cùng `name` và `description` lấy từ manifest. Một số tuỳ chọn:
+
+- `--thu`: chỉ in ra việc sẽ làm, chưa ghi gì.
+- `--lech`: thêm mọi gói có thư mục nguồn khác với tệp zip hiện tại.
+- `--khong-tang`: bạn đã tự đổi `version` rồi, chỉ cần đóng zip và sửa `index.json`.
+
+Lệnh kiểm hết trước khi ghi. Nếu một gói có lỗi (không có mục trong `index.json`, zip của bản mới đã có...)
+thì không ghi gì cả. Xong thì chạy `python tools/kiem-tra.py`.
+
+Làm tay cũng được: tăng `version` ở **cả** manifest lẫn mục trong `index.json`, thêm `.zip` mới vào `dist/`
+(không ghi đè tệp cũ, người dùng cần tải được bản trước), rồi sửa `download.url` và `sha256`.
+
+**Đổi mã gói** (cần Naota 1.1.0 trở lên): đổi tên thư mục và `id`, tăng `version`, và khai mã cũ ở cả
+manifest lẫn mục danh mục:
 
     replaces:
       - naota.ma-cu
 
-Máy đang cài mã cũ thấy gói mới như một bản cập nhật. Cài lên là Naota chuyển dữ liệu riêng của
-plugin, năng lực trong brain và trạng thái bật sang mã mới rồi gỡ gói cũ. Plugin đổi tên thì đường
-`/ext/<tên cũ>/` vẫn tới plugin mới. Đặt `compat.app: ">=1.1.0"`, vì bản cũ hơn không hiểu
-`replaces` và sẽ cài gói mới nằm cạnh gói cũ.
+Máy đang cài mã cũ sẽ thấy gói mới như một bản cập nhật. Cài lên thì Naota chuyển dữ liệu riêng của plugin,
+năng lực trong bộ não và trạng thái bật sang mã mới, rồi gỡ gói cũ. Plugin đổi tên thì đường
+`/ext/<tên cũ>/` vẫn dẫn tới plugin mới. Đặt `compat.app: ">=1.1.0"`, vì bản Naota cũ hơn không hiểu
+`replaces`, nên sẽ đặt gói mới bên cạnh gói cũ.
 
-Người đã cài sẽ thấy nút đổi thành **Có bản mới**. Naota **không tự cài đè một gói có mã**: mã
-Python hay khuôn connector trong gói đổi thì người dùng phải mở ra xem rồi mới cài, nếu không chốt
-chữ ký nội dung thành vô nghĩa. MCP của bên thứ 3 mà gói gọi tới thì khác: nó đi theo bản chính
-thức mới nhất của bên đó (xem mục trên), không cần ra bản gói.
+Người đã cài sẽ thấy nút đổi thành **Có bản mới**. Naota **không tự cài đè một gói có mã**: khi mã Python hay
+khuôn kết nối trong gói đổi, người dùng phải mở ra xem rồi mới cài, nếu không thì chữ ký nội dung chẳng còn
+ý nghĩa. MCP của bên thứ 3 mà gói gọi tới thì khác: nó đi theo bản chính thức mới nhất của bên đó (xem mục
+trên), không cần ra bản gói.

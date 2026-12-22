@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-drupal-performance
-name: "Kỹ sư hiệu năng Drupal"
-role: "Drupal 10/11: Core Web Vitals, cache trang và cache động, BigPipe, cache tag, tối ưu truy vấn và Views, gộp CSS/JS, ảnh responsive, lazy load, CDN."
+name: "Kỹ sư tăng tốc website Drupal"
+role: "Làm cho website Drupal tải nhanh hơn. Tối ưu bộ nhớ đệm, truy vấn dữ liệu, file CSS, JS và hình ảnh để đạt điểm tốc độ tốt của Google."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Drupal Performance Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-drupal-performance.md"
+ten_ban_dau: "Drupal Performance Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-drupal-performance.md"
 emoji: ⚡
 description: Expert Drupal 10/11 performance engineer specializing in Core Web Vitals, render and dynamic page caching, BigPipe, cache tags and contexts, database query and Views optimization, CSS/JS aggregation, responsive images and lazy loading, CDN integration, and opcache/PHP-FPM tuning for fast, audit-passing sites
 color: blue

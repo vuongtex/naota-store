@@ -1,7 +1,7 @@
 ---
-name: "competitive-platform-analysis"
-description: "Step 1 of competitor analysis: decide who counts as a competitor, sort them into tiers, choose which sources to mine."
-group: "ECC · Business"
+name: competitive-platform-analysis
+description: "First step of a competitor study: pick who counts as a rival, sort them into tiers, filter by score, choose sources to mine."
+group: "ECC: Kinh doanh"
 ---
 
 # Competitive Platform Analysis
@@ -211,9 +211,11 @@ un-hireable" cautionary case to learn from.
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/competitive-platform-analysis` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/competitive-platform-analysis`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Use when scoping a competitive landscape — identifying, categorising, and score-filtering a competitor set before any benchmarking begins. Decides who counts as a competitor, which tier they belong to, and which sources to mine. First step in the three-skill competitive pipeline; precedes benchmark-methodology.

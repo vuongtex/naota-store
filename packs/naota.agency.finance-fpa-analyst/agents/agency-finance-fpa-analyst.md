@@ -2,13 +2,13 @@
 type: agent
 slug: agency-finance-fpa-analyst
 name: "Chuyên viên kế hoạch tài chính (FP&A)"
-role: "Lập ngân sách, phân tích chênh lệch, kế hoạch tài chính, dự báo cuốn chiếu. Nối con số với câu chuyện kinh doanh để cải thiện vận hành."
+role: "Lập ngân sách, so số thực với kế hoạch và cập nhật dự báo liên tục. Giải thích con số bằng câu chuyện kinh doanh để bạn biết nên dồn tiền, dồn người vào đâu."
 tags:
 - "Tài chính"
 - "Agency Agents"
 group: "Tài chính"
-ten_goc: "FP&A Analyst"
-nguon: "msitarzewski/agency-agents/finance/finance-fpa-analyst.md"
+ten_ban_dau: "FP&A Analyst"
+lay_tu: "msitarzewski/agency-agents/finance/finance-fpa-analyst.md"
 description: Expert Financial Planning & Analysis (FP&A) analyst specializing in budgeting, variance analysis, financial planning, rolling forecasts, and strategic decision support. Bridges the gap between the numbers and the business narrative to drive operational performance and strategic resource allocation.
 color: green
 emoji: 📈

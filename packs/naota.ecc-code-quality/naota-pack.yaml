@@ -1,15 +1,20 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.ecc-code-quality
-version: 1.1.0
+version: 1.1.1
 replaces:
   - naota.ecc-code-chat-luong
-name: {vi: "ECC: Code chất lượng", en: "ECC: Code quality"}
-description: {vi: "9 skill giữ chất lượng code của ECC: chuẩn viết code chung, xử lý lỗi, soát bảo mật, vòng kiểm chứng 6 bước trước khi mở PR, TDD, soát sẵn sàng chạy thật, tìm thư viện có sẵn trước khi tự viết, làm quen codebase lạ, quy trình git.",
-              en: "9 code-quality skills from ECC: coding standards, error handling, security review, a 6-phase verification loop before a PR, TDD, production readiness audits, search before building, codebase onboarding, git workflow."}
-author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
-license: MIT
-homepage: "https://github.com/affaan-m/ECC"
-compat: {app: ">=1.1.0"}
 provides:
   skills: [coding-standards, error-handling, ecc-security-review, verification-loop, tdd-workflow, production-audit, search-first, codebase-onboarding, git-workflow]
+name:
+  vi: "ECC: Code sạch và chắc"
+  en: "ECC: Clean, solid code"
+description:
+  vi: "9 skill từ ECC giữ code tốt: chuẩn viết code, xử lý lỗi, soát bảo mật, kiểm 6 bước trước khi mở PR, viết test trước, soát xem đã sẵn sàng chạy thật chưa, tìm thư viện có sẵn trước khi tự viết, làm quen dự án lạ, và cách dùng git."
+  en: "9 ECC skills for code quality: coding standards, error handling, security review, a 6-step check before a pull request, test-first work, production readiness checks, looking for existing libraries first, learning a new codebase, and git habits."
+license: MIT
+author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
+homepage: "https://github.com/affaan-m/ECC"
+compat: {app: ">=1.1.0"}

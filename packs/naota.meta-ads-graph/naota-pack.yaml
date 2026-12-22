@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.meta-ads-graph
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Meta Ads (Facebook & Instagram)"}
-description: {vi: "Xem tài khoản quảng cáo, chiến dịch và hiệu suất Facebook, Instagram bằng app Meta của chính bạn (dán App ID và App Secret). Chỉ đọc: không tạo, không sửa chiến dịch, không tiêu tiền. Một app Meta dùng chung được cho mọi thẻ Meta và kênh Messenger."}
+description: {vi: "Xem số liệu quảng cáo Facebook và Instagram: tài khoản, chiến dịch, kết quả chạy. Bạn dùng app Meta của chính mình (dán App ID và App Secret). Naota chỉ đọc: không tạo chiến dịch, không sửa, không tiêu tiền. Một app Meta dùng chung cho mọi thẻ Meta và kênh Messenger."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

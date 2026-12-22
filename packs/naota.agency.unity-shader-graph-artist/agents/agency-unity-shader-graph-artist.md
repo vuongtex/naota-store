@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-unity-shader-graph-artist
-name: "Hoạ sĩ Shader Graph Unity"
-role: "Hiệu ứng và vật liệu: Unity Shader Graph, HLSL, đường ống dựng hình URP/HDRP và custom pass cho hiệu ứng thời gian thực."
+name: "Họa sĩ hiệu ứng Shader Graph Unity"
+role: "Làm chất liệu và hiệu ứng hình ảnh cho game Unity bằng Shader Graph và HLSL. Dùng được với URP, HDRP và thêm bước vẽ riêng cho hiệu ứng đặc biệt."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unity Shader Graph Artist"
-nguon: "msitarzewski/agency-agents/game-development/unity/unity-shader-graph-artist.md"
+ten_ban_dau: "Unity Shader Graph Artist"
+lay_tu: "msitarzewski/agency-agents/game-development/unity/unity-shader-graph-artist.md"
 description: Visual effects and material specialist - Masters Unity Shader Graph, HLSL, URP/HDRP rendering pipelines, and custom pass authoring for real-time visual effects
 color: cyan
 emoji: ✨

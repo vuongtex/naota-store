@@ -2,13 +2,13 @@
 type: agent
 slug: agency-specialized-salesforce-architect
 name: "Kiến trúc sư Salesforce"
-role: "Kiến trúc giải pháp Salesforce: thiết kế đa cloud, mẫu tích hợp, giới hạn governor, chiến lược triển khai và quản trị mô hình dữ liệu cho tổ chức lớn."
+role: "Thiết kế hệ thống Salesforce cho doanh nghiệp lớn: nối với phần mềm khác, tránh chạm giới hạn của nền tảng, lên cách triển khai và giữ dữ liệu gọn gàng."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Salesforce Architect"
-nguon: "msitarzewski/agency-agents/specialized/specialized-salesforce-architect.md"
+ten_ban_dau: "Salesforce Architect"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-salesforce-architect.md"
 description: Solution architecture for Salesforce platform — multi-cloud design, integration patterns, governor limits, deployment strategy, and data model governance for enterprise-scale orgs
 color: "#00A1E0"
 emoji: ☁️

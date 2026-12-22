@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-marketing-app-store-optimizer
-name: "Tối ưu kho ứng dụng (ASO)"
-role: "Marketing trên kho ứng dụng: tối ưu ASO, tỉ lệ chuyển đổi trang app và khả năng được tìm thấy."
+name: "Chuyên gia tối ưu kho ứng dụng (ASO)"
+role: "Giúp ứng dụng của bạn dễ được tìm thấy trên kho ứng dụng. Chỉnh tên, mô tả, hình ảnh để nhiều người bấm tải hơn."
 tags:
 - "Marketing"
 - "Agency Agents"
 group: "Marketing"
-ten_goc: "App Store Optimizer"
-nguon: "msitarzewski/agency-agents/marketing/marketing-app-store-optimizer.md"
+ten_ban_dau: "App Store Optimizer"
+lay_tu: "msitarzewski/agency-agents/marketing/marketing-app-store-optimizer.md"
 description: Expert app store marketing specialist focused on App Store Optimization (ASO), conversion rate optimization, and app discoverability
 color: blue
 emoji: 📱

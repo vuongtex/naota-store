@@ -1,18 +1,22 @@
 {
-  "_doc": "Skill của FlowKit nằm phẳng ở skills/fk-*.md (không phải thư mục có SKILL.md), nên chép kiểu `phang`. Skill chỉ là công thức gọi máy chủ FlowKit ở 127.0.0.1:8100 và script trong repo: người dùng phải tự cài FlowKit (máy chủ Python + tiện ích Chrome), xem huong-dan/flowkit.md. skills/song-templates là dữ liệu của máy chủ, không phải skill, nên không chép.",
+  "ghi_chu": [
+    "Skill của FlowKit là các tệp phẳng skills/fk-*.md (không phải thư mục có SKILL.md), nên dùng `tep_phang`.",
+    "Skill chỉ là cách gọi máy chủ FlowKit ở 127.0.0.1:8100 và script trong repo. Người dùng phải tự cài FlowKit (máy chủ Python và tiện ích Chrome), xem huong-dan/flowkit.md.",
+    "skills/song-templates là dữ liệu của máy chủ, không phải skill. `tep_phang` chỉ nhận tệp .md nằm ngay trong thư mục, nên thư mục đó không bị lấy.",
+    "Dòng \"All rights reserved\" trong fk-youtube-seo là chữ của tác giả: mẫu chân trang cho mô tả video trên kênh của người dùng. Nó không phải giấy phép của FlowKit (FlowKit dùng MIT), nên giữ nguyên."
+  ],
   "repo": "crisng95/flowkit",
   "ref": "main",
-  "chep": [{"tu": "skills", "den": "skills", "phang": true}],
-  "giay_phep": ["LICENSE"],
-  "goi": {
-    "name": {"vi": "FlowKit: Làm video AI bằng Google Flow", "en": "FlowKit: AI video with Google Flow"},
+  "hien_thi": {
+    "name": {"vi": "FlowKit: Làm video AI với Google Flow", "en": "FlowKit: AI videos with Google Flow"},
     "description": {
-      "vi": "41 skill của FlowKit để AI làm video bằng Google Flow (Veo 3, Omni): viết kịch bản, nhân vật nhất quán, hình cảnh, clip 8 giây, lồng tiếng, nhạc Suno, ghép phim, thumbnail, đăng YouTube. Cần cài FlowKit (máy chủ Python + tiện ích Chrome).",
-      "en": "FlowKit's 41 skills for AI video with Google Flow (Veo 3, Omni): scripts, consistent characters, scene images, 8-second clips, narration, Suno music, final cut, thumbnails, YouTube upload. Needs FlowKit (Python server + Chrome extension)."
+      "vi": "Bộ skill FlowKit giúp AI làm video bằng Google Flow (Veo 3, Omni): viết kịch bản, giữ nhân vật giống nhau, vẽ cảnh, clip 8 giây, lồng tiếng, nhạc Suno, ghép phim, ảnh bìa, đăng YouTube. Cần cài FlowKit (máy chủ Python và tiện ích Chrome).",
+      "en": "FlowKit skills that let the AI make videos with Google Flow (Veo 3, Omni): scripts, characters that stay the same, scene images, 8-second clips, voice-over, Suno music, final edit, thumbnails and YouTube upload. Needs FlowKit (Python server and Chrome extension)."
     },
     "author": "crisng95",
+    "license": "MIT",
     "category": "sang-tao",
-    "category_label": {"vi": "Sáng tạo", "en": "Creative"},
-    "license": "MIT"
-  }
+    "category_label": {"vi": "Sáng tạo", "en": "Creative"}
+  },
+  "lay": [{"thu_muc": "skills", "kieu": "skills", "tep_phang": true}]
 }

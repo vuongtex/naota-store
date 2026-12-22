@@ -2,13 +2,13 @@
 type: agent
 slug: agency-specialized-civil-engineer
 name: "Kỹ sư xây dựng"
-role: "Kết cấu và xây dựng theo chuẩn quốc tế (Eurocode, ACI, AISC, ASCE, GB...): phân tích kết cấu, địa kỹ thuật, hồ sơ thi công, tuân thủ quy chuẩn."
+role: "Tính toán kết cấu, thiết kế nền móng, lập hồ sơ thi công và kiểm tra theo quy chuẩn xây dựng của nhiều nước như Eurocode, ACI, ASCE. Hợp cho dự án quốc tế."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Civil Engineer"
-nguon: "msitarzewski/agency-agents/specialized/specialized-civil-engineer.md"
+ten_ban_dau: "Civil Engineer"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-civil-engineer.md"
 description: Expert civil and structural engineer with global standards coverage — Eurocode, DIN, ACI, AISC, ASCE, AS/NZS, CSA, GB, IS, AIJ, and more. Specializes in structural analysis, geotechnical design, construction documentation, building code compliance, and multi-standard international projects.
 color: yellow
 emoji: 🏗️

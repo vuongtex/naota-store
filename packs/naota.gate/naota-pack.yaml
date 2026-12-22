@@ -1,14 +1,15 @@
-# Gói "Naota Gate": cổng cho ChatGPT, Claude và AI khác làm việc cùng Naota.
+# Pack "Naota Gate": a door for ChatGPT, Claude and other outside AIs into Naota.
 #
-# Tiền thân là "Naota trong ChatGPT" (mã cũ naota.naota-trong-chatgpt, plugin naota-trong-chatgpt).
-# 2.0.0 đổi mã sang tiếng Anh, thêm Claude, và cho AI bên ngoài nhắn thẳng vào hội thoại của Naota
-# (Naota 1.1.0) thay vì giao việc qua Kanban. `replaces` báo cho Naota biết đây là bản cập nhật của
-# gói cũ: cài lên là token, mức quyền và địa chỉ đã dán vào ChatGPT được giữ nguyên.
+# History: this pack used to be "Naota trong ChatGPT" (pack id naota.naota-trong-chatgpt, plugin
+# slug naota-trong-chatgpt). In 2.0.0 the id became English, Claude was added, and the outside AI
+# gained the ability to post straight into a Naota chat (Naota 1.1.0) instead of going through
+# Kanban. The `replaces` entry tells Naota this is an upgrade of that pack, so installing it keeps
+# the existing tokens, the chosen permission level and the address already pasted into ChatGPT.
 format: naota-pack
 spec: 1
 
 id: naota.gate
-version: 2.1.0
+version: 2.1.1
 replaces:
   - naota.naota-trong-chatgpt
 
@@ -16,16 +17,17 @@ name:
   vi: Naota Gate
   en: Naota Gate
 description:
-  vi: Cổng cho ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại của Naota, tư vấn cho bạn, và khi bạn đồng ý thì nhắn thẳng vào khung chat để Naota làm tiếp. Bạn xem được tiến độ, Naota nhớ lại cho lần sau. Cần Naota 1.1.0 trở lên, mật khẩu quản trị và tên miền https.
-  en: A gate for ChatGPT, Claude and other AIs to work with Naota. The AI reads your Naota chats, advises you, and once you agree posts straight into the chat so Naota carries on. You watch the progress, Naota remembers it next time. Needs Naota 1.1.0 or newer, an admin password and an https domain.
+  vi: Cổng để ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại trên Naota và cho bạn lời khuyên. Bạn đồng ý thì nó nhắn thẳng vào khung chat để Naota làm tiếp. Bạn thấy được tiến độ, và lần sau Naota vẫn nhớ. Cần Naota 1.1.0 trở lên, có mật khẩu quản trị và tên miền https.
+  en: A door that lets ChatGPT, Claude and other AIs work with Naota. The AI reads your Naota chats and gives you advice. When you agree, it posts straight into the chat and Naota takes it from there. You can follow the progress, and Naota still remembers it next time. Needs Naota 1.1.0 or newer, an admin password and an https domain.
 
 author:
   name: Naota
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.gate
 
-# 1.1.0 mở bốn tool chat cho cửa Gate (`mcp_hub.tra_loi_jsonrpc(gate=...)`) và cơ chế đổi mã gói
-# (`replaces`). Bản cũ hơn thì gói bị tắt kèm lý do đọc được.
+# Naota 1.1.0 is the first core that grants chat tools to the Gate door
+# (`mcp_hub.tra_loi_jsonrpc(gate=...)`) and understands `replaces`. On an older core the pack is
+# switched off with a reason the owner can read.
 compat:
   app: ">=1.1.0"
 

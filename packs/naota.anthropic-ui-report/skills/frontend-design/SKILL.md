@@ -1,7 +1,7 @@
 ---
-name: "frontend-design"
-description: "Give new or reworked UI a deliberate visual direction instead of default styling."
-group: "Claude · UI & reports"
+name: frontend-design
+description: "Pick a clear, intentional look when building or reshaping a UI: style direction and type, so it does not feel like a template."
+group: "Claude: Giao diện và báo cáo"
 license: Complete terms in LICENSE.txt
 ---
 
@@ -73,9 +73,11 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/frontend-design/skills/frontend-design` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/frontend-design/skills/frontend-design`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.

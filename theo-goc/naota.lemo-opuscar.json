@@ -1,18 +1,34 @@
 {
-  "_doc": "Skill của Lemomo: dựng phim ngắn hoàn toàn bằng code theo 59 phong cách. Skill chỉ là lối vào: lần đầu dùng nó tự tải thư viện phong cách về ~/lemo-opuscar và tự cập nhật thư viện đó mỗi lần chạy.",
+  "ghi_chu": [
+    "Skill của Lemomo làm phim ngắn bằng code.",
+    "Skill chỉ là cửa vào: lần đầu chạy, nó tự tải thư viện phong cách về ~/lemo-opuscar. Mỗi lần chạy sau, nó tự cập nhật thư viện đó.",
+    "Ghim ở commit 413a6bd6: đây là bản cuối tác giả còn cấp giấy phép MIT. Sau đó repo đổi sang CC BY-NC 4.0 (cấm dùng thương mại), nên kho không lấy bản mới nữa.",
+    "Đang tắt đồng bộ (`tat`): kho đã sửa scripts/setup.sh để nó cũng tải đúng commit đã ghim, một lần đồng bộ sẽ chép đè chỗ sửa đó."
+  ],
   "repo": "lemomo-ai/lemo-opuscar",
-  "ref": "main",
-  "chep": [{"tu": "plugin/skills", "den": "skills"}],
-  "giay_phep": ["LICENSE"],
-  "goi": {
-    "name": {"vi": "Lemo-Opuscar: Phim ngắn bằng code", "en": "Lemo-Opuscar: Short films in code"},
+  "ref": "413a6bd6d78ebd3bdd5abaec9538a26867f890df",
+  "tat": true,
+  "hien_thi": {
+    "name": {
+      "vi": "Lemo-Opuscar: Phim ngắn làm bằng code",
+      "en": "Lemo-Opuscar: Short films from code"
+    },
     "description": {
-      "vi": "Skill của Lemomo dựng phim ngắn hoàn toàn bằng code theo 59 phong cách (sơn dầu, màu nước, ukiyo-e, ảnh vệ tinh...): kịch bản, hình, nhạc, lồng tiếng. Cần Node 20+, ffmpeg, Python 3.11+; chạy tốt nhất với Claude.",
-      "en": "Lemomo's skill for short films made entirely in code in 59 styles (oil paint, watercolor, ukiyo-e, satellite...): story, picture, score, narration. Needs Node 20+, ffmpeg, Python 3.11+; tuned for Claude."
+      "vi": "Skill của Lemomo làm phim ngắn hoàn toàn bằng code, với 59 phong cách (sơn dầu, màu nước, ukiyo-e, ảnh vệ tinh...): kịch bản, hình ảnh, nhạc, lồng tiếng. Cần Node 20+, ffmpeg, Python 3.11+. Chạy hợp nhất với Claude.",
+      "en": "Lemomo's skill for short films built entirely in code, in 59 looks (oil paint, watercolour, ukiyo-e, satellite...): story, images, music, voice-over. Needs Node 20+, ffmpeg and Python 3.11+. Works best with Claude."
     },
     "author": "Lemomo",
+    "license": "MIT",
     "category": "sang-tao",
-    "category_label": {"vi": "Sáng tạo", "en": "Creative"},
-    "license": "MIT"
-  }
+    "category_label": {
+      "vi": "Sáng tạo",
+      "en": "Creative"
+    }
+  },
+  "lay": [
+    {
+      "thu_muc": "plugin/skills",
+      "kieu": "skills"
+    }
+  ]
 }

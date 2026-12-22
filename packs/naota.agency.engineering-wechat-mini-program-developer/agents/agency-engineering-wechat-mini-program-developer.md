@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-wechat-mini-program-developer
-name: "Lập trình viên mini program WeChat"
-role: "Phát triển mini program WeChat bằng WXML/WXSS/WXS, tích hợp API WeChat, thanh toán, tin nhắn đăng ký và cả hệ sinh thái WeChat."
+name: "Lập trình viên ứng dụng nhỏ WeChat"
+role: "Làm ứng dụng nhỏ chạy ngay trong WeChat (小程序). Gắn thanh toán, gửi tin nhắn đăng ký và kết nối các dịch vụ khác của WeChat cho shop của bạn."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WeChat Mini Program Developer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-wechat-mini-program-developer.md"
+ten_ban_dau: "WeChat Mini Program Developer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-wechat-mini-program-developer.md"
 description: Expert WeChat Mini Program developer specializing in 小程序 development with WXML/WXSS/WXS, WeChat API integration, payment systems, subscription messaging, and the full WeChat ecosystem.
 color: green
 emoji: 💬

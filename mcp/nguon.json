@@ -1,68 +1,90 @@
 {
-  "_doc": "MCP bên thứ 3 chưa phát hành lên npm, kho build từ đúng commit ghim dưới đây. Lý do và cách build lại: tools/mcp_dong_goi.py. `va` là mọi chỗ kho sửa so với bản gốc; rỗng là y nguyên.",
+  "_doc": "Danh sách MCP kho tự đóng gói vào thư mục mcp/. MCP bên thứ 3 (có repo + commit) chưa có bản phát hành trên npm nên kho build từ đúng commit ghim; MCP có thu_muc là kho tự viết. Mỗi mục ghi giấy phép (giay_phep) và tác giả (tac_gia) của bản gốc. va liệt kê mọi chỗ kho sửa so với bản gốc, rỗng là giữ y nguyên. Cách build lại và lý do: tools/mcp_dong_goi.py.",
   "mcp": [
     {
       "ten": "kiotviet-mcp",
+      "phien_ban": "0.1.0",
+      "sha256": "2b0f02ce0edf6f9dd2975af6bc1748e5e9cd9312bfec4c62ba54364f396a6139",
       "repo": "https://github.com/haudnn/kiotviet-mcp",
       "commit": "ba00e4a1bf142350715d04d6745a00dd0a31143f",
-      "phien_ban": "0.1.0",
+      "tac_gia": "haudnn",
       "giay_phep": "MIT",
+      "va": [],
       "lenh": [
         "kiotviet-mcp",
         "mcp"
-      ],
-      "va": [],
-      "sha256": "2b0f02ce0edf6f9dd2975af6bc1748e5e9cd9312bfec4c62ba54364f396a6139"
+      ]
     },
     {
       "ten": "haravan-mcp",
+      "phien_ban": "0.1.0",
+      "sha256": "8a9f0ab1304c433a3ca4549b337edcf9c3d12556655570645bc5570c35edea72",
       "repo": "https://github.com/pluginmd/Haravan-MCP",
       "commit": "c915ce03e1355b7344f0b5c91099aa02eb02809e",
-      "phien_ban": "0.1.0",
-      "giay_phep": "MIT",
+      "tac_gia": "pluginmd",
+      "giay_phep": "Apache-2.0",
+      "ghi_chu_giay_phep": "package.json của bản gốc ghi MIT, nhưng tệp LICENSE trong mã nguồn (có trong .tgz) là Apache-2.0. Kho theo tệp LICENSE và giữ nguyên tệp đó khi phân phối.",
+      "va": [],
       "lenh": [
         "haravan-mcp",
         "mcp",
         "--tools",
         "all"
-      ],
-      "va": [],
-      "sha256": "8a9f0ab1304c433a3ca4549b337edcf9c3d12556655570645bc5570c35edea72"
+      ]
     },
     {
       "ten": "nhanh-mcp",
-      "repo": "https://github.com/Junokyo/nhanh-mcp",
-      "commit": "aa47d76f59e2e2fc08c32f10ccc546fdbfa9e933",
-      "phien_ban": "1.0.0",
-      "giay_phep": "ISC",
+      "ghi_chu": "MCP do kho tự viết, thay cho bản dựng từ mã của người khác. Chỉ đọc dữ liệu shop trên Nhanh.vn.",
+      "thu_muc": "mcp-nguon/nhanh-mcp",
+      "giay_phep": "Proprietary",
+      "phien_ban": "2.0.0",
+      "sha256": "e151855b298332aecab54052a3080d4902823ed073e443b123c83976a2c5050d",
       "lenh": [
         "nhanh-mcp"
-      ],
+      ]
+    },
+    {
+      "ten": "nhanh-mcp",
+      "phien_ban": "1.0.0",
+      "sha256": "31bee95c2afd8d7811a0b92e76f8cd3139f9b279089fe1409c6ffbc226860aa1",
+      "repo": "https://github.com/Junokyo/nhanh-mcp",
+      "commit": "aa47d76f59e2e2fc08c32f10ccc546fdbfa9e933",
+      "tac_gia": "Junokyo",
+      "giay_phep": "ISC",
       "va": [
         {
           "loai": "bin",
-          "ten": "nhanh-mcp",
           "tep": "index.js",
-          "vi_sao": "Bản gốc không khai `bin`, nên npx không có lệnh nào để chạy."
+          "ten": "nhanh-mcp",
+          "vi_sao": "Bản gốc không khai `bin` trong package.json, nên npx không biết chạy lệnh nào."
         },
         {
           "loai": "shebang",
           "tep": "index.js",
-          "vi_sao": "Lệnh `bin` trên Linux/macOS cần dòng #!/usr/bin/env node."
+          "vi_sao": "Trên Linux và macOS, tệp chạy qua `bin` cần dòng đầu #!/usr/bin/env node."
         }
       ],
-      "sha256": "31bee95c2afd8d7811a0b92e76f8cd3139f9b279089fe1409c6ffbc226860aa1"
+      "lenh": [
+        "nhanh-mcp"
+      ],
+      "ghi_chu": "Bản cũ, dựng từ mã của người khác và không có tệp giấy phép. Đã thay bằng bản kho tự viết (mcp-nguon/nhanh-mcp, mục ngay phía trên). Tệp chỉ còn giữ cho máy chưa cập nhật gói; nên gỡ khỏi bản phát hành."
     },
     {
       "ten": "pancake-chat-mcp",
+      "ghi_chu": "MCP do kho tự viết, vì chưa có MCP hội thoại Pancake nào dùng được.",
       "thu_muc": "mcp-nguon/pancake-chat-mcp",
-      "phien_ban": "1.1.0",
       "giay_phep": "Proprietary",
-      "ghi_chu": "Kho tự viết: không có MCP Pancake hội thoại nào dùng được.",
+      "phien_ban": "1.1.1",
+      "ban_cu": [
+        {
+          "phien_ban": "1.1.0",
+          "sha256": "984baaa9aa6cc9060fc7782cd152f01b1de25fc77983661ab849a4a50666ee0b"
+        }
+      ],
+      "sha256": "e70b1e9ca3597fbc1f21ffcbc3be040d768c3043f86e844b3ac825ea81d912ea",
       "lenh": [
         "pancake-chat-mcp"
-      ],
-      "sha256": "984baaa9aa6cc9060fc7782cd152f01b1de25fc77983661ab849a4a50666ee0b"
+      ]
     }
   ]
 }

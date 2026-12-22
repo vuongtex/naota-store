@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-video-optimization-specialist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Chuyên gia tối ưu video", en: "Video Optimization Specialist"}
-description: {vi: "Marketing video: tối ưu thuật toán YouTube, giữ chân người xem, chia chương, ý tưởng thumbnail và phát lại video trên nhiều nền tảng.",
+description: {vi: "Giúp video YouTube được gợi ý nhiều hơn và giữ người xem lâu hơn. Chia chương, gợi ý ảnh bìa và đưa video sang các nền tảng khác.",
               en: "Video marketing strategist specializing in YouTube algorithm optimization, audience retention, chaptering, thumbnail concepts, and cross-platform video syndication."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-video-optimization-specialist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-marketing-video-optimization-specialist]

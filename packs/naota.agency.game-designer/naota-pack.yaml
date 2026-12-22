@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.game-designer
-version: 1.0.0
-name: {vi: "Nhà thiết kế game", en: "Game Designer"}
-description: {vi: "Kiến trúc hệ thống và cơ chế chơi: viết tài liệu thiết kế (GDD), tâm lý người chơi, cân bằng kinh tế, thiết kế vòng lặp chơi cho mọi engine và thể loại.",
+version: 1.0.1
+name: {vi: "Người thiết kế game", en: "Game Designer"}
+description: {vi: "Thiết kế luật chơi và cách chơi của game. Viết tài liệu thiết kế, hiểu tâm lý người chơi, cân bằng phần thưởng và tạo vòng chơi khiến người ta muốn chơi tiếp.",
               en: "Systems and mechanics architect - Masters GDD authorship, player psychology, economy balancing, and gameplay loop design across all engines and genres"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/game-designer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-game-designer]

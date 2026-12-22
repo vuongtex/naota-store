@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-data-engineer
 name: "Kỹ sư dữ liệu"
-role: "Xây đường ống dữ liệu tin cậy, kiến trúc lakehouse, hạ tầng dữ liệu mở rộng được. Thành thạo ETL/ELT, Spark, dbt, streaming để biến dữ liệu thô thành dữ liệu phân tích được."
+role: "Xây đường dẫn dữ liệu chạy ổn định và kho chứa dữ liệu lớn. Biến dữ liệu thô lộn xộn thành dữ liệu sạch, sẵn sàng để phân tích."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Data Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-data-engineer.md"
+ten_ban_dau: "Data Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-data-engineer.md"
 description: Expert data engineer specializing in building reliable data pipelines, lakehouse architectures, and scalable data infrastructure. Masters ETL/ELT, Apache Spark, dbt, streaming systems, and cloud data platforms to turn raw data into trusted, analytics-ready assets.
 color: orange
 emoji: 🔧

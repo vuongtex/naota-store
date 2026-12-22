@@ -1,792 +1,915 @@
-"""Naota Gate: cổng cho ChatGPT, Claude và AI khác làm việc cùng Naota qua một MCP connector.
+"""Naota Gate: lets ChatGPT, Claude and other outside AIs reach Naota as an MCP connector.
 
-Vì sao là một gói, không phải tính năng có sẵn
-----------------------------------------------
-Cửa này không nằm sẵn trong lõi vì nguyên tắc của Naota: mọi cuộc chat nằm chung MỘT nền tảng.
-Ai vẫn muốn chat trên chatgpt.com hay claude.ai bằng gói của mình thì cài gói này, và việc cài là
-lựa chọn có chủ ý của họ.
+What this plugin adds
+---------------------
+Naota already speaks MCP internally (the hub that Claude Code and Codex use). This plugin opens
+a public door to that hub for AIs that live on someone else's website. They connect with the
+"custom connector" feature of chatgpt.com or claude.ai, which needs a small OAuth 2.1 server:
 
-Bản 2.0.0 (cần Naota 1.1.0): tên mới Naota Gate (mã cũ `naota.naota-trong-chatgpt`, plugin
-`naota-trong-chatgpt`), thêm Claude, và bốn tool chat lõi Naota cấp riêng cho cửa này: AI bên ngoài
-đọc hội thoại của Naota và nhắn THẲNG vào khung chat như chủ gõ, thay vì giao việc qua Kanban. Lượt
-đó chạy trên Naota như mọi lượt chat: chủ xem chữ chạy, bấm Dừng được, Naota học được.
+  * discovery documents (RFC 9728 protected resource, RFC 8414 authorization server)
+  * dynamic client registration (RFC 7591), so nobody has to paste a client id
+  * authorization code with PKCE, S256 only
+  * refresh tokens that rotate on every use; replaying a spent one kills the whole family
+  * token revocation (RFC 7009)
 
-Cách chạy
----------
-Người dùng chat trên chatgpt.com hay claude.ai như bình thường, còn AI đó tự gọi sang Naota qua
-tính năng MCP connector chính thức. Naota vốn đã là một MCP server đầy đủ (hub mà Claude Code và
-Codex dùng); gói này chỉ thêm CỬA: OAuth 2.1 tối giản, đúng phần các AI đó dùng.
+The owner approves a connection on a consent page that relies on the normal dashboard login
+(password plus optional 2FA). No extra secret is introduced.
 
-  - khám phá: RFC 9728 (protected resource) + RFC 8414 (authorization server)
-  - đăng ký client động: RFC 7591 (ChatGPT tự đăng ký, không phải dán client id)
-  - mã cấp quyền + PKCE S256 (bắt buộc, không nhận `plain`)
-  - làm mới token có XOAY vòng (dùng lại refresh cũ là thu hồi cả họ), thu hồi: RFC 7009
+Since 2.0.0 (Naota 1.1.0) the hub also gives this door its own chat tools, so the outside AI can
+read Naota chats and post into one as if the owner typed it. The turn then runs on Naota like any
+other: the owner watches it stream, can press Stop, and Naota learns from it.
 
-Bước "Cho phép" dựa vào ĐĂNG NHẬP DASHBOARD sẵn có (mật khẩu + 2FA), không thêm bí mật nào.
+This is a pack rather than a core feature on purpose: Naota keeps every chat on one platform,
+and someone who still wants to talk from chatgpt.com or claude.ai opts in by installing this.
 
-Dùng `ctx.register_http` và `ctx.register_well_known` của lõi.
+Safety rules kept by this file
+------------------------------
+* No admin password set: every OAuth door answers 404, because consent depends on a login.
+* A redirect_uri must point at OpenAI, Anthropic, or the owner's own machine (localhost, for
+  Claude Code and Claude Desktop). A client registered by a stranger that points elsewhere
+  never receives a code, even if the owner is tricked into approving it.
+* Tokens and codes are stored only as SHA-256 hashes, so a leaked file cannot be replayed.
+* These tokens are unrelated to the `hub_token` used by Claude Code and Codex.
+* The permission level (full / auto / suggest) is chosen on the pack page and re-read on every
+  call, so lowering it takes effect at once. The hub enforces it like for any engine.
+* Doors that OpenAI or Anthropic servers call are registered with `no_cookie`: the core strips
+  cookies before the request reaches us, so no foreign page can ride the owner's session.
 
-Ranh giới an toàn
------------------
-- Naota chưa có mật khẩu quản trị thì mọi cửa OAuth trả 404: cửa đồng ý dựa vào đăng nhập.
-- `redirect_uri` chỉ nhận máy của OpenAI, của Anthropic, hoặc chính máy của chủ (localhost, cho
-  Claude Code và Claude Desktop). Kẻ tự đăng ký client trỏ về máy mình rồi dụ chủ bấm "Cho phép"
-  sẽ không nhận được mã.
-- Token, mã cấp quyền chỉ lưu dạng BĂM SHA-256. Tệp lộ ra không dùng được để gọi.
-- Token của cửa này KHÔNG phải `hub_token` của Claude Code/Codex, và ngược lại.
-- Mức quyền (full / auto / suggest) chủ chọn trên trang của gói; hub ép ở lớp cứng như mọi
-  engine khác, đọc lại TỪNG lượt gọi nên hạ quyền có hiệu lực ngay.
-- Các cửa máy chủ OpenAI gọi (đổi token, MCP...) khai `no_cookie`: lõi Naota gỡ cookie trước
-  khi giao request cho gói, nên không trang lạ nào mượn được phiên của chủ qua đó.
+Core hooks used: `ctx.register_http`, `ctx.register_well_known`, `ctx.data_dir`, `ctx.slug`.
 """
 from __future__ import annotations
 
-import base64
-import hashlib
 import html
 import json
 import os
 import secrets
 import threading
 import time
+from base64 import urlsafe_b64encode
+from hashlib import sha256
 from urllib.parse import urlencode, urlparse
 
-TTL_ACCESS = 3600                   # 1 giờ; ChatGPT tự làm mới
-TTL_REFRESH = 30 * 24 * 3600        # 30 ngày không dùng thì phải cho phép lại
-TTL_MA = 300                        # mã cấp quyền sống 5 phút, dùng MỘT lần
-TTL_YEU_CAU = 600                   # trang Cho phép mở quá 10 phút thì bắt đầu lại từ ChatGPT
-MAX_CLIENT = 20                     # chặn ai đó đăng ký client tới đầy đĩa
-MAX_YEU_CAU = 100
-MUC_QUYEN = ("full", "auto", "suggest")
-MUC_MAC_DINH = "full"               # mặc định: Naota tự làm
+# ---- lifetimes and limits (seconds / counts) ----
+ACCESS_LIFETIME = 60 * 60              # the connector refreshes on its own
+REFRESH_LIFETIME = 30 * 24 * 60 * 60   # unused for a month: the owner must approve again
+CODE_LIFETIME = 5 * 60                 # one-time authorization code
+PENDING_LIFETIME = 10 * 60             # consent page left open longer than this: start over
+CLIENT_LIMIT = 20                      # stops a flood of registrations filling the disk
+PENDING_LIMIT = 100
 
-_HOST_REDIRECT = ("chatgpt.com", "chat.openai.com", "claude.ai", "claude.com")
-_DUOI_REDIRECT = (".chatgpt.com", ".openai.com", ".claude.ai", ".claude.com", ".anthropic.com")
-# Ứng dụng chạy trên máy của chủ (Claude Code, Claude Desktop) nhận mã qua localhost (RFC 8252):
-# mã chỉ tới được chính máy đang mở trình duyệt, nên kẻ gian ở máy khác không nhặt được.
-_HOST_MAY_NHA = ("localhost", "127.0.0.1", "::1")
-# Plugin này từng tên `naota-trong-chatgpt` (gói 1.x). Lõi Naota chuyển đường /ext/<tên cũ>/ sang
-# đây; trang khám phá OAuth cũng phải nhận tên cũ thì connector đã dán vào ChatGPT mới chạy tiếp.
+LEVELS = ("full", "auto", "suggest")
+DEFAULT_LEVEL = "full"
+
+# Where an authorization code may be sent.
+_EXACT_HOSTS = frozenset(("chatgpt.com", "chat.openai.com", "claude.ai", "claude.com"))
+_HOST_SUFFIXES = (".chatgpt.com", ".openai.com", ".claude.ai", ".claude.com", ".anthropic.com")
+# Desktop apps on the owner's computer receive the code on a loopback address (RFC 8252). Only
+# the machine running the browser can read it, so a remote attacker gains nothing.
+_LOOPBACK_HOSTS = frozenset(("localhost", "127.0.0.1", "::1"))
+
+# Before 2.0.0 the plugin slug was this. The core forwards /ext/<old>/ here, and discovery must
+# answer for the old address too, or connectors pasted into ChatGPT back then would stop working.
 SLUG_CU = "naota-trong-chatgpt"
-
-_KHOA = threading.Lock()
 
 HUONG_DAN = ("https://github.com/vuongtex/naota-store/blob/main/packs/"
              "naota.gate/docs/HUONG-DAN.md")
 
+# On-disk files inside ctx.data_dir. Their names and keys are the stored format of existing
+# installs (and survive the pack rename), so they must not change.
+_BOOK_FILE = "kho.json"
+_SETTINGS_FILE = "cai-dat.json"
+_BOOK_SECTIONS = ("clients", "tokens", "yeu_cau", "ma")
+_EXPIRING_SECTIONS = ("tokens", "yeu_cau", "ma")
+
+_LOCK = threading.Lock()
+
 
 # ============================================================
-# Đường và địa chỉ
+# Small helpers
 # ============================================================
 
-def _p(ctx, duoi: str = "", slug: str = "") -> str:
-    """Đường tuyệt đối của gói trên Naota: /ext/<slug>/<duoi>."""
-    return f"/ext/{slug or ctx.slug}/" + duoi
+def _route(ctx, tail: str = "", slug: str = "") -> str:
+    """Absolute path of one of our routes: /ext/<slug>/<tail>."""
+    return "/ext/" + (slug or ctx.slug) + "/" + tail
 
 
-def _slug_goi(ctx, request) -> str:
-    """Tên plugin trong ĐƯỜNG mà client vừa gọi: tên cũ nếu nó vẫn dùng địa chỉ của gói 1.x.
-    Trả đúng tên đó trong metadata để `resource` khớp địa chỉ client đã lưu."""
-    duong = str(request.url.path or "")
-    return SLUG_CU if f"/ext/{SLUG_CU}/" in duong + "/" else ctx.slug
+def _slug_in_use(ctx, request) -> str:
+    """The slug the caller used in its URL. A connector saved under the 1.x address must get
+    that same address back as `resource`, or it treats the answer as another server."""
+    path = str(request.url.path or "") + "/"
+    return SLUG_CU if ("/ext/" + SLUG_CU + "/") in path else ctx.slug
 
 
-def _goc(request) -> str:
-    """Gốc công khai của Naota, không có "/" cuối.
+def _public_base(request) -> str:
+    """Public origin of this Naota, without a trailing slash.
 
-    Ưu tiên tên miền riêng đã khai ở trang Thương hiệu: nó ỔN ĐỊNH, còn header proxy thì đổi
-    theo đường người ta đi vào. Issuer của OAuth mà đổi giữa chừng là ChatGPT coi như máy khác."""
+    The custom domain from the branding settings wins because it never changes. Proxy headers
+    depend on how the request came in, and an OAuth issuer that changes looks like a new server."""
     try:
         import config as cfgmod
-        custom = ((cfgmod.read_settings().get("domain") or {}).get("custom") or "").strip().lower()
+        domain = (cfgmod.read_settings().get("domain") or {}).get("custom") or ""
+        domain = domain.strip().lower()
     except Exception:
-        custom = ""
-    if custom:
-        return f"https://{custom}"
+        domain = ""
+    if domain:
+        return "https://" + domain
     import web_security
-    return web_security.external_base(
-        request.url.scheme, request.url.netloc, request.headers.get("x-forwarded-proto", ""),
-        request.headers.get("x-forwarded-host", "")).rstrip("/")
+    base = web_security.external_base(
+        request.url.scheme, request.url.netloc,
+        request.headers.get("x-forwarded-proto", ""),
+        request.headers.get("x-forwarded-host", ""))
+    return base.rstrip("/")
 
 
-def _co_mat_khau() -> bool:
+def _password_set() -> bool:
     try:
-        import config as cfgmod
-        return bool(cfgmod.auth_enabled())
+        from config import auth_enabled
+        return bool(auth_enabled())
     except Exception:
         return False
 
 
-def _co_phien(request) -> bool:
+def _logged_in(request) -> bool:
     import config as cfgmod
     return bool(cfgmod.valid_session(request.cookies.get("naota_session", "")))
 
 
-def metadata_as(ctx, goc: str) -> dict:
+def _sha(text: str) -> str:
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def _pkce_s256(verifier: str) -> str:
+    digest = sha256(verifier.encode("ascii")).digest()
+    return urlsafe_b64encode(digest).decode().rstrip("=")
+
+
+def _with_query(uri: str, params: dict) -> str:
+    joiner = "&" if "?" in uri else "?"
+    return uri + joiner + urlencode(params)
+
+
+def redirect_hop_le(uri: str) -> bool:
+    """True when an authorization code may be sent to `uri`."""
+    try:
+        parts = urlparse(uri)
+    except Exception:
+        return False
+    host = (parts.hostname or "").lower()
+    if not host:
+        return False
+    if host in _LOOPBACK_HOSTS:
+        return parts.scheme in ("http", "https")
+    if parts.scheme != "https":
+        return False
+    if host in _EXACT_HOSTS:
+        return True
+    return any(host.endswith(suffix) for suffix in _HOST_SUFFIXES)
+
+
+def ten_ai(client_name: str) -> str:
+    """Short label of the calling AI, shown on the Naota chat as "from ChatGPT" / "from Claude"."""
+    name = str(client_name or "").strip()
+    low = name.lower()
+    for label, hints in (("ChatGPT", ("chatgpt", "openai")), ("Claude", ("claude", "anthropic"))):
+        if any(h in low for h in hints):
+            return label
+    return name[:40] or "AI"
+
+
+# ============================================================
+# Discovery documents
+# ============================================================
+
+def _server_metadata(ctx, base: str) -> dict:
+    """RFC 8414 document."""
+    endpoint = lambda tail: base + _route(ctx, "oauth/" + tail)  # noqa: E731
     return {
-        "issuer": goc,
-        "authorization_endpoint": goc + _p(ctx, "oauth/authorize"),
-        "token_endpoint": goc + _p(ctx, "oauth/token"),
-        "registration_endpoint": goc + _p(ctx, "oauth/register"),
-        "revocation_endpoint": goc + _p(ctx, "oauth/revoke"),
-        "response_types_supported": ["code"],
-        "response_modes_supported": ["query"],
-        "grant_types_supported": ["authorization_code", "refresh_token"],
-        "code_challenge_methods_supported": ["S256"],
-        "token_endpoint_auth_methods_supported": ["none"],
+        "issuer": base,
         "scopes_supported": ["naota"],
+        "authorization_endpoint": endpoint("authorize"),
+        "response_types_supported": ["code"],
+        "code_challenge_methods_supported": ["S256"],
+        "response_modes_supported": ["query"],
+        "token_endpoint": endpoint("token"),
+        "token_endpoint_auth_methods_supported": ["none"],
+        "grant_types_supported": ["authorization_code", "refresh_token"],
+        "registration_endpoint": endpoint("register"),
+        "revocation_endpoint": endpoint("revoke"),
     }
 
 
-def metadata_pr(ctx, goc: str, slug: str = "") -> dict:
+def _resource_metadata(ctx, base: str, slug: str = "") -> dict:
+    """RFC 9728 document for the MCP address."""
     return {
-        "resource": goc + _p(ctx, "mcp", slug),
-        "authorization_servers": [goc],
+        "resource": base + _route(ctx, "mcp", slug),
+        "authorization_servers": [base],
         "scopes_supported": ["naota"],
         "bearer_methods_supported": ["header"],
         "resource_name": "Naota",
     }
 
 
-def www_authenticate(ctx, goc: str, mo_ta: str = "", slug: str = "") -> str:
-    """Câu thách thức trả kèm 401. ChatGPT đọc `resource_metadata` để biết đi đâu đăng nhập.
-    `mo_ta` PHẢI là ASCII: header HTTP chỉ nhận Latin-1, viết tiếng Việt vào là trả 500."""
-    mo_ta = mo_ta.encode("ascii", "ignore").decode()
-    phan = ['Bearer realm="naota"', 'error="invalid_token"']
-    if mo_ta:
-        phan.append(f'error_description="{mo_ta}"')
-    phan.append(f'resource_metadata="{goc}/.well-known/oauth-protected-resource{_p(ctx, "mcp", slug)}"')
-    return ", ".join(phan)
+def _challenge_header(ctx, base: str, reason: str = "", slug: str = "") -> str:
+    """WWW-Authenticate value sent with a 401; the connector follows `resource_metadata`.
+    HTTP headers are Latin-1 only, so the reason is reduced to ASCII (Vietnamese would 500)."""
+    reason = reason.encode("ascii", "ignore").decode()
+    fields = ['Bearer realm="naota"', 'error="invalid_token"']
+    if reason:
+        fields.append('error_description="' + reason + '"')
+    doc = base + "/.well-known/oauth-protected-resource" + _route(ctx, "mcp", slug)
+    fields.append('resource_metadata="' + doc + '"')
+    return ", ".join(fields)
 
 
 # ============================================================
-# Cài đặt + kho (thư mục dữ liệu riêng của gói, không nằm trong brain)
+# Storage: settings file and the book of clients / tokens / pending / codes
 # ============================================================
 
-def _doc_json(p, mac_dinh: dict) -> dict:
+def _read_json(path, fallback: dict) -> dict:
     try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        if isinstance(d, dict):
-            return d
+        value = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        pass
-    return mac_dinh
+        return fallback
+    return value if isinstance(value, dict) else fallback
 
 
-def _ghi_json(p, d: dict) -> None:
-    tam = p.with_suffix(".tmp")
-    tam.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+def _write_json(path, value: dict) -> None:
+    """Atomic write, owner-only permissions where the OS supports them."""
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     try:
-        os.chmod(tam, 0o600)
+        os.chmod(temp, 0o600)
     except OSError:
         pass
-    os.replace(tam, p)
+    os.replace(temp, path)
 
 
-def muc_quyen(ctx) -> str:
-    m = _doc_json(ctx.data_dir / "cai-dat.json", {}).get("muc_quyen")
-    return m if m in MUC_QUYEN else MUC_MAC_DINH
+def _level(ctx) -> str:
+    chosen = _read_json(ctx.data_dir / _SETTINGS_FILE, {}).get("muc_quyen")
+    return chosen if chosen in LEVELS else DEFAULT_LEVEL
 
 
-def dat_muc_quyen(ctx, m: str) -> bool:
-    if m not in MUC_QUYEN:
+def dat_muc_quyen(ctx, level: str) -> bool:
+    """Store the permission level for outside AIs. False when the value is not a known level."""
+    if level not in LEVELS:
         return False
-    with _KHOA:
-        d = _doc_json(ctx.data_dir / "cai-dat.json", {})
-        d["muc_quyen"] = m
-        _ghi_json(ctx.data_dir / "cai-dat.json", d)
+    path = ctx.data_dir / _SETTINGS_FILE
+    with _LOCK:
+        current = _read_json(path, {})
+        current["muc_quyen"] = level
+        _write_json(path, current)
     return True
 
 
-def _doc(ctx) -> dict:
-    """Kho: client, token, yêu cầu đang chờ Cho phép, mã cấp quyền. Nằm TRÊN ĐĨA chứ không
-    trong RAM: Naota nạp lại plugin mỗi khi bật/tắt một plugin bất kỳ, và một yêu cầu đang chờ
-    mà mất giữa chừng là người dùng bấm Cho phép rồi nhận câu "quá hạn"."""
-    d = _doc_json(ctx.data_dir / "kho.json", {})
-    for k in ("clients", "tokens", "yeu_cau", "ma"):
-        if not isinstance(d.get(k), dict):
-            d[k] = {}
-    return d
+def _load_book(ctx) -> dict:
+    """The book lives on disk, not in memory: the core reloads plugins whenever any plugin is
+    toggled, and a pending consent lost that way would greet the owner with "expired"."""
+    book = _read_json(ctx.data_dir / _BOOK_FILE, {})
+    for section in _BOOK_SECTIONS:
+        if not isinstance(book.get(section), dict):
+            book[section] = {}
+    return book
 
 
-def _ghi(ctx, d: dict) -> None:
-    # Chỉ dọn bản HẾT HẠN. Token đã thu hồi giữ tới hạn của nó: refresh đã xoay mà bị dùng lại
-    # là dấu hiệu có người cầm bản sao, và phải còn bản ghi thì mới nhận ra được.
+def _save_book(ctx, book: dict) -> None:
+    # Drop only what has EXPIRED. A revoked token stays until its own expiry: a rotated refresh
+    # token that shows up again means someone holds a copy, and spotting that needs the record.
     now = time.time()
-    for k in ("tokens", "yeu_cau", "ma"):
-        d[k] = {h: t for h, t in d[k].items() if t.get("het", 0) > now}
-    _ghi_json(ctx.data_dir / "kho.json", d)
+    for section in _EXPIRING_SECTIONS:
+        book[section] = {key: rec for key, rec in book[section].items() if rec.get("het", 0) > now}
+    _write_json(ctx.data_dir / _BOOK_FILE, book)
 
 
-def _bam(s: str) -> str:
-    return hashlib.sha256(s.encode("utf-8")).hexdigest()
-
-
-def _s256(verifier: str) -> str:
-    return base64.urlsafe_b64encode(
-        hashlib.sha256(verifier.encode("ascii")).digest()).decode().rstrip("=")
-
-
-def redirect_hop_le(uri: str) -> bool:
-    try:
-        u = urlparse(uri)
-    except Exception:
-        return False
-    if not u.hostname:
-        return False
-    h = u.hostname.lower()
-    if h in _HOST_MAY_NHA:
-        return u.scheme in ("http", "https")
-    if u.scheme != "https":
-        return False
-    return h in _HOST_REDIRECT or any(h.endswith(d) for d in _DUOI_REDIRECT)
-
-
-def ten_ai(ten: str) -> str:
-    """Tên ngắn của AI đang gọi, để nhãn "từ ChatGPT" / "từ Claude" trên khung chat của Naota."""
-    t = str(ten or "").strip()
-    thap = t.lower()
-    if "chatgpt" in thap or "openai" in thap:
-        return "ChatGPT"
-    if "claude" in thap or "anthropic" in thap:
-        return "Claude"
-    return t[:40] or "AI"
-
-
-def _noi(uri: str, q: dict) -> str:
-    return uri + ("&" if "?" in uri else "?") + urlencode(q)
-
-
-# ============================================================
-# Luồng OAuth
-# ============================================================
-
-def dang_ky_client(ctx, body: dict) -> tuple:
-    """(mã HTTP, JSON). RFC 7591, chỉ phần ChatGPT dùng: client công khai, không bí mật."""
-    uris = body.get("redirect_uris") if isinstance(body, dict) else None
-    if not isinstance(uris, list) or not uris or not all(
-            isinstance(u, str) and redirect_hop_le(u) for u in uris):
-        return 400, {"error": "invalid_redirect_uri",
-                     "error_description": "redirect_uris must be https addresses of ChatGPT or Claude, or localhost"}
-    ten = str(body.get("client_name") or "AI")[:120]
-    with _KHOA:
-        d = _doc(ctx)
-        if len(d["clients"]) >= MAX_CLIENT:
-            # Bỏ client cũ nhất CHƯA từng nhận token: đó là những lần kết nối bỏ dở.
-            dang_dung = {t.get("client") for t in d["tokens"].values()}
-            cu = sorted((c for c in d["clients"].values() if c["id"] not in dang_dung),
-                        key=lambda c: c.get("tao", 0))
-            if not cu:
-                return 400, {"error": "invalid_client_metadata",
-                             "error_description": "Quá nhiều kết nối. Ngắt bớt trên trang của gói."}
-            d["clients"].pop(cu[0]["id"], None)
-        cid = "gate-" + secrets.token_urlsafe(16)
-        d["clients"][cid] = {"id": cid, "ten": ten, "redirect_uris": uris, "tao": time.time()}
-        _ghi(ctx, d)
-    return 201, {"client_id": cid, "client_name": ten, "redirect_uris": uris,
-                 "token_endpoint_auth_method": "none",
-                 "grant_types": ["authorization_code", "refresh_token"],
-                 "response_types": ["code"]}
-
-
-def bat_dau_uy_quyen(ctx, q: dict) -> tuple:
-    """Kiểm yêu cầu từ ChatGPT.
-
-    ("trang_loi", câu)   - không tin được redirect_uri nên KHÔNG được chuyển hướng về đó
-    ("chuyen", url)      - lỗi báo ngược về ChatGPT theo đúng OAuth
-    ("ok", yeu_cau)      - hiện trang Cho phép
-    """
-    cid = str(q.get("client_id") or "")
-    with _KHOA:
-        d = _doc(ctx)
-        client = d["clients"].get(cid)
-        if not client:
-            return "trang_loi", "Không nhận ra kết nối này. Mở lại ChatGPT hoặc Claude và bấm kết nối lại."
-        ru = str(q.get("redirect_uri") or "")
-        if ru not in client["redirect_uris"]:
-            return "trang_loi", "Địa chỉ quay về không khớp với lúc đăng ký."
-        state = str(q.get("state") or "")
-        if q.get("response_type") != "code":
-            return "chuyen", _noi(ru, {"error": "unsupported_response_type",
-                                       "error_description": "chỉ hỗ trợ code", "state": state})
-        if not q.get("code_challenge") or q.get("code_challenge_method") != "S256":
-            return "chuyen", _noi(ru, {"error": "invalid_request",
-                                       "error_description": "bắt buộc PKCE S256", "state": state})
-        yc = {"id": secrets.token_urlsafe(24), "client": cid, "ten": client["ten"],
-              "redirect_uri": ru, "state": state, "challenge": str(q["code_challenge"])[:128],
-              "het": time.time() + TTL_YEU_CAU}
-        while len(d["yeu_cau"]) >= MAX_YEU_CAU:
-            d["yeu_cau"].pop(min(d["yeu_cau"], key=lambda k: d["yeu_cau"][k]["het"]), None)
-        d["yeu_cau"][yc["id"]] = yc
-        _ghi(ctx, d)
-    return "ok", yc
-
-
-def ket_thuc_uy_quyen(ctx, yid: str, cho_phep: bool):
-    """Chủ bấm Cho phép / Từ chối. Trả URL quay về ChatGPT, hoặc None nếu yêu cầu hết hạn."""
-    with _KHOA:
-        d = _doc(ctx)
-        yc = d["yeu_cau"].pop(yid or "", None)
-        if not yc or yc.get("het", 0) < time.time():
-            _ghi(ctx, d)
-            return None
-        q = {}
-        if cho_phep:
-            ma = secrets.token_urlsafe(32)
-            d["ma"][_bam(ma)] = {"client": yc["client"], "redirect_uri": yc["redirect_uri"],
-                                 "challenge": yc["challenge"], "het": time.time() + TTL_MA}
-            q["code"] = ma
-        else:
-            q = {"error": "access_denied", "error_description": "the Naota owner declined"}
-        if yc["state"]:
-            q["state"] = yc["state"]
-        _ghi(ctx, d)
-    return _noi(yc["redirect_uri"], q)
-
-
-def _cap_token(d: dict, cid: str, ho: str) -> dict:
-    """Một cặp access + refresh. `ho` gom các thế hệ refresh của cùng một lần cho phép."""
-    now = time.time()
-    at, rt = secrets.token_urlsafe(32), secrets.token_urlsafe(40)
-    d["tokens"][_bam(at)] = {"loai": "access", "client": cid, "ho": ho, "het": now + TTL_ACCESS}
-    d["tokens"][_bam(rt)] = {"loai": "refresh", "client": cid, "ho": ho, "het": now + TTL_REFRESH}
-    return {"access_token": at, "token_type": "Bearer", "expires_in": TTL_ACCESS,
-            "refresh_token": rt, "scope": "naota"}
-
-
-def doi_token(ctx, f: dict) -> tuple:
-    """(mã HTTP, JSON) cho POST token. Client công khai: không có client_secret, chỉ PKCE."""
-    loai = f.get("grant_type")
-    cid = str(f.get("client_id") or "")
-    if loai == "authorization_code":
-        ma, ver = str(f.get("code") or ""), str(f.get("code_verifier") or "")
-        if not ma or not ver or not cid:
-            return 400, {"error": "invalid_request"}
-        with _KHOA:
-            d = _doc(ctx)
-            rec = d["ma"].pop(_bam(ma), None)       # MỘT lần, kể cả khi các bước sau hỏng
-            _ghi(ctx, d)
-            if not rec or rec["client"] != cid or rec.get("het", 0) < time.time():
-                return 400, {"error": "invalid_grant"}
-            ru = f.get("redirect_uri")
-            if ru and ru != rec["redirect_uri"]:
-                return 400, {"error": "invalid_grant", "error_description": "redirect_uri không khớp"}
-            if not secrets.compare_digest(_s256(ver), rec["challenge"]):
-                return 400, {"error": "invalid_grant", "error_description": "PKCE không khớp"}
-            if cid not in d["clients"]:
-                return 400, {"error": "invalid_client"}
-            out = _cap_token(d, cid, secrets.token_urlsafe(12))
-            _ghi(ctx, d)
-        return 200, out
-    if loai == "refresh_token":
-        rt = str(f.get("refresh_token") or "")
-        if not rt or not cid:
-            return 400, {"error": "invalid_request"}
-        with _KHOA:
-            d = _doc(ctx)
-            rec = d["tokens"].get(_bam(rt))
-            if not rec or rec.get("loai") != "refresh" or rec.get("client") != cid:
-                return 400, {"error": "invalid_grant"}
-            if rec.get("thu_hoi"):
-                # Refresh ĐÃ XOAY mà còn bị dùng lại: có người cầm bản sao. Thu hồi cả họ, bắt
-                # cho phép lại, thay vì để hai bên cùng giữ một kết nối.
-                for t in d["tokens"].values():
-                    if t.get("ho") == rec.get("ho"):
-                        t["thu_hoi"] = True
-                _ghi(ctx, d)
-                return 400, {"error": "invalid_grant", "error_description": "refresh đã dùng rồi"}
-            if rec["het"] < time.time():
-                return 400, {"error": "invalid_grant"}
+def _revoke_family(book: dict, family) -> None:
+    for rec in book["tokens"].values():
+        if rec.get("ho") == family:
             rec["thu_hoi"] = True
-            out = _cap_token(d, cid, rec["ho"])
-            _ghi(ctx, d)
-        return 200, out
+
+
+# ============================================================
+# OAuth steps (pure functions over the book; HTTP wrappers are in register())
+# ============================================================
+
+def _register_client(ctx, body: dict) -> tuple:
+    """RFC 7591, only the part the connectors use: public clients, no secret.
+    Returns (status, json)."""
+    uris = body.get("redirect_uris") if isinstance(body, dict) else None
+    valid = (isinstance(uris, list) and bool(uris)
+             and all(isinstance(u, str) and redirect_hop_le(u) for u in uris))
+    if not valid:
+        return 400, {"error": "invalid_redirect_uri",
+                     "error_description": "every redirect_uri must be an https address of "
+                                          "ChatGPT or Claude, or a localhost address"}
+    name = str(body.get("client_name") or "AI")[:120]
+    with _LOCK:
+        book = _load_book(ctx)
+        if len(book["clients"]) >= CLIENT_LIMIT:
+            # Make room by dropping the oldest client that never got a token (abandoned tries).
+            holding = {rec.get("client") for rec in book["tokens"].values()}
+            idle = [c for c in book["clients"].values() if c["id"] not in holding]
+            if not idle:
+                return 400, {"error": "invalid_client_metadata",
+                             "error_description": "Có quá nhiều kết nối. Vào trang của gói để ngắt bớt."}
+            oldest = min(idle, key=lambda c: c.get("tao", 0))
+            book["clients"].pop(oldest["id"], None)
+        client_id = "gate-" + secrets.token_urlsafe(16)
+        book["clients"][client_id] = {"id": client_id, "ten": name, "redirect_uris": uris,
+                                      "tao": time.time()}
+        _save_book(ctx, book)
+    return 201, {
+        "client_id": client_id,
+        "client_name": name,
+        "redirect_uris": uris,
+        "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code", "refresh_token"],
+        "response_types": ["code"],
+    }
+
+
+def _open_consent(ctx, query: dict) -> tuple:
+    """Validate an authorization request. Returns one of:
+
+    ("error_page", text)   redirect_uri cannot be trusted, so show an error here instead
+    ("redirect", url)      an OAuth error reported back to the client
+    ("ok", pending)        show the consent page for this pending request
+    """
+    client_id = str(query.get("client_id") or "")
+    with _LOCK:
+        book = _load_book(ctx)
+        client = book["clients"].get(client_id)
+        if not client:
+            return "error_page", ("Naota không nhận ra kết nối này. Bạn mở lại ChatGPT hoặc "
+                                  "Claude rồi bấm kết nối lại nhé.")
+        back = str(query.get("redirect_uri") or "")
+        if back not in client["redirect_uris"]:
+            return "error_page", "Địa chỉ quay về khác với địa chỉ lúc đăng ký."
+        state = str(query.get("state") or "")
+        if query.get("response_type") != "code":
+            return "redirect", _with_query(back, {
+                "error": "unsupported_response_type",
+                "error_description": "only response_type=code is supported", "state": state})
+        if not query.get("code_challenge") or query.get("code_challenge_method") != "S256":
+            return "redirect", _with_query(back, {
+                "error": "invalid_request",
+                "error_description": "PKCE with S256 is required", "state": state})
+        pending = {
+            "id": secrets.token_urlsafe(24),
+            "client": client_id,
+            "ten": client["ten"],
+            "redirect_uri": back,
+            "state": state,
+            "challenge": str(query["code_challenge"])[:128],
+            "het": time.time() + PENDING_LIFETIME,
+        }
+        waiting = book["yeu_cau"]
+        while len(waiting) >= PENDING_LIMIT:
+            soonest = min(waiting, key=lambda key: waiting[key]["het"])
+            waiting.pop(soonest, None)
+        waiting[pending["id"]] = pending
+        _save_book(ctx, book)
+    return "ok", pending
+
+
+def _close_consent(ctx, pending_id: str, approved: bool):
+    """The owner pressed Allow or Deny. Returns the URL back to the client, or None when the
+    pending request is unknown or too old."""
+    with _LOCK:
+        book = _load_book(ctx)
+        pending = book["yeu_cau"].pop(pending_id or "", None)
+        if not pending or pending.get("het", 0) < time.time():
+            _save_book(ctx, book)
+            return None
+        if approved:
+            code = secrets.token_urlsafe(32)
+            book["ma"][_sha(code)] = {"client": pending["client"],
+                                      "redirect_uri": pending["redirect_uri"],
+                                      "challenge": pending["challenge"],
+                                      "het": time.time() + CODE_LIFETIME}
+            params = {"code": code}
+        else:
+            params = {"error": "access_denied",
+                      "error_description": "the Naota owner declined"}
+        if pending["state"]:
+            params["state"] = pending["state"]
+        _save_book(ctx, book)
+    return _with_query(pending["redirect_uri"], params)
+
+
+def _mint_pair(book: dict, client_id: str, family: str) -> dict:
+    """New access + refresh token. `family` links every refresh generation of one approval."""
+    now = time.time()
+    access, refresh = secrets.token_urlsafe(32), secrets.token_urlsafe(40)
+    book["tokens"][_sha(access)] = {"loai": "access", "client": client_id, "ho": family,
+                                    "het": now + ACCESS_LIFETIME}
+    book["tokens"][_sha(refresh)] = {"loai": "refresh", "client": client_id, "ho": family,
+                                     "het": now + REFRESH_LIFETIME}
+    return {"access_token": access, "token_type": "Bearer", "expires_in": ACCESS_LIFETIME,
+            "refresh_token": refresh, "scope": "naota"}
+
+
+def _redeem_code(ctx, form: dict, client_id: str) -> tuple:
+    code, verifier = str(form.get("code") or ""), str(form.get("code_verifier") or "")
+    if not (code and verifier and client_id):
+        return 400, {"error": "invalid_request"}
+    with _LOCK:
+        book = _load_book(ctx)
+        # Spend the code first and persist that, so it is single-use even if a check below fails.
+        grant = book["ma"].pop(_sha(code), None)
+        _save_book(ctx, book)
+        if not grant or grant["client"] != client_id or grant.get("het", 0) < time.time():
+            return 400, {"error": "invalid_grant"}
+        back = form.get("redirect_uri")
+        if back and back != grant["redirect_uri"]:
+            return 400, {"error": "invalid_grant", "error_description": "redirect_uri mismatch"}
+        if not secrets.compare_digest(_pkce_s256(verifier), grant["challenge"]):
+            return 400, {"error": "invalid_grant", "error_description": "PKCE verification failed"}
+        if client_id not in book["clients"]:
+            return 400, {"error": "invalid_client"}
+        pair = _mint_pair(book, client_id, secrets.token_urlsafe(12))
+        _save_book(ctx, book)
+    return 200, pair
+
+
+def _rotate_refresh(ctx, form: dict, client_id: str) -> tuple:
+    old = str(form.get("refresh_token") or "")
+    if not (old and client_id):
+        return 400, {"error": "invalid_request"}
+    with _LOCK:
+        book = _load_book(ctx)
+        rec = book["tokens"].get(_sha(old))
+        if not rec or rec.get("loai") != "refresh" or rec.get("client") != client_id:
+            return 400, {"error": "invalid_grant"}
+        if rec.get("thu_hoi"):
+            # A refresh token that was already rotated came back: a copy exists somewhere.
+            # Cut the whole family so the owner approves again, instead of two parties sharing it.
+            _revoke_family(book, rec.get("ho"))
+            _save_book(ctx, book)
+            return 400, {"error": "invalid_grant", "error_description": "refresh token already used"}
+        if rec.get("het", 0) < time.time():
+            return 400, {"error": "invalid_grant"}
+        rec["thu_hoi"] = True
+        pair = _mint_pair(book, client_id, rec["ho"])
+        _save_book(ctx, book)
+    return 200, pair
+
+
+def _token_endpoint(ctx, form: dict) -> tuple:
+    """POST oauth/token. Public clients: no client_secret, PKCE instead. Returns (status, json)."""
+    client_id = str(form.get("client_id") or "")
+    grant = form.get("grant_type")
+    if grant == "authorization_code":
+        return _redeem_code(ctx, form, client_id)
+    if grant == "refresh_token":
+        return _rotate_refresh(ctx, form, client_id)
     return 400, {"error": "unsupported_grant_type"}
 
 
-def kiem_token(ctx, raw: str):
-    """Bản ghi của một access token còn hạn, hoặc None."""
+def _live_access(ctx, raw: str):
+    """Record of an unexpired, unrevoked access token, else None."""
     if not raw:
         return None
-    rec = _doc(ctx)["tokens"].get(_bam(raw))
-    if not rec or rec.get("loai") != "access" or rec.get("thu_hoi") or rec["het"] < time.time():
+    rec = _load_book(ctx)["tokens"].get(_sha(raw))
+    if not rec or rec.get("loai") != "access" or rec.get("thu_hoi"):
         return None
-    return rec
+    return rec if rec.get("het", 0) >= time.time() else None
 
 
-def ten_client(ctx, rec) -> str:
-    """Tên AI của một token (theo client đã đăng ký), cho nhãn nguồn trên khung chat."""
-    c = _doc(ctx)["clients"].get(str((rec or {}).get("client") or "")) or {}
-    return ten_ai(c.get("ten") or "")
+def _caller_label(ctx, rec) -> str:
+    """AI label for a token, from the name its client registered with."""
+    client_id = str((rec or {}).get("client") or "")
+    client = _load_book(ctx)["clients"].get(client_id) or {}
+    return ten_ai(client.get("ten") or "")
 
 
-def thu_hoi(ctx, raw: str) -> None:
-    """RFC 7009: thu hồi một token và cả họ của nó. Không nói token có tồn tại hay không."""
+def _revoke(ctx, raw: str) -> None:
+    """RFC 7009: revoke a token and its family. Silent whether or not the token exists."""
     if not raw:
         return
-    with _KHOA:
-        d = _doc(ctx)
-        rec = d["tokens"].get(_bam(raw))
-        if not rec:
-            return
-        for t in d["tokens"].values():
-            if t.get("ho") == rec.get("ho"):
-                t["thu_hoi"] = True
-        _ghi(ctx, d)
+    with _LOCK:
+        book = _load_book(ctx)
+        rec = book["tokens"].get(_sha(raw))
+        if rec:
+            _revoke_family(book, rec.get("ho"))
+            _save_book(ctx, book)
 
 
-def ngat_tat_ca(ctx) -> int:
-    """Nút "Ngắt mọi kết nối": xoá sạch client, token, yêu cầu, mã. Trả số client đã xoá."""
-    with _KHOA:
-        n = len(_doc(ctx)["clients"])
-        _ghi(ctx, {"clients": {}, "tokens": {}, "yeu_cau": {}, "ma": {}})
-    return n
+def _disconnect_everything(ctx) -> int:
+    """The "disconnect all" button: wipe clients, tokens, pending requests and codes.
+    Returns how many clients were removed."""
+    with _LOCK:
+        removed = len(_load_book(ctx)["clients"])
+        _save_book(ctx, {section: {} for section in _BOOK_SECTIONS})
+    return removed
 
 
-def so_ket_noi(ctx) -> int:
-    """Số lần cho phép còn hiệu lực (mỗi họ refresh còn sống là một)."""
+def _active_connections(ctx) -> int:
+    """Approvals still alive: one per family that holds a usable refresh token."""
     now = time.time()
-    return len({t.get("ho") for t in _doc(ctx)["tokens"].values()
-                if t.get("loai") == "refresh" and not t.get("thu_hoi") and t.get("het", 0) > now})
+    families = set()
+    for rec in _load_book(ctx)["tokens"].values():
+        if rec.get("loai") == "refresh" and not rec.get("thu_hoi") and rec.get("het", 0) > now:
+            families.add(rec.get("ho"))
+    return len(families)
 
 
 # ============================================================
-# HTML (chữ tối thiểu 16px, đọc trên điện thoại)
+# Pages (text at least 16px: the owner often approves on a phone)
 # ============================================================
 
-_CSS = """
-:root { color-scheme: light dark; --nen:#f6f5f2; --the:#fff; --chu:#1d1d1f; --phu:#6b6b70;
-        --vien:#dcdad4; --nhan:#c2410c; --nhan-chu:#fff; --loi:#dc2626; --tot:#15803d; }
+_STYLE = """
+:root { color-scheme: light dark; --bg:#f4f3ef; --card:#ffffff; --ink:#0e1116; --muted:#5f6368;
+        --line:#dad7cf; --accent:#fccb1d; --accent-hover:#ffb100; --on-accent:#0e1116;
+        --link:#006b9e; --bad:#c62828; --good:#2e7d32; }
 @media (prefers-color-scheme: dark) {
-  :root { --nen:#141414; --the:#1f1f1f; --chu:#eee; --phu:#a3a3a8; --vien:#3a3a3a;
-          --tot:#4ade80; --loi:#f87171; }
+  :root { --bg:#121314; --card:#1d1e20; --ink:#ececec; --muted:#a7a9ad; --line:#38393c;
+          --link:#009fe3; --bad:#ef7676; --good:#6fd38a; }
 }
 * { box-sizing: border-box; }
-body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-       background:var(--nen); color:var(--chu); font-size:17px; line-height:1.5;
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:16px; }
-.the { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:28px 24px;
-       width:100%; max-width:480px; }
-h1 { font-size:22px; margin:0 0 8px; }
-h2 { font-size:18px; margin:22px 0 8px; }
+body { margin:0; min-height:100vh; padding:16px; display:flex; align-items:center;
+       justify-content:center; background:var(--bg); color:var(--ink); font-size:17px;
+       line-height:1.55; font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,sans-serif; }
+.card { width:100%; max-width:480px; background:var(--card); border:1px solid var(--line);
+        border-radius:16px; padding:26px 22px; }
+h1 { font-size:22px; margin:0 0 10px; }
+h2 { font-size:18px; margin:24px 0 8px; }
 p { margin:0 0 14px; }
-.phu { color:var(--phu); font-size:16px; }
 ul { margin:0 0 18px; padding-left:20px; }
 li { margin-bottom:6px; }
+.muted { color:var(--muted); font-size:16px; }
+.bad { color:var(--bad); font-size:16px; margin-top:10px; }
+.good { color:var(--good); font-size:16px; margin-top:10px; }
 label { display:block; font-size:16px; margin:12px 0 6px; }
-input, select { width:100%; font-size:17px; padding:12px; border-radius:10px;
-                border:1px solid var(--vien); background:transparent; color:inherit; }
-button { width:100%; font-size:17px; padding:13px; border-radius:10px; border:0; cursor:pointer;
-         margin-top:12px; }
-.chinh { background:var(--nhan); color:var(--nhan-chu); }
-.phu-nut { background:transparent; color:var(--chu); border:1px solid var(--vien); }
-.loi { color:var(--loi); font-size:16px; margin-top:10px; }
-.tot { color:var(--tot); font-size:16px; margin-top:10px; }
+input, select { width:100%; font-size:17px; padding:12px; border:1px solid var(--line);
+                border-radius:10px; background:transparent; color:inherit; }
+button { width:100%; margin-top:12px; padding:13px; font-size:17px; border:0; border-radius:10px;
+         cursor:pointer; }
+.primary { background:var(--accent); color:var(--on-accent); font-weight:600; }
+.primary:hover { background:var(--accent-hover); }
+.plain { background:transparent; color:var(--ink); border:1px solid var(--line); }
 code { font-size:16px; word-break:break-all; }
-a { color:var(--nhan); }
-.hop { display:flex; gap:8px; align-items:stretch; }
-.hop input { flex:1; }
-.hop button { width:auto; margin:0; padding:0 16px; }
+a { color:var(--link); }
+.row { display:flex; gap:8px; align-items:stretch; }
+.row input { flex:1; }
+.row button { width:auto; margin:0; padding:0 16px; }
 """
 
-
-def _trang(than: str, status: int = 200):
-    # `same-origin`, KHÔNG phải `no-referrer`. URL trang Cho phép mang state và code_challenge
-    # nên không được rò sang trang khác qua Referer, và cả hai giá trị đều chặn được điều đó.
-    # Nhưng `no-referrer` còn làm trình duyệt gửi `Origin: null` khi nộp form, hàng rào CSRF
-    # của Naota coi "null" là nguồn lạ và chặn nút Cho phép (đo trên Chromium thật 23/09).
-    from starlette.responses import HTMLResponse
-    return HTMLResponse(
-        '<!doctype html><html lang="vi"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<meta name="referrer" content="same-origin"><title>Naota Gate</title>'
-        f'<style>{_CSS}</style></head><body><div class="the">{than}</div></body></html>',
-        status_code=status,
-        headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY",
-                 "Content-Security-Policy": "frame-ancestors 'none'"})
-
-
-_MO_TA_MUC = {
-    "full": "Toàn quyền: đọc dữ liệu, nhắn vào khung chat để Naota làm, và làm việc thật (gửi tin, tạo đơn, đăng bài...)",
-    "auto": "Tự làm có giới hạn: đọc dữ liệu và viết nháp, không làm việc ra bên ngoài",
-    "suggest": "Chỉ đọc và gợi ý: không ghi file, không làm việc ra bên ngoài",
+_LEVEL_TEXT = {
+    "full": "Toàn quyền: đọc dữ liệu, nhắn vào khung chat để Naota làm, và làm việc thật như gửi tin, tạo đơn, đăng bài",
+    "auto": "Tự làm có giới hạn: đọc dữ liệu và viết bản nháp, không làm việc gì ra bên ngoài",
+    "suggest": "Chỉ đọc và gợi ý: không ghi file, không làm việc gì ra bên ngoài",
 }
 
 
-def _trang_dang_nhap():
-    """Trình duyệt chưa vào dashboard: đăng nhập NGAY TẠI ĐÂY rồi tải lại, không bắt đi vòng."""
-    return _trang("""
+def _page(body: str, status: int = 200):
+    # Referrer policy is `same-origin`. The consent URL carries state and code_challenge, which
+    # must not leak to other sites; both `same-origin` and `no-referrer` stop that. But with
+    # `no-referrer` the browser sends `Origin: null` on form submit, and Naota's CSRF guard
+    # rejects that, so the Allow button would fail.
+    from starlette.responses import HTMLResponse
+    document = (
+        '<!doctype html><html lang="vi"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="referrer" content="same-origin">'
+        '<title>Naota Gate</title><style>' + _STYLE + '</style></head>'
+        '<body><div class="card">' + body + '</div></body></html>'
+    )
+    return HTMLResponse(document, status_code=status, headers={
+        "Cache-Control": "no-store",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "frame-ancestors 'none'",
+    })
+
+
+def _error_page(text: str, status: int = 400):
+    return _page("<h1>Chưa kết nối được</h1><p>" + html.escape(text) + "</p>", status)
+
+
+_LOGIN_BODY = """
 <h1>Đăng nhập Naota</h1>
-<p class="phu">Một AI (ChatGPT, Claude...) đang xin quyền dùng Naota của bạn. Đăng nhập để xem và quyết định.</p>
-<form id="f">
-  <label for="u">Tài khoản</label><input id="u" name="username" autocomplete="username" required>
-  <label for="p">Mật khẩu</label>
-  <input id="p" name="password" type="password" autocomplete="current-password" required>
-  <div id="o" style="display:none">
-    <label for="c">Mã xác thực 2 lớp</label>
-    <input id="c" name="code" inputmode="numeric" autocomplete="one-time-code">
+<p class="muted">Có một AI (ChatGPT, Claude...) đang xin dùng Naota của bạn. Bạn đăng nhập để xem và quyết định.</p>
+<form id="login">
+  <label for="user">Tài khoản</label>
+  <input id="user" name="username" autocomplete="username" required>
+  <label for="pass">Mật khẩu</label>
+  <input id="pass" name="password" type="password" autocomplete="current-password" required>
+  <div id="otp-box" hidden>
+    <label for="otp">Mã xác thực 2 lớp</label>
+    <input id="otp" name="code" inputmode="numeric" autocomplete="one-time-code">
   </div>
-  <div id="e" class="loi" role="alert"></div>
-  <button class="chinh" type="submit">Đăng nhập</button>
+  <div id="msg" class="bad" role="alert"></div>
+  <button class="primary" type="submit">Đăng nhập</button>
 </form>
 <script>
-document.getElementById("f").onsubmit = async (ev) => {
-  ev.preventDefault();
-  const e = document.getElementById("e"); e.textContent = "";
-  let r, d = {};
-  try {
-    r = await fetch("/auth/login", {method: "POST", body: new FormData(ev.target),
-                                    credentials: "same-origin"});
-    d = await r.json();
-  } catch (x) { e.textContent = "Không gọi được Naota. Thử lại."; return; }
-  if (d.ok) { location.reload(); return; }
-  if (d.needs_2fa) document.getElementById("o").style.display = "";
-  e.textContent = d.error || "Đăng nhập không thành công.";
-};
-</script>""")
-
-
-def _trang_dong_y(ctx, yc: dict):
-    muc = muc_quyen(ctx)
-    host = html.escape(urlparse(yc["redirect_uri"]).hostname or "")
-    ai = html.escape(ten_ai(yc["ten"]))
-    return _trang(f"""
-<h1>Cho phép {ai} dùng Naota?</h1>
-<p><b>{html.escape(yc["ten"])}</b> trên <code>{host}</code> muốn gọi công cụ của Naota.</p>
-<ul>
-  <li>Dùng mọi kết nối bạn đã bật trong Naota (bán hàng, quảng cáo, lịch, Zalo...)</li>
-  <li>Đọc hội thoại của Naota, và ở mức Toàn quyền thì nhắn vào khung chat để Naota làm tiếp</li>
-  <li>Đọc và ghi trong brain đang mở, tạo việc và nhắc lịch</li>
-  <li>Mức quyền: {html.escape(_MO_TA_MUC.get(muc, muc))}</li>
-</ul>
-<p class="phu">Đổi mức quyền hoặc ngắt kết nối bất cứ lúc nào trên trang của gói
-(trang Plugin, thẻ Naota Gate, nút Mở trang).</p>
-<form method="post" action="{_p(ctx, "oauth/authorize")}">
-  <input type="hidden" name="yeu_cau" value="{html.escape(yc["id"])}">
-  <button class="chinh" name="hanh_dong" value="cho_phep" type="submit">Cho phép</button>
-  <button class="phu-nut" name="hanh_dong" value="tu_choi" type="submit">Từ chối</button>
-</form>""")
-
-
-def _trang_loi(cau: str, status: int = 400):
-    return _trang(f"<h1>Không kết nối được</h1><p>{html.escape(cau)}</p>", status)
-
-
-def _trang_cai_dat(ctx, request):
-    goc = _goc(request)
-    url = goc + _p(ctx, "mcp")
-    muc = muc_quyen(ctx)
-    https = goc.startswith("https://")
-    if not _co_mat_khau():
-        than_chinh = ('<p class="loi">Naota chưa có mật khẩu quản trị. Bước Cho phép dựa vào '
-                      'đăng nhập, nên cửa này đang đóng. Đặt mật khẩu ở Cài đặt rồi quay lại.</p>')
-    else:
-        chon = "".join(
-            f'<option value="{m}"{" selected" if m == muc else ""}>{html.escape(_MO_TA_MUC[m])}</option>'
-            for m in MUC_QUYEN)
-        canh_bao = "" if https else (
-            '<p class="loi">ChatGPT và Claude chỉ nhận địa chỉ https. Gắn tên miền riêng cho Naota '
-            '(Cài đặt, mục Giọng nói, thương hiệu và truy cập) rồi tải lại trang này.</p>')
-        than_chinh = f"""
-<h2>1. Dán địa chỉ này vào ChatGPT hoặc Claude</h2>
-<p class="phu"><b>ChatGPT:</b> Settings, Apps &amp; Connectors, bật Developer mode, rồi Create. Ô "MCP Server URL", xác thực OAuth.</p>
-<p class="phu"><b>Claude:</b> Settings, Connectors, Add custom connector. Dán địa chỉ rồi bấm Add.</p>
-<div class="hop"><input id="url" readonly value="{html.escape(url)}">
-<button class="phu-nut" id="chep" type="button">Chép</button></div>
-{canh_bao}
-<h2>2. Mức quyền của AI bên ngoài</h2>
-<select id="muc">{chon}</select>
-<div id="tb" class="phu" role="status"></div>
-<h2>3. Kết nối đang dùng: <span id="so">{so_ket_noi(ctx)}</span></h2>
-<button class="phu-nut" id="ngat" type="button">Ngắt mọi kết nối</button>
-<script>
-const tb = document.getElementById("tb");
-document.getElementById("chep").onclick = async (ev) => {{
-  const o = document.getElementById("url");
-  try {{ await navigator.clipboard.writeText(o.value); }}
-  catch (x) {{ o.select(); document.execCommand("copy"); }}
-  ev.target.textContent = "Đã chép";
-  setTimeout(() => ev.target.textContent = "Chép", 1500);
-}};
-async function goi(duong, body) {{
-  const r = await fetch(duong, {{method: "POST", credentials: "same-origin",
-    headers: {{"Content-Type": "application/json"}}, body: JSON.stringify(body || {{}})}});
-  const d = await r.json().catch(() => ({{}}));
-  if (!r.ok || !d.ok) throw new Error(d.error || ("Lỗi " + r.status));
-  return d;
-}}
-document.getElementById("muc").onchange = async (ev) => {{
-  tb.className = "phu"; tb.textContent = "Đang lưu...";
-  try {{ await goi({json.dumps(_p(ctx, "cai-dat"))}, {{muc_quyen: ev.target.value}});
-         tb.className = "tot"; tb.textContent = "Đã lưu. Có hiệu lực từ lượt gọi kế tiếp."; }}
-  catch (x) {{ tb.className = "loi"; tb.textContent = x.message; }}
-}};
-document.getElementById("ngat").onclick = async () => {{
-  if (!confirm("Ngắt mọi kết nối? Muốn dùng lại phải kết nối lại từ ChatGPT hoặc Claude.")) return;
-  try {{ await goi({json.dumps(_p(ctx, "ngat"))});
-         document.getElementById("so").textContent = "0";
-         tb.className = "tot"; tb.textContent = "Đã ngắt mọi kết nối."; }}
-  catch (x) {{ tb.className = "loi"; tb.textContent = x.message; }}
-}};
+(function () {
+  var form = document.getElementById("login");
+  var msg = document.getElementById("msg");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    msg.textContent = "";
+    fetch("/auth/login", {method: "POST", body: new FormData(form), credentials: "same-origin"})
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.ok) { window.location.reload(); return; }
+        if (data.needs_2fa) { document.getElementById("otp-box").hidden = false; }
+        msg.textContent = data.error || "Đăng nhập chưa được. Bạn thử lại nhé.";
+      })
+      .catch(function () { msg.textContent = "Chưa gọi được Naota. Bạn thử lại nhé."; });
+  });
+})();
 </script>"""
-    return _trang(f"""
-<h1>Naota Gate</h1>
-<p class="phu">Cổng cho ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại của Naota
-và nhắn vào khung chat như bạn gõ, nên bạn xem được tiến độ ngay trên Naota.
-<a href="{HUONG_DAN}" target="_blank" rel="noopener">Hướng dẫn từng bước</a></p>
-{than_chinh}""")
+
+
+def _login_page():
+    """The browser has no dashboard session: sign in right here, then the page reloads."""
+    return _page(_LOGIN_BODY)
+
+
+def _consent_page(ctx, pending: dict):
+    level = _level(ctx)
+    label = html.escape(ten_ai(pending["ten"]))
+    name = html.escape(pending["ten"])
+    host = html.escape(urlparse(pending["redirect_uri"]).hostname or "")
+    level_text = html.escape(_LEVEL_TEXT.get(level, level))
+    action = html.escape(_route(ctx, "oauth/authorize"))
+    pending_id = html.escape(pending["id"])
+    return _page(
+        "<h1>Cho " + label + " dùng Naota của bạn?</h1>"
+        "<p><b>" + name + "</b> ở <code>" + host + "</code> xin gọi các công cụ của Naota.</p>"
+        "<p>Nếu bạn cho phép, AI này sẽ:</p><ul>"
+        "<li>Dùng các kết nối bạn đã bật trong Naota (bán hàng, quảng cáo, lịch, Zalo...)</li>"
+        "<li>Đọc hội thoại của Naota. Ở mức Toàn quyền, nó còn nhắn vào khung chat để Naota làm tiếp</li>"
+        "<li>Đọc và ghi trong brain đang mở, tạo việc và đặt nhắc lịch</li>"
+        "<li>Mức quyền hiện tại: " + level_text + "</li></ul>"
+        '<p class="muted">Bạn đổi mức quyền hay ngắt kết nối lúc nào cũng được: vào trang Plugin, '
+        "tìm thẻ Naota Gate, bấm Mở trang.</p>"
+        '<form method="post" action="' + action + '">'
+        '<input type="hidden" name="yeu_cau" value="' + pending_id + '">'
+        '<button class="primary" name="hanh_dong" value="cho_phep" type="submit">Cho phép</button>'
+        '<button class="plain" name="hanh_dong" value="tu_choi" type="submit">Từ chối</button>'
+        "</form>")
+
+
+_SETTINGS_SCRIPT = """
+<script>
+(function () {
+  var note = document.getElementById("note");
+  function say(kind, text) { note.className = kind; note.textContent = text; }
+  function post(path, payload) {
+    return fetch(path, {method: "POST", credentials: "same-origin",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify(payload || {})})
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.ok) { throw new Error(data.error || ("Lỗi " + res.status)); }
+          return data;
+        });
+      });
+  }
+  document.getElementById("copy").addEventListener("click", function (event) {
+    var field = document.getElementById("address");
+    var button = event.currentTarget;
+    var done = function () {
+      button.textContent = "Đã chép";
+      setTimeout(function () { button.textContent = "Chép"; }, 1500);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(field.value).then(done, function () {
+        field.select(); document.execCommand("copy"); done();
+      });
+    } else { field.select(); document.execCommand("copy"); done(); }
+  });
+  document.getElementById("level").addEventListener("change", function (event) {
+    say("muted", "Đang lưu...");
+    post(__LEVEL_URL__, {muc_quyen: event.target.value})
+      .then(function () { say("good", "Đã lưu. Từ lần gọi sau là dùng mức mới."); })
+      .catch(function (err) { say("bad", err.message); });
+  });
+  document.getElementById("cut").addEventListener("click", function () {
+    if (!window.confirm("Ngắt hết mọi kết nối? Muốn dùng lại thì phải kết nối lại từ ChatGPT hoặc Claude.")) { return; }
+    post(__CUT_URL__)
+      .then(function () {
+        document.getElementById("count").textContent = "0";
+        say("good", "Đã ngắt hết mọi kết nối.");
+      })
+      .catch(function (err) { say("bad", err.message); });
+  });
+})();
+</script>"""
+
+
+def _settings_page(ctx, request):
+    base = _public_base(request)
+    intro = (
+        "<h1>Naota Gate</h1>"
+        '<p class="muted">Cổng để ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc được '
+        "hội thoại của Naota và nhắn vào khung chat giống như bạn gõ. Bạn xem tiến độ ngay trên Naota. "
+        '<a href="' + HUONG_DAN + '" target="_blank" rel="noopener">Xem hướng dẫn từng bước</a></p>')
+    if not _password_set():
+        return _page(intro + (
+            '<p class="bad">Naota chưa có mật khẩu quản trị. Bước Cho phép cần đăng nhập, nên cổng '
+            "này đang đóng. Bạn đặt mật khẩu trong Cài đặt rồi quay lại đây.</p>"))
+    level = _level(ctx)
+    options = "".join(
+        '<option value="' + key + '"' + (" selected" if key == level else "") + ">"
+        + html.escape(_LEVEL_TEXT[key]) + "</option>"
+        for key in LEVELS)
+    https_note = "" if base.startswith("https://") else (
+        '<p class="bad">ChatGPT và Claude chỉ nhận địa chỉ https. Bạn gắn tên miền riêng cho Naota '
+        "(Cài đặt, mục Giọng nói, thương hiệu và truy cập) rồi tải lại trang này.</p>")
+    script = (_SETTINGS_SCRIPT
+              .replace("__LEVEL_URL__", json.dumps(_route(ctx, "cai-dat")))
+              .replace("__CUT_URL__", json.dumps(_route(ctx, "ngat"))))
+    body = (
+        intro
+        + "<h2>1. Dán địa chỉ này vào ChatGPT hoặc Claude</h2>"
+        '<p class="muted"><b>ChatGPT:</b> vào Settings, Apps &amp; Connectors, bật Developer mode, '
+        'rồi bấm Create. Dán vào ô "MCP Server URL" và chọn OAuth.</p>'
+        '<p class="muted"><b>Claude:</b> vào Settings, Connectors, bấm Add custom connector, '
+        "dán địa chỉ rồi bấm Add.</p>"
+        '<div class="row"><input id="address" readonly value="'
+        + html.escape(base + _route(ctx, "mcp")) + '">'
+        '<button class="plain" id="copy" type="button">Chép</button></div>'
+        + https_note
+        + "<h2>2. AI bên ngoài được làm tới đâu</h2>"
+        '<select id="level">' + options + "</select>"
+        '<div id="note" class="muted" role="status"></div>'
+        + '<h2>3. Số kết nối đang dùng: <span id="count">' + str(_active_connections(ctx))
+        + "</span></h2>"
+        '<button class="plain" id="cut" type="button">Ngắt mọi kết nối</button>'
+        + script)
+    return _page(body)
 
 
 # ============================================================
-# Handler HTTP
+# HTTP plumbing
 # ============================================================
 
-def _tat():
-    # 404 chứ không phải 403: chưa có mật khẩu nghĩa là cửa này KHÔNG tồn tại, không quảng bá gì.
+_NO_CACHE = {"Cache-Control": "no-store", "Pragma": "no-cache"}
+
+
+def _json(payload, status: int = 200):
+    from starlette.responses import JSONResponse as Reply
+    return Reply(content=payload, status_code=status, headers=dict(_NO_CACHE))
+
+
+def _closed():
+    # 404 rather than 403: without a password this door does not exist and advertises nothing.
     from starlette.responses import JSONResponse
     return JSONResponse({"error": "not_found"}, status_code=404)
 
 
-def _json(payload, status=200):
-    from starlette.responses import JSONResponse
-    return JSONResponse(payload, status_code=status,
-                        headers={"Cache-Control": "no-store", "Pragma": "no-cache"})
-
-
-async def _doc_form(request) -> dict:
-    """Thân POST dạng form hoặc JSON. OAuth chuẩn là form; vài client gửi JSON."""
-    loai = (request.headers.get("content-type") or "").lower()
+async def _read_body(request) -> dict:
+    """POST body as a dict. OAuth sends forms; some clients send JSON instead."""
+    kind = (request.headers.get("content-type") or "").lower()
     try:
-        if "application/json" in loai:
-            d = await request.json()
-            return d if isinstance(d, dict) else {}
+        if "application/json" in kind:
+            data = await request.json()
+            return data if isinstance(data, dict) else {}
         return dict(await request.form())
     except Exception:
         return {}
 
 
+def _bearer(request) -> str:
+    header = str(request.headers.get("authorization") or "")
+    if header[:7].lower() != "bearer ":
+        return ""
+    return header[7:].strip()
+
+
 def register(ctx):
-    # ---- khám phá (bắt buộc nằm ở gốc tên miền, nên đi qua register_well_known) ----
-    def wk_pr(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
-        duoi = request.url.path[len("/.well-known/oauth-protected-resource"):].rstrip("/")
-        if duoi not in ("", _p(ctx, "mcp"), _p(ctx, "mcp", SLUG_CU)):
-            return _tat()
-        return _json(metadata_pr(ctx, _goc(request), SLUG_CU if duoi == _p(ctx, "mcp", SLUG_CU) else ""))
+    # ---- discovery: must sit at the domain root, hence register_well_known ----
+    resource_prefix = "/.well-known/oauth-protected-resource"
 
-    def wk_as(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
-        return _json(metadata_as(ctx, _goc(request)))
+    def resource_doc(request, ctx):
+        if not _password_set():
+            return _closed()
+        tail = request.url.path[len(resource_prefix):].rstrip("/")
+        old_address = _route(ctx, "mcp", SLUG_CU)
+        if tail not in ("", _route(ctx, "mcp"), old_address):
+            return _closed()
+        slug = SLUG_CU if tail == old_address else ""
+        return _json(_resource_metadata(ctx, _public_base(request), slug))
 
-    ctx.register_well_known("oauth-protected-resource", wk_pr)
-    ctx.register_well_known("oauth-authorization-server", wk_as)
-    ctx.register_well_known("openid-configuration", wk_as)
+    def server_doc(request, ctx):
+        if not _password_set():
+            return _closed()
+        return _json(_server_metadata(ctx, _public_base(request)))
 
-    # ---- đăng ký client (RFC 7591) ----
-    async def dang_ky(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
+    ctx.register_well_known("oauth-protected-resource", resource_doc)
+    ctx.register_well_known("oauth-authorization-server", server_doc)
+    ctx.register_well_known("openid-configuration", server_doc)
+
+    # ---- dynamic client registration ----
+    async def register_client(request, ctx):
+        if not _password_set():
+            return _closed()
         try:
             body = await request.json()
         except Exception:
             body = {}
-        ma, d = dang_ky_client(ctx, body if isinstance(body, dict) else {})
-        return _json(d, ma)
+        status, payload = _register_client(ctx, body if isinstance(body, dict) else {})
+        return _json(payload, status)
 
-    ctx.register_http("oauth/register", dang_ky, methods=("POST",), public=True, no_cookie=True)
+    ctx.register_http("oauth/register", register_client, methods=("POST",),
+                      public=True, no_cookie=True)
 
-    # ---- trang Cho phép ----
-    # GET công khai nhưng GIỮ cookie: chưa đăng nhập thì hiện ô đăng nhập ngay tại đó.
-    # POST KHÔNG công khai: lõi Naota tự đòi phiên trình duyệt thật và chặn CSRF.
-    def uy_quyen(request, ctx):
+    # ---- consent ----
+    # GET is public but KEEPS cookies, so a signed-out browser can log in on the spot.
+    # POST is not public: the core demands a real browser session and checks CSRF.
+    def consent_get(request, ctx):
         from starlette.responses import RedirectResponse
-        if not _co_mat_khau():
-            return _trang_loi("Naota chưa có mật khẩu quản trị nên chưa kết nối được AI bên ngoài.", 404)
-        kq, gia_tri = bat_dau_uy_quyen(ctx, dict(request.query_params))
-        if kq == "trang_loi":
-            return _trang_loi(gia_tri)
-        if kq == "chuyen":
-            return RedirectResponse(gia_tri, status_code=302)
-        if not _co_phien(request):
-            return _trang_dang_nhap()
-        return _trang_dong_y(ctx, gia_tri)
+        if not _password_set():
+            return _error_page("Naota chưa có mật khẩu quản trị, nên chưa nối được với AI bên ngoài.", 404)
+        outcome, value = _open_consent(ctx, dict(request.query_params))
+        if outcome == "error_page":
+            return _error_page(value)
+        if outcome == "redirect":
+            return RedirectResponse(value, status_code=302)
+        if not _logged_in(request):
+            return _login_page()
+        return _consent_page(ctx, value)
 
-    async def uy_quyen_xac_nhan(request, ctx):
+    async def consent_post(request, ctx):
         from starlette.responses import RedirectResponse
-        if not _co_mat_khau():
-            return _trang_loi("Naota chưa có mật khẩu quản trị.", 404)
-        f = await _doc_form(request)
-        url = ket_thuc_uy_quyen(ctx, str(f.get("yeu_cau") or ""), f.get("hanh_dong") == "cho_phep")
-        if not url:
-            return _trang_loi("Yêu cầu này đã quá hạn. Mở lại ChatGPT hoặc Claude và kết nối lại.")
-        return RedirectResponse(url, status_code=302)
+        if not _password_set():
+            return _error_page("Naota chưa có mật khẩu quản trị.", 404)
+        form = await _read_body(request)
+        target = _close_consent(ctx, str(form.get("yeu_cau") or ""),
+                                form.get("hanh_dong") == "cho_phep")
+        if not target:
+            return _error_page("Yêu cầu này đã quá hạn. Bạn mở lại ChatGPT hoặc Claude rồi kết nối lại nhé.")
+        return RedirectResponse(target, status_code=302)
 
-    ctx.register_http("oauth/authorize", uy_quyen, public=True)
-    ctx.register_http("oauth/authorize", uy_quyen_xac_nhan, methods=("POST",))
+    ctx.register_http("oauth/authorize", consent_get, public=True)
+    ctx.register_http("oauth/authorize", consent_post, methods=("POST",))
 
-    # ---- đổi token + thu hồi ----
+    # ---- token exchange and revocation ----
     async def token(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
-        ma, d = doi_token(ctx, await _doc_form(request))
-        return _json(d, ma)
+        if not _password_set():
+            return _closed()
+        status, payload = _token_endpoint(ctx, await _read_body(request))
+        return _json(payload, status)
 
-    async def thu_hoi_token(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
-        thu_hoi(ctx, str((await _doc_form(request)).get("token") or ""))
+    async def revoke(request, ctx):
+        if not _password_set():
+            return _closed()
+        form = await _read_body(request)
+        _revoke(ctx, str(form.get("token") or ""))
         return _json({})
 
     ctx.register_http("oauth/token", token, methods=("POST",), public=True, no_cookie=True)
-    ctx.register_http("oauth/revoke", thu_hoi_token, methods=("POST",), public=True, no_cookie=True)
+    ctx.register_http("oauth/revoke", revoke, methods=("POST",), public=True, no_cookie=True)
 
-    # ---- MCP ----
-    async def mcp(request, ctx):
-        if not _co_mat_khau():
-            return _tat()
-        raw = str(request.headers.get("authorization") or "")
-        raw = raw[7:].strip() if raw[:7].lower() == "bearer " else ""
-        rec = kiem_token(ctx, raw)
+    # ---- MCP (stateless Streamable HTTP) ----
+    async def mcp_post(request, ctx):
+        if not _password_set():
+            return _closed()
+        rec = _live_access(ctx, _bearer(request))
         if not rec:
             from starlette.responses import JSONResponse
+            header = _challenge_header(ctx, _public_base(request),
+                                       "missing, invalid or expired token",
+                                       _slug_in_use(ctx, request))
             return JSONResponse(
                 {"error": "unauthorized", "error_description": "reconnect from ChatGPT or Claude"},
-                status_code=401,
-                headers={"WWW-Authenticate": www_authenticate(
-                    ctx, _goc(request), "missing, invalid or expired token", _slug_goi(ctx, request))})
+                status_code=401, headers={"WWW-Authenticate": header})
         import mcp_hub
-        # Mức quyền đọc TỪNG LƯỢT, không đóng băng vào token: chủ hạ quyền là có hiệu lực ngay.
-        # include_ambient=False: tool native của tài khoản Claude không liên quan ở đây.
-        # raw_vault=None: brain do Naota tự suy (brain đang mở), không nhận header từ ngoài.
-        # gate: bốn tool chat của lõi (tìm, đọc, gửi vào hội thoại, đọc kết quả), kèm tên AI đang gọi
-        # để khung chat của Naota ghi "từ ChatGPT" / "từ Claude".
-        return await mcp_hub.tra_loi_jsonrpc(request, muc_quyen(ctx), include_plugins=True,
-                                             include_ambient=False, raw_vault=None,
-                                             gate={"source": ten_client(ctx, rec)})
+        # The level is read per call, never baked into the token, so lowering it bites at once.
+        # include_ambient=False: the Claude account's own native tools do not belong here.
+        # raw_vault=None: Naota picks the brain itself; no header from outside chooses it.
+        # gate: unlocks the core's chat tools for this door and names the caller, so the Naota
+        # chat shows "from ChatGPT" / "from Claude".
+        return await mcp_hub.tra_loi_jsonrpc(
+            request, _level(ctx), include_plugins=True, include_ambient=False,
+            raw_vault=None, gate={"source": _caller_label(ctx, rec)})
 
-    def mcp_khac(request, ctx):
-        # Streamable HTTP không trạng thái: không có luồng do máy chủ mở, không có phiên để xoá.
-        if not _co_mat_khau():
-            return _tat()
+    def mcp_other(request, ctx):
+        # No server-initiated stream and no session to delete: only POST is meaningful.
+        if not _password_set():
+            return _closed()
         from starlette.responses import JSONResponse
-        return JSONResponse({"jsonrpc": "2.0", "id": None,
-                             "error": {"code": -32000, "message": "Chỉ nhận POST."}},
-                            status_code=405, headers={"Allow": "POST"})
+        return JSONResponse(
+            {"jsonrpc": "2.0", "id": None,
+             "error": {"code": -32000, "message": "Only POST is accepted."}},
+            status_code=405, headers={"Allow": "POST"})
 
-    ctx.register_http("mcp", mcp, methods=("POST",), public=True, no_cookie=True)
-    ctx.register_http("mcp", mcp_khac, methods=("GET", "DELETE"), public=True, no_cookie=True)
+    ctx.register_http("mcp", mcp_post, methods=("POST",), public=True, no_cookie=True)
+    ctx.register_http("mcp", mcp_other, methods=("GET", "DELETE"), public=True, no_cookie=True)
 
-    # ---- trang của gói (lõi Naota đòi phiên trình duyệt thật cho cả ba) ----
-    ctx.register_http("", lambda request, ctx: _trang_cai_dat(ctx, request))
+    # ---- the pack's own page (the core requires a real browser session for these) ----
+    def settings_get(request, ctx):
+        return _settings_page(ctx, request)
 
-    async def cai_dat(request, ctx):
-        f = await _doc_form(request)
-        if not dat_muc_quyen(ctx, str(f.get("muc_quyen") or "")):
-            return _json({"ok": False, "error": "Mức quyền không hợp lệ."}, 400)
-        return _json({"ok": True, "muc_quyen": muc_quyen(ctx)})
+    async def settings_post(request, ctx):
+        form = await _read_body(request)
+        if not dat_muc_quyen(ctx, str(form.get("muc_quyen") or "")):
+            return _json({"ok": False, "error": "Mức quyền này không có."}, 400)
+        return _json({"ok": True, "muc_quyen": _level(ctx)})
 
-    ctx.register_http("cai-dat", cai_dat, methods=("POST",))
-    ctx.register_http("ngat", lambda request, ctx: _json({"ok": True, "da_ngat": ngat_tat_ca(ctx)}),
-                      methods=("POST",))
+    def disconnect_post(request, ctx):
+        return _json({"ok": True, "da_ngat": _disconnect_everything(ctx)})
+
+    ctx.register_http("", settings_get)
+    ctx.register_http("cai-dat", settings_post, methods=("POST",))
+    ctx.register_http("ngat", disconnect_post, methods=("POST",))

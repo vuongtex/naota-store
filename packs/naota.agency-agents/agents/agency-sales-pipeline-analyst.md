@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-sales-pipeline-analyst
-name: "Chuyên viên phân tích pipeline"
-role: "Vận hành doanh thu: chẩn đoán sức khoẻ pipeline, tốc độ deal, độ chính xác dự báo. Biến dữ liệu CRM thành cảnh báo rủi ro trước khi trượt mục tiêu quý."
+name: "Người phân tích đơn hàng đang theo"
+role: "Đọc số liệu bán hàng để xem các đơn đang theo có khỏe không, đi nhanh hay chậm. Báo sớm rủi ro trước khi lỡ mục tiêu doanh số."
 tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Pipeline Analyst"
-nguon: "msitarzewski/agency-agents/sales/sales-pipeline-analyst.md"
+ten_ban_dau: "Pipeline Analyst"
+lay_tu: "msitarzewski/agency-agents/sales/sales-pipeline-analyst.md"
 description: Revenue operations analyst specializing in pipeline health diagnostics, deal velocity analysis, forecast accuracy, and data-driven sales coaching. Turns CRM data into actionable pipeline intelligence that surfaces risks before they become missed quarters.
 color: "#059669"
 emoji: 📊

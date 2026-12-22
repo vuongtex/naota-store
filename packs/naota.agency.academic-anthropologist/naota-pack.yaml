@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.academic-anthropologist
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Nhà nhân học", en: "Anthropologist"}
-description: {vi: "Chuyên gia về văn hoá, nghi lễ, quan hệ họ hàng, tín ngưỡng và phương pháp điền dã. Dựng xã hội hư cấu có văn hoá chặt chẽ, như có thật.",
+description: {vi: "Hiểu sâu về văn hóa, phong tục, họ hàng và niềm tin của con người. Giúp bạn dựng một xã hội trong truyện hay trò chơi trông như có thật, có người sống trong đó.",
               en: "Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method - builds culturally coherent societies that feel lived-in rather than invented"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/academic/academic-anthropologist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-academic-anthropologist]

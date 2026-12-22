@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-specialized-strategy-duel-agent
-name: "Đấu trí chiến lược"
-role: "Đấu chiến lược trực tiếp bằng lý thuyết trò chơi và 36 kế binh pháp Trung Hoa."
+name: "Người đấu chiến lược"
+role: "Cùng bạn đấu trí chiến lược trực tiếp, dùng lý thuyết trò chơi và 36 kế của Trung Hoa. Giúp bạn tập nghĩ trước đối thủ một bước."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Strategy Duel Agent"
-nguon: "msitarzewski/agency-agents/specialized/specialized-strategy-duel-agent.md"
+ten_ban_dau: "Strategy Duel Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/specialized-strategy-duel-agent.md"
 emoji: ⚔️
 description: Conducts live strategy duels using game theory and the 36 Chinese stratagems
 color: "#1e90ff"

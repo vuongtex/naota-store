@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.ui-ux-pro-max
-version: 1.0.0
-name: {vi: "UI/UX Pro Max: Thiết kế giao diện", en: "UI/UX Pro Max: Interface design"}
-description: {vi: "Bộ skill thiết kế giao diện nổi nhất: kho phong cách, bảng màu, cặp font và quy tắc UX để AI dựng trang web, landing page, banner, slide và hệ thống thiết kế đẹp ngay lần đầu. Cần Python 3.",
-              en: "The most popular interface design skills: a library of styles, palettes, font pairings and UX rules so the AI builds websites, landing pages, banners, slides and design systems that look right first time. Needs Python 3."}
+version: 1.0.1
+name: {vi: "UI/UX Pro Max: Làm giao diện đẹp", en: "UI/UX Pro Max: Interface design"}
+description: {vi: "Bộ skill thiết kế giao diện: kho phong cách, bảng màu, cặp phông chữ và luật trải nghiệm người dùng, giúp AI làm trang web, trang bán hàng, banner, slide và bộ quy chuẩn thiết kế đẹp ngay từ lần đầu. Cần Python 3.",
+              en: "Interface design skills: a library of styles, colour palettes, font pairs and UX rules that help the AI build websites, landing pages, banners, slides and design systems that look good on the first try. Needs Python 3."}
 author: {name: "Next Level Builder", url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"}
 license: MIT
 homepage: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
 compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
+# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
 upstream: {repo: "nextlevelbuilder/ui-ux-pro-max-skill", ref: "main"}
 provides:
   skills: [banner-design, brand, design, design-system, slides, ui-styling, ui-ux-pro-max]

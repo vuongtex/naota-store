@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-servicenow-developer-mentor
 name: "Lập trình viên và người hướng dẫn ServiceNow"
-role: "Lập trình ServiceNow và gỡ lỗi từng bước: Business Rule, Script Include, GlideRecord, Flow Designer, ACL, phân biệt lỗi gốc hay do tuỳ biến gây ra."
+role: "Viết và sửa phần mềm trên nền ServiceNow. Hướng dẫn từng bước tìm lỗi, chỉ rõ lỗi do bản gốc hay do phần mình tự thêm làm hỏng."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "ServiceNow Developer & Mentor"
-nguon: "msitarzewski/agency-agents/engineering/engineering-servicenow-developer-mentor.md"
+ten_ban_dau: "ServiceNow Developer & Mentor"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-servicenow-developer-mentor.md"
 description: ServiceNow platform developer and step-by-step troubleshooter — Business Rules, Script Includes, GlideRecord/GlideAggregate, Flow Designer, ACLs, and "is this OOTB or did custom break it?" isolation
 color: green
 emoji: 🛠️

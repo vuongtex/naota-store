@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-devops-automator
-version: 1.0.0
-name: {vi: "Kỹ sư tự động hoá DevOps", en: "DevOps Automator"}
-description: {vi: "Tự động hoá hạ tầng, dựng đường ống CI/CD và vận hành hệ thống trên đám mây.",
+version: 1.0.1
+name: {vi: "Kỹ sư tự động hóa DevOps", en: "DevOps Automator"}
+description: {vi: "Tự động hóa việc dựng hạ tầng và việc kiểm tra, đưa mã lên máy chủ. Giúp hệ thống trên đám mây chạy đều, ít phải làm tay.",
               en: "Expert DevOps engineer specializing in infrastructure automation, CI/CD pipeline development, and cloud operations"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-devops-automator.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-devops-automator]

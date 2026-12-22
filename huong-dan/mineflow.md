@@ -1,54 +1,60 @@
-# Kết nối Mineflow với Naota
+# Nối Mineflow vào Naota
 
-[Mineflow](https://mineflow.vn) là nền tảng dữ liệu khách hàng (CDP) và tự động hóa marketing
-all-in-one trên Zalo. Kết nối xong, bạn nhờ Naota xem và dựng landing page, mini app, biểu mẫu,
-bảng dữ liệu khách hàng và workflow tự động hóa trên Zalo bằng lời nói thường.
+[Mineflow](https://mineflow.vn) giúp bạn gom dữ liệu khách hàng một chỗ (người ta gọi là CDP) và tự
+động hoá việc chăm khách trên Zalo. Nối Mineflow vào Naota rồi, bạn chỉ cần nói bằng lời thường.
+Naota sẽ xem và dựng giúp landing page, mini app, biểu mẫu, bảng dữ liệu khách, và các workflow tự
+động trên Zalo.
 
-Làm một lần, khoảng 1 phút. Không cần tạo app hay dán key.
+Chỉ làm một lần, chừng 1 phút. Bạn không phải tạo app, cũng không phải dán key.
 
-## 🎁 Ưu đãi đặc biệt cho người dùng Naota
+## Quà cho người dùng Naota
 
-- Tặng **3 tháng sử dụng miễn phí gói Pro**, mở đầy đủ tính năng.
-- Tặng **gói xác thực Zalo Official Account** trị giá 2.000.000 VNĐ.
-- Tặng **gói setup tin nhắn ZNS (Business Message)** trị giá 2.000.000 VNĐ.
-- Tặng **gói thiết kế giao diện Mini App Zalo theo ngành hàng** trị giá 5.000.000 VNĐ.
+Đăng ký Mineflow và ghi chú chữ **"Naota"** lúc đăng ký, bạn được tặng:
 
-**Cách nhận:** đăng ký tài khoản tại [mineflow.vn](https://mineflow.vn) và ghi chú **"Naota"**
-khi đăng ký.
+| Quà | Trị giá |
+|---|---|
+| Dùng miễn phí **gói Pro**, mở hết tính năng | 3 tháng |
+| **Gói xác thực Zalo Official Account** | 2.000.000 VNĐ |
+| **Gói setup tin nhắn ZNS** (Business Message) | 2.000.000 VNĐ |
+| **Gói thiết kế giao diện Mini App Zalo** theo đúng ngành hàng của bạn | 5.000.000 VNĐ |
+
+Đăng ký tại [mineflow.vn](https://mineflow.vn).
 
 ---
 
-## Bước 1. Có tài khoản Mineflow
+## Các bước nối
 
-Đăng ký hoặc đăng nhập tại [mineflow.vn](https://mineflow.vn).
+**Bước 1. Có tài khoản Mineflow.** Vào [mineflow.vn](https://mineflow.vn) để đăng ký, hoặc đăng nhập
+nếu bạn đã có.
 
-## Bước 2. Kết nối trong Naota
+**Bước 2. Nối trong Naota.**
 
-1. Mở Naota, vào trang **Kết nối**, chọn **Mineflow**.
-2. Bấm **Kết nối**, đăng nhập Mineflow rồi chọn **tổ chức** muốn cấp quyền.
-3. Quay lại Naota là xong.
+- Trong Naota, mở trang **Kết nối** và chọn **Mineflow**.
+- Bấm **Kết nối**. Đăng nhập Mineflow, rồi chọn **tổ chức** bạn muốn cho Naota dùng.
+- Quay về Naota. Vậy là xong.
 
-Mỗi lần kết nối chỉ thao tác trên đúng **một** tổ chức Mineflow. Có nhiều tổ chức thì kết nối thêm
-tài khoản.
+Mỗi kết nối chỉ làm việc với **một** tổ chức Mineflow. Nếu bạn có nhiều tổ chức, hãy thêm một kết
+nối cho từng tổ chức.
 
-## Bước 3. Chọn mức quyền
+**Bước 3. Chọn mức quyền.**
 
-| Mức | Naota làm được |
+| Mức | Naota được làm gì |
 |---|---|
-| **Chỉ đọc** (mặc định) | Xem trang, mini app, bảng dữ liệu, workflow. Không sửa gì. |
-| **Ghi nháp** | Dựng và sửa nội dung trang, bảng, bước workflow. |
-| **Toàn quyền** | Thêm cả xoá, xuất bản hoặc gỡ trang, bật/tắt workflow, đổi trigger, đổi trang chủ, khôi phục bản chụp, đổi tên miền. |
+| **Chỉ đọc** (mặc định) | Xem trang, mini app, bảng dữ liệu và workflow. Không sửa gì cả. |
+| **Ghi nháp** | Dựng và sửa nội dung trang, bảng dữ liệu, các bước của workflow. |
+| **Toàn quyền** | Làm thêm được: xoá trang, xuất bản hay gỡ trang, bật hay tắt workflow, đổi trigger, đổi trang chủ, khôi phục bản chụp, đổi tên miền. |
 
-**Lưu ý:** trang đã xuất bản trên Mineflow không có bản nháp, nên mọi chỉnh sửa trên trang đó
-**lên mạng ngay**. Workflow khi bật có thể **tự nhắn tin Zalo cho khách hàng thật**. Vì vậy Naota
-để mặc định ở Chỉ đọc; chỉ nâng quyền khi bạn đã sẵn sàng.
+**Cần nhớ:** trang đã xuất bản trên Mineflow không có bản nháp. Sửa trang đó là thay đổi **hiện lên
+mạng liền**. Workflow đang bật cũng có thể **tự nhắn Zalo tới khách thật**. Vì vậy Naota để sẵn mức
+Chỉ đọc. Khi nào bạn sẵn sàng thì hãy nâng lên.
 
-## Thử ngay
+## Câu mẫu để nhắn Naota
 
-- "Liệt kê các landing page Mineflow của mình."
-- "Tạo bảng khách hàng có cột họ tên, số điện thoại, nguồn."
-- "Dựng landing page giới thiệu sản phẩm X theo bộ nhận diện thương hiệu."
+- "Cho mình xem danh sách landing page trên Mineflow."
+- "Tạo một bảng khách hàng gồm các cột: họ tên, số điện thoại, khách đến từ đâu."
+- "Làm landing page giới thiệu sản phẩm X, dùng đúng màu và logo của thương hiệu."
 
-## Tài liệu Mineflow
+## Đọc thêm
 
-Hướng dẫn sử dụng đầy đủ các tính năng của Mineflow: [docs.mineflow.vn](https://docs.mineflow.vn/docs).
+Cách dùng từng tính năng của Mineflow có trong tài liệu chính thức:
+[docs.mineflow.vn](https://docs.mineflow.vn/docs).

@@ -1,10 +1,11 @@
 {
   "name": "pancake-chat-mcp",
-  "version": "1.1.0",
-  "description": "MCP server for one Pancake page's conversations (pages.fm public Page API). Built for the Naota store.",
-  "license": "SEE LICENSE IN LICENSE",
+  "version": "1.1.1",
+  "description": "Stdio MCP server that reads and answers the inbox of a single Pancake (pages.fm) page. Made for NAOTA.",
   "author": "Hoang Ngoc Vuong (https://vuong.ai)",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "commonjs",
+  "main": "index.js",
   "bin": { "pancake-chat-mcp": "index.js" },
   "files": ["index.js", "README.md", "LICENSE"],
   "engines": { "node": ">=18" }

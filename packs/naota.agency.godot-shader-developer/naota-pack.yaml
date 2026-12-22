@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.godot-shader-developer
-version: 1.0.0
-name: {vi: "Lập trình shader Godot", en: "Godot Shader Developer"}
-description: {vi: "Hiệu ứng hình ảnh Godot 4: ngôn ngữ shader của Godot, VisualShader, shader CanvasItem và Spatial, hậu kỳ và tối ưu hiệu năng cho hiệu ứng 2D/3D.",
+version: 1.0.1
+name: {vi: "Lập trình viên hiệu ứng hình Godot", en: "Godot Shader Developer"}
+description: {vi: "Làm hiệu ứng hình ảnh 2D, 3D cho game Godot 4 bằng ngôn ngữ shader và trình sửa kéo thả. Thêm hiệu ứng sau khung hình mà vẫn giữ game chạy nhanh.",
               en: "Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/godot/godot-shader-developer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-godot-shader-developer]

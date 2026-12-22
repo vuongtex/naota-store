@@ -1,252 +1,313 @@
-"""MCP của bên thứ 3 CHƯA phát hành lên npm: kho tự build từ đúng một commit và giữ tệp `.tgz`.
+"""Build and verify the MCP packages the store ships itself, in `mcp/`.
 
-    python tools/mcp_dong_goi.py                 # liệt kê, và đối chiếu sha256 mọi tệp đã có
-    python tools/mcp_dong_goi.py kiotviet-mcp    # build lại từ commit ghim trong mcp/nguon.json
+    python tools/mcp_dong_goi.py                 # list every entry and verify each file's sha256
+    python tools/mcp_dong_goi.py kiotviet-mcp    # rebuild one entry from mcp/nguon.json
 
-Cần mạng, `git` và `npm`. Trình kiểm (`kiem-tra.py`) chỉ gọi phần đối chiếu, không chạm mạng.
+Building needs the network, `git` and `npm`. `kiem-tra.py` only calls the offline verification.
 
-Vì sao có thư mục `mcp/`
-------------------------
-Luật của kho là MCP bên thứ 3 đi theo bản chính thức trên npm (`@latest`, xem
-`ban_chinh_thuc.py`). Vài MCP phần mềm bán hàng Việt Nam (KiotViet, Haravan, Nhanh.vn) chỉ có mã
-trên GitHub, chưa bản phát hành nào, và đường GitHub cũng không chạy được:
+Why the store keeps `.tgz` files
+--------------------------------
+The store rule is that a third-party MCP follows the vendor's official npm release (`@latest`,
+see `ban_chinh_thuc.py`). A few Vietnamese shop software MCPs (KiotViet, Haravan, Nhanh.vn) only
+exist as source on GitHub with no release at all, and the GitHub route does not work either:
 
-- `npx -y github:chu/repo` vỡ với mọi gói cần build lúc cài (có script `prepare`): npm 10 báo
-  "GitFetcher requires an Arborist constructor to pack a tarball". Hai MCP TypeScript ở đây đều
-  thế, vì repo không chứa `dist/`.
-- Kể cả khi chạy được, máy người dùng sẽ phải build TypeScript ở lần mở đầu tiên, và script build
-  `rm -rf dist` không chạy trên Windows.
+- `npx -y github:owner/repo` breaks for any package that builds at install time (a `prepare`
+  script). npm 10 stops with "GitFetcher requires an Arborist constructor to pack a tarball".
+  Both TypeScript MCPs here hit it, because their repos do not commit `dist/`.
+- Even where it ran, each user's machine would compile TypeScript on first start, and the build
+  script `rm -rf dist` does not run on Windows.
 
-Nên kho build MỘT lần ở đây, từ một commit ghim cố định, rồi giữ tệp `npm pack` trong `mcp/`.
-Connector chạy `npx -y --package=<URL tệp trong kho> <lệnh>`: npm tải tệp đó như mọi gói npm,
-cài thư viện phụ thuộc từ npm như thường, và không phải build gì.
+So the store builds ONCE, from one pinned commit, and keeps the `npm pack` output in `mcp/`. The
+connector runs `npx -y --package=<URL of that file> <command>`: npm fetches it like any package,
+installs its dependencies from npm as usual, and builds nothing.
 
-Ba điều giữ cho cách này đọc được và kiểm được:
+What keeps this reviewable
+--------------------------
+1. `mcp/nguon.json` records, per entry: source repo, pinned commit, sha256 of the file, licence
+   (`giay_phep`), author (`tac_gia`, optional) and every change the store made to the original
+   (`va`, empty means untouched). A reviewer opens that commit on GitHub and reads the exact code
+   that will run.
+2. The file name carries both the version and the commit and is never overwritten: a new commit
+   means a new file, a new connector URL and a new pack version. Old files stay, as in `dist/`.
+3. `kiem-tra.py` checks every file against its sha256 here, and any connector that points into
+   `mcp/` must point at a file listed here.
 
-1. `mcp/nguon.json` ghi repo gốc, commit, sha256 của tệp, và mọi chỗ kho SỬA so với bản gốc
-   (`va`). Người review mở commit đó trên GitHub là đọc được đúng mã sẽ chạy.
-2. Tên tệp mang số phiên bản LẪN commit, và không bao giờ ghi đè: đổi commit là ra tệp mới,
-   connector đổi URL, ra bản gói mới. Như `dist/`, tệp cũ được giữ lại.
-3. `kiem-tra.py` đối chiếu sha256 của từng tệp với `nguon.json`, và mọi connector trỏ vào
-   `mcp/` phải trỏ đúng một tệp có trong đó.
+When the vendor finally publishes on npm, drop this route: point the connector back at
+`name@latest`, remove `ngoai_le_ban_chinh_thuc`, release a new pack version.
 
-Khi bên thứ 3 phát hành lên npm, bỏ đường này: đổi connector về `ten-goi@latest`, xoá khoá
-`ngoai_le_ban_chinh_thuc`, ra bản gói mới.
-
-MCP kho TỰ VIẾT (mục có `thu_muc` thay cho `repo` + `commit`, ví dụ `mcp-nguon/pancake-chat-mcp`)
----------------------------------------------------------------------------------------------
-Khi không có MCP nào dùng được cho một dịch vụ, kho viết một cái nhỏ, mã nguồn nằm ngay trong
-`mcp-nguon/<tên>/`. Nó KHÔNG được có thư viện phụ thuộc: tệp `.tgz` đóng bằng Python ở đây (không qua
-npm), ghim ngày giờ và quyền tệp, nên đóng lại luôn ra đúng một sha256, và trình kiểm so được từng
-tệp trong `.tgz` với thư mục nguồn. Sửa mã mà quên đóng lại là CI đỏ. Đổi mã thì tăng `phien_ban`
-(tên tệp mang số bản, không bao giờ ghi đè) và ra bản gói mới. Bản cũ ghi vào `ban_cu` (phien_ban + sha256)
-và tệp của nó ở lại `mcp/`: máy chưa cập nhật gói vẫn tải đúng URL cũ.
+MCPs the store WROTE itself (an entry with `thu_muc` instead of `repo` + `commit`)
+---------------------------------------------------------------------------------
+When no usable MCP exists for a service, the store writes a small one under `mcp-nguon/<name>/`.
+It may have NO dependencies. Its `.tgz` is packed here in Python (not by npm) with fixed dates,
+owners and modes, so packing again always gives the same sha256 and the checker can compare each
+packed file with the source folder: editing the code without repacking turns CI red. A code
+change bumps `phien_ban` (the file name carries it and is never overwritten) and the pack version.
+The previous release goes into `ban_cu` (phien_ban + sha256) and its file stays in `mcp/`, so a
+machine that has not updated the pack still downloads the URL it knows.
 """
-import hashlib
-import json
-import shutil
-import subprocess
-import sys
-import tempfile
 from pathlib import Path
+import gzip, hashlib, io, json  # noqa: E401
+import shutil, subprocess, sys, tarfile, tempfile  # noqa: E401
 
-GOC = Path(__file__).resolve().parent.parent
-THU_MUC = GOC / "mcp"
-NGUON = THU_MUC / "nguon.json"
-# Địa chỉ connector dùng để tải tệp. Nhánh `main`: tệp trong `mcp/` không bao giờ bị ghi đè, nên
-# URL theo tên tệp đã là URL bất biến.
+GOC = Path(__file__).resolve().parents[1]  # the store checkout
+THU_MUC = GOC.joinpath("mcp")
+NGUON = THU_MUC.joinpath("nguon.json")
+# Download base used by connectors. Files in `mcp/` are never overwritten, so a URL on `main`
+# that names one file is already a fixed URL.
 URL_GOC = "https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/"
 
+# Fixed tar metadata for self-written MCPs, so a repack is byte-identical anywhere.
+_MTIME_CO_DINH = 499162500
+_QUYEN_CHAY, _QUYEN_THUONG = 0o755, 0o644
+
+# Fields every entry needs, and the extra two a third-party build needs.
+_TRUONG_CHUNG = ("ten", "phien_ban", "sha256", "lenh", "giay_phep")
+_TRUONG_BEN_NGOAI = ("repo", "commit")
+# Optional text fields: when present they must be a non-empty string.
+_TRUONG_CHU_TUY_CHON = ("tac_gia", "ghi_chu", "ghi_chu_giay_phep")
+
+
+# ----------------------------------------------------------------- the manifest
 
 def doc_nguon():
+    """Entries of `mcp/nguon.json` (empty list when the file is missing)."""
     if not NGUON.is_file():
         return []
-    return json.loads(NGUON.read_text(encoding="utf-8")).get("mcp") or []
+    du_lieu = json.loads(NGUON.read_text(encoding="utf-8"))
+    return du_lieu.get("mcp") or []
+
+
+def _tu_viet(m):
+    return bool(m.get("thu_muc"))
 
 
 def ten_tep(m):
-    if m.get("thu_muc"):
-        return f"{m['ten']}-{m['phien_ban']}.tgz"
-    return f"{m['ten']}-{m['phien_ban']}-{m['commit'][:7]}.tgz"
-
-
-def _tep_nguon(thu_muc: Path):
-    """Tệp của một MCP tự viết, theo đúng `files` của package.json (cộng package.json), sắp theo tên."""
-    pj = json.loads((thu_muc / "package.json").read_text(encoding="utf-8"))
-    if pj.get("dependencies"):
-        raise ValueError(f"{thu_muc.name}: MCP tự viết không được có dependencies")
-    ten = sorted(set(["package.json"] + list(pj.get("files") or [])))
-    return [(t, thu_muc / t) for t in ten]
-
-
-def _dong_tu_thu_muc(thu_muc: Path, dich: Path) -> None:
-    """Đóng `.tgz` dạng npm (mọi tệp dưới `package/`) với ngày giờ, chủ sở hữu và quyền GHIM, để đóng lại
-    ở đâu cũng ra cùng byte. Tệp `bin` được quyền chạy."""
-    import gzip
-    import io
-    import tarfile
-    pj = json.loads((thu_muc / "package.json").read_text(encoding="utf-8"))
-    chay = set((pj.get("bin") or {}).values()) if isinstance(pj.get("bin"), dict) else set()
-    raw = io.BytesIO()
-    with tarfile.open(fileobj=raw, mode="w", format=tarfile.USTAR_FORMAT) as tar:
-        for ten, p in _tep_nguon(thu_muc):
-            b = p.read_bytes()
-            ti = tarfile.TarInfo("package/" + ten)
-            ti.size, ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = len(b), 499162500, 0, 0, "", ""
-            ti.mode = 0o755 if ten in chay else 0o644
-            tar.addfile(ti, io.BytesIO(b))
-    with open(dich, "wb") as f, gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as gz:
-        gz.write(raw.getvalue())
-
-
-def _lech_voi_nguon(m, tep: Path):
-    """Tên các tệp trong `.tgz` của MCP tự viết KHÁC thư mục nguồn (thiếu, thừa hay khác byte)."""
-    import tarfile
-    goc = GOC / m["thu_muc"]
-    can = {"package/" + t: p.read_bytes() for t, p in _tep_nguon(goc)}
-    co = {}
-    with tarfile.open(tep, "r:gz") as tar:
-        for ti in tar.getmembers():
-            if ti.isfile():
-                co[ti.name] = tar.extractfile(ti).read()
-    return sorted(k for k in set(can) | set(co) if can.get(k) != co.get(k))
+    """File name in `mcp/` for one entry: `<ten>-<phien_ban>[-<commit7>].tgz`."""
+    duoi = "" if _tu_viet(m) else "-" + m["commit"][:7]
+    return f"{m['ten']}-{m['phien_ban']}{duoi}.tgz"
 
 
 def sha256(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def doi_chieu():
-    """Danh sách lỗi: tệp thiếu, sha256 lệch, hay tệp lạ không có trong `nguon.json`. Không chạm mạng."""
-    loi = []
-    biet = set()
-    for m in doc_nguon():
-        tu_viet = bool(m.get("thu_muc"))
-        for k in ("ten", "phien_ban", "sha256", "lenh") + (() if tu_viet else ("repo", "commit")):
-            if not m.get(k):
-                loi.append(f"mcp/nguon.json: mục {m.get('ten', '?')} thiếu `{k}`")
-        if tu_viet and not (GOC / str(m["thu_muc"]) / "package.json").is_file():
-            loi.append(f"mcp/nguon.json: {m.get('ten')} trỏ tới thư mục nguồn không có package.json")
-            continue
-        if not tu_viet and len(str(m.get("commit") or "")) != 40:
-            loi.append(f"mcp/nguon.json: {m.get('ten')} phải ghim commit đủ 40 ký tự")
-            continue
-        tep = THU_MUC / ten_tep(m)
-        biet.add(tep.name)
-        if not tep.is_file():
-            loi.append(f"mcp/{tep.name}: không có tệp (chạy tools/mcp_dong_goi.py {m['ten']})")
-        elif sha256(tep) != m.get("sha256"):
-            loi.append(f"mcp/{tep.name}: sha256 không khớp mcp/nguon.json")
-        elif tu_viet:
-            try:
-                lech = _lech_voi_nguon(m, tep)
-            except (OSError, ValueError) as e:
-                lech = [str(e)]
-            if lech:
-                loi.append(f"mcp/{tep.name}: khác mã nguồn {m['thu_muc']} ở {', '.join(lech)} "
-                           f"(sửa mã thì tăng phien_ban rồi chạy tools/mcp_dong_goi.py {m['ten']})")
-        # Bản cũ đã phát hành (`ban_cu`): GIỮ tệp, vì máy còn cài bản gói cũ vẫn tải đúng URL đó. Mỗi bản ghi
-        # sha256 lúc phát hành, nên tệp cũ bị sửa hay mất đều đỏ như tệp hiện hành.
-        for cu in m.get("ban_cu") or []:
-            tep_cu = THU_MUC / ten_tep({**m, **cu})
-            biet.add(tep_cu.name)
-            if not tep_cu.is_file():
-                loi.append(f"mcp/{tep_cu.name}: bản cũ khai trong ban_cu nhưng không có tệp (không được xoá tệp đã phát hành)")
-            elif sha256(tep_cu) != cu.get("sha256"):
-                loi.append(f"mcp/{tep_cu.name}: sha256 không khớp ban_cu trong mcp/nguon.json")
-    for p in THU_MUC.glob("*.tgz") if THU_MUC.is_dir() else []:
-        if p.name not in biet:
-            loi.append(f"mcp/{p.name}: tệp lạ, không có trong mcp/nguon.json")
+def _luu_nguon(ds):
+    """Rewrite `mcp/nguon.json` with the updated entries, keeping its `_doc` text."""
+    cu = json.loads(NGUON.read_text(encoding="utf-8"))
+    moi = {"_doc": cu.get("_doc"), "mcp": ds}
+    NGUON.write_text(json.dumps(moi, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+# ----------------------------------------------------------------- self-written MCPs
+
+def _tep_nguon(thu_muc: Path):
+    """`[(name, path)]` of a self-written MCP: its package.json plus the `files` it lists,
+    sorted by name. Refuses a package with dependencies."""
+    pkg = json.loads((thu_muc / "package.json").read_text(encoding="utf-8"))
+    if pkg.get("dependencies"):
+        raise ValueError(f"{thu_muc.name}: MCP kho tự viết không được kéo theo thư viện (dependencies)")
+    ten = set(pkg.get("files") or []) | {"package.json"}
+    return [(t, thu_muc / t) for t in sorted(ten)]
+
+
+def _dong_tu_thu_muc(thu_muc: Path, dich: Path) -> None:
+    """Write an npm-style `.tgz` (everything under `package/`) with pinned time, owner and mode,
+    so the bytes do not depend on the machine. Files named in `bin` get the exec bit."""
+    pkg = json.loads((thu_muc / "package.json").read_text(encoding="utf-8"))
+    bin_ = pkg.get("bin")
+    chay = set(bin_.values()) if isinstance(bin_, dict) else set()
+    tar_tho = io.BytesIO()
+    with tarfile.open(fileobj=tar_tho, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        for ten, duong in _tep_nguon(thu_muc):
+            noi_dung = duong.read_bytes()
+            muc = tarfile.TarInfo("package/" + ten)
+            muc.size = len(noi_dung)
+            muc.mtime = _MTIME_CO_DINH
+            muc.uid = muc.gid = 0
+            muc.uname = muc.gname = ""
+            muc.mode = _QUYEN_CHAY if ten in chay else _QUYEN_THUONG
+            tar.addfile(muc, io.BytesIO(noi_dung))
+    with open(dich, "wb") as ra, gzip.GzipFile(filename="", mode="wb", fileobj=ra, mtime=0) as gz:
+        gz.write(tar_tho.getvalue())
+
+
+def _lech_voi_nguon(m, tep: Path):
+    """Names inside a self-written `.tgz` that differ from the source folder (missing, extra
+    or different bytes), sorted."""
+    can = {"package/" + t: p.read_bytes() for t, p in _tep_nguon(GOC / m["thu_muc"])}
+    co = {}
+    with tarfile.open(tep, mode="r:gz") as tar:
+        for muc in tar.getmembers():
+            if muc.isfile():
+                co[muc.name] = tar.extractfile(muc).read()
+    return sorted(k for k in can.keys() | co.keys() if can.get(k) != co.get(k))
+
+
+# ----------------------------------------------------------------- offline verification
+
+def _loi_truong(m):
+    ten = m.get("ten", "?")
+    can = _TRUONG_CHUNG + (() if _tu_viet(m) else _TRUONG_BEN_NGOAI)
+    loi = [f"mcp/nguon.json: mục {ten} thiếu `{k}`" for k in can if not m.get(k)]
+    for k in _TRUONG_CHU_TUY_CHON:
+        if k in m and not (isinstance(m[k], str) and m[k].strip()):
+            loi.append(f"mcp/nguon.json: mục {ten} có `{k}` nhưng không phải chữ")
     return loi
 
 
+def _loi_tep_hien_hanh(m, tep: Path):
+    if not tep.is_file():
+        return [f"mcp/{tep.name}: chưa có tệp (chạy tools/mcp_dong_goi.py {m['ten']})"]
+    if sha256(tep) != m.get("sha256"):
+        return [f"mcp/{tep.name}: sha256 khác với mcp/nguon.json"]
+    if not _tu_viet(m):
+        return []
+    try:
+        khac = _lech_voi_nguon(m, tep)
+    except (OSError, ValueError) as loi_doc:
+        khac = [str(loi_doc)]
+    if not khac:
+        return []
+    return [f"mcp/{tep.name}: không khớp mã nguồn {m['thu_muc']} ở {', '.join(khac)} "
+            f"(đổi mã thì tăng phien_ban rồi chạy tools/mcp_dong_goi.py {m['ten']})"]
+
+
+def _loi_ban_cu(m, cu):
+    """A released older build must stay byte-for-byte: machines on an old pack still fetch it."""
+    tep = THU_MUC / ten_tep({**m, **cu})
+    if not tep.is_file():
+        return tep.name, [f"mcp/{tep.name}: ghi trong ban_cu mà không thấy tệp "
+                          f"(tệp đã phát hành thì không được xoá)"]
+    if sha256(tep) != cu.get("sha256"):
+        return tep.name, [f"mcp/{tep.name}: sha256 khác với ban_cu trong mcp/nguon.json"]
+    return tep.name, []
+
+
+def doi_chieu():
+    """Problems found offline: missing fields, missing files, sha256 mismatch, self-written
+    builds out of date with their source, and `.tgz` files nobody declared. Empty = all good."""
+    loi, da_biet = [], set()
+    for m in doc_nguon():
+        loi_truong = _loi_truong(m)
+        loi += loi_truong
+        if _tu_viet(m) and not (GOC / str(m["thu_muc"]) / "package.json").is_file():
+            loi.append(f"mcp/nguon.json: {m.get('ten')} chỉ tới thư mục nguồn không có package.json")
+            continue
+        if not _tu_viet(m) and len(str(m.get("commit") or "")) != 40:
+            loi.append(f"mcp/nguon.json: {m.get('ten')} cần ghim commit đủ 40 ký tự")
+            continue
+        if not m.get("ten") or not m.get("phien_ban"):
+            continue  # no file name can be built; already reported above
+        tep = THU_MUC / ten_tep(m)
+        da_biet.add(tep.name)
+        loi += _loi_tep_hien_hanh(m, tep)
+        for cu in m.get("ban_cu", None) or ():
+            ten_cu, loi_cu = _loi_ban_cu(m, cu)
+            da_biet.add(ten_cu)
+            loi += loi_cu
+    if THU_MUC.is_dir():
+        loi += [f"mcp/{p.name}: tệp lạ, mcp/nguon.json không nhắc tới"
+                for p in sorted(THU_MUC.glob("*.tgz")) if p.name not in da_biet]
+    return loi
+
+
+_CO_PACKAGE = "--package="
+
+
 def tep_tu_args(args):
-    """Tên tệp trong `mcp/` mà lệnh npx của connector trỏ tới, hoặc "" nếu không trỏ vào kho."""
+    """Name of the `mcp/` file a connector's npx args point at, or "" if none points here."""
     for a in args or []:
         a = str(a)
-        if a.startswith("--package="):
-            a = a.split("=", 1)[1]
+        if a.startswith(_CO_PACKAGE):
+            a = a[len(_CO_PACKAGE):]
         if a.startswith(URL_GOC):
             return a[len(URL_GOC):]
     return ""
 
 
+# ----------------------------------------------------------------- building
+
 def _chay(lenh, cwd):
-    exe = shutil.which(lenh[0]) or lenh[0]
-    subprocess.run([exe] + lenh[1:], cwd=cwd, check=True)
+    subprocess.run([shutil.which(lenh[0]) or lenh[0], *lenh[1:]], cwd=cwd, check=True)
 
 
-def _sua(thu_muc: Path, va):
-    """Áp các chỗ sửa khai trong `va`. Chỉ hai kiểu, cố ý ít: thêm `bin` vào package.json, và
-    thêm dòng shebang. Sửa gì khác thì nên gửi PR cho tác giả gốc chứ không vá ở đây."""
+def _ap_cho_sua(thu_muc: Path, va):
+    """Apply the declared changes in `va`. Only two kinds, on purpose: add a `bin` entry to
+    package.json, and add a shebang line. Anything bigger belongs in a PR to the author."""
     for s in va or []:
-        if s.get("loai") == "bin":
+        kieu = s.get("loai")
+        if kieu == "bin":
             pj = thu_muc / "package.json"
-            d = json.loads(pj.read_text(encoding="utf-8"))
-            d["bin"] = {s["ten"]: s["tep"]}
-            pj.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        elif s.get("loai") == "shebang":
+            pkg = json.loads(pj.read_text(encoding="utf-8"))
+            pkg["bin"] = {s["ten"]: s["tep"]}
+            pj.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        elif kieu == "shebang":
             f = thu_muc / s["tep"]
-            noi = f.read_text(encoding="utf-8")
-            if not noi.startswith("#!"):
-                f.write_text("#!/usr/bin/env node\n" + noi, encoding="utf-8")
+            ma = f.read_text(encoding="utf-8")
+            if not ma.startswith("#!"):
+                f.write_text("#!/usr/bin/env node\n" + ma, encoding="utf-8", newline="\n")
         else:
-            raise SystemExit(f"không biết kiểu sửa {s.get('loai')!r}")
+            raise SystemExit(f"kiểu sửa {kieu!r} chưa được hỗ trợ")
+
+
+def _build_ben_ngoai(m, tmp: Path) -> Path:
+    """Clone the pinned commit, apply `va`, install and `npm pack`. Returns the packed file."""
+    src = tmp / "src"
+    _chay(["git", "clone", "--quiet", m["repo"], str(src)], tmp)
+    _chay(["git", "checkout", "--quiet", m["commit"]], src)
+    _ap_cho_sua(src, m.get("va"))
+    # --ignore-scripts: dependency install scripts never run on the build machine.
+    cai = "ci" if (src / "package-lock.json").is_file() else "install"
+    _chay(["npm", cai, "--ignore-scripts", "--no-audit", "--no-fund"], src)
+    # `npm pack` runs `prepare` (the build) on its own before packing.
+    _chay(["npm", "pack", "--pack-destination", str(tmp)], src)
+    return next(tmp.glob("*.tgz"))
 
 
 def dong(ten):
+    """Build entry `ten` into `mcp/` and record its sha256 in `mcp/nguon.json`."""
     ds = doc_nguon()
-    m = next((x for x in ds if x["ten"] == ten), None)
-    if not m:
-        raise SystemExit(f"{ten} không có trong mcp/nguon.json")
-    if m.get("thu_muc"):
-        THU_MUC.mkdir(exist_ok=True)
-        dich = THU_MUC / ten_tep(m)
-        with tempfile.TemporaryDirectory(prefix="naota-mcp-") as tmp:
-            moi = Path(tmp) / dich.name
-            _dong_tu_thu_muc(GOC / m["thu_muc"], moi)
-            if dich.exists() and sha256(dich) != sha256(moi):
-                raise SystemExit(f"mcp/{dich.name} đã phát hành với nội dung khác; đổi mã thì tăng phien_ban "
-                                 f"trong mcp/nguon.json và package.json (không ghi đè tệp đã phát hành)")
-            shutil.copyfile(moi, dich)
-        return _xong(ds, m, dich)
+    m = next((x for x in ds if x.get("ten") == ten), None)
+    if m is None:
+        raise SystemExit(f"mcp/nguon.json không có mục {ten}")
+    THU_MUC.mkdir(exist_ok=True)
+    dich = THU_MUC / ten_tep(m)
     with tempfile.TemporaryDirectory(prefix="naota-mcp-") as tmp:
-        src = Path(tmp) / "src"
-        _chay(["git", "clone", "-q", m["repo"], str(src)], tmp)
-        _chay(["git", "checkout", "-q", m["commit"]], src)
-        _sua(src, m.get("va"))
-        # --ignore-scripts: không chạy script cài đặt của thư viện phụ thuộc trên máy build.
-        if (src / "package-lock.json").is_file():
-            _chay(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], src)
+        tmp = Path(tmp)
+        if _tu_viet(m):
+            ra = tmp / dich.name
+            _dong_tu_thu_muc(GOC / m["thu_muc"], ra)
+            if dich.exists() and sha256(dich) != sha256(ra):
+                raise SystemExit(f"mcp/{dich.name} đã phát hành với nội dung khác. Đổi mã thì tăng "
+                                 f"phien_ban trong mcp/nguon.json và package.json, không ghi đè "
+                                 f"tệp đã phát hành")
         else:
-            _chay(["npm", "install", "--ignore-scripts", "--no-audit", "--no-fund"], src)
-        # `npm pack` tự chạy `prepare` (tức build) trước khi đóng gói.
-        _chay(["npm", "pack", "--pack-destination", tmp], src)
-        ra = next(Path(tmp).glob("*.tgz"))
-        THU_MUC.mkdir(exist_ok=True)
-        dich = THU_MUC / ten_tep(m)
+            ra = _build_ben_ngoai(m, tmp)
         shutil.copyfile(ra, dich)
-    return _xong(ds, m, dich)
-
-
-def _xong(ds, m, dich):
     m["sha256"] = sha256(dich)
-    NGUON.write_text(json.dumps({"_doc": json.loads(NGUON.read_text(encoding="utf-8")).get("_doc"),
-                                 "mcp": ds}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"mcp/{dich.name}  ({dich.stat().st_size:,} byte)")
+    _luu_nguon(ds)
+    print(f"mcp/{dich.name}: {dich.stat().st_size:,} byte")
     print("sha256:", m["sha256"])
-    print("Lệnh connector:", json.dumps(["-y", f"--package={URL_GOC}{dich.name}"] + m["lenh"],
-                                         ensure_ascii=False))
+    lenh = ["-y", f"--package={URL_GOC}{dich.name}"] + m["lenh"]
+    print("Lệnh cho connector:", json.dumps(lenh, ensure_ascii=False))
+
+
+def _liet_ke():
+    for m in doc_nguon():
+        nguon = m["thu_muc"] if _tu_viet(m) else f"{m['repo']} @ {m['commit'][:7]}"
+        print(f"{m['ten']:<18} {nguon}  => mcp/{ten_tep(m)}")
+    loi = doi_chieu()
+    for x in loi:
+        print("  - " + x)
+    return 1 if loi else 0
+
+
+def _main(argv):
+    if not argv:
+        return _liet_ke()
+    dong(argv[0])
+    return 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        dong(sys.argv[1])
-    else:
-        for m in doc_nguon():
-            nguon = m["thu_muc"] if m.get("thu_muc") else f"{m['repo']} @ {m['commit'][:7]}"
-            print(f"{m['ten']:<18} {nguon}  -> mcp/{ten_tep(m)}")
-        loi = doi_chieu()
-        for l in loi:
-            print("  - " + l)
-        sys.exit(1 if loi else 0)
+    sys.exit(_main(sys.argv[1:]))

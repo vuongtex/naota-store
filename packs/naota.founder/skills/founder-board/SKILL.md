@@ -1,13 +1,13 @@
 ---
-name: "founder-board"
-description: "Board of 3 sub-agents (Offers, Monopoly, Product lenses) scores a business idea, names fatal risks and votes fund, fund if or pass."
+name: founder-board
+description: "Put a business idea before a three-lens board (Offers, Monopoly, Product); each scores it, names deal-killers and votes."
+group: "Founder: Khởi nghiệp"
 argument-hint: "<the business idea, or leave blank to use the conversation>"
-group: "Founder"
 ---
 
 # founder-board
 
-> **Naota:** `${CLAUDE_SKILL_DIR}` is this skill's folder. If your engine does not expand it, use `skills/founder-board` from the brain root (sibling skills sit next to it in `skills/`).
+> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-board` under the brain root; the other founder skills live beside it in `skills/`.
 
 The first meeting. Before anyone builds a website or signs a lease, three board
 members tear the idea apart, each from a different angle, and vote.
@@ -107,9 +107,11 @@ Every skill can also run on its own; each reads whatever is already in `founder/
 
 ---
 
-*Nguồn: [founder-skill](https://github.com/Jakeschincariol/founder-skill) của Jake Schincariol - `founder-skill/skills/founder-board` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota; thêm một dòng `Naota:` dưới tiêu đề chỉ chỗ đặt thư mục skill. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-board`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Your board of directors. Puts a business idea in front of a three-member board, each a sub-agent reading the idea through one published framework: the Offers lens (from Alex Hormozi's $100M Offers), the Monopoly lens (from Peter Thiel's Zero to One) and the Product lens (from Walter Isaacson's biography of Steve Jobs). Each member scores the idea, names the risks that would kill it and votes fund, fund with conditions, or pass. Use when the user says "test my business idea", "would this work", "pressure-test this", "what would a board say", "is this a good business", or starts the founder pack on a new idea.

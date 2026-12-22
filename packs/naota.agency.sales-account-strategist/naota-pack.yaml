@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.sales-account-strategist
-version: 1.0.0
-name: {vi: "Chiến lược gia quản lý khách hàng", en: "Account Strategist"}
-description: {vi: "Sau bán hàng: mở rộng từ khách hiện có, lập bản đồ người ra quyết định, họp đánh giá quý (QBR), giữ doanh thu. Biến hợp đồng đã chốt thành quan hệ lâu dài.",
+version: 1.0.1
+name: {vi: "Người phát triển khách hàng lớn", en: "Account Strategist"}
+description: {vi: "Chăm khách sau khi đã chốt đơn để họ mua thêm và ở lại lâu dài. Vẽ sơ đồ người quyết định, họp định kỳ và lên kế hoạch mở rộng.",
               en: "Expert post-sale account strategist specializing in land-and-expand execution, stakeholder mapping, QBR facilitation, and net revenue retention. Turns closed deals into long-term platform relationships through systematic expansion planning and multi-threaded account development."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/sales/sales-account-strategist.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-sales-account-strategist]

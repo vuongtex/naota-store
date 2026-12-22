@@ -1,8 +1,8 @@
-"""Paths for the code-pack tests of naota.gate, and server/ of NAOTA on sys.path.
+"""Import setup for the naota.gate tests.
 
-The Gate plugin runs INSIDE a NAOTA server and calls its hub (`mcp_hub.tra_loi_jsonrpc(gate=...)`, Naota
-1.1.0), so its tests need a NAOTA checkout next to this repo. CI clones it; locally point NAOTA_OS_DIR at
-yours (default: ../naota next to this repo).
+The Gate plugin only works inside a running NAOTA server (it hands MCP calls to the core hub with
+`gate=...`, available since Naota 1.1.0). These tests therefore import NAOTA's `server/` package
+from a checkout: set NAOTA_OS_DIR to it, or keep it at ../naota beside this repository (CI does).
 
     NAOTA_OS_DIR=/path/to/naota python tests/naota.gate/test_gate.py
 """
@@ -12,9 +12,12 @@ from pathlib import Path
 
 STORE = Path(__file__).resolve().parents[2]
 PACK = STORE / "packs" / "naota.gate"
-ROOT = Path(os.environ.get("NAOTA_OS_DIR") or (STORE.parent / "naota")).resolve()
-SERVER = ROOT / "server"
+
+_naota_root = Path(os.environ.get("NAOTA_OS_DIR") or STORE.parent / "naota").resolve()
+SERVER = _naota_root / "server"
+
+# chat_bridge.py holds the Gate chat tools; without it this is not a usable NAOTA (1.1.0+).
 if not (SERVER / "chat_bridge.py").is_file():
-    raise SystemExit(f"NAOTA 1.1.0+ checkout not found at {ROOT} (set NAOTA_OS_DIR)")
+    raise SystemExit(f"no NAOTA 1.1.0+ server found under {_naota_root}; set NAOTA_OS_DIR")
 if str(SERVER) not in sys.path:
     sys.path.insert(0, str(SERVER))

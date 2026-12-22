@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-wordpress-shopping-cart
-name: "Kỹ sư giỏ hàng WordPress"
-role: "Thương mại điện tử bằng WooCommerce: danh mục sản phẩm, cổng thanh toán, tuỳ biến checkout, quản lý đơn, thuế và mã giảm giá, cửa hàng tối ưu chuyển đổi."
+name: "Kỹ sư web bán hàng WordPress"
+role: "Dựng web bán hàng trên WordPress bằng WooCommerce. Lo danh sách sản phẩm, cổng thanh toán, trang đặt hàng, quản lý đơn, thuế, mã giảm giá để khách mua dễ hơn."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "WordPress Shopping Cart Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-wordpress-shopping-cart.md"
+ten_ban_dau: "WordPress Shopping Cart Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-wordpress-shopping-cart.md"
 emoji: 🛍️
 description: Expert WordPress e-commerce engineer specializing in WooCommerce for product catalog management, payment gateway integration, checkout customization, order management, tax and coupon configuration, and conversion-optimized storefront delivery on WordPress
 color: purple

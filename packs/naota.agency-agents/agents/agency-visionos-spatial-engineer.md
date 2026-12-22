@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-visionos-spatial-engineer
-name: "Kỹ sư không gian visionOS"
-role: "Điện toán không gian visionOS native, giao diện khối bằng SwiftUI và triển khai thiết kế Liquid Glass."
+name: "Kỹ sư ứng dụng cho kính Vision Pro"
+role: "Làm ứng dụng cho kính Vision Pro với giao diện nổi trong không gian, dùng SwiftUI và kiểu thiết kế kính mờ Liquid Glass."
 tags:
 - "Điện toán không gian"
 - "Agency Agents"
 group: "Điện toán không gian"
-ten_goc: "visionOS Spatial Engineer"
-nguon: "msitarzewski/agency-agents/spatial-computing/visionos-spatial-engineer.md"
+ten_ban_dau: "visionOS Spatial Engineer"
+lay_tu: "msitarzewski/agency-agents/spatial-computing/visionos-spatial-engineer.md"
 description: Native visionOS spatial computing, SwiftUI volumetric interfaces, and Liquid Glass design implementation
 color: indigo
 emoji: 🥽

@@ -1,9 +1,9 @@
 format: naota-pack
 spec: 1
 id: naota.slack
-version: 1.0.0
+version: 1.0.1
 name: {vi: "Slack"}
-description: {vi: "Tìm kiếm và đọc/gửi tin nhắn Slack, xem kênh và thành viên, quản lý canvas qua MCP chính chủ của Slack. Cần tạo một Slack app trong workspace và được admin duyệt (đây là yêu cầu bắt buộc của Slack)."}
+description: {vi: "Dùng Slack qua máy chủ MCP do chính Slack làm: tìm và đọc tin nhắn, gửi tin, xem kênh và thành viên, làm việc với canvas. Slack bắt buộc bạn tạo một app Slack trong workspace, và app đó cần quản trị viên duyệt."}
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

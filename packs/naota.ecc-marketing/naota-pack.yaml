@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.ecc-marketing
-version: 1.0.0
-name: {vi: "ECC: Marketing & nội dung", en: "ECC: Marketing & content"}
-description: {vi: "9 skill marketing của ECC: lên chiến dịch đa kênh, viết bài dài đúng giọng thương hiệu, phỏng vấn dựng brandbook, hệ thống nội dung social, đăng chéo nền tảng, SEO, tạo ảnh/video AI qua fal.ai, X API.",
-              en: "9 marketing skills from ECC: multi-channel campaigns, long-form writing in a brand voice, a brandbook interview, social content systems, cross-posting, SEO, fal.ai media, the X API."}
-author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
-license: MIT
-homepage: "https://github.com/affaan-m/ECC"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [marketing-campaign, article-writing, brand-discovery, brand-voice, content-engine, crosspost, seo, fal-ai-media, x-api]
+name:
+  vi: "ECC: Làm marketing và nội dung"
+  en: "ECC: Marketing and content work"
+description:
+  vi: "9 skill marketing từ ECC: lên chiến dịch nhiều kênh, viết bài dài đúng giọng thương hiệu, hỏi đáp để dựng sổ tay thương hiệu, hệ thống nội dung mạng xã hội, đăng một bài lên nhiều nơi, SEO, tạo ảnh và video bằng fal.ai, và dùng X API."
+  en: "9 ECC marketing skills: multi-channel campaigns, long articles in your brand voice, an interview that builds a brand book, a social content system, posting to many sites at once, SEO, images and video with fal.ai, and the X API."
+license: MIT
+author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
+homepage: "https://github.com/affaan-m/ECC"
+compat: {app: ">=1.0.0"}

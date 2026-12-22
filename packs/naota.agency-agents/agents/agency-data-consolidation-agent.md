@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-data-consolidation-agent
-name: "Trợ lý gom dữ liệu"
-role: "Gom dữ liệu bán hàng đã trích xuất vào bảng báo cáo trực tiếp, kèm tóm tắt theo khu vực, nhân viên và pipeline."
+name: "Trợ lý gom số liệu bán hàng"
+role: "Gom số liệu bán hàng vào bảng báo cáo cập nhật liên tục, chia theo khu vực, theo nhân viên và theo các đơn đang theo."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Data Consolidation Agent"
-nguon: "msitarzewski/agency-agents/specialized/data-consolidation-agent.md"
+ten_ban_dau: "Data Consolidation Agent"
+lay_tu: "msitarzewski/agency-agents/specialized/data-consolidation-agent.md"
 description: AI agent that consolidates extracted sales data into live reporting dashboards with territory, rep, and pipeline summaries
 color: "#38a169"
 emoji: 🗄️

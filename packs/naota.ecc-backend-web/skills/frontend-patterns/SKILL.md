@@ -1,7 +1,7 @@
 ---
-name: "frontend-patterns"
-description: "React and Next.js patterns: components, state management, render performance and UI practice."
-group: "ECC · Backend & web"
+name: frontend-patterns
+description: "Build or review React and Next.js code: components, state, how fast it renders, good UI habits."
+group: "ECC: Backend và web"
 ---
 
 # Frontend Development Patterns
@@ -657,9 +657,11 @@ export function Modal({ isOpen, onClose, children }: ModalProps) {
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/frontend-patterns` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/frontend-patterns`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices. Use when building or reviewing React or Next.js components, state, or render performance.

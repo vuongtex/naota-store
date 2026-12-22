@@ -1,7 +1,7 @@
 ---
-name: "dsh-find-simplifications"
-description: "Find code that can be deleted or collapsed without changing behavior."
-group: "DeepSeek"
+name: dsh-find-simplifications
+description: "In deepseek-harness, find simplifications with evidence, trim redundant comments and docs, write or merge Agent Notes and TODOs."
+group: "DeepSeek: Soát code"
 ---
 
 # Finding DeepSeek Harness Simplifications
@@ -159,9 +159,11 @@ Use a draft PR while the survey is still expanding; mark ready only when the can
 
 ---
 
-*Nguồn: [DeepSeek](https://github.com/deepseek-ai/deepseek-harness) - `deepseek-harness/.agents/skills/dsh-find-simplifications` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/dsh-find-simplifications`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Use when working in the deepseek-harness repo to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces.

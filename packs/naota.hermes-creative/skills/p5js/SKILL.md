@@ -1,7 +1,7 @@
 ---
-name: "p5js"
+name: p5js
 description: "p5.js sketches: gen art, shaders, interactive, 3D."
-group: "Hermes · Creative"
+group: "Hermes: Sáng tạo"
 version: 1.0.0
 author: SHL0MS, Hermes Agent
 license: MIT
@@ -560,5 +560,7 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
 
 ---
 
-*Nguồn: [Nous Research](https://github.com/NousResearch/hermes-agent) - `hermes-agent/skills/creative/p5js` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/p5js`. Giấy phép MIT.
+
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.

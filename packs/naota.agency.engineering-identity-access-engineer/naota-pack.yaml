@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-identity-access-engineer
-version: 1.0.0
-name: {vi: "Kỹ sư danh tính và truy cập", en: "Identity & Access Engineer"}
-description: {vi: "Luồng OAuth 2.0/OIDC, SSO doanh nghiệp (SAML/OIDC), cấp tài khoản SCIM, passkey/WebAuthn, kiến trúc phiên và phân quyền đa khách thuê RBAC/ABAC.",
+version: 1.0.1
+name: {vi: "Kỹ sư đăng nhập và phân quyền", en: "Identity & Access Engineer"}
+description: {vi: "Xây cách đăng nhập an toàn: đăng nhập một lần, khóa mật mã không cần mật khẩu, phiên đăng nhập. Phân quyền ai được xem, được làm gì trong hệ thống.",
               en: "Expert identity engineer for OAuth 2.0/OIDC flows, enterprise SSO (SAML/OIDC) and SCIM provisioning, passkeys/WebAuthn, session architecture, and multi-tenant authorization with RBAC/ABAC."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-identity-access-engineer.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-engineering-identity-access-engineer]

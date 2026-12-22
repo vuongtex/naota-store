@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-data-privacy-officer
-name: "Cán bộ bảo vệ dữ liệu (DPO)"
-role: "Xây chương trình tuân thủ GDPR, CCPA và quyền riêng tư toàn cầu: bản đồ dữ liệu, đánh giá tác động, quản lý đồng ý, xử lý rò rỉ, thẩm định nhà cung cấp."
+name: "Cán bộ bảo vệ dữ liệu cá nhân"
+role: "Giúp công ty tuân thủ luật bảo vệ dữ liệu cá nhân như GDPR, CCPA. Ghi lại dữ liệu nằm ở đâu, xin phép khách đúng cách và xử lý khi bị lộ dữ liệu."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Data Privacy Officer"
-nguon: "msitarzewski/agency-agents/specialized/data-privacy-officer.md"
+ten_ban_dau: "Data Privacy Officer"
+lay_tu: "msitarzewski/agency-agents/specialized/data-privacy-officer.md"
 emoji: 🔐
 description: Corporate data privacy specialist and DPO who builds GDPR, CCPA, and global privacy compliance programs — covering data mapping, privacy impact assessments, consent management, breach response, vendor due diligence, and regulatory engagement.
 color: purple

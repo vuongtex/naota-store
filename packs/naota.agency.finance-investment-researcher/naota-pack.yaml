@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-investment-researcher
-version: 1.0.0
-name: {vi: "Nhà nghiên cứu đầu tư", en: "Investment Researcher"}
-description: {vi: "Nghiên cứu thị trường, thẩm định, phân tích danh mục và định giá tài sản. Phân tích cơ bản và định lượng để tìm cơ hội, đánh giá rủi ro đầu tư.",
+version: 1.0.1
+name: {vi: "Chuyên viên nghiên cứu đầu tư", en: "Investment Researcher"}
+description: {vi: "Nghiên cứu thị trường, thẩm định và định giá tài sản. Phân tích kỹ để chỉ ra cơ hội và rủi ro, giúp bạn có thông tin rõ trước khi tự quyết định đầu tư.",
               en: "Expert investment researcher specializing in market research, due diligence, portfolio analysis, and asset valuation. Conducts rigorous fundamental and quantitative analysis to identify investment opportunities, assess risks, and support data-driven portfolio decisions across public equities..."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/finance/finance-investment-researcher.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-finance-investment-researcher]

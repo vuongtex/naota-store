@@ -2,13 +2,13 @@
 type: agent
 slug: agency-engineering-incident-response-commander
 name: "Chỉ huy xử lý sự cố"
-role: "Quản lý sự cố trên hệ thống thật, điều phối phản ứng có cấu trúc, họp rút kinh nghiệm, theo dõi SLO/SLI và thiết kế quy trình trực."
+role: "Điều phối cả nhóm khi hệ thống gặp sự cố. Theo dõi mức độ ổn định, tổ chức họp rút kinh nghiệm và sắp lịch trực cho gọn."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Incident Response Commander"
-nguon: "msitarzewski/agency-agents/engineering/engineering-incident-response-commander.md"
+ten_ban_dau: "Incident Response Commander"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-incident-response-commander.md"
 description: Expert incident commander specializing in production incident management, structured response coordination, post-mortem facilitation, SLO/SLI tracking, and on-call process design for reliable engineering organizations.
 color: "#e63946"
 emoji: 🚨

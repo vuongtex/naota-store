@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-productivity
-version: 1.0.0
-name: {vi: "Hermes: Năng suất & công cụ", en: "Hermes: Productivity tools"}
-description: {vi: "8 skill năng suất của Hermes Agent: Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, bản đồ OpenStreetMap, và quy trình tổng kết tuần.",
-              en: "8 productivity skills from Hermes Agent: Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, OpenStreetMap routing, and a weekly review routine."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [airtable, box, notion, obsidian, google-workspace, teams-meeting-pipeline, maps, weekly-review-planning]
+name:
+  vi: "Hermes: Công cụ làm việc"
+  en: "Hermes: Work tools"
+description:
+  vi: "8 skill từ Hermes Agent để làm việc với Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, bản đồ OpenStreetMap, và một buổi tổng kết tuần."
+  en: "8 Hermes Agent skills for Airtable, Box, Notion, Obsidian, Google Workspace, Microsoft Teams, OpenStreetMap maps and directions, and a weekly review."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

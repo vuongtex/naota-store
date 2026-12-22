@@ -2,28 +2,25 @@
 type: workflow
 name: Kích hoạt lại danh sách nguội
 slug: kich-hoat-lai-danh-sach
+group: Marketing
+description: Viết chuỗi email gọi lại người lâu rồi không mở thư, và dọn danh sách một cách lịch sự.
 status: active
-description: Chuỗi email kéo lại người đã lâu không mở, và dọn danh sách một cách
-  tử tế.
 steps:
 - agent: em-chien-luoc-pheu
-  task: 'Danh sách sau đã nguội: {{input}}
+  task: |
+    Danh sách đã nguội: {{input}}
 
-
-    Đoán vì sao họ ngừng mở: nội dung lệch nhu cầu, gửi quá dày, hay đã giải quyết
-    xong vấn đề. Với mỗi giả thuyết, nói cách kiểm chứng bằng một email.'
+    Đoán xem vì sao họ không mở thư nữa. Có ba khả năng hay gặp: nội dung không còn hợp với họ, gửi dày quá, hoặc họ đã giải quyết xong vấn đề. Với mỗi khả năng, nói cách thử bằng một email.
 - agent: em-viet-email
-  task: 'Viết chuỗi 4 email kích hoạt lại theo phân tích dưới đây:
-
+  task: |
+    Phân tích danh sách:
 
     {{prev}}
 
-
-    Email cuối phải là một lời chia tay tử tế, cho người ta rời đi dễ dàng. Danh sách
-    nhỏ mà chịu mở còn hơn danh sách to mà chết.'
+    Viết chuỗi 4 email gọi người đọc quay lại. Thư cuối là lời tạm biệt tử tế, để ai muốn rời đi thì rời dễ dàng. Danh sách nhỏ mà người ta chịu mở vẫn tốt hơn danh sách lớn mà không ai đọc.
   verify_agent: em-kiem-chung
   max_retries: 2
-updated: '2026-09-05'
+updated: '2026-12-22'
 ---
 
-Chuỗi email kéo lại người đã lâu không mở, và dọn danh sách một cách tử tế.
+Chuỗi email kéo lại những người đã lâu không mở thư. Ai không muốn nhận nữa thì được rời đi nhẹ nhàng.

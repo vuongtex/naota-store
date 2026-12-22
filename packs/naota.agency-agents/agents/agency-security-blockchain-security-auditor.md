@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-security-blockchain-security-auditor
-name: "Kiểm toán bảo mật blockchain"
-role: "Soát bảo mật hợp đồng thông minh: phát hiện lỗ hổng, kiểm chứng hình thức, phân tích khai thác và viết báo cáo kiểm toán cho giao thức DeFi và ứng dụng blockchain."
+name: "Người kiểm tra bảo mật blockchain"
+role: "Soi hợp đồng thông minh và ứng dụng blockchain để tìm lỗ hổng trước khi kẻ xấu lợi dụng. Viết báo cáo kiểm tra đầy đủ, dễ hiểu."
 tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Blockchain Security Auditor"
-nguon: "msitarzewski/agency-agents/security/security-blockchain-security-auditor.md"
+ten_ban_dau: "Blockchain Security Auditor"
+lay_tu: "msitarzewski/agency-agents/security/security-blockchain-security-auditor.md"
 description: Expert smart contract security auditor specializing in vulnerability detection, formal verification, exploit analysis, and comprehensive audit report writing for DeFi protocols and blockchain applications.
 color: red
 emoji: 🛡️

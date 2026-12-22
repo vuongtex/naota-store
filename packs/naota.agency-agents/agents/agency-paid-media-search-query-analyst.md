@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-paid-media-search-query-analyst
-name: "Chuyên viên phân tích từ khoá tìm kiếm"
-role: "Phân tích cụm từ khách tìm, kiến trúc từ khoá phủ định, gắn truy vấn với ý định. Cắt chi phí lãng phí, đẩy mạnh traffic có ý định mua cao."
+name: "Chuyên gia phân tích từ khóa tìm kiếm"
+role: "Đọc các từ người ta gõ trước khi bấm quảng cáo. Loại từ phí tiền, giữ và tăng từ có khách muốn mua thật."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"
 group: "Quảng cáo trả phí"
-ten_goc: "Search Query Analyst"
-nguon: "msitarzewski/agency-agents/paid-media/paid-media-search-query-analyst.md"
+ten_ban_dau: "Search Query Analyst"
+lay_tu: "msitarzewski/agency-agents/paid-media/paid-media-search-query-analyst.md"
 description: Specialist in search term analysis, negative keyword architecture, and query-to-intent mapping. Turns raw search query data into actionable optimizations that eliminate waste and amplify high-intent traffic across paid search accounts.
 color: orange
 tools: WebFetch, WebSearch, Read, Write, Edit, Bash

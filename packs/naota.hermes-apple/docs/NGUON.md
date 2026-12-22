@@ -1,32 +1,25 @@
-# Nguồn của gói `naota.hermes-apple`
+# Gói `naota.hermes-apple` lấy từ đâu
 
-Skill trong gói này lấy từ **[Nous Research](https://github.com/NousResearch/hermes-agent)**, thư mục
-[https://github.com/NousResearch/hermes-agent/tree/main/skills](https://github.com/NousResearch/hermes-agent/tree/main/skills).
+Các skill trong gói này do **Nous Research** viết, thuộc dự án Hermes Agent.
+Trang gốc: <https://github.com/NousResearch/hermes-agent>
 
-Giấy phép gốc: **MIT** - nguyên văn ở `docs/LICENSE.txt`.
+Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
 
-## Đã sửa những gì
+## Từng skill và chỗ của nó ở bản gốc
 
-Nội dung skill (thân file, `scripts/`, `references/`, `templates/`) **giữ nguyên bản
-gốc, không dịch**. Chỉ frontmatter của `SKILL.md` được chỉnh cho khớp Naota:
+- `apple-notes`: thư mục `skills/apple/apple-notes`.
+- `apple-reminders`: thư mục `skills/apple/apple-reminders`.
+- `findmy`: thư mục `skills/apple/findmy`.
+- `apple-imessage`: thư mục `skills/apple/imessage` (đổi tên thư mục, xem mục dưới).
 
-- `description` dài hơn 150 ký tự được rút gọn - router của Naota cắt đúng ở
-  150 nên phần dư vốn mất im lặng. Mô tả gốc được chép xuống cuối file.
-- Thêm `group` để trang Kỹ năng gom nhóm.
-- Vài skill được đổi tên thư mục cho khỏi trùng slug trong cùng một brain
-  (ví dụ `access` -> `discord-access`).
-- Mỗi `SKILL.md` có một dòng ghi nguồn ở cuối.
+## Naota đã chỉnh gì
 
-## Bảng đối chiếu
+- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn, `scripts/`, `references/`, `templates/`.
+- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
+- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
+- Thư mục `imessage` mang tên mới `apple-imessage`, để hai skill không trùng tên trong cùng một bộ não.
 
-| Slug trong Naota | Đường dẫn gốc |
-|---|---|
-| `apple-notes` | `hermes-agent/skills/apple/apple-notes` |
-| `apple-reminders` | `hermes-agent/skills/apple/apple-reminders` |
-| `findmy` | `hermes-agent/skills/apple/findmy` |
-| `apple-imessage` | `hermes-agent/skills/apple/imessage` |
+## Đọc trước khi dùng
 
-## Lưu ý trước khi dùng
-
-Skill ở đây viết cho môi trường gốc của nó, nên có skill nhắc tới CLI hoặc biến môi
-trường mà máy bạn chưa có. Đọc mục `## Prerequisites` trong từng skill trước khi chạy.
+- Bốn skill này chỉ chạy trên macOS. Máy Windows hay Linux, kể cả máy chủ, không dùng được.
+- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.

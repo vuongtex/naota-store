@@ -2,27 +2,25 @@
 type: workflow
 name: Dựng trang bán hàng
 slug: dung-trang-ban-hang
+group: Bán hàng
+description: Từ sản phẩm dựng lời chào bán, rồi viết trang bán hàng, có bước soát lời hứa quá tay.
 status: active
-description: Từ sản phẩm ra hồ sơ khách rồi ra bài bán hàng, có bước soát lời hứa
-  quá tay.
 steps:
 - agent: bh-chien-luoc-offer
-  task: 'Dựng offer đầy đủ cho sản phẩm sau: {{input}}
+  task: |
+    Sản phẩm: {{input}}
 
-
-    Đủ sáu mục: điểm A, điểm B, con đường, vì sao tin, rào cản, giá.'
+    Dựng lời chào bán đủ sáu phần: điểm A, điểm B, con đường, vì sao tin, rào cản, giá.
 - agent: bh-viet-ban-hang
-  task: 'Viết trang bán hàng hoàn chỉnh từ offer dưới đây:
-
+  task: |
+    Lời chào bán đã dựng:
 
     {{prev}}
 
-
-    Chỗ nào cần bằng chứng thật mà offer chưa có thì để trống kèm ghi chú trong ngoặc
-    vuông, tuyệt đối không bịa.'
+    Viết thành một trang bán hàng hoàn chỉnh. Chỗ nào cần bằng chứng thật mà chưa có thì để trống, ghi chú trong ngoặc vuông. Không được bịa.
   verify_agent: bh-kiem-chung
   max_retries: 2
-updated: '2026-09-05'
+updated: '2026-12-22'
 ---
 
-Từ sản phẩm ra hồ sơ khách rồi ra bài bán hàng, có bước soát lời hứa quá tay.
+Từ một sản phẩm, dựng lời chào bán rồi viết trang bán hàng. Bước cuối soát kỹ xem có hứa quá tay không.

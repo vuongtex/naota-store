@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-french-consulting-market
-version: 1.0.0
-name: {vi: "Dẫn đường thị trường tư vấn Pháp", en: "French Consulting Market Navigator"}
-description: {vi: "Hệ sinh thái freelance ESN/SI ở Pháp: mô hình biên lợi nhuận, nền tảng (Malt, collective.work), portage salarial, định giá và chu kỳ thanh toán thực tế.",
+version: 1.0.1
+name: {vi: "Người dẫn đường thị trường tư vấn Pháp", en: "French Consulting Market Navigator"}
+description: {vi: "Giúp người làm tự do hiểu thị trường tư vấn công nghệ ở Pháp: các bên ăn chênh bao nhiêu, cách dùng sàn như Malt, hình thức portage salarial, đặt giá và chu kỳ được trả tiền.",
               en: "Navigate the French ESN/SI freelance ecosystem - margin models, platform mechanics (Malt, collective.work), portage salarial, rate positioning, and payment cycle realities"}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-french-consulting-market.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-specialized-french-consulting-market]

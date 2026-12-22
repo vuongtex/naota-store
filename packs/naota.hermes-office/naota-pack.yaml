@@ -1,13 +1,18 @@
+# Store manifest. Everything under skills/ and agents/ is third-party work shipped as received;
+# docs/NGUON.md says where it came from and what was adjusted for Naota.
 format: naota-pack
 spec: 1
 id: naota.hermes-office
-version: 1.0.0
-name: {vi: "Hermes: Tài liệu văn phòng", en: "Hermes: Office documents"}
-description: {vi: "6 skill xử lý tài liệu của Hermes Agent: Word .docx, Excel .xlsx, PowerPoint .pptx, PDF (tạo/ghép/OCR/điền form), và hai skill bóc việc cần làm kèm trích dẫn từ tài liệu hoặc biên bản họp.",
-              en: "6 document skills from Hermes Agent: Word .docx, Excel .xlsx, PowerPoint .pptx, PDF (create, merge, OCR, fill), plus two skills that extract cited action items from documents and meeting notes."}
-author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
-license: MIT
-homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
-compat: {app: ">=1.0.0"}
+version: 1.0.1
 provides:
   skills: [docx, xlsx, powerpoint, pdf, document-to-action-items, meeting-action-items]
+name:
+  vi: "Hermes: Giấy tờ văn phòng"
+  en: "Hermes: Office files"
+description:
+  vi: "6 skill từ Hermes Agent cho giấy tờ: Word, Excel, PowerPoint, PDF (tạo, ghép, đọc chữ trong ảnh, điền mẫu), và 2 skill rút ra việc cần làm từ tài liệu hay biên bản họp, có ghi rõ chỗ trích."
+  en: "6 Hermes Agent skills for office files: Word, Excel, PowerPoint and PDF (create, merge, OCR, fill forms), plus 2 that pull to-do items out of documents or meeting notes, each with its source quoted."
+license: MIT
+author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
+homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"
+compat: {app: ">=1.0.0"}

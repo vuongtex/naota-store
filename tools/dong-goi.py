@@ -1,83 +1,121 @@
-"""Đóng một thư mục gói thành .zip và in dấu vân tay để dán vào danh mục kho.
+"""Build the release zip of one pack folder and print its fingerprint.
 
     python tools/dong-goi.py naota.pricing
 
-Có script này thay vì một dòng `zip -r` trong tài liệu vì ba lý do nhỏ mà mỗi cái đều đủ
-làm hỏng một lần phát hành:
+Writes `dist/<id with dots as dashes>-<version>.zip` and prints its size and sha256, ready to
+go into the pack's entry in `index.json`. To bump versions and update `index.json` in one
+step, use `tools/ra-ban.py` instead.
 
-- `zip -r` gói cả `__pycache__` và `.DS_Store` vào. Chúng lọt vào chữ ký nội dung mã, nên
-  gói đóng trên hai máy khác nhau ra hai `sha256` khác nhau.
-- Đường dẫn trong zip phải dùng dấu `/`, kể cả khi đóng trên Windows.
-- `sha256` phải lấy của ĐÚNG tệp vừa tạo. Tính rời ra bằng một lệnh khác là chỗ dễ dán nhầm
-  của bản trước.
+Why a script and not `zip -r`:
+- `zip -r` also packs `__pycache__`, `.DS_Store` and similar junk, which changes the content
+  signature from one machine to the next.
+- Entry names must use `/`, also on Windows.
+- The sha256 must be read from the very file just written, not computed by hand afterwards.
 
-Mọi thứ script tự quyết đều được GHIM: tên và thứ tự mục, ngày tháng (mặc định `zipfile`
-đóng dấu giờ hiện tại vào từng mục, nên đóng lại sau một phút là ra tệp khác), và quyền tệp.
-Nhờ vậy đóng lại trên CÙNG MỘT MÁY luôn ra đúng một `sha256`, và `sha256` bạn dán vào danh mục
-không tự nhiên lệch.
+Everything the script decides is fixed: which files go in, their order (sorted by path, case
+sensitive, so Windows and Linux agree), the date on
+every entry (1980-01-01, the earliest a zip can hold; without it each entry carries the
+current time) and the file mode. So rebuilding on the same machine gives the same bytes.
 
-Cái KHÔNG ghim được là byte nén: DEFLATE cho ra chuỗi byte khác nhau giữa các bản zlib, nên tệp
-đóng trên Windows và trên máy CI Linux có thể lệch `sha256` dù nội dung y hệt. Vì vậy phép đối
-chiếu đúng là **so nội dung từng mục**, không so byte của tệp nén - `tests/python/test_goi_mau.py`
-làm đúng thế. Chọn nén thay vì `ZIP_STORED` là có chủ ý: một gói mang theo ảnh mà không nén thì
-đụng trần 25MB rất nhanh.
+What cannot be fixed is the compressed byte stream: zlib versions differ, so a zip built on
+Windows and one built on the Linux CI may differ in sha256 with identical content. The right
+comparison is therefore entry by entry, which is what `tools/kiem-tra.py` does. Compression
+stays on because packs with images would reach the 25 MB size cap quickly without it.
+
+Other scripts load this file and may repoint the module globals `GOC`, `NGUON` and `RA`
+before calling `dong(pack_id)`, so those names and that function are a contract.
 """
 import hashlib
 import sys
 import zipfile
 from pathlib import Path
 
-GOC = Path(__file__).resolve().parent.parent    # tools/ -> gốc repo
-NGUON = GOC / "packs"
-RA = GOC / "dist"
-BO_QUA = ("__pycache__", ".git", ".DS_Store", ".pytest_cache")
-# Mốc thời gian cổ nhất zip biểu diễn được. Giá trị cụ thể không quan trọng, việc nó là
-# HẰNG SỐ mới quan trọng.
+GOC = Path(__file__).resolve().parent.parent   # repo root
+NGUON = GOC / "packs"                          # pack source folders
+RA = GOC / "dist"                              # release zips
+
+# Path parts that never go into a zip.
+BO_QUA = (".git", "__pycache__", ".pytest_cache", ".DS_Store")
+# Fixed timestamp for every entry. Its value does not matter, only that it never changes.
 NGAY_GHIM = (1980, 1, 1, 0, 0, 0)
+_FILE_MODE = 0o644 << 16   # a plain file, never a symlink
 
 
-def _phien_ban(src: Path) -> str:
-    """Đọc phiên bản trong manifest, để tên tệp mang luôn số bản.
+def phien_ban(folder: Path) -> str:
+    """The `version:` of a pack manifest ("0.0.0" when absent).
 
-    Tên có phiên bản là điều kiện để giữ được bản cũ: người dùng cần tải lại bản trước khi bản
-    mới hỏng, mà ghi đè một tệp thì bản trước biến mất khỏi mọi máy cùng lúc."""
-    for dong_ in (src / "naota-pack.yaml").read_text(encoding="utf-8").splitlines():
-        if dong_.strip().startswith("version:"):
-            return dong_.split(":", 1)[1].strip().strip('"' + "'")
+    The version is part of the zip name so old releases stay downloadable: overwriting one
+    file would take the previous version away from every machine at once."""
+    text = (folder / "naota-pack.yaml").read_text(encoding="utf-8")
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("version:"):
+            return stripped[len("version:"):].strip().strip("\"'")
     return "0.0.0"
 
 
+def ten_zip(pack_id: str, version: str) -> str:
+    return pack_id.replace(".", "-") + "-" + version + ".zip"
+
+
+def tep_dong_goi(folder: Path) -> list:
+    """The files of a pack folder that go into its zip, in zip order.
+
+    Order is by path components compared case-sensitively, the same on every OS. Sorting
+    Path objects directly would fold case on Windows only, so a zip built there listed its
+    entries in another order than the one built by CI on Linux."""
+    picked = [
+        path for path in folder.rglob("*")
+        if path.is_file() and not any(part in BO_QUA for part in path.parts)
+    ]
+    return sorted(picked, key=lambda path: path.relative_to(folder).parts)
+
+
+def viet_zip(folder: Path, target: Path) -> int:
+    """Write the zip of `folder` to `target`; returns the number of entries."""
+    files = tep_dong_goi(folder)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in files:
+            entry = zipfile.ZipInfo(path.relative_to(folder).as_posix(), NGAY_GHIM)
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = _FILE_MODE
+            archive.writestr(entry, path.read_bytes())
+    return len(files)
+
+
+def _shown(path: Path) -> str:
+    try:
+        return path.relative_to(GOC).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def dong(ten: str) -> Path:
-    src = NGUON / ten
-    if not (src / "naota-pack.yaml").is_file():
-        raise SystemExit(f"Không thấy {src / 'naota-pack.yaml'}")
-    ra = RA / f"{ten.replace('.', '-')}-{_phien_ban(src)}.zip"
-    ra.parent.mkdir(exist_ok=True)
-    n = 0
-    with zipfile.ZipFile(ra, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(src.rglob("*")):
-            if not p.is_file() or any(x in p.parts for x in BO_QUA):
-                continue
-            it = zipfile.ZipInfo(str(p.relative_to(src)).replace("\\", "/"), NGAY_GHIM)
-            it.compress_type = zipfile.ZIP_DEFLATED
-            it.external_attr = 0o644 << 16      # tệp thường, không phải liên kết mềm
-            z.writestr(it, p.read_bytes())
-            n += 1
-    b = ra.read_bytes()
-    print(f"{ra.relative_to(GOC)}  ({n} tệp, {len(b):,} byte)")
-    print("sha256:", hashlib.sha256(b).hexdigest())
-    print()
-    print("Dán vào index.json:")
-    print(f'  "download": {{"url": "dist/{ra.name}",')
-    print(f'               "sha256": "{hashlib.sha256(b).hexdigest()}",')
-    print(f'               "size": {len(b)}}}')
-    return ra
+    """Build the zip of pack `ten` from NGUON into RA and return its path."""
+    folder = NGUON / ten
+    if not (folder / "naota-pack.yaml").is_file():
+        raise SystemExit(f"Thư mục gói không có naota-pack.yaml: {folder}")
+    target = RA / ten_zip(ten, phien_ban(folder))
+    count = viet_zip(folder, target)
+    blob = target.read_bytes()
+    digest = hashlib.sha256(blob).hexdigest()
+    print(f"{_shown(target)}: {count} tệp, {len(blob):,} byte")
+    print(f"sha256 {digest}")
+    print("Mục `download` cho index.json:")
+    print(f'  {{"url": "dist/{target.name}", "sha256": "{digest}", "size": {len(blob)}}}')
+    return target
+
+
+def _available() -> list:
+    if not NGUON.is_dir():
+        return []
+    return sorted(d.name for d in NGUON.iterdir() if (d / "naota-pack.yaml").is_file())
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        co = sorted(d.name for d in NGUON.iterdir()
-                    if d.is_dir() and (d / "naota-pack.yaml").is_file()) if NGUON.is_dir() else []
-        raise SystemExit("Cách dùng: python dong-goi.py <tên thư mục gói>\nCó sẵn: "
-                         + (", ".join(co) or "chưa có gói nào"))
+        have = _available()
+        raise SystemExit("Cách dùng: python tools/dong-goi.py <mã gói>\nCác gói đang có: "
+                         + (", ".join(have) if have else "(chưa có gói nào)"))
     dong(sys.argv[1])

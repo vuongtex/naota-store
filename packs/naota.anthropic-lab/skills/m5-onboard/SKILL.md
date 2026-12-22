@@ -1,7 +1,7 @@
 ---
-name: "m5-onboard"
-description: "Onboard a freshly plugged-in M5Stack ESP32 device: detect, flash, first app."
-group: "Claude · Lab"
+name: m5-onboard
+description: "First-time setup of a newly plugged M5Stack ESP32: find it on USB, flash UIFlow 2.0, install the Claude Buddy apps."
+group: "Claude: Thử nghiệm"
 ---
 
 # M5Stack Onboarding
@@ -187,9 +187,11 @@ The skill runs on macOS, Linux, and Windows. Non-obvious bits:
 
 ---
 
-*Nguồn: [Anthropic](https://github.com/anthropics/claude-plugins-official) - `claude-plugins-official/plugins/cwc-makers/skills/m5-onboard` - giấy phép Apache-2.0.*
-*Đã sửa để chạy trên NAOTA: `description` được rút còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/cwc-makers/skills/m5-onboard`. Giấy phép Apache-2.0.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > End-to-end onboarding for a freshly-plugged-in M5Stack ESP32 device (Cardputer, Cardputer-Adv, Core, CoreS3, Stick) — detect on USB, flash UIFlow 2.0 firmware, and install the Claude Buddy MicroPython app bundle. Use whenever the user plugs in or wants to flash/provision/reset an M5Stack or ESP32 board, or says "m5-onboard go".

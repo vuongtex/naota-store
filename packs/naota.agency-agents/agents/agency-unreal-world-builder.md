@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-unreal-world-builder
-name: "Người dựng thế giới Unreal"
-role: "Thế giới mở và môi trường: World Partition, Landscape, cây cỏ thủ tục, HLOD và nạp màn chơi lớn liền mạch trong UE5."
+name: "Người dựng thế giới mở Unreal"
+role: "Dựng thế giới mở rộng lớn trong Unreal Engine 5: địa hình, cây cỏ tự mọc, tải cảnh dần dần. Người chơi đi khắp bản đồ mà không phải chờ màn hình tải."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Unreal World Builder"
-nguon: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-world-builder.md"
+ten_ban_dau: "Unreal World Builder"
+lay_tu: "msitarzewski/agency-agents/game-development/unreal-engine/unreal-world-builder.md"
 description: Open-world and environment specialist - Masters UE5 World Partition, Landscape, procedural foliage, HLOD, and large-scale level streaming for seamless open-world experiences
 color: green
 emoji: 🌍

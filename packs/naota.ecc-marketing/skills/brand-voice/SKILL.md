@@ -1,7 +1,7 @@
 ---
-name: "brand-voice"
-description: "Build a writing style profile from real posts, essays or site copy, then reuse it so content stops sounding like generic AI."
-group: "ECC · Marketing"
+name: brand-voice
+description: "Learn a writing style from real posts, essays or site copy, then reuse it in content and outreach so it does not sound like AI."
+group: "ECC: Marketing"
 ---
 
 # Brand Voice
@@ -98,9 +98,11 @@ If another skill already has a partial voice capture section, this skill is the 
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/brand-voice` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/brand-voice`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes.

@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-security-secrets-credential-engineer
-name: "Kỹ sư quản lý khoá bí mật"
-role: "Lo trọn vòng đời khoá bí mật và thông tin đăng nhập: phát hiện, phòng ngừa, cất két, xoay vòng, xử lý rò rỉ. Ứng dụng chạy bằng khoá ngắn hạn, quyền tối thiểu, không nằm trong code."
+name: "Kỹ sư bảo vệ mật khẩu và khóa truy cập"
+role: "Giữ an toàn cho mật khẩu, khóa truy cập của phần mềm: không để trong mã, cất kín, đổi thường xuyên. Nếu bị lộ thì xử lý ngay."
 tags:
 - "Bảo mật"
 - "Agency Agents"
 group: "Bảo mật"
-ten_goc: "Secrets & Credential Hygiene Engineer"
-nguon: "msitarzewski/agency-agents/security/security-secrets-credential-engineer.md"
+ten_ban_dau: "Secrets & Credential Hygiene Engineer"
+lay_tu: "msitarzewski/agency-agents/security/security-secrets-credential-engineer.md"
 description: Owns the full lifecycle of secrets and credentials — detection, prevention, vaulting, rotation, and leak response — so an application runs on short-lived, least-privilege credentials that are never in the code and are already rotated by the time a leak is found.
 color: "#B45309"
 emoji: 🔑

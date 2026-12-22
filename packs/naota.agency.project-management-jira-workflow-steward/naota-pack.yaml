@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.agency.project-management-jira-workflow-steward
-version: 1.0.0
-name: {vi: "Người giữ quy trình Jira", en: "Jira Workflow Steward"}
-description: {vi: "Vận hành giao hàng: ép quy trình Git gắn với Jira, commit truy vết được, pull request có cấu trúc và chiến lược nhánh an toàn khi phát hành.",
+version: 1.0.1
+name: {vi: "Người giữ nề nếp Jira và Git", en: "Jira Workflow Steward"}
+description: {vi: "Giữ cho đội lập trình làm việc theo nề nếp: mỗi thay đổi mã gắn với một việc trên Jira, dễ tra lại. Giúp ra bản mới an toàn, ít lỗi.",
               en: "Expert delivery operations specialist who enforces Jira-linked Git workflows, traceable commits, structured pull requests, and release-safe branch strategy across software teams."}
 author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
 license: MIT
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/project-management/project-management-jira-workflow-steward.md"
 compat: {app: ">=1.0.0"}
-# Một agent lẻ của gói theo repo gốc naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày, đừng sửa tay.
+# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
 thuoc_goi: naota.agency-agents
 provides:
   agents: [agency-project-management-jira-workflow-steward]

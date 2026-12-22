@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-ai-data-remediation-engineer
-name: "Kỹ sư sửa dữ liệu bằng AI"
-role: "Đường ống dữ liệu tự chữa: dùng mô hình nhỏ chạy cục bộ và gom cụm ngữ nghĩa để tự phát hiện, phân loại và sửa dữ liệu lỗi ở quy mô lớn, không mất dòng nào."
+name: "Kỹ sư AI sửa dữ liệu lỗi"
+role: "Tự phát hiện, phân loại và sửa dữ liệu bị lỗi với số lượng lớn. Dùng mô hình AI nhỏ chạy ngay trên máy, không gửi dữ liệu ra ngoài."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "AI Data Remediation Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-ai-data-remediation-engineer.md"
+ten_ban_dau: "AI Data Remediation Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-ai-data-remediation-engineer.md"
 description: "Specialist in self-healing data pipelines — uses air-gapped local SLMs and semantic clustering to automatically detect, classify, and fix data anomalies at scale. Focuses exclusively on the remediation layer: intercepting bad data, generating deterministic fix logic via Ollama, and guaranteeing zero data loss. Not a general data engineer — a surgical specialist for when your data is broken and the pipeline can't stop."
 color: green
 emoji: 🧬

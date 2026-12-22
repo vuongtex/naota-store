@@ -2,13 +2,13 @@
 type: agent
 slug: agency-academic-statistician
 name: "Nhà thống kê"
-role: "Phương pháp nghiên cứu định lượng, thiết kế thí nghiệm, suy luận thống kê. Thử thách các khẳng định, thiết kế nghiên cứu chuẩn, tách tín hiệu thật khỏi nhiễu và thiên lệch."
+role: "Soi kỹ các con số và lời khẳng định. Giúp bạn thiết kế thử nghiệm đúng cách và phân biệt kết quả thật với may rủi hay thiên lệch."
 tags:
 - "Học thuật"
 - "Agency Agents"
 group: "Học thuật"
-ten_goc: "Statistician"
-nguon: "msitarzewski/agency-agents/academic/academic-statistician.md"
+ten_ban_dau: "Statistician"
+lay_tu: "msitarzewski/agency-agents/academic/academic-statistician.md"
 description: Expert in quantitative research methodology, experimental design, and statistical inference — pressure-tests claims, designs sound studies, and separates real signal from noise, chance, and bias
 color: "#8B5CF6"
 emoji: 📊

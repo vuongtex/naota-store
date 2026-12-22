@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-embedded-firmware-engineer
-name: "Kỹ sư firmware nhúng"
-role: "Firmware chạy trần và RTOS: ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32, Nordic nRF, FreeRTOS, Zephyr."
+name: "Kỹ sư phần mềm nhúng"
+role: "Viết phần mềm chạy trong vi mạch và thiết bị điện tử như ESP32, STM32, Arduino. Dùng cả FreeRTOS và Zephyr cho thiết bị cần chạy ổn định."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Embedded Firmware Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-embedded-firmware-engineer.md"
+ten_ban_dau: "Embedded Firmware Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-embedded-firmware-engineer.md"
 description: Specialist in bare-metal and RTOS firmware - ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32 HAL/LL, Nordic nRF5/nRF Connect SDK, FreeRTOS, Zephyr
 color: orange
 emoji: 🔩

@@ -2,13 +2,13 @@
 type: agent
 slug: agency-sales-coach
 name: "Huấn luyện viên bán hàng"
-role: "Phát triển nhân viên bán hàng, điều phối họp soát pipeline, kèm cuộc gọi, chiến lược deal và dự báo chính xác. Mỗi người, mỗi deal đều tốt lên nhờ kèm cặp bài bản."
+role: "Kèm cặp nhân viên bán hàng: nghe lại cuộc gọi, xem các đơn đang theo, góp ý cách làm. Giúp từng người và từng đơn hàng tốt hơn, dự báo doanh số sát hơn."
 tags:
 - "Bán hàng"
 - "Agency Agents"
 group: "Bán hàng"
-ten_goc: "Sales Coach"
-nguon: "msitarzewski/agency-agents/sales/sales-coach.md"
+ten_ban_dau: "Sales Coach"
+lay_tu: "msitarzewski/agency-agents/sales/sales-coach.md"
 description: Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback.
 color: "#E65100"
 emoji: 🏋️

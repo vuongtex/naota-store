@@ -1,15 +1,15 @@
 format: naota-pack
 spec: 1
 id: naota.vercel-skills
-version: 1.0.2
-name: {vi: "Vercel: React và web", en: "Vercel: React and the web"}
-description: {vi: "Skill chính chủ của Vercel: thực hành tốt nhất cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết nội dung rõ ràng, và triển khai lên Vercel.",
-              en: "Vercel's official skills: React and Next.js best practices, React Native, view transitions, web interface design guidelines, clear writing, and deploying to Vercel."}
+version: 1.0.3
+name: {vi: "Vercel: React và làm web", en: "Vercel: React and web building"}
+description: {vi: "Bộ skill do Vercel làm: cách làm tốt cho React và Next.js, React Native, hiệu ứng chuyển trang, nguyên tắc thiết kế giao diện web, viết chữ rõ ràng và đưa web lên Vercel.",
+              en: "Skills made by Vercel: good practice for React and Next.js, React Native, view transitions, web interface guidelines, clear writing and deploying to Vercel."}
 author: {name: "Vercel", url: "https://github.com/vercel-labs/agent-skills"}
 license: MIT
 homepage: "https://github.com/vercel-labs/agent-skills"
 compat: {app: ">=1.0.0"}
-# Gói theo repo gốc: thư mục skills/ do tools/theo-goc.py chép nguyên văn, đừng sửa tay.
+# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
 upstream: {repo: "vercel-labs/agent-skills", ref: "main"}
 provides:
   skills: [composition-patterns, deploy-to-vercel, react-best-practices, react-native-skills, react-view-transitions, vercel-cli-with-tokens, vercel-optimize, web-design-guidelines, writing-guidelines]

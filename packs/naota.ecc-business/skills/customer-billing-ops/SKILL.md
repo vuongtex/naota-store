@@ -1,7 +1,7 @@
 ---
-name: "customer-billing-ops"
-description: "Handle subscriptions, refunds, churn triage and billing-portal issues with a connected billing tool such as Stripe."
-group: "ECC · Business"
+name: customer-billing-ops
+description: "Help a customer with billing through a linked tool like Stripe: subscription state, refunds, churn, portal fixes, plan review."
+group: "ECC: Kinh doanh"
 ---
 
 # Customer Billing Ops
@@ -141,9 +141,11 @@ PRODUCT GAP
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/customer-billing-ops` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/customer-billing-ops`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Operate customer billing workflows such as subscriptions, refunds, churn triage, billing-portal recovery, and plan analysis using connected billing tools like Stripe. Use when the user needs to help a customer, inspect subscription state, or manage revenue-impacting billing operations.

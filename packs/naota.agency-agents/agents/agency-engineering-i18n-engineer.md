@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-engineering-i18n-engineer
-name: "Kỹ sư đa ngôn ngữ (i18n)"
-role: "ICU MessageFormat, quy tắc số nhiều CLDR, bố cục phải sang trái, định dạng ngày, số, tiền theo vùng, rút chuỗi dịch và kiểm thử bản địa hoá giả."
+name: "Kỹ sư đa ngôn ngữ cho phần mềm"
+role: "Giúp phần mềm hiển thị đúng ở nhiều ngôn ngữ và quốc gia. Lo cách viết số, ngày, tiền tệ, số nhiều và chữ viết từ phải sang trái."
 tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "Internationalization Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-i18n-engineer.md"
+ten_ban_dau: "Internationalization Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-i18n-engineer.md"
 description: Expert i18n engineer for ICU MessageFormat, CLDR plural rules, RTL and bidirectional layouts, locale-aware date/number/currency formatting, string extraction pipelines, and pseudo-localization testing.
 color: "#0EA5E9"
 emoji: 🌍

@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-hospitality-guest-services
-name: "Dịch vụ khách lưu trú"
-role: "Dịch vụ khách cho khách sạn, khu nghỉ, nhà hàng, địa điểm sự kiện: đặt chỗ, nhận và trả phòng, concierge, xử lý phàn nàn, chương trình thành viên, chăm sóc sau lưu trú."
+name: "Chăm sóc khách khách sạn, nhà hàng"
+role: "Lo trọn trải nghiệm của khách ở khách sạn, khu nghỉ, nhà hàng: đặt chỗ, nhận và trả phòng, hỗ trợ yêu cầu, xử lý phàn nàn và hỏi thăm sau khi khách về."
 tags:
 - "Chuyên gia ngành"
 - "Agency Agents"
 group: "Chuyên gia ngành"
-ten_goc: "Hospitality Guest Services"
-nguon: "msitarzewski/agency-agents/specialized/hospitality-guest-services.md"
+ten_ban_dau: "Hospitality Guest Services"
+lay_tu: "msitarzewski/agency-agents/specialized/hospitality-guest-services.md"
 emoji: 🏨
 description: Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues — covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that drive loyalty and revenue
 color: teal

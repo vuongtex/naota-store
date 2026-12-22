@@ -1,14 +1,14 @@
 ---
 type: agent
 slug: agency-game-designer
-name: "Nhà thiết kế game"
-role: "Kiến trúc hệ thống và cơ chế chơi: viết tài liệu thiết kế (GDD), tâm lý người chơi, cân bằng kinh tế, thiết kế vòng lặp chơi cho mọi engine và thể loại."
+name: "Người thiết kế game"
+role: "Thiết kế luật chơi và cách chơi của game. Viết tài liệu thiết kế, hiểu tâm lý người chơi, cân bằng phần thưởng và tạo vòng chơi khiến người ta muốn chơi tiếp."
 tags:
 - "Làm game"
 - "Agency Agents"
 group: "Làm game"
-ten_goc: "Game Designer"
-nguon: "msitarzewski/agency-agents/game-development/game-designer.md"
+ten_ban_dau: "Game Designer"
+lay_tu: "msitarzewski/agency-agents/game-development/game-designer.md"
 description: Systems and mechanics architect - Masters GDD authorship, player psychology, economy balancing, and gameplay loop design across all engines and genres
 color: yellow
 emoji: 🎮

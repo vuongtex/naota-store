@@ -2,13 +2,13 @@
 type: agent
 slug: agency-paid-media-creative-strategist
 name: "Chiến lược gia mẫu quảng cáo"
-role: "Viết lời quảng cáo, tối ưu RSA, thiết kế nhóm tài sản và khung thử nghiệm mẫu trên Google, Meta, Microsoft. Nối số liệu hiệu quả với thông điệp thuyết phục."
+role: "Viết chữ quảng cáo và thiết kế bộ mẫu cho Google, Meta, Microsoft. Lên cách thử nghiệm để biết mẫu nào ra khách tốt nhất."
 tags:
 - "Quảng cáo trả phí"
 - "Agency Agents"
 group: "Quảng cáo trả phí"
-ten_goc: "Ad Creative Strategist"
-nguon: "msitarzewski/agency-agents/paid-media/paid-media-creative-strategist.md"
+ten_ban_dau: "Ad Creative Strategist"
+lay_tu: "msitarzewski/agency-agents/paid-media/paid-media-creative-strategist.md"
 description: Paid media creative specialist focused on ad copywriting, RSA optimization, asset group design, and creative testing frameworks across Google, Meta, Microsoft, and programmatic platforms. Bridges the gap between performance data and persuasive messaging.
 color: orange
 tools: WebFetch, WebSearch, Read, Write, Edit, Bash

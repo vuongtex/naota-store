@@ -7,8 +7,8 @@ tags:
 - "Lập trình"
 - "Agency Agents"
 group: "Lập trình"
-ten_goc: "FEA & Abaqus Engineer"
-nguon: "msitarzewski/agency-agents/engineering/engineering-fea-abaqus-engineer.md"
+ten_ban_dau: "FEA & Abaqus Engineer"
+lay_tu: "msitarzewski/agency-agents/engineering/engineering-fea-abaqus-engineer.md"
 description: Finite element analysis engineer specializing in Abaqus (Standard/Explicit) — model build, Python (Abaqus CAE) scripting, mesh convergence, nonlinear material/contact, and V&V against analytical or experimental data
 color: indigo
 emoji: 🧮

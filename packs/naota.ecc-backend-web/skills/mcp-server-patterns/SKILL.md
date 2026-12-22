@@ -1,7 +1,7 @@
 ---
-name: "mcp-server-patterns"
-description: "Build MCP servers with the Node/TypeScript SDK: tools, resources, prompts, Zod validation, stdio vs HTTP."
-group: "ECC · Backend & web"
+name: mcp-server-patterns
+description: "Build or debug an MCP server with the Node/TypeScript SDK: tools, resources, prompts, Zod checks, stdio or HTTP transport."
+group: "ECC: Backend và web"
 ---
 
 # MCP Server Patterns
@@ -70,9 +70,11 @@ Use **Zod** (or the SDK’s preferred schema format) for input validation.
 
 ---
 
-*Nguồn: [ECC](https://github.com/affaan-m/ECC) của Affaan Mustafa - `ECC/skills/mcp-server-patterns` - giấy phép MIT.*
-*Đã sửa để chạy trên NAOTA: `description` được viết lại còn ≤150 ký tự cho router của Naota; `group` được thêm cho trang Kỹ năng của Naota. Nội dung skill giữ nguyên bản gốc.*
+<!-- naota-goc -->
+**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/mcp-server-patterns`. Giấy phép MIT.
 
-*Mô tả gốc:*
+Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+
+Mô tả do tác giả viết:
 
 > Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP docs for latest API. Use when building or debugging an MCP server — tools, resources, prompts, validation, or transport choice.
