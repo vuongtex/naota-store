@@ -1,10 +1,11 @@
 # Daily refresh of the packs that follow their author's GitHub repo (theo-goc/*.json).
 #
 # The rules live at the top of tools/theo-goc.py. The job runs in two passes:
-#   pass 1  packs where only text changed (.md, data, images) are written and pushed to main, so
-#           every NAOTA install sees them the next time it reloads the store;
-#   pass 2  packs where a code file changed are written on the branch theo-goc/tu-dong and offered
-#           as a pull request; nothing reaches users until the owner has read and merged it.
+#   pass 1  packs where only pictures, fonts or pages written by the tool itself changed are pushed
+#           to main, so every NAOTA install sees them the next time it reloads the store;
+#   pass 2  packs where anything else changed, skill and agent text included, are written on the
+#           branch theo-goc/tu-dong and offered as a pull request; nothing reaches users until the
+#           owner has read and merged it.
 # tools/kiem-tra.py runs before every push; if it fails, nothing is pushed.
 # Packs whose config says "tat": true are skipped by the tool itself.
 name: Theo repo gốc
@@ -41,7 +42,7 @@ jobs:
           git config user.name "naota-store-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: "Pass 1: build text-only changes"
+      - name: "Pass 1: build harmless changes"
         id: text
         run: python tools/theo-goc.py --text-only
       - name: "Pass 1: check the store, push to main"
@@ -71,11 +72,14 @@ jobs:
           set -e
           python tools/kiem-tra.py
           git add -A
-          git commit -q -m "Theo repo gốc: $SUMMARY (có tệp mã)"
+          git commit -q -m "Theo repo gốc: $SUMMARY (cần đọc)"
           git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
           state="$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null || true)"
           if [ "$state" != "OPEN" ]; then
+            # GitHub may forbid Actions to open pull requests (a repo setting). The branch is
+            # already pushed, so point at it instead of turning the whole job red every day.
             gh pr create --base main --head "$BRANCH" \
-              --title "Theo repo gốc: $SUMMARY (có tệp mã, cần đọc trước khi trộn)" \
-              --body "Repo của tác giả đã đổi tệp mã trong skill. Hãy đọc phần thay đổi rồi mới trộn. Naota chỉ thấy bản mới sau khi PR này vào main. Danh sách tệp mã có trong log của job Theo repo gốc."
+              --title "Theo repo gốc: $SUMMARY (cần đọc trước khi trộn)" \
+              --body "Repo của tác giả đã đổi lời dặn hoặc tệp mã. Hãy đọc phần thay đổi rồi mới trộn. Naota chỉ thấy bản mới sau khi PR này vào main. Danh sách tệp cần đọc có trong log của job Theo repo gốc." \
+              || echo "::warning::Chưa mở được pull request. Đọc và trộn nhánh $BRANCH ở https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
           fi

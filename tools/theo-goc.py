@@ -97,9 +97,11 @@ id) and no `upstream`, so only the bundle shows in the Store's suggested list.
 When a human must look
 ----------------------
 Every pack in the store is read before it is merged. The daily job keeps that rule by splitting:
-  - only text changed (.md, .txt, data, images, html/css templates): pushed straight to main;
-  - a code file changed or appeared (scripts, .py, .js ...): written on a side branch with a
-    pull request, so NAOTA never sees it before the owner merged it.
+  - only pictures, fonts or pages this tool writes itself changed: pushed straight to main;
+  - anything else changed or appeared, text included: written on a side branch with a pull
+    request, so NAOTA never sees it before the owner merged it. A skill or agent text is an
+    instruction to an AI holding the owner's tools: if an author's account is taken over, one
+    changed sentence is enough, so text is not safer than a script here.
 The tool reports the held-back packs through $GITHUB_OUTPUT (`cho_doc=`), see the workflow.
 
 Copy rules, refuse by default
@@ -157,12 +159,14 @@ OWN_KEYS = frozenset({"type", "slug", "name", "role", "tags", "group", LABEL_NAM
 JUNK_DIRS = frozenset({"__pycache__", ".git", ".DS_Store", ".pytest_cache", "node_modules"})
 SECRET_NAMES = frozenset({".env", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"})
 SECRET_SUFFIXES = (".pem", ".p12", ".pfx", ".key", ".ppk")
-# A change limited to these suffixes needs no review. HTML/CSS count as text: inside a skill they
-# are page templates for the AI to imitate, not something NAOTA runs.
-TEXT_SUFFIXES = (".md", ".txt", ".json", ".yaml", ".yml", ".geojson", ".csv", ".png", ".jpg",
-                 ".jpeg", ".webp", ".gif", ".svg", ".html", ".css", ".dot", ".ttf", ".otf",
-                 ".woff", ".woff2")
+# Only pictures and fonts may change without review. In this store text IS what runs: a SKILL.md or
+# an agent file is an order to an AI that holds the owner's tools, and a template or a licence can
+# change what customers may do. SVG and HTML can carry scripts, so they wait too.
+INERT_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ttf", ".otf", ".woff", ".woff2")
+# File stems that are never a flat skill or an agent, whatever folder they sit in.
 TEXT_STEMS = frozenset({"LICENSE", "NOTICE", "README", "AUTHORS", "CHANGELOG"})
+# Written by this tool from the store's own config, not by the upstream author.
+OWN_DOCS = frozenset({"docs/NGUON.md", "docs/GIAY-PHEP.md"})
 MAX_FILES, MAX_FILE_BYTES, MAX_PACK_BYTES = 500, 5 * 1024 * 1024, 40 * 1024 * 1024
 CARD_KEYS = ("name", "description", "author", "category", "category_label", "license")
 
@@ -897,18 +901,17 @@ def write_bundle_entry(pid: str, cfg: dict, version: str, names: list, commit: s
 
 # ---------------------------------------------------------------------------- sync
 
-def _code_changes(changed) -> list:
-    return sorted(p for p in changed
-                  if not p.lower().endswith(TEXT_SUFFIXES) and not p.startswith("docs/")
-                  and Path(p).stem.upper() not in TEXT_STEMS)
+def _to_review(changed) -> list:
+    """Changed files a person has to read before customers get them."""
+    return sorted(p for p in changed if p not in OWN_DOCS and not p.lower().endswith(INERT_SUFFIXES))
 
 
 def sync_pack(pid: str, check_only: bool = False, today: str = "", text_only: bool = False) -> dict:
     """Sync one pack. Returns {id, changed, needs_review, version, commit, code_files,
     changed_files, split_count, written, skipped}.
 
-    text_only: when a code file changed, only report; CI then pushes the text-only packs
-    straight away and sends the held-back ones through a pull request."""
+    text_only: when a file that needs reading changed, only report; CI then pushes the harmless
+    changes straight away and sends the held-back ones through a pull request."""
     today = today or datetime.date.today().isoformat()
     cfg = load_config(pid)
     if cfg.get("tat"):
@@ -934,7 +937,7 @@ def sync_pack(pid: str, check_only: bool = False, today: str = "", text_only: bo
             return dict(base, changed=True, needs_review=False, version=current_version(folder),
                         code_files=[], changed_files=0, split_count=count, written=True)
         changed = {k for k in set(before) | set(after) if before.get(k) != after.get(k)}
-        code = _code_changes(changed)
+        code = _to_review(changed)
         version = next_version(current_version(folder))
         result = dict(base, changed=True, needs_review=bool(code), version=version, code_files=code,
                       changed_files=len(changed))
@@ -1226,7 +1229,7 @@ def _report_line(r: dict) -> str:
         return f"{r['id']}: giống repo gốc ({r['commit'][:7]})"
     text = f"{r['id']}: bản mới {r['version']} từ {r['commit'][:7]}, {r['changed_files']} tệp đổi"
     if r["needs_review"]:
-        text += f", có tệp mã cần đọc trước: {', '.join(r['code_files'][:10])}"
+        text += f", có tệp cần đọc trước: {', '.join(r['code_files'][:10])}"
     if r.get("split_count"):
         text += f", {r['split_count']} gói lẻ thêm/đổi/bỏ"
     return text + ("" if r["written"] else ", CHƯA ghi")

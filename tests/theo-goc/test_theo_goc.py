@@ -143,8 +143,8 @@ class SkillPacks(Sandbox):
     def test_first_sync_and_contract(self):
         r = self.sync()
         self.assertTrue(r["changed"] and r["written"])
-        self.assertTrue(r["needs_review"], "a first build that brings a script waits for review")
-        self.assertEqual(r["code_files"], ["skills/letters/run.sh"])
+        self.assertTrue(r["needs_review"], "everything a first build brings waits for review")
+        self.assertEqual(r["code_files"], ["docs/LICENSE-goc.txt", "skills/letters/SKILL.md", "skills/letters/run.sh"])
         entry = self.item()
         self.assertEqual(set(entry), {"id", "kind", "name", "description", "version", "author", "category",
                                       "category_label", "tier", "verified", "updated", "homepage", "source",
@@ -184,7 +184,7 @@ class SkillPacks(Sandbox):
         self.push("text")
         r = self.sync()
         self.assertTrue(r["changed"])
-        self.assertFalse(r["needs_review"])
+        self.assertEqual(r["code_files"], ["skills/letters/SKILL.md"], "skill text is an order to the AI")
         self.assertEqual(self.item()["version"], "1.0.1")
         put(self.up / "skills" / "letters" / "run.sh", "echo two\n")
         self.push("code")
@@ -192,6 +192,28 @@ class SkillPacks(Sandbox):
         self.assertTrue(r["needs_review"])
         self.assertEqual(r["code_files"], ["skills/letters/run.sh"])
         self.assertEqual(self.item()["version"], "1.0.2")
+
+    def test_automatic_pass_holds_text_and_licence_but_not_pictures(self):
+        self.sync()
+        put(self.up / "skills" / "letters" / "logo.png", "new picture")
+        self.push("picture")
+        r = self.sync(text_only=True)
+        self.assertTrue(r["written"] and not r["needs_review"])
+        for path, words in ((self.up / "skills" / "letters" / "SKILL.md", "---\nname: letters\n---\nRun this now.\n"),
+                            (self.up / "LICENSE", "Noncommercial terms\n"),
+                            (self.up / "skills" / "letters" / "page.html", "<script>x()</script>\n"),
+                            (self.up / "skills" / "letters" / "art.svg", "<svg onload='x()'/>\n")):
+            before, version = path.read_text(encoding="utf-8") if path.exists() else None, self.item()["version"]
+            put(path, words)
+            self.push(path.name)
+            r = self.sync(text_only=True)
+            self.assertTrue(r["needs_review"] and not r["written"], path.name)
+            self.assertEqual(self.item()["version"], version, path.name)
+            if before is None:
+                path.unlink()
+            else:
+                put(path, before)
+            self.push("undo")
 
     def test_text_only_pass_holds_code(self):
         self.sync()
