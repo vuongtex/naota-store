@@ -9,7 +9,7 @@ format: naota-pack
 spec: 1
 
 id: naota.gate
-version: 2.1.1
+version: 2.1.2
 replaces:
   - naota.naota-trong-chatgpt
 
@@ -17,8 +17,8 @@ name:
   vi: Naota Gate
   en: Naota Gate
 description:
-  vi: Cổng để ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại trên Naota và cho bạn lời khuyên. Bạn đồng ý thì nó nhắn thẳng vào khung chat để Naota làm tiếp. Bạn thấy được tiến độ, và lần sau Naota vẫn nhớ. Cần Naota 1.1.0 trở lên, có mật khẩu quản trị và tên miền https.
-  en: A door that lets ChatGPT, Claude and other AIs work with Naota. The AI reads your Naota chats and gives you advice. When you agree, it posts straight into the chat and Naota takes it from there. You can follow the progress, and Naota still remembers it next time. Needs Naota 1.1.0 or newer, an admin password and an https domain.
+  vi: "Cổng để ChatGPT, Claude và AI khác làm việc cùng Naota. AI đó đọc hội thoại trên Naota và cho bạn lời khuyên. Bạn đồng ý thì nó nhắn thẳng vào khung chat để Naota làm tiếp. Bạn thấy được tiến độ, và lần sau Naota vẫn nhớ. Cần Naota 1.1.0 trở lên, có mật khẩu quản trị và tên miền https."
+  en: "Lets ChatGPT, Claude and other AIs work with Naota. The AI reads your Naota chats and gives advice. When you agree, it posts into the chat and Naota carries on from there. Needs Naota 1.1.0 or newer, an admin password and an https domain."
 
 author:
   name: Naota

@@ -167,7 +167,7 @@ class Release(TempStore):
         self.assertEqual(index["updated"], "2026-12-22")
         self.assertEqual(entry["download"], {"url": "dist/naota-demo-1.0.1.zip",
                                              "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)})
-        self.assertEqual(entry["name"], {"vi": "Tên mới", "en": "Old name"})
+        self.assertEqual(entry["name"], {"vi": "Tên mới"}, "the index repeats the manifest, nothing more")
         self.assertEqual(entry["description"], {"vi": "Mô tả mới", "en": "New text"})
 
     def test_plugin_with_other_version_untouched(self):
