@@ -1,6 +1,6 @@
 ---
 name: Lên đơn TTS Dropship
-description: "Lên đơn trên sàn TTS Dropship: tìm hàng, đọc địa chỉ trong tin khách, không tạo khách trùng, báo phí ship, xem trước rồi mới tạo đơn, xem tiền về."
+description: "Lên đơn sàn TTS Dropship: tìm hàng, đọc địa chỉ trong tin khách, báo phí ship, xem trước rồi mới tạo đơn, không để ra hai đơn, xem tiền về."
 description_en: "TTS dropship orders: find products, read the address in a customer message, no duplicate customers, ship quotes, preview before ordering, payouts."
 group: Bán hàng
 ---
@@ -17,7 +17,19 @@ Cũng dùng cho các câu như: "tìm mẫu váy nào lãi cao", "bỏ mẫu nà
 
 Sàn khác (Pancake POS, Shopify, TikTok Shop) có kết nối riêng, không dùng skill này.
 
-## Bốn điều phải nhớ trước
+## Trước hết: kết nối phải cho phép
+
+Mức quyền của chính kết nối TTS Dropship quyết định, không phải mức của cuộc chat:
+
+- **Chỉ xem** (mặc định khi mới nối): chỉ đọc. Mọi việc ghi đều bị chặn.
+- **Viết nháp**: thêm giỏ hàng, khách, địa chỉ, bài đăng, hàng đã lưu. Chưa lên đơn được.
+- **Được làm hết**: thêm tạo đơn, huỷ đơn, đánh giá, khiếu nại, xoá bài đăng.
+
+Tool báo kết nối chưa đủ mức thì nói người dùng: vào trang Kết nối, tới TTS Dropship, bấm **Sửa
+quyền**, chọn mức cần. Ai chưa từng đổi thì đang ở Chỉ xem. Việc này chủ tự bấm. Đừng thử đường
+khác để lách.
+
+## Năm điều phải nhớ trước
 
 1. **Đơn đã tạo thì không sửa được.** Sai một chữ trong địa chỉ là phải huỷ rồi lên lại, mà
    huỷ nhiều thì tài khoản bán bị mất uy tín. Vì vậy công sức dồn hết vào bước kiểm trước khi
@@ -27,6 +39,9 @@ Sàn khác (Pancake POS, Shopify, TikTok Shop) có kết nối riêng, không d�
    cho người dùng biết từ đầu.
 4. **Ba loại giá.** `dropship_price` là giá nhập (bạn trả sàn). `market_price` là giá gợi ý bán
    cho khách. `dropship_profit` là lãi gợi ý, bằng giá gợi ý trừ giá nhập.
+
+5. **Chưa rõ kết quả thì coi như đơn có thể đã có.** Mạng đứt hay sàn báo lỗi lúc đang gửi thì
+   không tạo lại, cũng không đổi vài chữ để lách. Xem mục "Khi không rõ đơn đã tạo chưa".
 
 Riêng tên trường địa chỉ: trên sàn này `city` là tỉnh, `province` là quận. Tool đã tự đổi.
 Khi gọi `tts_customer_write`, cứ đưa `province` = tỉnh, `district` = quận, `ward` = phường.
@@ -65,9 +80,15 @@ chọn mục đầu.
 **Bước 7. Xem trước, rồi mới tạo.** Gọi `tts_create_order` KHÔNG kèm `confirm`, với `shop_id`,
 `customer_phone` (thêm `customer_address_id` nếu khách có nhiều địa chỉ), `line_items` như bước
 5 và `shipping_rate` là nguyên mục đã chọn ở bước 6. Tool tự lấy `cart_token`, tự kiểm variant,
-giá, tồn kho, rồi trả về bản xem trước. Đọc to bản đó cho người dùng: tên người nhận, số điện
-thoại, địa chỉ đầy đủ, từng món, phí ship, tổng khách trả, lãi ước tính. Người dùng đồng ý thì
-gọi lại với đúng các tham số cũ và thêm `confirm=true`.
+giá, tồn kho, rồi trả về bản xem trước. Đọc to bản đó cho người dùng: tài khoản bán
+(`tai_khoan`), tên người nhận, số điện thoại, địa chỉ đầy đủ, từng món, phí ship, tổng khách
+trả, lãi ước tính. Có `DON_CHUA_RO` hay `canh_bao` thì đọc trước tiên. Người dùng đồng ý thì gọi
+lại với đúng các tham số cũ, thêm `confirm=true` và `preview_token` lấy từ bản xem trước.
+
+- `confirm` phải là giá trị `true` thật. Chữ "true", số 1 hay "yes" đều không tính.
+- Bản xem trước dùng một lần, trong 30 phút. Đổi hàng, số lượng, giá, địa chỉ, phí ship, ghi
+  chú hay tài khoản thì xem trước lại từ đầu.
+- Chỉ khi trong kết quả có `ok=true` và `ma_don` thì mới được nói là đã lên đơn.
 
 ## Mấy tình huống riêng khi lên đơn
 
@@ -76,10 +97,27 @@ gọi lại với đúng các tham số cũ và thêm `confirm=true`.
 - **Giỏ nhiều shop:** đưa mảng `orders`, mỗi phần tử một shop. Kết quả báo riêng từng đơn. Đơn
   nào lỗi thì chỉ lên lại đúng đơn đó, sau khi xem `tts_orders action=list`, vì các đơn đã tạo
   là đơn thật.
-- **Gọi lại y hệt một đơn vừa tạo:** tool tự chặn. Chỉ khi khách thật sự đặt thêm mới đưa
-  `allow_repeat=true`.
+- **Gọi lại y hệt một đơn vừa tạo** (cùng khách, cùng hàng): tool tự chặn trong 30 phút. Chỉ khi
+  khách thật sự đặt thêm mới xem trước lại rồi đưa `allow_repeat=true`.
+- **Đơn từ sàn khác** (TikTok Shop...): luôn đưa `source_identifier` là mã đơn bên đó. Hai mã khác
+  nhau là hai đơn, dù hàng giống hệt. Cùng một mã và cùng hàng thì bị chặn trong 30 ngày.
+- **Số lượng** phải là số nguyên từ 1 trở lên.
 - **Ai trả ship:** mặc định khách trả, phí ship cộng vào tiền thu hộ. Người dùng muốn bao ship
   cho khách thì thêm `dropshipper_pays_shipping=true`; phí ship trừ vào lãi.
+
+## Khi không rõ đơn đã tạo chưa
+
+Kết quả có `chua_ro=true` nghĩa là lệnh đã gửi đi mà không biết sàn có nhận không. Đơn có thể đã
+nằm trên sàn. Làm đúng thứ tự này:
+
+1. Báo ngay cho người dùng, mời họ mở https://dropship.thitruongsi.com/orders để xem.
+2. Muốn Naota xem lại thì xem trước rồi gọi `confirm=true` như cũ. Tool KHÔNG gửi lại mà tự tìm
+   đơn trong danh sách của sàn. Thấy thì trả `tim_thay_tren_san=true` kèm mã đơn: xong, đơn đã có.
+3. Chưa thấy thì chưa phải là không có, vì sàn có thể hiện đơn chậm. Tool bắt chờ 15 phút.
+4. Hết giờ chờ, vẫn không thấy, và **chính người dùng** đã tự xem trên sàn rồi bảo gửi lần nữa:
+   xem trước lại, rồi gọi với `confirm=true` và `create_again_after_check=true`. Không bao giờ tự
+   đưa tham số này khi người dùng chưa nói.
+5. Có `co_the_la` là sàn có đơn trông giống. Đưa các mã đó cho người dùng xem, không tạo thêm.
 
 ## Việc hằng ngày khác
 
@@ -106,8 +144,10 @@ Gói này không có lệnh rút tiền, và cố ý như vậy. Muốn rút th�
 - **Tạo khách mà chưa tìm.** Tool có chặn trùng số, nhưng vẫn nên tìm trước để dùng lại đúng
   địa chỉ cũ.
 - **Đoán `variant_id`.** Luôn lấy từ `tts_products action=get`.
-- **Gửi lại lệnh tạo đơn sau lỗi mạng.** Câu lỗi có chữ "KHÔNG BIẾT sàn đã nhận lệnh hay chưa"
-  nghĩa là đơn có thể đã nằm trên sàn. Xem `tts_orders action=list` trước, đừng gọi lại ngay.
+- **Gửi lại lệnh tạo đơn sau lỗi mạng.** Đơn có thể đã nằm trên sàn. Làm theo mục "Khi không rõ
+  đơn đã tạo chưa".
+- **Đổi giá hay ghi chú để tool cho qua.** Tool nhận ra cùng khách, cùng hàng và vẫn chặn. Đừng
+  thử tạo đơn bằng tool khác.
 - **Vội kết luận "sàn đổi API".** Chạy `tts_health_check` trước. Nó cho biết lỗi là do token,
   do sàn đổi tên trường GraphQL, hay do sàn đổi hẳn đường gọi.
 
@@ -126,7 +166,10 @@ https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md
 
 ## Việc chạy nền
 
-Một loop không bao giờ được tự gọi `tts_create_order`, `tts_cancel_order` hay
-`tts_order_action`, kể cả khi kết nối đang ở Toàn quyền. Loop chỉ được đọc: theo dõi đường đi
-của đơn, báo đơn nằm quá lâu ở `wait_confirm`, báo tiền sắp về. Lên đơn thì luôn phải có người
-nhìn bản xem trước.
+Việc lặp lại, nhắc hẹn, việc đã giao hay bước của đội đều không tạo đơn, huỷ đơn, đánh giá hay
+khiếu nại được: tool chặn khi không có người đang chat, kể cả lúc kết nối ở Được làm hết. Đừng
+hẹn giờ những việc này. Việc nền nên dùng để đọc: theo dõi đường đi của đơn, báo đơn nằm quá lâu ở
+`wait_confirm`, báo tiền sắp về.
+
+Tool nói không nhận ra ai đang chat thì thường do bộ não đang chọn là Grok Build. Mời người dùng
+đổi sang bộ não khác rồi làm lại từ bước xem trước.

@@ -30,25 +30,42 @@ Facts learned from the live marketplace that shape the code
 
 Safety rules enforced in code, not in prose
 -------------------------------------------
+* The connection's own permission counts (Ket noi page, "Sua quyen"), whatever the chat level:
+  readonly refuses every write, safe allows the `safe` tools, only full may touch orders. It is
+  read again right before each request (`_send_block`), keyed on the request itself, so no tool
+  can reach an order endpoint by another road. A missing or unknown permission is readonly.
+* Creating, cancelling, rating and complaining need a person in the chat. Loops, reminders,
+  Kanban jobs and team steps are refused, and so is a call whose origin the app cannot name.
 * Orders cannot be edited once created. `tts_create_order`, `tts_cancel_order`,
   `tts_order_action` and `tts_listing_delete` return a preview first and touch nothing until
-  they are called again with `confirm=true`.
+  they are called again with `confirm` set to the boolean true (text such as "true" is refused).
+  An order also needs a stored preview of exactly the same content, account included.
+* A create request is written to disk BEFORE it is sent (`orders/` in the plugin data folder).
+  When the outcome is unknown the record stays and blocks: the marketplace's order list is read
+  first, and a new attempt needs a waiting time plus `create_again_after_check=true`.
 * A write is never resent after it may have reached the server (5xx or a dropped connection
-  after sending), because a resent order is a second real order. Only reads are retried.
+  after sending), because a resent order is a second real order. A create request is never
+  resent at all, except after a 401, which says that the server did not process it.
 * There is no money withdrawal and no bank account editing. Image search, TikTok Shop sync and
   waybill download are left out on purpose: their request bodies were never verified.
 """
 from __future__ import annotations
 
 import json
+import math
+import os
 import re
 import time
 from base64 import urlsafe_b64decode
+from contextvars import ContextVar
+from datetime import datetime, timedelta, timezone
+from functools import wraps
 from hashlib import sha256
 from pathlib import Path
 from unicodedata import category as _char_category
 from unicodedata import normalize as _unicode_normalize
 from urllib.parse import quote
+from uuid import uuid4
 
 CONNECTOR_ID = "tts-dropship"
 API_BASE = "https://api.thitruongsi.com"
@@ -70,6 +87,16 @@ _FRESH_TTL = 300
 _REPLY_CAP = 40000
 # Repeating an identical order within this window is refused unless allow_repeat=true.
 _REPEAT_WINDOW = 1800
+# The same rule for an order that carries another marketplace's order code: such a code is one
+# sale, so the same code with the same goods stays refused much longer.
+_REPEAT_WINDOW_CODED = 30 * 24 * 3600
+# A stored preview may be confirmed for this long.
+_PREVIEW_TTL = 1800
+# After an unknown outcome, a new attempt is possible only this long after the last sending. The
+# marketplace may list a new order late, so an empty list right away proves nothing.
+_UNKNOWN_WAIT = 900
+# Finished order records are deleted after this long. Records of unknown outcome are kept.
+_RECORD_KEEP = 90 * 24 * 3600
 # The location catalogue is cached this long.
 _CATALOGUE_TTL = 12 * 3600
 
@@ -77,10 +104,18 @@ _CATALOGUE_TTL = 12 * 3600
 _JWT_PATTERN = re.compile(r"eyJ[\w-]{4,}\.[\w-]{4,}\.[\w-]*", re.ASCII)
 
 _pace = {"last": 0.0}
-_fresh = {"token": "", "at": 0.0}
-_type_cache: dict = {}
-_catalogue_cache = {"data": None, "at": 0.0}
-_recent_orders: dict = {}   # order fingerprint -> (created_at, order code)
+# Every cache below is keyed by (connection id, hash of that connection's credentials), so a value
+# learned with one account can never serve another one.
+_fresh: dict = {}             # account key -> (renewed token, time)
+_type_cache: dict = {}        # (account key, type name) -> fields
+_catalogue_cache: dict = {}   # account key -> (location tree, time)
+_account_cache: dict = {}     # account key -> (name and marketplace id, time)
+# Account key after a renewal -> account key before it. Renewing changes the stored tokens but not
+# the account; anything else that changes them (the owner pastes new ones) starts a new account.
+_same_account: dict = {}
+_sending_now: set = set()     # order records this process is sending at the moment
+# The account a multi-request tool call is tied to; None = whatever connection is active.
+_pinned: ContextVar = ContextVar("naota_tts_account", default=None)
 
 
 # ---------------------------------------------------------------------------
@@ -142,6 +177,122 @@ def _blank(value) -> bool:
     return value is None or value == ""
 
 
+class _Problem(str):
+    """Error text that also says what became of the request: "not_sent" (nothing left this
+    machine), "refused" (the server answered that it did not do it) or "unknown"."""
+    outcome = "not_sent"
+
+    def __new__(cls, text, outcome="not_sent"):
+        made = super().__new__(cls, text)
+        made.outcome = outcome
+        return made
+
+
+def _is_true(value) -> bool:
+    """Only the JSON boolean counts. "false", "true", 1 and "yes" are all no."""
+    return value is True
+
+
+_PATH_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", re.ASCII)
+
+
+def _id_problem(name, value) -> str:
+    """Why `value` may not be used as an id inside a URL path, or an empty string. Without this
+    check an id such as "../../orders/9" would turn a harmless call into another endpoint."""
+    if _PATH_ID.fullmatch(str(value)):
+        return ""
+    return (f"'{name}' không đúng dạng mã của sàn. Mã chỉ gồm chữ không dấu, số, dấu gạch ngang "
+            "và gạch dưới. Hãy lấy lại mã từ kết quả tìm kiếm. Chưa gửi gì lên sàn.")
+
+
+def _whole_number(value):
+    """A whole number given as 2, 2.0 or "2"; None for anything else (True, 1.5, "hai")."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value) if value.is_integer() else None
+    if isinstance(value, str) and re.fullmatch(r"-?[0-9]{1,9}", value.strip()):
+        return int(value)
+    return None
+
+
+def _positive_quantity(value):
+    """Order quantity: 1 when left out, None when it is not a whole number above zero."""
+    if value is None:
+        return 1
+    number = _whole_number(value)
+    return number if number and number > 0 else None
+
+
+def _price_or_none(value):
+    """A finite price above zero, else None. NaN would slip past every `<` comparison."""
+    if isinstance(value, bool):
+        return None
+    number = _num(value, math.nan)
+    return number if math.isfinite(number) and number > 0 else None
+
+
+# ---------------------------------------------------------------------------
+# Who may do what: the connection's permission and the origin of the call
+# ---------------------------------------------------------------------------
+_RANK = {"readonly": 0, "safe": 1, "full": 2}
+# Names as the Ket noi page shows them, with the older names this pack's guide still uses.
+_PERM_NAMES = {"readonly": "Chỉ xem (Chỉ đọc)", "safe": "Viết nháp (Ghi nháp)",
+               "full": "Được làm hết (Toàn quyền)"}
+
+
+def _conn_perm(conn) -> str:
+    perm = (conn or {}).get("perm")
+    return perm if isinstance(perm, str) and perm in _RANK else "readonly"
+
+
+def _perm_problem(conn, needed) -> str:
+    """Empty when the connection itself allows `needed`, else what to change and where."""
+    has = _conn_perm(conn)
+    if _RANK[has] >= _RANK[needed]:
+        return ""
+    label = str((conn or {}).get("label") or "TTS Dropship")
+    what = "tạo đơn, huỷ đơn và các việc không làm lại được" if needed == "full" \
+        else "sửa giỏ, tạo khách, viết bài và các việc ghi khác"
+    return (f"Kết nối '{label}' đang ở mức '{_PERM_NAMES[has]}' nên Naota không được phép {what}. "
+            "Chưa gửi gì lên sàn. Muốn cho phép: mở trang Kết nối, tới TTS Dropship, bấm Sửa "
+            f"quyền rồi chọn '{_PERM_NAMES[needed]}'. Mức mặc định khi mới nối là "
+            f"'{_PERM_NAMES['readonly']}', nên ai chưa từng đổi thì phải đổi một lần. Đổi mức "
+            "của cuộc chat không thay được mức của kết nối. Chỉ chủ tài khoản mới nên đổi.")
+
+
+# Channels of turns that Naota runs by itself (server/turn_context.py in the app).
+_SELF_RUN = frozenset({"background", "kanban", "loop", "pulse", "reminder", "scout", "team"})
+_NO_PERSON = ("Naota không lên đơn, huỷ đơn, đánh giá hay khiếu nại khi không có người đang chat, "
+              "kể cả khi kết nối cho làm hết. Chưa gửi gì lên sàn. ")
+
+
+def _origin_problem() -> str:
+    """Empty when a person is behind this call, else why orders are off limits here.
+
+    The app stamps every turn (turn_context). A turn it cannot name is refused as well: some
+    engines do not pass the stamp yet, and a background job on such an engine looks the same as
+    the owner chatting on it."""
+    try:
+        import turn_context
+        turn = turn_context.current()
+    except Exception:
+        turn = None
+    if not isinstance(turn, dict):
+        return (_NO_PERSON + "Lần gọi này không cho biết ai đang chat nên Naota dừng lại cho "
+                "chắc. Hay gặp khi bộ não đang chọn là Grok Build, hoặc lệnh đến từ một ứng dụng "
+                "ngoài. Hãy chat trên Naota với bộ não khác (Claude, ChatGPT hay loại dùng API "
+                "key) rồi làm lại từ bước xem trước.")
+    if turn.get("job") or turn.get("execution") or turn.get("kenh") in _SELF_RUN:
+        return (_NO_PERSON + "Đây là việc chạy nền. Hãy báo lại cho chủ, để chủ xem trước và đồng "
+                "ý ngay trong cuộc chat.")
+    if turn.get("la_chu") or turn.get("bot_id"):
+        return ""
+    return _NO_PERSON + "Lần gọi này không đến từ cuộc chat của chủ."
+
+
 # ---------------------------------------------------------------------------
 # Connection card and token lifecycle
 # ---------------------------------------------------------------------------
@@ -169,6 +320,32 @@ def _connection_secrets(conn) -> dict:
     if store is None:
         return {}
     return store.connection_secrets(conn["id"]) or {}
+
+
+def _credential_key(conn, secrets) -> tuple:
+    """(connection id, hash of the credentials exactly as stored now)."""
+    cid = str(conn.get("id") or "")
+    blob = json.dumps([cid, str(secrets.get("access_token") or "").strip(),
+                       str(secrets.get("refresh_token") or "").strip()])
+    return cid, sha256(blob.encode()).hexdigest()
+
+
+def _account_key(conn, secrets) -> tuple:
+    """`_credential_key`, followed back through renewals to the credentials the owner pasted, so
+    it changes only when somebody replaces them."""
+    key = _credential_key(conn, secrets)
+    return _same_account.get(key, key)
+
+
+def _active_key():
+    """Account key of the connection in use now, None when nothing is connected."""
+    conn = _active_connection()
+    return _account_key(conn, _connection_secrets(conn)) if conn else None
+
+
+def _fresh_token(key) -> str:
+    token, at = _fresh.get(key) or ("", 0.0)
+    return token if token and time.time() - at < _FRESH_TTL else ""
 
 
 def _token_expiry(token: str) -> int:
@@ -205,8 +382,9 @@ def _expiry_advice(left: int) -> str:
 
 async def _renew(conn, secrets):
     """Trade the refresh token for a new access token. Returns (token or None, problem text)."""
-    if _fresh["token"] and time.time() - _fresh["at"] < _FRESH_TTL:
-        return _fresh["token"], ""
+    key = _account_key(conn, secrets)
+    if _fresh_token(key):
+        return _fresh_token(key), ""
     endpoint = (secrets.get("refresh_url") or "").strip() or REFRESH_ENDPOINT
     refresh = (secrets.get("refresh_token") or "").strip()
     if not refresh:
@@ -240,10 +418,18 @@ async def _renew(conn, secrets):
         return None, "câu trả lời của địa chỉ gia hạn không có access token"
     rotated = next((layer[k].strip() for k in ("refresh_token", "refreshToken")
                     if isinstance(layer.get(k), str) and layer[k].strip()), "")
-    _fresh.update(token=access, at=time.time())
     fields = {"access_token": access}
     if rotated and rotated != refresh:
         fields["refresh_token"] = rotated
+    # The owner may have pasted another account's tokens while the request was out. Writing now
+    # would put this account's token over theirs.
+    now = _connection_secrets(conn)
+    if _account_key(conn, now) != key:
+        return None, "token của kết nối vừa được thay trong lúc Naota đang gia hạn"
+    _fresh[key] = (access, time.time())
+    renewed_key = _credential_key(conn, {**now, **fields})
+    if renewed_key != key:
+        _same_account[renewed_key] = key
     try:
         _store().update_connection(conn["id"], {"fields": fields})
     except Exception as exc:
@@ -254,33 +440,35 @@ async def _renew(conn, secrets):
 
 
 async def _bearer(force=False):
-    """(token, error). Renews ahead of expiry; `force` renews at once because the server just
-    refused a token whose own expiry still looked fine (logout, password change)."""
+    """(token, account key, error). Renews ahead of expiry; `force` renews at once because the
+    server just refused a token whose own expiry still looked fine (logout, password change)."""
     conn = _active_connection()
     if not conn:
-        return None, ("Bạn chưa nối TTS Dropship. Mở trang Kết nối, chọn 'TTS Dropship "
-                      "(thitruongsi.com)', làm theo các bước chép token từ trình duyệt rồi bấm "
-                      "Kết nối. Xong thì gọi lại tool này.")
+        return None, None, (
+            "Bạn chưa nối TTS Dropship. Mở trang Kết nối, chọn 'TTS Dropship "
+            "(thitruongsi.com)', làm theo các bước chép token từ trình duyệt rồi bấm "
+            "Kết nối. Xong thì gọi lại tool này.")
     secrets = _connection_secrets(conn)
+    key = _account_key(conn, secrets)
     token = (secrets.get("access_token") or "").strip()
     if not token:
-        return None, ("Kết nối TTS Dropship còn trống token. Mở trang Kết nối > TTS Dropship > "
-                      "Sửa rồi dán giá trị @publicToken.")
-    if not force and _fresh["token"] and time.time() - _fresh["at"] < _FRESH_TTL:
-        return _fresh["token"], None
+        return None, key, ("Kết nối TTS Dropship còn trống token. Mở trang Kết nối > TTS "
+                           "Dropship > Sửa rồi dán giá trị @publicToken.")
+    if not force and _fresh_token(key):
+        return _fresh_token(key), key, None
     left = _seconds_left(token)
     if not force and left > _RENEW_WINDOW:
-        return token, None
+        return token, key, None
     renewed, why = await _renew(conn, secrets)
     if renewed:
-        return renewed, None
+        return renewed, key, None
     if force:
-        return None, (f"Sàn TTS không nhận token và Naota không tự gia hạn được ({why}). "
-                      + _expiry_advice(left if left <= 0 else 0))
+        return None, key, (f"Sàn TTS không nhận token và Naota không tự gia hạn được ({why}). "
+                           + _expiry_advice(left if left <= 0 else 0))
     if left <= 0:
-        return None, _expiry_advice(left) + f" (lý do không tự gia hạn: {why})"
+        return None, key, _expiry_advice(left) + f" (lý do không tự gia hạn: {why})"
     # Close to expiry but still valid: carry on; _expiry_warning() adds a notice to the reply.
-    return token, None
+    return token, key, None
 
 
 def _expiry_warning() -> str:
@@ -290,7 +478,7 @@ def _expiry_warning() -> str:
         return ""
     secrets = _connection_secrets(conn)
     token = (secrets.get("access_token") or "").strip()
-    if not token or _fresh["token"]:
+    if not token or _fresh_token(_account_key(conn, secrets)):
         return ""
     left = _seconds_left(token)
     if 0 < left <= _RENEW_WINDOW and not (secrets.get("refresh_token") or "").strip():
@@ -341,13 +529,55 @@ def _graphql_auth_failure(payload) -> bool:
 
 _UNKNOWN_STATE = ("KHÔNG BIẾT sàn đã nhận lệnh hay chưa. Hãy xem lại trên sàn trước, đừng gửi "
                   "lại ngay.")
+_SWITCHED = ("Kết nối TTS Dropship vừa bị đổi, tắt hoặc thay token trong lúc đang làm, nên Naota "
+             "dừng lại để không gửi nhầm tài khoản. Hãy làm lại từ đầu.")
+
+_SAFE_PATH = re.compile(r"/[A-Za-z0-9_-]+(\.json)?(/[A-Za-z0-9_-]+(\.json)?)*", re.ASCII)
+# Requests that use a writing verb but change nothing on the marketplace.
+_READING_PATHS = frozenset({"/graphql", "/v2/order/api/shipping_rates.json",
+                            "/v2/order/api/address_parse.json"})
+# Orders, ratings and complaints: money or a step that cannot be taken back.
+_ORDER_PATHS = re.compile(r"/v2/order/api/orders(\.json|/.+)|/v2/order/api/orders-tickets\.json|"
+                          r"/v1/review/ratings")
+
+
+def _request_level(verb, path) -> tuple:
+    """(connection permission this request needs, whether a person must be behind it). Decided
+    from the request itself, not from the tool that makes it."""
+    if verb in ("GET", "HEAD") or path in _READING_PATHS:
+        return "readonly", False
+    if _ORDER_PATHS.fullmatch(path):
+        return "full", True
+    if verb == "DELETE" and path.startswith("/v2/order/api/product-posts/"):
+        return "full", False
+    return "safe", False
+
+
+def _send_block(verb, path, key) -> str:
+    """The last check, made right before each request goes out: same account, enough permission,
+    and for orders a person in the chat. Empty when the request may be sent."""
+    conn = _active_connection()
+    if not conn or _account_key(conn, _connection_secrets(conn)) != key:
+        return _SWITCHED
+    pinned = _pinned.get()
+    if pinned is not None and pinned != key:
+        return _SWITCHED
+    needed, needs_person = _request_level(verb, path)
+    return _perm_problem(conn, needed) or (_origin_problem() if needs_person else "")
+
+
+# Answers that do not prove the server left the order alone: request timeout, conflict (perhaps
+# with the very order just made), too early, client closed request.
+_UNCLEAR_4XX = (408, 409, 425, 499)
 
 
 async def _call(method, path, *, query=None, body=None, form=None, dropship=True, timeout=45,
-                keep_error_body=False, repeatable=None):
+                keep_error_body=False, repeatable=None, once=False):
     """One request to api.thitruongsi.com. Returns (data, error): exactly one is not None.
 
     `repeatable` says whether sending twice is harmless; by default only GET and HEAD are.
+    `once` is for creating orders: no retry of any kind and no redirect, except one resend after a
+    401. An error is a `_Problem`, so the caller can tell "refused" from "unknown".
     `form` sends multipart/form-data text fields. `keep_error_body` hands a 4xx JSON body with
     `errors` back to the caller (GraphQL reports query mistakes that way)."""
     import asyncio
@@ -355,17 +585,26 @@ async def _call(method, path, *, query=None, body=None, form=None, dropship=True
     verb = method.upper()
     if repeatable is None:
         repeatable = verb in ("GET", "HEAD")
-    token, problem = await _bearer()
+    path = "/" + str(path).lstrip("/")
+    if not _SAFE_PATH.fullmatch(path):
+        return None, _Problem("đường gọi có ký tự lạ, thường do một mã bị sai. Chưa gửi gì lên "
+                              "sàn. Hãy lấy lại mã từ kết quả tìm kiếm.")
+    if path == "/graphql" and not _is_read_document((body or {}).get("query")):
+        return None, _Problem("gói này chỉ cho đọc qua GraphQL, không cho gửi lệnh ghi "
+                              "(mutation). Chưa gửi gì lên sàn.")
+    token, key, problem = await _bearer()
     if problem:
-        return None, problem
+        return None, _Problem(problem)
     params = dict(query or {})
     if dropship:
         params.setdefault("dropship", "true")
-    url = f"{API_BASE}/{str(path).lstrip('/')}"
+    url = API_BASE + path
+    # For orders, only a readable answer counts, and no redirect may repeat the request elsewhere.
+    strict = once or _request_level(verb, path)[1]
     try:
         import httpx
     except Exception as exc:
-        return None, f"máy chủ Naota thiếu thư viện httpx ({type(exc).__name__})"
+        return None, _Problem(f"máy chủ Naota thiếu thư viện httpx ({type(exc).__name__})")
 
     # httpx only builds multipart when `files` is non-empty, so text fields go as (None, value).
     files = None
@@ -377,25 +616,30 @@ async def _call(method, path, *, query=None, body=None, form=None, dropship=True
         headers = {"authorization": f"Bearer {token}", "accept": "application/json",
                    "origin": WEB_ORIGIN, "referer": WEB_ORIGIN + "/"}
         await _wait_turn()
+        blocked = _send_block(verb, path, key)
+        if blocked:
+            return None, _Problem(blocked)
         try:
-            async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
+            async with httpx.AsyncClient(timeout=timeout, follow_redirects=not strict) as client:
                 resp = await client.request(verb, url, params=params, json=body, files=files,
                                             headers=headers)
         except Exception as exc:
             # A failed connect means nothing left this machine, so even a write may go again.
             never_sent = type(exc).__name__ in ("ConnectError", "ConnectTimeout")
-            if attempts < _RETRY_LIMIT and (repeatable or never_sent):
+            if attempts < _RETRY_LIMIT and not once and (repeatable or never_sent):
                 attempts += 1
                 await asyncio.sleep(backoff)
                 backoff *= 2
                 continue
             if not repeatable and not never_sent:
-                return None, (f"Đường truyền tới sàn TTS bị đứt giữa chừng "
-                              f"({type(exc).__name__}). " + _UNKNOWN_STATE)
-            return None, f"không gọi tới được sàn TTS ({type(exc).__name__}: {_scrub(exc)})"
+                return None, _Problem(f"Đường truyền tới sàn TTS bị đứt giữa chừng "
+                                      f"({type(exc).__name__}). " + _UNKNOWN_STATE, "unknown")
+            return None, _Problem(f"không gọi tới được sàn TTS ({type(exc).__name__}: "
+                                  f"{_scrub(exc)})")
 
         status = resp.status_code
-        if status in _RETRYABLE and attempts < _RETRY_LIMIT and (repeatable or status == 429):
+        if status in _RETRYABLE and attempts < _RETRY_LIMIT and not once \
+                and (repeatable or status == 429):
             attempts += 1
             await asyncio.sleep(backoff)
             backoff *= 2
@@ -405,24 +649,34 @@ async def _call(method, path, *, query=None, body=None, form=None, dropship=True
         except Exception:
             data = None
         refused = status in (401, 403) or _graphql_auth_failure(data)
-        if refused and not renewed:
+        if refused and not renewed and (status == 401 or not once):
             # Same as the web app: renew, then resend. A request refused for its token did
             # nothing, so resending it is safe even for a write.
             renewed = True
-            token, problem = await _bearer(force=True)
+            token, now_key, problem = await _bearer(force=True)
             if problem:
-                return None, problem
+                return None, _Problem(problem, "refused")
+            if now_key != key:
+                return None, _Problem(_SWITCHED, "refused")
             continue
+        if strict and (300 <= status < 400 or data is None or status in _UNCLEAR_4XX
+                       or (refused and status not in (401, 403))):
+            return None, _Problem(f"Sàn TTS trả lời không rõ ràng (HTTP {status}). "
+                                  + _UNKNOWN_STATE, "unknown")
+        if refused and not renewed:
+            return None, _Problem(f"sàn TTS từ chối lệnh này (HTTP {status}). Tài khoản có thể "
+                                  "đang bị sàn giới hạn; hãy thử trên web của sàn.", "refused")
         if refused:
-            return None, ("Đã gia hạn mà sàn TTS vẫn không nhận token. "
-                          + _expiry_advice(_seconds_left(token)))
+            return None, _Problem("Đã gia hạn mà sàn TTS vẫn không nhận token. "
+                                  + _expiry_advice(_seconds_left(token)), "refused")
         if status >= 400:
             if keep_error_body and isinstance(data, dict) and data.get("errors"):
                 return data, None
-            if status in _RETRYABLE and not repeatable:
-                return None, f"Sàn TTS báo lỗi HTTP {status} lúc đang ghi. " + _UNKNOWN_STATE
+            if not repeatable and (status >= 500 or (status == 429 and not once)):
+                return None, _Problem(f"Sàn TTS báo lỗi HTTP {status} lúc đang ghi. "
+                                      + _UNKNOWN_STATE, "unknown")
             detail = json.dumps(data, ensure_ascii=False) if data is not None else resp.text
-            return None, f"sàn TTS trả về HTTP {status}: {_scrub(detail)}"
+            return None, _Problem(f"sàn TTS trả về HTTP {status}: {_scrub(detail)}", "refused")
         return data, None
 
 
@@ -453,6 +707,31 @@ def _normalise_ops(raw: dict) -> dict:
         if isinstance(value, dict) and isinstance(value.get("doc"), list):
             value["doc"] = " ".join(str(part).strip() for part in value["doc"])
     return raw
+
+
+_GQL_NOISE = re.compile(r'"""(?:\\"""|.)*?"""|"(?:\\.|[^"\\\n])*"|#[^\n]*', re.DOTALL)
+
+
+def _is_read_document(doc) -> bool:
+    """True for a GraphQL document holding exactly one `query` operation. A document can carry
+    several operations and a mutation can place an order, so everything else is refused."""
+    if not isinstance(doc, str):
+        return False
+    depth, outside = 0, []
+    for ch in _GQL_NOISE.sub(" ", doc):
+        if ch == "{":
+            depth += 1
+            if depth == 1:
+                outside.append("{")
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                return False
+        elif depth == 0:
+            outside.append(ch)
+    top = "".join(outside).strip()
+    return (depth == 0 and top.count("{") == 1 and top.endswith("{")
+            and re.match(r"query\b", top) is not None)
 
 
 def _bundled_ops() -> dict:
@@ -513,7 +792,12 @@ def _ops(ctx, skipped=None) -> dict:
             if skipped is not None:
                 skipped.append(op)
             continue
-        merged[op] = {**(merged.get(op) or {}), **entry}
+        base = merged.get(op)
+        if not isinstance(base, dict) or not _is_read_document({**base, **entry}.get("doc")):
+            if skipped is not None:
+                skipped.append(op)
+            continue
+        merged[op] = {**base, **entry}
     return merged
 
 
@@ -532,8 +816,9 @@ async def _type_fields(type_name):
     """Fields of one GraphQL type as {field: (named type, kind, is_list)}, cached per process.
 
     The server is the only reliable description of an undocumented API, so ask it."""
-    if type_name in _type_cache:
-        return _type_cache[type_name], None
+    known = _type_cache.get((_active_key(), type_name))
+    if known is not None:
+        return known, None
     data, problem = await _call(
         "POST", "/graphql", dropship=False, keep_error_body=True, repeatable=True,
         body={"operationName": "NaotaTypeFields", "variables": {"n": type_name},
@@ -555,7 +840,7 @@ async def _type_fields(type_name):
             node = node["ofType"]
         node = node or {}
         fields[field.get("name")] = (node.get("name"), node.get("kind"), is_list)
-    _type_cache[type_name] = fields
+    _type_cache[(_active_key(), type_name)] = fields
     return fields, None
 
 
@@ -794,9 +1079,9 @@ async def _run_query(ctx, op, variables):
 # ---------------------------------------------------------------------------
 # Reply envelope
 # ---------------------------------------------------------------------------
-def _reply(data, note=""):
+def _reply(data, note="", ok=True):
     """JSON reply for the model, cut at _REPLY_CAP characters."""
-    envelope = {"ok": True, "data": data}
+    envelope = {"ok": ok, "data": data}
     if note:
         envelope["ghi_chu"] = note
     warning = _expiry_warning()
@@ -871,8 +1156,8 @@ def _split_kind(name) -> tuple:
 
 async def _catalogue():
     """{province: {district: [ward]}} from the marketplace, cached. Returns (data, error)."""
-    cached = _catalogue_cache["data"]
-    if cached and time.time() - _catalogue_cache["at"] < _CATALOGUE_TTL:
+    cached, at = _catalogue_cache.get(_active_key()) or (None, 0.0)
+    if cached and time.time() - at < _CATALOGUE_TTL:
         return cached, None
     data, problem = await _call("GET", "/v1/user/api/vi/locations.json")
     if problem:
@@ -884,7 +1169,7 @@ async def _catalogue():
             tree.update({key: val for key, val in row.items() if isinstance(val, dict)})
     if not tree:
         return None, "danh mục tỉnh, quận, phường của sàn đang trống"
-    _catalogue_cache.update(data=tree, at=time.time())
+    _catalogue_cache[_active_key()] = (tree, time.time())
     return tree, None
 
 
@@ -1146,6 +1431,8 @@ async def _tool_products(args, ctx):
         collection = _arg_str(args, "collection_id")
         if not collection:
             return await _answer(await _call("GET", "/v2/order/api/collection_screens/home.json"))
+        if _id_problem("collection_id", collection):
+            return _fail(_id_problem("collection_id", collection))
         return await _answer(await _call(
             "GET", f"/v2/order/api/smart_collections/{collection}.json",
             query={"limit": _arg_int(args, "limit", 20, 1, 100),
@@ -1169,6 +1456,8 @@ async def _tool_suppliers(args, ctx):
         return _bad_action(["search", "get", "promotions", "following", "check"])
     if not shop:
         return _need("shop_id")
+    if _id_problem("shop_id", shop):
+        return _fail(_id_problem("shop_id", shop))
     if action == "get":
         return await _answer(await _call("GET", f"/v1/user/api/shop/{shop}"))
     if action == "check":
@@ -1183,6 +1472,8 @@ async def _tool_listings(args, ctx):
     product_id = _arg_str(args or {}, "product_id")
     if not product_id:
         return _need("product_id")
+    if _id_problem("product_id", product_id):
+        return _fail(_id_problem("product_id", product_id))
     return await _answer(await _call("GET", f"/v2/order/api/products/{product_id}/posts.json"))
 
 
@@ -1196,6 +1487,8 @@ async def _tool_listing_write(args, ctx):
         product_id = _arg_str(args, "product_id")
         if not product_id:
             return _need("product_id")
+        if _id_problem("product_id", product_id):
+            return _fail(_id_problem("product_id", product_id))
         if not content:
             return _fail("chưa có nội dung bài: đưa vào 'post' (object) hoặc 'raw_body'.")
         return await _answer(await _call(
@@ -1204,6 +1497,8 @@ async def _tool_listing_write(args, ctx):
         post_id = _arg_str(args, "post_id")
         if not post_id:
             return _need("post_id")
+        if _id_problem("post_id", post_id):
+            return _fail(_id_problem("post_id", post_id))
         if not content:
             return _fail("chưa có nội dung cần sửa: đưa vào 'post' (object) hoặc 'raw_body'.")
         return await _answer(await _call(
@@ -1216,7 +1511,9 @@ async def _tool_listing_delete(args, ctx):
     post_id = _arg_str(args, "post_id")
     if not post_id:
         return _need("post_id")
-    if not args.get("confirm"):
+    if _id_problem("post_id", post_id):
+        return _fail(_id_problem("post_id", post_id))
+    if not _is_true(args.get("confirm")):
         return _reply({"se_xoa_bai_dang": post_id, "da_thuc_thi": False},
                       "Chưa xoá gì, đây chỉ là bản xem trước. Bài đã xoá thì không lấy lại được. "
                       "Chắc chắn rồi thì gọi lại tool này với confirm=true.")
@@ -1236,6 +1533,8 @@ async def _tool_wishlist(args, ctx):
         product_id = _arg_str(args, "product_id")
         if not product_id:
             return _need("product_id")
+        if _id_problem("product_id", product_id):
+            return _fail(_id_problem("product_id", product_id))
         return await _answer(await _call("GET", f"/v1/marketing/wishlists/{product_id}/is_added"))
     return _bad_action(["list", "check"])
 
@@ -1246,6 +1545,8 @@ async def _tool_wishlist_write(args, ctx):
     product_id = _arg_str(args, "product_id")
     if not product_id:
         return _need("product_id")
+    if _id_problem("product_id", product_id):
+        return _fail(_id_problem("product_id", product_id))
     if action == "add":
         return await _answer(await _call("POST", "/v1/marketing/wishlists",
                                          body={"product_id": product_id, "dropship": True}))
@@ -1258,6 +1559,8 @@ async def _tool_supplier_follow(args, ctx):
     shop = _arg_str(args or {}, "shop_id")
     if not shop:
         return _need("shop_id")
+    if _id_problem("shop_id", shop):
+        return _fail(_id_problem("shop_id", shop))
     return await _answer(await _call("POST", f"/v1/user/api/shops/{shop}/follow"),
                          "Theo dõi và bỏ theo dõi dùng chung một lệnh trên sàn: gọi thêm lần "
                          "nữa là đảo lại. Xem trạng thái bằng tts_suppliers action=check.")
@@ -1308,10 +1611,10 @@ async def _clean_cart_line(ctx, line, memo, notes):
     variant = str(line.get("variant_id") or "").strip()
     if not variant:
         return None, "dòng nào cũng cần 'variant_id' (lấy từ tts_products action=get)."
-    try:
-        qty = int(1 if line.get("quantity") is None else line.get("quantity"))
-    except (TypeError, ValueError):
-        return None, f"quantity của variant {variant} không phải là số."
+    qty = 1 if line.get("quantity") is None else _whole_number(line.get("quantity"))
+    if qty is None or qty < 0:
+        return None, (f"quantity của variant {variant} phải là số nguyên từ 0 trở lên "
+                      "(0 là xoá dòng).")
     price = line.get("dropship_selling_price")
     # With a product_id the line is checked against the product: the variant must exist, the
     # selling price may not be below cost (the web app blocks that too), and a missing selling
@@ -1335,6 +1638,8 @@ async def _clean_cart_line(ctx, line, memo, notes):
         stock = found.get("inventory_quantity")
         if stock is not None and qty > _num(stock):
             notes.append(f"{found.get('title')}: đặt {qty} mà kho chỉ còn {stock}")
+    if qty > 0 and not _blank(price) and _price_or_none(price) is None:
+        return None, f"giá bán của variant {variant} phải là một số lớn hơn 0."
     if qty > 0 and _blank(price):
         return None, (f"variant {variant} chưa có 'dropship_selling_price' (giá bán cho khách). "
                       "Đưa kèm product_id thì Naota tự điền giá gợi ý.")
@@ -1488,7 +1793,7 @@ async def _create_customer(args, address):
                            "cho qua tts_customers với action=parse_address trước đã.")
     # Customers cannot be deleted on this marketplace, so the duplicate guard lives in code:
     # an existing phone number stops here unless the owner explicitly wants a second customer.
-    if not args.get("allow_duplicate"):
+    if not _is_true(args.get("allow_duplicate")):
         rows, problem = await _search_customers(phone)
         if problem:
             return None, _fail(f"chưa tạo gì vì không kiểm được khách trùng: {problem}")
@@ -1543,6 +1848,8 @@ async def _tool_customer_write(args, ctx):
         customer = _arg_str(args, "customer_id")
         if not customer:
             return _need("customer_id")
+        if _id_problem("customer_id", customer):
+            return _fail(_id_problem("customer_id", customer))
         payload = raw if raw is not None else {"address": {
             **address, "customer_id": customer, "name": _arg_str(args, "name"),
             "phone": _phone(_arg_str(args, "phone")), "dropship": True}}
@@ -1559,6 +1866,9 @@ async def _tool_customer_write(args, ctx):
         customer, addr_id = _arg_str(args, "customer_id"), _arg_str(args, "address_id")
         if not customer or not addr_id:
             return _fail("cần cả 'customer_id' và 'address_id'.")
+        wrong = _id_problem("customer_id", customer) or _id_problem("address_id", addr_id)
+        if wrong:
+            return _fail(wrong)
         data, problem = await _call(
             "PUT", f"/v2/order/api/customers/{customer}/addresses/{addr_id}/default.json",
             body={})
@@ -1573,6 +1883,10 @@ async def _tool_customer_write(args, ctx):
 # ---------------------------------------------------------------------------
 # Tools: shipping quotes, creating and cancelling orders
 # ---------------------------------------------------------------------------
+_QUANTITY_RULE = ("quantity phải là số nguyên từ 1 trở lên, ví dụ 2. Không nhận 0, số âm, số lẻ "
+                  "hay chữ.")
+
+
 def _rate_to_line(rate, phone, seller_pays=False):
     """One shipping quote entry -> one `shipping_lines` item, in the web app's own shape.
     An entry that already looks like a shipping line (has `code`, no `service_code`) is kept."""
@@ -1605,10 +1919,13 @@ async def _tool_shipping_rates(args, ctx):
                          "dropship_selling_price}.")
         if not shop:
             return _fail("chưa có 'shop_id' (nhà cung cấp, cũng là kho gửi hàng).")
+        if any(_positive_quantity(ln.get("quantity")) is None
+               for ln in lines if isinstance(ln, dict)):
+            return _fail(_QUANTITY_RULE)
         payload = {"rate": {
             "destination": {"customer_address_id": addr_id},
             "items": [{"product_id": ln.get("product_id"), "variant_id": ln.get("variant_id"),
-                       "quantity": ln.get("quantity") or 1,
+                       "quantity": _positive_quantity(ln.get("quantity")),
                        "dropship_selling_price": ln.get("dropship_selling_price"),
                        "dropship": True} for ln in lines if isinstance(ln, dict)],
             "origin": {"shop_id": shop},
@@ -1629,12 +1946,6 @@ async def _tool_shipping_rates(args, ctx):
                   "Chọn một mục trong 'rates' và đưa nguyên mục đó vào tham số 'shipping_rate' "
                   "của tts_create_order; Naota tự đổi sang dạng shipping_lines mà sàn cần. Web "
                   "của sàn mặc định lấy mục đầu tiên.")
-
-
-def _fingerprint(order):
-    picked = {key: order.get(key) for key in ("shop_id", "customer", "line_items",
-                                              "shipping_address")}
-    return sha256(json.dumps(picked, sort_keys=True, default=str).encode()).hexdigest()
 
 
 async def _priced_lines(ctx, shop, requested, memo):
@@ -1660,10 +1971,16 @@ async def _priced_lines(ctx, shop, requested, memo):
             return None, None, 0, 0, None, (
                 f"'{product.get('title')}' là hàng của shop {product.get('shop_id')}, không "
                 f"phải shop {shop}. Mỗi shop phải lên một đơn riêng.")
-        qty = int(_num(item.get("quantity"), 1)) or 1
+        qty = _positive_quantity(item.get("quantity"))
+        if qty is None:
+            return None, None, 0, 0, None, f"dòng '{variant.get('title')}': {_QUANTITY_RULE}"
         price = item.get("dropship_selling_price")
         if _blank(price):
-            return None, None, 0, 0, None, f"dòng '{variant.get('title')}' chưa có dropship_selling_price."
+            return None, None, 0, 0, None, (
+                f"dòng '{variant.get('title')}' chưa có dropship_selling_price.")
+        if _price_or_none(price) is None:
+            return None, None, 0, 0, None, (
+                f"dòng '{variant.get('title')}': dropship_selling_price phải là một số lớn hơn 0.")
         cost = variant.get("dropship_price")
         if _num(price) < _num(cost):
             return None, None, 0, 0, None, (
@@ -1721,8 +2038,16 @@ async def _build_order(ctx, spec, cart_token, memo):
         return None, None, "mỗi đơn phải là một object"
     if isinstance(spec.get("raw_body"), dict):
         order = dict(spec["raw_body"])
+        own_lines = order.get("line_items")
+        if isinstance(own_lines, list) and any(
+                not isinstance(ln, dict) or _positive_quantity(ln.get("quantity")) is None
+                for ln in own_lines):
+            return None, None, "raw_body có dòng hàng sai: " + _QUANTITY_RULE
         return order, {"raw_body": True, "shop_id": order.get("shop_id"),
                        "canh_bao": "thân đơn do bạn tự dựng, Naota không kiểm tra được gì"}, None
+    if not isinstance(spec.get("dropshipper_pays_shipping"), (bool, type(None))):
+        return None, None, ("'dropshipper_pays_shipping' phải là true hoặc false, không phải chữ. "
+                            "Giá trị này quyết định ai trả phí ship nên Naota không đoán.")
     shop = str(spec.get("shop_id") or "").strip()
     if not shop:
         return None, None, ("đơn nào cũng cần 'shop_id'. Mỗi nhà cung cấp là MỘT đơn; giỏ "
@@ -1779,7 +2104,7 @@ async def _build_order(ctx, spec, cart_token, memo):
         address = {**address, "name": recipient}
     order.update(customer={"id": customer_id}, shipping_address=address)
 
-    seller_pays = bool(spec.get("dropshipper_pays_shipping"))
+    seller_pays = _is_true(spec.get("dropshipper_pays_shipping"))
     if isinstance(spec.get("shipping_rate"), dict):
         candidates = [spec["shipping_rate"]]
     elif isinstance(spec.get("shipping_lines"), list):
@@ -1821,10 +2146,534 @@ def _created_order(data):
     return found if isinstance(found, dict) else None
 
 
+# --- the account behind the connection --------------------------------------------------------
+_ACCOUNT_TTL = 600
+_PROFILE_LAYERS = ("data", "user", "profile", "dropship_profile")
+_ID_CLAIMS = ("user_id", "userId", "uid")
+
+
+def _token_claims(token) -> dict:
+    """The user id claims of a JWT, only used to tell two accounts apart."""
+    try:
+        payload = str(token).split(".")[1]
+        claims = json.loads(urlsafe_b64decode((payload + "=" * (-len(payload) % 4)).encode()))
+    except Exception:
+        return {}
+    if not isinstance(claims, dict):
+        return {}
+    return {name: str(claims[name]) for name in _ID_CLAIMS if not _blank(claims.get(name))}
+
+
+async def _account_info(key) -> dict:
+    """{"ten": name to show, "id": marketplace id or "", "claims": ...} of the active account."""
+    kept, at = _account_cache.get(key) or (None, 0.0)
+    if kept and time.time() - at < _ACCOUNT_TTL:
+        return kept
+    conn = _active_connection() or {}
+    label = str(conn.get("label") or conn.get("id") or "TTS Dropship")
+    info = {"ten": label, "id": "",
+            "claims": _token_claims(_connection_secrets(conn).get("access_token") if conn else "")}
+    data, problem = await _call("GET", "/v1/user/dropship-profile/me")
+    layers = [data] if isinstance(data, dict) else []
+    for layer in layers:   # grows while it is walked: data -> data.data -> data.data.user ...
+        layers.extend(layer[name] for name in _PROFILE_LAYERS if isinstance(layer.get(name), dict))
+    for names in (_ID_CLAIMS, ("id",)):
+        info["id"] = info["id"] or next(
+            (str(layer[n]) for layer in layers for n in names if not _blank(layer.get(n))), "")
+    name = next((str(layer[n]) for n in ("shop_name", "full_name", "name", "display_name",
+                                         "username", "phone")
+                 for layer in layers if isinstance(layer.get(n), (str, int)) and layer[n]), "")
+    if name and name != label:
+        info["ten"] = f"{label} ({name})"
+    if problem:
+        return info   # shown now, asked again next time
+    _account_cache[key] = (info, time.time())
+    return info
+
+
+def _other_account(one, two) -> bool:
+    """True only when two orders provably belong to different marketplace accounts. In doubt they
+    count as the same account, because then the duplicate guard stays on."""
+    one, two = one if isinstance(one, dict) else {}, two if isinstance(two, dict) else {}
+    if one.get("id") and two.get("id"):
+        return one["id"] != two["id"]
+    left, right = one.get("claims") or {}, two.get("claims") or {}
+    return any(name in left and name in right and left[name] != right[name]
+               for name in _ID_CLAIMS)
+
+
+# --- files: previews and order records --------------------------------------------------------
+def _digest(value) -> str:
+    return sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def _folder(ctx, name) -> Path:
+    folder = Path(ctx.data_dir) / name
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def _write_new(path, record) -> bool:
+    """Create `path` with `record` and force it to disk. False when the file already exists: the
+    operating system lets exactly one creator win, across tasks, threads and processes."""
+    try:
+        handle = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        return False
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as out:
+            json.dump(record, out, ensure_ascii=False)
+            out.flush()
+            os.fsync(out.fileno())
+        if os.name == "posix":   # there the new file name has to be flushed too
+            folder = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(folder)
+            finally:
+                os.close(folder)
+    except BaseException:
+        # Nothing has been sent yet, so a half written record may go.
+        path.unlink(missing_ok=True)
+        raise
+    return True
+
+
+def _rewrite(path, record) -> bool:
+    """Replace a record in one step. False when the disk refuses; the old record then stays."""
+    draft = path.with_name(f"{path.name}.{uuid4().hex}.tmp")
+    try:
+        with open(draft, "w", encoding="utf-8") as out:
+            json.dump(record, out, ensure_ascii=False)
+            out.flush()
+            os.fsync(out.fileno())
+        for left in range(4, -1, -1):
+            try:
+                os.replace(draft, path)
+                return True
+            except PermissionError:   # Windows: somebody is reading the file right now
+                if not left:
+                    raise
+                time.sleep(0.02)
+    except OSError:
+        draft.unlink(missing_ok=True)
+    return False
+
+
+def _read_records(folder, pattern) -> list:
+    """[(path, record)]. An unreadable file counts as an order of unknown outcome."""
+    rows = []
+    for path in sorted(folder.glob(pattern)):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError):
+            record = None
+        if not isinstance(record, dict):
+            try:
+                record = {"state": "unknown", "at": path.stat().st_mtime}
+            except OSError:
+                continue
+        rows.append((path, record))
+    return rows
+
+
+def _tidy(ctx):
+    """Delete old previews and old finished orders. Orders of unknown outcome are never deleted."""
+    now = time.time()
+    old = [path for path, rec in _read_records(_folder(ctx, "previews"), "*.json")
+           if now - _num(rec.get("at")) > 24 * 3600]
+    old += [path for path, rec in _read_records(_folder(ctx, "orders"), "*.json")
+            if rec.get("state") in _CLOSED and now - _num(rec.get("at"), now) > _RECORD_KEEP]
+    for path in old:
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+# --- previews -----------------------------------------------------------------------------------
+_MONEY_KEYS = ("hang", "tien_hang", "phi_ship", "khach_tra_uoc_tinh", "tien_nhap", "lai_uoc_tinh")
+_SHIP_KEYS = ("shipping_lines", "shipping", "discount_codes")
+_PEOPLE_KEYS = ("customer", "shipping_address")
+
+
+def _preview_parts(key, orders, previews) -> dict:
+    """Hashes of what the owner approves, by part, so a refusal can name the part that changed.
+    The cart token is left out: it says nothing about the order and changes with the cart."""
+    def pick(order, names):
+        return {n: ({k: v for k, v in order[n].items() if k not in ("created_at", "updated_at")}
+                    if isinstance(order[n], dict) else order[n]) for n in names if n in order}
+
+    used = {"line_items", "cart_token", *_SHIP_KEYS, *_PEOPLE_KEYS}
+    return {
+        "tài khoản": _digest(key),
+        "hàng, số lượng hoặc giá": _digest([[o.get("line_items"), {k: p.get(k) for k in _MONEY_KEYS}]
+                                            for o, p in zip(orders, previews)]),
+        "người nhận hoặc địa chỉ": _digest([pick(o, _PEOPLE_KEYS) for o in orders]),
+        "phí ship hoặc khuyến mãi": _digest([pick(o, _SHIP_KEYS) for o in orders]),
+        "nhà cung cấp, cách trả tiền hoặc ghi chú": _digest(
+            [{k: v for k, v in o.items() if k not in used} for o in orders]),
+    }
+
+
+def _save_preview(ctx, parts) -> str:
+    token = uuid4().hex[:16]
+    _write_new(_folder(ctx, "previews") / f"{token}.json",
+               {"digest": _digest(parts), "parts": parts, "at": time.time()})
+    return token
+
+
+def _use_preview(ctx, parts, token) -> str:
+    """Spend the stored preview of exactly this order. Returns why it cannot be spent, or an empty
+    string. Deleting the file is the act of spending, so one preview confirms one time only."""
+    how = (" Gọi lại tts_create_order KHÔNG có confirm để xem trước, đọc lại cho người dùng, họ "
+           "đồng ý thì mới gọi với confirm=true.")
+    now, want = time.time(), _digest(parts)
+    live = [(path, rec) for path, rec in _read_records(_folder(ctx, "previews"), "*.json")
+            if 0 <= now - _num(rec.get("at")) < _PREVIEW_TTL]
+    if token:
+        chosen = next(((p, r) for p, r in live if p.stem == str(token)), None)
+        if chosen is None:
+            return "mã xem trước (preview_token) không có, đã dùng rồi hoặc đã quá 30 phút." + how
+        if chosen[1].get("digest") != want:
+            before = chosen[1].get("parts") or {}
+            changed = [name for name in parts if parts[name] != before.get(name)]
+            return "đơn đã khác bản xem trước ở phần: " + "; ".join(changed) + "." + how
+    else:
+        same = [(p, r) for p, r in live if r.get("digest") == want]
+        if not same:
+            return ("chưa có bản xem trước nào khớp đúng đơn này trong 30 phút qua (chưa xem, hoặc "
+                    "hàng, giá, địa chỉ, phí ship hay tài khoản đã đổi)." + how)
+        chosen = max(same, key=lambda item: _num(item[1].get("at")))
+    try:
+        chosen[0].unlink()
+    except OSError:
+        return "bản xem trước này vừa được dùng ở một lần gọi khác." + how
+    for path, rec in live:
+        if rec.get("digest") == want:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
+    return ""
+
+
+# --- order records: one file per attempt, written before the order is sent -----------------------
+# State of a record: sending -> done | refused | unknown; unknown -> done | closed (the owner let a
+# new attempt go). A crash leaves "sending" behind, which is read as unknown.
+_CLOSED = ("done", "refused", "closed")
+_LOOK_PAGES = 5
+# How far before the sending time an order may be dated and still be taken for ours (clocks differ).
+_CLOCK_SLACK = 1800
+
+
+def _order_code(order) -> str:
+    return str(order.get("source_identifier") or "").strip().lower()
+
+
+def _line_counts(lines):
+    """{variant id: quantity}, or None when some line does not say."""
+    counts = {}
+    for line in lines if isinstance(lines, list) else []:
+        variant = str((line or {}).get("variant_id") or "") if isinstance(line, dict) else ""
+        qty = _positive_quantity(line.get("quantity")) if variant else None
+        if qty is None:
+            return None
+        counts[variant] = counts.get(variant, 0) + qty
+    return counts or None
+
+
+def _order_facts(order) -> dict:
+    """What makes two orders the same order: supplier, customer, goods and the order code of the
+    other marketplace. Price, shipping and note are left out on purpose: after a lost answer, the
+    same order with another shipping fee is still a second order."""
+    address = order.get("shipping_address") if isinstance(order.get("shipping_address"), dict) \
+        else {}
+    buyer = order.get("customer") if isinstance(order.get("customer"), dict) else {}
+    facts = {"shop": str(order.get("shop_id") or ""), "code": _order_code(order),
+             "customer": str(buyer.get("id") or address.get("customer_id") or ""),
+             "phone": _phone(address.get("phone") or buyer.get("phone")),
+             "lines": _line_counts(order.get("line_items"))}
+    person = facts["customer"] or facts["phone"]
+    if facts["lines"]:
+        same = [facts["shop"], person, sorted(facts["lines"].items()), facts["code"]]
+    else:
+        same = {k: v for k, v in order.items() if k != "cart_token"}
+    facts["content"] = _digest(same)[:40]
+    facts["who"] = _digest([facts["shop"], person])[:40] if person else ""
+    return facts
+
+
+def _attempts(ctx, facts) -> list:
+    """[(number, path, record)] of every earlier attempt at the same order."""
+    return [(int(path.stem.rpartition("-")[2]), path, rec) for path, rec in
+            _read_records(_folder(ctx, "orders"), f"{facts['content']}-[0-9][0-9][0-9][0-9].json")]
+
+
+def _moments(value) -> list:
+    """Possible Unix times of a date from the marketplace. A date without a time zone could be
+    either Vietnam time or UTC, so both readings are returned."""
+    if isinstance(value, bool) or _blank(value):
+        return []
+    number = _num(value, math.nan)
+    if math.isfinite(number):
+        return [number / 1000 if number > 1e11 else number]
+    try:
+        moment = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+        if moment.tzinfo:
+            return [moment.timestamp()]
+        return [moment.replace(tzinfo=timezone(timedelta(hours=h))).timestamp() for h in (0, 7)]
+    except (ValueError, OverflowError, OSError):
+        return []
+
+
+def _match_order(row, facts, floor) -> str:
+    """Is this order from the marketplace's list the one we sent? "yes", "no" or "maybe"."""
+    sure = True
+    shop = str(row.get("shop_id") or "")
+    if shop and facts["shop"] and shop != facts["shop"]:
+        return "no"
+    if not shop:
+        sure = False
+    buyer = row.get("customer") if isinstance(row.get("customer"), dict) else {}
+    address = row.get("shipping_address") if isinstance(row.get("shipping_address"), dict) else {}
+    if facts["code"]:
+        code = _order_code(row)
+        if code:
+            if code != facts["code"]:
+                return "no"
+            return "yes" if sure else "maybe"
+        if "source_identifier" in row and buyer.get("id"):
+            return "no"     # a direct order: it has a customer and no foreign code
+        sure = False
+    moments = _moments(row.get("created_at"))
+    if moments and max(moments) < floor:
+        return "no"
+    if not moments:
+        sure = False
+    phones = {_phone(p) for p in (buyer.get("phone"), address.get("phone")) if p}
+    if facts["customer"] and buyer.get("id"):
+        if str(buyer["id"]) != facts["customer"]:
+            return "no"
+    elif facts["phone"] and phones:
+        if facts["phone"] not in phones:
+            return "no"
+    elif not facts["code"]:
+        sure = False
+    counts = _line_counts(row.get("line_items"))
+    if counts is None or facts["lines"] is None:
+        sure = False
+    elif counts != facts["lines"]:
+        return "no"
+    return "yes" if sure else "maybe"
+
+
+async def _look_up(ctx, facts, since):
+    """Search the marketplace's own order list for an order sent at `since` or later. Returns
+    ({"found", "maybe"}, error). An error means the list could not be read far enough back, so
+    nothing may be concluded from it."""
+    floor = since - _CLOCK_SLACK
+    ours = {str(rec[name]) for _, rec in _read_records(_folder(ctx, "orders"), "*.json")
+            if rec.get("state") == "done" for name in ("order_id", "ma_don") if rec.get(name)}
+    seen, hits = set(), {"yes": [], "maybe": [], "no": []}
+    newest_first, previous = True, math.inf
+    for page in range(1, _LOOK_PAGES + 1):
+        data, problem = await _run_query(ctx, "OrderListQuery", {"query": _query_string(
+            {"buyer_status": "any", "page": page, "limit": 100, "dropship": "true"})})
+        if problem:
+            return None, problem
+        box = data.get("orders") if isinstance(data, dict) else None
+        rows = box.get("items") if isinstance(box, dict) else None
+        paging = box.get("extensions") if isinstance(box, dict) else None
+        paging = paging if isinstance(paging, dict) else {}
+        if rows is None and _whole_number(paging.get("totalItems")) == 0:
+            rows = []
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            return None, "sàn trả về danh sách đơn không đúng dạng"
+        fresh = [row for row in rows if str(row.get("id")) not in seen]
+        too_old = bool(rows)
+        for row in fresh:
+            seen.add(str(row.get("id")))
+            moments = _moments(row.get("created_at"))
+            if not moments or max(moments) >= floor:
+                too_old = False
+            if moments:
+                newest_first = newest_first and max(moments) <= previous
+                previous = max(moments)
+            if str(row.get("id")) in ours or str(row.get("name")) in ours:
+                continue
+            hits[_match_order(row, facts, floor)].append(row)
+        pages = _whole_number(paging.get("totalPages"))
+        ended = not rows or (pages is not None and page >= pages) or (too_old and newest_first)
+        if hits["yes"] or ended:
+            return {"found": hits["yes"], "maybe": hits["maybe"]}, None
+        if not fresh:
+            break
+    return None, "danh sách đơn quá dài, Naota chưa xem lùi được tới lúc gửi đơn"
+
+
+def _slim_found(row) -> dict:
+    return {"ma_don": row.get("name") or row.get("id"), "order_id": row.get("id"),
+            "tao_luc": row.get("created_at"), "trang_thai": row.get("status_label"),
+            "tong_tien": row.get("total_price")}
+
+
+def _clock(moment) -> str:
+    """Hour and date in Vietnam time, whatever the server's own time zone is."""
+    return datetime.fromtimestamp(moment, timezone(timedelta(hours=7))).strftime("%H:%M ngày %d/%m")
+
+
+_CHECK_FIRST = ("Hãy mở https://dropship.thitruongsi.com/orders để xem đơn đó có chưa. ")
+
+
+async def _check_previous(ctx, facts, info, args):
+    """Decide whether this order may be sent. Returns (result row or None, attempt number, records
+    to close when it is sent). A row means: do not send."""
+    attempts = _attempts(ctx, facts)
+    number = max((n for n, _, _ in attempts), default=0) + 1
+    mine = [(path, rec) for _, path, rec in attempts
+            if not _other_account(rec.get("account"), info)]
+
+    def stop(text, **extra):
+        return {"shop_id": facts["shop"], "ok": False, "loi": text, **extra}, number, []
+
+    if any(str(path) in _sending_now for path, _ in mine):
+        return stop("đúng đơn này đang được gửi ở một lần gọi khác. Chờ kết quả lần đó, đừng gọi "
+                    "lại.")
+    pending = [(path, rec) for path, rec in mine if rec.get("state") not in _CLOSED]
+    if pending:
+        first = min(_num(rec.get("at")) for _, rec in pending)
+        last = max(_num(rec.get("at")) for _, rec in pending)
+        sent = f"Đơn này đã được gửi lúc {_clock(last)} mà không rõ sàn có nhận không. "
+        looked, problem = await _look_up(ctx, facts, first)
+        if problem:
+            return stop(sent + f"Naota chưa xem lại được danh sách đơn trên sàn ({problem}) nên "
+                        "KHÔNG gửi lại, để khỏi ra hai đơn. " + _CHECK_FIRST, chua_ro=True)
+        if looked["found"]:
+            order = looked["found"][0]
+            for path, rec in pending:
+                _rewrite(path, {**rec, "state": "done", "done_at": time.time(),
+                                "ma_don": order.get("name"), "order_id": order.get("id")})
+            slim = _slim_found(order)
+            row = {"shop_id": facts["shop"], "ok": True, **slim, "tim_thay_tren_san": True,
+                   "giai_thich": sent + "Naota vừa xem lại và thấy đơn đã có trên sàn, nên không "
+                                        "gửi thêm.", "order": order}
+            if len(looked["found"]) > 1:
+                row["CANH_BAO"] = ("Trên sàn có NHIỀU đơn giống nhau, hãy xem có đơn nào thừa "
+                                   "không: " + ", ".join(str(_slim_found(o)["ma_don"])
+                                                         for o in looked["found"]))
+            return row, number, []
+        if looked["maybe"]:
+            return stop(sent + "Trên sàn có đơn trông giống nhưng Naota không chắc, nên KHÔNG gửi "
+                        "lại. " + _CHECK_FIRST + "Nếu thật sự chưa có thì lên đơn này trên web của "
+                        "sàn.", chua_ro=True,
+                        co_the_la=[_slim_found(o) for o in looked["maybe"][:5]])
+        ready = last + _UNKNOWN_WAIT
+        if time.time() < ready:
+            return stop(sent + "Naota vừa xem lại mà chưa thấy đơn, nhưng sàn có thể hiện đơn mới "
+                        "chậm, nên chưa kết luận được và KHÔNG gửi lại. " + _CHECK_FIRST
+                        + f"Sau {_clock(ready)} hãy thử lại.", chua_ro=True)
+        if not _is_true(args.get("create_again_after_check")):
+            return stop(sent + "Đã chờ đủ lâu và vừa xem lại, trong danh sách vẫn chưa có đơn này. "
+                        "Naota KHÔNG tự gửi lại. " + _CHECK_FIRST + "Người dùng tự xem, thấy chưa "
+                        "có và muốn gửi thêm lần nữa thì xem trước lại, rồi gọi với confirm=true "
+                        "và create_again_after_check=true.", chua_ro=True)
+        return None, number, pending
+
+    window = _REPEAT_WINDOW_CODED if facts["code"] else _REPEAT_WINDOW
+    done = [rec for _, rec in mine if rec.get("state") == "done"
+            and time.time() - _num(rec.get("done_at") or rec.get("at")) < window]
+    if done and not _is_true(args.get("allow_repeat")):
+        rec = done[-1]
+        when = _clock(_num(rec.get("done_at") or rec.get("at")))
+        code = rec.get("ma_don") or rec.get("order_id")
+        why = "Mã đơn bên sàn kia đã được lên đơn rồi" if facts["code"] \
+            else "đơn giống hệt (cùng khách, cùng hàng) đã được tạo cách đây ít phút"
+        return stop(f"{why} (mã {code}, lúc {when}), nên bỏ qua để khỏi ra hai đơn. Khách thật sự "
+                    "đặt thêm thì xem trước lại rồi gọi với allow_repeat=true.", ma_don_cu=code)
+    return None, number, []
+
+
+async def _send_order(ctx, order, facts, info, number, closing) -> dict:
+    """Write the record, then send the order once. Returns the result row."""
+    row = {"shop_id": order.get("shop_id"), "ok": False}
+    path = _folder(ctx, "orders") / f"{facts['content']}-{number:04d}.json"
+    record = {"state": "sending", "at": time.time(), "shop": facts["shop"], "who": facts["who"],
+              "code": facts["code"], "account": {"id": info["id"], "claims": info["claims"]}}
+    _sending_now.add(str(path))
+    try:
+        try:
+            claimed = _write_new(path, record)
+        except OSError as exc:
+            return {**row, "loi": f"không ghi được sổ đơn trên máy ({type(exc).__name__}) nên Naota "
+                                  "CHƯA gửi đơn. Hãy kiểm ổ đĩa còn chỗ và cho phép ghi."}
+        if not claimed:
+            return {**row, "loi": "đúng đơn này vừa được gửi ở một lần gọi khác nên bỏ qua, để khỏi "
+                                  "ra hai đơn. Xem tts_orders action=list."}
+        for old_path, old in closing:
+            _rewrite(old_path, {**old, "state": "closed"})
+        try:
+            data, problem = await _call("POST", "/v2/order/api/orders.json", body={"order": order},
+                                        once=True)
+        except Exception as exc:
+            data, problem = None, _Problem(f"Lỗi lúc đang gửi đơn ({type(exc).__name__}). "
+                                           + _UNKNOWN_STATE, "unknown")
+        made = _created_order(data) or {}
+        code = made.get("name") or made.get("id")
+        if not problem and not code:
+            problem = _Problem("Sàn trả lời nhưng không kèm mã đơn. " + _UNKNOWN_STATE, "unknown")
+        if not problem:
+            _rewrite(path, {**record, "state": "done", "done_at": time.time(), "ma_don": code,
+                            "order_id": made.get("id")})
+            return {"shop_id": order.get("shop_id"), "ok": True, "ma_don": code,
+                    "order_id": made.get("id"), "trang_thai": made.get("status_label"),
+                    "tong_tien": made.get("total_price"), "order": made}
+        unclear = getattr(problem, "outcome", "unknown") == "unknown"
+        _rewrite(path, {**record, "state": "unknown" if unclear else "refused"})
+        row["loi"] = str(problem)
+        if unclear:
+            row["chua_ro"] = True
+            row["loi"] += (" ĐƠN CÓ THỂ ĐÃ CÓ TRÊN SÀN. " + _CHECK_FIRST + "Naota đã ghi nhớ và sẽ "
+                           "không gửi lại đơn này khi chưa xem lại danh sách đơn.")
+        return row
+    finally:
+        _sending_now.discard(str(path))
+
+
+def _standing_warnings(ctx, facts, info) -> list:
+    """What the owner should know before approving: an order that may already exist."""
+    out = []
+    for path, rec in _read_records(_folder(ctx, "orders"), "*.json"):
+        if rec.get("state") in _CLOSED or _other_account(rec.get("account"), info):
+            continue
+        if path.stem.rpartition("-")[0] == facts["content"]:
+            out.append(f"Đơn này đã gửi lúc {_clock(_num(rec.get('at')))} mà KHÔNG RÕ sàn có nhận "
+                       "không. " + _CHECK_FIRST)
+        elif facts["who"] and rec.get("who") == facts["who"]:
+            out.append(f"Khách này có một đơn khác của cùng shop, gửi lúc "
+                       f"{_clock(_num(rec.get('at')))}, chưa rõ sàn có nhận không. " + _CHECK_FIRST)
+    return out
+
+
 async def _tool_create_order(args, ctx):
     args = args or {}
+    # Every request of this call must go to one account, even if the owner changes the connection
+    # halfway: _send_block stops at the first request that would go elsewhere.
+    key = _active_key()
+    pin = _pinned.set(key)
+    try:
+        return await _create_orders(args, ctx, key)
+    finally:
+        _pinned.reset(pin)
+
+
+async def _create_orders(args, ctx, key):
+    confirmed = _is_true(args.get("confirm"))
+    if confirmed and _origin_problem():
+        return _fail(_origin_problem())
     many = _arg_json(args, "orders")
-    specs = many if isinstance(many, list) else [args]
+    specs = many if isinstance(many, list) and many else [args]
     cart_token = ""
     if not all(isinstance(s, dict) and (s.get("cart_token") or s.get("raw_body")) for s in specs):
         # The web app always sends the cart token; fetch it so the model need not.
@@ -1838,43 +2687,74 @@ async def _tool_create_order(args, ctx):
             return _fail(problem + " Chưa có đơn nào được tạo.")
         orders.append(order)
         previews.append(preview)
+    facts = [_order_facts(order) for order in orders]
+    if len({f["content"] for f in facts}) < len(facts):
+        return _fail("trong lượt này có hai đơn giống hệt nhau (cùng shop, cùng khách, cùng hàng). "
+                     "Hãy gộp thành một đơn và tăng số lượng. Chưa có đơn nào được tạo.")
+    info = await _account_info(key)
+    parts = _preview_parts(key, orders, previews)
 
-    if not args.get("confirm"):
-        return _reply({"so_don_se_tao": len(orders), "cac_don": previews, "da_thuc_thi": False},
+    if not confirmed:
+        for preview, fact in zip(previews, facts):
+            notices = _standing_warnings(ctx, fact, info)
+            if notices:
+                preview["DON_CHUA_RO"] = notices
+        try:
+            _tidy(ctx)
+            token = _save_preview(ctx, parts)
+        except OSError as exc:
+            return _fail(f"không ghi được bản xem trước xuống máy ({type(exc).__name__}). Hãy kiểm "
+                         "ổ đĩa còn chỗ và cho phép ghi. Chưa có đơn nào được tạo.")
+        hint = "" if isinstance(args.get("confirm"), (bool, type(None))) else (
+            " Lần này confirm được gửi dạng chữ hoặc số nên không tính; phải là true thật.")
+        return _reply({"so_don_se_tao": len(orders), "tai_khoan": info["ten"], "cac_don": previews,
+                       "da_thuc_thi": False, "preview_token": token,
+                       "xem_truoc_dung_toi": _clock(time.time() + _PREVIEW_TTL)},
                       "ĐÂY CHỈ LÀ BẢN XEM TRƯỚC, chưa tạo đơn nào. Hãy đọc lại cho người dùng: "
-                      "tên, số điện thoại, địa chỉ đủ, từng món, phí ship, tổng khách trả và lãi. "
-                      "Sàn không cho sửa đơn đã tạo, chỉ có huỷ rồi lên lại. Người dùng đồng ý "
-                      "thì gọi lại với ĐÚNG các tham số này và thêm confirm=true.")
+                      "tài khoản bán, tên, số điện thoại, địa chỉ đủ, từng món, phí ship, tổng "
+                      "khách trả và lãi. Sàn không cho sửa đơn đã tạo, chỉ có huỷ rồi lên lại. "
+                      "Người dùng đồng ý thì gọi lại với ĐÚNG các tham số này, thêm confirm=true "
+                      "và preview_token ở trên. Đổi bất cứ gì, hoặc để quá 30 phút, thì phải xem "
+                      "trước lại." + hint)
 
-    results = []
-    for order in orders:
-        key = _fingerprint(order)
-        earlier = _recent_orders.get(key)
-        if earlier and time.time() - earlier[0] < _REPEAT_WINDOW and not args.get("allow_repeat"):
-            results.append({"shop_id": order.get("shop_id"), "ok": False,
-                            "loi": f"đơn giống hệt đã được tạo cách đây ít phút (mã {earlier[1]}), "
-                                   "nên bỏ qua để khỏi ra hai đơn. Khách thật sự đặt thêm thì gọi "
-                                   "lại với allow_repeat=true."})
-            continue
-        data, problem = await _call("POST", "/v2/order/api/orders.json", body={"order": order})
-        if problem:
-            results.append({"shop_id": order.get("shop_id"), "ok": False, "loi": problem})
-            continue
-        made = _created_order(data) or {}
-        code = made.get("name") or made.get("id")
-        _recent_orders[key] = (time.time(), code)
-        results.append({"shop_id": order.get("shop_id"), "ok": True, "ma_don": code,
-                        "order_id": made.get("id"), "trang_thai": made.get("status_label"),
-                        "tong_tien": made.get("total_price"), "order": made or data})
+    checks = [await _check_previous(ctx, fact, info, args) for fact in facts]
+    results = [row for row, _, _ in checks]
+    sent_any = False
+    if None in results:
+        try:
+            problem = _use_preview(ctx, parts, args.get("preview_token"))
+        except OSError as exc:
+            problem = f"không đọc được bản xem trước trên máy ({type(exc).__name__})."
+        if problem and all(row is None for row in results):
+            return _fail(problem + " Chưa có đơn nào được tạo.")
+        for idx, (row, number, closing) in enumerate(checks):
+            if row is not None:
+                continue
+            if problem:
+                results[idx] = {"shop_id": facts[idx]["shop"], "ok": False, "loi": problem}
+                continue
+            results[idx] = await _send_order(ctx, orders[idx], facts[idx], info, number, closing)
+            sent_any = True
+            if results[idx].get("chua_ro"):
+                problem = ("chưa gửi, vì đơn ngay trước nó không rõ kết quả. Xem lại đơn trước đã, "
+                           "rồi xem trước và lên riêng đơn này.")
     done = sum(1 for r in results if r["ok"])
-    if done == len(results):
+    if done == len(results) and not any(r.get("tim_thay_tren_san") for r in results):
         note = "Đã tạo xong mọi đơn. Muốn xem lãi thật thì dùng tts_orders action=get."
+    elif done == len(results):
+        note = ("Mọi đơn đều đã có trên sàn. Đơn có tim_thay_tren_san là đơn của lần gửi trước, "
+                "Naota tìm thấy chứ không gửi thêm.")
+    elif any(r.get("chua_ro") for r in results):
+        note = ("CÓ ĐƠN KHÔNG RÕ KẾT QUẢ: đơn có thể ĐÃ nằm trên sàn. TUYỆT ĐỐI không tạo lại bằng "
+                "cách khác. Báo người dùng mở trang đơn hàng của sàn để xem, và đọc nguyên phần "
+                "'loi' cho họ.")
     else:
         note = ("CÓ ĐƠN BỊ LỖI. Những đơn đã tạo là đơn THẬT và không tự huỷ, nên đừng gọi lại cả "
                 "lượt. Xem lỗi của từng shop, kiểm tts_orders action=list, rồi chỉ lên lại shop "
                 "nào báo ok=false.")
-    return _reply({"da_thuc_thi": True, "thanh_cong": done, "that_bai": len(results) - done,
-                   "chi_tiet": results}, note)
+    return _reply({"da_thuc_thi": sent_any, "tai_khoan": info["ten"], "thanh_cong": done,
+                   "that_bai": len(results) - done, "chi_tiet": results}, note,
+                  ok=done == len(results))
 
 
 async def _tool_cancel_order(args, ctx):
@@ -1882,9 +2762,11 @@ async def _tool_cancel_order(args, ctx):
     order_id, reason = _arg_str(args, "order_id"), _arg_str(args, "reason")
     if not order_id:
         return _need("order_id")
+    if _id_problem("order_id", order_id):
+        return _fail(_id_problem("order_id", order_id))
     if not reason:
         return _fail("chưa có 'reason' (sàn bắt buộc ghi lý do huỷ).")
-    if not args.get("confirm"):
+    if not _is_true(args.get("confirm")):
         return _reply({"se_huy_don": order_id, "ly_do": reason, "da_thuc_thi": False},
                       "Chưa huỷ gì, đây chỉ là bản xem trước. Huỷ rồi thì không khôi phục được, "
                       "và huỷ nhiều sẽ làm giảm uy tín tài khoản bán. Chắc chắn rồi thì gọi lại "
@@ -1920,6 +2802,8 @@ async def _tool_orders(args, ctx):
     order_id = _arg_str(args, "order_id")
     if not order_id:
         return _need("order_id")
+    if _id_problem("order_id", order_id):
+        return _fail(_id_problem("order_id", order_id))
     if action == "get":
         return await _answer(await _call("GET", f"/v2/order/api/orders/{order_id}.json"),
                              "Khối hoa hồng trong đơn có: tổng giá bán, tổng giá nhà cung cấp, "
@@ -1935,10 +2819,12 @@ async def _tool_order_action(args, ctx):
     order_id = _arg_str(args, "order_id")
     if not order_id:
         return _need("order_id")
+    if _id_problem("order_id", order_id):
+        return _fail(_id_problem("order_id", order_id))
     if action == "rate":
         stars = _arg_int(args, "rating", 5, 1, 5)
         text = _arg_str(args, "content")
-        if not args.get("confirm"):
+        if not _is_true(args.get("confirm")):
             return _reply({"se_danh_gia_don": order_id, "so_sao": stars, "noi_dung": text,
                            "da_thuc_thi": False},
                           "Chưa gửi gì, đây chỉ là bản xem trước. Mỗi đơn chỉ đánh giá được MỘT "
@@ -1953,7 +2839,7 @@ async def _tool_order_action(args, ctx):
         kind = _arg_str(args, "type", "other")
         if not problem_text:
             return _fail("chưa có 'description' (đơn này gặp chuyện gì).")
-        if not args.get("confirm"):
+        if not _is_true(args.get("confirm")):
             return _reply({"se_mo_khieu_nai_cho_don": order_id, "loai": kind,
                            "mo_ta": problem_text, "da_thuc_thi": False},
                           "Chưa gửi gì, đây chỉ là bản xem trước. Khiếu nại đã gửi thì cả sàn lẫn "
@@ -2076,6 +2962,8 @@ async def _tool_health(args, ctx):
                 "khỏi ở lần gọi sau; nếu còn thì dùng tts_graphql. Lỗi token thì chép lại "
                 "@publicToken và @refreshToken. Đây là API nội bộ của sàn, không có tài liệu "
                 "chính thức, sàn có thể đổi bất cứ lúc nào.")
+    if _perm_problem(conn, "full"):
+        note += " LÊN ĐƠN ĐANG TẮT: " + _perm_problem(conn, "full")
     return _reply(report, note)
 
 
@@ -2107,8 +2995,13 @@ async def _tool_graphql(args, ctx):
         op, doc = _arg_str(args, "operation"), _arg_str(args, "doc")
         if not op or not doc:
             return _fail("cần cả 'operation' và 'doc'.")
-        if "query" not in doc and "mutation" not in doc:
-            return _fail("'doc' phải là một tài liệu GraphQL (mở đầu bằng query hoặc mutation).")
+        known = [name for name, entry in _bundled_ops().items() if isinstance(entry, dict)]
+        if op not in known:
+            return _fail("operation chỉ nhận: " + ", ".join(sorted(known)))
+        if not _is_read_document(doc):
+            return _fail("'doc' phải là ĐÚNG MỘT truy vấn GraphQL để đọc, mở đầu bằng chữ query. "
+                         "Naota không nhận lệnh ghi (mutation), vì lệnh ghi có thể tạo đơn thật. "
+                         "Chưa lưu gì.")
         patch = {"doc": doc}
         if _arg_str(args, "root"):
             patch["root"] = _arg_str(args, "root")
@@ -2282,9 +3175,10 @@ TOOLS = (
       "root": _s("Tên trường gốc trong kết quả")}, None),
     ("tts_create_order", _tool_create_order, "full", "🧾",
      "TTS Dropship: TẠO ĐƠN HÀNG THẬT trên sàn. Bắt buộc hai bước: lần đầu gọi KHÔNG có confirm "
-     "để nhận bản xem trước (người nhận, địa chỉ, từng món, phí ship, tổng khách trả, lãi), đọc "
-     "lại cho người dùng duyệt, rồi gọi lại đúng các tham số đó với confirm=true. Sàn KHÔNG cho "
-     "sửa đơn đã tạo. Mỗi nhà cung cấp là một đơn: nhiều shop thì đưa mảng 'orders'.",
+     "để nhận bản xem trước (tài khoản, người nhận, địa chỉ, từng món, phí ship, tổng khách trả, "
+     "lãi), đọc lại cho người dùng duyệt, rồi gọi lại đúng các tham số đó với confirm=true và "
+     "preview_token. Chưa rõ sàn có nhận đơn không thì KHÔNG tạo lại. Sàn KHÔNG cho sửa đơn đã "
+     "tạo. Mỗi nhà cung cấp là một đơn: nhiều shop thì đưa mảng 'orders'.",
      {"shop_id": _s("Nhà cung cấp của đơn"),
       "customer_phone": _s("Số điện thoại khách đã lưu; Naota tự lấy địa chỉ giao"),
       "customer_address_id": _s("Chọn địa chỉ khi khách có nhiều địa chỉ"),
@@ -2303,8 +3197,13 @@ TOOLS = (
       "marketplace": _s("Đơn đến từ sàn khác, ví dụ TikTok Shop"),
       "source_identifier": _s("Mã đơn bên sàn kia"),
       "orders": _objects("Nhiều đơn trong một lần, mỗi mục một shop, cùng tham số như trên"),
-      "confirm": _b("Để trống hoặc false = chỉ xem trước. true = tạo đơn THẬT"),
+      "confirm": _b("Để trống hoặc false = chỉ xem trước. true = tạo đơn THẬT, chỉ được khi đã "
+                    "xem trước đúng đơn này trong 30 phút qua"),
+      "preview_token": _s("Mã preview_token trong bản xem trước, gửi kèm confirm=true"),
       "allow_repeat": _b("true = cho phép tạo lại một đơn giống hệt đơn vừa tạo"),
+      "create_again_after_check": _b(
+          "CHỈ dùng khi lần gửi trước không rõ kết quả, tool đã báo chờ đủ lâu mà vẫn chưa thấy "
+          "đơn, và NGƯỜI DÙNG đã tự xem trên sàn rồi bảo gửi thêm lần nữa"),
       "raw_body": _o()}, None),
     ("tts_cancel_order", _tool_cancel_order, "full", "🚫",
      "TTS Dropship: HUỶ một đơn. Hai bước: lần đầu gọi không có confirm để xem trước, rồi gọi "
@@ -2329,9 +3228,27 @@ TOOLS = (
 )
 
 
+def _checked(name, handler, min_mode):
+    """Put the connection's own permission in front of a tool that changes something. The app only
+    compares `min_mode` with the chat level; it never looks at this connection for plugin tools."""
+    if min_mode == "readonly":
+        return handler
+
+    @wraps(handler)
+    async def run(args, ctx):
+        only_reads = name == "tts_graphql" and \
+            _arg_str(args or {}, "action", "show").lower() in ("show", "introspect")
+        conn = _active_connection()
+        if conn and not only_reads and _perm_problem(conn, min_mode):
+            return _fail(_perm_problem(conn, min_mode))
+        return await handler(args, ctx)
+    return run
+
+
 def register(ctx):
     for name, handler, min_mode, emoji, description, properties, required in TOOLS:
-        ctx.register_tool(name=name, description=description, handler=handler,
+        ctx.register_tool(name=name, description=description,
+                          handler=_checked(name, handler, min_mode),
                           min_mode=min_mode, emoji=emoji, check_fn=_ready,
                           schema={"type": "object", "properties": properties,
                                   "required": list(required or [])})
