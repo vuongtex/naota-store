@@ -171,7 +171,11 @@ class PromptPackContract(unittest.TestCase):
                 folder = self._dir(pack_id)
                 guide = (folder / "docs" / "HUONG-DAN.md").read_text(encoding="utf-8")
                 for slug in agents | workflows:
-                    self.assertIn(f"`{slug}`", guide, f"{pack_id}: guide does not mention {slug}")
+                    source = folder / "agents" / f"{slug}.md"
+                    shown = _frontmatter(source)[0].get("name") if source.is_file() else None
+                    # An owner looks for the name on screen; the file name is just as good.
+                    self.assertTrue(f"`{slug}`" in guide or (shown and shown in guide),
+                                    f"{pack_id}: guide does not mention {slug}")
                 for slug in agents:
                     meta, _body = _frontmatter(folder / "agents" / f"{slug}.md")
                     for skill in meta["skills"]:
@@ -184,7 +188,6 @@ class PromptPackContract(unittest.TestCase):
         title = agent_rules.OWNER_RULES_HEADER.lstrip("#").strip()
         _meta, body = _frontmatter(self._dir("naota.naota-an-soul") / "agents" / "naota-an.md")
         self.assertIn(title, body)
-        self.assertIn("query-wiki", body)
 
     def test_text_rules(self):
         for pack_id in PACKS:

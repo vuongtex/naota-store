@@ -1,41 +1,43 @@
-# Quảng cáo & số liệu (`naota.ads-analytics`)
+# Soi tiền quảng cáo: cách dùng
 
-Gói này giúp chủ shop đọc số quảng cáo mà không phải ngồi soi từng bảng. Có 3 trợ lý và 3 quy trình. Con số nào cũng phải nói được lấy từ đâu, và bước cuối luôn có người soát lại.
+Gói này giúp anh chị trả lời một câu: tiền quảng cáo đang chi có đáng không? Chỉ cần có số, không cần rành quảng cáo.
 
-## Ba quy trình dùng khi nào
+## Thử ngay trong lần đầu
 
-| Quy trình | Dùng khi | Các bước |
-|---|---|---|
-| `bao-cao-quang-cao-tuan` (Báo cáo quảng cáo tuần) | Cuối tuần, muốn biết tiền quảng cáo đi đâu và tuần sau làm gì | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
-| `san-ngan-sach-lang-phi` (Săn ngân sách lãng phí) | Thấy tiền tiêu nhiều mà đơn ít, muốn biết nhóm nào nên tắt | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
-| `doc-search-console-thang` (Đọc Search Console hàng tháng) | Đầu tháng, muốn biết trang nào, từ khoá nào nên làm tiếp | qc-phan-tich-so-lieu, rồi qc-phan-tich-quang-cao |
+Chụp màn hình trình quản lý quảng cáo, nhớ để lộ khoảng ngày và tên các cột. Gửi ảnh cho `qc-phan-tich-quang-cao` rồi gõ, ví dụ:
 
-Lúc chạy, bạn gõ kỳ cần xem, ví dụ "tuần 14-20/12". Câu đó vào chỗ `{{input}}` của bước đầu. Mỗi bước sau nhận kết quả của bước trước qua `{{prev}}`. Bước cuối có `qc-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
+> Món này bán 300 nghìn, vốn 150 nghìn, giao hàng 30 nghìn. Xem giúp mẫu nào nên giữ, mẫu nào nên dừng.
+
+Trợ lý tính xem mỗi đơn chịu được bao nhiêu tiền quảng cáo, rồi khuyên từng mẫu. Các số trong câu trên chỉ là ví dụ, hãy thay bằng số của shop.
 
 ## Ba trợ lý
 
-- `qc-phan-tich-so-lieu` (Chuyên viên số liệu): gom số vào một bảng, ghi rõ chỗ thiếu, thêm ba dòng nhận xét. Không bàn chiến lược.
-- `qc-phan-tich-quang-cao` (Chuyên viên quảng cáo): đọc bảng số, nói chỗ mất tiền trước, rồi đưa việc làm được ngay.
-- `qc-kiem-chung` (Kiểm chứng độc lập, quảng cáo): soát bài của hai trợ lý kia. Không viết thêm gì.
+`qc-phan-tich-quang-cao` khuyên về tiền quảng cáo. Hỏi khi phân vân nên chi tiếp, sửa hay dừng.
 
-Ba trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
+`qc-phan-tich-so-lieu` xếp số từ nhiều nơi vào một bảng. Hỏi khi Facebook, sàn và sổ bán mỗi nơi một số mà anh chị không biết tin số nào.
 
-## Skill đi kèm
+`qc-kiem-chung` soát lại báo cáo, kể cả báo cáo do người chạy thuê quảng cáo gửi cho anh chị. Dán báo cáo và số gốc vào, trợ lý chỉ ra chỗ tính sai hoặc nói quá.
 
-| Trợ lý | Skill | Lấy ở đâu |
+## Ba việc chạy trọn gói
+
+| Anh chị muốn | Chạy | Nên đưa vào |
 |---|---|---|
-| `qc-phan-tich-so-lieu` | `xlsx` | gói `naota.hermes-office` |
-| | `notes` | có sẵn |
-| `qc-phan-tich-quang-cao` | `grounded-citations` | gói `naota.hermes-research` |
-| | `query-wiki`, `notes` | có sẵn |
-| `qc-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
-| | `verification-before-completion` | gói `naota.superpowers` |
+| Biết tuần rồi quảng cáo ra sao | `bao-cao-quang-cao-tuan` | Khoảng ngày, số tiền chi và số đơn từng kênh |
+| Quyết khoản quảng cáo nào nên dừng | `san-ngan-sach-lang-phi` | Số của từng mẫu quảng cáo, giá bán, giá vốn |
+| Biết khách tìm Google tới website thế nào | `doc-search-console-thang` | Tên website, tháng, số từ Google Search Console |
 
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
+Google Search Console là trang miễn phí của Google. Nó cho biết khách gõ chữ gì thì thấy website của anh chị.
 
-## Vài điều nên biết
+Mỗi việc đều qua `qc-kiem-chung` trước khi tới tay anh chị. Chưa đạt thì được sửa thêm tối đa hai lần. Vẫn chưa đạt thì NAOTA dừng và báo lý do, để anh chị không cầm số sai đi quyết định.
 
-- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
-- Tên trợ lý có tiền tố `qc-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+## Nên biết trước
+
+- Trợ lý không bật, tắt hay đổi tiền quảng cáo, kể cả khi được nhờ. Anh chị nhận chỉ dẫn từng việc rồi tự bấm.
+- Gói không kèm kết nối nào. Kênh đã nối sẵn với NAOTA thì trợ lý đọc được, chưa nối thì gửi ảnh hoặc file.
+- Thiếu số kênh nào, báo cáo vẫn làm phần còn lại và ghi rõ kênh bị thiếu.
+- Không có giá vốn thì chưa nói được lãi hay lỗ.
+- Trợ lý không đem "mức trung bình của ngành" ra dọa nếu không có nguồn. Shop được so với chính shop kỳ trước.
+
+## Kỹ năng đi kèm
+
+`query-wiki` có sẵn trong NAOTA, giúp tìm giá và phí anh chị đã lưu. `xlsx` giúp đọc file bảng tính, nằm trong gói naota.hermes-office ở Kho. Chưa cài `xlsx` vẫn dùng được, nhưng file lớn thì nên dán riêng phần cần xem.

@@ -1,44 +1,44 @@
-# Sản phẩm số & bán hàng (`naota.digital-products`)
+# Bán nghề của mình qua mạng: cách dùng
 
-Gói này giúp bạn biến kỹ năng sẵn có thành một sản phẩm số và bán nó cho đàng hoàng. Có 4 trợ lý và 3 quy trình. Lời hứa nào trên trang bán cũng bị soát lại xem sản phẩm có làm được không.
+Sản phẩm số là món gửi cho khách qua mạng, như file mẫu, sách nhỏ, khóa học. Gói này đi cùng anh chị qua ba chặng: nghĩ ra món, viết trang bán, chăm người đã mua. Đang ở chặng nào thì vào từ chặng đó.
 
-## Ba quy trình dùng khi nào
+## Chặng 1: chưa biết bán gì
 
-| Quy trình | Dùng khi | Các bước |
-|---|---|---|
-| `y-tuong-thanh-san-pham-so` (Từ kỹ năng ra sản phẩm số) | Biết mình giỏi việc gì nhưng chưa biết bán gì | bh-chien-luoc-offer, rồi bh-chien-luoc-offer lần nữa |
-| `dung-trang-ban-hang` (Dựng trang bán hàng) | Đã có sản phẩm, cần trang bán | bh-chien-luoc-offer, rồi bh-viet-ban-hang |
-| `cham-khach-sau-mua` (Chăm khách sau mua) | Đã có người mua, muốn họ có kết quả và để lại lời nhận xét | bh-cham-khach, rồi bh-cham-khach lần nữa |
+Chạy `y-tuong-thanh-san-pham-so`. Ví dụ, chủ một tiệm bánh có thể gõ:
 
-Lúc chạy, bạn gõ những gì mình đang có, hoặc tả sản phẩm. Thứ bạn gõ vào chỗ `{{input}}` của bước đầu. Bước sau nhận kết quả bước trước qua `{{prev}}`. Bước cuối có `bh-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
+> Tôi làm bánh kem mười năm, khách hay hỏi cách giữ kem không chảy. Mỗi tuần rảnh 5 giờ. Tôi bán gì qua mạng được?
 
-## Bốn trợ lý
+Anh chị nhận một bản đề xuất: món gì, cho ai, giá thử, và cách thử nhỏ trước khi bỏ công làm hết. Bản này có thể khuyên "chưa nên làm".
 
-- `bh-chien-luoc-offer` (Chiến lược sản phẩm và offer): tìm sản phẩm bán được, gói thành lời chào sáu phần (điểm A, điểm B, con đường, vì sao tin, rào cản, giá).
-- `bh-viet-ban-hang` (Người viết bài bán hàng): viết trang bán theo tám chặng. Không tự viết lời khách.
-- `bh-cham-khach` (Chăm khách sau mua): đưa khách tới kết quả đầu tiên, rồi mới xin lời nhận xét.
-- `bh-kiem-chung` (Kiểm chứng độc lập, bán hàng): soát bài cuối, chặn lời khách bịa, lời hứa quá tay và cảnh khan hiếm giả.
+Chỉ muốn bàn qua lại, hoặc đang có món làm dở? Trò chuyện với `bh-chien-luoc-offer`.
 
-Bốn trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
+## Chặng 2: có món rồi, cần trang bán
 
-## Skill đi kèm
+Chạy `dung-trang-ban-hang`. Đưa giá, thứ khách nhận, cách mua, cách đổi trả. Anh chị nhận trọn phần chữ của trang và danh sách thứ còn thiếu.
 
-| Trợ lý | Skill | Lấy ở đâu |
-|---|---|---|
-| `bh-chien-luoc-offer` | `brainstorming` | gói `naota.superpowers` |
-| | `query-wiki`, `notes` | có sẵn |
-| `bh-viet-ban-hang` | `humanizer` | gói `naota.hermes-creative` |
-| | `html-to-webcake` | có sẵn |
-| `bh-cham-khach` | `humanizer` | gói `naota.hermes-creative` |
-| | `notes` | có sẵn |
-| `bh-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
-| | `verification-before-completion` | gói `naota.superpowers` |
+Muốn sửa một trang cũ hoặc chỉ viết lại vài đoạn thì đưa cho `bh-viet-ban-hang`. Trợ lý này cũng làm được file để mở trong Webcake.
 
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
+## Chặng 3: khách đã mua
 
-## Vài điều nên biết
+Chạy `cham-khach-sau-mua`. Kể khách nhận hàng ra sao và hay kẹt ở đâu. Anh chị nhận bộ tin cho từng tình huống, kể cả lúc khách không vui. Có một tin hỏi ý kiến gửi đều cho mọi người mua, để biết món hàng cần sửa gì.
 
-- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
-- Tên trợ lý có tiền tố `bh-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+Tin mời mua thêm là tin quảng cáo. Chỉ gửi người đã đồng ý, có nhãn [QC] ở đầu, từ 7 giờ tới 22 giờ, không quá 3 tin trong 24 giờ. Cuối tin chỉ rõ cách từ chối, bằng tin nhắn và bằng gọi điện. Có người từ chối thì shop gửi ngay một tin xác nhận, nói đã nhận lúc nào và ngừng từ lúc nào, không kèm quảng cáo, rồi ngừng hẳn. Trợ lý soạn sẵn tin này, shop điền giờ. Gửi bằng SMS thì phải có tên định danh đã đăng ký. Với Zalo, nên làm theo như vậy cho an toàn.
+
+Có khách đang nhắn mà chưa biết trả lời sao? Dán tin đó cho `bh-cham-khach`, trợ lý soạn câu trả lời để anh chị gửi.
+
+## Người soát
+
+`bh-kiem-chung` so từng lời hứa với món hàng thật. Kết quả của ba chặng đều qua tay trợ lý này. Chưa đạt thì được sửa lại tối đa hai lần; vẫn chưa đạt thì NAOTA dừng và nói vướng ở đâu, anh chị bổ sung thông tin rồi chạy lại. Có thể nhờ soát cả trang do người khác viết cho shop.
+
+## Những điều gói này từ chối
+
+- Bịa lời khách khen, số người mua, hay giờ sắp hết giá. Chưa có lời khen thì trang không có mục đó.
+- Hứa thu nhập hay kết quả mà món hàng không bảo đảm được.
+- Đổi quà lấy năm sao.
+- Tự đăng trang, tự nhắn khách, tự hoàn tiền. Anh chị duyệt và làm bước cuối.
+
+Giá do trợ lý đưa ra là giá để thử, trừ khi anh chị cho số làm căn cứ. Món thuộc loại có quy định riêng như thuốc, mỹ phẩm, thực phẩm chức năng thì cần kiểm luật trước khi đăng quảng cáo.
+
+## Kỹ năng dùng kèm
+
+Cả hai có sẵn trong NAOTA, không phải cài. `query-wiki` tìm lại thông tin món hàng anh chị đã lưu. `html-to-webcake` đổi trang vừa viết thành file mở được trong Webcake.

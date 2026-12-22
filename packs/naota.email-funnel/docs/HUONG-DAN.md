@@ -1,41 +1,45 @@
-# Email & phễu (`naota.email-funnel`)
+# Email và đường tới đơn hàng: cách dùng
 
-Gói này giúp bạn viết email bán hàng và xem phễu đang lọt khách ở đâu. Có 3 trợ lý và 3 quy trình. Thư nào cũng tặng được kiến thức, nhưng không tặng mất phần lõi của sản phẩm trả phí.
+Khách để lại email để nhận một món quà của shop. Rồi sao nữa? Gói này lo phần tiếp theo: viết thư cho họ, hỏi thăm người lâu không ghé, và tìm chỗ khách bỏ đi.
 
-## Ba quy trình dùng khi nào
+## Trước khi viết thư, xem lại danh sách
 
-| Quy trình | Dùng khi | Các bước |
-|---|---|---|
-| `chuoi-email-sau-lead-magnet` (Chuỗi email sau tài liệu miễn phí) | Có quà miễn phí để thu email, cần chuỗi thư dẫn tới sản phẩm trả phí | em-chien-luoc-pheu, rồi em-viet-email |
-| `kich-hoat-lai-danh-sach` (Kích hoạt lại danh sách nguội) | Nhiều người lâu rồi không mở thư | em-chien-luoc-pheu, rồi em-viet-email |
-| `chan-doan-pheu` (Chẩn đoán phễu đang rò) | Có số liệu từng khâu, muốn biết khâu nào yếu nhất | em-chien-luoc-pheu |
+Chỉ gửi thư quảng cáo cho người đã đồng ý nhận. Email mua về, xin về thì đừng dùng. Theo Nghị định 91/2020/NĐ-CP về chống thư rác, anh chị cần nhớ:
 
-Lúc chạy, bạn tả món quà và sản phẩm, tả danh sách, hoặc dán số liệu phễu. Thứ bạn gõ vào chỗ `{{input}}` của bước đầu. Bước sau nhận kết quả bước trước qua `{{prev}}`. Bước cuối có `em-kiem-chung` soát lại. Chưa đạt thì bước đó làm lại, tối đa số lần ghi ở `max_retries`.
+- Đầu tiêu đề thư quảng cáo có nhãn [QC].
+- Cuối thư có tên, điện thoại, email, địa chỉ của shop, thêm web hoặc trang mạng xã hội nếu có. Hãy đưa trợ lý các thông tin này ngay từ đầu.
+- Liền sau đó, thư nói rõ khách được từ chối mọi quảng cáo của shop. Khách từ chối được bằng ba lối: qua web hoặc mạng xã hội, qua email, qua điện thoại.
+- Khách từ chối thì gửi ngay một thư xác nhận, đúng một lần, không kèm quảng cáo, rồi ngừng. Thư nói đã nhận lời từ chối lúc nào và ngừng gửi từ lúc nào. Trợ lý viết sẵn thư này; giờ nhận thì shop hoặc công cụ email điền lúc gửi.
+- Thư chỉ trả đúng món quà khách vừa xin thì thường không phải quảng cáo. Thư có giới thiệu hàng hay giới thiệu shop thì làm như thư quảng cáo. Phân vân thì cứ gắn nhãn.
+- Không gửi quá 3 thư quảng cáo tới một địa chỉ trong 24 giờ, trừ khi hai bên đã thỏa thuận khác.
+- Lưu bằng chứng ai đồng ý, ai từ chối, ít nhất một năm.
 
-## Ba trợ lý
+Trợ lý viết sẵn các phần chữ này. Việc nhận cuộc gọi từ chối, gỡ tên và lưu bằng chứng là của shop. Khi soạn gói này, tháng 12/2026, đang có dự thảo thay thế nghị định trên. Trước đợt gửi lớn, anh chị nên kiểm lại quy định mới nhất.
 
-- `em-chien-luoc-pheu` (Chiến lược phễu): vẽ đường đi từ quà miễn phí tới sản phẩm trả phí, kê lý do khách chưa mua, đọc số của phễu đang chạy.
-- `em-viet-email` (Người viết email): viết từng thư như thư tay, mỗi thư một ý, ghi đủ ngày gửi, tiêu đề, dòng xem trước.
-- `em-kiem-chung` (Kiểm chứng độc lập, email): soát chuỗi thư, chặn thư tặng quá tay hoặc hứa quá tay.
+## Chọn việc theo chuyện đang gặp
 
-Ba trợ lý này cũng gọi riêng được từ chat hay trang Trợ lý.
+**"Có người nhận quà rồi mà tôi chưa gửi gì."**
+Chạy `chuoi-email-sau-lead-magnet`. Kể quà là gì, bán món gì, giá bao nhiêu, link mua ở đâu. Số thư tùy món quà: khách dễ bỏ dở chỗ nào thì có thư giúp chỗ đó. Sau đó là thư hỏi khách dùng tới đâu, và ai dùng xong mới nhận lời mời mua.
 
-## Skill đi kèm
+**"Danh sách cũ lâu rồi không ai mở thư."**
+Chạy `kich-hoat-lai-danh-sach`. Kể danh sách có từ đâu và shop đang có gì mới. Anh chị nhận một chuỗi thư ngắn và cách lọc người nên bỏ ra.
 
-| Trợ lý | Skill | Lấy ở đâu |
-|---|---|---|
-| `em-chien-luoc-pheu` | `brainstorming` | gói `naota.superpowers` |
-| | `query-wiki`, `notes` | có sẵn |
-| `em-viet-email` | `humanizer` | gói `naota.hermes-creative` |
-| | `query-wiki` | có sẵn |
-| `em-kiem-chung` | `grounded-citations` | gói `naota.hermes-research` |
-| | `verification-before-completion` | gói `naota.superpowers` |
+**"Nhiều người xem mà ít người mua."**
+Chạy `chan-doan-pheu`. "Phễu" là con đường khách đi từ lúc biết tới lúc trả tiền. Đưa số người ở mỗi chặng, có bao nhiêu đưa bấy nhiêu. Anh chị nhận bản chỉ ra chỗ nghi mất khách và việc nên sửa trước.
 
-"Có sẵn" là skill hệ thống, brain nào cũng có. Các skill còn lại nằm ở gói khác trong kho. Naota không tự cài gói kèm theo, nên chưa cài cũng không sao: trợ lý vẫn làm việc, và ghi một dòng cuối bài cho bạn biết thiếu skill nào.
+## Hỏi riêng từng trợ lý
 
-## Vài điều nên biết
+- Cần nghĩ xem gửi gì, lúc nào, cho ai: `em-chien-luoc-pheu`.
+- Cần viết hoặc sửa một bức thư: `em-viet-email`. Có thể gõ "Viết thư báo tiệm nghỉ Tết, giọng thân mật" rồi dán ngày nghỉ và một thư cũ.
+- Đã có thư, muốn người khác đọc thử: `em-kiem-chung`. Trợ lý này cũng đọc lại kết quả của cả ba việc ở trên. Thư chưa đạt được sửa lại tối đa hai lần, sau đó NAOTA dừng và nói lý do.
 
-- Trợ lý và quy trình nằm chung một gói vì quy trình gọi trợ lý theo tên (slug). Thiếu trợ lý thì quy trình vẫn chạy nhưng bước đó không có lời dặn nào, và không ai báo. Gói mang đủ trợ lý để chuyện đó không xảy ra.
-- Tên trợ lý có tiền tố `em-` để không đụng trợ lý soát lỗi của các gói khác. Cài hay gỡ gói này không làm hỏng gói nào khác.
-- Mọi trợ lý để `model: ""`, nghĩa là dùng model mặc định của bạn. Chỉ chọn model riêng khi chắc máy bạn chạy được model đó.
-- Gói được cài vào brain đang mở lúc bạn bấm Cài. Mục nào bạn đã tự tạo trùng tên thì Naota giữ nguyên. Gỡ gói chỉ xoá những file bạn chưa sửa.
+## Phần anh chị giữ
+
+Bấm gửi là việc của anh chị. Trợ lý không gửi thư, không cài đặt công cụ email, không thêm bớt người trong danh sách. Gửi thử cho chính mình trước, bấm link mua và thử cả ba lối từ chối.
+
+Trợ lý không bịa lời khách khen hay hạn chót. Phần "Nhắn chủ shop" ở cuối kết quả ghi những gì còn thiếu. Không ai hứa trước được bao nhiêu người sẽ mở thư hay mua hàng.
+
+## Kỹ năng dùng thêm
+
+- `query-wiki`: có sẵn trong NAOTA, dùng để tra thông tin hàng và cách nói chuyện của shop.
+- `humanizer`: làm câu chữ bớt giống máy viết. Lấy ở gói naota.humanizer hoặc naota.hermes-creative trong Kho. Không cài vẫn viết thư được.

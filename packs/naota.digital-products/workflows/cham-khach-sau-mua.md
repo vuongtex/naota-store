@@ -1,26 +1,25 @@
 ---
 type: workflow
-name: Chăm khách sau mua
+name: Bộ tin chăm người đã mua
 slug: cham-khach-sau-mua
-group: Bán hàng
-description: Dẫn khách mới mua tới kết quả đầu tiên, rồi xin lời nhận xét dùng được.
+group: Chăm sóc khách
+description: Soạn bộ tin sau khi bán, gồm chỉ cách dùng, đáp lúc khách kẹt hay bực, hỏi ý kiến để sửa hàng.
 status: active
+updated: "2026-12-23"
 steps:
-- agent: bh-cham-khach
-  task: |
-    Sản phẩm: {{input}}
+  - agent: bh-cham-khach
+    task: |
+      Soạn bộ tin gửi người đã mua món này: {{input}}
 
-    Soạn chuỗi chăm khách sau khi mua. Trước hết tìm kết quả đầu tiên khách đạt được trong 24 giờ. Sau đó kê những chỗ khách hay bị kẹt. Cuối cùng viết chuỗi tin nhắn, tin nào cũng có giờ gửi.
-- agent: bh-cham-khach
-  task: |
-    Chuỗi chăm khách hiện có:
-
-    {{prev}}
-
-    Viết thêm phần xin lời nhận xét. Chỉ gửi khi khách đã có kết quả thật. Hỏi bằng câu đo được, đừng hỏi chung chung. Ghi cả cách làm khi khách không trả lời.
-  verify_agent: bh-kiem-chung
-  max_retries: 1
-updated: '2026-12-22'
+      Tự nghĩ trước: khách nhận hàng qua đâu, việc đầu tiên nên làm là gì, dễ bỏ dở ở chỗ nào. Từ đó chọn số tin vừa đủ. Bộ tin cần lo được: lúc vừa mua, lúc khách im lặng, lúc khách báo kẹt, lúc khách không hài lòng, và một mốc chung để hỏi ý kiến.
+      Mỗi tin ghi khi nào gửi, gửi qua đâu, nguyên văn tin, và trường hợp nào thì không gửi nữa. Shop không nói kênh thì viết cho Zalo.
+      Chủ shop chưa nói cách mở hàng, chính sách đổi trả hay người hỗ trợ thì đừng đoán. Viết tin sao cho vẫn gửi được, rồi ghi điều còn thiếu ở mục riêng cho chủ shop.
+      Với khách im lặng, hỏi lý do kèm vài câu đáp sẵn, và soạn lời trả lời cho từng lý do.
+      Tin hỏi ý kiến giống nhau cho mọi người mua, gửi cùng một mốc sau khi giao, hỏi chỗ cần sửa của món hàng. Nêu mốc và lý do chọn.
+      Chỉ thêm tin mời mua khi chủ shop muốn; tin đó phải theo đủ quy tắc tin quảng cáo. Đây là bản để chủ shop duyệt, chưa gửi cho ai.
+    verify_agent: bh-kiem-chung
+    max_retries: 2
 ---
+Gõ vào: món đã bán, khách nhận qua đâu, bước đầu tiên khách phải làm, câu khách hay hỏi, chính sách đổi trả của shop.
 
-Chuỗi tin giúp khách mới mua có kết quả sớm, sau đó mới xin lời nhận xét để dùng được.
+Dùng được cho cả hàng thường lẫn hàng gửi qua mạng.
