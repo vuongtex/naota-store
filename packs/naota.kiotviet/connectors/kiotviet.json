@@ -13,7 +13,7 @@
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a-2.tgz",
     "kiotviet-mcp",
     "mcp"
   ],

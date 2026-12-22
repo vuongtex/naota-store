@@ -16,6 +16,10 @@
     "category": "tro-ly-ai",
     "category_label": {"vi": "Trợ lý AI", "en": "AI assistants"}
   },
+  "kem_tep": [
+    {"nguon": "phong-chu/IBMPlexSerif-OFL.txt", "dich": "canvas-design/canvas-fonts/IBMPlexSerif-OFL.txt"},
+    {"nguon": "phong-chu/InstrumentSerif-OFL.txt", "dich": "canvas-design/canvas-fonts/InstrumentSerif-OFL.txt"}
+  ],
   "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
   "lay": [
     {

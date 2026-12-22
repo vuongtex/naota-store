@@ -24,3 +24,9 @@ Giấy phép của tác giả: **Apache-2.0**. Bản gốc của giấy phép, n
 | `theme-factory` | `skills/theme-factory` |
 | `web-artifacts-builder` | `skills/web-artifacts-builder` |
 | `webapp-testing` | `skills/webapp-testing` |
+
+Repo của tác giả thiếu vài tệp giấy phép đi kèm. Kho lấy đúng bản chính thức và
+thêm vào gói:
+
+- `skills/canvas-design/canvas-fonts/IBMPlexSerif-OFL.txt`
+- `skills/canvas-design/canvas-fonts/InstrumentSerif-OFL.txt`

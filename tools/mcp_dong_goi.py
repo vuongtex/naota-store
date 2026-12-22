@@ -82,8 +82,13 @@ def _tu_viet(m):
 
 
 def ten_tep(m):
-    """File name in `mcp/` for one entry: `<ten>-<phien_ban>[-<commit7>].tgz`."""
+    """File name in `mcp/` for one entry: `<ten>-<phien_ban>[-<commit7>[-<lan_dong>]].tgz`.
+
+    `lan_dong` (2, 3, ...) marks a repack of the same upstream commit, for example to add a
+    licence file. It gets its own name because a published file is never overwritten."""
     duoi = "" if _tu_viet(m) else "-" + m["commit"][:7]
+    if not _tu_viet(m) and int(m.get("lan_dong") or 1) > 1:
+        duoi += f"-{int(m['lan_dong'])}"
     return f"{m['ten']}-{m['phien_ban']}{duoi}.tgz"
 
 
@@ -232,8 +237,9 @@ def _chay(lenh, cwd):
 
 
 def _ap_cho_sua(thu_muc: Path, va):
-    """Apply the declared changes in `va`. Only two kinds, on purpose: add a `bin` entry to
-    package.json, and add a shebang line. Anything bigger belongs in a PR to the author."""
+    """Apply the declared changes in `va`. Only three kinds, on purpose: add a `bin` entry to
+    package.json, add a shebang line, and add one file the original lacks (`them_tep`, for a
+    licence text). Anything bigger belongs in a PR to the author."""
     for s in va or []:
         kieu = s.get("loai")
         if kieu == "bin":
@@ -246,6 +252,11 @@ def _ap_cho_sua(thu_muc: Path, va):
             ma = f.read_text(encoding="utf-8")
             if not ma.startswith("#!"):
                 f.write_text("#!/usr/bin/env node\n" + ma, encoding="utf-8", newline="\n")
+        elif kieu == "them_tep":
+            f = thu_muc / s["tep"]
+            if f.exists():
+                raise SystemExit(f"bản gốc đã có {s['tep']}, bỏ mục them_tep này đi")
+            shutil.copyfile(GOC / s["nguon"], f)
         else:
             raise SystemExit(f"kiểu sửa {kieu!r} chưa được hỗ trợ")
 

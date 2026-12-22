@@ -12,6 +12,10 @@
     "category": "website",
     "category_label": {"vi": "Website", "en": "Website"}
   },
+  "kem_tep": [
+    {"nguon": "phong-chu/IBMPlexSerif-OFL.txt", "dich": "ui-styling/canvas-fonts/IBMPlexSerif-OFL.txt"},
+    {"nguon": "phong-chu/InstrumentSerif-OFL.txt", "dich": "ui-styling/canvas-fonts/InstrumentSerif-OFL.txt"}
+  ],
   "tep_giay_phep": ["LICENSE", "LICENSE.md", "LICENSE.txt"],
   "lay": [{"thu_muc": ".claude/skills", "kieu": "skills"}]
 }

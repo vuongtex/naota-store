@@ -19,3 +19,9 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `slides` | `.claude/skills/slides` |
 | `ui-styling` | `.claude/skills/ui-styling` |
 | `ui-ux-pro-max` | `.claude/skills/ui-ux-pro-max` |
+
+Repo của tác giả thiếu vài tệp giấy phép đi kèm. Kho lấy đúng bản chính thức và
+thêm vào gói:
+
+- `skills/ui-styling/canvas-fonts/IBMPlexSerif-OFL.txt`
+- `skills/ui-styling/canvas-fonts/InstrumentSerif-OFL.txt`
