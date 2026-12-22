@@ -1,7 +1,7 @@
 {
   "format": "naota-pack-index",
   "format_version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "store": {
     "name": "Kho cài đặt Naota",
     "url": "https://github.com/vuongtex/naota-store"
@@ -4013,7 +4013,7 @@
         "vi": "Trọn bộ agency-agents, hơn 280 agent chuyên gia theo 18 nhóm: lập trình, thiết kế, marketing, quảng cáo, bán hàng, tài chính, bảo mật, làm game, bản đồ GIS, chuyên gia ngành. Mỗi agent có tính cách, quy trình và đầu ra rõ ràng. Muốn cài lẻ từng agent thì tìm ở tab Agent.",
         "en": "The full agency-agents set, 280+ expert agents in 18 divisions: engineering, design, marketing, paid media, sales, finance, security, game development, GIS, industry specialists. Each has a personality, process and clear deliverables. To install one at a time, see the Agents tab."
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "msitarzewski",
         "url": "https://github.com/msitarzewski/agency-agents"
@@ -4025,15 +4025,15 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-04",
+      "updated": "2026-12-22",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency-agents",
       "source": "https://github.com/msitarzewski/agency-agents",
       "license": "MIT",
       "upstream": {
         "repo": "msitarzewski/agency-agents",
         "ref": "main",
-        "commit": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
-        "synced": "2026-12-04"
+        "commit": "b279797b8f4427a466657b6e051cc329c1374a5b",
+        "synced": "2026-12-22"
       },
       "provides": {
         "agents": [
@@ -4059,6 +4059,7 @@
           "agency-engineering-electrical-engineer",
           "agency-engineering-email-intelligence-engineer",
           "agency-engineering-embedded-firmware-engineer",
+          "agency-engineering-fea-abaqus-engineer",
           "agency-engineering-feishu-integration-developer",
           "agency-engineering-filament-optimization-specialist",
           "agency-engineering-finops-engineer",
@@ -4323,9 +4324,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-agency-agents-1.0.3.zip",
-        "sha256": "7fc210576bd136e48e856d33a27812ebecfbc93801394fd2f3da024d5669d1b5",
-        "size": 1768506
+        "url": "dist/naota-agency-agents-1.0.4.zip",
+        "sha256": "5150e680bb15d8661ccdbfabff68f3ee71429bdee1a2b6c82b9317311d408460",
+        "size": 1774681
       }
     },
     {
@@ -6354,6 +6355,45 @@
         "url": "dist/naota-agency-engineering-embedded-firmware-engineer-1.0.0.zip",
         "sha256": "c2004dab61851c36af4aa9f54abc95eeecf2b44f1e589537dfd62c8b7ddc7bf9",
         "size": 5995
+      }
+    },
+    {
+      "id": "naota.agency.engineering-fea-abaqus-engineer",
+      "kind": "agent",
+      "name": {
+        "vi": "FEA & Abaqus Engineer",
+        "en": "FEA & Abaqus Engineer"
+      },
+      "description": {
+        "vi": "Finite element analysis engineer specializing in Abaqus (Standard/Explicit) - model build, Python (Abaqus CAE) scripting, mesh convergence, nonlinear material/contact, and V&V against analytical or experimental data",
+        "en": "Finite element analysis engineer specializing in Abaqus (Standard/Explicit) - model build, Python (Abaqus CAE) scripting, mesh convergence, nonlinear material/contact, and V&V against analytical or experimental data"
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "msitarzewski",
+        "url": "https://github.com/msitarzewski/agency-agents"
+      },
+      "category": "lap-trinh",
+      "category_label": {
+        "vi": "Lập trình",
+        "en": "Development"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-22",
+      "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency.engineering-fea-abaqus-engineer",
+      "source": "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-fea-abaqus-engineer.md",
+      "license": "MIT",
+      "thuoc_goi": "naota.agency-agents",
+      "provides": {
+        "agents": [
+          "agency-engineering-fea-abaqus-engineer"
+        ]
+      },
+      "download": {
+        "url": "dist/naota-agency-engineering-fea-abaqus-engineer-1.0.0.zip",
+        "sha256": "dd639781e2c1888b0c99b852211da21107d12918115925e92646bb10e66b8135",
+        "size": 7806
       }
     },
     {
@@ -11437,7 +11477,7 @@
         "vi": "Viết lời quảng cáo, tối ưu RSA, thiết kế nhóm tài sản và khung thử nghiệm mẫu trên Google, Meta, Microsoft. Nối số liệu hiệu quả với thông điệp thuyết phục.",
         "en": "Paid media creative specialist focused on ad copywriting, RSA optimization, asset group design, and creative testing frameworks across Google, Meta, Microsoft, and programmatic platforms. Bridges the gap between performance data and persuasive messaging."
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "msitarzewski",
         "url": "https://github.com/msitarzewski/agency-agents"
@@ -11449,7 +11489,7 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-10-29",
+      "updated": "2026-12-22",
       "homepage": "https://github.com/vuongtex/naota-store/tree/main/packs/naota.agency.paid-media-creative-strategist",
       "source": "https://github.com/msitarzewski/agency-agents/blob/main/paid-media/paid-media-creative-strategist.md",
       "license": "MIT",
@@ -11460,9 +11500,9 @@
         ]
       },
       "download": {
-        "url": "dist/naota-agency-paid-media-creative-strategist-1.0.0.zip",
-        "sha256": "3291a8bf6bb5fd93999d86919036702bbd303bf5fc0bf905d0dc94328b1e80f1",
-        "size": 4770
+        "url": "dist/naota-agency-paid-media-creative-strategist-1.0.1.zip",
+        "sha256": "ecd19d20e47ae94e7fd8074d8a79c75f9b5e54c57e1b0aaf60594454663f621f",
+        "size": 4935
       }
     },
     {
