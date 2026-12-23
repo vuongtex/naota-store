@@ -5,8 +5,12 @@ version: 1.0.7
 name:
   vi: "GitHub"
 description:
-  vi: "Theo dõi việc sửa web, phần mềm của bạn trên GitHub: ai vừa đổi gì, lỗi nào chưa xong, bản nào đang chờ duyệt. Khi bạn cho phép, NAOTA sửa mã và ghi việc giúp."
-  en: "Follow the work on your website or software on GitHub: what changed, which bugs are open, what waits for review. With your permission, NAOTA can also edit code and file issues."
+  vi: >-
+    Theo dõi việc sửa web, phần mềm của bạn trên GitHub: ai vừa đổi gì, lỗi nào chưa xong, bản nào chờ
+    duyệt. Bạn cho phép thì NAOTA sửa mã và ghi việc giúp.
+  en: >-
+    Follow work on your website or software on GitHub: what changed, which bugs are open, what waits
+    for review. If you allow it, NAOTA can also edit code and file issues.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

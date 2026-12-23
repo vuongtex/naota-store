@@ -9,8 +9,7 @@ tools:
   - naota_tinh_gia_ban
 hooks: []
 description: >-
-  Từ giá vốn ra giá bán theo mức lãi bạn chọn, có tính VAT và làm tròn. Trả về cả số tiền lời hoặc lỗ của
-  mỗi món. Chỉ tính toán, không gửi dữ liệu đi đâu.
+  Mỗi món lời hay lỗ bao nhiêu? Naota báo rõ, kèm giá nên bán theo lãi bạn muốn, làm tròn sẵn, thêm
+  VAT nếu cần. Số liệu không gửi đi đâu.
 description_en: >-
-  Turns a cost into a selling price for the profit you choose, with VAT and rounding, and shows the gain or
-  loss per item. It only calculates and sends no data anywhere.
+  Shows what each item earns or loses and the price to charge, and sends your figures nowhere.

@@ -1,7 +1,7 @@
 {
   "id": "zernio",
   "name": "Zernio",
-  "description": "Một bài, đăng lên nhiều kênh: Facebook, Instagram, TikTok, YouTube, Threads và nhiều kênh khác. NAOTA còn xem giúp bài nào chạy tốt, khách bình luận gì. Không có Zalo trong danh sách kênh của Zernio.",
+  "description": "Đăng một bài lên nhiều kênh: Facebook, Instagram, TikTok, YouTube, Threads... Xem bài nào chạy tốt, khách bình luận gì. Zernio không có Zalo.",
   "category": "Mạng xã hội",
   "icon": "assets/zernio.png",
   "status": "beta",
@@ -130,30 +130,30 @@
       {
         "key": "api_key",
         "header": "Authorization: Bearer {api_key}",
-        "label": "Mã khóa Zernio (API key)",
-        "placeholder": "Dán mã bắt đầu bằng sk_"
+        "label": "API key của Zernio",
+        "placeholder": "Dạng sk_..."
       }
     ],
     "guide_url": "https://docs.zernio.com/for-you/connect-account",
-    "guide": "Trước hết, vào zernio.com/dashboard, mở Connections, bấm New connection để nối trang hoặc kênh của bạn. Sau đó mở zernio.com/dashboard/api-keys, bấm Create API key và chép mã ngay, vì Zernio chỉ hiện mã một lần. Dán mã vào ô bên dưới. Nối xong, hãy nhờ NAOTA kể tên các kênh đang có để biết đã nối đúng chưa.",
+    "guide": "Nối kênh ở zernio.com/dashboard, tạo mã ở zernio.com/dashboard/api-keys rồi dán vào ô bên dưới. Đừng gửi mã cho ai.",
     "steps": [
       {
-        "text": "Nối trang bán hàng vào Zernio trước, nếu chưa nối. Trong Zernio, mở Connections, bấm New connection, chọn mạng xã hội rồi đăng nhập và đồng ý. Khi trang hiện chữ Connected là được. Chưa nối trang nào thì NAOTA không có gì để xem.",
+        "text": "Nối trang bán hàng vào Zernio trước: mở Connections, bấm New connection, chọn mạng xã hội, đăng nhập và đồng ý. Hiện chữ Connected là được.",
         "link": "https://zernio.com/dashboard",
         "link_label": "Mở Zernio"
       },
       {
-        "text": "Mở trang API keys, bấm Create API key. Nên tạo một mã riêng cho NAOTA. Sau này muốn ngắt NAOTA, bạn chỉ cần hủy mã này, các phần mềm khác vẫn chạy.",
+        "text": "Mở trang API keys, bấm Create API key. Tạo mã riêng cho NAOTA, sau này muốn ngắt thì chỉ hủy mã này.",
         "link": "https://zernio.com/dashboard/api-keys",
-        "link_label": "Mở trang tạo mã"
+        "link_label": "Vào trang API Keys"
       },
       {
-        "text": "Chép trọn mã rồi dán ngay vào ô bên dưới. Zernio chỉ cho xem mã đúng một lần. Lỡ đóng trang mất thì tạo mã mới."
+        "text": "Chép mã, dán ngay vào ô bên dưới. Zernio chỉ hiện mã một lần. Đừng gửi mã cho ai, đừng dán vào khung chat."
       },
       {
-        "text": "Nối xong, để mức Chỉ xem và hỏi thử: \"Zernio đang nối những kênh nào?\". Thấy đúng tên trang của bạn rồi hãy nghĩ tới việc cho đăng bài."
+        "text": "Nối xong, nhắn thử: \"Kể tên các trang bán hàng của tôi đã có trong Zernio.\" Thấy đúng tên trang rồi hãy cho đăng bài."
       }
     ]
   },
-  "risk": "Bạn đang cần NAOTA làm gì? Muốn biết bài nào đông người xem, chọn Chỉ xem. Muốn NAOTA xếp sẵn ảnh và khung giờ, chọn Viết nháp. Muốn NAOTA tự đăng và trả lời khách, mới cần Được làm hết.\n\nChỉ xem: đọc bài, số liệu và bình luận. Tin nhắn riêng của khách hiện phải ở mức Được làm hết mới đọc được. Từ 07/03/2027 Zernio đổi bản mới, khi đó Chỉ xem cũng đọc được tin nhắn riêng.\n\nViết nháp: tải ảnh, video lên Zernio, tạo và sửa hồ sơ (Profile), thêm và sửa khung giờ đăng. Các thay đổi này lưu thật trong Zernio. Muốn xóa một khung giờ thì cần Được làm hết.\n\nĐược làm hết, chuyện khách nhìn thấy: bài mới, bài bị sửa hay bị gỡ, câu trả lời bình luận, tin nhắn. Ví dụ bạn có hai trang, một bán sỉ, một bán lẻ. Bạn chỉ nhờ \"đăng bảng giá sỉ\" mà quên nói trang nào, giá sỉ có thể hiện trên trang bán lẻ. Vì vậy hãy nói rõ tên trang và giờ đăng.\n\nĐược làm hết, chuyện mất tiền: chạy quảng cáo nếu bạn đã nối tài khoản quảng cáo, và hỏi trợ lý hỗ trợ của Zernio.\n\nTiền ở mọi mức: nối nhiều kênh hơn phần miễn phí thì trả phí theo tháng. X tính tiền từng lần đọc hoặc đăng, nên chỉ xem số liệu X cũng tốn. Giá mới nhất ở zernio.com/pricing.\n\nAi có mã khóa của bạn thì dùng được tài khoản Zernio của bạn. Đừng gửi mã qua tin nhắn. Lỡ lộ thì vào trang API keys của Zernio hủy mã đó rồi tạo mã khác."
+  "risk": "Chỉ xem (lúc mới nối): đọc bài, số liệu, bình luận. Từ 07/03/2027 đọc được cả tin nhắn riêng.\nMức giữa: tải ảnh, xếp khung giờ đăng, lưu thật trong Zernio.\nMức cao nhất: đăng, sửa, gỡ bài, trả lời bình luận, đọc và gửi tin nhắn. Khách thấy ngay, nên nói rõ trang và giờ. Quảng cáo và trợ lý của Zernio cũng tốn tiền.\n\nNối nhiều kênh phải trả phí tháng. X tính tiền cả khi chỉ xem.\n\nAi có mã khóa là dùng được tài khoản của bạn. Đừng gửi cho ai. Lỡ lộ thì hủy mã trong Zernio."
 }

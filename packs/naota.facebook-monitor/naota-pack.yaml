@@ -5,7 +5,10 @@ version: 1.0.5
 name:
   vi: "Theo dõi Facebook (Apify)"
 description:
-  vi: "Gửi link Trang hoặc Nhóm Facebook công khai, NAOTA xếp ra bài nào được chia sẻ nhiều nhất. Hợp để xem đối thủ đang nói gì và tìm ý tưởng bài mới. Không cần đưa nick Facebook. Cần tài khoản Apify, mỗi lần quét đều tính phí theo giá của Apify."
+  vi: >-
+    Bí ý viết bài? Xem đối thủ và các nhóm trong ngành đang có bài nào được chia sẻ nhiều nhất. Mỗi
+    lần quét tốn phí, trừ vào tài khoản Apify của bạn. Chỉ xem Trang, Nhóm Facebook công khai, không
+    đụng tới nick của bạn.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

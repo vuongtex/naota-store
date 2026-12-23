@@ -1,6 +1,6 @@
 # Kho gói của NAOTA
 
-**Chỉ muốn cài gói?** Bạn không cần trang này. Mở [NAOTA](https://github.com/vuongtex/naota), vào **Chợ ứng dụng**, bấm **Cài vào máy** ở gói mình thích. Chợ chưa mở được thì đặt mật khẩu ở trang **Tài khoản của bạn** trước đã.
+**Chỉ muốn cài gói?** Bạn không cần trang này. Mở [NAOTA](https://github.com/vuongtex/naota), vào **Chợ ứng dụng**, bấm nút cài ở gói mình thích. Chợ chưa mở được thì đặt mật khẩu ở trang tài khoản trước đã.
 
 **Đang phân vân có nên tin một gói không?** Đọc phần ngay dưới.
 
@@ -8,7 +8,7 @@
 
 ## Tin một gói tới đâu
 
-Hãy bấm **Cài vào máy** rồi dừng ở màn hình xem trước. Chưa có gì được cài cả. Nhìn vào đó và trả lời ba câu:
+Hãy bấm nút cài rồi dừng ở màn hình xem trước. Chưa có gì được cài cả. Nhìn vào đó và trả lời ba câu:
 
 **1. Gói có mã chạy không?** Màn hình sẽ nói gói này chạy Python thật và kể tên từng file. Nếu có, coi như bạn đưa chìa khoá nhà: mã đó đọc được cả key và tệp mà NAOTA đọc được. Không cần tới nó thì bỏ qua. Vẫn cần thì cài mà chưa bật, nhờ người biết code xem hộ các file vừa kể.
 

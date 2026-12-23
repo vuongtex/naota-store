@@ -2,17 +2,17 @@
   "id": "mineflow",
   "name": "Mineflow",
   "category": "Marketing",
-  "description": "Nhắn một câu là đổi được chữ trên trang bán hàng, hoặc biết quy trình nào đang tự nhắn cho khách. Dành cho shop đã có tài khoản Mineflow, phần mềm giữ hồ sơ khách.",
+  "description": "Nhắn một câu để sửa chữ trên trang bán hàng, hoặc biết quy trình nào đang tự nhắn cho khách. Cần có tài khoản Mineflow.",
   "icon": "assets/mineflow.png",
   "status": "beta",
   "default_perm": "readonly",
-  "risk": "Chỉ xem: NAOTA không sửa gì. Viết nháp: NAOTA sửa được trang và quy trình. Trang đang mở cho khách thì khách thấy bản sửa sau khoảng một phút, không có bước chờ duyệt. Quy trình đang chạy thì sửa một bước là khách thật bị ảnh hưởng. Việc nào Mineflow mới thêm mà NAOTA chưa biết cũng chạy được ở mức này. Được làm hết: NAOTA còn xóa được, mở trang cho khách xem hay ẩn trang, bật tắt quy trình. Quy trình đã bật có thể nhắn Zalo cho khách và phát voucher, mỗi voucher trừ tiền thật trong ví của tổ chức.",
+  "risk": "Chỉ xem: không sửa gì.\n\nMức giữa: sửa được trang, bảng, cách ghép hồ sơ khách và quy trình. Trang đang mở thì khách thấy bản sửa sau khoảng một phút, không chờ bạn duyệt. Sửa quy trình đang chạy là ảnh hưởng khách thật. Việc Mineflow mới thêm mà NAOTA chưa biết cũng chạy được ở mức này.\n\nMức cao nhất: thêm xóa (có thể mất luôn), mở hoặc ẩn trang, đổi trang chủ và tên miền của shop, bật tắt quy trình. Quy trình đã bật có thể nhắn Zalo cho khách và phát voucher, mỗi voucher trừ tiền thật trong ví của tổ chức.",
   "transport": "http",
   "url": "https://mcp.mineflow.dev/mcp",
   "auth": {
     "type": "oauth",
     "fields": [],
-    "guide": "Bấm nút bên dưới rồi đăng nhập Mineflow. Khi được hỏi tổ chức, chọn đúng shop bạn muốn giao cho NAOTA và bấm Cho phép. Xong thì quay lại tab NAOTA này và tải lại trang.",
+    "guide": "Bấm nút bên dưới, đăng nhập Mineflow, chọn đúng tổ chức của shop rồi bấm Cho phép. Xong thì quay lại NAOTA và tải lại trang.",
     "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/mineflow.md"
   },
   "tool_meta": {

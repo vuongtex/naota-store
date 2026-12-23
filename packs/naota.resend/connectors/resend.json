@@ -1,7 +1,7 @@
 {
   "id": "resend",
   "name": "Resend",
-  "description": "Xem thư đã tới tay khách chưa, thư nào bị trả lại, và soạn trước bản tin để bạn duyệt. Hợp với shop hay công ty đang dùng Resend để gửi thư xác nhận đơn, thư chăm sóc, bản tin.",
+  "description": "Xem thư đã tới khách chưa, thư nào bị trả lại, và soạn sẵn bản tin để bạn duyệt. Cho shop, công ty đang gửi thư xác nhận đơn, thư chăm sóc, bản tin bằng Resend.",
   "category": "Marketing",
   "icon": "assets/resend.png",
   "status": "beta",
@@ -107,33 +107,30 @@
       {
         "key": "api_key",
         "header": "Authorization: Bearer {api_key}",
-        "label": "Khóa Resend (API key)",
-        "placeholder": "Dán khóa vào đây, thường bắt đầu bằng re_"
+        "label": "API key của Resend",
+        "placeholder": "Dạng re_..."
       }
     ],
     "guide_url": "https://resend.com/docs/create-an-api-key",
-    "guide": "Bạn cần một khóa để NAOTA vào được tài khoản Resend.\n1. Vào resend.com/api-keys, bấm Create API Key, đặt tên là NAOTA.\n2. Chọn quyền đầy đủ (full access). Khóa loại Sending access chỉ gửi thư, không xem được khách và kết quả.\n3. Chép khóa rồi dán vào ô bên dưới. Khóa chỉ hiện một lần, mất thì phải tạo khóa mới.\n4. Giữ mức Chỉ xem cho tới khi bạn cần soạn thư.\nTrước khi gửi cho khách, vào resend.com/domains xem tên miền của shop đã được xác nhận chưa. Chưa xong thì chỉ gửi thử được cho chính bạn.\nNghi khóa bị lộ thì vào lại trang API keys, bấm More options rồi Remove API key, sau đó tạo khóa khác.",
+    "guide": "Vào resend.com/api-keys, tạo khóa quyền Full access rồi dán vào ô bên dưới.",
     "steps": [
       {
-        "text": "Đăng nhập Resend rồi mở trang API keys. Bấm Create API Key và đặt tên dễ nhớ, ví dụ: NAOTA.",
+        "text": "Đăng nhập Resend, mở trang API keys. Bấm Create API Key, đặt tên NAOTA.",
         "link": "https://resend.com/api-keys",
         "link_label": "Mở trang API keys"
       },
       {
-        "text": "Ở phần quyền của khóa, chọn quyền đầy đủ (full access). Đừng chọn Sending access: loại đó chỉ để gửi thư, nên NAOTA sẽ không xem được danh sách khách hay kết quả gửi."
+        "text": "Ở phần quyền, chọn Full access. Loại Sending access chỉ gửi thư, NAOTA không xem được khách và kết quả gửi."
       },
       {
-        "text": "Chép khóa ngay khi nó hiện ra, rồi dán vào ô Khóa Resend ở đây. Resend chỉ cho xem một lần. Lỡ đóng mất thì tạo khóa khác. Khóa này mở được cả tài khoản Resend của bạn, nên đừng gửi nó cho ai."
+        "text": "Chép khóa ngay rồi dán vào ô bên dưới. Khóa chỉ hiện một lần, mất thì tạo khóa mới. Đừng gửi khóa cho ai. Nghi bị lộ thì xóa khóa đó, tạo khóa khác."
       },
       {
-        "text": "Để mức Chỉ xem và hỏi thử: \"Mấy thư gần đây có thư nào bị trả lại không?\". Khi cần soạn bản tin thì mới nâng lên Viết nháp."
-      },
-      {
-        "text": "Muốn gửi cho khách thì tên miền của shop phải được Resend xác nhận. Mở trang Domains xem đã có chữ verified chưa. Nếu chưa, bạn chỉ gửi thử được vào email đã đăng ký Resend. Nhờ người quản lý tên miền làm giúp phần này.",
+        "text": "Muốn gửi cho khách, mở trang Domains xem tên miền đã có chữ verified chưa. Chưa có thì chỉ gửi thử được vào email đăng ký Resend của bạn. Nhờ người quản lý tên miền làm phần xác nhận.",
         "link": "https://resend.com/domains",
         "link_label": "Kiểm tra tên miền"
       }
     ]
   },
-  "risk": "Chọn mức theo việc bạn cần. Muốn biết thư có tới nơi không thì Chỉ xem là đủ. Muốn có bản tin soạn sẵn để đọc trước thì chọn Viết nháp. Chỉ khi muốn NAOTA tự bấm gửi thay bạn mới cần Được làm hết.\n\nChỉ xem: NAOTA đọc danh sách khách, nội dung thư và kết quả gửi. Mức này không gửi thư, nhưng NAOTA vẫn thấy tên, email của khách.\n\nViết nháp: NAOTA soạn bản tin, mẫu thư, và sửa thật trên Resend: thêm khách, đổi thông tin khách, xếp khách vào nhóm, đưa một địa chỉ vào danh sách không gửi. Sửa sai thì bạn phải tự sửa lại.\n\nĐược làm hết: NAOTA gửi thư ngay, hẹn giờ gửi, trả lời thư, xóa khách, đổi tên miền, đổi khóa và bật tắt chuỗi thư tự động. Việc chạy theo lịch được đặt ở mức này cũng làm được như vậy mà không hỏi lại. Ví dụ: bản tin giảm giá ghi nhầm 50% thay vì 5% mà đã gửi cho mọi khách. Bạn không rút thư về được, chỉ còn cách gửi thư xin lỗi. Khách bực mình báo thư rác thì cả thư xác nhận đơn sau này cũng khó tới tay họ. Chỉ chọn khi bạn đã xem kỹ nội dung và biết thư sẽ tới những ai.\n\nMỗi thư gửi đi đều tính vào số thư của gói Resend bạn đang dùng. Hãy xem giới hạn và giá của gói tại resend.com/pricing trước khi gửi nhiều.\n\nTheo pháp luật Việt Nam, thư quảng cáo chỉ gửi cho người đã đồng ý nhận. Trong thư nên có chỗ bấm để họ thôi nhận."
+  "risk": "Chỉ xem (lúc mới nối): đọc danh sách khách, nội dung thư và kết quả gửi. NAOTA thấy tên, email khách nhưng không gửi gì.\n\nMức giữa: soạn bản tin, mẫu thư. Nó cũng sửa thật trên Resend: thêm khách, đổi thông tin, xếp nhóm, đưa địa chỉ vào danh sách không gửi. Sửa sai thì bạn tự sửa lại.\n\nMức cao nhất: gửi thư, hẹn giờ gửi, trả lời thư, xóa khách, đổi tên miền, đổi khóa, bật tắt chuỗi thư tự động. Việc chạy theo giờ ở mức này cũng làm luôn, không hỏi lại. Thư đã vào hộp thư khách thì shop không thu về được, có sai chỉ còn cách gửi thêm thư đính chính. Khách báo thư rác thì thư xác nhận đơn sau này cũng khó tới.\n\nMỗi thư gửi đi đều tính vào gói Resend của bạn. Xem giới hạn và giá ở resend.com/pricing trước khi gửi nhiều.\n\nTheo luật Việt Nam, thư quảng cáo chỉ gửi cho người đã đồng ý nhận. Trong thư nên có chỗ bấm để thôi nhận."
 }

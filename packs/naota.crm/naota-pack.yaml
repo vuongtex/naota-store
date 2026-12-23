@@ -9,13 +9,11 @@ name:
   en: Customer management (CRM)
 description:
   vi: >-
-    Sáng ra biết ngay khách nào đang chờ và họ từng nói gì. Naota đọc tin từ các kênh bạn đã nối. Bí lời
-    thì có câu gợi ý để bạn sửa theo giọng mình. Khách được ghi nhãn cho dễ nhớ, danh sách mở được bằng
-    Excel. Gói này không tự gửi tin.
+    Biết khách nào đang chờ, họ từng nói gì, kèm câu trả lời gợi ý để bạn sửa. Có nhãn cho từng khách,
+    lưu danh sách ra Excel. Gói này không tự gửi tin.
   en: >-
-    Start the day knowing which customers are waiting and what they said before. Naota reads your
-    connected channels. Stuck for words? It suggests some for you to reshape. Customers get labels, and
-    the list opens in Excel. This pack never sends messages.
+    See who is waiting and what they said before, with suggested replies for you to edit. Label
+    customers and save the list for Excel. Never sends messages.
 author:
   name: Naota
 homepage: https://github.com/vuongtex/naota-store

@@ -1,7 +1,7 @@
 {
   "id": "supabase",
   "name": "Supabase",
-  "description": "Hỏi vì sao web hay app chạy lỗi, dữ liệu có những bảng nào, chỗ nào đang hở bảo mật. Khi bạn cho phép, NAOTA còn tra được từng dòng dữ liệu, sửa bảng và đưa mã mới lên. Dành cho web, app đang cất dữ liệu ở Supabase.",
+  "description": "Cho web, app cất dữ liệu ở Supabase. Hỏi NAOTA vì sao web lỗi, có những bảng nào, chỗ nào hở bảo mật. Bạn cho phép thì NAOTA tra từng dòng dữ liệu, sửa bảng và đưa mã mới lên.",
   "category": "Lập trình",
   "icon": "assets/supabase.png",
   "status": "beta",
@@ -58,32 +58,29 @@
       {
         "key": "access_token",
         "header": "Authorization: Bearer {access_token}",
-        "label": "Khóa truy cập Supabase (Personal Access Token)",
-        "placeholder": "Dán khóa vào đây, khóa giới hạn quyền bắt đầu bằng sbp_fc"
+        "label": "Khóa Supabase (Access Token)",
+        "placeholder": "Dán khóa bắt đầu bằng sbp_fc"
       }
     ],
     "guide_url": "https://supabase.com/docs/guides/platform/personal-access-tokens",
-    "guide": "Vào https://supabase.com/dashboard/account/tokens và tạo một khóa mới. Chọn đúng dự án cần dùng, rồi đặt ngày hết hạn. Ở phần quyền, bật các quyền sau và để mức Read only: Organizations để thử kết nối, Projects (account-wide) để thấy danh sách dự án, Database để xem bảng, Logs để xem nhật ký lỗi, Advisors để xem cảnh báo bảo mật. Sao chép khóa ngay khi nó hiện ra, vì Supabase chỉ cho xem một lần. Dán khóa vào ô bên dưới. Không gửi khóa này cho ai.",
+    "guide": "Tạo khóa ở https://supabase.com/dashboard/account/tokens, mọi quyền để Read only, chép ngay.",
     "steps": [
       {
-        "text": "Mở trang khóa truy cập và đăng nhập Supabase. Nếu người khác làm web cho bạn, hãy nhờ họ cùng làm bước này. Bấm tạo khóa mới, đặt tên dễ nhớ như NAOTA.",
+        "text": "Mở trang dưới đây, đăng nhập, bấm tạo khóa mới. Người khác làm web cho bạn thì nhờ họ làm cùng.",
         "link": "https://supabase.com/dashboard/account/tokens",
-        "link_label": "Mở trang tạo khóa"
+        "link_label": "Trang Access Tokens"
       },
       {
-        "text": "Chọn đúng một dự án bạn muốn hỏi. Đừng mở cho mọi dự án. Khóa có chữ Legacy mở hết tài khoản của bạn, nên tránh dùng."
+        "text": "Chọn đúng một dự án. Tránh khóa Legacy vì nó mở hết tài khoản."
       },
       {
-        "text": "Tới phần quyền, bật từng quyền cần dùng và để mỗi quyền ở mức Read only. Organizations: để NAOTA thử kết nối. Projects (account-wide): để thấy danh sách dự án. Database: để xem bảng và tra dữ liệu. Logs: để xem nhật ký lỗi. Advisors: để xem cảnh báo bảo mật."
+        "text": "Bật năm quyền, đều để Read only: Organizations (thử kết nối), Projects (account-wide) (danh sách dự án), Database (bảng), Logs (lỗi), Advisors (bảo mật)."
       },
       {
-        "text": "Nếu màn hình có sẵn lựa chọn chỉ đọc cho mọi quyền, bạn chọn nó cũng được, nhưng khóa sẽ đọc được nhiều thứ hơn. Đừng chọn Read and write khi bạn chỉ muốn xem."
+        "text": "Chọn ngày hết hạn, tối đa một năm. Hết hạn hoặc muốn đổi quyền thì tạo khóa mới."
       },
       {
-        "text": "Chọn ngày hết hạn, dài nhất là một năm. Tới ngày đó kết nối sẽ ngừng, bạn tạo khóa mới rồi dán lại. Muốn đổi quyền sau này cũng phải tạo khóa mới."
-      },
-      {
-        "text": "Bấm tạo rồi sao chép khóa ngay. Supabase chỉ hiện khóa một lần. Dán vào ô bên dưới, đừng gửi qua tin nhắn. Lần đầu hãy để mức Chỉ xem."
+        "text": "Bấm tạo, chép khóa ngay vì chỉ hiện một lần. Dán vào ô bên dưới, đừng gửi khóa cho ai. Lần đầu cứ để Chỉ xem."
       }
     ]
   },
@@ -91,5 +88,5 @@
     "args": {},
     "tool": "list_organizations"
   },
-  "risk": "Supabase thường là nơi cất khách hàng, đơn hàng và tài khoản đăng nhập của web hay app. Làm sai ở đây là web đang chạy bị ảnh hưởng ngay.\n\nChỉ xem: NAOTA xem tên bảng, nhật ký lỗi và cảnh báo bảo mật. Mức này chưa tra được từng khách, từng đơn. Nhật ký vẫn có thể chứa thông tin riêng của khách.\n\nViết nháp: không phải bản nháp để bạn duyệt. NAOTA đổi được cài đặt kho tệp thật.\n\nĐược làm hết: NAOTA chạy được mọi câu lệnh trên dữ liệu mà khóa cho phép. Một câu lệnh sai có thể xóa sạch bảng khách hàng. NAOTA cũng có thể tạm dừng dự án, thay mã đang chạy, tạo dự án hoặc nhánh thử nghiệm làm bạn tốn tiền.\n\nTra từng dòng dữ liệu cũng cần mức Được làm hết. Nếu bạn chỉ muốn tra cứu, hãy tạo khóa mà mọi quyền đều để Read only, rồi mới nâng mức. Khi đó khóa chỉ có quyền đọc.\n\nCoi chừng chữ do người lạ gửi vào, như lời nhắn hay đánh giá. Trong đó có thể có câu lừa AI làm bậy. Đừng dùng kết nối này cho bot trả lời khách.\n\nNên thử trên dự án riêng, không chứa dữ liệu thật. Trước khi cho sửa dữ liệu thật, hãy có một bản lưu và biết cách khôi phục."
+  "risk": "Đây thường là nơi cất khách, đơn hàng, tài khoản đăng nhập. Làm sai là web đang chạy bị ảnh hưởng ngay.\n\nChỉ xem: tên bảng, nhật ký lỗi, cảnh báo bảo mật. Chưa tra được từng khách, từng đơn, nhưng nhật ký có thể có thông tin khách.\n\nMức giữa: đổi được cài đặt kho tệp thật, không chờ bạn duyệt.\n\nMức cao nhất: chạy mọi câu lệnh mà khóa cho phép. Một lệnh sai có thể xóa sạch bảng khách. Còn tạm dừng dự án, thay mã đang chạy, tạo dự án hoặc nhánh thử làm bạn tốn tiền.\n\nTra từng dòng cũng cần mức cao nhất. Chỉ muốn tra thì để mọi quyền của khóa ở Read only.\n\nLời nhắn, đánh giá của người lạ có thể giấu câu lừa AI. Đừng dùng kết nối này cho bot trả lời khách.\n\nNên thử ở dự án không có dữ liệu thật. Trước khi cho sửa, hãy sao lưu và biết cách khôi phục."
 }

@@ -5,8 +5,14 @@ version: 1.1.7
 name:
   vi: "TTS Dropship (thitruongsi.com)"
 description:
-  vi: "Nhắn một câu là tìm được hàng dropship, tính lãi, hỏi phí ship và lên đơn trên thitruongsi.com. Đơn nào cũng cho người đang chat xem trước. Chú ý: chatbot được đặt mức Được làm hết sẽ lên và huỷ đơn thật khi khách của shop đồng ý, không hỏi lại chủ."
-  en: "Find dropship goods, work out profit, quote shipping and place orders on thitruongsi.com by chat. Whoever is chatting sees each order first. Note: a chatbot at the full level places and cancels real orders when the shop's customer says yes, without asking the owner."
+  vi: >-
+    Tìm hàng, tính lãi, hỏi phí ship và lên đơn trên thitruongsi.com bằng một câu nhắn. Đơn nào cũng
+    cho người đang chat xem trước. Chú ý: chatbot ở mức cao nhất sẽ lên và huỷ đơn thật khi khách đồng
+    ý, không hỏi lại chủ.
+  en: >-
+    Find goods, work out profit, quote shipping and place orders on thitruongsi.com by chat. Whoever
+    is chatting sees each order first. Note: a chatbot at the highest level places and cancels real
+    orders when the customer says yes, without asking the owner.
 author: {name: "Naota", url: "https://github.com/vuongtex/naota-store"}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

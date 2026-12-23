@@ -1,10 +1,10 @@
 {
   "id": "google-keep",
   "name": "Google Keep",
-  "description": "Hỏi NAOTA tìm lại ghi chú, xem danh sách mua hàng, hoặc ghi nhanh việc cần làm vào Google Keep. Đây là đường nối không chính thức, cần chìa khóa mở được cả tài khoản Google. Nên dùng một tài khoản riêng.",
+  "description": "Tìm lại ghi chú, xem danh sách mua hàng, ghi nhanh việc cần làm vào Google Keep. Đường nối này không chính thức, cần chìa khóa mở được cả tài khoản Google. Nên dùng một tài khoản riêng.",
   "category": "Văn phòng",
   "group": "google",
-  "group_line": "Chọn thẻ này nếu bạn ghi việc trong Google Keep. Phải lấy mã bằng máy tính và không do Google hỗ trợ.",
+  "group_line": "Cho người ghi việc trong Google Keep. Lấy mã bằng máy tính, Google không hỗ trợ.",
   "icon": "assets/google-keep.png",
   "status": "beta",
   "default_perm": "readonly",
@@ -79,34 +79,34 @@
       {
         "key": "google_email",
         "env": "GOOGLE_EMAIL",
-        "label": "Email Google đang dùng Keep",
-        "placeholder": "ví dụ: ghichu.cuahang@gmail.com"
+        "label": "Email tài khoản Google",
+        "placeholder": "Dạng ten@gmail.com"
       },
       {
         "key": "app_password",
         "optional": true,
-        "label": "App Password, 16 chữ (cách phụ, đã có oauth_token thì bỏ trống)",
-        "placeholder": "Không phải mật khẩu Gmail hằng ngày"
+        "label": "App Password, 16 chữ (cách phụ, có oauth_token thì bỏ trống)",
+        "placeholder": "Dạng abcd efgh ijkl mnop"
       },
       {
         "key": "oauth_token",
         "optional": true,
-        "label": "Mã oauth_token vừa chép từ trình duyệt (cách nên dùng)",
-        "placeholder": "Bắt đầu bằng oauth2_4/"
+        "label": "Mã oauth_token vừa chép (cách nên dùng)",
+        "placeholder": "Dạng oauth2_4/..."
       },
       {
         "key": "master_token",
         "env": "GOOGLE_MASTER_TOKEN",
         "optional": true,
-        "label": "Master token (chỉ điền khi bạn đã có sẵn)",
-        "placeholder": "Bắt đầu bằng aas_et/, không có thì bỏ trống"
+        "label": "Master token (chỉ điền khi đã có sẵn)",
+        "placeholder": "Dạng aas_et/..."
       },
       {
         "key": "unsafe_mode",
         "env": "UNSAFE_MODE",
         "optional": true,
         "label": "Cho sửa cả ghi chú không do NAOTA tạo? Nên bỏ trống",
-        "placeholder": "Chỉ gõ true khi bạn thật sự muốn vậy"
+        "placeholder": "Gõ true nếu thật sự cần"
       }
     ],
     "exchange": {
@@ -123,29 +123,29 @@
       ]
     },
     "guide_url": "https://github.com/feuerdev/keep-mcp",
-    "guide": "Bạn cần một máy tính có Chrome hoặc Edge. Điện thoại không làm được bước lấy mã.\n\nMở https://accounts.google.com/EmbeddedSetup và đăng nhập tài khoản có ghi chú. Bấm I agree (Tôi đồng ý). Trang cứ xoay thì kệ nó, đừng đóng.\n\nNhấn F12, vào thẻ Application (Ứng dụng), mở Cookies rồi chọn https://accounts.google.com. Tìm dòng oauth_token và chép ô Value (Giá trị). Mã bắt đầu bằng oauth2_4/.\n\nChép xong thì làm liền tay, vì để lâu là mã hỏng. Trong cửa sổ kết nối của NAOTA có ô email và ô oauth_token: điền đủ hai ô rồi bấm Kết nối. Mỗi lần nối cần một mã khác, nên nếu Google báo sai, bạn làm lại từ đầu để có mã mới.\n\nNAOTA đổi mã đó lấy một chìa khóa dùng lâu dài và chỉ giữ chìa khóa này. Chìa khóa mở được cả tài khoản Google, nên hãy giữ kín như mật khẩu.",
+    "guide": "Trên máy tính, mở https://accounts.google.com/EmbeddedSetup, đăng nhập, bấm I agree. Nhấn F12, vào Application, Cookies, chép ô Value của dòng oauth_token. Dán ngay vào NAOTA cùng email. Giữ kín mã như mật khẩu.",
     "steps": [
       {
-        "text": "Ngồi vào máy tính có Chrome hoặc Edge, vì điện thoại không lấy được mã. Chọn tài khoản Google sẽ nối. Tốt nhất là tài khoản riêng cho việc này: trong Keep, bạn chia sẻ sang đó những ghi chú cần NAOTA đọc."
+        "text": "Dùng máy tính có Chrome hoặc Edge, điện thoại không lấy được mã. Nên lập một tài khoản Google riêng, rồi trong Keep chia sẻ sang đó những ghi chú NAOTA cần đọc. Đừng để mật khẩu hay số thẻ trong ghi chú."
       },
       {
-        "text": "Mở trang đăng nhập của Google bằng nút dưới đây. Đăng nhập đúng tài khoản đã chọn, rồi bấm I agree (Tôi đồng ý). Sau đó trang có thể xoay mãi. Không sao, cứ để trang mở và làm tiếp.",
+        "text": "Bấm nút dưới đây, đăng nhập đúng tài khoản đã chọn, rồi bấm I agree (Tôi đồng ý). Trang có thể xoay mãi, cứ để mở và làm tiếp.",
         "link": "https://accounts.google.com/EmbeddedSetup",
-        "link_label": "Mở trang đăng nhập Google"
+        "link_label": "Vào EmbeddedSetup"
       },
       {
-        "text": "Ngay tại trang đó, nhấn phím F12. Chọn thẻ Application (Ứng dụng), không thấy thì bấm dấu >>. Ở cột trái mở Cookies, chọn https://accounts.google.com. Tìm dòng oauth_token, chép hết ô Value (Giá trị). Mã đúng bắt đầu bằng oauth2_4/."
+        "text": "Ngay tại trang đó, nhấn F12. Chọn Application (Ứng dụng), không thấy thì bấm dấu >>. Mở Cookies ở cột trái, chọn https://accounts.google.com. Tìm dòng oauth_token, chép hết ô Value (Giá trị). Mã đúng bắt đầu bằng oauth2_4/."
       },
       {
-        "text": "Đừng nghỉ giữa chừng: mã này sống rất ngắn. Đặt nó vào ô oauth_token bên dưới, ghi thêm email Google, rồi bấm Kết nối. Đã thử một lần thì mã coi như bỏ. Chưa nối được, bạn làm lại bước 2 và 3. NAOTA không lưu mã, chỉ giữ chìa khóa đổi được từ nó."
+        "text": "Làm ngay vì mã mau hỏng. Dán mã vào ô oauth_token, điền email Google rồi bấm nút nối. Mỗi mã chỉ dùng một lần, bị lỗi thì làm lại bước 2 và 3. NAOTA đổi mã lấy chìa khóa dùng lâu dài và chỉ giữ chìa khóa đó. Đừng gửi mã cho ai, đừng dán vào khung chat."
       },
       {
-        "text": "Không lấy được mã? Bạn có thể thử App Password, là mật khẩu 16 chữ Google cấp riêng cho một ứng dụng. Tài khoản phải bật xác minh 2 bước. Cách này hay bị Google từ chối, nên chỉ để dự phòng.",
+        "text": "Không lấy được mã thì thử App Password, mật khẩu 16 chữ Google cấp riêng cho một ứng dụng. Tài khoản phải bật xác minh 2 bước. Google hay từ chối cách này.",
         "link": "https://myaccount.google.com/apppasswords",
-        "link_label": "Tạo App Password"
+        "link_label": "Trang tạo App Password"
       },
       {
-        "text": "Nối xong, để mức Chỉ xem và hỏi thử: \"Tìm trong Keep ghi chú về nhập hàng\". Sau này muốn NAOTA sửa một ghi chú cũ, hãy tự gắn nhãn keep-mcp cho ghi chú đó trong Keep, rồi chọn mức Viết nháp. Như vậy bạn không cần gõ true ở ô cuối."
+        "text": "Để mức Chỉ xem và hỏi thử: \"Tìm trong Keep ghi chú về nhập hàng\". Muốn NAOTA sửa ghi chú cũ, gắn nhãn keep-mcp cho ghi chú đó trong Keep rồi chọn mức giữa, khỏi gõ true ở ô cuối. Việc quan trọng thì ghi thêm ở nơi khác, phòng khi kết nối hỏng."
       }
     ]
   },
@@ -153,5 +153,5 @@
     "args": {},
     "tool": "list_labels"
   },
-  "risk": "Google không mở cửa Keep cho tài khoản thường. Thẻ này dùng một chương trình do người ngoài Google viết. Google đổi cách làm lúc nào thì kết nối có thể hỏng lúc đó. Đừng để Keep là nơi duy nhất giữ việc quan trọng.\n\nMã đăng nhập ở đây mạnh như mật khẩu. Ai lấy được mã có thể vào cả thư, tệp và ảnh của tài khoản, không riêng ghi chú. Đừng gửi mã cho ai, đừng dán vào khung chat. Cách đỡ lo nhất là lập một tài khoản Google riêng, rồi chia sẻ sang đó những ghi chú NAOTA cần đọc. Nghi lộ mã thì đổi mật khẩu Google ngay và xem lại các thiết bị đang đăng nhập.\n\nChọn mức nào?\nChỉ xem: tìm và đọc ghi chú. Nên bắt đầu ở đây. NAOTA đọc được mọi ghi chú trong tài khoản, nên đừng để mật khẩu hay số thẻ trong đó.\nViết nháp: thêm và sửa thật trong Keep, không phải bản để chờ duyệt. Chữ cũ có thể bị ghi đè, từng dòng trong danh sách có thể bị xóa. NAOTA cũng tải được ảnh trong ghi chú về máy đang chạy NAOTA.\nĐược làm hết: thêm quyền bỏ ghi chú vào thùng rác, xóa ghi chú, xóa nhãn, mời người khác vào xem hoặc gỡ họ ra. Mức này còn cho thay cả danh sách một lần: mọi dòng cũ bị xóa, NAOTA không lấy lại được. Mời nhầm email là người lạ đọc được ghi chú.\n\nBình thường chương trình chỉ sửa ghi chú có nhãn keep-mcp. Ghi chú do NAOTA tạo được gắn sẵn nhãn này. Gõ true ở ô cuối là bỏ rào này, ghi chú cũ của bạn cũng sửa được."
+  "risk": "Chương trình do người ngoài Google viết, có thể hỏng bất cứ lúc nào.\n\nMã đăng nhập mở được cả thư, tệp, ảnh. Đừng gửi ai. Nghi lộ thì đổi mật khẩu ngay.\n\nChỉ xem: đọc mọi ghi chú.\nMức giữa: thêm, sửa thật, có thể đè chữ cũ, xóa dòng; tải ảnh về máy chạy NAOTA.\nMức cao nhất: xóa ghi chú, nhãn; mời, gỡ người xem; thay cả danh sách, dòng cũ mất hẳn.\n\nNAOTA chỉ sửa ghi chú có nhãn keep-mcp. Gõ true ở ô cuối là bỏ rào này."
 }

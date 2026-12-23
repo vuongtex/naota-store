@@ -1,7 +1,7 @@
 {
   "id": "github",
   "name": "GitHub",
-  "description": "Hỏi thợ làm web hay phần mềm đã sửa gì tuần này, lỗi nào còn treo, bản mới chạy thử có đạt không. Nếu bạn cho phép, NAOTA còn ghi việc cần sửa, sửa mã nguồn và gửi bản sửa để người khác duyệt.",
+  "description": "Hỏi thợ web đã sửa gì tuần này, lỗi nào còn treo, bản mới chạy thử có đạt không. Bạn cho phép thì NAOTA ghi việc cần sửa, sửa mã và gửi bản sửa để người khác duyệt.",
   "category": "Lập trình",
   "icon": "assets/github.png",
   "status": "beta",
@@ -18,32 +18,32 @@
     ],
     "type": "apikey",
     "guide_url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
-    "guide": "Bạn cần một khoá riêng để NAOTA vào GitHub. Mở github.com, bấm ảnh đại diện, chọn Settings, Developer settings, Personal access tokens, Fine-grained tokens, rồi Generate new token.\nResource owner: chọn tài khoản hoặc công ty đang giữ kho.\nRepository access: chọn Only select repositories và tích kho cần dùng.\nPermissions khi chỉ xem: đặt Contents, Issues, Pull requests, Actions và Commit statuses ở mức đọc.\nPermissions khi cần sửa mã: nâng Contents, Issues và Pull requests lên mức đọc và ghi.\nChỉ thêm quyền khi có việc cần: Actions mức ghi để bấm chạy lại, Workflows để sửa các tệp tự động, Administration để tạo kho. Administration cũng cho phép xoá kho, nên thường không cần cấp.\nBấm Generate token, chép khoá và dán vào ô bên dưới. Kho công ty có thể phải chờ quản trị viên duyệt.\nGitHub tự gỡ khoá không dùng suốt một năm. Khoá hết hạn thì tạo khoá mới rồi dán lại.",
+    "guide": "Vào github.com, mở Settings, Developer settings, Personal access tokens, Fine-grained tokens, bấm Generate new token. Chỉ chọn kho cần dùng, rồi dán khoá vào ô bên dưới.",
     "steps": [
       {
-        "text": "Xem kho mã nguồn đang nằm ở tài khoản nào. Kho của bạn hoặc của công ty bạn thì làm tiếp. Kho nằm ở tài khoản riêng của thợ, bạn chỉ được mời vào, thì loại khoá này không mở được. Khi đó hãy nhờ thợ chuyển kho về tài khoản của bạn trước."
+        "text": "Kho mã phải nằm ở tài khoản của bạn hoặc công ty bạn. Kho ở tài khoản riêng của thợ thì khoá này không mở được, hãy nhờ thợ chuyển kho sang cho bạn trước."
       },
       {
-        "text": "Chỉ cần hỏi và xem báo cáo? Bấm nút dưới. GitHub mở trang tạo khoá, NAOTA đã điền sẵn các quyền đọc và hạn 90 ngày. Chưa chắc cần gì thì chọn cách này.",
+        "text": "Chỉ cần hỏi và xem? Bấm nút dưới. Trang tạo khoá mở ra, đã điền sẵn quyền đọc và hạn 90 ngày. Chưa chắc thì chọn cách này.",
         "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=read&pull_requests=read&issues=read&actions=read&statuses=read",
         "link_label": "Tạo khoá chỉ để xem"
       },
       {
-        "text": "Muốn NAOTA sửa mã và ghi việc? Dùng nút này thay cho nút ở bước trên. Khoá này ghi được vào mã nguồn, Issues (việc cần sửa) và Pull requests (bản sửa chờ duyệt).",
+        "text": "Muốn NAOTA sửa mã và ghi việc? Dùng nút này thay nút trên. Khoá ghi được vào mã, Issues (việc cần sửa) và Pull requests (bản sửa chờ duyệt).",
         "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=write&pull_requests=write&issues=write&actions=read&statuses=read",
         "link_label": "Tạo khoá để sửa mã"
       },
       {
-        "text": "Trên trang vừa mở, ô Resource owner chọn tài khoản đang giữ kho. Ở Repository access, chọn Only select repositories rồi chỉ tích kho cần dùng. Đừng thêm quyền khi chưa cần: việc nào khoá không cho phép thì NAOTA không làm được, dù bạn chọn mức Được làm hết."
+        "text": "Ô Resource owner: chọn tài khoản giữ kho. Ô Repository access: chọn Only select repositories, chỉ tích kho cần dùng. Đừng thêm quyền khi chưa cần, nhất là Administration vì nó cho xoá kho."
       },
       {
-        "text": "Bấm Generate token, chép dãy chữ bắt đầu bằng github_pat_ rồi dán vào ô bên dưới. Chép ngay lúc đó, vì sau này GitHub có thể không cho xem lại. Đừng gửi khoá này qua Zalo hay cho người khác."
+        "text": "Bấm Generate token, chép ngay dãy bắt đầu bằng github_pat_ rồi dán vào ô bên dưới. Sau này GitHub có thể không cho xem lại. Đừng gửi khoá cho ai."
       },
       {
-        "text": "Kho của công ty có thể cần người quản trị duyệt khoá. Trong lúc chờ, NAOTA chỉ thấy những gì đang công khai. Báo người quản trị duyệt rồi thử lại, không cần tạo khoá mới."
+        "text": "Kho công ty có thể phải chờ người quản trị duyệt khoá. Trong lúc chờ, NAOTA chỉ thấy phần công khai. Duyệt xong thì thử lại, không cần tạo khoá mới."
       },
       {
-        "text": "Khoá hết hạn thì NAOTA không vào được nữa: tạo khoá mới và dán thay. Nghi khoá bị lộ thì vào trang này, bấm Delete cạnh tên khoá để huỷ ngay.",
+        "text": "Khoá hết hạn, hoặc cả năm không dùng, thì tạo khoá mới và dán thay. Nghi lộ khoá thì mở trang này, bấm Delete cạnh tên khoá.",
         "link": "https://github.com/settings/personal-access-tokens",
         "link_label": "Xem các khoá đã tạo"
       }
@@ -194,5 +194,5 @@
     "remove_sub_issue",
     "run_secret_scanning"
   ],
-  "risk": "Khách mở trang web thấy lỗi. Nhiều trang web tự lấy bản mới mỗi khi mã trên GitHub đổi. Ngay ở Viết nháp, NAOTA đã sửa tệp thật và có thể sửa thẳng vào nhánh chính. Được làm hết thì gộp được bản sửa của người khác và bấm chạy Actions để đưa bản mới lên. Cách tránh: dặn NAOTA sửa trên nhánh riêng, nhờ thợ xem rồi mới gộp.\n\nMất mã hoặc mất ghi chép. Được làm hết xoá được tệp, và xoá được cả kho nếu khoá có quyền Administration. Viết nháp thì sửa đè lên tệp và nội dung việc đang ghi. Cách tránh: giữ một bản sao của kho ở chỗ khác, và chỉ mở Được làm hết trong lúc cần.\n\nNgười ngoài đọc được điều bạn chưa muốn nói. Từ Viết nháp, bình luận và việc cần sửa hiện lên GitHub ngay. Kho công khai thì ai cũng xem được. Cách tránh: bảo NAOTA đưa bạn đọc câu chữ trước khi đăng.\n\nChuyện riêng của cửa hàng tới tay hãng AI. Chỉ xem không sửa gì, nhưng phần NAOTA đọc vẫn được gửi tới mô hình AI bạn đang dùng. Cách tránh: nhờ thợ bỏ mật khẩu và danh sách khách hàng ra khỏi kho trước khi nối.\n\nHoá đơn GitHub tăng. Actions trong kho riêng tư dùng quá phần có sẵn của gói thì có thể bị tính tiền, và sửa mã ở Viết nháp cũng có thể làm Actions tự chạy. Nhờ Copilot soát mã (Viết nháp) hay giao việc cho Copilot (Được làm hết) có thể trừ vào gói Copilot. Cách tránh: đặt mức chi tối đa trong phần Billing của GitHub."
+  "risk": "Chỉ xem: không sửa gì. Nhưng phần NAOTA đọc được gửi tới AI bạn đang dùng. Nhờ thợ bỏ mật khẩu và danh sách khách ra khỏi kho trước khi nối.\n\nMức giữa: đã sửa tệp thật, sửa đè được nội dung cũ, kể cả ở nhánh chính. Bình luận và việc cần sửa hiện lên GitHub ngay, kho công khai thì ai cũng xem được. Bảo NAOTA đưa bạn đọc trước khi đăng.\n\nMức cao nhất: thêm gộp bản sửa của người khác, chạy Actions để đưa bản mới lên, xoá tệp. Khoá có quyền Administration thì xoá được cả kho. Chỉ mở khi cần, và giữ một bản sao kho ở chỗ khác.\n\nWeb có thể lỗi: nhiều trang tự lấy bản mới khi mã đổi, từ mức giữa đã có thể xảy ra. Dặn NAOTA sửa ở nhánh riêng, thợ xem rồi mới gộp.\n\nCó thể tốn tiền: Actions ở kho riêng tư dùng quá phần có sẵn có thể bị tính tiền, sửa mã ở mức giữa cũng có thể làm nó tự chạy. Nhờ Copilot soát mã (mức giữa) hay giao việc cho Copilot (mức cao nhất) có thể trừ vào gói Copilot. Hãy đặt mức chi tối đa trong phần Billing của GitHub."
 }

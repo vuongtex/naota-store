@@ -5,8 +5,12 @@ version: 1.0.5
 name:
   vi: "CapCut"
 description:
-  vi: "Nhờ trợ lý làm ảnh, làm clip ngắn cho bài đăng bằng chính tài khoản CapCut của bạn, rồi mở CapCut để chỉnh tiếp. Làm bằng AI có thể tốn điểm của CapCut. Kết nối đang thử nghiệm."
-  en: "Ask your assistant to make images and short clips for your posts with your own CapCut account, then finish them in CapCut. AI work may use CapCut credits. This connection is in beta."
+  vi: >-
+    Kể ý tưởng, NAOTA nhờ CapCut làm ảnh, clip ngắn cho bài đăng, rồi bạn mở CapCut chỉnh tiếp. Dùng
+    tài khoản CapCut của bạn, làm bằng AI có thể tốn điểm. Đang thử nghiệm.
+  en: >-
+    Describe an idea and NAOTA has CapCut make the image or short clip, ready for you to finish in
+    CapCut. Uses your own account; AI work may cost credits. In beta.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

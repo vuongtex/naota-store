@@ -1,10 +1,10 @@
 {
   "id": "google-calendar",
   "name": "Google Calendar",
-  "description": "Hỏi hôm nay có hẹn với ai, tuần này còn giờ nào trống, rồi nhờ NAOTA ghi hẹn mới hoặc dời hẹn cũ. Hợp với tiệm nhận khách đặt giờ và người hay đi gặp đối tác. Miễn là lịch hẹn nằm trên Google.",
+  "description": "Hỏi hôm nay hẹn với ai, tuần này còn giờ nào trống, rồi nhờ NAOTA ghi hẹn mới hoặc dời hẹn cũ. Hợp với tiệm nhận khách đặt giờ, người hay đi gặp đối tác. Lịch hẹn phải nằm trên Google.",
   "category": "Văn phòng",
   "group": "google",
-  "group_line": "Chọn dòng này để xem lịch hẹn, tìm giờ trống và đặt hẹn. Có thể dùng chung hai mã với thẻ Gmail.",
+  "group_line": "Xem lịch hẹn, tìm giờ trống và đặt hẹn. Dùng chung được hai mã với thẻ Gmail.",
   "icon": "assets/google-calendar.png",
   "status": "beta",
   "default_perm": "readonly",
@@ -35,13 +35,13 @@
     "fields": [
       {
         "key": "client_id",
-        "label": "Client ID (mã nhận diện, Google cho sau khi bấm Continue hoặc Create)",
-        "placeholder": "Dán nguyên dòng, thường kết thúc bằng .apps.googleusercontent.com"
+        "label": "OAuth Client ID",
+        "placeholder": "Có đuôi .apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
-        "label": "Client Secret (mã bí mật đi cùng Client ID ở trên)",
-        "placeholder": "Dán mã bí mật, đừng gửi mã này cho ai"
+        "label": "OAuth Client Secret",
+        "placeholder": "Dạng GOCSPX-..."
       }
     ],
     "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
@@ -61,25 +61,25 @@
       "openid"
     ],
     "guide_url": "https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server",
-    "guide": "Bạn cần hai mã của Google: Client ID và Client Secret. Đã có hai mã từ thẻ Gmail của cùng tài khoản thì có thể dùng lại, miễn là dự án đó đã bật cả Google Calendar API lẫn Calendar MCP API.\n\nChưa có thì mở trang hướng dẫn của Google theo đường dẫn kèm theo, tìm phần Quick setup for personal use và bấm Set up personal mode. Nhớ dùng tài khoản đang giữ lịch hẹn.\n\nTrên trang đó:\n- Chọn hoặc tạo một dự án, đặt tên cho khóa, giữ loại Web application.\n- Ở Authorized redirect URIs, thêm địa chỉ của NAOTA. Chạy trên máy mình thì dán: http://localhost:7777/connect/oauth/callback\n- Chạy trên máy chủ thì thay phần đầu bằng tên miền của bạn: https://<tên miền>/connect/oauth/callback\n- Kiểm tra Use this client for an AI-powered agent đã được chọn, rồi bấm Continue.\n\nChép hai mã Google đưa ra vào hai ô, bấm kết nối và cho phép các quyền về lịch.\n\nBị báo invalid token: khóa đang thiếu lựa chọn AI-powered agent.\nBị báo sai địa chỉ quay về: địa chỉ đã dán khác với địa chỉ của NAOTA.",
+    "guide": "Theo trang của Google kèm đây, lấy Client ID và Client Secret, dán vào hai ô rồi đăng nhập.",
     "steps": [
       {
-        "text": "Mở trang tạo khóa cá nhân của Google. Hãy đăng nhập đúng tài khoản đang giữ lịch hẹn của tiệm, vì khóa này chỉ dùng được cho tài khoản đó. Ở ô Select Project, chọn dự án có sẵn hoặc bấm Create a new project.",
+        "text": "Mở trang tạo khóa bằng đúng tài khoản Google đang giữ lịch hẹn. Ở Select Project, chọn dự án có sẵn hoặc bấm Create a new project. Đã có hai mã từ thẻ Gmail của cùng tài khoản thì dùng lại được, nếu dự án đó đã bật Google Calendar API và Calendar MCP API.",
         "link": "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
         "link_label": "Mở trang tạo khóa"
       },
       {
-        "text": "Gõ một cái tên dễ nhớ vào ô Name, ví dụ: Lịch hẹn của tiệm. Mục Application type để là Web application. Tìm Authorized redirect URIs, bấm + Add URI rồi dán địa chỉ bên dưới. Dán y nguyên, thiếu một chữ là Google báo lỗi.",
+        "text": "Đặt tên tùy ý ở ô Name. Application type để là Web application. Ở Authorized redirect URIs, bấm + Add URI rồi dán nguyên địa chỉ bên dưới. Thiếu một chữ là Google báo lỗi.",
         "copy": "redirect"
       },
       {
-        "text": "Nhìn dòng Use this client for an AI-powered agent: phải có dấu chọn. Thiếu dấu này, Google sẽ từ chối và báo invalid token. Đọc điều khoản của Google, đồng ý thì chọn I agree rồi bấm Continue."
+        "text": "Giữ dấu chọn ở Use this client for an AI-powered agent, thiếu là báo lỗi invalid token. Đọc điều khoản, đồng ý thì chọn I agree rồi bấm Continue."
       },
       {
-        "text": "Google hiện ra Client ID và Client Secret. Chép từng mã vào đúng ô ở đây, rồi bấm kết nối. Khi Google hỏi, chọn lại đúng tài khoản lúc nãy và cho phép các quyền về lịch. Bỏ bớt quyền thì có việc sẽ không chạy, như tìm giờ trống."
+        "text": "Chép Client ID và Client Secret vào đúng hai ô ở đây. Đừng gửi hai mã cho ai. Bấm nút lưu, trang đăng nhập sẽ mở ra. Chọn đúng tài khoản lúc nãy và cho phép hết các quyền về lịch, thiếu quyền thì có việc không chạy, như tìm giờ trống. Muốn thử đặt hẹn thì dùng hẹn chỉ có mình bạn, để khách khỏi nhận thư. Người không liên quan thì đừng cho dùng chung kết nối này."
       },
       {
-        "text": "Chỉ đọc bước này nếu nhiều người cần đăng nhập chung một khóa, hoặc trang ở bước 1 không dùng được. Hãy theo phần làm thủ công của Google. Nếu chọn External, nhớ vào Audience, bấm Add users và thêm email của mình. Khóa còn ở chế độ Testing thì cứ 7 ngày phải đăng nhập lại.",
+        "text": "Chỉ cần khi nhiều người dùng chung một khóa, hoặc trang ở bước 1 không chạy. Làm theo phần thủ công của Google. Chọn External thì vào Audience, bấm Add users và thêm email của mình. Khóa còn để Testing thì cứ 7 ngày phải đăng nhập lại.",
         "link": "https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server",
         "link_label": "Xem cách làm thủ công"
       }
@@ -96,5 +96,5 @@
       "primary.id"
     ]
   },
-  "risk": "Lịch này là lịch thật, khách và nhân viên của bạn cũng nhìn vào. Ghi sai một giờ là có người đến nhầm.\n\nChỉ xem: NAOTA đọc lịch và tìm giờ trống. Nên bắt đầu ở mức này.\n\nViết nháp: tên là nháp nhưng hẹn được ghi thẳng vào Google. NAOTA có thể thêm hẹn, đổi giờ hẹn cũ và trả lời lời mời thay bạn.\n\nĐược làm hết: thêm quyền xóa hẹn. Chỉ bật khi thật cần, xong việc thì hạ xuống.\n\nThư gửi cho khách: hẹn có ghi email người khác thì khi thêm, dời hay xóa, Google thường tự gửi thư báo cho họ. Thư đã đi thì không lấy lại được. Muốn thử, hãy dùng một hẹn chỉ có mình bạn. Không muốn báo cho khách thì dặn rõ trong câu lệnh.\n\nLời lạ trong lịch: người ngoài có thể gửi lời mời chứa câu dụ AI làm bậy. Hãy đọc kỹ trước khi làm theo điều ghi trong một lời mời lạ.\n\nNAOTA đọc được tên khách, số điện thoại và ghi chú nằm trong hẹn. Đừng cho người không liên quan dùng chung kết nối này."
+  "risk": "Chỉ xem: đọc hẹn, tên và số của khách. Mức giữa: thêm, dời hẹn thật, đáp lời mời. Mức cao nhất: xóa được hẹn. Google thường tự gửi thư báo khách, không rút lại được. Lời mời lạ có thể lừa AI."
 }

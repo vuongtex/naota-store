@@ -5,7 +5,10 @@ version: 1.0.5
 name:
   vi: "Webcake Landing"
 description:
-  vi: "Nhờ NAOTA dựng và sửa trang bán hàng trong tài khoản Webcake của bạn: viết chữ, thay ảnh, đổi giá, thêm phần mới. Công cụ chạy trên máy cài NAOTA, cần Node.js 18 trở lên. Muốn khách vào xem lâu dài, bạn cần có tên miền và cho phép đăng trang."
+  vi: >-
+    Nhờ NAOTA dựng và sửa trang bán hàng trong Webcake của bạn: viết chữ, thay ảnh, đổi giá. Lúc mới
+    nối, NAOTA chỉ xem. Máy cài NAOTA cần Node.js 18 trở lên. Muốn khách xem trang lâu dài, bạn cần có
+    tên miền.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

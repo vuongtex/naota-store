@@ -248,7 +248,7 @@ class Accounts(Shop):
         broken = self.call('cf_deploy_check')
         self.assertFalse(broken['ok'])
         self.assertIn('Node.js', broken['error'])
-        self.assertIn('Kết nối dữ liệu', broken['error'])
+        self.assertIn('trang Kết nối', broken['error'])
 
     def test_whoami_that_is_not_signed_in_is_not_ready(self):
         self.scripts = ['print("v24.0.0")', 'print("You are not authenticated.")']

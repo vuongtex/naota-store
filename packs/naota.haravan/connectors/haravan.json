@@ -1,7 +1,7 @@
 {
   "id": "haravan",
   "name": "Haravan",
-  "description": "Hỏi về đơn hàng, doanh thu, hàng sắp hết và khách mua của shop trên Haravan. Khi bạn cho phép, NAOTA sửa được giá, sản phẩm, tồn kho, thông tin khách và xử lý đơn. Mỗi mã chỉ dùng cho một shop.",
+  "description": "Hỏi đơn hàng, doanh thu, món sắp hết và khách mua trên Haravan. Bạn cho phép thì NAOTA sửa giá, sản phẩm, tồn kho, thông tin khách và xử lý đơn. Mỗi mã dùng cho một shop.",
   "category": "Bán hàng",
   "icon": "assets/haravan.png",
   "status": "beta",
@@ -118,29 +118,29 @@
       {
         "key": "access_token",
         "env": "HARAVAN_ACCESS_TOKEN",
-        "label": "Mã truy cập của shop (Haravan ghi là Token)",
-        "placeholder": "Dán nguyên mã, không thêm dấu cách"
+        "label": "Mã của shop (Haravan: Token)",
+        "placeholder": "Dán Access Token vào đây..."
       }
     ],
     "guide_url": "https://docs.haravan.com/docs/tutorials/authentication/private-app-authentication/",
-    "guide": "Bạn cần đăng nhập Haravan bằng tài khoản chủ cửa hàng.\n1. Mở partners.haravan.com/apps và chọn đúng shop muốn nối.\n2. Bấm Create App, đặt tên dễ nhớ. Ô Redirect Url: có tên miền thì điền tên miền, chưa có thì để localhost.\n3. Mở ứng dụng vừa tạo, vào Private Token, bấm Create Private Token. Chọn những phần NAOTA được đụng tới.\n4. Mở mã vừa tạo, chép dòng Token rồi dán vào NAOTA. Haravan có thể hỏi lại mật khẩu của bạn, chỉ nhập trên trang Haravan.\nApp Id và App Secret không phải mã này, không dán vào đây.",
+    "guide": "Dùng tài khoản chủ cửa hàng, tạo Private Token tại partners.haravan.com/apps rồi dán vào NAOTA.",
     "steps": [
       {
-        "text": "Đăng nhập trang ứng dụng của Haravan bằng tài khoản chủ cửa hàng. Tài khoản nhân viên không tạo được mã. Có nhiều shop thì chọn đúng shop muốn nối, vì mã chỉ dùng cho shop đó.",
+        "text": "Đăng nhập bằng tài khoản chủ cửa hàng, tài khoản nhân viên không tạo được mã. Chọn đúng shop muốn nối.",
         "link": "https://partners.haravan.com/apps",
         "link_label": "Mở trang ứng dụng Haravan"
       },
       {
-        "text": "Bấm Create App. Đặt tên dễ nhớ, ví dụ: NAOTA xem shop. Ô Redirect Url hỏi tên miền của ứng dụng, chưa có tên miền thì để localhost. Bấm Create."
+        "text": "Bấm Create App, đặt tên dễ nhớ. Ô Redirect Url điền tên miền, chưa có thì để localhost. Bấm Create."
       },
       {
-        "text": "Mở ứng dụng vừa tạo, vào Private Token, bấm Create Private Token. Tới đây bạn tự chọn NAOTA được đụng vào đâu. Mới dùng thì chọn quyền xem cho cửa hàng, đơn hàng, sản phẩm, tồn kho và khách. Sau này cần NAOTA sửa phần nào thì tạo mã mới có thêm quyền đó, rồi dán thay mã cũ. Đừng bỏ phần cửa hàng, NAOTA cần nó để thử kết nối."
+        "text": "Mở ứng dụng vừa tạo, vào Private Token, bấm Create Private Token. Chọn quyền xem cho cửa hàng, đơn hàng, sản phẩm, tồn kho, khách. Đừng bỏ phần cửa hàng, thiếu là không nối được. Sau này muốn NAOTA sửa thì tạo mã mới có thêm quyền rồi dán thay."
       },
       {
-        "text": "Bấm Create rồi mở mã vừa tạo. Haravan có thể hỏi lại mật khẩu trước khi cho xem mã, bạn chỉ nhập mật khẩu trên trang Haravan. Chép dòng Token và dán vào ô bên dưới. App Id và App Secret là thứ khác, đừng dán nhầm."
+        "text": "Bấm Create, mở mã vừa tạo, chép dòng Token dán vào ô bên dưới. Haravan hỏi mật khẩu thì chỉ nhập trên trang Haravan. Đừng dán nhầm App Id hay App Secret."
       },
       {
-        "text": "Không thấy các nút trên? Một số shop tạo mã ngay trong trang quản trị: vào Ứng dụng, chọn Ứng dụng riêng (Private apps), tạo ứng dụng mới, chọn quyền, lưu lại rồi chép Token.",
+        "text": "Không thấy các nút trên? Trong trang quản trị, vào Ứng dụng, Ứng dụng riêng (Private apps), tạo ứng dụng, chọn quyền, lưu rồi chép Token.",
         "link": "https://docs.haravan.com/docs/tutorials/authentication/private-app-authentication/",
         "link_label": "Xem hướng dẫn của Haravan"
       }
@@ -157,5 +157,5 @@
   },
   "ghi_chu_tool_meta": "Đơn hàng, giao dịch tiền, webhook và script tag: mọi thao tác thay đổi đều ở mức cao nhất vì khó gỡ lại hoặc chạm tới người ngoài. Các tool đọc của những nhóm này được ghi tên đầy đủ trong read.",
   "ngoai_le_ban_chinh_thuc": "Tác giả pluginmd (cộng đồng, không phải Haravan) chưa phát hành chương trình này trên npm. Kho NAOTA đóng gói lại từ một commit cố định của tác giả, nên địa chỉ tải trỏ về kho.",
-  "risk": "Nên bắt đầu ở mức Chỉ xem. Mức này đủ để hỏi số đơn, hàng tồn và khách mua.\n\nChỉ xem: NAOTA chỉ dùng các lệnh đọc. Nó vẫn thấy được tên khách, số điện thoại, địa chỉ và đơn hàng. Phần nó đọc sẽ được gửi tới mô hình AI bạn đang dùng để trả lời.\n\nViết nháp: tên là nháp nhưng NAOTA sửa thẳng vào shop thật, gồm sản phẩm, giá, số tồn kho, thông tin khách và trang nội dung. Ghi nhầm giá thì khách có thể đặt mua theo giá sai. Ghi nhầm tồn kho thì shop có thể bán món đã hết.\n\nĐược làm hết: với đơn và khách, NAOTA tạo, sửa, xác nhận, hủy đơn, ghi nhận giao dịch tiền và xóa được cả khách. Nó cũng cài được việc tự chuyển đơn mới sang nơi khác. Ví dụ cài nhầm chỗ: chị Lan vừa đặt hàng xong, tên và số điện thoại của chị đã nằm ở máy của người lạ, và các đơn sau cũng vậy cho tới khi bạn gỡ ra. Với web shop, NAOTA xóa được sản phẩm, xóa trang và thêm thứ mới chạy trên trang bán hàng. Ví dụ thêm nhầm: khách mở web lúc tối thì thấy một khung quảng cáo lạ che mất nút đặt hàng, còn bạn đến sáng mới biết. Chỉ chọn mức này khi bạn thật sự cần, xong việc thì hạ xuống.\n\nAi có mã này thì làm được mọi việc mã cho phép. Đừng gửi mã qua tin nhắn. Nghi bị lộ thì vào Haravan xóa mã đó và tạo mã khác."
+  "risk": "Kết nối mới luôn ở Chỉ xem: đọc đơn, hàng, kho, cả tên, số điện thoại, địa chỉ khách. Phần đọc được gửi cho AI bạn đang dùng.\n\nMức giữa: sửa thẳng vào shop thật sản phẩm, giá, tồn kho, khách, trang nội dung. Sai giá thì khách mua theo giá sai.\n\nMức cao nhất:\nKhách có thể lộ thông tin, nếu NAOTA cài nhầm nơi nhận đơn mới tự chuyển đi. Lộ tới khi bạn gỡ.\nNgười xem web thấy khác ngay: thêm thứ chạy trên web, xóa trang, xóa sản phẩm.\nSổ sách của shop đổi theo: tạo, sửa, xác nhận, hủy đơn, ghi nhận tiền, xóa khách.\nXong việc thì hạ mức.\n\nĐừng gửi mã cho ai. Nghi lộ thì vào Haravan xóa mã, tạo mã khác."
 }

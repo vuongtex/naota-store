@@ -135,7 +135,7 @@ TOOLS = [
          "dùng một lần, trong 30 phút. Cần: shop_id, line_items, customer_phone (thêm customer_address_id nếu khách có nhiều địa "
          "chỉ), shipping_rate. Đơn từ sàn khác (Shopee, TikTok Shop...): dùng marketplace và source_identifier, không cần người "
          "nhận và phí ship. Chỉ nói đã lên đơn khi ok=true và có ma_don. chua_ro=true nghĩa là đơn CÓ THỂ ĐÃ CÓ: không gửi lại "
-         "bằng bất cứ cách nào. Chỉ chạy khi có người đang chat. Chatbot trả lời khách được đặt mức Được làm hết cũng lên đơn thật.",
+         "bằng bất cứ cách nào. Chỉ chạy khi có người đang chat. Chatbot trả lời khách được đặt mức cao nhất cũng lên đơn thật.",
          {"shop_id": T("Mã nhà cung cấp. Mỗi đơn một nhà cung cấp."), "line_items": rows(_LINE),
           "customer_phone": T("Số điện thoại của khách đã lưu."), "customer_id": T("Khi nhiều khách chung một số."),
           "customer_address_id": T("Khi khách có nhiều địa chỉ. Bỏ trống là địa chỉ mặc định."),

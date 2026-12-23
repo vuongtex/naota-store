@@ -8,8 +8,8 @@ page: ""
 tools: []
 hooks: []
 description: >-
-  Cho ChatGPT, Claude và Claude Code dùng các công cụ trong Naota của bạn. Bạn dán một địa chỉ, bấm
-  cho phép một lần. Đổi mức quyền hoặc ngắt kết nối lúc nào cũng được.
+  Cho ChatGPT, Claude và Claude Code dùng công cụ trong Naota của bạn. Dán một địa chỉ, đồng ý một
+  lần. Đổi mức quyền hoặc ngắt lúc nào cũng được.
 description_en: >-
-  Lets ChatGPT, Claude and Claude Code use the tools in your Naota. Paste one address, allow it once,
-  then change the access level or cut the connection whenever you like.
+  Lets ChatGPT, Claude and Claude Code use the tools in your Naota. Paste one address and allow it
+  once. Change the level or cut access at any time.

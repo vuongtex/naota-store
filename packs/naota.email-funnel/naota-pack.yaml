@@ -6,8 +6,13 @@ name:
   vi: "Email & phễu"
   en: "Email & funnel"
 description:
-  vi: "Soạn thư giúp khách dùng món quà shop tặng rồi mới mời mua, hỏi thăm người lâu không mở thư, và tìm chỗ khách bỏ đi. Chỉ dành cho người đã đồng ý nhận thư, luôn có cách từ chối. Anh chị duyệt rồi tự gửi."
-  en: "Emails that help people use your free gift before you invite them to buy, a check-in for quiet subscribers, and a look at where shoppers leave. Only for people who agreed to hear from you, always with a way out. You approve and send."
+  vi: >-
+    Tìm chỗ khách bỏ đi, soạn thư hỏi thăm người lâu không mở thư, giúp khách dùng món quà shop tặng
+    rồi mới mời mua. Chỉ cho người đã đồng ý nhận thư, luôn có cách từ chối. Anh chị duyệt rồi tự gửi.
+  en: >-
+    Find where shoppers leave, write to subscribers who went quiet, and help people use your free gift
+    before you invite them to buy. Only for people who agreed, always with a way out. You approve and
+    send.
 provides:
   agents: [em-chien-luoc-pheu, em-viet-email, em-kiem-chung]
   workflows: [chuoi-email-sau-lead-magnet, kich-hoat-lai-danh-sach, chan-doan-pheu]

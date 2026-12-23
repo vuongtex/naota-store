@@ -9,13 +9,10 @@ name:
   en: "Pricing helper"
 description:
   vi: >-
-    Cho NAOTA biết giá vốn và mức lãi bạn muốn giữ, NAOTA đưa ra giá bán và nói rõ mỗi món lời hay lỗ bao
-    nhiêu. Dùng được khi sàn trừ phí, chỗ nhập tăng giá hoặc khách xin bớt. Gói chỉ tính số, không tự
-    đổi giá trong shop của bạn.
+    Đưa giá vốn và mức lãi, nhận giá bán kèm số lời lỗ mỗi món. Chỉ tính, không đổi giá trong shop.
   en: >-
-    Give NAOTA your cost and the profit you want to keep. It works out a selling price and tells you what each
-    item earns or loses. Handy for marketplace fees, supplier price rises and discount requests. It only
-    calculates and never edits prices in your shop.
+    Give your cost and profit goal, get a price and the gain or loss per item. Never edits your shop
+    prices.
 author:
   name: Naota
 homepage: https://github.com/vuongtex/naota

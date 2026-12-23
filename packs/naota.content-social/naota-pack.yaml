@@ -7,9 +7,11 @@ name:
   en: "Content & social"
 description:
   vi: >-
-    Bốn trợ lý giúp chủ shop có bài đăng Zalo, fanpage, TikTok, Shopee từ chuyện thật ở shop. Có sẵn ba quy trình: một ý thành một bài, một bài dài thành nhiều bài ngắn, và lịch đăng cả tháng. Trợ lý chỉ soạn sẵn, anh chị đọc rồi tự đăng.
+    Bí bài cho Zalo, fanpage, TikTok, Shopee? Trợ lý lên lịch đăng cho cả tháng, lấy bài cũ hay lời
+    livestream làm bài mới, viết bài từ một chuyện ở shop. Anh chị đọc rồi tự đăng.
   en: >-
-    Four helpers that turn real shop stories into posts for Zalo, Facebook pages, TikTok and Shopee. Three workflows: one idea into one post, one long piece into short posts, and a monthly calendar. They only draft. You read and post yourself.
+    Out of ideas for Zalo, Facebook pages, TikTok or Shopee? Plan the month's posts, reuse an old
+    article or livestream transcript, or turn a shop story into a post. You read and post yourself.
 provides:
   agents:
     - nd-goc-nhin

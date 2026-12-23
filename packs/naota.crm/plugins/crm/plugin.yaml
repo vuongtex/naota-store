@@ -6,11 +6,11 @@ author: Naota
 enabled: true
 min_mode: readonly
 description: >-
-  Tra khách trong hộp thư chung của Naota: ai đang chờ, họ đã nói gì, đang mang nhãn nào. Có thể ghi
-  nhãn, ghi chú và lưu danh sách ra Excel. Không gửi tin cho khách.
+  Tra khách trong hộp thư chung: ai đang chờ, đã nói gì, mang nhãn nào. Ghi được nhãn, ghi chú và lưu
+  danh sách ra Excel. Không gửi tin cho khách.
 description_en: >-
-  Looks up customers in Naota's shared inbox: who is waiting, what they said, which labels they carry.
-  Can set labels and a note, and save the list for Excel. Sends nothing to customers.
+  Looks up customers in the shared inbox: who is waiting, what they said, their labels. Can set labels
+  and a note, and save the list for Excel. Sends nothing to customers.
 tools:
   - crm_cho_tra_loi
   - crm_ho_so_khach

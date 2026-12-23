@@ -5,11 +5,12 @@ author: Naota
 min_mode: full
 enabled: true
 description: >-
-  Tìm hàng, lưu khách, hỏi phí ship, lên đơn và xem tiền trên dropship.thitruongsi.com. Đơn hàng luôn xem trước rồi mới gửi,
-  và không gửi hai lần khi mạng chập chờn. Cần kết nối TTS Dropship.
+  Tìm hàng, lưu khách, hỏi phí ship, lên đơn và xem tiền trên dropship.thitruongsi.com. Đơn luôn xem
+  trước, mạng chập chờn cũng không tự gửi hai lần. Cần kết nối TTS Dropship.
 description_en: >-
-  Find goods, save customers, quote shipping, place orders and check money on dropship.thitruongsi.com. Orders are always
-  previewed first and never sent twice when the network fails. Needs the TTS Dropship connection.
+  Find goods, save customers, quote shipping, place orders, check money on dropship.thitruongsi.com.
+  Orders are previewed first and never resent on their own if the network fails. Needs the TTS
+  Dropship connection.
 tools:
   - tts_products
   - tts_suppliers

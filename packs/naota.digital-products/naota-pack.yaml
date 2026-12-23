@@ -6,8 +6,12 @@ name:
   vi: "Sản phẩm số & bán hàng"
   en: "Digital products & sales"
 description:
-  vi: "Biến nghề anh chị làm giỏi thành món bán qua mạng, viết chữ cho trang bán, soạn tin giúp người đã mua. Chỉ dùng thông tin thật, không bịa lời khách khen. Anh chị duyệt rồi tự đăng."
-  en: "Turn what you do well into something to sell online, write its sales page, and prepare messages that help buyers use it. Uses only true facts and never makes up praise. You approve and publish."
+  vi: >-
+    Biến nghề anh chị giỏi thành món bán qua mạng, viết chữ cho trang bán, soạn tin chăm người đã mua.
+    Không bịa lời khách khen. Anh chị duyệt rồi tự đăng.
+  en: >-
+    Turn what you do well into something to sell online, write its sales page, and prepare messages
+    for buyers. Never makes up praise. You approve and publish.
 provides:
   agents: [bh-chien-luoc-offer, bh-viet-ban-hang, bh-cham-khach, bh-kiem-chung]
   workflows: [y-tuong-thanh-san-pham-so, dung-trang-ban-hang, cham-khach-sau-mua]

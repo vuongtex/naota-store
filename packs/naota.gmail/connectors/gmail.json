@@ -1,10 +1,10 @@
 {
   "id": "gmail",
   "name": "Gmail",
-  "description": "Hỏi NAOTA: khách nào đang chờ trả lời, báo giá cũ nằm ở thư nào, thư này nói gì. NAOTA tìm và tóm tắt thư, soạn sẵn thư trả lời, xếp thư theo nhãn. Muốn NAOTA tự gửi thư thì bạn phải cho phép mức cao nhất.",
+  "description": "Hỏi NAOTA: khách nào đang chờ trả lời, báo giá cũ nằm ở thư nào. NAOTA tìm và tóm tắt thư, soạn thư trả lời, xếp thư theo nhãn. Muốn NAOTA tự gửi thư thì bạn mở mức cao nhất.",
   "category": "Văn phòng",
   "group": "google",
-  "group_line": "Chọn Gmail khi bạn muốn tìm thư, tóm tắt thư và soạn thư trả lời khách.",
+  "group_line": "Tìm thư, tóm tắt thư và soạn thư trả lời khách.",
   "icon": "assets/gmail.webp",
   "status": "beta",
   "transport": "http",
@@ -70,43 +70,43 @@
     "fields": [
       {
         "key": "client_id",
-        "label": "Client ID (mã nhận diện Google cấp)",
-        "placeholder": "Dán dãy có đuôi .apps.googleusercontent.com"
+        "label": "OAuth Client ID",
+        "placeholder": "Có đuôi .apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
-        "label": "Client Secret (mã bí mật, đừng gửi cho ai)",
-        "placeholder": "Dán mã bí mật đi cùng Client ID ở trên"
+        "label": "OAuth Client Secret",
+        "placeholder": "Thường bắt đầu bằng GOCSPX-"
       }
     ],
     "guide_url": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
-    "guide": "CÁCH NHANH, cho một tài khoản Gmail của riêng bạn\n\n1. Mở trang này bằng đúng tài khoản Gmail cần nối: https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true\n2. Ở Select Project, chọn Create a new project. Đặt tên tùy ý.\n3. Ở Authorized redirect URIs, bấm + Add URI và dán địa chỉ quay về.\nNAOTA chạy trên máy bạn: http://localhost:7777/connect/oauth/callback\nNAOTA chạy ở tên miền riêng: https://ten-mien-cua-ban/connect/oauth/callback\nThay ten-mien-cua-ban bằng tên miền thật. Các phần còn lại giữ nguyên.\n4. Giữ dấu chọn ở Use this client for an AI-powered agent. Đồng ý điều khoản rồi bấm Continue.\n5. Chép Client ID và Client Secret vào NAOTA ngay, vì mã bí mật chỉ hiện trọn một lần.\n6. Đăng nhập Google từ NAOTA và tick hết các ô quyền.\n\nCÁCH THỦ CÔNG, khi nhiều người dùng chung\n\nMở trang hướng dẫn của Google: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server\nBật đủ hai mục Gmail API và Gmail MCP API. Tạo key loại Web application và chọn ô dành cho AI như trên. Nếu Audience là External, thêm địa chỉ Gmail của từng người vào Test users. Ứng dụng còn để Testing thì sau 7 ngày phải đăng nhập lại.\n\nKHI BỊ LỖI\n\ninvalid token: key thiếu ô dành cho AI. Sửa key cũ, không sửa được thì tạo key mới.\nredirect_uri_mismatch: địa chỉ quay về chưa khớp. Dán lại đúng địa chỉ. Google có thể cần từ 5 phút tới vài giờ mới nhận thay đổi.\nMới đổi mật khẩu Gmail mà mất kết nối: đăng nhập lại từ NAOTA.",
+    "guide": "CÁCH NHANH, cho một tài khoản Gmail của riêng bạn\n\n1. Mở trang này bằng đúng Gmail cần nối: https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true\n2. Ở Select Project, chọn Create a new project, đặt tên tùy ý.\n3. Ở Authorized redirect URIs, bấm + Add URI, dán địa chỉ quay về:\nNAOTA trên máy bạn: http://localhost:7777/connect/oauth/callback\nNAOTA ở tên miền riêng: https://ten-mien-cua-ban/connect/oauth/callback (thay ten-mien-cua-ban bằng tên miền thật)\n4. Giữ dấu chọn ở Use this client for an AI-powered agent. Đồng ý điều khoản, bấm Continue.\n5. Chép ngay Client ID và Client Secret vào NAOTA. Mã bí mật chỉ hiện trọn một lần.\n6. Đăng nhập Google từ NAOTA, tick hết các ô quyền.\n\nCÁCH THỦ CÔNG, khi nhiều người dùng chung\n\nLàm theo trang của Google: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server\nBật cả Gmail API và Gmail MCP API. Tạo key loại Web application, chọn ô dành cho AI như trên. Thêm địa chỉ quay về như bước 3. Audience là External thì thêm Gmail từng người vào Test users. Ứng dụng còn để Testing thì sau 7 ngày phải đăng nhập lại.\n\nKHI BỊ LỖI\n\ninvalid token: key thiếu ô dành cho AI. Sửa key, không được thì tạo key mới.\nredirect_uri_mismatch: dán lại đúng địa chỉ quay về, rồi chờ từ 5 phút tới vài giờ để Google nhận.\nMất kết nối sau khi đổi mật khẩu Gmail: đăng nhập lại từ NAOTA.",
     "steps": [
       {
-        "text": "Mở trang bên dưới bằng đúng tài khoản Gmail bạn muốn nối. Ở mục Select Project, chọn Create a new project. Project là một ngăn riêng Google dùng để cất key của bạn. Đã có ngăn tạo ở chính trang này thì chọn lại cũng được.",
+        "text": "Mở trang bên dưới bằng đúng Gmail cần nối. Ở Select Project, chọn Create a new project, là ngăn Google cất key của bạn. Đã tạo ngăn ở trang này rồi thì chọn lại ngăn đó.",
         "link": "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
         "link_label": "Mở trang tạo key của Google"
       },
       {
-        "text": "Đặt tên tùy ý, ví dụ NAOTA. Ở mục Authorized redirect URIs, bấm + Add URI rồi dán địa chỉ dưới đây. Đây là nơi Google đưa bạn quay về. Dán nguyên vẹn, lệch một chữ là không đăng nhập được.",
+        "text": "Đặt tên tùy ý. Ở Authorized redirect URIs, bấm + Add URI rồi dán nguyên địa chỉ dưới đây. Lệch một chữ là báo lỗi redirect_uri_mismatch. Sửa lại thì chờ từ 5 phút tới vài giờ.",
         "copy": "redirect"
       },
       {
-        "text": "Nhìn ô Use this client for an AI-powered agent: ô này phải đang được chọn. Thiếu nó, Google sẽ báo invalid token. Đọc điều khoản dữ liệu của Google, đồng ý thì tick ô I agree rồi bấm Continue."
+        "text": "Giữ dấu chọn ở Use this client for an AI-powered agent, thiếu là báo lỗi invalid token. Đọc điều khoản dữ liệu, đồng ý thì tick I agree rồi bấm Continue."
       },
       {
-        "text": "Chép Client ID và Client Secret vào hai ô trong NAOTA ngay lúc này. Google chỉ cho xem trọn mã bí mật một lần. Lỡ đóng trang thì phải tạo mã mới."
+        "text": "Chép ngay Client ID và Client Secret vào hai ô trong NAOTA. Mã bí mật chỉ hiện trọn một lần, mất thì tạo mã mới. Đừng gửi Client Secret cho ai."
       },
       {
-        "text": "Đăng nhập Google từ NAOTA, chọn lại đúng tài khoản lúc nãy. Google hỏi quyền nào thì tick hết các ô, vì thiếu một ô là có việc NAOTA không làm được. Nối xong, hỏi thử: Hôm nay có thư nào của khách chưa đọc?"
+        "text": "Bấm nút lưu, trang đăng nhập sẽ mở ra. Chọn đúng Gmail lúc nãy, tick hết các ô quyền. Nối xong, hỏi thử: Hôm nay có thư nào của khách chưa đọc?"
       },
       {
-        "text": "Trường hợp khác. Đã có key từ thẻ Google Calendar thì dùng lại được, miễn là project đó đã bật Gmail API và Gmail MCP API. Key của các thẻ Google khác là loại khác, không dùng ở đây. Nhiều người cùng nối, hoặc công ty chặn tạo project, thì nhờ người quản lý Google của công ty làm theo trang này.",
+        "text": "Đã có key từ thẻ Google Calendar thì dùng lại được, nếu project đó đã bật Gmail API và Gmail MCP API. Key của thẻ Google khác thì không. Nhiều người cùng nối, hoặc công ty chặn tạo project: nhờ người quản lý Google làm theo trang này. Ứng dụng để Testing thì sau 7 ngày phải đăng nhập lại.",
         "link": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
-        "link_label": "Xem cách cài thủ công"
+        "link_label": "Xem hướng dẫn Google"
       }
     ],
     "_scopes_doc": "gmail.settings.basic is left out on purpose: Google asks for it only for create_filter, so that tool may be refused by Google."
   },
-  "risk": "Hãy bắt đầu với Chỉ xem. Mức này đủ để tìm thư và tóm tắt thư.\n\nChỉ xem: NAOTA đọc thư, thư nháp và nhãn. Nội dung thư được đưa cho AI bạn đang dùng để nó trả lời. Hộp thư có giấy tờ riêng hay mã đăng nhập thì cân nhắc trước khi nối.\n\nViết nháp: NAOTA soạn và sửa thư nháp để bạn đọc lại rồi tự bấm gửi. NAOTA cũng tạo nhãn và gắn, gỡ nhãn thật trong hộp thư, nên có thư có thể đổi chỗ. Nó còn lấy lại được thư từ thùng rác và thư rác. Lệnh gửi thư bị chặn ở mức này.\n\nĐược làm hết: NAOTA gửi, trả lời và chuyển tiếp thư thật bằng địa chỉ của bạn. Nó còn bỏ thư vào thùng rác và báo thư rác. Riêng việc tạo bộ lọc thư có thể không chạy, vì kết nối này không xin Google quyền đó. Cần bộ lọc thì bạn tự tạo trong Gmail. Thư gửi rồi thì không lấy lại được. Sai người nhận hay sai giá là khách thấy ngay.\n\nCoi chừng thư lạ: kẻ xấu có thể giấu trong thư một câu lệnh để lừa AI. Ở mức Được làm hết, AI bị lừa có thể gửi thư ra ngoài. Chỉ mở mức này khi bạn thật cần, và dặn rõ gửi cho ai, nội dung gì."
+  "risk": "Kết nối mới luôn ở Chỉ xem: NAOTA đọc thư, thư nháp, nhãn. Nội dung thư được đưa cho AI bạn đang dùng.\n\nMức giữa chỉ đổi trong hộp thư, khách không nhận gì: soạn, sửa thư nháp; tạo, gắn, gỡ nhãn; lấy thư khỏi thùng rác, thư rác.\n\nMức cao nhất thì khách nhận thư thật từ địa chỉ của bạn: thư mới, trả lời, chuyển tiếp. Gửi rồi không lấy lại được. Nó cũng bỏ thư vào thùng rác, báo thư rác. Tạo bộ lọc có thể không chạy.\n\nThư lạ có thể giấu lệnh lừa AI gửi thư ra ngoài. Chỉ mở mức cao nhất khi thật cần."
 }

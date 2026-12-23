@@ -1,7 +1,7 @@
 {
   "id": "playwright",
   "name": "Playwright",
-  "description": "Nhờ AI mở trang web của bạn, đọc chữ, chụp màn hình và tìm chỗ hỏng. Nếu bạn cho phép, AI còn bấm nút và điền thử đơn như một người khách. Chương trình của Microsoft, không cần mã khoá.",
+  "description": "AI mở web của bạn, đọc chữ, chụp màn hình, tìm chỗ hỏng. Bạn cho phép thì AI bấm nút, điền thử đơn như một người khách. Chương trình của Microsoft, không cần mã khoá.",
   "category": "Website",
   "icon": "assets/playwright.png",
   "status": "beta",
@@ -22,51 +22,51 @@
         "env": "PLAYWRIGHT_MCP_ISOLATED",
         "default": "true",
         "optional": true,
-        "label": "Mỗi lần mở lại, AI bắt đầu với trình duyệt trắng: true. Muốn trình duyệt của AI nhớ chỗ đã đăng nhập: gõ false"
+        "label": "true: mỗi lần mở là trình duyệt trắng. false: AI nhớ chỗ đã đăng nhập"
       },
       {
         "key": "headless",
         "env": "PLAYWRIGHT_MCP_HEADLESS",
         "default": "true",
         "optional": true,
-        "label": "Bạn có cần ngồi nhìn AI thao tác không? Cần thì gõ false để cửa sổ hiện lên. Để true thì AI làm ngầm"
+        "label": "true: AI làm ngầm. false: hiện cửa sổ cho bạn xem"
       },
       {
         "key": "browser",
         "env": "PLAYWRIGHT_MCP_BROWSER",
         "default": "chrome",
         "optional": true,
-        "label": "Trình duyệt AI sẽ lái. Máy bạn có Chrome thì giữ nguyên. NAOTA đặt trên máy chủ thì xoá trắng ô này",
-        "placeholder": "Máy chỉ có Edge, không có Chrome, thì gõ msedge"
+        "label": "Trình duyệt. NAOTA ở máy chủ thì xoá trắng ô này",
+        "placeholder": "Máy chỉ có Edge thì gõ msedge"
       },
       {
         "key": "allowed_origins",
         "env": "PLAYWRIGHT_MCP_ALLOWED_ORIGINS",
         "default": "",
         "optional": true,
-        "label": "Khoanh vùng cho AI: các web nó được ghé, ngăn nhau bằng dấu ;",
-        "placeholder": "Trống: không khoanh vùng. Ví dụ: https://example.com;https://blog.example.com"
+        "label": "Khoanh vùng: các web AI được vào, ngăn nhau bằng dấu ;",
+        "placeholder": "Trống: vào mọi web. Ví dụ: https://example.com;https://blog.example.com"
       }
     ],
     "guide_url": "https://github.com/microsoft/playwright-mcp",
-    "guide": "Bạn muốn AI chỉ xem web, hay làm thay cả việc bấm nút? Câu trả lời quyết định mức quyền. Xem web và chụp màn hình cần mức Viết nháp. Bấm nút, điền đơn cần mức Được làm hết. Mức Chỉ xem chưa mở được trang.\n\nTiếp theo, xem NAOTA đang nằm ở đâu:\n- Trên máy tính của bạn, có sẵn Chrome: giữ nguyên ô trình duyệt.\n- Trên máy chủ, hoặc dùng trình duyệt cài từ trang Plugin: xoá trắng ô trình duyệt để NAOTA tự chọn, hoặc gõ chromium. Ô hỏi về cửa sổ để true.\n\nHai ô true / false thì đừng xoá trắng. Ô khoanh vùng là tuỳ bạn: có địa chỉ thì AI quanh quẩn ở đó, trống thì nó đi được mọi nơi.\n\nMáy chạy NAOTA cần Node.js từ bản 20. Kết nối này không đòi tài khoản hay mã khoá.",
+    "guide": "Máy cần Node.js từ bản 20. Không cần tài khoản hay mã khoá. NAOTA ở máy chủ thì xoá trắng ô trình duyệt. Xem web cần mức giữa, bấm nút cần mức cao nhất.",
     "steps": [
       {
-        "text": "Nghĩ trước: bạn định giao việc gì? Nhờ xem web, chụp màn hình, tìm lỗi thì mức Viết nháp là đủ. Nhờ bấm nút hay điền đơn thì phải lên Được làm hết. Ở mức Chỉ xem, AI chưa mở được trang nào."
+        "text": "Chọn việc trước. Xem web, chụp màn hình, tìm lỗi: cần mức giữa. Bấm nút, điền đơn: cần mức cao nhất. Ở Chỉ xem, AI chưa mở được trang."
       },
       {
-        "text": "NAOTA nằm trên máy tính của bạn, máy có Chrome: ô trình duyệt để nguyên. NAOTA nằm trên máy chủ, hoặc bạn cài trình duyệt từ trang Plugin (mục Phần mềm cài trên máy): xoá trắng ô đó, NAOTA sẽ tự chọn. Trình duyệt cài từ trang Plugin chỉ chạy ngầm, nên ô hỏi về cửa sổ phải để true."
+        "text": "NAOTA ở máy tính có Chrome: giữ nguyên ô trình duyệt. NAOTA ở máy chủ, hoặc dùng trình duyệt cài từ trang Plugin (mục Phần mềm cài trên máy): xoá trắng ô đó, ô hỏi về cửa sổ để true."
       },
       {
-        "text": "Chỉ giao web của shop thì điền địa chỉ web đó vào ô khoanh vùng, có cả https://. Sau này thấy trang thiếu ảnh hay thiếu nút thì bỏ khoanh vùng, vì web hay lấy ảnh từ địa chỉ khác. Ô đầu tiên nên giữ true để AI không nhớ đăng nhập."
+        "text": "Chỉ giao web của shop thì điền địa chỉ web, có cả https://, vào ô khoanh vùng. Trang thiếu ảnh, thiếu nút thì bỏ khoanh vùng. Ô đầu tiên để true thì AI không nhớ đăng nhập. Hai ô true / false đừng để trống."
       },
       {
-        "text": "Máy chạy NAOTA phải có Node.js từ bản 20. Có rồi thì nhấn Nối vào. Lần đầu sẽ lâu hơn vì máy còn tải chương trình.",
+        "text": "Máy chạy NAOTA cần Node.js từ bản 20. Có rồi thì bấm Nối vào. Lần đầu hơi lâu vì máy tải chương trình.",
         "link": "https://nodejs.org/en/download",
         "link_label": "Tải Node.js"
       },
       {
-        "text": "Chỉnh kết nối sang mức đã chọn lúc đầu, rồi giao một việc nhỏ. Ví dụ: \"Vào web của shop, chụp trang chủ và cho biết số điện thoại hiện ở đâu.\""
+        "text": "Bấm Sửa quyền, chọn mức đã định ở bước đầu. Giao thử: \"Vào web của shop, chụp trang chủ, cho biết số điện thoại nằm ở đâu.\""
       }
     ]
   },
@@ -131,5 +131,5 @@
       "browser_wait_for"
     ]
   },
-  "risk": "Hãy xem bạn định giao việc nào.\n\nSoi web của shop: cần mức Viết nháp. AI mở trang, đọc và chụp lại. Việc này ít rủi ro nhất, nhưng AI vẫn vào web thật. Đừng đưa nó đường link kiểu \"nhấn để xác nhận\" hay \"nhấn để huỷ\", vì chỉ mở ra là link đã có thể chạy.\n\nGom thông tin ở web của người khác: cũng mức Viết nháp. Trang lạ có thể cài sẵn lời xúi AI làm việc khác. Vì vậy đừng giao việc này khi kết nối đang ở mức Được làm hết.\n\nĐặt thử một đơn, điền thử một mẫu: cần mức Được làm hết. Đơn thử vẫn là đơn thật với hệ thống của shop. Hãy dặn AI dừng lại trước nút cuối cùng, và nhớ huỷ đơn thử.\n\nLàm việc trong trang quản trị đã đăng nhập: cũng cần Được làm hết, và đây là việc dễ mất mát nhất. AI có thể sửa giá, nhắn khách, xoá bài. Có thứ xoá rồi không lấy lại được. Ở mức này AI còn đọc được cookie, tức là chìa đăng nhập mà trang web để trong trình duyệt, và chạy được mã trên trang.\n\nKhông nên giao: ngân hàng, ví điện tử, trang trả tiền.\n\nHai điều giúp bạn yên tâm hơn. Một là ngồi xem khi AI làm ở mức Được làm hết, xong thì hạ mức. Hai là khoanh vùng web cho AI. Khoanh vùng chỉ để đỡ đi lạc: theo Microsoft, đó không phải lớp bảo vệ, và khi một web tự chuyển sang địa chỉ khác thì nó không cản."
+  "risk": "Kết nối mới ở Chỉ xem: chưa mở được trang nào.\n\nMức giữa: mở trang, đọc, chụp. Đừng đưa link xác nhận hay huỷ, mở ra là có thể chạy.\n\nMức cao nhất: bấm nút, điền đơn, chạy mã trên trang, đọc cookie (chìa đăng nhập). Đơn thử là đơn thật: dặn AI dừng trước nút cuối, có đơn thử thì nhớ huỷ. Trong trang quản trị, AI có thể sửa giá, nhắn khách, xoá bài, có thứ không lấy lại được. Hãy ngồi xem, xong thì hạ mức.\n\nWeb lạ có thể giấu lời xúi AI làm bậy: chỉ xem web lạ ở mức giữa.\n\nĐừng giao trang ngân hàng, ví điện tử, trả tiền.\n\nKhoanh vùng web chỉ giúp AI đỡ đi lạc, không phải lớp bảo vệ. Web tự chuyển sang địa chỉ khác thì nó không cản."
 }

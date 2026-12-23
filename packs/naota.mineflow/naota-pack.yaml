@@ -5,7 +5,9 @@ version: 1.0.5
 name:
   vi: Mineflow
 description:
-  vi: "Nhờ NAOTA xem và sửa trang, bảng dữ liệu, quy trình tự động trong tài khoản Mineflow của shop. Mới nối thì NAOTA chỉ được xem."
+  vi: >-
+    Nhờ NAOTA xem và sửa trang bán hàng, bảng dữ liệu, quy trình tự chạy trong tài khoản Mineflow của
+    shop. Mới nối thì chỉ xem.
 author:
   name: Naota
 license: MIT

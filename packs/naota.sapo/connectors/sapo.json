@@ -1,7 +1,7 @@
 {
   "id": "sapo",
   "name": "Sapo",
-  "description": "Hỏi nhanh hôm nay bán được bao nhiêu, đơn nào chưa xong, món nào sắp hết, khách này từng mua gì. NAOTA xem số ngay trong cửa hàng Sapo của bạn. Bạn cho phép thì NAOTA sửa được cả hàng hóa, tồn kho và đơn.",
+  "description": "Hỏi hôm nay bán bao nhiêu, đơn nào chưa xong, món nào sắp hết, khách này từng mua gì. NAOTA xem số ngay trong Sapo. Bạn cho phép thì NAOTA sửa cả hàng, tồn kho và đơn.",
   "category": "Bán hàng",
   "icon": "assets/sapo.png",
   "status": "beta",
@@ -93,44 +93,44 @@
       {
         "key": "store_url",
         "env": "SAPO_STORE_URL",
-        "label": "Địa chỉ cửa hàng Sapo",
+        "label": "Địa chỉ shop trên Sapo",
         "placeholder": "https://tiemvaibanmai.mysapo.net"
       },
       {
         "key": "api_key",
         "env": "SAPO_API_KEY",
-        "label": "API Key của ứng dụng riêng",
-        "placeholder": "Dán dòng API Key ở Sapo vào đây"
+        "label": "API Key",
+        "placeholder": "Dán API Key của Sapo vào đây"
       },
       {
         "key": "api_secret",
         "env": "SAPO_API_SECRET",
-        "label": "API Secret của ứng dụng riêng (giữ kín như mật khẩu)",
-        "placeholder": "Dán dòng API Secret ở Sapo vào đây"
+        "label": "API Secret",
+        "placeholder": "Dán API Secret vào đây..."
       }
     ],
     "guide_url": "https://help.sapo.vn/ung-dung-rieng-private-apps",
-    "guide": "Bạn cần ba thứ: địa chỉ cửa hàng, API Key và API Secret. Ai có hai mã này đều vào được dữ liệu cửa hàng.\n\nVào trang quản trị Sapo, mở \"Ứng dụng\", kéo xuống dòng \"Bạn đang làm việc với nhà phát triển?\" rồi bấm \"Ứng dụng riêng\" và \"Tạo ứng dụng riêng\".\n\nĐặt tên, ghi email. Nhóm nào muốn NAOTA xem thì chọn \"Chỉ đọc\", còn lại để \"Không cho phép\". Bấm \"Lưu\" là thấy hai mã.\n\nChép cả ba thứ vào các ô ở đây. Đừng gửi hai mã cho người khác.",
+    "guide": "Trong Sapo, tạo \"Ứng dụng riêng\", chọn \"Chỉ đọc\", rồi chép API Key và API Secret vào đây.",
     "steps": [
       {
-        "text": "Mở trang quản trị cửa hàng Sapo. Nhìn thanh địa chỉ của trình duyệt, chép phần đầu, thường có dạng https://tiemvaibanmai.mysapo.net. Bỏ phần từ /admin trở đi, rồi dán vào ô địa chỉ cửa hàng."
+        "text": "Mở trang quản trị Sapo. Chép phần đầu trên thanh địa chỉ, bỏ từ /admin trở đi, dán vào ô địa chỉ shop."
       },
       {
-        "text": "Ở menu bên trái bấm \"Ứng dụng\". Kéo xuống dòng \"Bạn đang làm việc với nhà phát triển?\", bấm \"Ứng dụng riêng\", rồi \"Tạo ứng dụng riêng\". Không thấy mục này thì hỏi chủ tài khoản hoặc tổng đài Sapo.",
+        "text": "Bấm \"Ứng dụng\" ở menu trái. Kéo xuống \"Bạn đang làm việc với nhà phát triển?\", bấm \"Ứng dụng riêng\", rồi \"Tạo ứng dụng riêng\". Không thấy thì hỏi chủ tài khoản hoặc tổng đài Sapo.",
         "link": "https://help.sapo.vn/ung-dung-rieng-private-apps",
-        "link_label": "Xem hình chỉ dẫn của Sapo"
+        "link_label": "Sapo hướng dẫn"
       },
       {
-        "text": "Đặt tên dễ nhớ, ví dụ \"NAOTA xem shop\", và ghi email của bạn. Tạo riêng một cái cho NAOTA, đừng dùng chung với phần mềm khác. Sau này muốn đổi quyền sẽ không ảnh hưởng chỗ khác."
+        "text": "Đặt tên, ghi email. Tạo riêng cho NAOTA, đừng dùng chung với phần mềm khác."
       },
       {
-        "text": "Bạn định hỏi NAOTA điều gì? Hỏi khách nào hay quay lại thì mở \"Khách hàng\". Hỏi doanh thu thì mở \"Đơn hàng, giao dịch và vận chuyển\". Hỏi hàng sắp hết thì mở \"Sản phẩm, phiên bản và danh mục\". Mở bằng cách chọn \"Chỉ đọc\". Nhóm chưa cần hỏi thì chọn \"Không cho phép\"."
+        "text": "Chọn \"Chỉ đọc\" cho nhóm cần hỏi: \"Khách hàng\", \"Đơn hàng, giao dịch và vận chuyển\", \"Sản phẩm, phiên bản và danh mục\", \"Khuyến mãi\". Còn lại để \"Không cho phép\"."
       },
       {
-        "text": "Chỉ chọn \"Đọc và ghi\" khi bạn muốn NAOTA sửa nhóm đó, ví dụ sửa giá món hàng. Nhóm để \"Chỉ đọc\" thì Sapo không cho NAOTA sửa, kể cả khi bạn chọn Được làm hết ở đây. Muốn NAOTA xem mã giảm giá thì mở thêm \"Khuyến mãi\"."
+        "text": "Muốn NAOTA sửa nhóm nào thì chọn \"Đọc và ghi\". Nhóm chưa chọn như vậy thì Sapo chặn, không cho sửa."
       },
       {
-        "text": "Bấm \"Lưu\". Sapo hiện API Key và API Secret. Chép từng mã vào đúng ô, đừng để dư dấu cách. Lần sau muốn đổi quyền thì mở lại ứng dụng này, sửa rồi lưu. Hai mã vẫn giữ nguyên, không phải dán lại."
+        "text": "Bấm \"Lưu\", chép API Key và API Secret vào đúng ô, đừng dư dấu cách. Ai có hai mã này đều vào được dữ liệu shop, đừng gửi cho ai. Đổi quyền sau này không phải dán lại mã."
       }
     ]
   },
@@ -143,5 +143,5 @@
     ]
   },
   "ghi_chu_tool_meta": "Đơn, hoàn tiền, khuyến mãi và mọi lệnh xóa nằm ở mức cao nhất. Các mẫu có dấu * để lệnh mới cùng loại cũng bị giữ ở mức đó. Tồn kho ở mức nháp là có chủ ý. Lệnh chưa có tên trong danh sách thì ít nhất ở mức nháp, không tự thành lệnh xem.",
-  "risk": "Đây là cửa hàng thật, đơn thật, khách thật. NAOTA sửa gì thì Sapo đổi ngay cái đó.\n\nChỉ xem: NAOTA đọc đơn, hàng, tồn kho, khuyến mãi và thông tin khách. NAOTA không sửa gì. Nên bắt đầu ở mức này.\n\nViết nháp: tên là nháp nhưng Sapo vẫn đổi thật. NAOTA thêm và sửa được hàng hóa, khách hàng, số tồn kho. Nếu số tồn bị ghi cao hơn hàng trong kho, bạn có thể nhận đơn mà không có hàng để giao.\n\nĐược làm hết: thêm quyền tạo, sửa, giao, hủy đơn, hoàn tiền, đặt mã giảm giá, và xóa đơn, hàng, khách. Làm sai ở đây là mất tiền hoặc mất dữ liệu. Chỉ mở khi thật cần, xong thì hạ xuống.\n\nThông tin khách mà NAOTA đọc sẽ đi qua bộ não AI bạn đang dùng. Chỉ mở nhóm khách hàng khi cần.\n\nPhần nối với Sapo là chương trình miễn phí do một lập trình viên bên ngoài viết, không phải của hãng Sapo. Bản mới của họ được lấy về tự động."
+  "risk": "Cửa hàng thật: NAOTA sửa gì, Sapo đổi ngay.\n\nKết nối mới luôn ở Chỉ xem: đọc đơn, hàng, tồn kho, khuyến mãi, khách.\n\nMức giữa: số tồn kho, thông tin khách, hàng hóa đều thêm và sửa được. Gõ nhầm giá một món là khách mua theo giá sai.\n\nMức cao nhất:\nDễ mất tiền: hoàn tiền, đặt mã giảm giá, tạo, sửa, giao hay hủy nhầm đơn.\nDễ mất dữ liệu: xóa khách, xóa hàng, xóa đơn.\nXong việc thì hạ mức.\n\nThông tin khách NAOTA đọc được gửi cho AI bạn đang dùng.\n\nPhần nối do lập trình viên ngoài viết, miễn phí, không phải của hãng Sapo. Bản mới của họ tự tải về."
 }

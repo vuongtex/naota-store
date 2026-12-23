@@ -93,6 +93,6 @@ hồng khi xem đơn đó, không lấy số ước tính trong bản xem trư�
 
 ## Khi shop có chatbot trả lời khách
 
-Nếu cả chatbot lẫn kết nối đều ở mức Được làm hết thì chatbot lên **đơn thật** và huỷ được đơn thật. Lúc đó người xem trước và nói đồng
+Nếu cả chatbot lẫn kết nối đều ở mức cao nhất thì chatbot lên **đơn thật** và huỷ được đơn thật. Lúc đó người xem trước và nói đồng
 ý là **khách của shop**, không phải chủ. Chủ không được hỏi lại. Khi người dùng nhắc tới chatbot, nói rõ điều này. Muốn chủ duyệt từng
 đơn thì để chatbot ở mức thấp hơn, và chủ tự nhắn Naota lên đơn.

@@ -1,0 +1,166 @@
+{
+ "packs/naota.capcut/assets/capcut.png": {
+  "sha256": "e336bc17987298e94b762d80beb6263c4fb5408032c54cbfcf969a02d7de8329",
+  "connector": "packs/naota.capcut/connectors/capcut.json"
+ },
+ "packs/naota.cloudflare-deploy/assets/cloudflare-deploy.jpg": {
+  "sha256": "354882ec29663973ae2b48c8a5c069237e8aac0e896e475910d1703758016ec5",
+  "connector": null
+ },
+ "packs/naota.cloudflare-oauth/assets/cloudflare.jpg": {
+  "sha256": "354882ec29663973ae2b48c8a5c069237e8aac0e896e475910d1703758016ec5",
+  "connector": "packs/naota.cloudflare-oauth/connectors/cloudflare-oauth.json"
+ },
+ "packs/naota.cloudflare/assets/cloudflare.jpg": {
+  "sha256": "354882ec29663973ae2b48c8a5c069237e8aac0e896e475910d1703758016ec5",
+  "connector": "packs/naota.cloudflare/connectors/cloudflare.json"
+ },
+ "packs/naota.composio/assets/composio.png": {
+  "sha256": "c94859707a3ec63509a002aeff30f8a81ca2097b73d3ab4ac468b4f761f42735",
+  "connector": "packs/naota.composio/connectors/composio.json"
+ },
+ "packs/naota.facebook-monitor/assets/meta-ads.webp": {
+  "sha256": "7c5e22b4f86962835fbffe9cea2a4b9d7596c4a02ed8ef73ceb617081c56e94a",
+  "connector": "packs/naota.facebook-monitor/connectors/facebook-monitor.json"
+ },
+ "packs/naota.github/assets/github.png": {
+  "sha256": "ba0d8c10a1a2e9ebd9ce9a371cf1e9487d2a14644c35d624d283fe019c21405e",
+  "connector": "packs/naota.github/connectors/github.json"
+ },
+ "packs/naota.gmail/assets/gmail.webp": {
+  "sha256": "e77aaf7d0a6245dc8780cbd43ff0aa606af81e548e74816890ee30b8abe87d22",
+  "connector": "packs/naota.gmail/connectors/gmail.json"
+ },
+ "packs/naota.google-ads/assets/google-ads.webp": {
+  "sha256": "be83535d59c47258c210c3b0d546f99c67e8ce794d1a809c46b7692ba54a0004",
+  "connector": "packs/naota.google-ads/connectors/google-ads.json"
+ },
+ "packs/naota.google-calendar/assets/google-calendar.png": {
+  "sha256": "6d6ac554f157cfec71e9f6bad0d3ed6de0dfb289440d588b60f9934f0d332de7",
+  "connector": "packs/naota.google-calendar/connectors/google-calendar.json"
+ },
+ "packs/naota.google-keep/assets/google-keep.png": {
+  "sha256": "44acebb56a3b9527f4b5d25ee95f3cd443aeca50cf8f48b75ec91ead06074214",
+  "connector": "packs/naota.google-keep/connectors/google-keep.json"
+ },
+ "packs/naota.google-search-console/assets/google-search-console.png": {
+  "sha256": "43935419606ebeb466919fe02439351a5cfdee9050dee0ab7293b41eb7bd2b33",
+  "connector": "packs/naota.google-search-console/connectors/google-search-console.json"
+ },
+ "packs/naota.google-sheets/assets/google-sheets.png": {
+  "sha256": "31957933965343b19226191c68d130c15a804bc28b8826810807ea9498be859b",
+  "connector": "packs/naota.google-sheets/connectors/google-sheets.json"
+ },
+ "packs/naota.google-tasks/assets/google-tasks.png": {
+  "sha256": "157a8d40334768d63ca12db5bb3b5caabd72cf8b29a62c3a63fd07bd50dbe60d",
+  "connector": "packs/naota.google-tasks/connectors/google-tasks.json"
+ },
+ "packs/naota.google-workspace/assets/google-workspace.png": {
+  "sha256": "07f4f97aaa1f10fbcb4fd779b14f7b9a56ee063d663d9ebbfcccf0cb68b45a59",
+  "connector": "packs/naota.google-workspace/connectors/google-workspace.json"
+ },
+ "packs/naota.haravan/assets/haravan.png": {
+  "sha256": "2d0f611cc07cef610a1e9c54b6d7e16f236e42871e775b471b16ffa2e48de4a7",
+  "connector": "packs/naota.haravan/connectors/haravan.json"
+ },
+ "packs/naota.higgsfield/assets/higgsfield.png": {
+  "sha256": "11dae15fbf4d3a2a75d359030d5d098335f4fd030411ef2b8986f9de2cb4d082",
+  "connector": "packs/naota.higgsfield/connectors/higgsfield.json"
+ },
+ "packs/naota.hostinger/assets/hostinger.png": {
+  "sha256": "456d9a0ad5085f8a9de454ef388208d49802e2346d0c488f0c16237068282a83",
+  "connector": "packs/naota.hostinger/connectors/hostinger.json"
+ },
+ "packs/naota.kiotviet/assets/kiotviet.png": {
+  "sha256": "1f244e7396d7293b6de911d218f7266002047d38173c844b88384a712b5e57fc",
+  "connector": "packs/naota.kiotviet/connectors/kiotviet.json"
+ },
+ "packs/naota.lark/assets/lark.png": {
+  "sha256": "2135f89f52418b5fe6155f2366a16e29ba0b6d121f8bc3d732a84829cb261f63",
+  "connector": "packs/naota.lark/connectors/lark.json"
+ },
+ "packs/naota.meta-ads-graph/assets/meta-ads.webp": {
+  "sha256": "7c5e22b4f86962835fbffe9cea2a4b9d7596c4a02ed8ef73ceb617081c56e94a",
+  "connector": "packs/naota.meta-ads-graph/connectors/meta-ads-graph.json"
+ },
+ "packs/naota.mineflow/assets/mineflow.png": {
+  "sha256": "ca279f469ae4d8a43fc7603c958fce3fbf9e917f3962145dd2bfd53f9b609952",
+  "connector": "packs/naota.mineflow/connectors/mineflow.json"
+ },
+ "packs/naota.n8n/assets/n8n.png": {
+  "sha256": "975651687d17d0e12ae1feeae5eb5ad93ae1af99d5a6f1555383166351034d4c",
+  "connector": "packs/naota.n8n/connectors/n8n.json"
+ },
+ "packs/naota.nhanh/assets/nhanh.png": {
+  "sha256": "3a8dbe642230412191877a1c89dba69a2cecf8d69e7b9b5b1af6f35b52cecf57",
+  "connector": "packs/naota.nhanh/connectors/nhanh.json"
+ },
+ "packs/naota.notebooklm/assets/notebooklm.png": {
+  "sha256": "d00f6ad519eb4149fbc5686a77740aed7b6d5a1e9c97c5518c94529ad9d0a8fa",
+  "connector": "packs/naota.notebooklm/connectors/notebooklm.json"
+ },
+ "packs/naota.pancake-chat/assets/pancake-chat.png": {
+  "sha256": "31125322021469ef487872483e087aab396a7ba4aed0b0b85799820b1067388c",
+  "connector": "packs/naota.pancake-chat/connectors/pancake-chat.json"
+ },
+ "packs/naota.pancake-pos/assets/pancake-pos.png": {
+  "sha256": "3c017c4beb5e58bb7bbe9db359b89e738c8df1bfe728b3fe06d1d3caedf61e65",
+  "connector": "packs/naota.pancake-pos/connectors/pancake-pos.json"
+ },
+ "packs/naota.playwright/assets/playwright.png": {
+  "sha256": "543141969cde877997a521e70419d3e03727fc53613c5a6d5f0a7cdaf4ab22a0",
+  "connector": "packs/naota.playwright/connectors/playwright.json"
+ },
+ "packs/naota.resend/assets/resend.png": {
+  "sha256": "e3dba342fdb05b9760153c9d82f2c7664536b93b84c99d32c884fcb3aa9a255c",
+  "connector": "packs/naota.resend/connectors/resend.json"
+ },
+ "packs/naota.sapo/assets/sapo.png": {
+  "sha256": "d39cfd48de8845880c6d852f5f4ab1d3dde5b87bcbac0d024f008e79035f9b32",
+  "connector": "packs/naota.sapo/connectors/sapo.json"
+ },
+ "packs/naota.shopify/assets/shopify.png": {
+  "sha256": "19a7037dbdfb626488471a995f48aad1c0b3b02fbf70897795f8f9582f6f6305",
+  "connector": "packs/naota.shopify/connectors/shopify.json"
+ },
+ "packs/naota.slack/assets/slack.webp": {
+  "sha256": "b2562333d35dae3b8721a54280b6d888c9d4665d033b519cb045836669adb845",
+  "connector": "packs/naota.slack/connectors/slack.json"
+ },
+ "packs/naota.supabase/assets/supabase.png": {
+  "sha256": "f4d5f68693c038637679bda7226e63cbeab3cfda567af79d3b20ad45fbaf6a1d",
+  "connector": "packs/naota.supabase/connectors/supabase.json"
+ },
+ "packs/naota.systeme-io/assets/systeme-io.png": {
+  "sha256": "47d04f92d29425f34f1c04e99aee495fa2e75bc56c6364ce1dd9c28e60832a67",
+  "connector": "packs/naota.systeme-io/connectors/systeme-io.json"
+ },
+ "packs/naota.tiktok-ads/assets/tiktok-ads.webp": {
+  "sha256": "401231c1f11fa0cf7c552e0c031eb6036a7ee72c188d0989938849bd6eb37b0c",
+  "connector": "packs/naota.tiktok-ads/connectors/tiktok-ads.json"
+ },
+ "packs/naota.tts-dropship/assets/tts-dropship.png": {
+  "sha256": "9038b5798d73f2d81d7a6803ebe7b1d04b63294af4802dd47514f2b68bc7aee3",
+  "connector": "packs/naota.tts-dropship/connectors/tts-dropship.json"
+ },
+ "packs/naota.webcake-landing-web/assets/webcake.jpg": {
+  "sha256": "998996cb22d35e78df04d12f6995e76efd1e8343908258ba0f23186c8bb6a018",
+  "connector": "packs/naota.webcake-landing-web/connectors/webcake-landing-web.json"
+ },
+ "packs/naota.webcake-landing/assets/webcake.jpg": {
+  "sha256": "998996cb22d35e78df04d12f6995e76efd1e8343908258ba0f23186c8bb6a018",
+  "connector": "packs/naota.webcake-landing/connectors/webcake-landing.json"
+ },
+ "packs/naota.x-twitter/assets/x.png": {
+  "sha256": "f0ada9375cf3524fa64a337fffdcd686544bb1ba19c25f62fd7d65082a2f7d70",
+  "connector": "packs/naota.x-twitter/connectors/x-twitter.json"
+ },
+ "packs/naota.zalo/assets/zalo.png": {
+  "sha256": "5408458475a1165797d56ae674a8ef85e30264f40f906b88997d4193c1c63280",
+  "connector": null
+ },
+ "packs/naota.zernio/assets/zernio.png": {
+  "sha256": "4e28fd952c9c55927510d28982ab6af54a4e9ff79585327a3361ab8b1148cf97",
+  "connector": "packs/naota.zernio/connectors/zernio.json"
+ }
+}

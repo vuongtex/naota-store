@@ -6,11 +6,11 @@ name:
   vi: "Webcake Landing (đăng nhập web)"
 description:
   vi: >-
-    Nói một câu là có trang bán hàng nháp trên Webcake, rồi nhờ NAOTA sửa giá, đổi ảnh, tìm chỗ sai.
-    Nối bằng cách đăng nhập, không cài gì vào máy. Kết nối đi qua một máy chủ bên ngoài.
+    Tả món hàng là có trang bán hàng nháp trên Webcake, rồi nhờ NAOTA sửa giá, đổi ảnh, tìm lỗi. Chỉ
+    cần đăng nhập, không cài gì. Kết nối đi qua một máy chủ bên ngoài.
   en: >-
-    Describe your product and get a draft sales page on Webcake, then ask NAOTA to change prices,
-    swap pictures or spot mistakes. Just sign in, nothing to install. The link runs through an outside server.
+    Describe your product and get a draft sales page on Webcake, then have NAOTA change prices, swap
+    photos and spot mistakes. Just sign in, nothing to install. It runs through an outside server.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

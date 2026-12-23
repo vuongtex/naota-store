@@ -241,10 +241,10 @@ def _state(address: str, has_password: bool) -> str:
     """One sentence on whether the door works, and the repair when it does not."""
     if not has_password:
         return ('<p class="luuy"><b>Cửa đang đóng vì NAOTA chưa có mật khẩu.</b> Hãy mở NAOTA, vào trang '
-                '<b>Tài khoản của bạn</b> và đặt mật khẩu. Có mật khẩu thì chỉ mình bạn mới cho AI vào được.</p>')
+                '<b>Tài khoản</b> (hay Tài khoản của bạn) và đặt mật khẩu. Có mật khẩu thì chỉ mình bạn mới cho AI vào được.</p>')
     if not address.startswith("https://"):
         return ('<p class="luuy"><b>ChatGPT và Claude chưa gọi được địa chỉ này.</b> Hai bên chỉ nhận địa chỉ bắt đầu '
-                'bằng https. Hãy mở NAOTA, vào trang <b>Tuỳ chỉnh</b>, gắn tên miền của bạn, rồi quay lại đây.</p>')
+                'bằng https. Hãy mở NAOTA, vào trang <b>Tuỳ chỉnh</b> (hay Cài đặt), gắn tên miền của bạn, rồi quay lại đây.</p>')
     return "<p>Cửa đang mở. Chép địa chỉ dưới đây, dán vào ChatGPT hoặc Claude, rồi đồng ý một lần là dùng được.</p>"
 
 

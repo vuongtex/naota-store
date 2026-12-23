@@ -6,9 +6,8 @@ name:
   vi: "Cloudflare (đăng nhập web)"
 description:
   vi: >-
-    Tên miền của shop đang trỏ về đâu, trang web có bao nhiêu lượt xem?
-    Nối Cloudflare bằng cách đăng nhập rồi hỏi NAOTA.
-    Bạn tự chọn cho NAOTA chỉ đọc hay được sửa. Không phải tạo và dán mã.
+    Nối Cloudflare bằng cách đăng nhập, rồi hỏi NAOTA: tên miền đang trỏ về đâu, trang web có bao
+    nhiêu lượt xem. Bạn chọn cho NAOTA chỉ đọc hay được sửa. Không phải dán mã.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

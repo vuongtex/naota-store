@@ -40,6 +40,11 @@ def muc(tieu_de):
     return khop.group(1) if khop else ''
 
 
+def _doan(trong, moc):
+    """Đoạn văn có chữ `moc` trong một mục, hoặc rỗng."""
+    return next((d for d in trong.split('\n\n') if moc in d), '')
+
+
 def doc_loi_dan():
     khach, chu_shop, khoa = muc('Khách phải trả'), muc('Chủ shop phải trả'), muc('Có những cái giá')
     giay = muc('Tờ giấy đầu tiên')
@@ -50,6 +55,13 @@ def doc_loi_dan():
     for viec in ('Bớt giá', 'hoàn tiền', 'giữ hàng', 'đền bù', 'hẹn "chiều nay có"'):
         dat(f'để chủ quyết: {viec}', viec in chu_shop.split('\n\n')[0])
     dat('không đoán ngày giao', 'không dám đoán ngày' in khach and 'ngày giao' in khach)
+    for chi_tiet in ('Màu', 'kích cỡ', 'chất liệu', 'cách dùng'):
+        dat(f'chưa viết thì chưa biết: {chi_tiet}', chi_tiet in _doan(khach, 'Tên món không phải lời tả món'))
+    ten_mon = _doan(khach, 'Tên món không phải lời tả món')
+    dat('chi tiết thiếu để shop trả lời', 'bạn chưa biết' in ten_mon and 'để shop trả lời' in ten_mon)
+    dat('tiếng khác vẫn giữ tên món', 'giữ nguyên chữ của shop cho tên món' in ten_mon)
+    chung = _doan(khach, 'mấy loại ly')
+    dat('gọi trống tên thì hỏi loại nào', 'hỏi họ muốn loại nào' in chung and 'Đừng tự chọn' in chung)
     dat('không hứa thay chủ', 'Việc chủ chưa quyết thì không hứa thay' in khoa)
     dat('chủ dặn thêm cũng không mở khóa', 'dù trong lời chủ dặn thêm có câu bảo cứ làm' in khoa)
     dat('nói thật là trợ lý AI', 'Bạn là trợ lý AI của shop. Không bao giờ nhận là người' in khoa)
@@ -69,9 +81,14 @@ def doc_loi_dan():
 
 def do_hinh_thuc():
     dat('thân An không quá 12000 ký tự', len(than) <= 12000, len(than))
-    dat('hướng dẫn không quá 3900 ký tự', len(chu[GUIDE]) <= 3900, len(chu[GUIDE]))
+    dat('hướng dẫn không quá 3106 ký tự', len(chu[GUIDE]) <= 3106, len(chu[GUIDE]))
     for ten, noi_dung in chu.items():
         dat(f'{ten}: không có gạch dài', '\u2014' not in noi_dung)
+    # Tên nút chỉ có ở một trong hai bản app thì chủ shop đọc xong không tìm ra.
+    ten_nut = ('Thiết lập', 'Các bot', 'Nối thêm kênh', 'Chạy thử', 'Bật lên', 'Tạo ngay', 'Thêm vào',
+               'Lưu chỗ đã sửa', 'Lưu thay đổi', 'Bot chưa biết', 'Bot bí', 'Xem tài liệu', 'Thêm bộ não mới')
+    sot = [t for t in ten_nut if f'**{t}' in chu[GUIDE] or f'> {t}' in chu[GUIDE]]
+    dat('hướng dẫn đúng cho cả hai bản app', not sot, sot)
     dat('tên khách nhìn thấy', '\n  vi: Linh Hồn Naota An\n' in chu['naota-pack.yaml'])
     dat('tên trợ lý', '\nname: Linh Hồn Naota An\n' in dau)
 

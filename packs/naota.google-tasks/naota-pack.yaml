@@ -5,8 +5,12 @@ version: 1.0.7
 name:
   vi: "Google Tasks"
 description:
-  vi: "Hỏi NAOTA hôm nay còn việc gì, nhờ ghi việc mới, đổi ngày hoặc đánh dấu xong trong Google Tasks. Cần NAOTA chạy trên máy tính có màn hình để đăng nhập Google lần đầu."
-  en: "Ask NAOTA what is left to do today, add tasks, change dates or tick them off in Google Tasks. NAOTA must run on a computer with a screen for the first Google sign-in."
+  vi: >-
+    Hỏi NAOTA hôm nay còn việc gì, nhờ ghi việc mới, đổi ngày hoặc đánh dấu xong trong Google Tasks.
+    NAOTA phải chạy trên máy tính có màn hình để đăng nhập Google lần đầu.
+  en: >-
+    Ask NAOTA what is left to do today, add tasks, change dates or tick them off in Google Tasks. The
+    first Google sign-in needs NAOTA on a computer with a screen.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

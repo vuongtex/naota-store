@@ -6,8 +6,8 @@ name:
   vi: Pancake POS
 description:
   vi: >-
-    Hỏi NAOTA về doanh thu, đơn hàng, tồn kho và khách mua trong Pancake POS mà không cần mở từng báo cáo.
-    Một khóa dùng được cho nhiều cửa hàng. Lúc mới nối chỉ xem, muốn cho sửa thì bạn tự mở thêm quyền.
+    Hỏi NAOTA về doanh thu, đơn hàng, tồn kho và khách mua trong Pancake POS, khỏi mở từng báo cáo.
+    Một khóa dùng cho nhiều cửa hàng. Lúc mới nối chỉ xem, muốn cho sửa thì bạn tự mở thêm quyền.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

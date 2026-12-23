@@ -1,7 +1,7 @@
 {
   "id": "composio",
   "name": "Composio",
-  "description": "Nối những ứng dụng chưa có thẻ riêng trong NAOTA, chỉ với một mã khóa. Ví dụ: đọc ghi chú trong Notion, thêm việc vào Trello. Lưu ý: ở đây, ngay cả việc đọc cũng cần mức Được làm hết.",
+  "description": "Nối ứng dụng chưa có thẻ riêng trong NAOTA bằng một mã khóa. Ví dụ: xem bảng hàng tồn trong Airtable, thêm việc vào Trello. Lưu ý: chỉ đọc thôi cũng cần mức cao nhất.",
   "category": "Kho ứng dụng",
   "icon": "assets/composio.png",
   "status": "beta",
@@ -30,12 +30,12 @@
       {
         "header": "x-consumer-api-key: {api_key}",
         "key": "api_key",
-        "label": "Mã khóa Composio (consumer API key, lấy ở phần AI Clients)",
-        "placeholder": "Dán nguyên mã vừa chép, không thêm dấu cách"
+        "label": "API key (Composio)",
+        "placeholder": "Bắt đầu bằng ck_"
       }
     ],
     "guide_url": "https://dashboard.composio.dev",
-    "guide": "Bạn cần hai thứ: một mã khóa để NAOTA vào được Composio, và ít nhất một ứng dụng đã nối ở Composio.\n\nLấy mã khóa\nMở dashboard.composio.dev, đăng nhập hoặc tạo tài khoản. Tìm phần AI Clients rồi chép mã tên là consumer API key. Composio còn có loại khóa khác dành cho người viết phần mềm, dán loại đó vào đây sẽ không đúng. Dán mã vào ô bên dưới, đừng gửi mã vào khung trò chuyện.\n\nNối ứng dụng\nVẫn ở trang Composio, mở Apps, chọn ứng dụng, vào Connected Accounts rồi bấm Connect ở nhóm Yours. Trang đăng nhập của ứng dụng đó hiện ra để bạn đồng ý. Mỗi ứng dụng làm một lần như vậy.\n\nDùng thử\nỞ mức Chỉ xem, hãy hỏi NAOTA: \"Composio giúp được gì với Notion?\". Muốn NAOTA đọc ghi chú thật, bạn phải chọn Được làm hết. Đọc kỹ phần rủi ro trước khi chọn.\n\nChi phí\nComposio có gói miễn phí, giới hạn số lượt dùng mỗi tháng. NAOTA có thể tốn nhiều lượt cho một việc. Mức hiện tại xem ở composio.dev/pricing.\n\nKhi không dùng nữa\nTrong Connected Accounts, bấm dấu ba chấm cạnh tài khoản rồi chọn Disconnect."
+    "guide": "1. Mở dashboard.composio.dev, đăng nhập hoặc tạo tài khoản.\n2. Vào AI Clients, chép consumer API key. Khóa cho người viết phần mềm không dùng được.\n3. Dán vào ô bên dưới. Đừng gửi khóa cho ai, kể cả trong khung chat.\n4. Ở Composio, mở Apps, chọn ứng dụng, Connected Accounts, bấm Connect ở nhóm Yours rồi đồng ý. Làm lại với từng ứng dụng.\n5. Hỏi thử: \"Composio làm được gì trong Trello?\". Muốn đọc thẻ việc thật thì cần mức cao nhất, xem phần rủi ro trước.\n\nGói miễn phí giới hạn lượt mỗi tháng, một việc có thể tốn nhiều lượt. Giá: composio.dev/pricing.\nThôi dùng: Connected Accounts, dấu ba chấm, Disconnect."
   },
-  "risk": "Trước khi nối một ứng dụng, hãy tự hỏi: trong đó đang có gì, và mất đi thì có sao không?\n\nVí dụ bạn nối Notion, nơi shop ghi công thức và danh sách khách quen. Bạn nhờ NAOTA tìm một công thức cũ. Muốn nó mở được trang ghi chú, bạn phải chọn Được làm hết. Nhưng khi đó nó cũng sửa và xóa được trang ấy. Nếu bạn còn nối cả ứng dụng nhắn tin, nó gửi tin được luôn. Mức này cũng cho nó chạy lệnh trên máy của Composio. Đọc và sửa đi chung một lệnh mà thẻ này không soi được bên trong, nên không thể chỉ cho phép đọc.\n\nChưa muốn đi xa vậy thì để Chỉ xem. NAOTA chỉ cho biết Notion làm được những việc gì, không mở ghi chú nào.\nCòn Viết nháp dùng khi bạn muốn nhờ NAOTA nối thêm, đổi tên hoặc gỡ ứng dụng ở Composio. Gỡ là gỡ thật. Công cụ mới mà Composio thêm sau này cũng chạy được từ mức này.\n\nNếu NAOTA hiểu sai ở mức cao nhất, tin có thể tới nhầm khách hoặc dữ liệu có thể mất. Có việc không lấy lại được.\n\nCách giữ an toàn: chỉ nối ứng dụng đang cần. Ứng dụng nào có thẻ riêng trong NAOTA, như Gmail, thì nên dùng thẻ đó vì chia mức rõ hơn. Chỉ bật Được làm hết khi có việc, xong thì hạ về Chỉ xem.\n\nDữ liệu đi qua Composio, một công ty bên ngoài. Hãy cân nhắc trước khi nối nơi chứa thông tin khách hàng."
+  "risk": "Kết nối mới luôn ở Chỉ xem: NAOTA chỉ cho biết ứng dụng làm được gì, không mở dữ liệu.\n\nMức giữa: nối thêm, đổi tên, gỡ ứng dụng ở Composio. Gỡ là gỡ thật. Công cụ Composio thêm sau này cũng chạy được.\n\nMức cao nhất: đọc, sửa, xóa, gửi tin trong mọi ứng dụng đã nối, chạy lệnh trên máy Composio. Không tách riêng quyền đọc được. AI hiểu sai thì tin tới nhầm khách, dữ liệu mất, có thứ không lấy lại được. Xong việc thì hạ về Chỉ xem.\n\nChỉ nối ứng dụng đang cần. Có thẻ riêng như Gmail thì dùng thẻ đó.\n\nDữ liệu đi qua Composio, một công ty bên ngoài. Cân nhắc trước khi nối nơi có thông tin khách."
 }

@@ -10,12 +10,10 @@ name:
   vi: "Slack"
 description:
   vi: >-
-    Hỏi NAOTA xem nhóm đang bàn gì trên Slack: ai chốt việc nào, chủ đề nào còn treo,
-    khách được nhắc ở kênh nào. Khi bạn cho phép, NAOTA gửi hoặc hẹn giờ gửi tin
-    bằng tên của bạn.
+    Hỏi NAOTA nhóm đang bàn gì trên Slack: ai chốt việc nào, việc nào còn treo, khách được nhắc ở kênh
+    nào. Bạn cho phép thì NAOTA mới gửi hoặc hẹn giờ gửi tin, bằng tên của bạn.
   en: >-
-    Ask NAOTA what your team is discussing on Slack: who settled what, which topics
-    are still open, where a customer was mentioned. With your permission it can also
-    send or schedule messages under your name.
+    Ask NAOTA what your team is discussing on Slack: who settled what, what is still open, where a
+    customer came up. If you allow it, it can also send or schedule messages under your name.
 provides:
   connectors: [connectors/slack.json]

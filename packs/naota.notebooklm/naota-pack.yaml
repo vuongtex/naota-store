@@ -6,13 +6,11 @@ name:
   vi: "Google NotebookLM"
 description:
   vi: >-
-    Hỏi đáp trên tài liệu của shop trong NotebookLM, có dẫn nguồn. Thêm tài liệu, làm bản âm thanh,
-    video, câu hỏi ôn tập cho nhân viên mà không cần mở trang. Đây là bản cộng đồng, không phải của
-    Google. Cần dán phiên đăng nhập Google.
+    Hỏi đáp trên tài liệu của shop trong NotebookLM, có dẫn nguồn. Làm được bản âm thanh, video, câu
+    hỏi ôn tập cho nhân viên. Bản cộng đồng, không phải của Google. Cần dán phiên đăng nhập Google.
   en: >-
-    Ask questions about your own documents in NotebookLM and get answers with sources. Add documents
-    and make audio, video or quizzes for staff. Community-made, not by Google. Needs a pasted Google
-    sign-in session.
+    Ask questions about your documents in NotebookLM and get answers with sources. Make audio, video
+    or quizzes for staff. Community-made, not by Google. Needs a pasted Google sign-in session.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

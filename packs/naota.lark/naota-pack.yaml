@@ -6,9 +6,9 @@ name:
   vi: Lark
 description:
   vi: >-
-    Hỏi NAOTA về bảng Base, tài liệu và nhóm chat trên Lark của công ty bạn. NAOTA cũng ghi thêm dòng
-    vào bảng, viết tài liệu mới hoặc nhắn vào nhóm khi bạn cho phép. Bạn cần tự tạo một ứng dụng nhỏ
-    trong Lark, làm một lần.
+    Hỏi NAOTA về bảng Base, tài liệu, nhóm chat Lark của công ty. Khi bạn cho phép, NAOTA ghi dòng,
+    viết tài liệu, nhắn vào nhóm. Cần tạo một ứng dụng nhỏ trong Lark. Máy chạy NAOTA cần Node.js bản
+    20 trở lên.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

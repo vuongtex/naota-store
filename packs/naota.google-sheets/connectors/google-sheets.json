@@ -1,10 +1,10 @@
 {
   "id": "google-sheets",
   "name": "Google Sheets",
-  "description": "Hỏi số ngay trong bảng của bạn: mai ai làm ca sáng, tối nay còn bàn nào trống, tháng này tiền điện hết bao nhiêu. NAOTA cũng ghi thêm dòng và sửa ô khi bạn giao. Bạn chọn thư mục nào thì chia sẻ thư mục đó.",
+  "description": "Hỏi số trong bảng: mai ai làm ca sáng, tháng này tiền điện bao nhiêu. NAOTA cũng ghi dòng, sửa ô khi bạn giao, chỉ trong thư mục bạn chia sẻ. Tệp Excel phải lưu thành Google Trang tính. Nên nối bằng máy tính.",
   "category": "Văn phòng",
   "group": "google",
-  "group_line": "Chọn cách này khi bạn chỉ cần làm việc với bảng tính, và muốn tự chọn thư mục nào được mở cho NAOTA.",
+  "group_line": "Chỉ bảng tính, bạn tự chọn thư mục.",
   "icon": "assets/google-sheets.png",
   "status": "beta",
   "transport": "stdio",
@@ -63,49 +63,40 @@
       {
         "env": "DRIVE_FOLDER_ID",
         "key": "folder_id",
-        "label": "Mã thư mục Google Drive chứa các bảng",
-        "placeholder": "Đoạn chữ và số sau /folders/ trong đường dẫn thư mục"
+        "label": "Mã thư mục Google Drive (trên thanh địa chỉ khi mở thư mục)",
+        "placeholder": "Phần sau /folders/, bỏ từ dấu ? trở đi"
       }
     ],
     "guide_url": "https://developers.google.com/workspace/guides/create-credentials#service-account",
-    "guide": "Bạn cần hai thứ: mã của thư mục chứa bảng, và tệp khóa của một tài khoản máy. Tài khoản máy là tài khoản Google riêng cho NAOTA dùng.\n\nVề thư mục: để các bảng cần dùng vào chung một thư mục Google Drive. Mã thư mục là đoạn sau /folders/ trên thanh địa chỉ.\n\nVề tệp khóa: vào https://console.cloud.google.com/, bật Google Sheets API và Google Drive API trong cùng một dự án. Sau đó mở https://console.cloud.google.com/iam-admin/serviceaccounts và bấm Create service account. Bấm vào tài khoản vừa tạo, mở thẻ Keys, bấm Add key, Create new key, chọn JSON, bấm Create.\n\nĐừng quên: chia sẻ thư mục cho địa chỉ email của tài khoản máy. Quyền Người xem là đủ để hỏi số. Muốn NAOTA ghi vào bảng thì chọn Người chỉnh sửa.\n\nCuối cùng, mở tệp khóa vừa tải, chép hết nội dung và dán vào ô bên dưới, cùng với mã thư mục.",
+    "guide": "Làm từng bước.",
     "steps": [
       {
-        "text": "Nên làm trên máy tính. Trong Google Drive, tạo một thư mục và chuyển vào đó những bảng NAOTA được dùng. Đừng để giấy tờ riêng trong thư mục này. Tệp Excel thì cần lưu thành Google Trang tính trước.",
+        "text": "Tạo thư mục, chuyển bảng vào. Chép mã thư mục vào ô bên dưới.",
         "link": "https://drive.google.com/drive/my-drive",
         "link_label": "Mở Google Drive"
       },
       {
-        "text": "Mở thư mục đó và nhìn thanh địa chỉ của trình duyệt. Chép phần nằm sau chữ /folders/, bỏ dấu ? và mọi thứ phía sau nếu có. Dán vào ô Mã thư mục."
-      },
-      {
-        "text": "Vào Google Cloud. Chưa có dự án (project) thì tạo một cái, đặt tên gì cũng được. Ở trang Google Sheets API, bấm Enable để bật.",
+        "text": "Tạo dự án (project), bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/sheets.googleapis.com",
         "link_label": "Bật Google Sheets API"
       },
       {
-        "text": "Vẫn chọn đúng dự án vừa rồi, bấm Enable ở trang Google Drive API. NAOTA cần phần này để tìm bảng trong thư mục.",
+        "text": "Vẫn dự án đó, bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/drive.googleapis.com",
         "link_label": "Bật Google Drive API"
       },
       {
-        "text": "Giờ tạo tài khoản máy. Đây là một tài khoản riêng để NAOTA dùng, không phải Gmail của bạn. Bấm Create service account, đặt tên rồi bấm Done. Không cần chọn thêm vai trò nào. Chép lại địa chỉ email của tài khoản vừa tạo.",
+        "text": "Bấm Create service account, đặt tên, Done. Chép email vừa có. Bấm vào nó, mở Keys, Add key, Create new key, JSON, Create.",
         "link": "https://console.cloud.google.com/iam-admin/serviceaccounts",
         "link_label": "Mở trang tài khoản máy"
       },
       {
-        "text": "Quay lại thư mục trong Drive, bấm Chia sẻ và dán địa chỉ email đó vào. Chọn quyền Người chỉnh sửa nếu muốn NAOTA ghi được. Chỉ cần hỏi số thì chọn Người xem. Quên bước này thì NAOTA không thấy bảng nào."
+        "text": "Chia sẻ thư mục cho email đó: Người xem để hỏi, Người chỉnh sửa để ghi."
       },
       {
-        "text": "Trở lại trang tài khoản máy, bấm vào địa chỉ email đó. Mở thẻ Keys, bấm Add key, chọn Create new key, chọn JSON rồi bấm Create. Một tệp sẽ tải về máy. Google chỉ cho tải một lần, nên hãy cất kỹ."
-      },
-      {
-        "text": "Mở tệp vừa tải bằng Notepad hoặc TextEdit. Chép toàn bộ chữ bên trong rồi dán vào ô tệp khóa. Xong, hãy thử hỏi NAOTA: Trong thư mục của tôi có những bảng nào?"
-      },
-      {
-        "text": "Nếu bị kẹt: Google không cho tạo khóa thì có thể công ty bạn đang chặn, hãy nhờ người quản trị Google của công ty. NAOTA không tạo được bảng mới thì bạn tự tạo bảng trống trong thư mục, rồi bảo NAOTA ghi vào."
+        "text": "Dán tệp vào ô khóa. Hỏi thử: thấy bảng nào?"
       }
     ]
   },
-  "risk": "Lịch làm của nhân viên hay bảng giá bán có thể bị ghi sai. Ở mức Viết nháp, NAOTA sửa thẳng vào bảng thật: ghi đè số cũ, đổi công thức, xóa dòng, xóa cột. Không có bước chờ bạn duyệt.\n\nNên chọn mức nào?\n- Chỉ xem: đủ để hỏi số và xem báo cáo. Nối xong là kết nối nằm sẵn ở mức này.\n- Viết nháp: khi bạn muốn NAOTA đổi ca làm, ghi thêm khoản chi, sửa ô, tạo trang mới.\n- Được làm hết: thêm quyền chia sẻ bảng cho người khác. Gõ nhầm một địa chỉ email là người lạ có thể xem được bảng của bạn. Người nhận cũng có thể nhận thư báo của Google. Công cụ chuyên để xóa, nếu sau này có thêm, cũng nằm ở mức này.\n\nTrước khi cho ghi, hãy tạo một bản sao của bảng quan trọng và thử trên bản sao đó.\n\nTệp khóa JSON giống như chìa khóa cửa tiệm. Ai cầm tệp này đều mở được mọi bảng bạn đã chia sẻ cho tài khoản máy. Đừng gửi tệp qua Zalo hay email. Nếu lỡ để lộ, hãy vào Google Cloud xóa khóa đó, rồi tạo khóa mới.\n\nChương trình nối với Google Sheets do cộng đồng viết, không phải của Google. Mỗi lần khởi động, nó có thể tự lấy bản mới nhất."
+  "risk": "Chỉ xem: đọc bảng. Mới nối là ở mức này.\nMức giữa: ghi thẳng vào bảng thật, có thể đè số, đổi công thức, xóa dòng, cột, không chờ duyệt. Hãy thử trên bản sao.\nMức cao nhất: thêm chia sẻ bảng, nhầm email là lộ.\n\nAi có tệp khóa JSON đều mở được bảng đã chia sẻ. Đừng gửi ai. Lỡ lộ thì xóa khóa trên Google Cloud.\n\nChương trình do cộng đồng viết, không phải của Google."
 }

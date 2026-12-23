@@ -3,7 +3,7 @@
   "name": "TTS Dropship (thitruongsi.com)",
   "icon": "assets/tts-dropship.png",
   "category": "Bán hàng",
-  "description": "Bán hàng không ôm kho trên thitruongsi.com ngay trong khung chat: tìm hàng, tính lãi, hỏi phí ship, lên đơn, xem đơn và tiền. Đơn nào cũng cho người đang chat xem trước rồi mới gửi.",
+  "description": "Bán hàng không ôm kho trên thitruongsi.com: tìm hàng, tính lãi, hỏi phí ship, lên đơn, xem đơn và tiền ngay trong chat. Đơn nào cũng cho người đang chat xem trước.",
   "status": "beta",
   "transport": "http",
   "url": "",
@@ -11,31 +11,31 @@
   "ghi_da_can_nhac": [
     "tts_orders"
   ],
-  "risk": "Điều đáng lo nhất là một đơn sai, vì đơn ở đây dùng tiền thật.\n\nNaota có tự lên đơn khi mình không biết không? Không. Kết nối mới, hay kết nối chưa từng đổi quyền, chỉ ở mức Chỉ xem: xem hàng, khách, đơn, tiền, phí ship. Chỉ chủ tài khoản bấm Sửa quyền mới mở thêm được. Viết nháp cho đổi giỏ hàng, lưu khách, bài đăng, hàng đã lưu, theo dõi nhà cung cấp. Được làm hết mới cho lên đơn, huỷ đơn, đánh giá, khiếu nại, xoá bài đăng. Lúc không có người đang chat (việc nền, lời nhắc) thì bốn việc với đơn vẫn bị chặn. Và dù ở mức nào, Naota cũng không rút được tiền hay đổi tài khoản ngân hàng, vì không có công cụ đó.\n\nChatbot trả lời khách thì sao? Nếu cả chatbot lẫn kết nối này ở mức Được làm hết, người xem trước và gật đầu là KHÁCH, không phải bạn. Chatbot lên đơn thật, huỷ được đơn thật. Muốn tự duyệt thì để chatbot ở mức thấp hơn.\n\nLỡ sai thì sửa được không? Đơn đã lên không sửa được, chỉ huỷ được, và đơn đã huỷ không lấy lại được. Khách đã lưu không sửa, không xoá được. Mỗi đơn đánh giá một lần, xong là tiền đang giữ được chuyển đi.\n\nBạn giữ gì trong tay? Bản xem trước: đọc tên, địa chỉ, số tiền rồi hãy đồng ý. Và mức quyền: lúc nào thấy không yên tâm, bấm Sửa quyền, đưa về Chỉ xem là mọi việc lên đơn dừng lại.",
+  "risk": "Đơn ở đây dùng tiền thật. Hãy đọc kỹ tên, địa chỉ, số tiền trong bản xem trước rồi mới đồng ý.\n\nKết nối mới hoặc chưa từng đổi quyền chỉ ở mức Chỉ xem. Chủ tài khoản bấm Sửa quyền để đổi:\n- Chỉ xem: xem hàng, khách, đơn, tiền, phí ship.\n- Mức giữa: thêm việc tạo, sửa bài đăng trên sàn (bài thật, không phải bản nháp), lưu khách mới. Việc nhẹ hơn thì có lưu hàng, theo dõi nhà cung cấp, đổi giỏ hàng.\n- Mức cao nhất: thêm việc đụng tới tiền là lên đơn, đánh giá (tiền đang giữ được chuyển đi), huỷ đơn, khiếu nại. Mức này cũng xoá được bài đăng.\n\nLúc không có người đang chat (việc nền, lời nhắc), bốn việc với đơn ở mức cao nhất đều bị chặn. Không mức nào cho rút tiền hay đổi tài khoản ngân hàng.\n\nCó chatbot trả lời khách? Nếu cả bot và kết nối này ở mức cao nhất, người xem trước và gật đầu là khách, không phải bạn. Bot sẽ lên đơn thật và huỷ được đơn thật. Muốn tự duyệt thì để bot ở mức thấp hơn.\n\nKhông làm lại được: đơn đã lên chỉ huỷ được, không sửa được. Đơn đã huỷ không lấy lại được. Khách đã lưu không sửa, không xoá được. Mỗi đơn chỉ đánh giá một lần.\n\nThấy không yên tâm thì đưa quyền về Chỉ xem, mọi việc lên đơn dừng lại.",
   "auth": {
     "type": "apikey",
     "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
-    "guide": "Sàn không cấp khoá riêng cho phần mềm, nên Naota dùng hai đoạn mã đăng nhập nằm sẵn trong trình duyệt của bạn. Cần làm trên máy tính, mất vài phút, và chỉ phải làm lại khi mã hết hạn mà không tự gia hạn được.\n\n@publicToken là mã đăng nhập, bắt đầu bằng eyJ, sống khoảng 3 ngày. @refreshToken giúp Naota tự xin mã mới trước khi mã cũ hết hạn. Thiếu mã thứ hai thì cứ khoảng 3 ngày bạn phải dán lại.\n\nHai mã này quan trọng như mật khẩu: ai có là vào được tài khoản của bạn. Chỉ dán vào thẻ này, đừng gửi cho ai và đừng dán vào khung chat. Ô refresh_url để trống.",
+    "guide": "Giữ hai mã này như mật khẩu: ai có là vào được tài khoản của bạn. Chỉ dán vào thẻ này, đừng gửi cho ai, đừng dán vào khung chat. NAOTA khoá hai mã trước khi cất.\n\n@publicToken cho Naota vào tài khoản, bắt đầu bằng eyJ, dùng được khoảng 3 ngày. @refreshToken để Naota tự xin mã mới. Thiếu nó thì khoảng 3 ngày bạn phải dán lại.\n\nHai mã nằm trong trình duyệt trên máy tính, vì sàn không cấp khoá riêng cho phần mềm.",
     "steps": [
       {
-        "text": "Trên máy tính, mở trang dropship của thitruongsi.com và đăng nhập tài khoản bán hàng của bạn.",
+        "text": "Trên máy tính, mở trang dropship của thitruongsi.com và đăng nhập tài khoản bán hàng.",
         "link": "https://dropship.thitruongsi.com",
-        "link_label": "Mở trang dropship"
+        "link_label": "Vào TTS Dropship"
       },
       {
-        "text": "Ở trang đó, bấm phím F12 (máy Mac: Option + Command + J), chọn thẻ Console. Lần đầu Chrome có thể chặn dán: gõ allow pasting rồi bấm Enter."
+        "text": "Bấm phím F12 (máy Mac: Option + Command + J), chọn thẻ Console. Chrome chặn dán thì gõ allow pasting rồi bấm Enter."
       },
       {
-        "text": "Dán dòng này rồi bấm Enter. Mã đăng nhập đã được chép sẵn, dán vào ô thứ nhất bên dưới. Dòng để dán: copy(localStorage.getItem('@publicToken'))"
+        "text": "Ai có mã sắp chép là vào được tài khoản của bạn: đừng gửi cho ai, đừng dán vào khung chat. Dán dòng cuối này vào Console, bấm Enter là mã được chép sẵn, rồi dán mã vào ô thứ nhất bên dưới: copy(localStorage.getItem('@publicToken'))"
       },
       {
-        "text": "Làm lại với dòng này để lấy mã gia hạn, dán vào ô thứ hai: copy(localStorage.getItem('@refreshToken'))"
+        "text": "Mã thứ hai cũng phải giữ kín. Thiếu nó thì khoảng 3 ngày bạn phải dán lại. Làm y vậy với dòng này, dán mã vào ô thứ hai: copy(localStorage.getItem('@refreshToken'))"
       },
       {
-        "text": "Để trống ô thứ ba rồi bấm Nối vào. Kết nối mới chỉ xem được. Muốn Naota lên đơn thì bấm Sửa quyền và chọn Được làm hết."
+        "text": "Để trống ô thứ ba, bấm Nối vào. Lúc này chỉ xem được. Muốn lên đơn thì bấm Sửa quyền, chọn mức cao nhất."
       },
       {
-        "text": "Cần chỉ dẫn kỹ hơn thì mở trang hướng dẫn. Đơn đã lên xem ở dropship.thitruongsi.com/orders.",
+        "text": "Nối xong, hỏi Naota: \"Kết nối TTS có tự gia hạn được không?\" Chưa được thì xem lại ô thứ hai. Bị vướng thì mở trang hướng dẫn. Đơn đã lên xem ở dropship.thitruongsi.com/orders.",
         "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/tts-dropship.md",
         "link_label": "Xem hướng dẫn"
       }
@@ -48,13 +48,13 @@
       },
       {
         "key": "refresh_token",
-        "label": "Mã gia hạn (@refreshToken), nên có để khỏi dán lại mỗi 3 ngày",
+        "label": "Mã gia hạn (@refreshToken), nên có",
         "placeholder": "Dán mã lấy ở bước 4",
         "optional": true
       },
       {
         "key": "refresh_url",
-        "label": "Địa chỉ gia hạn (refresh_url), để trống",
+        "label": "refresh_url (để trống)",
         "placeholder": "Để trống",
         "optional": true
       }

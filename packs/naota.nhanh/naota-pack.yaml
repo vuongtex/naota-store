@@ -5,7 +5,9 @@ version: 1.0.5
 name:
   vi: "Nhanh.vn"
 description:
-  vi: "Nhắn một câu là biết shop bán ra sao: doanh thu, đơn hàng, hàng còn trong kho, món bán chạy, khách mua. Số lấy từ tài khoản Nhanh.vn của bạn. NAOTA chỉ đọc, không sửa gì. Lần nối đầu nên có người biết kỹ thuật giúp."
+  vi: >-
+    Nhắn một câu là biết doanh thu, đơn hàng, hàng còn trong kho, món bán chạy, khách mua trên
+    Nhanh.vn. NAOTA chỉ đọc, không sửa gì. Lần nối đầu nên có người biết kỹ thuật giúp.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

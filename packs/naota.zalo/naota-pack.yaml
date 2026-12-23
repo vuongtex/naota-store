@@ -7,13 +7,13 @@ name:
   en: Zalo extras
 description:
   vi: >-
-    Giúp trợ lý làm được nhiều hơn trên Zalo của bạn: gửi ảnh và file, xem ảnh khách vừa gửi, gọi đúng tên người trong
-    nhóm, viết ghi chú nhóm, đặt nhắc hẹn, mở bình chọn, tìm người theo số điện thoại, kết bạn và đặt tên gợi nhớ. Bạn
-    chỉ cần nói bằng lời thường.
+    Khách gửi ảnh lỗi hàng, trợ lý xem giúp bạn. Nhóm đông thì nó gọi đúng người, đặt lịch nhắc, mở
+    bình chọn. Có số điện thoại khách mới thì nó tìm và kết bạn. Trợ lý gửi bằng tên bạn và không thu
+    hồi được thứ đã gửi.
   en: >-
-    Lets the assistant do more on your Zalo: send photos and files, look at photos customers just sent, tag the right
-    person in a group, write group notes, set reminders, open polls, find people by phone, handle friend requests and
-    nicknames. Just ask in plain words.
+    A customer sends a photo of a faulty item: the assistant looks at it for you. In busy groups it
+    tags the right person, sets reminders and runs polls. Got a new number? It finds and adds them. It
+    sends as you and cannot unsend.
 author:
   name: Naota
 license: MIT

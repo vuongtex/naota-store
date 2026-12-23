@@ -5,8 +5,12 @@ version: 1.0.4
 name:
   vi: "Supabase"
 description:
-  vi: "Hỏi NAOTA vì sao web, app chạy lỗi, dữ liệu có bảng nào, chỗ nào hở bảo mật. Kết nối bắt đầu ở mức chỉ xem. Bạn cần một khóa truy cập từ tài khoản Supabase của mình."
-  en: "Ask NAOTA why your site or app is failing, which tables you have and where security is weak. Starts read-only. You need an access token from your own Supabase account."
+  vi: >-
+    Hỏi NAOTA vì sao web, app lỗi, dữ liệu có bảng nào, chỗ nào hở bảo mật. Lúc mới nối, NAOTA chỉ
+    xem. Bạn cần một khóa lấy từ tài khoản Supabase của mình.
+  en: >-
+    Ask NAOTA why your site or app fails, which tables you have and where security is weak. Starts as
+    view only. Needs an access token from your own Supabase account.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

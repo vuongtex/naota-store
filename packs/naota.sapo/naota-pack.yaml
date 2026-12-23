@@ -6,8 +6,8 @@ name:
   vi: Sapo
 description:
   vi: >-
-    Hỏi NAOTA về cửa hàng Sapo của bạn: doanh thu, đơn đang chờ, tồn kho, khách cũ, hàng bán chạy.
-    Lúc đầu NAOTA chỉ được xem. Muốn NAOTA sửa hàng, sửa kho hay xử lý đơn thì bạn tự nâng quyền.
+    Hỏi NAOTA về cửa hàng Sapo: doanh thu, đơn đang chờ, tồn kho, khách cũ, hàng bán chạy. Lúc đầu chỉ
+    xem. Muốn NAOTA sửa hàng, sửa kho hay xử lý đơn thì bạn tự nâng quyền.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

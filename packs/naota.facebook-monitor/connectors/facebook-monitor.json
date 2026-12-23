@@ -1,7 +1,7 @@
 {
   "id": "facebook-monitor",
   "name": "Theo dõi Facebook (Apify)",
-  "description": "Biết bài nào của đối thủ hay của nhóm trong ngành đang được chia sẻ nhiều, để có ý tưởng viết bài. Chỉ xem Trang và Nhóm công khai. Nick Facebook của bạn không dính vào. Dịch vụ Apify đi lấy bài và tính tiền theo lượng dùng.",
+  "description": "Xem bài nào của đối thủ hay nhóm trong ngành được chia sẻ nhiều để lấy ý tưởng. Chỉ xem được Trang và Nhóm công khai, không dùng nick Facebook của bạn. Apify lấy bài và tính tiền theo lượng dùng. Quét lặp lại nhiều lần thì tiền cộng dồn, nên thử một ngày một lần trước. Lấy ý tưởng thôi, đừng chép nguyên bài hay lấy ảnh của người khác đem đăng.",
   "category": "Mạng xã hội",
   "icon": "assets/meta-ads.webp",
   "status": "beta",
@@ -22,35 +22,35 @@
       {
         "env": "APIFY_TOKEN",
         "key": "apify_token",
-        "label": "Mã kết nối Apify (Apify gọi là Personal API token)",
-        "placeholder": "Dán mã vừa chép ở Apify vào đây"
+        "label": "Token API của Apify",
+        "placeholder": "Bắt đầu bằng apify_api_"
       }
     ],
     "guide_url": "https://docs.apify.com/account/api-tokens",
-    "guide": "Bạn cần một tài khoản Apify và một mã để NAOTA dùng tài khoản đó.\n\nMở console.apify.com, đăng ký hoặc đăng nhập. Vào Settings, chọn API & Integrations. Ở phần Personal API tokens, bấm Create a new token. Đặt tên là NAOTA, xem ngày hết hạn ở mục Expiration, rồi bấm Create.\n\nChép mã ngay lúc đó vì Apify chỉ cho xem một lần. Quay lại đây dán vào ô bên dưới.\n\nGiá quét xem tại apify.com/pricing.",
+    "guide": "Tạo mã ở console.apify.com rồi dán vào ô bên dưới.",
     "steps": [
       {
-        "text": "Tạo tài khoản Apify, hoặc đăng nhập nếu đã có. Gói miễn phí cho dùng 5 đô la mỗi tháng, không cần thẻ (xem ngày 23/12/2026). Dùng hết thì việc quét dừng tới tháng sau, hoặc tới khi bạn nâng gói.",
+        "text": "Đăng nhập hoặc đăng ký. Gói miễn phí có 5 đô la mỗi tháng (xem ngày 23/12/2026). Hết thì chờ tháng sau hoặc nâng gói.",
         "link": "https://console.apify.com",
         "link_label": "Mở Apify"
       },
       {
-        "text": "Mở trang lấy mã (Settings, rồi API & Integrations). Tìm phần Personal API tokens và bấm Create a new token. Đặt tên là NAOTA cho dễ nhớ.",
+        "text": "Ở Personal API tokens, bấm Create a new token, đặt tên NAOTA.",
         "link": "https://console.apify.com/settings/integrations",
         "link_label": "Mở trang lấy mã"
       },
       {
-        "text": "Nhìn mục Expiration, tức là ngày mã hết hạn. Để nguyên thì mã sống 90 ngày, sau đó NAOTA không quét được nữa. Hãy ghi lịch để tạo mã mới, hoặc chọn hạn dài hơn."
+        "text": "Expiration là hạn dùng, có sẵn 90 ngày. Hết hạn thì tạo mã mới."
       },
       {
-        "text": "Bấm Create rồi chép mã ngay, vì Apify chỉ hiện mã một lần. Dán mã vào ô bên dưới. Nếu lỡ đóng mất, bạn chỉ cần tạo mã khác."
+        "text": "Bấm Create, chép mã ngay vì chỉ hiện một lần. Dán vào ô bên dưới, đừng gửi cho ai."
       },
       {
-        "text": "Xem giá trước khi quét nhiều hay cho chạy lặp lại. Nối xong, thử nhắn NAOTA: \"Xem giúp tôi 20 bài mới của Trang này, bài nào được chia sẻ nhiều nhất?\" và dán link Trang. Trang nào bắt đăng nhập mới xem được thì có thể không lấy được bài.",
+        "text": "Xem giá trước khi quét nhiều. Lưu xong, gửi link Trang và hỏi: bài nào được chia sẻ nhiều nhất? Trang bắt đăng nhập có thể không xem được.",
         "link": "https://apify.com/pricing",
         "link_label": "Xem giá Apify"
       }
     ]
   },
-  "risk": "Tốn tiền: mỗi lần quét đều trừ vào tài khoản Apify của bạn, kể cả khi để mức Chỉ xem. Việc lặp lại nhiều lần sẽ cộng dồn. Ví dụ: 5 Trang, mỗi Trang 20 bài, mỗi giờ quét một lần thì một ngày lên tới 2.400 lượt bài. Với đa số shop, hãy thử quét một ngày một lần trước.\n\nĐiều khoản của Facebook: Meta cấm lấy dữ liệu bằng máy khi họ chưa cho phép. Nick của bạn không được dùng để quét, nhưng bạn vẫn nên biết điều này trước khi quyết định.\n\nThông tin người khác: bài lấy về có thể kèm tên người đăng, số điện thoại họ viết trong bài. Bạn chịu trách nhiệm về cách dùng. Hãy dùng để tìm ý tưởng, đừng gom lại thành danh sách để nhắn tin chào hàng. Đừng chép nguyên bài hay lấy ảnh của người ta đem đăng.\n\nMã Apify: ai có mã này có thể tiêu tiền trong tài khoản Apify của bạn. Đừng gửi mã cho người khác. Lỡ lộ thì vào Apify đổi mã ngay.\n\nNên chọn mức Chỉ xem. Kết nối này chỉ có việc đọc bài, chọn mức cao hơn cũng không được thêm gì."
+  "risk": "Mỗi lần quét đều trừ tiền Apify, kể cả ở Chỉ xem. Mức cao hơn không thêm việc gì.\n\nMeta cấm lấy dữ liệu bằng máy khi chưa cho phép.\n\nBài có thể kèm tên, số điện thoại: đừng gom để chào hàng.\n\nAi có mã Apify là tiêu được tiền của bạn. Lộ thì đổi ngay."
 }

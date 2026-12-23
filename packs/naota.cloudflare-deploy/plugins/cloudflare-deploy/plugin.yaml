@@ -4,11 +4,11 @@ name_en: Publish to Cloudflare
 version: 1.0.0
 author: Naota
 description: >-
-  Đưa một thư mục web hay một Worker lên Cloudflare bằng Wrangler, dùng mã khóa của kết nối
-  Cloudflare đã lưu. Chỉ đăng thật khi kết nối ở mức "Được làm hết".
+  Ba công cụ cho trợ lý: kiểm tra máy và khóa, đăng trang web làm sẵn, đăng Worker. Thẻ Cloudflare dán
+  khóa chưa ở mức cao nhất thì từ chối đăng. Chạy bằng Wrangler.
 description_en: >-
-  Publishes a web folder or a Worker to Cloudflare through Wrangler, using the token of the saved
-  Cloudflare connection. Really publishes only when that connection is set to "Can do everything".
+  Three tools: check machine and token, publish a ready-made site, publish a Worker. Publishing is
+  refused until the pasted-token Cloudflare card is at the highest level. Uses Wrangler.
 min_mode: full
 enabled: true
 tools:

@@ -1,7 +1,7 @@
 {
   "id": "google-search-console",
   "name": "Google Search Console",
-  "description": "Hỏi xem khách gõ chữ gì trên Google thì thấy web của bạn, trang nào đang mất khách, trang nào chưa lên Google. NAOTA đọc số liệu thật từ Search Console rồi trả lời. Kết nối này chỉ xem, không sửa web.",
+  "description": "Tuần này web ít khách hơn mà chưa rõ vì sao? Hỏi NAOTA: trang nào tụt lượt bấm, khách tìm chữ gì, trang nào Google chưa có. Số lấy từ Search Console của bạn. Chỉ xem, không sửa web.",
   "category": "Marketing",
   "icon": "assets/google-search-console.png",
   "status": "beta",
@@ -66,41 +66,35 @@
         "file": true,
         "env": "GOOGLE_APPLICATION_CREDENTIALS",
         "key": "service_account",
-        "label": "Toàn bộ chữ trong tệp JSON đã tải từ Google",
-        "placeholder": "Dán cả tệp, từ dấu { đầu tiên đến dấu } cuối cùng"
+        "label": "Mở tệp JSON vừa tải, chép hết chữ, dán vào đây",
+        "placeholder": "Dán từ dấu { đầu tiên đến dấu } cuối cùng"
       }
     ],
     "guide_url": "https://support.google.com/webmasters/answer/7687615?hl=vi",
-    "guide": "Bạn cần có sẵn web trong Google Search Console và là chủ sở hữu ở đó. Nên làm trên máy tính.\n\nPhần A, xin Google một tài khoản phụ để NAOTA dùng:\n1. Vào console.cloud.google.com, chọn hoặc tạo một dự án. Tìm Google Search Console API và bật lên.\n2. Mở mục Service Accounts, tạo một tài khoản. Chép lại email của nó.\n3. Bấm vào email đó, mở thẻ Keys, chọn Add key, Create new key, JSON, rồi Create. Máy sẽ tải về một tệp.\n\nPhần B, cho tài khoản phụ xem web:\n4. Vào Search Console, chọn web. Mở Cài đặt, Người dùng và quyền, Thêm người dùng. Dán email vừa chép, chọn mức Bị hạn chế. Có nhiều web thì thêm ở từng web.\n\nPhần C:\n5. Mở tệp JSON bằng Notepad, chép tất cả rồi dán vào ô bên dưới.\n\nTệp này giống chìa khóa. Đừng gửi cho ai, đừng đăng lên nhóm chat.",
+    "guide": "Dán tệp JSON.",
     "steps": [
       {
-        "text": "Kiểm tra trước: web của bạn đã có trong Search Console chưa, và mục Cài đặt có dòng Người dùng và quyền không. Chỉ chủ sở hữu mới thấy dòng này. Không thấy thì nhờ người làm web giúp.",
+        "text": "Web phải có sẵn ở đây, bạn là chủ sở hữu.",
         "link": "https://search.google.com/search-console",
         "link_label": "Mở Search Console"
       },
       {
-        "text": "Mở trang này, chọn một dự án ở đầu trang hoặc tạo dự án mới. Bấm Enable để cho phép đọc số liệu Search Console. Google không thu tiền phần này.",
+        "text": "Chọn hoặc tạo dự án, bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/searchconsole.googleapis.com",
         "link_label": "Bật phần đọc số liệu"
       },
       {
-        "text": "Tạo một tài khoản phụ cho NAOTA, Google gọi là Service account. Vẫn ở dự án vừa rồi, bấm Create service account và đặt tên dễ nhớ. Không cần cấp thêm quyền nào ở đây. Xong thì chép lại email của tài khoản phụ.",
+        "text": "Bấm Create service account, chép email. Bấm vào email: Keys, Add key, Create new key, JSON, Create.",
         "link": "https://console.cloud.google.com/iam-admin/serviceaccounts",
         "link_label": "Tạo tài khoản phụ"
       },
       {
-        "text": "Bấm vào email đó, mở thẻ Keys. Bấm Add key, chọn Create new key, chọn JSON rồi bấm Create. Một tệp sẽ tải về máy. Google chỉ cho tải tệp này một lần. Nếu Google báo bị chặn, công ty bạn đang cấm tạo khóa, hãy hỏi người quản lý tài khoản Google của công ty."
-      },
-      {
-        "text": "Quay lại Search Console, chọn web. Mở Cài đặt, Người dùng và quyền, bấm Thêm người dùng. Dán email của tài khoản phụ, chọn mức Bị hạn chế là đủ để xem. Có nhiều web thì làm lại bước này cho từng web.",
+        "text": "Ở Cài đặt, Người dùng và quyền, thêm email đó, mức Bị hạn chế.",
         "link": "https://search.google.com/search-console/users",
         "link_label": "Thêm người xem"
-      },
-      {
-        "text": "Mở tệp vừa tải bằng Notepad, chép tất cả chữ bên trong rồi dán vào ô bên dưới. Tệp này là chìa khóa: đừng gửi cho ai, đừng để trong thư mục dùng chung. Lỡ lộ thì vào lại thẻ Keys, xóa khóa cũ và tạo khóa mới."
       }
     ]
   },
   "ghi_chu": "GSC_ALLOW_WRITE is left unset on purpose: without it the server does not list its sitemap and site write tools.",
-  "risk": "Bạn nên để mức Chỉ xem. Mức này đủ để hỏi mọi số liệu tìm kiếm.\n\nChỉ xem: NAOTA đọc số liệu, xem trang nào đã lên Google và xem sơ đồ web, tức tệp liệt kê các trang gửi cho Google.\n\nViết nháp: mở thêm quyền thêm web vào Search Console và gửi sơ đồ web. Tên là nháp nhưng đã gửi là gửi thật.\n\nĐược làm hết: mở thêm quyền gỡ web hoặc gỡ sơ đồ web khỏi Search Console. Gỡ nhầm thì bạn phải tự thêm lại.\n\nHiện nay kết nối này đang tắt phần thêm, gửi và gỡ. Vì vậy chọn Viết nháp hay Được làm hết cũng chưa làm được gì hơn mức Chỉ xem. Nếu sau này phần đó được bật, mức bạn chọn sẽ có tác dụng thật.\n\nTệp JSON là chìa khóa xem số liệu web của bạn. Đừng gửi cho ai. Trong Search Console, hãy cho tài khoản phụ mức Bị hạn chế, đừng cho mức cao hơn."
+  "risk": "Hiện nay mức nào cũng chỉ xem số liệu, vì phần thêm web, gửi sơ đồ web và gỡ web đang tắt. Nếu phần đó được bật, mức giữa là thêm và gửi thật, còn gỡ thì cần mức cao nhất. Tệp JSON là chìa khóa xem số liệu, đừng gửi ai."
 }

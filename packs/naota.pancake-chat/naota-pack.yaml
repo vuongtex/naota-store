@@ -5,8 +5,12 @@ version: 1.2.0
 name:
   vi: "Pancake hội thoại"
 description:
-  vi: Đọc và trả lời khách trên Pancake ngay trong NAOTA. Xem ai đang chờ, số liệu trang, gắn thẻ và giao việc cho nhân viên.
-  en: Read and answer your Pancake customers from NAOTA. See who is waiting, page figures, tags and staff assignments.
+  vi: >-
+    Xem khách nào đang chờ trên Pancake, xem số liệu trang, gắn thẻ và giao việc cho nhân viên. Lúc
+    mới nối, NAOTA chỉ xem. Bạn cho phép thì NAOTA mới trả lời khách.
+  en: >-
+    See who is waiting, page figures, tags and staff in Pancake. Starts read-only; replies only once
+    you allow it.
 author:
   name: Naota
 homepage: https://vuong.ai

@@ -7,11 +7,13 @@ name:
   en: Naota Gate
 description:
   vi: >-
-    Bạn hay hỏi ChatGPT hoặc Claude? Gói này cho hai AI đó dùng công cụ trong NAOTA của bạn. Dán một địa
-    chỉ, đồng ý một lần là xong. Bạn chọn AI được làm tới đâu và ngắt lúc nào cũng được.
+    Cho ChatGPT và Claude dùng công cụ trong NAOTA của bạn. Trước khi cài, NAOTA phải có mật khẩu và
+    tên miền https. Lúc mới cài, AI được làm hết mọi việc, kể cả gửi tin cho khách. Bạn hạ mức hoặc
+    ngắt lúc nào cũng được.
   en: >-
-    Already chatting with ChatGPT or Claude? This pack lets them use the tools in your NAOTA. Paste one
-    address and allow it once. You choose how far they may go and can cut them off at any time.
+    Let ChatGPT and Claude use the tools in your NAOTA. Needs a NAOTA password and an https domain
+    first. At first they may do everything, even message customers. Lower the level or cut them off at
+    any time.
 author:
   name: Naota
 license: MIT

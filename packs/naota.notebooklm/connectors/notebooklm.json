@@ -1,7 +1,7 @@
 {
   "id": "notebooklm",
   "name": "Google NotebookLM",
-  "description": "Hỏi thẳng vào bảng giá, chính sách, tài liệu tập huấn bạn để trong NotebookLM và nhận câu trả lời có dẫn nguồn. Còn làm được bản âm thanh, video, câu hỏi ôn tập. Google nay gọi NotebookLM là Gemini Notebook.",
+  "description": "Hỏi bảng giá, chính sách, tài liệu tập huấn bạn để trong NotebookLM, câu trả lời có dẫn nguồn. Làm được cả bản âm thanh, video, câu hỏi ôn tập. Google nay gọi NotebookLM là Gemini Notebook.",
   "category": "Văn phòng",
   "icon": "assets/notebooklm.png",
   "status": "beta",
@@ -90,37 +90,37 @@
       {
         "key": "auth_json",
         "env": "NOTEBOOKLM_AUTH_JSON",
-        "label": "Phiên đăng nhập Google (toàn bộ chữ trong file storage_state.json)",
-        "placeholder": "Dán cả file, bắt đầu bằng dấu { và kết thúc bằng dấu }"
+        "label": "Phiên đăng nhập Google (chữ trong storage_state.json)",
+        "placeholder": "Dán cả file, từ dấu { đầu tiên đến dấu } cuối cùng"
       }
     ],
     "guide_url": "https://github.com/teng-lin/notebooklm-py",
-    "guide": "Bạn cần một máy tính có màn hình để lấy phiên đăng nhập. Điện thoại không làm được phần này.\n\n1. Trên máy tính, cài chương trình uv theo trang docs.astral.sh/uv.\n2. Mở PowerShell (Windows) hoặc Terminal (Mac), chạy lệnh:\nuvx --from \"notebooklm-py[browser]@latest\" notebooklm login\n3. Một cửa sổ trình duyệt mở ra. Đăng nhập tài khoản Google đang giữ các sổ NotebookLM.\n4. Mở file storage_state.json. Trên Windows, file nằm ở %USERPROFILE%\\.notebooklm\\profiles\\default. Trên Mac, file nằm ở ~/.notebooklm/profiles/default.\n5. Chép toàn bộ chữ trong file, dán vào ô trên màn hình này.\n6. Kết nối chạy được rồi thì xóa file đó trên máy tính.\n\nKhi NAOTA báo hết phiên, bạn làm lại từ bước 2.",
+    "guide": "Trên máy tính, cài uv (docs.astral.sh/uv), chạy lệnh uvx --from \"notebooklm-py[browser]@latest\" notebooklm login, đăng nhập Google, rồi dán chữ trong file storage_state.json vào ô bên dưới. Đừng gửi file cho ai.",
     "steps": [
       {
-        "text": "Chọn tài khoản Google sẽ dùng. Nên lập một tài khoản riêng cho shop, chỉ để tài liệu cần hỏi. Lý do: phiên đăng nhập bạn sắp dán có sức mạnh như đang mở tài khoản đó. Mở NotebookLM bằng tài khoản này một lần, xem đã vào được chưa.",
+        "text": "Nên lập một tài khoản Google riêng cho shop, chỉ để tài liệu cần hỏi. Mở NotebookLM bằng tài khoản đó, xem đã vào được chưa.",
         "link": "https://notebooklm.google.com/",
-        "link_label": "Mở NotebookLM"
+        "link_label": "Vào NotebookLM"
       },
       {
-        "text": "Ngồi vào máy tính có màn hình, vì điện thoại không làm được phần này. Cài uv, một chương trình nhỏ miễn phí. Trang cài đặt có sẵn lệnh cho Windows và cho Mac, bạn chép đúng lệnh của máy mình.",
+        "text": "Dùng máy tính có màn hình, điện thoại không làm được. Cài uv, một chương trình nhỏ miễn phí: chép đúng lệnh cho Windows hoặc Mac ở trang dưới đây.",
         "link": "https://docs.astral.sh/uv/getting-started/installation/",
-        "link_label": "Mở trang cài uv"
+        "link_label": "Hướng dẫn cài uv"
       },
       {
-        "text": "Đóng cửa sổ lệnh cũ rồi mở cái mới: PowerShell trên Windows, Terminal trên Mac. Chép dòng sau, dán vào và nhấn Enter: uvx --from \"notebooklm-py[browser]@latest\" notebooklm login"
+        "text": "Mở cửa sổ lệnh mới: PowerShell trên Windows, Terminal trên Mac. Dán dòng sau rồi nhấn Enter: uvx --from \"notebooklm-py[browser]@latest\" notebooklm login"
       },
       {
-        "text": "Lần đầu máy phải tải thêm một trình duyệt nên hơi lâu. Khi cửa sổ đăng nhập hiện ra, bạn đăng nhập Google trong khoảng 5 phút. Vào tới trang NotebookLM là phiên tự lưu. Quá giờ thì chạy lại lệnh."
+        "text": "Lần đầu hơi lâu vì máy tải thêm trình duyệt. Cửa sổ hiện ra thì đăng nhập Google trong khoảng 5 phút. Vào tới NotebookLM là phiên tự lưu. Quá giờ thì chạy lại lệnh."
       },
       {
-        "text": "Mở thư mục có phiên vừa lưu. Windows: dán %USERPROFILE%\\.notebooklm\\profiles\\default vào thanh địa chỉ của File Explorer. Mac: trong Finder nhấn Cmd + Shift + G rồi dán ~/.notebooklm/profiles/default"
+        "text": "Mở thư mục chứa phiên. Windows: dán %USERPROFILE%\\.notebooklm\\profiles\\default vào thanh địa chỉ File Explorer. Mac: trong Finder nhấn Cmd + Shift + G, dán ~/.notebooklm/profiles/default"
       },
       {
-        "text": "Mở file storage_state.json bằng Notepad hoặc TextEdit. Chọn hết, chép, rồi dán vào ô bên dưới. Đừng gửi file này qua Zalo hay email, vì ai có nó cũng có thể vào tài khoản của bạn."
+        "text": "Mở file storage_state.json bằng Notepad hoặc TextEdit, chép hết, dán vào ô bên dưới. Đừng gửi file cho ai, có nó là vào được tài khoản của bạn."
       },
       {
-        "text": "Kết nối chạy được rồi thì xóa file đó trên máy tính, xóa cả trong thùng rác. Cùng một phiên mà dùng ở hai nơi thì dễ bị Google đăng xuất. Khi NAOTA báo hết phiên, hãy làm lại từ bước chạy lệnh."
+        "text": "Nối được rồi thì xóa file đó, xóa cả trong thùng rác. Một phiên dùng hai nơi dễ bị Google đăng xuất. NAOTA báo hết phiên thì làm lại từ bước chạy lệnh. Mới nối là Chỉ xem, chưa hỏi được NotebookLM. Muốn hỏi, bấm Sửa quyền, chọn mức giữa."
       }
     ]
   },
@@ -129,5 +129,5 @@
     "tool": "notebook_list"
   },
   "purge_warning": "Sổ và tài liệu của bạn nằm bên Google nên không mất gì. Nếu chỉ muốn NAOTA bớt quyền, bạn hạ kết nối về Chỉ xem là đủ. Còn nếu xóa, phiên đăng nhập đã dán cũng mất theo, lần sau phải ngồi máy tính lấy phiên khác.",
-  "risk": "Phiên đăng nhập bạn dán vào mạnh như đang mở sẵn tài khoản Google. Ai lấy được nó có thể vào nhiều thứ hơn NotebookLM. Vì vậy nên dùng một tài khoản Google riêng cho shop. Nghi bị lộ thì mở Tài khoản Google, vào phần thiết bị, đăng xuất phiên lạ và đổi mật khẩu.\n\nChương trình này do cộng đồng làm, không phải của Google. Google đổi trang là nó có thể hỏng cho tới khi có bản sửa.\n\nChọn mức nào?\nChỉ xem: NAOTA xem danh sách sổ, đọc và tìm trong tài liệu. Chưa hỏi được NotebookLM.\nViết nháp: NAOTA hỏi NotebookLM, thêm tài liệu, viết và sửa ghi chú, đổi tên, làm bản âm thanh, video. Tuy tên là nháp, các thay đổi này nằm thật trong sổ của bạn. Hỏi nhiều, làm nhiều sẽ tốn lượt dùng của gói NotebookLM.\nĐược làm hết: thêm quyền xóa sổ, xóa tài liệu, xóa ghi chú và các bản đã làm như âm thanh, video, câu hỏi ôn tập. Mức này còn được mời hoặc gỡ người xem, mở sổ cho ai có đường dẫn cũng xem được. Sổ có giá nhập hay thông tin khách mà mở nhầm là lộ ra ngoài.\n\nĐa số shop chỉ cần Viết nháp. Câu trả lời của AI vẫn có thể sai, nên xem lại nguồn trước khi báo giá hay hứa với khách."
+  "risk": "Ai lấy được phiên đăng nhập này có thể vào nhiều thứ trong tài khoản Google, không riêng NotebookLM. Nên dùng tài khoản riêng. Nghi lộ thì đăng xuất thiết bị lạ và đổi mật khẩu Google.\n\nChương trình do cộng đồng làm, không phải của Google, có thể hỏng khi Google đổi trang.\n\nChỉ xem: xem danh sách sổ, đọc và tìm trong tài liệu, chưa hỏi được NotebookLM.\nMức giữa: hỏi, thêm tài liệu, sửa ghi chú, đổi tên, làm âm thanh, video. Thay đổi là thật và tốn lượt dùng của gói NotebookLM.\nMức cao nhất: xóa sổ, tài liệu, ghi chú, các bản đã làm; mời, gỡ người xem, mở sổ cho ai có đường dẫn. Mở nhầm là lộ giá nhập, thông tin khách.\n\nAI có thể sai, xem lại nguồn trước khi báo khách."
 }

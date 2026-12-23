@@ -6,13 +6,13 @@ name:
   vi: "Cloudflare Deploy (Wrangler)"
 description:
   vi: >-
-    Bảo NAOTA "đưa trang này lên mạng" là có địa chỉ để mở. Gói dùng Wrangler, công cụ chính thức
-    của Cloudflare, và lấy mã khóa từ kết nối Cloudflare bạn đã lưu. Máy chạy NAOTA cần có Node.js
-    22.19 trở lên.
+    Có sẵn thư mục web? Nhờ NAOTA đưa lên Cloudflare rồi nhận địa chỉ để mở. Cần có: kết nối
+    Cloudflare loại dán khóa (loại đăng nhập không dùng được), do bạn đặt ở mức cao nhất thì mới đăng
+    thật; máy chạy NAOTA có Node.js 22.19 trở lên.
   en: >-
-    Tell NAOTA to put a folder online and get back an address you can open. Runs Wrangler,
-    Cloudflare's own command-line tool, with the token already saved on your Cloudflare
-    connection. The machine running NAOTA needs Node.js 22.19 or newer.
+    Have NAOTA put your web folder online and hand you its address. Needs the Cloudflare connection
+    that uses a pasted token (not the sign-in one), set by you to the highest level to go live, and
+    Node.js 22.19 or newer on NAOTA's machine.
 author:
   name: Naota
 license: MIT

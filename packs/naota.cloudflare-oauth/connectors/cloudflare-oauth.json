@@ -1,10 +1,10 @@
 {
   "id": "cloudflare-oauth",
   "name": "Cloudflare (đăng nhập web)",
-  "description": "Hỏi NAOTA về tên miền và trang web đặt ở Cloudflare: đang trỏ về đâu, lượt xem ra sao, sửa giúp khi cần. Bạn đăng nhập Cloudflare là nối được, không phải dán mã.",
+  "description": "Hỏi NAOTA về tên miền và trang web ở Cloudflare: đang trỏ về đâu, lượt xem ra sao, sửa giúp khi cần. Đăng nhập Cloudflare là nối được, không phải dán mã. Riêng gói Cloudflare Deploy không dùng được kết nối này, hãy nối bằng thẻ Cloudflare dán khóa.",
   "category": "Lập trình",
   "group": "cloudflare",
-  "group_line": "Đăng nhập bằng tài khoản Cloudflare rồi tự chọn quyền. Hợp với người không muốn tạo và dán mã.",
+  "group_line": "Đăng nhập Cloudflare rồi tự chọn quyền. Hợp với người không muốn tạo và dán mã.",
   "icon": "assets/cloudflare.jpg",
   "status": "beta",
   "transport": "http",
@@ -26,7 +26,7 @@
     "type": "oauth",
     "fields": [],
     "guide_url": "https://developers.cloudflare.com/fundamentals/oauth/authorizing-an-application/",
-    "guide": "Bạn cần có sẵn tài khoản Cloudflare đang giữ tên miền của mình.\n\nKhi bấm nối, trang Cloudflare sẽ mở ra. Trước khi đồng ý, hãy xem hai chỗ:\n- Tài khoản: nếu bạn có nhiều tài khoản, chỉ chọn cái muốn cho NAOTA dùng.\n- Quyền: lần đầu nên chọn Read only, tức là chỉ được đọc. Nút này có thể nằm trong phần Edit Permissions.\nXong thì bấm Authorize để quay về NAOTA.\n\nMuốn NAOTA đọc số liệu thật của bạn, ví dụ tên miền đang trỏ về đâu, bạn phải để mức Được làm hết. Hai mức thấp hơn chưa đọc được các số liệu đó. Nếu ở Cloudflare bạn đã chọn Read only thì mức Được làm hết vẫn chỉ đọc theo quyền đó.\n\nNAOTA báo thiếu quyền, hoặc trả về danh sách trống dù bạn có tên miền? Hãy đăng nhập lại và cho thêm đúng quyền còn thiếu.\n\nKhông muốn cho dùng nữa: vào trang hồ sơ của bạn ở Cloudflare, mở Manage OAuth authorizations, rồi bấm Revoke ở dòng của ứng dụng này."
+    "guide": "Bấm nút mở trang đăng nhập. Vào bằng tài khoản đang giữ tên miền.\n- Có nhiều tài khoản: chỉ chọn cái cho NAOTA dùng.\n- Quyền: lần đầu chọn Read only (chỉ đọc), có thể nằm trong Edit Permissions.\nBấm Authorize, rồi quay về NAOTA tải lại trang.\n\nMuốn NAOTA đọc tên miền, số liệu của bạn, đổi kết nối sang mức cao nhất. Đã chọn Read only thì NAOTA vẫn chỉ đọc.\n\nBáo thiếu quyền, hoặc danh sách trống dù bạn có tên miền: đăng nhập lại, cho thêm quyền còn thiếu.\n\nMuốn ngắt: vào hồ sơ của bạn ở Cloudflare, mở Manage OAuth authorizations, bấm Revoke ở dòng ứng dụng này."
   },
-  "risk": "Cloudflare giữ đường vào trang web và email theo tên miền của bạn. Sửa sai một dòng là khách có thể không mở được trang, hoặc email gửi tới bạn bị lạc.\n\nMức Chỉ xem: NAOTA chỉ tra tài liệu của Cloudflare.\n\nMức Viết nháp: thêm một việc là xem bạn đang đăng nhập tài khoản nào. Ở mức này NAOTA vẫn chưa đọc hay sửa tên miền.\n\nMức Được làm hết: NAOTA làm được mọi việc nằm trong quyền bạn đã cho ở Cloudflare. Nếu bạn cho cả quyền sửa, NAOTA có thể đổi nơi tên miền trỏ về, thay cài đặt bảo vệ, đưa mã mới lên hoặc xóa dữ liệu. Có thứ xóa rồi không lấy lại được. Vài dịch vụ của Cloudflare tính tiền theo mức dùng, nên bật thêm hoặc dùng nhiều có thể làm hóa đơn tăng.\n\nCách giữ an toàn:\n- Chọn Read only lúc đăng nhập Cloudflare. Đây là cái khóa chính khi bạn để mức Được làm hết.\n- Chỉ cho thêm quyền sửa khi có việc cần sửa, và chỉ cho đúng phần đó.\n- Trước khi sửa tên miền, nhờ NAOTA ghi lại các dòng đang có để còn đặt lại như cũ.\n- Sửa xong thì tự mở trang web và gửi thử một email."
+  "risk": "Sửa sai một dòng tên miền, khách có thể không mở được trang, email gửi tới bạn có thể bị lạc.\n\nChỉ xem: NAOTA chỉ tra tài liệu Cloudflare.\n\nMức giữa: thêm việc xem bạn đăng nhập tài khoản nào. Chưa đọc hay sửa tên miền.\n\nMức cao nhất: làm mọi việc trong quyền bạn đã cho ở Cloudflare. Nếu cho cả quyền sửa, NAOTA có thể đổi nơi tên miền trỏ về, đổi cài đặt bảo vệ, đưa mã mới lên, xóa dữ liệu. Có thứ xóa rồi không lấy lại được. Vài dịch vụ tính tiền theo mức dùng, bật thêm hay dùng nhiều thì hóa đơn có thể tăng.\n\nĐể an toàn:\n- Chọn Read only khi đăng nhập Cloudflare. Cần sửa gì mới cho thêm đúng quyền đó.\n- Trước khi sửa, nhờ NAOTA ghi lại các dòng đang có để đặt lại được.\n- Sửa xong, mở thử trang web và gửi thử một email."
 }

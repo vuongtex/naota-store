@@ -7,9 +7,11 @@ name:
   en: "Everyday assistants"
 description:
   vi: >-
-    Dành cho lúc thư dồn đầy hộp, file dài chưa kịp đọc, hay sắp chuyển cọc mà còn lấn cấn. Kể việc đang vướng, anh chị nhận lại thứ đọc được trên điện thoại giữa hai lượt khách. Gửi thư, nhận hẹn, xóa hay trả tiền vẫn do anh chị bấm.
+    Thư dồn đầy hộp, file dài chưa kịp đọc, sắp chuyển cọc mà còn lấn cấn: kể ra, trợ lý giúp gọn lại
+    để đọc trên điện thoại. Gửi thư, nhận hẹn, xóa hay trả tiền vẫn do anh chị bấm.
   en: >-
-    For the days when mail piles up, a long file waits unread, or you are about to pay a deposit and feel unsure. Say what is stuck and get back something you can read on your phone between customers. Sending, accepting, deleting and paying stay in your hands.
+    Mail piling up, a long file unread, or unsure about paying a deposit? Say what is stuck and get a
+    short answer for your phone. Sending, accepting, deleting and paying stay in your hands.
 provides:
   agents:
     - tl-thu-ky

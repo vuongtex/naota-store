@@ -3,12 +3,15 @@ version: 2.0.6
 name: "Zalo mở rộng: gửi ảnh và file, việc trong nhóm, đọc ảnh, kết bạn"
 name_en: Zalo extras
 description: >-
-  Gửi ảnh và file, xem ảnh trong chat, gọi tên người trong nhóm, ghi chú, nhắc hẹn, bình chọn, tìm người, kết bạn và
-  tên gợi nhớ trên tài khoản Zalo đã nối. Tin gửi đi mang tên của bạn nên trợ lý sẽ hỏi lại khi chưa chắc gửi cho ai.
+  Chỉ xem: tra thành viên nhóm, ghi chú, bạn bè. Mức giữa: thêm lưu ảnh khách gửi, đặt tên gợi nhớ chỉ
+  bạn thấy. Mức cao nhất: thêm gửi ảnh, gửi file cho khách hoặc nhóm, và mọi việc người khác thấy. Tin
+  mang tên bạn, trợ lý không thu hồi được. Chưa chắc gửi ai thì nó hỏi lại. Đã đăng nhập ChatGPT thì
+  ảnh được đưa cho ChatGPT mô tả.
 description_en: >-
-  Photos and files, reading chat photos, tagging people, group notes, reminders, polls, finding people, friend requests
-  and nicknames on your connected Zalo account. Messages go out under your name, so the assistant asks when it is not
-  sure who you mean.
+  View only: see members, notes, friends. The middle level: also save customers' photos and set
+  nicknames only you see. The highest level: also send photos and files to customers or groups, and
+  anything others can see. Messages carry your name and the assistant cannot unsend them. If unsure,
+  it asks. If signed in to ChatGPT, photos go there to be described.
 author: Naota
 enabled: true
 min_mode: full

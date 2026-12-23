@@ -6,8 +6,12 @@ name:
   vi: "Quảng cáo & số liệu"
   en: "Ads & analytics"
 description:
-  vi: "Gửi ảnh chụp hoặc số quảng cáo, nhận lời khuyên khoản nào nên giữ, sửa, dừng hay chờ. Có báo cáo mỗi tuần và bản đọc website trên Google mỗi tháng. Trợ lý chỉ khuyên, anh chị tự bấm trong tài khoản quảng cáo."
-  en: "Send a screenshot or your ad figures and learn what to keep, fix, stop or leave a bit longer. Includes a weekly report and a monthly read of your website on Google. Advice only: you make every change in your ad account."
+  vi: >-
+    Gửi ảnh chụp hoặc số quảng cáo, trợ lý khuyên khoản nào nên giữ, sửa, dừng hay chờ. Có báo cáo mỗi
+    tuần và bản đọc website trên Google mỗi tháng. Chỉ khuyên, anh chị tự bấm.
+  en: >-
+    Send a screenshot or your ad figures and learn what to keep, fix, stop or wait on. Includes a
+    weekly report and a monthly look at your site on Google. Advice only: you make every change.
 provides:
   agents: [qc-phan-tich-quang-cao, qc-phan-tich-so-lieu, qc-kiem-chung]
   workflows: [bao-cao-quang-cao-tuan, san-ngan-sach-lang-phi, doc-search-console-thang]

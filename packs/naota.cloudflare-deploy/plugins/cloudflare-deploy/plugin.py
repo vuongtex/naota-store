@@ -28,7 +28,7 @@ import winproc
 WRANGLER = 'wrangler@4'
 NODE_NEEDED = (22, 19, 0)
 # The words the Connections page shows for each level.
-LEVELS = {'readonly': 'Chỉ xem', 'safe': 'Viết nháp', 'full': 'Được làm hết'}
+LEVELS = {'readonly': 'Chỉ xem', 'safe': 'Viết nháp (hay Ghi nháp)', 'full': 'Được làm hết (hay Toàn quyền)'}
 CONFIG_NAMES = ('wrangler.jsonc', 'wrangler.json', 'wrangler.toml')
 GET_NODE = 'Vào nodejs.org tải bản LTS, cài lên máy đang chạy NAOTA rồi khởi động lại NAOTA.'
 
@@ -54,14 +54,14 @@ class Account:
     def how_to_raise(self) -> str:
         return (
             f'Kết nối "{self.name}" đang ở mức "{LEVELS.get(self.perm, self.perm)}", chưa được phép đăng '
-            'trang thật. Chủ tài khoản hãy mở trang Kết nối dữ liệu, đổi mức của kết nối này thành '
+            'trang thật. Chủ tài khoản hãy mở trang Kết nối, đổi mức của kết nối này thành '
             f'"{LEVELS["full"]}" rồi thử lại.'
         )
 
     def need_token(self):
         if not self.token:
             raise Stop(
-                f'Kết nối "{self.name}" chưa có mã khóa API (API token). Mở trang Kết nối dữ liệu, '
+                f'Kết nối "{self.name}" chưa có mã khóa API (API token). Mở trang Kết nối, '
                 'sửa kết nối Cloudflare này và dán mã khóa vào.'
             )
 
@@ -90,7 +90,7 @@ def _choices(rows: list) -> str:
     lines = []
     for row in rows:
         word = next((name for name in _names(row) if len(_matching(rows, name)) == 1), None)
-        how = f'ghi "{word}"' if word else 'trùng tên hoàn toàn, hãy đổi tên ở trang Kết nối dữ liệu'
+        how = f'ghi "{word}"' if word else 'trùng tên hoàn toàn, hãy đổi tên ở trang Kết nối'
         lines.append(f'kết nối "{_shown_name(row)}": {how}')
     return '; '.join(lines)
 
@@ -110,7 +110,7 @@ def open_account(wanted) -> Account:
         ) from exc
     if not rows:
         raise Stop(
-            'Chưa có kết nối Cloudflare nào đang bật. Mở trang Kết nối dữ liệu, thêm Cloudflare và '
+            'Chưa có kết nối Cloudflare nào đang bật. Mở trang Kết nối, thêm Cloudflare và '
             'dán mã khóa API (API token) của bạn.'
         )
 
@@ -134,7 +134,7 @@ def open_account(wanted) -> Account:
     except Exception as exc:
         raise Stop(
             f'Không mở được mã khóa của kết nối "{_shown_name(row)}" ({type(exc).__name__}). '
-            'Vào trang Kết nối dữ liệu và dán lại mã khóa.'
+            'Vào trang Kết nối và dán lại mã khóa.'
         ) from exc
     return Account(
         name=_shown_name(row),

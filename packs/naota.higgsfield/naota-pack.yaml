@@ -5,8 +5,12 @@ version: 1.0.5
 name:
   vi: "Higgsfield"
 description:
-  vi: "Làm ảnh sản phẩm, video ngắn và giọng đọc cho bài đăng của shop bằng cách nhắn NAOTA. Dùng tài khoản Higgsfield của bạn, mỗi lần tạo đều trừ credit trong đó."
-  en: "Ask NAOTA for product images, short videos and voiceovers for your shop's posts. It uses your own Higgsfield account, and each creation spends credits there."
+  vi: >-
+    Nhắn NAOTA làm ảnh sản phẩm, video ngắn, giọng đọc cho bài đăng của shop. Dùng tài khoản
+    Higgsfield của bạn, mỗi lần tạo đều trừ credit.
+  en: >-
+    Ask NAOTA for product images, short videos and voiceovers for your posts. Uses your own Higgsfield
+    account; every creation spends credits.
 license: MIT
 author:
   name: Naota

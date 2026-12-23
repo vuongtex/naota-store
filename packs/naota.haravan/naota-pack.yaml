@@ -9,8 +9,14 @@ compat: {app: ">=1.0.0"}
 name:
   vi: "Haravan"
 description:
-  vi: "Hỏi NAOTA hôm nay shop Haravan có bao nhiêu đơn, món nào sắp hết, khách nào lâu chưa mua lại. Bạn cho phép thì NAOTA sửa được sản phẩm, tồn kho, khách và đơn. Cần tài khoản chủ cửa hàng để lấy mã. Bản thử nghiệm."
-  en: "Ask NAOTA about today's Haravan orders, items running low and customers who have not bought for a while. If you allow it, NAOTA can also edit products, stock, customers and orders. You need the store owner account to get the key. Beta."
+  vi: >-
+    Hỏi NAOTA hôm nay shop Haravan có bao nhiêu đơn, món nào sắp hết, khách nào lâu chưa mua lại. Bạn
+    cho phép thì NAOTA sửa được hàng, kho, khách và đơn. Cần tài khoản chủ cửa hàng để lấy mã. Bản thử
+    nghiệm.
+  en: >-
+    Ask about today's Haravan orders, low stock and customers who have not bought for a while. If you
+    allow it, NAOTA can edit products, stock, customers and orders. Needs the store owner account.
+    Beta.
 provides:
   connectors:
     - connectors/haravan.json

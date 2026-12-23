@@ -1,7 +1,7 @@
 {
   "id": "systeme-io",
   "name": "Systeme.io",
-  "description": "Hỏi có thêm bao nhiêu khách để lại email, thư vừa gửi được mấy người mở. Nhờ soạn thư, gắn thẻ khách, dựng trang nhận khách, khóa học, mã giảm giá trong Systeme.io. Khóa chỉ sống tối đa 90 ngày, hết hạn thì tạo khóa mới.",
+  "description": "Hỏi có bao nhiêu khách mới để lại email, mấy người mở thư. Nhờ soạn thư, gắn thẻ khách, dựng trang, khóa học, mã giảm giá. Khóa kết nối dùng tối đa 90 ngày, hết hạn thì tạo khóa mới.",
   "category": "Marketing",
   "icon": "assets/systeme-io.png",
   "status": "beta",
@@ -44,12 +44,12 @@
       {
         "header": "X-MCP-Key: {mcp_key}",
         "key": "mcp_key",
-        "label": "Khóa MCP của Systeme.io",
+        "label": "MCP key",
         "placeholder": "Dán khóa lấy ở phần MCP keys"
       }
     ],
     "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
-    "guide": "Bạn cần một khóa MCP. Đó là một dãy chữ và số để NAOTA vào tài khoản Systeme.io thay cho mật khẩu.\n\n1. Đăng nhập Systeme.io, mở Settings, rồi bấm MCP & API keys ở cột bên trái.\n2. Kéo xuống phần MCP keys và bấm Create. Nhớ đúng phần này, vì khóa ở phần API dùng cho việc khác.\n3. Đặt tên dễ nhớ, ví dụ NAOTA. Chọn ngày hết hạn, xa nhất là 90 ngày. Bấm Create lần nữa.\n4. Chép khóa vừa hiện ra và dán vào ô ở đây.\n\nMỗi tài khoản giữ được hai khóa MCP cùng lúc. Nếu không tạo thêm được, hãy xóa một khóa không còn dùng.\n\nNên ghi ngày hết hạn vào lịch. Qua ngày đó NAOTA không đọc được Systeme.io nữa, bạn tạo khóa mới rồi dán lại là xong."
+    "guide": "Trong Systeme.io, vào Settings, mở MCP & API keys. Lấy khóa ở phần MCP keys phía dưới; khóa của phần API không dùng được.\n\n1. Bấm Create để mở ô điền. Ghi tên và hạn dùng, dài nhất 90 ngày.\n2. Bấm Create lần nữa, chép khóa dán vào đây.\n\nQuá hạn thì thay khóa mới. Đã có hai khóa MCP thì phải xóa bớt."
   },
-  "risk": "Ai cầm khóa này đều vào được danh sách khách và nội dung trong tài khoản Systeme.io của bạn. Đừng gửi khóa qua tin nhắn, đừng để lộ trong ảnh chụp màn hình.\n\nChỉ xem: đọc khách, thẻ, thư, trang và số liệu. Hỏi đáp hằng ngày thì mức này là đủ. Mới dùng thì hãy ở mức này, vì đây là bản đầu của hãng, đôi lúc có thể trục trặc.\n\nTrước khi chọn hai mức dưới: tạo một khách giả bằng email của chính bạn. Lần đầu giao việc gì, bảo NAOTA làm thử với khách giả đó. Rồi mở Systeme.io xem kết quả có đúng ý không, đúng mới làm với khách thật.\n\nViết nháp: tạo và sửa. Đây không phải bản thử. Khách, thẻ, thư, trang và khóa học thật sẽ đổi ngay trên Systeme.io. Quy tắc tự động vừa tạo có thể chạy luôn, nên hãy vào xem lại sau mỗi lần nhờ làm.\n\nĐược làm hết: thêm quyền gửi thư, hẹn giờ gửi và xóa. NAOTA còn bật, tắt được luồng tự chạy và khóa học, ghi danh khách vào khóa học, thu lại quyền học.\n- Thư đã tới hộp thư của khách thì không lấy lại được. Thư đi bằng tên và email người gửi mặc định của tài khoản. Trước khi cho gửi, hãy đọc lại nội dung và xem đúng nhóm khách chưa.\n- Luồng đã bật có thể tự nhắn SMS hay mở khóa học cho khách, không chờ bạn duyệt từng người.\n- Thu quyền nhầm thì người đã trả tiền có thể mất chỗ học. NAOTA làm luôn, không dừng lại hỏi. Vì vậy khi giao việc, hãy ghi rõ tên và email của người bị thu quyền."
+  "risk": "Ai cầm khóa này đều vào được danh sách khách của bạn. Đừng gửi cho ai.\n\nChỉ xem (lúc mới nối): đọc khách, thư, trang, số liệu.\n\nMức giữa: tạo, sửa thẳng trên tài khoản thật. Quy tắc tự động vừa tạo có thể chạy luôn.\n\nMức cao nhất: gửi, hẹn giờ gửi thư, xóa, bật tắt luồng tự nhắn khách, ghi danh, thu quyền học, không hỏi lại. Thư gửi rồi không lấy lại được. Thu nhầm thì người đã trả tiền mất chỗ học.\n\nNên thử với email của bạn trước."
 }

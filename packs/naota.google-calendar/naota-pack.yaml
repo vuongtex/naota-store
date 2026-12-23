@@ -5,8 +5,12 @@ version: 1.0.4
 name:
   vi: "Google Calendar"
 description:
-  vi: "Hỏi NAOTA hôm nay gặp ai, tuần này còn giờ nào trống, rồi nhờ thêm hoặc dời hẹn ngay trong lúc trò chuyện. Lúc đầu NAOTA chỉ được xem, bạn tự quyết định có cho sửa lịch hay không."
-  en: "Ask NAOTA who you are meeting today and which hours are free this week, then have it add or move an appointment from the chat. It starts with viewing only; you decide whether it may change your calendar."
+  vi: >-
+    Hỏi NAOTA hôm nay gặp ai, tuần này còn giờ nào trống, rồi nhờ thêm hay dời hẹn ngay trong khung
+    chat. Lúc mới nối, NAOTA chỉ xem. Có cho sửa lịch hay không là bạn quyết.
+  en: >-
+    Ask NAOTA who you are meeting today and which hours are free this week, then have it add or move
+    an appointment. It starts view only; you decide whether it may change your calendar.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

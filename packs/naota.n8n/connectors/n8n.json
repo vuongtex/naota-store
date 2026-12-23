@@ -1,7 +1,7 @@
 {
   "id": "n8n",
   "name": "n8n",
-  "description": "Hỏi NAOTA xem quy trình n8n nào vừa chạy lỗi, lỗi ở bước nào, và nhờ sửa hoặc dựng quy trình mới bằng lời nói. Dùng được với n8n thuê trên mạng hoặc tự cài, miễn là máy chạy NAOTA mở được địa chỉ đó.",
+  "description": "Hỏi NAOTA quy trình n8n nào vừa lỗi, lỗi ở bước nào, rồi nhờ sửa hoặc dựng quy trình mới. Bạn thuê n8n hay tự cài đều nối được. Chỉ cần từ máy đặt NAOTA vào được địa chỉ n8n.",
   "category": "Văn phòng",
   "icon": "assets/n8n.png",
   "status": "beta",
@@ -57,37 +57,37 @@
       {
         "url_base": true,
         "key": "base_url",
-        "label": "Địa chỉ bạn hay mở để vào n8n",
-        "placeholder": "Ví dụ: https://ten-shop.app.n8n.cloud"
+        "label": "Địa chỉ mở n8n của bạn",
+        "placeholder": "https://ten-shop.app.n8n.cloud"
       },
       {
         "header": "Authorization: Bearer {mcp_token}",
         "key": "mcp_token",
-        "label": "Khóa MCP lấy trong n8n (thẻ API key)",
-        "placeholder": "Dán cả chuỗi khóa, không kèm chữ Bearer"
+        "label": "MCP Access Token",
+        "placeholder": "Dán cả khóa, không kèm chữ Bearer"
       }
     ],
     "guide_url": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/",
-    "guide": "Bạn cần hai thứ: địa chỉ trang n8n và khóa MCP.\n\nLấy khóa: vào n8n bằng tài khoản chủ hoặc quản trị, mở Instance settings, Instance-level MCP, bấm Enable MCP access. Sau đó bấm Connect, chọn thẻ API key và chép khóa trước khi rời trang.\n\nMở quy trình cho NAOTA: trong từng quy trình, bấm dấu ba chấm, vào Settings, bật Available in MCP. Quy trình chưa bật thì NAOTA không đọc và không sửa được.\n\nMáy chạy NAOTA phải mở được địa chỉ n8n. Muốn nhờ NAOTA dựng quy trình, n8n cần từ bản 2.13. Bản cũ hơn có thể thiếu một số việc và tên nút có thể khác.",
+    "guide": "Cần địa chỉ n8n và khóa MCP lấy ở Instance-level MCP.",
     "steps": [
       {
-        "text": "Đăng nhập n8n bằng tài khoản chủ hoặc quản trị. Mở Instance settings, chọn Instance-level MCP, rồi bấm Enable MCP access. Không thấy mục này thì có thể bạn chưa có quyền quản trị, hoặc bản n8n đã cũ và đặt tên khác.",
+        "text": "Vào n8n bằng tài khoản chủ hoặc quản trị. Mở Instance settings, Instance-level MCP, bấm Enable MCP access. Không thấy thì có thể bạn thiếu quyền hoặc n8n đã cũ.",
         "link": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/",
-        "link_label": "Xem hướng dẫn của n8n"
+        "link_label": "Hướng dẫn của n8n"
       },
       {
-        "text": "Cho NAOTA thấy từng quy trình: mở quy trình, bấm dấu ba chấm, chọn Settings, bật Available in MCP. Bỏ qua bước này thì NAOTA chỉ thấy phần giới thiệu ngắn, không đọc hay sửa được. Chỉ bật những quy trình bạn cần, vì ứng dụng khác nối vào n8n cũng có thể thấy chúng."
+        "text": "Mở từng quy trình muốn giao, bấm dấu ba chấm, Settings, bật Available in MCP. Chưa bật thì NAOTA không đọc, không sửa được. Ứng dụng khác nối vào n8n cũng có thể thấy."
       },
       {
-        "text": "Quay lại trang Instance-level MCP, bấm Connect, chọn thẻ API key rồi chép khóa ngay. Rời trang là khóa bị che. Nếu lỡ mất, bạn tạo khóa mới được, nhưng ứng dụng nào đang dùng khóa cũ sẽ mất kết nối. Khóa ở trang n8n API là loại khác, không dùng cho ô này."
+        "text": "Về Instance-level MCP, bấm Connect, thẻ API key, chép khóa ngay kẻo bị che. Tạo khóa mới thì khóa cũ hỏng. Khóa ở trang n8n API không dùng được."
       },
       {
-        "text": "Dán địa chỉ trang n8n và khóa vào hai ô bên dưới. Địa chỉ có dạng như https://ten-shop.app.n8n.cloud. Nếu n8n nằm cùng máy với NAOTA, nhớ gõ đủ http:// ở đầu, ví dụ http://localhost:5678."
+        "text": "Dán địa chỉ n8n và khóa vào hai ô. n8n cùng máy với NAOTA thì gõ đủ http://, ví dụ http://localhost:5678."
       },
       {
-        "text": "Nối xong, hỏi thử: \"Hôm nay quy trình nào chạy lỗi?\". Nếu không nối được, xem lại khóa, xem máy chạy NAOTA có mở được địa chỉ n8n không. n8n tự cài đứng sau proxy thì nhờ người cài cho qua ba header MCP-Protocol-Version, Mcp-Method và Mcp-Name."
+        "text": "Nối xong, hỏi: \"Hôm nay quy trình nào lỗi?\". Dựng quy trình cần n8n từ 2.13. n8n sau proxy: nhờ người cài cho qua header MCP-Protocol-Version, Mcp-Method, Mcp-Name."
       }
     ]
   },
-  "risk": "Trước khi cho chạy, hãy hỏi NAOTA: \"Kể từng bước của quy trình này, bước nào chạm tới khách, bước nào tốn tiền?\". Quy trình đã bật Available in MCP thì NAOTA đọc được các bước để kể. Ví dụ bạn có quy trình nhắc lịch hẹn, danh sách bên trong vẫn là khách tháng trước. Nghe kể lại, bạn kịp sửa danh sách rồi mới cho chạy.\n\nChỉ xem: đọc quy trình, xem lần chạy nào lỗi, thử một kết nối đã lưu trong n8n. Dữ liệu của lần chạy có thể có tên, số điện thoại của khách. Nên bắt đầu ở mức này.\n\nViết nháp: tạo và sửa thật trong n8n, gồm quy trình, trợ lý AI và bảng dữ liệu. Tên gọi là nháp nhưng thay đổi được lưu ngay bên n8n.\n\nĐược làm hết: chạy và chạy thử quy trình, bật hoặc tắt quy trình, cất vào kho lưu trữ, quay về bản cũ, gửi biểu mẫu, nói chuyện với trợ lý AI trong n8n, nối trợ lý đó với kênh chat, cài thêm phần mở rộng, xóa trợ lý AI và xóa cột dữ liệu. Chạy thử vẫn có phần chạy thật. Xóa rồi có thể không lấy lại được.\n\nKhóa này mang quyền của tài khoản n8n đã tạo ra nó. Đừng gửi khóa cho ai. Nếu nghi bị lộ, vào n8n tạo khóa mới, khóa cũ sẽ hết dùng ngay."
+  "risk": "Kết nối mới luôn ở Chỉ xem: đọc quy trình, tìm lần chạy lỗi, thử kết nối đã lưu trong n8n. NAOTA có thể thấy tên, số điện thoại khách.\n\nMức giữa: tạo, sửa quy trình, trợ lý AI, bảng dữ liệu. Lưu thật ngay.\n\nMức cao nhất: chạy, bật, tắt, lưu trữ quy trình, gửi biểu mẫu, nối trợ lý AI với kênh chat, cài phần mở rộng, xóa trợ lý, cột dữ liệu.\n\nChạy quy trình, kể cả chạy thử, có thể nhắn khách, đăng bài, tốn tiền thật. Làm rồi không rút lại được, xóa cũng vậy. Hãy bảo NAOTA kể từng bước trước khi chạy.\n\nKhóa có quyền như tài khoản n8n của bạn. Đừng gửi ai. Nghi lộ thì tạo khóa mới, khóa cũ hỏng."
 }

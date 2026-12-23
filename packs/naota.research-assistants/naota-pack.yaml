@@ -7,9 +7,11 @@ name:
   en: "Research & language assistants"
 description:
   vi: >-
-    Nghe một tin trong nhóm bán hàng mà chưa dám tin, mở trang nhà cung cấp toàn tiếng Anh, hay vướng một chữ lạ trong giấy tờ: hỏi ở đây. Câu trả lời viết bằng lời thường, cho biết chỗ nào chắc, chỗ nào chưa, để anh chị tự quyết.
+    Nghe tin trong nhóm bán hàng mà chưa dám tin, gặp trang nhà cung cấp tiếng Anh hay chữ lạ trong
+    giấy tờ: hỏi ở đây. Trợ lý trả lời bằng lời thường, nói rõ chỗ nào chắc, chỗ nào chưa.
   en: >-
-    Heard a claim in a sellers' group, opened a supplier page in English, or met a strange word in a contract? Ask here. Answers come in plain words and show what is certain and what is not, so you can decide for yourself.
+    Heard a claim in a sellers' group, found a supplier page in English, or met a strange word in a
+    contract? Ask here. Plain answers that show what is certain and what is not.
 provides:
   agents:
     - tl-nghien-cuu

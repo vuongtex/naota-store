@@ -1,7 +1,7 @@
 {
   "id": "shopify",
   "name": "Shopify",
-  "description": "Khách nhắn \"mẫu này còn không, bao nhiêu tiền?\", NAOTA tra ngay trên cửa hàng Shopify của bạn, rồi soạn giỏ có link để bạn gửi lại khách. Còn câu \"hôm nay bán được bao nhiêu?\" thì bạn mở trang quản lý Shopify để xem.",
+  "description": "Khách nhắn \"mẫu này còn không, bao nhiêu tiền?\", NAOTA tra ngay trên cửa hàng Shopify rồi soạn giỏ có link để bạn gửi khách. Muốn biết hôm nay bán bao nhiêu thì mở trang quản lý Shopify.",
   "category": "Bán hàng",
   "icon": "assets/shopify.png",
   "status": "beta",
@@ -41,7 +41,7 @@
         "url_base": true,
         "key": "shop_domain",
         "label": "Địa chỉ cửa hàng Shopify",
-        "placeholder": "ten-shop.myshopify.com"
+        "placeholder": "Như cua-hang.myshopify.com"
       },
       {
         "default": "https://raw.githubusercontent.com/vuongtex/naota/main/system/ucp-agent-profile.json",
@@ -52,23 +52,23 @@
       }
     ],
     "guide_url": "https://shopify.dev/docs/agents/carts-and-checkout/cart-mcp",
-    "guide": "Bạn đang bán ở trang nào thì dán địa chỉ trang đó vào ô Địa chỉ cửa hàng Shopify, ví dụ ten-shop.myshopify.com. Tên này nằm ở mục Domains, trong phần Settings của Shopify.\nNếu NAOTA báo lỗi, hãy dò lại từng chữ của địa chỉ. Địa chỉ đúng rồi thì xem cửa hàng có đang khóa bằng mật khẩu không, vì đó có thể là lý do. Vẫn lỗi thì nhắn bộ phận hỗ trợ của Shopify.\nSau đó thử bằng một câu khách hay nhắn, như \"áo này còn size M không?\". Khách hỏi \"đơn của em tới đâu rồi?\" thì bạn tra trong trang quản lý Shopify.",
+    "guide": "Dán địa chỉ cửa hàng, ví dụ ten-shop.myshopify.com, vào ô Địa chỉ cửa hàng Shopify. Địa chỉ này nằm trong Settings, mục Domains của Shopify.",
     "steps": [
       {
-        "text": "Lấy địa chỉ cửa hàng. Trong trang quản lý Shopify, mở Settings rồi Domains, chép tên có đuôi .myshopify.com.",
+        "text": "Trong trang quản lý Shopify, mở Settings rồi Domains, chép tên có đuôi .myshopify.com.",
         "link": "https://admin.shopify.com",
         "link_label": "Mở trang quản lý Shopify"
       },
       {
-        "text": "Dán địa chỉ vừa chép vào ô Địa chỉ cửa hàng Shopify. Ô còn lại là của NAOTA, bạn bỏ qua. Nhớ đừng dán mật khẩu Shopify vào đây."
+        "text": "Dán vào ô Địa chỉ cửa hàng Shopify. Ô còn lại là của NAOTA, bạn bỏ qua. Đừng dán mật khẩu Shopify vào đây."
       },
       {
-        "text": "Nối xong, nhắn NAOTA tên một món bạn đang bán và hỏi giá. So câu trả lời với trang web của bạn, khớp là dùng được."
+        "text": "Nối xong, hỏi NAOTA giá một món đang bán, rồi so với trang web của bạn. Khách hỏi đơn tới đâu thì bạn tra trong trang quản lý Shopify."
       },
       {
-        "text": "Chưa nối được? Mở cửa hàng bằng một máy chưa đăng nhập Shopify. Nếu trang đòi mật khẩu thì khách cũng chưa xem được, và đó có thể là lý do. Nếu trang vẫn mở bình thường, hãy hỏi bộ phận hỗ trợ của Shopify."
+        "text": "Bị lỗi thì dò lại từng chữ của địa chỉ. Vẫn lỗi thì mở cửa hàng bằng máy chưa đăng nhập Shopify: trang đòi mật khẩu thì đó có thể là lý do. Trang vẫn mở bình thường thì hỏi bộ phận hỗ trợ của Shopify."
       }
     ]
   },
-  "risk": "Mới nối thì NAOTA ở mức Chỉ xem: tìm món, xem giá, xem một giỏ đã có. Muốn trả lời khách hỏi hàng thì mức này là đủ.\nMức Viết nháp cho NAOTA tạo giỏ và sửa giỏ thật trên Shopify. Mỗi lần sửa là ghi lại cả giỏ, nên món nào bị bỏ sót sẽ mất khỏi giỏ. Hãy xem lại món, số lượng và giá rồi mới gửi link cho khách. Khi khách báo đã đặt qua link, bạn mở mục Orders trong Shopify, thấy đơn và tiền đã vào rồi hãy gói hàng.\nMức Được làm hết cho thêm việc hủy giỏ. Giỏ đã hủy thì phải soạn lại từ đầu. Nếu sau này Shopify mở thêm việc đặt đơn hay trả tiền ở cổng này, mức này cũng cho chạy. Cửa hàng bình thường không cần bật.\nĐừng đưa tên, số điện thoại hay địa chỉ của khách vào giỏ khi chưa cần, vì các thông tin đó sẽ được gửi sang Shopify.\nShopify có giới hạn số lần hỏi. Hỏi dồn dập có thể bị chặn một lúc, chờ rồi thử lại."
+  "risk": "Kết nối mới luôn ở Chỉ xem: tìm món, xem giá, xem giỏ đã có. Đủ để trả lời khách hỏi hàng.\n\nMức giữa: tạo và sửa giỏ thật trên Shopify. Mỗi lần sửa là ghi lại cả giỏ, sót món nào mất món đó. Xem lại món, số lượng, giá rồi mới gửi link. Thấy đơn và tiền trong mục Orders rồi hãy gói hàng.\n\nMức cao nhất: thêm hủy giỏ, hủy rồi phải soạn lại từ đầu. Sau này Shopify mở thêm đặt đơn hay trả tiền ở cổng này thì mức này cũng cho chạy. Bình thường không cần bật.\n\nTên, số điện thoại, địa chỉ khách ghi vào giỏ sẽ gửi sang Shopify, chưa cần thì đừng ghi.\n\nHỏi dồn dập có thể bị Shopify chặn một lúc."
 }

@@ -9,8 +9,13 @@ compat: {app: ">=1.0.0"}
 name:
   vi: "Resend"
 description:
-  vi: "Hỏi NAOTA thư gửi cho khách đã tới nơi chưa, địa chỉ nào bị trả lại, rồi nhờ soạn sẵn bản tin để bạn đọc trước. Dành cho shop, công ty đang gửi email bằng Resend. Mới nối thì NAOTA chỉ xem, chưa gửi gì."
-  en: "Ask NAOTA whether your customer emails arrived and which addresses bounced, then have it draft a newsletter for you to read first. For shops and firms that send email with Resend. A new connection can only look; it sends nothing."
+  vi: >-
+    Hỏi NAOTA thư gửi khách đã tới chưa, địa chỉ nào bị trả lại, rồi nhờ soạn bản tin để bạn đọc
+    trước. Cho shop, công ty gửi email bằng Resend. Lúc mới nối, NAOTA chỉ xem.
+  en: >-
+    Ask NAOTA whether customer emails arrived and which addresses bounced, then have it draft a
+    newsletter for you to read first. For businesses that send email with Resend. A new connection is
+    view only.
 provides:
   connectors:
     - connectors/resend.json

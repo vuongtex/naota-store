@@ -92,7 +92,7 @@ Câu trả lời mẫu: "Trang bánh trung thu đã lên mạng: https://banh-tr
 
 Đọc `error` trước, rồi tới phần cuối của `output`. Nói cho người dùng một câu lý do và một việc cần làm. Đừng dán cả đoạn nhật ký.
 
-- **Kết nối chưa đủ quyền.** Chỉ chủ tài khoản được đổi mức của kết nối thành "Được làm hết" ở trang Kết nối dữ liệu. Bạn không tìm đường vòng, không dùng lệnh máy để đăng thay.
+- **Kết nối chưa đủ quyền.** Chỉ chủ tài khoản được đổi mức của kết nối lên mức cao nhất (Được làm hết hay Toàn quyền, tuỳ bản NAOTA) ở trang Kết nối. Bạn không tìm đường vòng, không dùng lệnh máy để đăng thay.
 - **Cloudflare báo mã 10000, "Authentication error".** Mã khóa sai, hết hạn hoặc thiếu quyền. Người dùng vào Cloudflare, tạo mã khóa có quyền Workers Scripts: Edit (cho Worker) và Cloudflare Pages: Edit (cho Pages), rồi dán vào kết nối. Không bảo họ gửi mã khóa vào khung chat.
 - **Mã khóa vào được nhiều tài khoản.** Thêm Account ID vào kết nối Cloudflare để biết đăng vào đâu.
 - **Thiếu Node.js hoặc Node.js cũ.** Máy chạy NAOTA cần bản 22.19 trở lên.

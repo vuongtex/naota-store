@@ -10,8 +10,13 @@ name:
   vi: "Zernio: Đăng bài đa kênh"
   en: "Zernio: Multi-channel posting"
 description:
-  vi: "Nhờ NAOTA đăng bài lên fanpage, Instagram, TikTok, YouTube qua một tài khoản Zernio, rồi xem bài nào chạy tốt và khách bình luận gì. Cần tài khoản Zernio và một mã khóa. Nối nhiều kênh hoặc dùng X có thể mất phí."
-  en: "Let NAOTA post to your Facebook Page, Instagram, TikTok and YouTube through one Zernio account, then check which posts did well and what people commented. Needs a Zernio account and an API key. More channels, or X, may cost money."
+  vi: >-
+    Viết một bài, NAOTA đăng lên fanpage, Instagram, TikTok, YouTube qua Zernio, rồi xem bài nào chạy
+    tốt, khách bình luận gì. Cần tài khoản Zernio. Nối nhiều kênh hoặc dùng X có thể mất phí.
+  en: >-
+    NAOTA posts to your Facebook Page, Instagram, TikTok and YouTube through Zernio, then shows which
+    posts did well and what people commented. Needs a Zernio account. More channels, or X, may cost
+    money.
 provides:
   connectors:
     - connectors/zernio.json

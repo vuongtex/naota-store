@@ -1,7 +1,7 @@
 {
   "id": "hostinger",
   "name": "Hostinger",
-  "description": "Hỏi website còn chạy không, tên miền nào sắp hết hạn, máy chủ có đang quá tải. NAOTA xem thẳng trong tài khoản Hostinger của bạn rồi trả lời. Khi bạn cho phép, NAOTA còn sửa được website, tên miền và email.",
+  "description": "NAOTA vào tài khoản Hostinger xem giúp bạn: máy chủ đã có bản sao lưu chưa, shop có những hộp thư nào, WordPress đang cài plugin gì. Bạn cho phép thì NAOTA sửa được website, tên miền, email.",
   "category": "Website",
   "icon": "assets/hostinger.png",
   "status": "beta",
@@ -51,29 +51,29 @@
       {
         "key": "api_token",
         "env": "HOSTINGER_API_TOKEN",
-        "label": "Mã API của Hostinger",
-        "placeholder": "Dán nguyên mã vừa chép, không thêm dấu cách"
+        "label": "API token của Hostinger",
+        "placeholder": "Dán mã, đừng thêm dấu cách"
       }
     ],
     "guide_url": "https://www.hostinger.com/support/10840865-what-is-hostinger-api/",
-    "guide": "Bạn cần một mã API lấy từ tài khoản Hostinger đang giữ website.\nVào hpanel.hostinger.com, tìm API trong nhóm Dev tools, mở thẻ API tokens và bấm New token.\nĐặt tên, chọn ngày hết hạn, bấm Generate rồi chép mã ngay, vì tải lại trang là mất.\nDán mã vào ô của NAOTA và lưu. Máy chạy NAOTA cần Node.js bản 20 trở lên.\nMuốn cắt quyền của NAOTA, quay lại thẻ API tokens và xóa mã đó.",
+    "guide": "Vào hpanel.hostinger.com, mở API trong nhóm Dev tools, tạo mã ở thẻ API tokens rồi dán vào NAOTA.",
     "steps": [
       {
-        "text": "Đăng nhập Hostinger bằng tài khoản đang giữ website của bạn. Ở cột bên trái, tìm nhóm Dev tools, bấm API rồi mở thẻ API tokens.",
+        "text": "Đăng nhập Hostinger bằng tài khoản đang giữ website. Ở cột trái, nhóm Dev tools, bấm API rồi mở thẻ API tokens.",
         "link": "https://hpanel.hostinger.com/profile/api",
-        "link_label": "Mở trang API của Hostinger"
+        "link_label": "Mở trang API trong hPanel"
       },
       {
-        "text": "Bấm New token. Đặt tên dễ nhớ, ví dụ NAOTA. Chọn ngày hết hạn và ghi ngày đó vào lịch: qua ngày này NAOTA không vào được nữa, bạn phải tạo mã khác. Sau đó bấm Generate."
+        "text": "Bấm New token, đặt tên, chọn ngày hết hạn rồi bấm Generate. Quá ngày đó phải tạo mã khác."
       },
       {
-        "text": "Chép mã ngay khi nó hiện ra. Tải lại trang là Hostinger không cho xem lại. Lỡ mất thì tạo mã mới và xóa mã cũ. Đừng gửi mã này cho ai qua tin nhắn."
+        "text": "Chép mã ngay, tải lại trang là mất. Lỡ mất thì xóa mã cũ, tạo mã mới. Đừng gửi mã cho ai."
       },
       {
-        "text": "Dán mã vào ô trên màn hình này rồi lưu. Để mức Chỉ xem và hỏi thử: \"Tên miền nào của tôi sắp hết hạn?\" Sau này muốn cắt quyền của NAOTA, vào lại thẻ API tokens và xóa mã đó."
+        "text": "Dán mã vào ô, bấm Nối vào. Hỏi thử: \"Shop có những hộp thư nào?\" Muốn cắt quyền NAOTA, vào lại thẻ API tokens xóa mã."
       },
       {
-        "text": "Nếu báo không khởi động được, hãy xem máy chạy NAOTA đã có Node.js bản 20 trở lên chưa. Đây là phần mềm miễn phí mà kết nối này cần để chạy. Nhờ người cài NAOTA xem giúp nếu bạn không rành.",
+        "text": "Báo không khởi động được? Máy chạy NAOTA cần Node.js 20 trở lên, tải miễn phí. Không rành thì nhờ người cài NAOTA.",
         "link": "https://nodejs.org/en/download",
         "link_label": "Tải Node.js"
       }
@@ -427,5 +427,5 @@
     }
   },
   "ngoai_le_ban_chinh_thuc": "Ghim hostinger-api-mcp 7.3.0 vì Hostinger đã đổi tên gói thành @hostinger/mcp với bộ công cụ khác, nên phải soát mức quyền từng công cụ mới rồi mới chuyển sang.",
-  "risk": "NAOTA đọc được gì ngay từ mức Chỉ xem? Các tệp của website và nhật ký chạy phần mềm, tức là những dòng máy tự ghi lại khi website hoạt động. Trong đó có khi lẫn mật khẩu hoặc thông tin khách. Phần NAOTA đọc sẽ được gửi tới mô hình AI bạn đang chọn. Không muốn AI thấy website nào thì đừng nối tài khoản chứa website đó.\n\nViết nháp ở đây giống hệt Chỉ xem, chọn mức này không được thêm gì.\n\nĐược làm hết cho phép NAOTA sửa, xóa và mua. Nếu nó làm nhầm, bạn có thể gặp:\n- Khách báo website không mở được: tệp bị xóa, máy chủ bị tắt, hoặc tên miền bị trỏ sai chỗ.\n- Khách nói đã gửi email mà bạn không thấy: phần cài đặt nhận thư của tên miền bị đổi.\n- Người lạ vào được trang quản trị hoặc chuyển tên miền đi: mức này lấy được mã đăng nhập WordPress, mã chuyển tên miền và phần cài đặt website Node.js, nơi có thể chứa mật khẩu. Những thứ đó lộ ra là nguy hiểm.\n- Có hóa đơn lạ: tên miền, máy chủ hay gói mới được mua, hoặc gói cũ được gia hạn. Tiền này chưa chắc đòi lại được.\n\nTrước khi tích chọn mức này, hãy tải một bản sao website về máy mình và xem Hostinger đang lưu thẻ trả tiền nào."
+  "risk": "Chỉ xem: NAOTA đọc được tệp website và nhật ký chạy phần mềm, có khi lẫn mật khẩu hoặc thông tin khách. Shop bán hàng hay gửi email quảng cáo qua Hostinger thì NAOTA đọc được cả đơn hàng và danh sách người nhận. Phần đã đọc được gửi tới AI bạn đang dùng. Không muốn AI thấy website nào thì đừng nối tài khoản chứa nó.\n\nMức giữa: giống hệt Chỉ xem, không thêm gì.\n\nMức cao nhất: NAOTA sửa, xóa và mua được. Làm nhầm thì có thể:\n- Website không mở được: tệp bị xóa, máy chủ bị tắt, tên miền trỏ sai chỗ.\n- Mất email khách gửi: cài đặt nhận thư bị đổi.\n- Người lạ vào trang quản trị hoặc chuyển tên miền đi, nếu lộ thứ NAOTA lấy được: mã đăng nhập WordPress, mã chuyển tên miền, cài đặt website Node.js (có thể chứa mật khẩu).\n- Mất tiền: mua mới hoặc gia hạn tên miền, máy chủ, gói dịch vụ. Chưa chắc đòi lại được.\n\nTrước khi chọn mức cao nhất, tải bản sao website về máy và xem Hostinger đang lưu thẻ trả tiền nào."
 }

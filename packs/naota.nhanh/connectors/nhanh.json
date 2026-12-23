@@ -1,7 +1,7 @@
 {
   "id": "nhanh",
   "name": "Nhanh.vn",
-  "description": "Hỏi hôm nay bán được bao nhiêu, đơn nào mới, món nào sắp hết, món nào chạy nhất, một khách đã mua hết bao nhiêu tiền. NAOTA lấy số từ Nhanh.vn rồi trả lời bạn. Chỉ đọc số, không sửa đơn hay kho. Lần nối đầu nên nhờ người biết kỹ thuật.",
+  "description": "Hỏi hôm nay bán bao nhiêu, đơn nào mới, món nào sắp hết, món nào chạy nhất, một khách đã mua bao nhiêu tiền. NAOTA chỉ đọc số từ Nhanh.vn, không sửa đơn hay kho. Lần nối đầu nên nhờ người biết kỹ thuật.",
   "category": "Bán hàng",
   "icon": "assets/nhanh.png",
   "status": "beta",
@@ -64,45 +64,45 @@
       {
         "key": "access_token",
         "env": "NHANH_ACCESS_TOKEN",
-        "label": "Mã truy cập (accessToken bản 3.0)",
-        "placeholder": "Dán nguyên cả dòng, mã này khá dài"
+        "label": "Access Token",
+        "placeholder": "Dán nguyên cả dòng, mã khá dài"
       },
       {
         "key": "app_id",
         "env": "NHANH_APP_ID",
-        "label": "ID app (appId, xem ở open.nhanh.vn)",
+        "label": "App ID",
         "placeholder": "Chỉ gồm chữ số"
       },
       {
         "key": "business_id",
         "env": "NHANH_BUSINESS_ID",
-        "label": "ID doanh nghiệp (businessId, nhận cùng lúc với mã truy cập)",
-        "placeholder": "Chỉ gồm chữ số, khác với ID app"
+        "label": "ID doanh nghiệp (businessId)",
+        "placeholder": "Chữ số, khác App ID"
       }
     ],
     "guide_url": "https://developers.nhanh.group/app/access-token/",
-    "guide": "Bạn cần ba thứ: mã truy cập, ID app và ID doanh nghiệp. Việc này cần chủ tài khoản Nhanh.vn và một người biết kỹ thuật cùng làm.\n\n1. Chủ shop dùng tài khoản Giám đốc, vào phần cài đặt chung, mở Cài đặt Open API rồi bật Cho phép kết nối Open API.\n2. Người kỹ thuật tạo một app riêng cho NAOTA tại open.nhanh.vn.\n3. Chủ shop mở link cấp quyền do người kỹ thuật gửi, chọn quyền xem và chọn đủ kho, rồi bấm Đồng ý.\n4. Người kỹ thuật đổi mã tạm lấy mã truy cập bản 3.0. Mã tạm chỉ sống 10 phút.\n5. Dán ba thứ vào các ô bên dưới.\n\nMã truy cập dùng được 1 năm. Gần hết hạn thì làm lại từ bước 3.",
+    "guide": "Cần mã truy cập, App ID và ID doanh nghiệp. Bật Open API trong Nhanh.vn, tạo app ở open.nhanh.vn, chủ shop cấp quyền, đổi lấy mã truy cập bản 3.0 rồi dán vào NAOTA.",
     "steps": [
       {
-        "text": "Mở cửa trong Nhanh.vn trước. Đăng nhập bằng tài khoản Giám đốc, vào phần cài đặt chung, chọn Cài đặt Open API, bật Cho phép kết nối Open API. Nhanh.vn không thu thêm tiền phần này, nó đi kèm gói bạn đang mua.",
+        "text": "Đăng nhập Nhanh.vn bằng tài khoản Giám đốc. Vào phần cài đặt chung, chọn Cài đặt Open API, bật Cho phép kết nối Open API. Phần này đi kèm gói, không thu thêm tiền.",
         "link": "https://nhanh.vn",
         "link_label": "Mở Nhanh.vn"
       },
       {
-        "text": "Từ đây nên có người biết kỹ thuật ngồi cùng. Tạo tài khoản ở open.nhanh.vn, rồi tạo một app chỉ dành cho NAOTA. Đừng dùng chung app với phần mềm khác: lấy mã mới cho app đó thì sau 15 phút mã cũ sẽ hỏng. Ô Redirect URL điền một trang https của shop. Chép lại ID app.",
+        "text": "Từ đây nên có người biết kỹ thuật. Tạo tài khoản ở open.nhanh.vn, tạo một app riêng cho NAOTA. Dùng chung app thì khi lấy mã mới, sau 15 phút mã cũ hỏng. Ô Redirect URL điền một trang https của shop. Chép lại App ID.",
         "link": "https://open.nhanh.vn",
-        "link_label": "Tạo app cho NAOTA"
+        "link_label": "Vào open.nhanh.vn"
       },
       {
-        "text": "Người kỹ thuật ghép link cấp quyền theo trang hướng dẫn của Nhanh.vn, phần service chọn pos. Chủ shop mở link, đăng nhập, chỉ chọn quyền xem đơn hàng, sản phẩm, tồn kho và khách hàng. Nhớ chọn đủ các kho, vì kho bị bỏ sót thì NAOTA không đọc được. Xong bấm Đồng ý.",
+        "text": "Người kỹ thuật ghép link cấp quyền theo hướng dẫn của Nhanh.vn, phần service chọn pos. Chủ shop mở link, đăng nhập, chỉ chọn quyền xem đơn hàng, sản phẩm, tồn kho, khách hàng. Chọn đủ các kho, sót kho nào NAOTA không đọc được kho đó. Bấm Đồng ý.",
         "link": "https://developers.nhanh.group/app/access-token/",
         "link_label": "Xem hướng dẫn của Nhanh.vn"
       },
       {
-        "text": "Nhanh.vn đưa bạn về trang của shop, trên thanh địa chỉ có đoạn accessCode. Người kỹ thuật đổi đoạn đó lấy mã truy cập bản 3.0 trong vòng 10 phút. Kết quả trả về có accessToken và businessId. Khóa bí mật của app chỉ dùng ở bước này, không dán vào NAOTA."
+        "text": "Nhanh.vn đưa về trang của shop, trên thanh địa chỉ có accessCode. Trong 10 phút, người kỹ thuật đổi nó lấy mã truy cập bản 3.0, nhận được accessToken và businessId. Khóa bí mật của app chỉ dùng ở bước này, đừng dán vào NAOTA."
       },
       {
-        "text": "Dán accessToken, ID app và businessId vào ba ô bên dưới. Nối xong, hỏi thử NAOTA: \"Hôm nay shop có bao nhiêu đơn?\". Mã dùng được 1 năm và không tự gia hạn, nên hãy đặt lịch nhắc trước ngày hết hạn để lấy mã mới."
+        "text": "Dán accessToken, App ID và businessId vào ba ô bên dưới. Hỏi thử: \"Hôm nay shop có bao nhiêu đơn?\" rồi so với Nhanh.vn, lệch thì tin Nhanh.vn. Mã dùng 1 năm, không tự gia hạn: đặt lịch nhắc lấy mã mới. Nghi lộ mã thì vào open.nhanh.vn, đổi app sang Ngừng hoạt động. Lộ cả khóa bí mật thì tạo app khác rồi nối lại."
       }
     ]
   },
@@ -111,5 +111,5 @@
     "tool": "check_token"
   },
   "ngoai_le_ban_chinh_thuc": "Không tìm thấy bản công khai nào cho Nhanh.vn có giấy phép dùng rõ ràng, nên kho tự viết chương trình này. Nó chỉ có công cụ đọc và được tải từ chính kho naota-store.",
-  "risk": "Kết nối này chỉ có việc đọc. Bạn cứ để mức Chỉ xem, chọn mức cao hơn cũng không thêm được việc gì.\n\nĐiều cần giữ kỹ là mã truy cập. Ai có mã này cùng hai số đi kèm thì xem được đơn hàng và thông tin khách của shop. Đừng gửi mã vào nhóm chat, đừng dán vào trang web lạ hứa lấy mã giúp bạn.\n\nKhi bạn hỏi về đơn hay về khách, tên và số điện thoại của khách có thể được gửi tới hãng AI mà bạn đang dùng trong NAOTA. Chỉ hỏi phần bạn cần.\n\nNghi mã bị lộ thì vào open.nhanh.vn, mở app của bạn và đổi trạng thái sang Ngừng hoạt động. Mã đó sẽ hết dùng được, NAOTA cũng ngừng đọc số cho tới khi bạn nối lại.\n\nBạn từng đưa mã truy cập hay khóa bí mật của app cho một trang web lấy mã hộ? Hãy lấy mã mới trên chính app đó rồi dán vào NAOTA, sau 15 phút mã cũ hết dùng. Nếu lo khóa bí mật đã lộ thì đổi mã là chưa đủ: tạo app khác, nối NAOTA vào app mới, rồi cho app cũ Ngừng hoạt động.\n\nTuần đầu, hãy so vài con số NAOTA báo với báo cáo trong Nhanh.vn. Thấy lệch thì tin số trong Nhanh.vn trước."
+  "risk": "Chỉ đọc. Cứ để Chỉ xem, chọn mức giữa hay mức cao nhất cũng không thêm việc gì.\n\nTên, số điện thoại khách có thể được gửi cho AI bạn đang dùng.\n\nAi có mã truy cập và hai số ID thì xem được đơn và khách. Đừng gửi cho ai, đừng dán vào web lạ hứa lấy mã giúp."
 }

@@ -6,13 +6,13 @@ name:
   vi: "n8n"
 description:
   vi: >-
-    Biết quy trình n8n nào đang lỗi mà không phải mở từng cái ra xem. Nhờ NAOTA
-    tìm chỗ hỏng, sửa hoặc dựng quy trình mới bằng lời nói. Lúc mới nối, NAOTA
-    chỉ được xem. Muốn cho chạy quy trình, bạn phải tự nâng quyền.
+    Tin nhắc khách tự nhiên ngừng gửi? Nhờ NAOTA vào n8n tìm nguyên nhân, sửa giúp, hoặc tả bằng lời
+    để nó dựng quy trình mới. Lúc mới nối, NAOTA chỉ xem. Muốn NAOTA chạy quy trình thì bạn tự nâng
+    quyền.
   en: >-
-    Find out which n8n workflow failed and why, then ask NAOTA to fix it or
-    build a new one in plain words. New connections can only look. Running a
-    workflow needs a higher level that you choose yourself.
+    Customer reminders stopped going out? NAOTA looks inside n8n, finds the cause and fixes the
+    workflow, or builds one you describe. Starts as view only. To run workflows, you turn on the
+    highest level.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

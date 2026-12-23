@@ -1,7 +1,7 @@
 {
   "id": "kiotviet",
   "name": "KiotViet",
-  "description": "Hỏi bằng lời thường là biết hôm nay bán được bao nhiêu, món nào sắp hết, khách nào vừa mua hay trả hàng. Số lấy thẳng từ gian hàng KiotViet của bạn. Cho phép thêm thì NAOTA sửa giúp hàng hóa, giá bán và hóa đơn.",
+  "description": "Hỏi là biết hôm nay bán bao nhiêu, món nào sắp hết, khách nào vừa mua hay trả hàng. Số lấy thẳng từ KiotViet. Bạn cho phép thì NAOTA sửa cả hàng, giá bán và hóa đơn.",
   "category": "Bán hàng",
   "icon": "assets/kiotviet.png",
   "status": "beta",
@@ -76,49 +76,49 @@
       {
         "key": "retailer",
         "env": "KIOTVIET_RETAILER",
-        "label": "Tên gian hàng",
-        "placeholder": "Ví dụ: shophoa (nếu bạn vào shophoa.kiotviet.vn)"
+        "label": "Tên gian hàng KiotViet",
+        "placeholder": "Vào shophoa.kiotviet.vn thì gõ shophoa"
       },
       {
         "key": "client_id",
         "env": "KIOTVIET_CLIENT_ID",
         "label": "Client ID",
-        "placeholder": "Chép từ trang Thiết lập kết nối API"
+        "placeholder": "Dán Client ID vào đây..."
       },
       {
         "key": "client_secret",
         "env": "KIOTVIET_CLIENT_SECRET",
-        "label": "Mã bảo mật (Client Secret)",
-        "placeholder": "Dán mã vừa tạo, không thêm dấu cách"
+        "label": "Client Secret (mã bảo mật)",
+        "placeholder": "Dán mã bảo mật vừa tạo"
       },
       {
         "key": "base_url",
         "env": "KIOTVIET_BASE_URL",
         "optional": true,
-        "label": "Địa chỉ dữ liệu (chỉ quán ăn, quán cà phê cần điền)",
-        "placeholder": "Shop bán lẻ để trống. Quán: https://publicfnb.kiotapi.com"
+        "label": "Địa chỉ dữ liệu (chỉ quán ăn, cà phê)",
+        "placeholder": "Bán lẻ để trống. Quán: https://publicfnb.kiotapi.com"
       }
     ],
     "guide_url": "https://github.com/haudnn/kiotviet-mcp",
-    "guide": "Mở sẵn hai trang cạnh nhau: trang này và gian hàng KiotViet của bạn. Nên làm trên máy tính cho dễ chép.\n\nLúc vừa vào gian hàng, hãy ngó lên thanh địa chỉ. Giả sử ở đó ghi shophoa.kiotviet.vn thì bạn chỉ gõ shophoa vào ô Tên gian hàng, bỏ hết phần còn lại.\n\nTiếp theo, vào Thiết lập, Thiết lập cửa hàng, Thiết lập kết nối API. Nhớ vào bằng tài khoản quản trị, tài khoản nhân viên có thể không thấy trang này. Bạn tạo mã bảo mật tại đây rồi lưu. Còn đang ở trang đó thì chép luôn Client ID và mã vừa tạo sang hai ô bên này. Tìm mãi không ra trang này thì gọi KiotViet, hỏi xem gói đang dùng có cho kết nối API không.\n\nQuay lại đây, còn một ô địa chỉ. Bạn bán lẻ thì bỏ qua. Bạn mở quán ăn hay quán cà phê và dùng KiotViet bản nhà hàng thì dán dòng này vào: https://publicfnb.kiotapi.com\n\nNối xong cứ để mức Chỉ xem, hỏi thử số hóa đơn hôm nay rồi so với KiotViet.",
+    "guide": "Lấy mã trong KiotViet: Thiết lập, Thiết lập cửa hàng, Thiết lập kết nối API.",
     "steps": [
       {
-        "text": "Mở gian hàng KiotViet trên trình duyệt, nên dùng máy tính. Nhìn thanh địa chỉ: phần đứng trước .kiotviet.vn là tên gian hàng. Chép riêng phần đó vào ô đầu tiên."
+        "text": "Mở KiotViet trên máy tính. Trên thanh địa chỉ, chép phần đứng trước .kiotviet.vn vào ô đầu tiên."
       },
       {
-        "text": "Đăng nhập bằng tài khoản quản trị của shop. Mở Thiết lập, vào Thiết lập cửa hàng, rồi Thiết lập kết nối API. Không thấy mục này thì hỏi KiotViet xem tài khoản và gói của bạn có được dùng không."
+        "text": "Đăng nhập tài khoản quản trị. Vào Thiết lập, Thiết lập cửa hàng, Thiết lập kết nối API. Không thấy thì hỏi KiotViet gói của bạn có được dùng không."
       },
       {
-        "text": "Ở trang đó, tạo mã bảo mật. Nếu trang hỏi tên kết nối thì điền tên gian hàng. Nếu có ô Hoạt động thì tick vào, rồi bấm Lưu. Tên nút trên máy bạn có thể khác một chút."
+        "text": "Tạo mã bảo mật. Có hỏi tên kết nối thì điền tên gian hàng, có ô Hoạt động thì tick, rồi bấm Lưu."
       },
       {
-        "text": "Chép Client ID và mã bảo mật, dán vào hai ô cùng tên ở đây. Phần mềm khác đang nối với KiotViet thì đừng tạo lại mã khi chưa hỏi bên đó, vì mã cũ có thể hết dùng được."
+        "text": "Dán Client ID và mã bảo mật vào hai ô ở đây. Có phần mềm khác đang nối thì hỏi họ trước khi tạo lại mã, vì mã cũ có thể hỏng."
       },
       {
-        "text": "Shop bán lẻ bỏ trống ô địa chỉ. Quán ăn, quán cà phê dùng KiotViet bản nhà hàng thì điền https://publicfnb.kiotapi.com"
+        "text": "Bán lẻ thì bỏ trống ô địa chỉ. Quán dùng bản nhà hàng thì điền https://publicfnb.kiotapi.com"
       },
       {
-        "text": "Nối xong, giữ mức Chỉ xem và hỏi thử: \"Hôm nay shop có bao nhiêu hóa đơn?\". So với KiotViet, thấy khớp rồi hãy dùng tiếp. Có nhiều gian hàng khác tên thì nối riêng từng cái. Sổ quỹ, phiếu nhập và đơn đặt hàng hiện chưa hỏi được qua kết nối này."
+        "text": "Hỏi thử: \"Hôm nay có bao nhiêu hóa đơn?\" rồi so với KiotViet. Chưa hỏi được sổ quỹ, phiếu nhập, đơn đặt hàng. Mỗi gian hàng nối riêng."
       }
     ]
   },
@@ -130,5 +130,5 @@
     ]
   },
   "ngoai_le_ban_chinh_thuc": "Máy chủ do cộng đồng viết (haudnn/kiotviet-mcp, giấy phép MIT), không phải của KiotViet. Tác giả chưa phát hành lên npm, nên Kho đóng gói từ một commit cố định và trỏ tới tệp đó để mã không tự đổi.",
-  "risk": "Kết nối này dùng dữ liệu thật của gian hàng, không phải bản thử.\n\nChỉ xem: NAOTA đọc hàng hóa, khách hàng, hóa đơn, phiếu trả hàng và chi nhánh. Mức này đủ để hỏi doanh thu và hàng tồn. Nên bắt đầu ở đây.\n\nViết nháp: tên mức là nháp, nhưng NAOTA thêm và sửa hàng hóa ngay trên KiotViet. Sửa nhầm giá thì quầy có thể bán theo giá sai.\n\nĐược làm hết: NAOTA còn xóa được hàng hóa, lập hóa đơn, sửa và hủy hóa đơn. Làm sai thì doanh thu và số hàng trong kho lệch theo, có khi phải dò lại bằng tay. Chỉ chọn khi thật cần, và nói rõ mã hàng hay mã hóa đơn cần làm.\n\nMã bảo mật giống chìa khóa cửa hàng. Ai có đủ tên gian hàng, Client ID và mã này thì có thể vào dữ liệu của shop. Đừng gửi mã qua Zalo hay chụp màn hình đưa người khác.\n\nDanh sách khách có thể có tên và số điện thoại. Phần NAOTA đọc ra sẽ được gửi tới bộ não AI bạn đang chọn để trả lời. Chỉ hỏi phần bạn cần."
+  "risk": "Kết nối mới luôn ở Chỉ xem, đủ để hỏi doanh thu, hàng còn, khách mua.\n\nMức giữa: giá NAOTA sửa là giá thật ở quầy. Nó cũng thêm, sửa được hàng hóa.\n\nMức cao nhất: NAOTA lập, sửa, hủy được hóa đơn, nên làm sai là lệch doanh thu và kho. Hàng hóa cũng xóa được. Đã hủy, đã xóa thì NAOTA không khôi phục được.\n\nTên, số điện thoại khách được gửi cho AI bạn đang dùng. Đừng đưa mã bảo mật cho ai."
 }

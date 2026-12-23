@@ -1,7 +1,7 @@
 {
   "id": "google-ads",
   "name": "Google Ads",
-  "description": "Hỏi tiền quảng cáo Google đã đi đâu: hôm qua tiêu bao nhiêu, từ khóa nào tốn mà không ra khách, chiến dịch nào kém tuần trước. NAOTA lấy số trong tài khoản của bạn để trả lời. Cần một dự án Google Cloud được Google cho xem tài khoản thật.",
+  "description": "Hôm qua quảng cáo Google tiêu bao nhiêu, từ khóa nào tốn mà không ra khách, chiến dịch nào kém tuần trước? NAOTA lấy số trong tài khoản của bạn để trả lời. Cần một dự án Google Cloud được Google cho xem tài khoản thật.",
   "category": "Quảng cáo",
   "icon": "assets/google-ads.webp",
   "status": "beta",
@@ -37,18 +37,18 @@
     "fields": [
       {
         "key": "client_id",
-        "label": "Client ID (mã ứng dụng Google của bạn)",
-        "placeholder": "Dãy chữ số có đuôi .apps.googleusercontent.com"
+        "label": "OAuth Client ID",
+        "placeholder": "Có đuôi .apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
-        "label": "Client secret (mật khẩu của ứng dụng, đừng gửi cho ai)",
-        "placeholder": "Chép ngay khi Google vừa tạo xong"
+        "label": "OAuth Client Secret",
+        "placeholder": "Dạng GOCSPX-..."
       },
       {
         "key": "developer_token",
         "env": "GOOGLE_ADS_DEVELOPER_TOKEN",
-        "label": "Developer token (mã kiểu cũ, Google đã bỏ từ 09/09/2026)",
+        "label": "Developer token (Google đã bỏ từ 09/09/2026)",
         "placeholder": "Người mới để trống",
         "optional": true
       },
@@ -56,7 +56,7 @@
         "key": "login_customer_id",
         "env": "GOOGLE_ADS_LOGIN_CUSTOMER_ID",
         "optional": true,
-        "label": "Mã tài khoản người quản lý (chỉ điền khi bạn vào các tài khoản quảng cáo qua tài khoản này)",
+        "label": "Mã tài khoản người quản lý (chỉ điền khi bạn vào tài khoản quảng cáo qua tài khoản này)",
         "placeholder": "Chỉ gõ số, bỏ dấu gạch ngang"
       },
       {
@@ -82,39 +82,39 @@
       "openid"
     ],
     "guide_url": "https://developers.google.com/google-ads/api/docs/get-started/dev-token",
-    "guide": "Bạn cần hai mã: Client ID và Client secret. Cả hai lấy ở console.cloud.google.com, trong một dự án của riêng bạn.\n\nTrong dự án đó, bật Google Ads API. Sau đó mở trang Google Ads API Overview, bấm Apply for access và xin mức Explorer access. Thiếu bước xin này, NAOTA chỉ xem được tài khoản thử.\n\nTiếp theo, vào Google Auth Platform, tạo client loại Web application. Ở mục Authorized redirect URIs, dán địa chỉ NAOTA của bạn:\n- NAOTA chạy trên máy tính: http://localhost:7777/connect/oauth/callback\n- NAOTA chạy trên máy chủ: https://tên-miền-của-bạn/connect/oauth/callback\n\nDùng Gmail thường thì thêm Gmail đó vào Test users. Ở chế độ Testing, Google bắt đăng nhập lại sau 7 ngày. Bấm Publish app thì hết hạn chế này.\n\nDán hai mã vào NAOTA rồi đăng nhập bằng Gmail đang xem được tài khoản quảng cáo. Màn hình Google sẽ ghi cả quyền sửa, vì Google không tách riêng quyền xem. Việc sửa được chặn bằng mức bạn chọn trong NAOTA.\n\nGặp trục trặc:\n- Báo redirect_uri_mismatch: địa chỉ dán bên Google chưa khớp. Sửa xong có thể phải chờ từ vài phút tới vài giờ.\n- Đăng nhập được mà không lấy được số: xem lại Explorer access đã được duyệt chưa.\n- Vào tài khoản khách qua tài khoản người quản lý mà bị từ chối: điền mã tài khoản người quản lý, chỉ gõ số.\n\nDeveloper token đã bị Google bỏ, bạn không cần đi xin nữa.",
+    "guide": "Lấy Client ID và Client secret ở console.cloud.google.com, dán vào NAOTA rồi đăng nhập Google.",
     "steps": [
       {
-        "text": "Vào Google Ads bằng Gmail bạn định dùng ở đây. Gmail này phải thấy được đúng tài khoản quảng cáo cần hỏi. Chưa thấy thì nhờ người quản lý tài khoản thêm bạn vào trước.",
+        "text": "Vào Google Ads bằng Gmail định dùng. Phải thấy đúng tài khoản quảng cáo cần hỏi, chưa thấy thì nhờ người quản lý thêm bạn vào.",
         "link": "https://ads.google.com/",
         "link_label": "Mở Google Ads"
       },
       {
-        "text": "Mở trang Google Ads API trong Google Cloud. Chọn một dự án, hoặc tạo dự án mới, rồi bấm Enable. Nhớ tên dự án: mọi bước sau đều làm trong đúng dự án này.",
+        "text": "Chọn hoặc tạo một dự án, bấm Enable. Các bước sau đều làm trong dự án này.",
         "link": "https://console.cloud.google.com/apis/library/googleads.googleapis.com",
         "link_label": "Bật Google Ads API"
       },
       {
-        "text": "Dự án mới chỉ xem được tài khoản thử. Để xem tài khoản thật, bấm Apply for access và xin mức Explorer access. Không thấy nút thì mở mục Upgrade access level ra. Google cho biết phần lớn đơn được máy duyệt. Mức này cho tối đa 2.880 lượt làm việc mỗi ngày (theo trang Google, 23/12/2026).",
+        "text": "Bấm Apply for access, xin Explorer access. Không thấy nút thì mở Upgrade access level. Thiếu bước này, NAOTA chỉ xem được tài khoản thử.",
         "link": "https://console.cloud.google.com/google/ads-apis/overview",
         "link_label": "Xin xem tài khoản thật"
       },
       {
-        "text": "Khai tên ứng dụng và email của bạn nếu Google hỏi. Gmail thường thì chọn External, rồi thêm chính Gmail của bạn vào Test users. Khi ứng dụng còn ở chế độ Testing, cứ 7 ngày bạn phải đăng nhập lại. Muốn khỏi lặp lại việc này thì bấm Publish app.",
+        "text": "Khai tên ứng dụng và email. Gmail thường thì chọn External, thêm Gmail của bạn vào Test users. Để ở Testing thì cứ 7 ngày phải đăng nhập lại, bấm Publish app thì hết.",
         "link": "https://console.cloud.google.com/auth/audience",
         "link_label": "Chọn ai được đăng nhập"
       },
       {
-        "text": "Bấm Create client, chọn loại Web application. Chép địa chỉ dưới đây vào mục Authorized redirect URIs, giữ nguyên từng ký tự, rồi bấm Create.",
+        "text": "Bấm Create client, chọn Web application. Dán nguyên địa chỉ dưới đây vào Authorized redirect URIs, bấm Create. Lệch một chữ là báo lỗi redirect_uri_mismatch.",
         "link": "https://console.cloud.google.com/auth/clients",
         "link_label": "Tạo mã ứng dụng",
         "copy": "redirect"
       },
       {
-        "text": "Chép Client ID và Client secret về hai ô bên dưới. Làm ngay, vì Google chỉ hiện đủ Client secret một lần. Ba ô còn lại thường để trống."
+        "text": "Chép ngay Client ID và Client secret vào hai ô bên dưới, vì secret chỉ hiện đủ một lần. Đừng gửi secret cho ai. Ba ô còn lại thường để trống."
       },
       {
-        "text": "Đăng nhập Google bằng Gmail ở bước đầu. Google chỉ có một quyền chung cho Google Ads, nên màn hình sẽ ghi cả việc sửa. Mức bạn chọn trong NAOTA mới là thứ chặn việc sửa. Nếu Google báo ứng dụng chưa xác minh, chỉ đi tiếp khi đó đúng là ứng dụng bạn vừa tạo. Xong thì hỏi thử: Hôm qua quảng cáo tiêu bao nhiêu?"
+        "text": "Đăng nhập bằng Gmail ở bước đầu. Google ghi cả quyền sửa vì không tách riêng quyền xem; mức bạn chọn trong NAOTA mới chặn việc sửa. Google báo chưa xác minh thì chỉ đi tiếp nếu đúng ứng dụng bạn tạo."
       }
     ]
   },
@@ -127,5 +127,5 @@
     "args": {},
     "tool": "customers_list_accessible_customers"
   },
-  "risk": "Nên chọn Chỉ xem. Mức này đủ để hỏi số tiền đã tiêu, lượt bấm, từ khóa và kết quả từng chiến dịch.\n\nViết nháp: ở đây không làm được gì hơn Chỉ xem. Mọi việc sửa tài khoản đều cần mức Được làm hết.\n\nĐược làm hết: NAOTA sửa thẳng vào tài khoản quảng cáo đang chạy. Ví dụ:\n- Thêm hoặc bỏ từ khóa phủ định, tức là những từ bạn không muốn quảng cáo hiện ra. Chặn nhầm từ thì mất khách. Bỏ nhầm từ thì tiền chảy vào người không mua.\n- Sửa một danh sách từ phủ định dùng chung thì mọi chiến dịch đang dùng danh sách đó đều bị ảnh hưởng.\n- Thêm chữ, ảnh, đường dẫn cho quảng cáo, tải video lên YouTube, tạo hay xóa nhãn.\n\nChương trình của Google có bước xem trước rồi mới sửa. Nhưng AI có thể tự làm cả hai bước, nên đừng coi đó là chốt chặn thay bạn. Nếu cần sửa, hãy nói rõ tài khoản nào, chiến dịch nào, từ nào. Sửa xong thì mở Google Ads xem lại và đưa NAOTA về Chỉ xem.\n\nGoogle còn cập nhật chương trình này và có thể thêm việc mới. Việc mới cũng chỉ chạy ở mức Được làm hết. Số liệu NAOTA đọc được sẽ gửi tới AI bạn đang dùng để viết câu trả lời."
+  "risk": "Chỉ xem: đọc tiền đã tiêu, lượt bấm, từ khóa. Mức giữa: cũng chỉ vậy. Mức cao nhất: sửa thẳng tài khoản đang chạy, như từ khóa phủ định, chữ, ảnh, tải video lên YouTube. Chặn nhầm từ thì mất khách, bỏ nhầm thì tốn tiền. AI có thể tự sửa luôn, không chờ bạn. Số liệu gửi tới AI bạn đang dùng."
 }

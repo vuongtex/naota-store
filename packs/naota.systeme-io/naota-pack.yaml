@@ -5,7 +5,10 @@ version: 1.0.4
 name:
   vi: "Systeme.io"
 description:
-  vi: "Dành cho người thu khách và bán khóa học trên Systeme.io. Hỏi NAOTA về khách mới, số người mở thư, trang đang có. Nhờ soạn thư, gắn thẻ, tạo khóa học. Gửi thư, bật luồng tự chạy, ghi danh hay thu quyền học thì cần mức Được làm hết."
+  vi: >-
+    Cho người bán khóa học trên Systeme.io. Hỏi NAOTA có bao nhiêu khách mới, mấy người mở thư. Nhờ
+    soạn thư, gắn thẻ, tạo khóa học. NAOTA chỉ gửi thư, ghi danh hay thu quyền học khi bạn mở mức cao
+    nhất.
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"

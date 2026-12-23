@@ -5,8 +5,12 @@ version: 1.0.6
 name:
   vi: "Composio"
 description:
-  vi: "Dùng một mã khóa để NAOTA làm việc với các ứng dụng bạn đã nối ở Composio, nhất là ứng dụng chưa có gói riêng. Muốn đọc dữ liệu cũng phải bật mức Được làm hết, và mức đó cho phép cả gửi lẫn xóa."
-  en: "Use one key to let NAOTA work with the apps you linked in Composio, especially apps without their own pack. Even reading data needs the highest permission level, which also allows sending and deleting."
+  vi: >-
+    Một mã khóa để NAOTA làm việc với các ứng dụng bạn đã nối ở Composio, nhất là ứng dụng chưa có gói
+    riêng. Chỉ đọc dữ liệu thôi cũng cần mức cao nhất, mà mức đó gửi và xóa được luôn.
+  en: >-
+    One key lets NAOTA work with the apps you linked in Composio, best for apps without their own
+    pack. Even reading data needs the highest level, which can also send and delete.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"

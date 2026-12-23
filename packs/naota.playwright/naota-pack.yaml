@@ -6,8 +6,12 @@ name:
   vi: "Playwright"
   en: "Playwright"
 description:
-  vi: "Cho AI một trình duyệt riêng để mở web của bạn, chụp màn hình và tìm chỗ hỏng. Khi bạn cho phép, AI bấm nút và điền thử đơn hàng. Không cần mã khoá. Máy cần Node.js 20 trở lên."
-  en: "Gives the AI its own browser to open your website, take screenshots and spot what is broken. With your permission it can also click and fill in forms. No key needed. Requires Node.js 20 or newer."
+  vi: >-
+    Cho AI một trình duyệt riêng để mở web của bạn, chụp màn hình, tìm chỗ hỏng. Bạn cho phép thì AI
+    bấm nút, điền thử đơn. Không cần mã khoá. Máy cần Node.js 20 trở lên.
+  en: >-
+    Gives the AI its own browser to open your website, take screenshots and find what is broken. If
+    you allow it, it also clicks and fills in forms. No key needed. Requires Node.js 20 or newer.
 license: Apache-2.0
 author: {name: "Microsoft", url: "https://github.com/microsoft/playwright-mcp"}
 homepage: "https://github.com/microsoft/playwright-mcp"

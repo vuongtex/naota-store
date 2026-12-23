@@ -1,45 +1,43 @@
 # Email & phễu: cách dùng
 
-Khách để lại email để nhận một món quà của shop. Rồi sao nữa? Gói này lo phần tiếp theo: viết thư cho họ, hỏi thăm người lâu không ghé, và tìm chỗ khách bỏ đi.
+Khách để lại email nhận quà rồi, shop viết gì tiếp? Trợ lý soạn thư, anh chị gửi.
 
-## Trước khi viết thư, xem lại danh sách
+## Chọn việc
 
-Chỉ gửi thư quảng cáo cho người đã đồng ý nhận. Email mua về, xin về thì đừng dùng. Theo Nghị định 91/2020/NĐ-CP về chống thư rác, anh chị cần nhớ:
+**Có người nhận quà mà chưa gửi thư nào.** Chạy `chuoi-email-sau-lead-magnet`. Kể quà là gì, bán món gì, giá, link mua. Thư giúp khách dùng quà trước, mời mua sau.
 
-- Đầu tiêu đề thư quảng cáo có nhãn [QC].
-- Cuối thư có tên, điện thoại, email, địa chỉ của shop, thêm web hoặc trang mạng xã hội nếu có. Hãy đưa trợ lý các thông tin này ngay từ đầu.
-- Liền sau đó, thư nói rõ khách được từ chối mọi quảng cáo của shop. Khách từ chối được bằng ba lối: qua web hoặc mạng xã hội, qua email, qua điện thoại.
-- Khách từ chối thì gửi ngay một thư xác nhận, đúng một lần, không kèm quảng cáo, rồi ngừng. Thư nói đã nhận lời từ chối lúc nào và ngừng gửi từ lúc nào. Trợ lý viết sẵn thư này; giờ nhận thì shop hoặc công cụ email điền lúc gửi.
-- Thư chỉ trả đúng món quà khách vừa xin thì thường không phải quảng cáo. Thư có giới thiệu hàng hay giới thiệu shop thì làm như thư quảng cáo. Phân vân thì cứ gắn nhãn.
-- Không gửi quá 3 thư quảng cáo tới một địa chỉ trong 24 giờ, trừ khi hai bên đã thỏa thuận khác.
-- Lưu bằng chứng ai đồng ý, ai từ chối, ít nhất một năm.
+**Danh sách cũ không ai mở thư.** Chạy `kich-hoat-lai-danh-sach`. Kể danh sách từ đâu có, shop có gì mới. Anh chị nhận vài thư ngắn và cách lọc người nên bỏ.
 
-Trợ lý viết sẵn các phần chữ này. Việc nhận cuộc gọi từ chối, gỡ tên và lưu bằng chứng là của shop. Khi soạn gói này, tháng 12/2026, đang có dự thảo thay thế nghị định trên. Trước đợt gửi lớn, anh chị nên kiểm lại quy định mới nhất.
-
-## Chọn việc theo chuyện đang gặp
-
-**"Có người nhận quà rồi mà tôi chưa gửi gì."**
-Chạy `chuoi-email-sau-lead-magnet`. Kể quà là gì, bán món gì, giá bao nhiêu, link mua ở đâu. Số thư tùy món quà: khách dễ bỏ dở chỗ nào thì có thư giúp chỗ đó. Sau đó là thư hỏi khách dùng tới đâu, và ai dùng xong mới nhận lời mời mua.
-
-**"Danh sách cũ lâu rồi không ai mở thư."**
-Chạy `kich-hoat-lai-danh-sach`. Kể danh sách có từ đâu và shop đang có gì mới. Anh chị nhận một chuỗi thư ngắn và cách lọc người nên bỏ ra.
-
-**"Nhiều người xem mà ít người mua."**
-Chạy `chan-doan-pheu`. "Phễu" là con đường khách đi từ lúc biết tới lúc trả tiền. Đưa số người ở mỗi chặng, có bao nhiêu đưa bấy nhiêu. Anh chị nhận bản chỉ ra chỗ nghi mất khách và việc nên sửa trước.
+**Nhiều người xem, ít người mua.** Chạy `chan-doan-pheu`. Phễu là đường khách đi từ lúc biết tới lúc trả tiền. Đưa số người ở mỗi chặng, anh chị biết chỗ nghi mất khách và việc sửa trước.
 
 ## Hỏi riêng từng trợ lý
 
-- Cần nghĩ xem gửi gì, lúc nào, cho ai: `em-chien-luoc-pheu`.
-- Cần viết hoặc sửa một bức thư: `em-viet-email`. Có thể gõ "Viết thư báo tiệm nghỉ Tết, giọng thân mật" rồi dán ngày nghỉ và một thư cũ.
-- Đã có thư, muốn người khác đọc thử: `em-kiem-chung`. Trợ lý này cũng đọc lại kết quả của cả ba việc ở trên. Thư chưa đạt được sửa lại tối đa hai lần, sau đó NAOTA dừng và nói lý do.
+- `em-chien-luoc-pheu`: nên gửi gì, lúc nào, cho ai.
+- `em-viet-email`: viết hoặc sửa một thư. Ví dụ: "Viết thư báo tiệm nghỉ Tết, giọng thân mật".
+- `em-kiem-chung`: đọc soát thư. Ba việc trên cũng qua trợ lý này, sửa tối đa hai lần, chưa đạt thì NAOTA dừng và nói lý do.
 
-## Phần anh chị giữ
+## Luật cần nhớ khi gửi thư quảng cáo
 
-Bấm gửi là việc của anh chị. Trợ lý không gửi thư, không cài đặt công cụ email, không thêm bớt người trong danh sách. Gửi thử cho chính mình trước, bấm link mua và thử cả ba lối từ chối.
+Theo Nghị định 91/2020/NĐ-CP về chống thư rác:
 
-Trợ lý không bịa lời khách khen hay hạn chót. Phần "Nhắn chủ shop" ở cuối kết quả ghi những gì còn thiếu. Không ai hứa trước được bao nhiêu người sẽ mở thư hay mua hàng.
+- Chỉ gửi người đã đồng ý. Đừng dùng email mua hay xin về.
+- Đầu tiêu đề có nhãn [QC].
+- Cuối thư có tên, điện thoại, email, địa chỉ shop, thêm web hoặc trang mạng xã hội nếu có. Đưa trợ lý các thông tin này từ đầu.
+- Ngay sau đó, nói rõ khách được từ chối mọi quảng cáo của shop bằng ba lối: web hoặc mạng xã hội, email, điện thoại.
+- Khách từ chối thì gửi ngay một thư xác nhận, chỉ một lần, ghi giờ nhận và giờ ngừng, không kèm quảng cáo. Rồi ngừng. Trợ lý viết sẵn, shop hoặc công cụ email điền giờ.
+- Không quá 3 thư tới một địa chỉ trong 24 giờ, trừ khi hai bên thỏa thuận khác.
+- Lưu bằng chứng ai đồng ý, ai từ chối ít nhất một năm.
+
+Thư chỉ trả món quà khách vừa xin thường không phải quảng cáo. Có giới thiệu hàng hay shop thì phải làm như trên. Phân vân thì cứ gắn nhãn.
+
+Tháng 12/2026 đang có dự thảo thay nghị định này. Trước đợt gửi lớn, hãy kiểm quy định mới nhất.
+
+## Phần của anh chị
+
+Gửi thư, cài công cụ email, thêm bớt người, nhận cuộc gọi từ chối, lưu bằng chứng. Gửi thử cho mình trước, bấm link mua và thử cả ba lối từ chối.
+
+Trợ lý không bịa lời khen hay hạn chót. Thứ còn thiếu nằm ở phần "Nhắn chủ shop" cuối kết quả.
 
 ## Kỹ năng dùng thêm
 
-- `query-wiki`: có sẵn trong NAOTA, dùng để tra thông tin hàng và cách nói chuyện của shop.
-- `humanizer`: làm câu chữ bớt giống máy viết. Lấy ở gói naota.humanizer hoặc naota.hermes-creative trong Kho. Không cài vẫn viết thư được.
+`query-wiki` có sẵn, tra thông tin shop. `humanizer` giúp câu chữ tự nhiên hơn, lấy ở gói naota.humanizer hoặc naota.hermes-creative trong **Chợ ứng dụng**.
