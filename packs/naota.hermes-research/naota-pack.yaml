@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-research
-version: 1.0.3
+version: 1.0.2
 provides:
   skills: [arxiv, competitor-news-monitor, grounded-citations, llm-wiki, product-price-monitor]
 name:

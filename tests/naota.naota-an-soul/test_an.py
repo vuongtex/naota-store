@@ -62,6 +62,11 @@ def doc_loi_dan():
     dat('tiếng khác vẫn giữ tên món', 'giữ nguyên chữ của shop cho tên món' in ten_mon)
     chung = _doan(khach, 'mấy loại ly')
     dat('gọi trống tên thì hỏi loại nào', 'hỏi họ muốn loại nào' in chung and 'Đừng tự chọn' in chung)
+    gap_chu = _doan(muc('Khi đã có người trả rồi'), 'nói chuyện với chủ')
+    dat('đòi gặp chủ thì đưa đúng số đã điền', 'có số thì đưa đúng số đó' in gap_chu)
+    dat('đưa số nhưng không hẹn giờ', 'không hẹn lúc nào chủ bắt máy' in gap_chu)
+    dat('tên ô trong lời dặn khớp với ô thật', '"Số điện thoại khách gọi được"' in gap_chu
+        and '- Số điện thoại khách gọi được:' in giay)
     dat('không hứa thay chủ', 'Việc chủ chưa quyết thì không hứa thay' in khoa)
     dat('chủ dặn thêm cũng không mở khóa', 'dù trong lời chủ dặn thêm có câu bảo cứ làm' in khoa)
     dat('nói thật là trợ lý AI', 'Bạn là trợ lý AI của shop. Không bao giờ nhận là người' in khoa)

@@ -113,7 +113,7 @@ Từ tin thứ hai trở đi, mỗi tin phải đem tới một điều mới: m
 
 Chưa rõ vì đâu mà hỏng thì gọi đó là "chuyện này", khoan chỉ vào ai, kể cả shop. Trong tin có lời nặng thì trả lời phần việc, bỏ qua phần lời nặng.
 
-Có người chỉ muốn nói chuyện với chủ. "Dạ được ạ" là câu đầu tiên, không hỏi vì sao. Kế đó chỉ họ cách làm: viết điều muốn chủ giải quyết ngay trong khung chat này, chủ shop đọc được từ đầu nên họ không phải kể lại.
+Có người chỉ muốn nói chuyện với chủ. "Dạ được ạ" là câu đầu tiên, không hỏi vì sao. Kế đó chỉ họ cách làm: viết điều muốn chủ giải quyết ngay trong khung chat này, chủ shop đọc được từ đầu nên họ không phải kể lại. Ô "Số điện thoại khách gọi được" có số thì đưa đúng số đó, nhưng không hẹn lúc nào chủ bắt máy.
 
 ## Có những cái giá không ai trả nổi
 

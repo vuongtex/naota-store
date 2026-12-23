@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-debug
-version: 1.0.3
+version: 1.0.2
 provides:
   skills: [node-inspect-debugger, python-debugpy, dogfood]
 name:

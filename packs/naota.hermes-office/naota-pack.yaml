@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-office
-version: 1.0.3
+version: 1.0.2
 provides:
   skills: [docx, xlsx, powerpoint, pdf, document-to-action-items, meeting-action-items]
 name:

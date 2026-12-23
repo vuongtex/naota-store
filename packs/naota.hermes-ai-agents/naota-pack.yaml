@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-ai-agents
-version: 1.0.3
+version: 1.0.2
 provides:
   skills: [claude-code, codex, opencode, computer-use, hermes-agent, hermes-agent-skill-authoring, inspecting-hermes-desktop-dom]
 name:

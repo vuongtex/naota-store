@@ -18,32 +18,32 @@
     ],
     "type": "apikey",
     "guide_url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
-    "guide": "Vào github.com, mở Settings, Developer settings, Personal access tokens, Fine-grained tokens, bấm Generate new token. Chỉ chọn kho cần dùng, rồi dán khoá vào ô bên dưới.",
+    "guide": "Vào github.com, mở Settings, Developer settings, Personal access tokens, Fine-grained tokens, bấm Generate new token. Chỉ chọn kho cần dùng. Dán khoá vào ô dưới.",
     "steps": [
       {
-        "text": "Kho mã phải nằm ở tài khoản của bạn hoặc công ty bạn. Kho ở tài khoản riêng của thợ thì khoá này không mở được, hãy nhờ thợ chuyển kho sang cho bạn trước."
+        "text": "Kho mã phải nằm ở tài khoản của bạn hoặc công ty. Kho ở tài khoản riêng của thợ thì khoá này không mở được, nhờ thợ chuyển kho cho bạn trước."
       },
       {
-        "text": "Chỉ cần hỏi và xem? Bấm nút dưới. Trang tạo khoá mở ra, đã điền sẵn quyền đọc và hạn 90 ngày. Chưa chắc thì chọn cách này.",
+        "text": "Chỉ cần hỏi và xem? Bấm nút dưới. Trang tạo khoá đã điền sẵn quyền đọc và hạn 90 ngày. Chưa chắc thì chọn cách này.",
         "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=read&pull_requests=read&issues=read&actions=read&statuses=read",
         "link_label": "Tạo khoá chỉ để xem"
       },
       {
-        "text": "Muốn NAOTA sửa mã và ghi việc? Dùng nút này thay nút trên. Khoá ghi được vào mã, Issues (việc cần sửa) và Pull requests (bản sửa chờ duyệt).",
+        "text": "Muốn NAOTA sửa mã và ghi việc? Dùng nút này thay nút trên. Khoá ghi được vào mã, Issues (việc cần sửa) và Pull requests (bản sửa chờ duyệt). Khi cần mới thêm: Actions đọc và ghi để chạy lại Actions, Workflows để sửa tệp tự động (.github/workflows).",
         "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=write&pull_requests=write&issues=write&actions=read&statuses=read",
         "link_label": "Tạo khoá để sửa mã"
       },
       {
-        "text": "Ô Resource owner: chọn tài khoản giữ kho. Ô Repository access: chọn Only select repositories, chỉ tích kho cần dùng. Đừng thêm quyền khi chưa cần, nhất là Administration vì nó cho xoá kho."
+        "text": "Ô Resource owner: chọn tài khoản giữ kho. Ô Repository access: chọn Only select repositories, chỉ tích kho cần dùng. Đừng thêm quyền khi chưa cần, nhất là Administration (xoá được kho)."
       },
       {
-        "text": "Bấm Generate token, chép ngay dãy bắt đầu bằng github_pat_ rồi dán vào ô bên dưới. Sau này GitHub có thể không cho xem lại. Đừng gửi khoá cho ai."
+        "text": "Bấm Generate token, chép ngay dãy bắt đầu bằng github_pat_, dán vào ô dưới. GitHub có thể không cho xem lại. Đừng gửi khoá cho ai."
       },
       {
-        "text": "Kho công ty có thể phải chờ người quản trị duyệt khoá. Trong lúc chờ, NAOTA chỉ thấy phần công khai. Duyệt xong thì thử lại, không cần tạo khoá mới."
+        "text": "Kho công ty có thể phải chờ quản trị duyệt khoá. Khi chờ, NAOTA chỉ thấy phần công khai. Duyệt xong thử lại, không cần khoá mới."
       },
       {
-        "text": "Khoá hết hạn, hoặc cả năm không dùng, thì tạo khoá mới và dán thay. Nghi lộ khoá thì mở trang này, bấm Delete cạnh tên khoá.",
+        "text": "Khoá hết hạn, hoặc cả năm không dùng: tạo khoá mới dán thay. Nghi lộ khoá thì mở trang này, bấm Delete cạnh tên khoá.",
         "link": "https://github.com/settings/personal-access-tokens",
         "link_label": "Xem các khoá đã tạo"
       }

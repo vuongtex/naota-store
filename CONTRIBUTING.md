@@ -286,7 +286,7 @@ Ra bản không đẩy gì xuống máy khách. Họ thấy chuông báo, xem l�
 
 ### Chỉ đổi câu chữ của kho: đóng lại lặng lẽ
 
-Có lúc thứ đổi chỉ là lời của kho, không phải thứ khách dùng: trang `docs/NGUON.md`, dòng ghi chú trong `naota-pack.yaml`, hoặc tên và mô tả trên thẻ. Khi đó đừng tăng số bản, vì app so số bản để báo cập nhật và khách sẽ bị gọi bấm cho một thay đổi họ không thấy gì. Hãy chạy:
+Có lúc thứ đổi chỉ là lời của kho, không phải thứ khách dùng: trang `docs/NGUON.md`, đoạn ghi nguồn ở cuối `SKILL.md` của tác giả khác, dòng ghi chú trong `naota-pack.yaml`, hoặc tên và mô tả trên thẻ. Khi đó đừng tăng số bản, vì app so số bản để báo cập nhật và khách sẽ bị gọi bấm cho một thay đổi họ không thấy gì. Hãy chạy:
 
 ```bash
 python tools/ra-ban.py --dong-lai <id>

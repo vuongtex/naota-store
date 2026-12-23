@@ -53,4 +53,4 @@ An được dạy không bịa, không hứa thay bạn, không lộ đơn của
 
 ## 6. Khi gói có bản mới
 
-Bạn đã điền hay gắn gì vào An thì Naota giữ nguyên An của bạn, không chép đè. Muốn dùng bản mới thì gỡ gói, cài lại, chép phần đã điền sang An mới, gắn lại tờ thông tin rồi chọn An mới cho bot.
+Bạn đã điền hay gắn gì vào An thì Naota giữ nguyên An của bạn, không chép đè. Muốn dùng bản mới thì đổi tên An cũ trước, để khỏi lẫn hai An trùng tên. Sau đó gỡ gói, cài lại, chép phần đã điền sang An mới, gắn lại tờ thông tin rồi chọn An mới cho bot.

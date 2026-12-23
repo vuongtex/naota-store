@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-productivity
-version: 1.0.3
+version: 1.0.2
 provides:
   skills: [airtable, box, notion, obsidian, google-workspace, teams-meeting-pipeline, maps, weekly-review-planning]
 name:

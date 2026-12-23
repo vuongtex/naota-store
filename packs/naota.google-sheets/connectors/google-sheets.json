@@ -1,7 +1,7 @@
 {
   "id": "google-sheets",
   "name": "Google Sheets",
-  "description": "Hỏi số trong bảng: mai ai làm ca sáng, tháng này tiền điện bao nhiêu. NAOTA cũng ghi dòng, sửa ô khi bạn giao, chỉ trong thư mục bạn chia sẻ. Tệp Excel phải lưu thành Google Trang tính. Nên nối bằng máy tính.",
+  "description": "Hỏi số trong bảng: mai ai làm ca sáng, tiền điện bao nhiêu. NAOTA ghi dòng, sửa ô khi bạn giao, chỉ trong thư mục bạn chia sẻ. Tệp Excel phải lưu thành Google Trang tính. Nên nối bằng máy tính. Nối xong hỏi thử: NAOTA thấy bảng nào?",
   "category": "Văn phòng",
   "group": "google",
   "group_line": "Chỉ bảng tính, bạn tự chọn thư mục.",
@@ -68,33 +68,33 @@
       }
     ],
     "guide_url": "https://developers.google.com/workspace/guides/create-credentials#service-account",
-    "guide": "Làm từng bước.",
+    "guide": "Theo bước.",
     "steps": [
       {
-        "text": "Tạo thư mục, chuyển bảng vào. Chép mã thư mục vào ô bên dưới.",
+        "text": "Gom bảng vào một thư mục, dán mã thư mục vào ô dưới.",
         "link": "https://drive.google.com/drive/my-drive",
         "link_label": "Mở Google Drive"
       },
       {
-        "text": "Tạo dự án (project), bấm Enable.",
+        "text": "Tạo project, bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/sheets.googleapis.com",
         "link_label": "Bật Google Sheets API"
       },
       {
-        "text": "Vẫn dự án đó, bấm Enable.",
+        "text": "Vẫn project đó, Enable.",
         "link": "https://console.cloud.google.com/apis/library/drive.googleapis.com",
         "link_label": "Bật Google Drive API"
       },
       {
-        "text": "Bấm Create service account, đặt tên, Done. Chép email vừa có. Bấm vào nó, mở Keys, Add key, Create new key, JSON, Create.",
+        "text": "Bấm Create service account, đặt tên, Done. Chép email, bấm nó, mở Keys, Add key, Create new key, JSON, Create. Tệp .json chỉ tải một lần, mất thì tạo khóa mới.",
         "link": "https://console.cloud.google.com/iam-admin/serviceaccounts",
         "link_label": "Mở trang tài khoản máy"
       },
       {
-        "text": "Chia sẻ thư mục cho email đó: Người xem để hỏi, Người chỉnh sửa để ghi."
+        "text": "Chia sẻ thư mục cho email đó: Người xem, muốn ghi thì Người chỉnh sửa."
       },
       {
-        "text": "Dán tệp vào ô khóa. Hỏi thử: thấy bảng nào?"
+        "text": "Mở tệp .json, chép hết vào ô khóa."
       }
     ]
   },

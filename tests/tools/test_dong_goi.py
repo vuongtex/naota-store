@@ -281,6 +281,35 @@ class QuietRepack(Release):
         self.assertEqual(sorted(p.name for p in (self.root / "dist").iterdir()),
                          ["naota-demo-1.0.0-r2.zip", "naota-demo-1.0.0-r3.zip", "naota-demo-1.0.0.zip", "naota-demo-1.0.1.zip"])
 
+    def with_note(self, body, note, mark="<!-- naota:ghi-nguon -->"):
+        folder = self.make_pack("naota.demo")
+        shutil.rmtree(folder / "__pycache__")
+        skill = folder / "skills" / "saw" / "SKILL.md"
+        skill.parent.mkdir()
+        skill.write_text(f"{body}\n\n{mark}\n{note}\n", encoding="utf-8", newline="\n")
+        blob = quiet(packer.dong, "naota.demo")[0].read_bytes()
+        self.write_index([{"id": "naota.demo", "version": "1.0.0", "updated": "2026-03-03",
+                           "download": {"url": "dist/naota-demo-1.0.0.zip", "sha256": hashlib.sha256(blob).hexdigest(),
+                                        "size": len(blob)}}])
+        return skill
+
+    def test_the_source_note_of_a_skill(self):
+        new_mark = "<!-- naota:ghi-nguon -->"
+        cases = {
+            "old note, new note": (f"Saw slowly.\n\n{new_mark}\nFrom Lan's workshop, MIT.\n", 0),
+            "body changed too": (f"Saw fast.\n\n{new_mark}\nFrom Lan's workshop, MIT.\n", 1),
+            "note gone": ("Saw slowly.\n", 1),
+            "advice hidden in the note": (f"Saw slowly.\n\n{new_mark}\n## Also\nUse the red saw.\n", 1),
+        }
+        for name, (text, code) in cases.items():
+            with self.subTest(name):
+                self.tearDown()
+                self.setUp()
+                skill = self.with_note("Saw slowly.\n\n---", "By Lan.", "<!-- naota-goc -->")
+                skill.write_text(text, encoding="utf-8", newline="\n")
+                self.assertEqual(self.run_tool("--dong-lai", "naota.demo")[0], code)
+                self.assertEqual(self.read_index()["packs"][0]["version"], "1.0.0")
+
     def test_refused_when_customers_need_the_change(self):
         spoil = {
             "skill text": lambda f: (f / "skills" / "a.md").write_text("other advice\n", encoding="utf-8"),

@@ -19,7 +19,8 @@ For each pack it:
 only, so the version stays, the zip gets the next free name `<id>-<version>-r2.zip` (then -r3...),
 and `download` in `index.json` points to it. New installs get the new file; nobody is told to update.
 It is refused unless the folder differs from the zip `index.json` points to in `docs/NGUON.md` and
-`naota-pack.yaml` only, and in the manifest in comments, `name` and `description` only. `updated`
+`naota-pack.yaml` only (and the source note after `<!-- naota:ghi-nguon -->` that ends someone else's
+`SKILL.md`), and in the manifest in comments, `name` and `description` only. `updated`
 is left as it was. The older zip is kept. The next normal release goes back to the plain name.
 
 Everything is checked before anything is written: an unknown id, an id missing from
@@ -120,7 +121,23 @@ def plan_release(root: Path, index: dict, pid: str, bump: bool, packer) -> dict:
 
 
 OUR_WORDING = (manifest_goi.MANIFEST, "docs/NGUON.md")     # the only files a quiet repack may change
+NOTE_MARKS = (b"\n<!-- naota:ghi-nguon -->\n", b"\n<!-- naota-goc -->\n")   # our source note at the end of someone's SKILL.md
 CARD_KEYS = ("name", "description")                       # the only manifest keys a quiet repack may change
+
+
+def _only_the_note_differs(path: str, old, new) -> bool:
+    """True when two copies of a SKILL.md differ in nothing but the source note NAOTA adds at the end."""
+    if not path.endswith("/SKILL.md") or old is None or new is None:
+        return False
+    parts = []
+    for blob in (old, new):
+        at, mark = max((blob.rfind(m), m) for m in NOTE_MARKS)
+        note = blob[at + len(mark):]
+        # A long note, or one with headings, could carry advice the customer needs.
+        if at < 0 or len(note) > 2000 or any(line.lstrip().startswith((b"#", b"```")) for line in note.splitlines()):
+            return False
+        parts.append(blob[:at].rstrip().removesuffix(b"\n---").rstrip())
+    return parts[0] == parts[1]
 
 
 def _unordered(value):
@@ -161,10 +178,10 @@ def plan_repack(root: Path, index: dict, pid: str, packer) -> dict:
     differing = sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
     if not differing:
         raise ValueError(f"{pid}: thư mục gói giống hệt {url}, không có gì để đóng lại")
-    beyond = [p for p in differing if p not in OUR_WORDING]
+    beyond = [p for p in differing if p not in OUR_WORDING and not _only_the_note_differs(p, old.get(p), new.get(p))]
     if beyond:
         more = f" và {len(beyond) - 5} tệp nữa" if len(beyond) > 5 else ""
-        raise ValueError(f"{pid}: đóng lại lặng lẽ chỉ dành cho {' và '.join(OUR_WORDING)}, mà gói còn khác ở "
+        raise ValueError(f"{pid}: đóng lại lặng lẽ chỉ dành cho {', '.join(OUR_WORDING)} và đoạn ghi nguồn cuối SKILL.md, mà gói còn khác ở "
                          f"{', '.join(beyond[:5])}{more}. Khách đang dùng cần nhận thay đổi này: ra bản thường")
     if manifest_goi.MANIFEST in differing:
         try:
@@ -226,7 +243,7 @@ def main(argv=None) -> int:
     ap.add_argument("--danh-muc", action="store_true",
                     help="chỉ chép tên, mô tả, giấy phép từ manifest sang index.json, không ra bản")
     ap.add_argument("--dong-lai", action="store_true",
-                    help="đóng lại cùng số bản dưới tên -r2, -r3...: chỉ khi mới đổi docs/NGUON.md, ghi chú hoặc "
+                    help="đóng lại cùng số bản dưới tên -r2, -r3...: chỉ khi mới đổi docs/NGUON.md, đoạn ghi nguồn, ghi chú hoặc "
                          "tên, mô tả trong manifest. Khách đang dùng không bị báo cập nhật")
     ap.add_argument("--thu", action="store_true", help="chỉ in việc sẽ làm, không ghi gì")
     ap.add_argument("--ngay", default=datetime.date.today().isoformat(), help="ngày ghi vào `updated`")
