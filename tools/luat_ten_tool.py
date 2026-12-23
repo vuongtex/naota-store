@@ -89,6 +89,8 @@ class _LuatTien(_Luat):
            "checkout", "topup")
     # Từ viết liền có "pay" ở cuối: autopay, prepay, repay.
     duoi = ("pay",)
+    # Viết liền sau một động từ: createcharge, createtransfer, renewsubscription.
+    lien = tuple(re.compile(rf"\w+{chu}s?$") for chu in ("charge", "transfer", "subscription"))
     # Lên gói hay xuống gói chỉ là chuyện tiền khi đi cùng một thứ đang trả tiền theo kỳ.
     doi_goi = frozenset("upgrade downgrade".split())
     goi = frozenset("plan plans subscription subscriptions tier package membership account seat seats".split())
@@ -113,6 +115,8 @@ class _LuatTien(_Luat):
             if mot_tu in self.thu or _bo_duoi(mot_tu) & (self.viec | self.thu):
                 return True
             if any(goc in mot_tu for goc in self.goc) or (len(mot_tu) > 3 and mot_tu.endswith(self.duoi)):
+                return True
+            if any(mau.fullmatch(mot_tu) for mau in self.lien):
                 return True
         return False
 

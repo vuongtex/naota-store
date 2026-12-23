@@ -177,7 +177,8 @@ class Levels(GateCase):
 
     def test_money_tools_belong_in_danger_and_nowhere_else(self):
         for name in ("pay_mechanic", "refund_deposit", "buyTyres", "wallet_topup", "chuyen_khoan", "charges_create",
-                     "capture_charges", "createinvoice", "createpayment", "makepayment", "checkOutCart", "renews_plan"):
+                     "capture_charges", "createinvoice", "createpayment", "makepayment", "checkOutCart", "renews_plan",
+                     "createcharge", "capturecharge", "createtransfer", "createsubscription", "renewsubscription"):
             for group in ("read", "write"):
                 with self.subTest(name=name, group=group):
                     self.fresh()
