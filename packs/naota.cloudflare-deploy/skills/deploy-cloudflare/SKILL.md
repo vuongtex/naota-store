@@ -96,7 +96,9 @@ Câu trả lời mẫu: "Trang bánh trung thu đã lên mạng: https://banh-tr
 - **Cloudflare báo mã 10000, "Authentication error".** Mã khóa sai, hết hạn hoặc thiếu quyền. Người dùng vào Cloudflare, tạo mã khóa có quyền Workers Scripts: Edit (cho Worker) và Cloudflare Pages: Edit (cho Pages), rồi dán vào kết nối. Không bảo họ gửi mã khóa vào khung chat.
 - **Mã khóa vào được nhiều tài khoản.** Thêm Account ID vào kết nối Cloudflare để biết đăng vào đâu.
 - **Thiếu Node.js hoặc Node.js cũ.** Máy chạy NAOTA cần bản 22.19 trở lên.
-- **Có tệp `.env` hay `.dev.vars` trong thư mục đăng.** Chuyển tệp đó ra ngoài. Không đổi tên tệp để lách qua.
+- **Có tệp `.env` hay `.dev.vars` trong thư mục đăng.** Người dùng có thể thắc mắc vì lần trước vẫn đăng được. Giải thích: giờ NAOTA chặn vì ai cũng tải được tệp đó. `error` có ghi các cách làm, bạn chọn cách nhẹ nhất rồi làm giúp. Không đổi tên tệp để lách qua. Thư mục đã từng đăng thì nhắc họ đổi mật khẩu, mã khóa trong tệp.
+- **Thư mục chứa cả bộ não.** Tạo thư mục con cho riêng trang web, chép tệp của trang vào, đăng thư mục đó với `project_name` cũ.
+- **Mục `assets` trỏ ra ngoài vùng cho phép.** Hỏi người dùng thư mục đó có đúng là trang của họ không. Đúng thì họ thêm thư mục cha ở trang Coding, hoặc bạn chép trang vào trong dự án.
 - **`step` là `npm ci` hay `npm install`.** Chưa có gì được đăng. Sửa lỗi cài gói trước.
 - **`step` là `pages project create`.** Chưa tạo được dự án nên trang chưa lên. Lý do nằm trong `output`.
 - **Hết thời gian.** Mở địa chỉ xem đã đổi chưa. Chưa thì chạy lại với `timeout_s: 900`.

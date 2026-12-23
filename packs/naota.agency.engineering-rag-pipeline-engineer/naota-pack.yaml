@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-rag-pipeline-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư cho AI tra tài liệu (RAG)"
   en: "RAG Pipeline Engineer"

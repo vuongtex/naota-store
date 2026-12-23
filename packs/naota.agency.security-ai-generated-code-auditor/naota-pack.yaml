@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-ai-generated-code-auditor
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người kiểm tra bảo mật mã do AI viết"
   en: "AI-Generated Code Security Auditor"

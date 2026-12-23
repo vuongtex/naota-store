@@ -1,4 +1,4 @@
-# Trợ lý tìm hiểu và dịch
+# Trợ lý nghiên cứu & ngôn ngữ
 
 ## Chọn người theo câu hỏi trong đầu
 

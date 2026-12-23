@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.customer-success-manager
-version: 1.0.2
+version: 1.0.1
 name:
-  vi: "Quản lý chăm sóc khách sau bán"
+  vi: "Quản lý thành công khách hàng"
   en: "Customer Success Manager"
 description:
   vi: "Đồng hành cùng khách từ lúc mới dùng, theo dõi mức hài lòng, giữ khách không bỏ đi. Tìm cơ hội để khách gia hạn và mua thêm."

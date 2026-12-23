@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-document-generator
-version: 1.0.3
+version: 1.0.2
 name:
-  vi: "Người soạn tài liệu"
+  vi: "Người tạo tài liệu"
   en: "Document Generator"
 description:
   vi: "Đưa số liệu, nói \"làm báo cáo tháng gửi sếp\". Agent viết code để ra tệp Word, bảng Excel, slide hay PDF mở được ngay. Tháng sau thay số là có bản mới, khỏi làm lại từ đầu."

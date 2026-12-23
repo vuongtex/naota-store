@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.product-behavioral-nudge-engine
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Bộ máy khích lệ người dùng"
   en: "Behavioral Nudge Engine"

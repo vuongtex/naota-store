@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-developer-tooling-engineer
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Kỹ sư công cụ cho lập trình viên"
   en: "Developer Tooling Engineer"

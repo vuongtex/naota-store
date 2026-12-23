@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.healthcare-aging-parent-care-companion
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Trợ lý chăm sóc cha mẹ già"
   en: "Aging Parent Care Companion"

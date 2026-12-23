@@ -6,6 +6,7 @@ Wrangler, npm and node never run: `subprocess.Popen` is replaced by a stand-in t
 Python script instead, so process handling is real and nothing leaves the machine.
 """
 
+import ast
 import asyncio
 import contextlib
 import importlib.util
@@ -101,7 +102,7 @@ class PublicFolders(Shop):
         row = {'duong_dan': str(self.base)}
         sys.modules['coding_store'].danh_sach_thu_muc = lambda: [row, {'duong_dan': 'relative'}, None]
         result = self.call('cf_pages_deploy', path=str(self.base), project_name='ao-dai')
-        self.assertStopped(result, 'bộ não', 'thư mục con')
+        self.assertStopped(result, 'bộ não', 'Trước đây', 'thư mục con', 'tên dự án cũ', 'xóa các lần đăng cũ')
 
     def test_secret_file_message_says_what_to_do(self):
         (self.page / '.git').mkdir()
@@ -110,15 +111,18 @@ class PublicFolders(Shop):
         self.started.clear()
         (self.page / 'anh').mkdir()
         (self.page / 'anh' / '.env.local').write_text('A=1')
-        self.assertStopped(self.publish(), 'anh/.env.local', 'chuyển tệp đó')
+        self.assertStopped(self.publish(), 'anh/.env.local', 'Trước đây', '1. Chuyển tệp đó', '2. ', 'thư mục con', 'đổi mọi mật khẩu')
 
     def test_worker_public_folder_follows_the_same_rules(self):
         public = self.worker / 'public'
         public.mkdir()
         (public / '.env').write_text('A=1')
         self.configure({'name': 'dat-lich', 'assets': {'directory': 'public'}})
-        self.assertStopped(self.call('cf_worker_deploy', path='dat-lich'), '.env', '.assetsignore')
-        (public / '.assetsignore').write_text('# riêng\n.env*\n', encoding='utf-8')
+        refusal = self.call('cf_worker_deploy', path='dat-lich')
+        self.assertStopped(refusal, 'Trước đây', '1. Chuyển', '.assetsignore', 'mục assets', 'đổi mọi mật khẩu')
+        # Doing exactly what the message says must work.
+        lines = re.search(r'ghi hai dòng (\S+) và (\S+) ', refusal['error']).groups()
+        (public / '.assetsignore').write_text('# riêng\n' + '\n'.join(lines), encoding='utf-8')
         self.assertTrue(self.call('cf_worker_deploy', path='dat-lich')['ok'])
         self.started.clear()
         (public / '.assetsignore').write_text('.env*\n!.env\n')
@@ -173,7 +177,23 @@ class PublicFolders(Shop):
 
     def test_outside_public_folder_can_be_registered(self):
         self.configure({'assets': {'directory': '../../web'}})
-        self.assertStopped(self.call('cf_worker_deploy', path='dat-lich'), 'trang Coding', 'thư mục cha')
+        self.assertStopped(self.call('cf_worker_deploy', path='dat-lich'), 'Trước đây', 'trang Coding', 'thư mục cha', './public')
+
+    def test_home_shortcut_passes_the_same_checks(self):
+        homes = {'HOME': str(self.base), 'USERPROFILE': str(self.base)}
+        with mock.patch.dict(os.environ, homes):
+            page = self.call('cf_pages_deploy', path='~/brain/site/ao-dai', project_name='ao-dai')
+            self.assertEqual((page['ok'], Path(page['dir'])), (True, self.page))
+            worker = self.call('cf_worker_deploy', path='~/brain/dat-lich')
+            self.assertEqual((worker['ok'], Path(worker['dir'])), (True, self.worker))
+            (self.base / 'khac').mkdir()
+            self.started.clear()
+            for path in ('~', '~/khac', '~/brain/../khac', '~/brain'):
+                refusal = self.call('cf_pages_deploy', path=path, project_name='ao-dai')
+                self.assertStopped(refusal, 'bộ não')
+                self.assertStopped(self.call('cf_worker_deploy', path=path))
+            self.page.rename(self.brain / '~nhap')
+            self.assertTrue(self.call('cf_pages_deploy', path='~nhap', project_name='ao-dai')['ok'])
 
     def test_template_files_may_be_published(self):
         (self.page / '.env.dist').write_text('A=')
@@ -309,6 +329,44 @@ class Results(Shop):
         last = beat.read_text()
         time.sleep(0.5)
         self.assertEqual(beat.read_text(), last)
+
+
+class AppSurface(unittest.TestCase):
+    # Each of these was found in the server files of app 1.0.0, the oldest one the pack accepts.
+    IN_APP_1_0_0 = {
+        'winproc': {'kill_tree', 'no_window'},
+        'mcp_store': {'list_connections', 'connection_secrets'},
+        'coding_store': {'danh_sach_thu_muc'},
+        'ctx': {'register_tool', 'vault_root'},
+    }
+
+    def test_only_functions_known_to_the_oldest_app_are_used(self):
+        folder = PACK / 'plugins' / 'cloudflare-deploy'
+        tree = ast.parse((folder / 'plugin.py').read_text(encoding='utf-8'))
+        used, imported = {}, set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported |= {name.name for name in node.names}
+            elif isinstance(node, ast.ImportFrom):
+                imported.add(node.module)
+            elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+                if node.value.id in self.IN_APP_1_0_0:
+                    used.setdefault(node.value.id, set()).add(node.attr)
+        self.assertEqual(used, self.IN_APP_1_0_0)
+        self.assertEqual(
+            {name for name in imported if name.split('.')[0] not in sys.stdlib_module_names},
+            {'winproc', 'mcp_store', 'coding_store'},
+        )
+        manifest = (PACK / 'naota-pack.yaml').read_text(encoding='utf-8')
+        self.assertIn('app: ">=1.0.0"', manifest)
+
+    def test_the_app_under_test_still_has_them(self):
+        server = Path(os.environ['NAOTA_OS_DIR']) / 'server'
+        for module, names in self.IN_APP_1_0_0.items():
+            if module != 'ctx':
+                tree = ast.parse((server / f'{module}.py').read_text(encoding='utf-8'))
+                defined = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+                self.assertLessEqual(names, defined, module)
 
 
 class ConfigFiles(unittest.TestCase):

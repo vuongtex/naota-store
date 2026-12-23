@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.xr-cockpit-interaction-specialist
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia buồng lái thực tế ảo"
   en: "XR Cockpit Interaction Specialist"

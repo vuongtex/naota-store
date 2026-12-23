@@ -3,8 +3,7 @@ spec: 1
 id: naota.google-ads
 version: 1.0.5
 name:
-  vi: Google Ads
-  en: Google Ads
+  vi: "Google Ads"
 description:
   vi: >-
     Hỏi NAOTA quảng cáo Google hôm nay tiêu bao nhiêu, từ khóa nào tốn tiền mà ít khách,

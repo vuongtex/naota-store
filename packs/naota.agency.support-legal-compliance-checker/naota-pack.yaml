@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.support-legal-compliance-checker
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người kiểm tra tuân thủ pháp luật"
   en: "Legal Compliance Checker"

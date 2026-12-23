@@ -3,7 +3,7 @@ spec: 1
 id: naota.facebook-monitor
 version: 1.0.5
 name:
-  vi: "Tìm ý tưởng từ bài Facebook công khai (Apify)"
+  vi: "Theo dõi Facebook (Apify)"
 description:
   vi: "Gửi link Trang hoặc Nhóm Facebook công khai, NAOTA xếp ra bài nào được chia sẻ nhiều nhất. Hợp để xem đối thủ đang nói gì và tìm ý tưởng bài mới. Không cần đưa nick Facebook. Cần tài khoản Apify, mỗi lần quét đều tính phí theo giá của Apify."
 license: MIT

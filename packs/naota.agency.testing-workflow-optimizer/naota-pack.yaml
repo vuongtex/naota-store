@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-workflow-optimizer
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Người tối ưu quy trình"
   en: "Workflow Optimizer"

@@ -14,7 +14,7 @@ name:
 description:
   vi: "Phân vân có nên mở thêm chi nhánh? Cho bốn góc nhìn cãi nhau rồi mới quyết. Bộ 12 skill từ ECC còn giúp soi đối thủ, tính nên nhập bao nhiêu hàng, xử lý khách đòi trả, hoàn tiền, viết thư cho nhà đầu tư và tìm người có thể mua."
   en: "Torn over opening a second shop? Let four voices argue it out before you decide. The 12 skills, from ECC, also size up rivals, work out how much stock to order, deal with refunds and returned goods, write to investors and look for likely buyers."
-license: MIT AND Apache-2.0
+license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"
 compat: {app: ">=1.1.0"}

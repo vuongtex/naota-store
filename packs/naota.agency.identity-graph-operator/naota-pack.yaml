@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.identity-graph-operator
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Người quản lý bản đồ danh tính"
   en: "Identity Graph Operator"

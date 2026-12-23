@@ -10,6 +10,9 @@ from pathlib import Path
 
 import localefmt
 
+from ..khung.gio import show
+
+_STAMP = '%Y%m%d-%H%M%S'
 _FOLDER = re.compile(r'(?:\d+\s*[-_.]\s*)?attachments', re.I)
 
 
@@ -40,7 +43,7 @@ class Shelf:
         return next((p for p in kept if p.stat().st_size), None)
 
     def put(self, message, data, kind):
-        stamp = localefmt.format_ts(message.at, '%Y%m%d-%H%M%S') if message.at else f'{localefmt.now():%Y%m%d-%H%M%S}'
+        stamp = show(message.at, _STAMP) or localefmt.now().strftime(_STAMP)
         self.folder.mkdir(parents=True, exist_ok=True)
         path = self.folder / f'{stamp}_{self._tail(message)}.{kind}'
         half = path.with_suffix('.tmp')

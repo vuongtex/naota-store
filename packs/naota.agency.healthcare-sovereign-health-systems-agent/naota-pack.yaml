@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.healthcare-sovereign-health-systems-agent
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Trợ lý làm việc với y tế nhà nước"
   en: "Sovereign Health Systems Agent"

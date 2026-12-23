@@ -20,7 +20,11 @@ def seconds_of(stamp):
 
 
 def show(seconds, pattern):
-    return localefmt.format_ts(seconds, pattern) if seconds else ''
+    """An instant written on the owner's clock, '' when unknown."""
+    try:
+        return datetime.fromtimestamp(seconds, localefmt.tz()).strftime(pattern) if seconds else ''
+    except (ValueError, OverflowError, OSError):  # a stamp no calendar has
+        return ''
 
 
 def coming_moment(text):

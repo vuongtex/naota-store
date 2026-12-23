@@ -8,7 +8,6 @@ homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 name:
   vi: "Gmail"
-  en: "Gmail"
 description:
   vi: "Tìm lại thư của khách, tóm tắt thư dài và soạn sẵn câu trả lời để bạn duyệt. Lúc mới nối, NAOTA chỉ xem thư. Muốn NAOTA gửi thư thật thì bạn tự mở mức Được làm hết."
   en: "Find customer emails, sum up long threads and get replies drafted for your review. A new connection can only read. Real sending needs the top permission level, which you turn on yourself."

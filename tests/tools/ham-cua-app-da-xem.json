@@ -1,0 +1,40 @@
+{
+  "bi_danh": [
+    {
+      "goi": "naota.crm",
+      "tep": "plugins/crm/plugin.py",
+      "bien": ["self.kho", "so.kho"],
+      "la": "conversations",
+      "vi_sao": "Lớp So giữ mô đun conversations trong self.kho, các công cụ gọi qua so.kho."
+    }
+  ],
+  "mo": [
+    {
+      "goi": "naota.crm",
+      "tep": "plugins/crm/plugin.py",
+      "ten": "ctx.register_tool(**)",
+      "la": ["name", "emoji", "description", "min_mode", "schema"],
+      "vi_sao": "Các khoá của từ điển khai trong hàm cong_cu."
+    },
+    {
+      "goi": "naota.crm",
+      "tep": "plugins/crm/plugin.py",
+      "ten": "conversations.danh_sach(**)",
+      "la": ["channel", "bot_id", "q", "status", "last_by"],
+      "vi_sao": "Các khoá mà so_nguoi_cho và hoi_thoai đưa qua So.cuoc."
+    }
+  ],
+  "co_do": [
+    {
+      "goi": "naota.zalo",
+      "ten": [
+        "zalo_cli.npx_cache",
+        "zalo_cli.npx_cache.stale_metadata",
+        "zalo_cli.npx_cache.stale_metadata(#1)",
+        "zalo_cli.npx_cache.online_args",
+        "zalo_cli.npx_cache.online_args(#1)"
+      ],
+      "vi_sao": "phien.py lấy bằng getattr(..., None) và chỉ dùng khi có. Thiếu thì bỏ qua lần thử lại, lệnh Zalo vẫn chạy như thường."
+    }
+  ]
+}

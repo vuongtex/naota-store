@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.data-privacy-officer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Cán bộ bảo vệ dữ liệu cá nhân"
   en: "Data Privacy Officer"

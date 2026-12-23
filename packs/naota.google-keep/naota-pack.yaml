@@ -3,8 +3,7 @@ spec: 1
 id: naota.google-keep
 version: 1.0.9
 name:
-  vi: Google Keep
-  en: Google Keep
+  vi: "Google Keep"
 description:
   vi: >-
     Nhờ NAOTA tìm, đọc và ghi thêm ghi chú trong Google Keep, như danh sách nhập

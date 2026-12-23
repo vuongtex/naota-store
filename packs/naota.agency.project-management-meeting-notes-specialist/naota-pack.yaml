@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.project-management-meeting-notes-specialist
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người ghi biên bản họp"
   en: "Meeting Notes Specialist"

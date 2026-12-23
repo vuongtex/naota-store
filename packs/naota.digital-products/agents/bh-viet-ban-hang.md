@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người chào hàng trên trang
+name: "Người viết bài bán hàng"
 slug: bh-viet-ban-hang
 role: Viết chữ cho trang bán hàng từ thông tin thật của món hàng, để khách hiểu và dám đặt mua.
 tags: [Viết nội dung, Bán hàng]

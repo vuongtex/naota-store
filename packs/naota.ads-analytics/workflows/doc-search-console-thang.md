@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Website trên Google tháng này
+name: "Đọc Search Console hàng tháng"
 slug: doc-search-console-thang
 group: Website
 description: Đọc số Google Search Console, cho biết khách tìm gì để tới website và nên sửa trang nào.

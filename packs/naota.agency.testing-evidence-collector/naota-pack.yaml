@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.testing-evidence-collector
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người thu thập bằng chứng lỗi"
   en: "Evidence Collector"

@@ -3,8 +3,8 @@ spec: 1
 id: naota.content-social
 version: 1.1.2
 name:
-  vi: Viết bài đăng cho shop
-  en: Social posts for your shop
+  vi: "Nội dung & mạng xã hội"
+  en: "Content & social"
 description:
   vi: >-
     Bốn trợ lý giúp chủ shop có bài đăng Zalo, fanpage, TikTok, Shopee từ chuyện thật ở shop. Có sẵn ba quy trình: một ý thành một bài, một bài dài thành nhiều bài ngắn, và lịch đăng cả tháng. Trợ lý chỉ soạn sẵn, anh chị đọc rồi tự đăng.

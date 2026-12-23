@@ -5,7 +5,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency-agents
-version: 1.0.7
+version: 1.0.6
 name:
   vi: "Agency Agents: Một công ty AI trọn bộ"
   en: "Agency Agents: a full AI agency team"

@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.resume-tailor
-version: 1.0.3
+version: 1.0.2
 name:
-  vi: "Người chỉnh CV theo từng việc"
+  vi: "Người chỉnh CV theo việc"
   en: "Resume Tailor"
 description:
   vi: "Dán tin tuyển dụng và CV của bạn. Agent sửa CV cho hợp chỗ đó, nêu việc bạn từng làm bằng con số thật, và nói thẳng bạn còn thiếu gì. Bằng cấp, kinh nghiệm bạn không có thì nó không thêm vào."

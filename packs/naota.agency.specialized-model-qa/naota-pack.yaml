@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-model-qa
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Chuyên viên kiểm định mô hình"
   en: "Model QA Specialist"

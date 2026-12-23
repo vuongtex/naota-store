@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.automation-governance-architect
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người kiểm soát việc tự động hóa"
   en: "Automation Governance Architect"

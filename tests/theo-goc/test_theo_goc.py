@@ -268,7 +268,7 @@ class TrangChoKhach(unittest.TestCase):
 
 
 class VietLaiTrang(unittest.TestCase):
-    """--viet-lai-trang: the one asked-for way in which wording alone becomes a release."""
+    """--viet-lai-trang: wording alone reaches new installs as a repacked file, never as a new version."""
 
     def setUp(self):
         self.s = s = San()
@@ -291,12 +291,16 @@ class VietLaiTrang(unittest.TestCase):
         for lenh in ((), ("--text-only",), ("--offline",), ("--viet-lai-trang", "--check")):
             self.assertEqual(s.chay(*lenh), 0, s.chu)
             self.assertEqual(s.anh_chup(), truoc, f"{lenh}: câu chữ không tự thành bản mới")
-        self.assertIn(f"{MA} 1.0.1", s.chu)
+        self.assertIn(f"{MA} 1.0.0 (naota-bakery-1.0.0-r2.zip)", s.chu)
+        ngay_kho = json.loads(truoc["index.json"])["updated"]
         self.assertEqual(s.chay("--viet-lai-trang", **self.khong_mang), 0, s.chu)
         moi = s.index()[MA]
-        self.assertEqual((moi["version"], moi["upstream"]), ("1.0.1", cu["upstream"]))
-        self.assertEqual({k for k in moi if moi[k] != cu[k]} - {"updated"}, {"version", "download"})
+        self.assertEqual({k for k in moi if moi[k] != cu[k]}, {"download"}, "số bản và ngày giữ nguyên: khách không bị báo cập nhật")
+        self.assertEqual(moi["download"]["url"], "dist/naota-bakery-1.0.0-r2.zip")
         sau = s.anh_chup()
+        self.assertEqual(json.loads(sau["index.json"])["updated"], ngay_kho)
+        self.assertEqual(sau["dist/naota-bakery-1.0.0.zip"], truoc["dist/naota-bakery-1.0.0.zip"], "tệp đã phát hành không bị ghi đè")
+        self.assertIn(b"version: 1.0.0", sau[f"packs/{MA}/naota-pack.yaml"])
         self.assertEqual(sau[f"packs/{MA}/skills/mi/SKILL.md"], truoc[f"packs/{MA}/skills/mi/SKILL.md"])
         self.assertNotIn("đời trước", sau[f"packs/{MA}/docs/NGUON.md"].decode("utf-8"))
         self.assertNotIn(b"# l\xe1\xbb\x9di c\xc5\xa9", sau[f"packs/{MA}/naota-pack.yaml"])
@@ -307,6 +311,28 @@ class VietLaiTrang(unittest.TestCase):
         self.assertEqual(r.returncode, 0, (r.stdout + r.stderr).decode("utf-8", "replace"))
         self.assertEqual(s.chay("--viet-lai-trang"), 0, s.chu)
         self.assertEqual(s.anh_chup(), sau, "chạy lần nữa thì không còn gì để ra")
+
+    def test_dong_lai_lan_nua_roi_ra_ban_that(self):
+        s = self.s
+        dong_lai(s, MA)
+        self.assertEqual(s.chay("--viet-lai-trang", **self.khong_mang), 0, s.chu)
+        self.assertEqual(s.index()[MA]["download"]["url"], "dist/naota-bakery-1.0.0-r2.zip")
+        # Câu chữ lại cũ đi một lần nữa (như khi công cụ đổi lời): cùng số bản, tên kế tiếp.
+        trang = self.goi / "docs/NGUON.md"
+        trang.write_text(trang.read_text(encoding="utf-8") + "\nLại một câu đời trước.\n", encoding="utf-8", newline="\n")
+        dong_lai(s, MA)
+        r2 = (s.kho / "dist/naota-bakery-1.0.0-r2.zip").read_bytes()
+        self.assertEqual(s.chay("--viet-lai-trang", **self.khong_mang), 0, s.chu)
+        muc = s.index()[MA]
+        self.assertEqual((muc["version"], muc["download"]["url"]), ("1.0.0", "dist/naota-bakery-1.0.0-r3.zip"))
+        self.assertEqual((s.kho / "dist/naota-bakery-1.0.0-r2.zip").read_bytes(), r2)
+        # Tác giả đổi thật: số bản tăng, tên tệp trở lại dạng thường.
+        s.day("lo-banh/bep", {"mon/mi/SKILL.md": loi_dan("mi", "Nhào kỹ hơn nữa.")})
+        self.assertEqual(s.chay(), 0, s.chu)
+        muc = s.index()[MA]
+        self.assertEqual((muc["version"], muc["download"]["url"]), ("1.0.1", "dist/naota-bakery-1.0.1.zip"))
+        self.assertEqual(sorted(p.name for p in (s.kho / "dist").iterdir()),
+                         ["naota-bakery-1.0.0-r2.zip", "naota-bakery-1.0.0-r3.zip", "naota-bakery-1.0.0.zip", "naota-bakery-1.0.1.zip"])
 
     def test_con_thay_doi_khac_thi_khong_ra(self):
         s = self.s

@@ -1,6 +1,6 @@
 {
   "id": "notebooklm",
-  "name": "NotebookLM",
+  "name": "Google NotebookLM",
   "description": "Hỏi thẳng vào bảng giá, chính sách, tài liệu tập huấn bạn để trong NotebookLM và nhận câu trả lời có dẫn nguồn. Còn làm được bản âm thanh, video, câu hỏi ôn tập. Google nay gọi NotebookLM là Gemini Notebook.",
   "category": "Văn phòng",
   "icon": "assets/notebooklm.png",

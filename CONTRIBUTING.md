@@ -263,6 +263,8 @@ Bài kiểm của plugin nằm ở `tests/<id gói>/test_*.py`, ngoài `packs/` 
 
 CI chạy cả hai nhóm trên Pull Request và mỗi ngày. Pull Request của bạn không có bí mật `NAOTA_TOKEN` thì nhóm cần NAOTA bị bỏ qua, nên hãy tự chạy ở máy và ghi kết quả vào Pull Request.
 
+**Hàm của app phải có trong bản gói đã hứa.** Gói ghi `compat: app: ">=1.0.0"` thì không được gọi hàm mà NAOTA 1.25.0 mới có. `python tools/ham_cua_app.py` soát việc này, và CI soát lại. Bản đầu tiên của từng hàm nằm trong `tests/tools/ham-cua-app.json`. Gói vừa dùng một hàm chưa có trong đó thì người giữ kho chạy `python tools/ham_cua_app.py lam-moi <bản sao git của NAOTA>`. Có dò trước và vẫn chạy được khi thiếu hàm thì ghi tên hàm kèm lý do vào `tests/tools/ham-cua-app-da-xem.json`.
+
 ## Ra bản mới cho gói đã có
 
 Sửa xong trong `packs/<id>/`, chạy:
@@ -281,6 +283,18 @@ Lệnh này tăng số cuối của phiên bản, tăng luôn `plugin.yaml` nế
 Gói mới tinh chưa có mục trong `index.json` thì chưa dùng được lệnh này, làm như gói mẫu.
 
 Ra bản không đẩy gì xuống máy khách. Họ thấy chuông báo, xem lại gói và tự bấm. Vì vậy hãy ghi thay đổi cho người dùng hiểu.
+
+### Chỉ đổi câu chữ của kho: đóng lại lặng lẽ
+
+Có lúc thứ đổi chỉ là lời của kho, không phải thứ khách dùng: trang `docs/NGUON.md`, dòng ghi chú trong `naota-pack.yaml`, hoặc tên và mô tả trên thẻ. Khi đó đừng tăng số bản, vì app so số bản để báo cập nhật và khách sẽ bị gọi bấm cho một thay đổi họ không thấy gì. Hãy chạy:
+
+```bash
+python tools/ra-ban.py --dong-lai <id>
+```
+
+Số bản và ngày `updated` giữ nguyên. Zip mới mang tên `<id>-<số bản>-r2.zip` (lần sau là `-r3`), `index.json` trỏ sang nó, zip cũ vẫn nằm đó. Người cài mới nhận tệp mới, người đã cài không bị báo gì. Lần ra bản thật kế tiếp quay về tên thường.
+
+Lệnh từ chối nếu gói còn khác ở bất kỳ tệp nào khác (kỹ năng, agent, workflow, kết nối, mã), hoặc manifest đổi `version`, `provides`, `compat`, `replaces`, `license` hay khoá nào ngoài `name`, `description`. Những thay đổi đó khách cần nhận, nên phải ra bản thường. Với gói theo kho của tác giả khác, `python tools/theo-goc.py --viet-lai-trang` làm đúng việc này cho trang nguồn.
 
 ### Đổi tên gói
 

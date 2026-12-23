@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.report-distribution-agent
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Trợ lý gửi báo cáo bán hàng"
   en: "Report Distribution Agent"

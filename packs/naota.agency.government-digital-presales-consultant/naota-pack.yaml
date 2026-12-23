@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.government-digital-presales-consultant
-version: 1.0.3
+version: 1.0.2
 name: {vi: "Tư vấn bán giải pháp số cho cơ quan nhà nước", en: "Government Digital Presales Consultant"}
 description: {vi: "Muốn bán phần mềm cho chính quyền ở Trung Quốc? Agent đọc văn bản nhà nước để tìm cơ hội, viết đề xuất và giấy tờ dự thầu, nhắc luật an ninh phải theo, chuẩn bị buổi chạy mẫu. Không dành cho đấu thầu ở Việt Nam.",
               en: "Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management -..."}

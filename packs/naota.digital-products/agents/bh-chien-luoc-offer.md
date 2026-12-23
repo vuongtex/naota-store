@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người gói nghề thành món bán
+name: "Chiến lược sản phẩm và offer"
 slug: bh-chien-luoc-offer
 role: Giúp chọn món số nên bán từ nghề đang có, gồm bán cho ai, gói gì, giá nào, thử ra sao.
 tags: [Sản phẩm số, Bán hàng]

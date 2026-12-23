@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-mobile-app-builder
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Lập trình viên ứng dụng di động"
   en: "Mobile App Builder"

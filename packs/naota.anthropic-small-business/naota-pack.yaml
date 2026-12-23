@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-small-business
-version: 1.0.6
+version: 1.0.5
 name:
   vi: "Claude cho Doanh nghiệp nhỏ"
   en: "Claude for Small Business"

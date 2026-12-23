@@ -3,8 +3,7 @@ spec: 1
 id: naota.cloudflare-deploy
 version: 1.0.4
 name:
-  vi: Cloudflare Deploy (Wrangler)
-  en: Cloudflare Deploy (Wrangler)
+  vi: "Cloudflare Deploy (Wrangler)"
 description:
   vi: >-
     Bảo NAOTA "đưa trang này lên mạng" là có địa chỉ để mở. Gói dùng Wrangler, công cụ chính thức

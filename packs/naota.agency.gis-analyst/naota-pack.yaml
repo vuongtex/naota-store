@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-analyst
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Chuyên viên bản đồ số (GIS)"
   en: "GIS Analyst"

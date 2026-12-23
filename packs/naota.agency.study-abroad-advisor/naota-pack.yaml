@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.study-abroad-advisor
-version: 1.0.3
+version: 1.0.2
 name:
-  vi: "Tư vấn viên du học"
+  vi: "Cố vấn du học"
   en: "Study Abroad Advisor"
 description:
   vi: "Điểm của con như vậy thì nên nhắm trường nào? Agent chia ba nhóm trường khó, vừa sức và dễ vào hơn, hỏi chuyện để viết bài luận thật, nhắc hạn thi và giấy xin visa. Nhớ xem lại hạn nộp trên trang của trường."

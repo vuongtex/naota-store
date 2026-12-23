@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Thư ký trong ngày
+name: "Thư ký"
 slug: tl-thu-ky
 role: Xem thư, lịch và việc đang dở, nói nên làm gì trước, soạn sẵn câu trả lời.
 tags: [Năng suất, Cá nhân]

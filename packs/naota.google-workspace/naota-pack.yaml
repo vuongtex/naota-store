@@ -3,8 +3,7 @@ spec: 1
 id: naota.google-workspace
 version: 1.0.7
 name:
-  vi: "Google Workspace (trọn bộ)"
-  en: "Google Workspace (full set)"
+  vi: "Google Workspace (Gmail, Lịch, Drive, Docs)"
 description:
   vi: "Nối NAOTA với Gmail, Lịch, Drive, Docs, Sheets và các ứng dụng Google khác trong một lần. Hỏi lịch hẹn, tìm thư, đọc bảng tính, soạn tài liệu ngay trong khung chat. Cần NAOTA cài trên máy tính có màn hình."
   en: "Connect Gmail, Calendar, Drive, Docs, Sheets and more Google apps in one go. Ask about appointments, find emails, read spreadsheets and draft documents from chat. Needs NAOTA on a computer with a screen."

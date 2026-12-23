@@ -3,8 +3,8 @@ spec: 1
 id: naota.everyday-assistants
 version: 1.1.2
 name:
-  vi: Trợ lý việc hằng ngày
-  en: Everyday helpers
+  vi: "Trợ lý hàng ngày"
+  en: "Everyday assistants"
 description:
   vi: >-
     Dành cho lúc thư dồn đầy hộp, file dài chưa kịp đọc, hay sắp chuyển cọc mà còn lấn cấn. Kể việc đang vướng, anh chị nhận lại thứ đọc được trên điện thoại giữa hai lượt khách. Gửi thư, nhận hẹn, xóa hay trả tiền vẫn do anh chị bấm.

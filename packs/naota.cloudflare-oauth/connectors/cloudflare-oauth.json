@@ -1,6 +1,6 @@
 {
   "id": "cloudflare-oauth",
-  "name": "Cloudflare (đăng nhập)",
+  "name": "Cloudflare (đăng nhập web)",
   "description": "Hỏi NAOTA về tên miền và trang web đặt ở Cloudflare: đang trỏ về đâu, lượt xem ra sao, sửa giúp khi cần. Bạn đăng nhập Cloudflare là nối được, không phải dán mã.",
   "category": "Lập trình",
   "group": "cloudflare",

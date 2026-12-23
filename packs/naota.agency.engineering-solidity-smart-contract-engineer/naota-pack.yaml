@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-solidity-smart-contract-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư hợp đồng thông minh Solidity"
   en: "Solidity Smart Contract Engineer"

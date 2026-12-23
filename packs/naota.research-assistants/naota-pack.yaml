@@ -3,8 +3,8 @@ spec: 1
 id: naota.research-assistants
 version: 1.1.2
 name:
-  vi: Trợ lý tìm hiểu và dịch
-  en: Research and translation helpers
+  vi: "Trợ lý nghiên cứu & ngôn ngữ"
+  en: "Research & language assistants"
 description:
   vi: >-
     Nghe một tin trong nhóm bán hàng mà chưa dám tin, mở trang nhà cung cấp toàn tiếng Anh, hay vướng một chữ lạ trong giấy tờ: hỏi ở đây. Câu trả lời viết bằng lời thường, cho biết chỗ nào chắc, chỗ nào chưa, để anh chị tự quyết.

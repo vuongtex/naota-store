@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người gom số
+name: "Chuyên viên số liệu"
 slug: qc-phan-tich-so-lieu
 role: Hỏi khi mỗi nơi báo một con số khác nhau và chủ shop không biết nên tin số nào.
 tags: [Số liệu, Quảng cáo]

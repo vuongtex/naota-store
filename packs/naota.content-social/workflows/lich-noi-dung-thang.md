@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Lịch đăng bài cả tháng
+name: "Lịch nội dung một tháng"
 slug: lich-noi-dung-thang
 group: Nội dung
 description: Nói shop bán gì và tháng này có gì, nhận lịch đăng từng ngày vừa sức người làm.

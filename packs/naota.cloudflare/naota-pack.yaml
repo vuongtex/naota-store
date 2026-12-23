@@ -7,8 +7,7 @@ author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 name:
-  vi: "Cloudflare (dán khóa API)"
-  en: "Cloudflare (API token)"
+  vi: "Cloudflare"
 description:
   vi: "Nhờ AI kiểm tra và sửa tên miền, DNS, Workers, kho file R2 trên Cloudflare. Bạn tự tạo khóa và tự chọn quyền: chỉ cho xem, hoặc chỉ cho sửa một tên miền."
   en: "Ask the AI to check and change domains, DNS, Workers and R2 storage on Cloudflare. You create the token and choose its permissions: read only, or edits on a single domain."

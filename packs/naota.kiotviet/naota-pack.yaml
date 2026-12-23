@@ -4,7 +4,6 @@ id: naota.kiotviet
 version: 1.0.5
 name:
   vi: "KiotViet"
-  en: "KiotViet"
 description:
   vi: "Hỏi NAOTA về doanh thu, hàng tồn, khách mua và hàng trả trong gian hàng KiotViet. Lúc đầu chỉ xem. Khi bạn cho phép, NAOTA có thể sửa hàng hóa, giá bán và hóa đơn thật."
   en: "Ask NAOTA about sales, stock, customers and returns in your KiotViet store. It starts read-only. If you allow it, NAOTA can also change real products, prices and invoices."

@@ -84,20 +84,6 @@ def bump_version_line(text: str, old: str, new: str) -> str:
     return "\n".join(lines)
 
 
-# What a shop owner opens the Store for comes first; specialist shelves come last. The app keeps this
-# order under "recommended". Experts split from a bundle follow the packs that do a whole job.
-SHELVES = ("ban-hang", "nhan-tin", "tro-ly-ai", "marketing", "mang-xa-hoi", "quang-cao", "van-phong", "sang-tao",
-           "website", "nghien-cuu", "kho-ung-dung", "tai-chinh", "quan-ly", "chuyen-gia", "lap-trinh", "bao-mat", "game")
-
-
-def shelf_order(packs: list) -> list:
-    def place(entry):
-        shelf = entry.get("category")
-        return ("split_from" in entry or ".agency." in str(entry.get("id")),
-                SHELVES.index(shelf) if shelf in SHELVES else len(SHELVES), str(entry.get("id")))
-    return sorted(packs, key=place)
-
-
 def dump_index(index: dict) -> str:
     """Serialise index.json the store's way: header keys pretty-printed, one pack per line.
 
@@ -109,7 +95,7 @@ def dump_index(index: dict) -> str:
     for key, value in head.items():
         text = json.dumps(value, ensure_ascii=False, indent=2).replace("\n", "\n  ")
         lines.append(f"  {json.dumps(key)}: {text},")
-    packs = shelf_order(index.get("packs") or [])
+    packs = index.get("packs") or []
     if not packs:
         lines.append('  "packs": []')
     else:

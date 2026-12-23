@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.remotion
-version: 2.0.2
+version: 2.0.1
 name:
-  vi: "Remotion: dựng video bằng mã React"
-  en: "Remotion: make videos with React code"
+  vi: "Remotion: Làm video bằng code"
+  en: "Remotion: Videos in code"
 description:
   vi: "Tả một video giới thiệu, AI viết nó thành code React rồi xuất ra tệp. Sửa một chữ là làm lại được cả loạt. Hợp cho clip có phụ đề, bản đồ, số chạy. Công ty hơn 3 người phải mua giấy phép Remotion. Skill được tải từ GitHub của họ khi bạn bấm Cài."
   en: "Describe an intro clip and the AI writes it as React code, then exports the file. Change one word and redo a whole batch. Good for captions, maps and moving numbers. Companies with over 3 staff must buy a Remotion licence. Skills are fetched from its GitHub when you install."

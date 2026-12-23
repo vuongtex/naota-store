@@ -1,6 +1,6 @@
 {
   "id": "lark",
-  "name": "Lark (Base, tài liệu, nhóm chat)",
+  "name": "Lark",
   "description": "Xem bảng Base, đọc tài liệu, tóm tắt nhóm chat Lark ngay trong NAOTA. Khi bạn cho phép, NAOTA ghi dòng mới vào bảng, viết tài liệu, nhắn vào nhóm. Chưa gửi hay tải được ảnh và tệp. Dùng cho Lark bản quốc tế.",
   "category": "Văn phòng",
   "icon": "assets/lark.png",

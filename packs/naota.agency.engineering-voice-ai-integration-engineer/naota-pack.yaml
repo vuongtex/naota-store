@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-voice-ai-integration-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư AI chuyển giọng nói thành chữ"
   en: "Voice AI Integration Engineer"

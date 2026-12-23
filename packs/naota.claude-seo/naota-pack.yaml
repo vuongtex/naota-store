@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.claude-seo
-version: 1.0.7
+version: 1.0.6
 name:
   vi: "Claude SEO: Soát và tối ưu SEO"
   en: "Claude SEO: SEO audits and fixes"

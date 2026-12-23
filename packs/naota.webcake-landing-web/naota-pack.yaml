@@ -3,8 +3,7 @@ spec: 1
 id: naota.webcake-landing-web
 version: 1.0.4
 name:
-  vi: Webcake Landing (đăng nhập trên web)
-  en: Webcake Landing (web sign-in)
+  vi: "Webcake Landing (đăng nhập web)"
 description:
   vi: >-
     Nói một câu là có trang bán hàng nháp trên Webcake, rồi nhờ NAOTA sửa giá, đổi ảnh, tìm chỗ sai.

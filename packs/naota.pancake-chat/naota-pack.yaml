@@ -3,15 +3,14 @@ spec: 1
 id: naota.pancake-chat
 version: 1.2.0
 name:
-  vi: Pancake (hộp thư)
-  en: Pancake (inbox)
+  vi: "Pancake hội thoại"
 description:
   vi: Đọc và trả lời khách trên Pancake ngay trong NAOTA. Xem ai đang chờ, số liệu trang, gắn thẻ và giao việc cho nhân viên.
   en: Read and answer your Pancake customers from NAOTA. See who is waiting, page figures, tags and staff assignments.
 author:
   name: Naota
 homepage: https://vuong.ai
-license: Proprietary
+license: MIT
 compat:
   app: ">=1.0.0"
 provides:

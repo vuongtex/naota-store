@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-llm-post-training-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư huấn luyện thêm mô hình AI"
   en: "LLM Post-Training Engineer"

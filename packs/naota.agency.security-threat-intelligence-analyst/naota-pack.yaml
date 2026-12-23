@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-threat-intelligence-analyst
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Người phân tích tin tình báo an ninh mạng"
   en: "Threat Intelligence Analyst"

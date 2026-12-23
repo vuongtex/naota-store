@@ -3,8 +3,7 @@ spec: 1
 id: naota.shopify
 version: 1.0.6
 name:
-  vi: "Shopify: tìm hàng và soạn giỏ"
-  en: "Shopify: product search and carts"
+  vi: "Shopify"
 description:
   vi: >-
     Khách hỏi món này còn không, giá bao nhiêu, NAOTA tra trên cửa hàng Shopify của bạn rồi soạn giỏ có link để gửi khách.

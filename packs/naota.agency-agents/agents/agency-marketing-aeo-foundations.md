@@ -1,7 +1,7 @@
 ---
 type: agent
 slug: agency-marketing-aeo-foundations
-name: "Kiến trúc sư nền móng AEO"
+name: "Kiến trúc sư nền tảng AEO"
 role: "Chuẩn bị trang web để AI dễ tìm và đọc: thêm tệp llms.txt, chỉnh robots.txt, có bản nội dung gọn. Nhờ vậy AI hiểu và nhắc đến trang của bạn."
 tags:
 - "Marketing"

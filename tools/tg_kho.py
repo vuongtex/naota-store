@@ -23,6 +23,7 @@ from tg_noi_dung import hieu_manifest
 MB = 1024 * 1024
 TRAN = {"tep": 5 * MB, "so_tep": 500, "giai_nen": 40 * MB, "zip": 25 * MB, "nen": 100, "index": 500}
 _SO_BAN = re.compile(r"\d+\.\d+\.\d+", re.A)
+_DUOI_DONG_LAI = re.compile(r"-r\d+$", re.A)      # a version packed again keeps its number
 
 
 def _nap_dong_goi():
@@ -51,11 +52,14 @@ class DaRa:
 
 @dataclass
 class Thay:
-    """One change to make. `tep` None = take the pack away; `so_ban` None = folder only, no release."""
+    """One change to make. `tep` None = take the pack away; `so_ban` None = folder only, no release.
+
+    `lan` above 1 = the same version packed again under the name ...-r<lan>.zip (see `Kho.lan_ke`)."""
     id: str
     tep: dict = None
     so_ban: str = None
     muc: dict = None
+    lan: int = 1
 
 
 class Kho:
@@ -112,9 +116,13 @@ class Kho:
     def ban_ke(self, pid: str, *dang_co) -> str:
         """1.0.0 for an id never seen, else one above every version ever released under it."""
         dau, co = pid.replace(".", "-") + "-", [str(v) for v in dang_co if v]
-        co += [z.stem[len(dau):] for z in self.dist.glob(dau + "*.zip")]
+        co += [_DUOI_DONG_LAI.sub("", z.stem[len(dau):]) for z in self.dist.glob(dau + "*.zip")]
         so = [tuple(map(int, v.split("."))) for v in co if _SO_BAN.fullmatch(v)]
         return manifest_goi.bump_patch(".".join(map(str, max(so)))) if so else "1.0.0"
+
+    def lan_ke(self, pid: str, so_ban: str) -> int:
+        """Which packing of this version is free: 1 for a version never packed, else 2, 3... (-r2, -r3)."""
+        return dong_goi.lan_ke(pid, so_ban, self.dist)
 
     # ---- writing
 
@@ -175,7 +183,7 @@ class DotGhi:
             (goc / p).write_bytes(d)
         if t.so_ban is None:
             return
-        ten = dong_goi.ten_zip(t.id, t.so_ban)
+        ten = dong_goi.ten_zip(t.id, t.so_ban, t.lan)
         dong_goi.viet_zip(goc, self.tam / ten)
         khoi = (self.tam / ten).read_bytes()
         if len(khoi) > TRAN["zip"]:
@@ -228,10 +236,11 @@ def _soat_tran(t: Thay):
         raise LoiGoi(f"{t.id}: nặng {tong / MB:.1f} MB khi mở ra, quá mức {TRAN['giai_nen'] // MB} MB")
 
 
-def xep_index(idx: dict, me: str, muc_moi: dict, con: set) -> bytes:
+def xep_index(idx: dict, me: str, muc_moi: dict, con: set, giu_ngay: bool = False) -> bytes:
     """New index text: bundle `me` keeps its place, its split packs follow it in id order.
 
-    `muc_moi`: {id: entry} to put in. `con`: ids that are split packs of `me` after this release."""
+    `muc_moi`: {id: entry} to put in. `con`: ids that are split packs of `me` after this release.
+    `giu_ngay`: a quiet repack is no news, so the date of the catalogue stays."""
     cu = {p.get("id"): p for p in idx["packs"]}
     con_cu = {p for p in cu if cu[p].get("thuoc_goi") == me} | con
 
@@ -248,4 +257,4 @@ def xep_index(idx: dict, me: str, muc_moi: dict, con: set) -> bytes:
         packs += khoi()
     if len(packs) > max(TRAN["index"], len(idx["packs"])):
         raise LoiGoi(f"danh mục sẽ có {len(packs)} gói, NAOTA chỉ đọc {TRAN['index']} gói đầu")
-    return manifest_goi.dump_index({**idx, "updated": hom_nay(), "packs": packs}).encode("utf-8")
+    return manifest_goi.dump_index({**idx, **({} if giu_ngay else {"updated": hom_nay()}), "packs": packs}).encode("utf-8")

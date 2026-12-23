@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-bim-specialist
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Chuyên gia nối BIM và GIS"
   en: "BIM/GIS Specialist"

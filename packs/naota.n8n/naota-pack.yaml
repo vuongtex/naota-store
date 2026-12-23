@@ -3,8 +3,7 @@ spec: 1
 id: naota.n8n
 version: 1.0.6
 name:
-  vi: n8n
-  en: n8n
+  vi: "n8n"
 description:
   vi: >-
     Biết quy trình n8n nào đang lỗi mà không phải mở từng cái ra xem. Nhờ NAOTA

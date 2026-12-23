@@ -1,6 +1,6 @@
 {
   "id": "facebook-monitor",
-  "name": "Tìm ý tưởng từ bài Facebook công khai (Apify)",
+  "name": "Theo dõi Facebook (Apify)",
   "description": "Biết bài nào của đối thủ hay của nhóm trong ngành đang được chia sẻ nhiều, để có ý tưởng viết bài. Chỉ xem Trang và Nhóm công khai. Nick Facebook của bạn không dính vào. Dịch vụ Apify đi lấy bài và tính tiền theo lượng dùng.",
   "category": "Mạng xã hội",
   "icon": "assets/meta-ads.webp",

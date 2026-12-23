@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người soát báo cáo quảng cáo
+name: "Kiểm chứng độc lập (quảng cáo)"
 slug: qc-kiem-chung
 role: Tính lại số và soát lời khuyên trong báo cáo quảng cáo, website trước khi chủ shop dùng.
 tags: [Kiểm chứng, Quảng cáo]

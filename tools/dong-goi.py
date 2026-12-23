@@ -45,8 +45,28 @@ def phien_ban(folder):
     return so.strip() if isinstance(so, str) and so.strip() else "0.0.0"
 
 
-def ten_zip(ma, version):
-    return f"{ma.replace('.', '-')}-{version}.zip"
+def ten_zip(ma, version, lan=1):
+    """Tên tệp phát hành. `lan` 1 là tên thường; từ 2 trở lên là đóng lại cùng số bản, thêm đuôi -r<lan>.
+
+    Đóng lại cùng số bản dùng khi chỉ câu chữ của kho đổi: máy mới cài nhận tệp mới, còn máy đã cài không
+    thấy báo có bản cập nhật vì app chỉ so số bản."""
+    if isinstance(lan, bool) or not isinstance(lan, int) or lan < 1:
+        raise ValueError(f"lần đóng phải là số nguyên từ 1, đang là {lan!r}")
+    return f"{ma.replace('.', '-')}-{version}{'' if lan == 1 else f'-r{lan}'}.zip"
+
+
+def lan_ke(ma, version, noi=None):
+    """Lần đóng còn trống cho số bản này: 1 khi chưa có tệp nào, không thì một nấc trên lần lớn nhất đã có.
+
+    Không bao giờ trả về tên của một tệp đã phát hành, kể cả khi dãy -r bị hổng ở giữa."""
+    noi = Path(RA if noi is None else noi)
+    than = ten_zip(ma, version)[:-len(".zip")]
+    da_co = [1] if (noi / (than + ".zip")).exists() else []
+    for tep in noi.glob(than + "-r*.zip"):
+        so = tep.name[len(than) + 2:-len(".zip")]
+        if so.isascii() and so.isdigit():
+            da_co.append(int(so))
+    return max(da_co) + 1 if da_co else 1
 
 
 def tep_dong_goi(folder):
@@ -104,13 +124,15 @@ def _goi_dang_co():
     return sorted(p.name for p in NGUON.iterdir() if (p / MANIFEST).is_file())
 
 
-def dong(ma):
-    """Đóng gói `ma`, in sha256 cùng kích thước, trả về đường dẫn tệp zip. Gói không có thì dừng bằng SystemExit."""
+def dong(ma, lan=1):
+    """Đóng gói `ma`, in sha256 cùng kích thước, trả về đường dẫn tệp zip. Gói không có thì dừng bằng SystemExit.
+
+    `lan` từ 2 trở lên: đóng lại cùng số bản dưới tên có đuôi -r<lan> (xem `ten_zip`)."""
     folder = NGUON / str(ma)
     if not ma or not (folder / MANIFEST).is_file():
         raise SystemExit(f"Không đóng được `{ma}`: không thấy {NGUON.name}/{ma}/{MANIFEST}. "
                          "Kiểm lại mã gói (chạy không tham số để xem các gói đang có).")
-    target = Path(RA) / ten_zip(str(ma), phien_ban(folder))
+    target = Path(RA) / ten_zip(str(ma), phien_ban(folder), lan)
     ruot = _ruot(folder)
     if target.is_file() and _da_dung_ruot(target, ruot):
         ghi_chu = "đã có sẵn với đúng nội dung này, giữ nguyên"

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.lsp-index-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư LSP và chỉ mục mã"
   en: "LSP/Index Engineer"

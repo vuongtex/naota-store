@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.humanizer
-version: 1.0.4
+version: 1.0.3
 name:
   vi: "Humanizer: Bớt giọng văn AI"
   en: "Humanizer: Strip AI writing patterns"

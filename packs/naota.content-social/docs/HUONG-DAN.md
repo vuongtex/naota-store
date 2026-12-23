@@ -1,4 +1,4 @@
-# Viết bài đăng cho shop
+# Nội dung & mạng xã hội
 
 Gói này lo phần chữ cho Zalo, fanpage, TikTok và Shopee. Anh chị kể chuyện, trợ lý viết. Anh chị đọc lại rồi tự bấm đăng.
 

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.academic-statistician
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Nhà thống kê"
   en: "Statistician"

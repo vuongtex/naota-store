@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.hyperframes
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "HyperFrames: Làm video bằng HTML"
   en: "HyperFrames: Video built from HTML"

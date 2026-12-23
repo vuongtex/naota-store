@@ -1,4 +1,4 @@
-# Email và đường tới đơn hàng: cách dùng
+# Email & phễu: cách dùng
 
 Khách để lại email để nhận một món quà của shop. Rồi sao nữa? Gói này lo phần tiếp theo: viết thư cho họ, hỏi thăm người lâu không ghé, và tìm chỗ khách bỏ đi.
 

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.unity-shader-graph-artist
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Họa sĩ hiệu ứng Shader Graph Unity"
   en: "Unity Shader Graph Artist"

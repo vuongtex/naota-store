@@ -1,6 +1,6 @@
 {
   "id": "google-tasks",
-  "name": "Google Tasks (việc cần làm)",
+  "name": "Google Tasks",
   "description": "Hỏi hôm nay còn việc gì, việc nào trễ hạn. Nhờ NAOTA ghi thêm việc, đổi ngày hoặc đánh dấu đã xong trong Google Tasks của bạn. Chỉ dùng được khi NAOTA chạy trên máy tính có màn hình. Phần mềm nối do cộng đồng làm, không phải của Google.",
   "category": "Văn phòng",
   "group": "google",

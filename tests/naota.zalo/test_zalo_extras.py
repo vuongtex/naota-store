@@ -4,13 +4,16 @@ No network and no account: the one function that starts the Zalo CLI is replaced
 plugin is loaded by plain file path, the way the oldest loaders do it.
 """
 
+import ast
 import asyncio
 import importlib.util
 import json
 import os
+import socket
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,10 +29,33 @@ import conversations  # noqa: E402
 import httpx  # noqa: E402
 import image_gen  # noqa: E402
 import image_vision  # noqa: E402
+import localefmt  # noqa: E402
 import once_ledger  # noqa: E402
 import yaml  # noqa: E402
 import zalo_cli  # noqa: E402
 import zalo_personal_channel  # noqa: E402
+
+_real_connect, _real_lookup = socket.socket.connect, socket.getaddrinfo
+
+
+def _local_only(address):
+    # Windows event loops talk to themselves over 127.0.0.1; everything else would leave the machine.
+    if isinstance(address, tuple) and address[0] not in ('127.0.0.1', '::1', 'localhost'):
+        raise AssertionError(f'a test tried to reach the network: {address}')
+
+
+def _connect(self, address):
+    _local_only(address)
+    return _real_connect(self, address)
+
+
+def _lookup(host, port, *more, **how):
+    _local_only((host, port))
+    return _real_lookup(host, port, *more, **how)
+
+
+socket.socket.connect = socket.socket.connect_ex = _connect
+socket.getaddrinfo = _lookup
 
 _path_before = list(sys.path)
 _spec = importlib.util.spec_from_file_location('any_name', PLUGIN / 'plugin.py')
@@ -40,6 +66,10 @@ PACKAGE = plugin._INSIDE
 
 def part(name):
     return sys.modules[f'{PACKAGE}.{name}']
+
+
+# What the app's job ledger reads as "maybe done". The rule is the same in every app version, its name is not.
+UNSURE = getattr(once_ledger, '_UNSURE_ERROR', None) or once_ledger._UNCERTAIN_RE
 
 
 class Host:
@@ -121,6 +151,115 @@ class Pack(ToolCase):
         host = Host(self.brain)
         again.register_all(host)
         self.assertEqual(len(host.tools), len(self.host.tools))
+
+
+# Everything the pack may use of the app, checked by hand against the server files of 1.0.0 and 1.1.0. The pack promises to
+# run there, so a name missing from this table needs a way round it in the pack.
+OLDEST_APP = {
+    'conversations': {'group_speakers'},
+    'image_gen': {'MAX_REF_BYTES'},
+    'image_vision': {'MAX_IMAGES', 'connected', 'describe_images', 'not_connected_reason'},
+    'localefmt': {'now', 'tz'},
+    'zalo_cli': {'build_argv', 'check', 'connections', 'direct_command', 'interpret', 'is_timeout', 'pick_connection',
+                 'run', 'run_cli', 'send_files', 'start_install', 'unsafe_for_cmd'},
+    'zalo_personal_channel': {'_goi', 'ket_noi_theo_id'},
+}  # fmt: skip
+
+
+class OldModule:
+    """An app module as the oldest app has it: other names do not exist."""
+
+    def __init__(self, module, names):
+        self._module, self._names = module, names
+
+    def __getattr__(self, name):
+        if name not in self._names:
+            raise AttributeError(f'{self._module.__name__}.{name} is not in the oldest app')
+        return getattr(self._module, name)
+
+
+class OldestApp(ToolCase):
+    def setUp(self):
+        super().setUp()
+        for name, module in list(sys.modules.items()):
+            if name.startswith(PACKAGE + '.'):
+                for core, names in OLDEST_APP.items():
+                    if hasattr(module, core):
+                        self.swap(module, **{core: OldModule(sys.modules[core], names)})
+
+    def test_the_code_names_nothing_newer(self):
+        for file in PLUGIN.rglob('*.py'):
+            tree = ast.parse(file.read_text(encoding='utf-8'))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+                    known = OLDEST_APP.get(node.value.id)
+                    self.assertTrue(known is None or node.attr in known, f'{file.name}: {node.value.id}.{node.attr}')
+            taken = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+            ours = {name for name in taken if (Path(os.environ['NAOTA_OS_DIR']) / 'server' / f'{name}.py').exists()}
+            self.assertLessEqual(ours, set(OLDEST_APP), file.name)
+
+    def test_times_are_written_without_the_newer_helper(self):
+        zone = localefmt.tz()
+        self.answers['group note-list'] = (True, {'items': [{'id': '3', 'createTime': 1790000000000}]}, '')
+        item = self.good('zalo_list_notes', thread_id='5005')['items'][0]
+        self.assertEqual(item['created_at'], datetime.fromtimestamp(1790000000, zone).strftime('%d/%m/%Y %H:%M'))
+        self.answers['group note-edit'] = (True, {'id': '3', 'editTime': 10**30}, '')
+        self.assertEqual(self.good('zalo_edit_note', group_id='5005', note_id='3', title='Lịch')['edited_at'], '')
+
+    def test_a_photo_is_seen_and_kept(self):
+        async def fetch(_link):
+            return b'\xff\xd8\xff', 'jpg'
+
+        self.swap(part('anh.xem'), fetch=fetch)
+        photo = {'type': 'chat.photo', 'senderId': '7001', 'attachment': {'url': 'https://anh.lo-gom.example/a'}}
+        self.live = [{'id': 'co-gio', 'timestamp': 1790000000, **photo}, {'id': 'khong-gio', **photo}]
+        self.answers['group history'] = (True, {'messages': []}, '')
+        images = {i['message_id']: i for i in self.good('zalo_read_images', thread_id='5005')['images']}
+        stamp = datetime.fromtimestamp(1790000000, localefmt.tz())
+        self.assertIn(f'/{stamp:%Y%m%d-%H%M%S}_co-gio.jpg', images['co-gio']['path'])
+        self.assertEqual(images['co-gio']['time'], f'{stamp:%Y-%m-%d %H:%M}')
+        self.assertEqual(images['khong-gio']['time'], '')
+
+    def test_every_tool_runs(self):
+        async def send_files(*_a, **_k):
+            return True, {'success': True}, ''
+
+        self.swap(zalo_cli, send_files=send_files)
+        self.group(u7001='Kim Oanh')
+        self.answers['friend find'] = (True, {'uid': '7001'}, '')
+        self.answers['friend request-status'] = (True, {'is_friend': 1}, '')
+        self.live = [{'id': 'm1', 'type': 'text', 'text': 'chào'}]
+        for name in ('a.png', 'a.pdf'):
+            (self.brain / name).write_bytes(b'x')
+        group, person = {'group_id': '5005'}, {'user_id': '7001'}
+        calls = [
+            ('zalo_send_image', dict(thread_id='5005', paths=['a.png'])),
+            ('zalo_send_image', dict(thread_id='5005', paths=['a.pdf'])),
+            ('zalo_read_images', dict(thread_id='5005')),
+            ('zalo_group_members', dict(thread_id='5005')),
+            ('zalo_send_mention', dict(thread_id='5005', text='ơi', mentions=['Kim Oanh'])),
+            ('zalo_create_note', dict(group, title='Lịch')),
+            ('zalo_list_notes', dict(thread_id='5005')),
+            ('zalo_edit_note', dict(group, note_id='3', title='Lịch')),
+            ('zalo_create_reminder', dict(thread_id='5005', title='Dỡ lò', time='2098-01-02 08:00')),
+            ('zalo_create_poll', dict(group, question='Men gì?', options=['Xanh', 'Nâu'])),
+            ('zalo_find_user', dict(query='0912000111')),
+            ('zalo_find_phones', dict(phones=['0912000111'])),
+            ('zalo_search_friends', dict(name='Oanh')),
+            ('zalo_friend_status', person),
+            ('zalo_friend_requests', {}),
+            ('zalo_sent_friend_requests', {}),
+            ('zalo_friend_aliases', {}),
+            ('zalo_set_friend_alias', dict(person, alias='Cô Vy')),
+            ('zalo_remove_friend_alias', person),
+            ('zalo_add_friend', person),
+            ('zalo_accept_friend', person),
+            ('zalo_reject_friend', person),
+            ('zalo_undo_friend_request', person),
+        ]
+        self.assertEqual({name for name, _args in calls}, set(self.host.tools))
+        for name, args in calls:
+            self.good(name, **args)
 
 
 class Tags(unittest.TestCase):
@@ -236,7 +375,7 @@ class Endings(ToolCase):
     def test_silence_is_unknown_except_for_friend_actions(self):
         self.raw['poll create'] = self.raw['friend accept'] = (0, 'null', '')
         said = self.bad('zalo_create_poll', group_id='5005', question='Men gì?', options=['Xanh', 'Nâu'])
-        self.assertRegex(said, once_ledger._UNSURE_ERROR)
+        self.assertRegex(said, UNSURE)
         self.good('zalo_accept_friend', user_id='700100')
 
     def test_a_crash_after_sending_does_not_read_as_nothing_happened(self):
@@ -246,7 +385,7 @@ class Endings(ToolCase):
 
     def test_slow_reading_is_not_told_as_maybe_done(self):
         self.answers['friend search'] = (False, None, f'quá 60 {zalo_cli.TIMEOUT_MARK}')
-        self.assertNotRegex(self.bad('zalo_search_friends', name='Oanh'), once_ledger._UNSURE_ERROR)
+        self.assertNotRegex(self.bad('zalo_search_friends', name='Oanh'), UNSURE)
 
     def test_old_cli_asks_for_an_update(self):
         self.raw['poll create'] = (1, '', "error: unknown option '--expire'")
@@ -271,7 +410,7 @@ class Endings(ToolCase):
             for outcome in broken:
                 self.raw[command], self.ran[:] = outcome, []
                 said = self.bad(tool, **args)
-                self.assertRegex(said, once_ledger._UNSURE_ERROR, (tool, outcome))
+                self.assertRegex(said, UNSURE, (tool, outcome))
                 self.assertEqual(len(self.ran), 1)
 
     def test_a_real_refusal_is_a_plain_failure(self):
@@ -280,14 +419,14 @@ class Endings(ToolCase):
                 self.raw[command] = (0, '', f'  ✗ {reason}')
                 said = self.bad(tool, **args)
                 self.assertIn(reason, said)
-                self.assertNotRegex(said, once_ledger._UNSURE_ERROR)
+                self.assertNotRegex(said, UNSURE)
 
     def test_a_program_that_never_started_is_a_plain_failure(self):
         async def run(*_a):
             raise FileNotFoundError(2, 'no node')
 
         self.swap(zalo_cli, run=run)
-        self.assertNotRegex(self.bad('zalo_create_poll', **self.POLL), once_ledger._UNSURE_ERROR)
+        self.assertNotRegex(self.bad('zalo_create_poll', **self.POLL), UNSURE)
 
     def test_files_lost_on_the_live_line(self):
         (self.brain / 'gia.pdf').write_bytes(b'x')
@@ -299,10 +438,10 @@ class Endings(ToolCase):
         self.swap(zalo_cli, send_files=send_files)
         for reason in ('gọi tool lỗi: TimeoutError: x', 'gọi tool lỗi: ClosedResourceError: ', 'MCP Zalo trả kết quả lạ: {}'):
             said = self.bad('zalo_send_image', thread_id='7001', paths=['gia.pdf'])
-            self.assertRegex(said, once_ledger._UNSURE_ERROR, reason)
+            self.assertRegex(said, UNSURE, reason)
         reason = 'không chép được file vào hộp gửi Zalo (đĩa đầy)'
         said = self.bad('zalo_send_image', thread_id='7001', paths=['gia.pdf'])
-        self.assertNotRegex(said, once_ledger._UNSURE_ERROR)
+        self.assertNotRegex(said, UNSURE)
 
 
 class Inputs(ToolCase):

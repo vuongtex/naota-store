@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.gis-geoai-ml-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư AI cho bản đồ (GeoAI)"
   en: "GeoAI/ML Engineer"

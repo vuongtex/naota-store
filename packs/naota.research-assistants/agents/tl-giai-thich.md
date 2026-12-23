@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Gặp chữ lạ thì hỏi
+name: "Người giải thích"
 slug: tl-giai-thich
 role: "Gặp chữ lạ lúc đang làm việc thì hỏi: ở đây nó nghĩa là gì, và giờ phải làm gì với nó."
 tags: [Học hỏi, Cá nhân]

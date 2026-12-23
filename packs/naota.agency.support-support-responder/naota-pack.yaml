@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.support-support-responder
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Nhân viên hỗ trợ khách hàng"
   en: "Support Responder"

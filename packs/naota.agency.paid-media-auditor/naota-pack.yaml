@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-auditor
-version: 1.0.3
+version: 1.0.2
 name: {vi: "Chuyên gia soát tài khoản quảng cáo", en: "Paid Media Auditor"}
 description: {vi: "Tiền quảng cáo đi đâu hết mà ít đơn? Agent dò hơn 200 mục trong tài khoản Meta, Google hoặc Microsoft, nói lỗi nào đang đốt tiền và nên sửa cái nào trước. Bạn cần cho nó xem số liệu của tài khoản.",
               en: "Comprehensive paid media auditor who systematically evaluates Google Ads, Microsoft Ads, and Meta accounts across 200+ checkpoints spanning account structure, tracking, bidding, creative, audiences, and competitive positioning. Produces actionable audit reports with prioritized recommendations..."}

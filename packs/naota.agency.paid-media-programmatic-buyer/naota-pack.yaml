@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-programmatic-buyer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia mua quảng cáo hiển thị"
   en: "Programmatic & Display Buyer"

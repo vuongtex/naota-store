@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-agentic-search-optimizer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia tối ưu cho trợ lý AI"
   en: "Agentic Search Optimizer"

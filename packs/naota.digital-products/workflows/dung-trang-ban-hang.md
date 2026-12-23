@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Viết trang bán hàng
+name: "Dựng trang bán hàng"
 slug: dung-trang-ban-hang
 group: Bán hàng
 description: Viết trọn phần chữ cho trang bán một món hàng, dùng đúng thông tin thật chủ shop đưa.

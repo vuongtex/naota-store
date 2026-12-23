@@ -221,5 +221,119 @@ class Release(TempStore):
         self.assertTrue((self.root / "dist" / "naota-demo-2.0.0.zip").is_file())
 
 
+class QuietRepack(Release):
+    """--dong-lai: our own wording changed, so new installs get a new file and nobody is told to update."""
+
+    def released(self, pid="naota.demo"):
+        folder = self.make_pack(pid)
+        shutil.rmtree(folder / "__pycache__")
+        (folder / "docs").mkdir()
+        (folder / "docs" / "NGUON.md").write_text("Where this pack comes from.\n", encoding="utf-8")
+        built, _ = quiet(packer.dong, pid)
+        blob = built.read_bytes()
+        self.write_index([{"id": pid, "version": "1.0.0", "updated": "2026-03-03", "name": {"vi": "Tên mới"},
+                           "description": {"vi": "Mô tả mới", "en": "New text"},
+                           "download": {"url": "dist/" + built.name, "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)}}])
+        return folder, built
+
+    def edit(self, path, old, new):
+        path.write_text(path.read_text(encoding="utf-8").replace(old, new), encoding="utf-8", newline="\n")
+
+    def test_page_and_card_wording(self):
+        folder, first = self.released()
+        first_bytes = first.read_bytes()
+        (folder / "docs" / "NGUON.md").write_text("Where this pack comes from, said better.\n", encoding="utf-8")
+        self.edit(folder / "naota-pack.yaml", "# comment stays", "# a clearer comment")
+        self.edit(folder / "naota-pack.yaml", "Tên mới", "Tên rõ hơn")
+        before = (self.root / "index.json").read_bytes()
+        code, out = self.run_tool("--thu", "--dong-lai", "naota.demo")
+        self.assertEqual((code, (self.root / "index.json").read_bytes()), (0, before))
+        self.assertIn("naota-demo-1.0.0-r2.zip", out)
+        self.assertFalse((self.root / "dist" / "naota-demo-1.0.0-r2.zip").exists())
+        code, out = self.run_tool("--dong-lai", "naota.demo")
+        self.assertEqual(code, 0, out)
+        index = self.read_index()
+        entry = index["packs"][0]
+        second = self.root / "dist" / "naota-demo-1.0.0-r2.zip"
+        blob = second.read_bytes()
+        self.assertEqual((entry["version"], entry["updated"], index["updated"]), ("1.0.0", "2026-03-03", "2026-01-01"))
+        self.assertEqual(entry["download"], {"url": "dist/naota-demo-1.0.0-r2.zip",
+                                             "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)})
+        self.assertEqual(entry["name"], {"vi": "Tên rõ hơn"})
+        self.assertEqual(first.read_bytes(), first_bytes, "the published file is never rewritten")
+        self.assertIn("version: 1.0.0\n", (folder / "naota-pack.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(release.packs_out_of_date(self.root, index), [])
+        # Nothing differs any more: a second call has nothing to pack.
+        code, out = self.run_tool("--dong-lai", "naota.demo")
+        self.assertEqual(code, 1)
+        self.assertFalse((self.root / "dist" / "naota-demo-1.0.0-r3.zip").exists())
+        # The page changes once more: the next free name, the two older files stay.
+        (folder / "docs" / "NGUON.md").write_text("Third wording.\n", encoding="utf-8")
+        self.assertEqual(self.run_tool("--dong-lai", "naota.demo")[0], 0)
+        self.assertEqual(self.read_index()["packs"][0]["download"]["url"], "dist/naota-demo-1.0.0-r3.zip")
+        self.assertEqual(second.read_bytes(), blob)
+        # A real release goes back to the plain name.
+        (folder / "skills" / "a.md").write_text("new advice\n", encoding="utf-8")
+        self.assertEqual(self.run_tool("naota.demo")[0], 0)
+        entry = self.read_index()["packs"][0]
+        self.assertEqual((entry["version"], entry["download"]["url"], entry["updated"]),
+                         ("1.0.1", "dist/naota-demo-1.0.1.zip", "2026-12-22"))
+        self.assertEqual(sorted(p.name for p in (self.root / "dist").iterdir()),
+                         ["naota-demo-1.0.0-r2.zip", "naota-demo-1.0.0-r3.zip", "naota-demo-1.0.0.zip", "naota-demo-1.0.1.zip"])
+
+    def test_refused_when_customers_need_the_change(self):
+        spoil = {
+            "skill text": lambda f: (f / "skills" / "a.md").write_text("other advice\n", encoding="utf-8"),
+            "new file": lambda f: (f / "agents").mkdir() or (f / "agents" / "x.md").write_text("x\n", encoding="utf-8"),
+            "file gone": lambda f: (f / "skills" / "B.md").unlink(),
+            "other doc": lambda f: (f / "docs" / "HUONG-DAN.md").write_text("x\n", encoding="utf-8"),
+            "page gone": lambda f: (f / "docs" / "NGUON.md").unlink() or (f / "skills" / "c.md").write_text("c\n", encoding="utf-8"),
+            "version": lambda f: self.edit(f / "naota-pack.yaml", "version: 1.0.0", "version: 1.0.1"),
+            "compat": lambda f: self.edit(f / "naota-pack.yaml", ">=1.0.0", ">=1.2.0"),
+            "provides": lambda f: self.edit(f / "naota-pack.yaml", "compat:", "provides:\n  skills: [b]\ncompat:"),
+            "license": lambda f: self.edit(f / "naota-pack.yaml", "compat:", "license: MIT\ncompat:"),
+            "replaces": lambda f: self.edit(f / "naota-pack.yaml", "compat:", "replaces: [naota.old]\ncompat:"),
+            "nothing": lambda f: None,
+        }
+        for name, change in spoil.items():
+            with self.subTest(name):
+                self.tearDown()
+                self.setUp()
+                folder, first = self.released()
+                (folder / "docs" / "NGUON.md").write_text("Better words.\n", encoding="utf-8") if name not in ("nothing", "page gone") else None
+                change(folder)
+                before = (self.root / "index.json").read_bytes()
+                code, out = self.run_tool("--dong-lai", "naota.demo")
+                self.assertEqual(code, 1, out)
+                self.assertIn("DỪNG", out)
+                self.assertEqual((self.root / "index.json").read_bytes(), before)
+                self.assertEqual([p.name for p in (self.root / "dist").iterdir()], [first.name])
+
+    def test_refused_without_a_trustworthy_published_file(self):
+        folder, first = self.released()
+        (folder / "docs" / "NGUON.md").write_text("Better words.\n", encoding="utf-8")
+        index = self.read_index()
+        index["packs"][0]["download"]["sha256"] = "0" * 64
+        self.write_index(index["packs"])
+        self.assertEqual(self.run_tool("--dong-lai", "naota.demo")[0], 1)
+        first.unlink()
+        self.assertEqual(self.run_tool("--dong-lai", "naota.demo")[0], 1)
+        self.assertEqual(list((self.root / "dist").iterdir()), [])
+
+    def test_one_bad_pack_stops_all(self):
+        folder, _ = self.released()
+        other = self.make_pack("naota.other")
+        (folder / "docs" / "NGUON.md").write_text("Better words.\n", encoding="utf-8")
+        index = self.read_index()
+        self.write_index(index["packs"] + [{"id": "naota.other", "version": "1.0.0"}])
+        before = (self.root / "index.json").read_bytes()
+        self.assertEqual(self.run_tool("--dong-lai", "naota.demo", "naota.other")[0], 1)
+        self.assertEqual((self.root / "index.json").read_bytes(), before)
+        self.assertFalse((self.root / "dist" / "naota-demo-1.0.0-r2.zip").exists())
+        for flags in (("--dong-lai",), ("--dong-lai", "--lech", "naota.demo"), ("--dong-lai", "--khong-tang", "naota.demo")):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.run_tool(*flags)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

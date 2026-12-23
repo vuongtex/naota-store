@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-fpa-analyst
-version: 1.0.3
+version: 1.0.2
 name:
-  vi: "Chuyên viên kế hoạch và phân tích tài chính (FP&A)"
+  vi: "Chuyên viên kế hoạch tài chính (FP&A)"
   en: "FP&A Analyst"
 description:
   vi: "Đầu năm định chi 100, giờ đã chi 130, vì đâu? Agent chỉ ra khoản nào vượt, đoán mấy tháng tới còn bao nhiêu, và viết thành lời để bạn đem ra họp. Bạn cần đưa số thật cho nó."

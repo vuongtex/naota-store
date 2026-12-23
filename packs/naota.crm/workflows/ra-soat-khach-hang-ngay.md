@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Rà soát khách hàng hằng ngày
+name: "Rà soát khách hàng trong ngày"
 slug: ra-soat-khach-hang-ngay
 status: active
 group: Chăm sóc khách

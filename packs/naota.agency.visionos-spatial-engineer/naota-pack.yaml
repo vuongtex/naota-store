@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.visionos-spatial-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư ứng dụng cho kính Vision Pro"
   en: "visionOS Spatial Engineer"

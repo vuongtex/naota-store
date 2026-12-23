@@ -1,6 +1,6 @@
 {
   "id": "resend",
-  "name": "Resend (gửi email cho khách)",
+  "name": "Resend",
   "description": "Xem thư đã tới tay khách chưa, thư nào bị trả lại, và soạn trước bản tin để bạn duyệt. Hợp với shop hay công ty đang dùng Resend để gửi thư xác nhận đơn, thư chăm sóc, bản tin.",
   "category": "Marketing",
   "icon": "assets/resend.png",

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.unreal-multiplayer-architect
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kiến trúc sư game nhiều người chơi Unreal"
   en: "Unreal Multiplayer Architect"

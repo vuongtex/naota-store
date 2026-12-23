@@ -8,7 +8,6 @@ homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 name:
   vi: "Resend"
-  en: "Resend"
 description:
   vi: "Hỏi NAOTA thư gửi cho khách đã tới nơi chưa, địa chỉ nào bị trả lại, rồi nhờ soạn sẵn bản tin để bạn đọc trước. Dành cho shop, công ty đang gửi email bằng Resend. Mới nối thì NAOTA chỉ xem, chưa gửi gì."
   en: "Ask NAOTA whether your customer emails arrived and which addresses bounced, then have it draft a newsletter for you to read first. For shops and firms that send email with Resend. A new connection can only look; it sends nothing."

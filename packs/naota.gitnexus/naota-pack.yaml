@@ -1,10 +1,10 @@
 format: naota-pack
 spec: 1
 id: naota.gitnexus
-version: 2.0.2
+version: 2.0.1
 name:
-  vi: "GitNexus: cho AI hiểu cả kho mã"
-  en: "GitNexus: your AI reads the whole codebase"
+  vi: "GitNexus: Bản đồ mã nguồn"
+  en: "GitNexus: Code knowledge graph"
 description:
   vi: "Giúp AI hiểu cả một kho mã trước khi sửa: tìm lỗi, xem sửa một chỗ thì ảnh hưởng tới đâu, lên kế hoạch sửa. Chạy `npx gitnexus analyze` trong thư mục mã trước. Chỉ dùng cho việc phi thương mại; dùng để kinh doanh thì phải xin phép tác giả. Skill tải từ GitHub của tác giả lúc bạn bấm Cài."
   en: "Ask \"if I change this function, what breaks?\" and get an answer from a map of your code. Also good for finding your way around a strange project. 12 skills, fetched from the author's GitHub when you install. Not allowed for business or paid work without the author's permission."

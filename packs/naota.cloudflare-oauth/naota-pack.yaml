@@ -3,7 +3,7 @@ spec: 1
 id: naota.cloudflare-oauth
 version: 1.0.4
 name:
-  vi: "Cloudflare (đăng nhập)"
+  vi: "Cloudflare (đăng nhập web)"
 description:
   vi: >-
     Tên miền của shop đang trỏ về đâu, trang web có bao nhiêu lượt xem?

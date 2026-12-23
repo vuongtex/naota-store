@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-sales
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Claude cho Bán hàng"
   en: "Claude for Sales"

@@ -1,6 +1,6 @@
 {
   "id": "shopify",
-  "name": "Shopify: tìm hàng và soạn giỏ",
+  "name": "Shopify",
   "description": "Khách nhắn \"mẫu này còn không, bao nhiêu tiền?\", NAOTA tra ngay trên cửa hàng Shopify của bạn, rồi soạn giỏ có link để bạn gửi lại khách. Còn câu \"hôm nay bán được bao nhiêu?\" thì bạn mở trang quản lý Shopify để xem.",
   "category": "Bán hàng",
   "icon": "assets/shopify.png",

@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Viết bài đăng
+name: "Người viết nội dung"
 slug: nd-viet-bai
 role: Viết bài cho Zalo, fanpage, TikTok, Shopee từ chuyện thật và ảnh thật của shop.
 tags: [Nội dung, Marketing]

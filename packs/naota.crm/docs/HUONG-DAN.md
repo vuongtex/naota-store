@@ -22,7 +22,7 @@ Chị Ngà và tiệm bánh dưới đây là chuyện đặt ra, để bạn d�
 
 Tối thứ Ba, dì Sáu nhắn vào fanpage hỏi bánh hai tầng, lấy Chủ nhật. Chị Ngà đang rửa khuôn nên không thấy.
 
-Sáng thứ Tư, chị vào trang **Trợ lý**, mở quy trình **Rà soát khách hàng hằng ngày** rồi bấm **Chạy ngay**. Trang
+Sáng thứ Tư, chị vào trang **Trợ lý**, mở quy trình **Rà soát khách hàng trong ngày** rồi bấm **Chạy ngay**. Trang
 Naota viết ra để dì Sáu lên đầu, vì bánh có ngày lấy. Mấy tin "cảm ơn tiệm" thì gom vào một dòng cuối. Dưới tên
 dì Sáu là câu nháp:
 
@@ -44,7 +44,7 @@ Suốt câu chuyện, Naota lo phần đọc, tìm và nhắc. Định giá và 
 
 Gõ vào ô chat:
 
-> 7 giờ 30 mỗi sáng, chạy quy trình Rà soát khách hàng hằng ngày rồi báo kết quả cho mình.
+> 7 giờ 30 mỗi sáng, chạy quy trình Rà soát khách hàng trong ngày rồi báo kết quả cho mình.
 
 Naota sẽ hẹn giờ. Bạn xem lại hoặc tắt ở trang **Việc cần làm**. Lúc tới giờ thì máy chạy Naota phải đang bật.
 Thấy giờ bị lệch thì vào **Tuỳ chỉnh**, mục **Giờ theo nơi ở**, chọn lại cho đúng.

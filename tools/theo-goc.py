@@ -6,7 +6,7 @@
     python tools/theo-goc.py --text-only           nobody is watching: write only what needs no reader
     python tools/theo-goc.py --offline             apply edited configs and translations, no network
     python tools/theo-goc.py --offline --index     same, and copy the card texts into index.json
-    python tools/theo-goc.py --viet-lai-trang      release again the packs whose page or manifest remark
+    python tools/theo-goc.py --viet-lai-trang      pack again, quietly, the packs whose page or manifest remark
                                                    is worded the old way (no network; add --check to look first)
 
 A pack text is an order to an AI that can run commands on a customer's machine. So with
@@ -14,8 +14,11 @@ A pack text is an order to an AI that can run commands on a customer's machine. 
 Without that flag the person has decided, and waiting changes are written too.
 
 New wording of the tool's own notes is never a reason for a release. --viet-lai-trang is the one
-deliberate exception: the owner asks for every published page to read the new way. It takes nothing
-from the author's repo, and a pack with any other pending difference is left for the normal run.
+deliberate way to publish it: the owner asks for every published page to read the new way. It keeps
+the version (the app compares version numbers only, so no customer is told to update) and packs the
+same version again as <id>-<version>-r2.zip, then -r3...; index.json points to the new file and the
+old one stays. It takes nothing from the author's repo, and a pack with any other pending
+difference is left for the normal run. The next real release goes back to the plain zip name.
 
 For CI: results go to GITHUB_OUTPUT, and a Markdown page for the reviewer to the file named by
 THEO_GOC_BAO_CAO. Exit code 0 fine, 1 some pack failed, 2 wrong flags.
@@ -416,11 +419,12 @@ def _the_vao_index(kho: tg_kho.Kho, cac_goi: list):
 
 
 def chay_viet_lai_trang(cac_id: list, chi_xem: bool) -> int:
-    """Release again, one patch up, the packs that differ from their zip only in our own wording.
+    """Pack again, under the same version, the packs that differ from their zip only in our own wording.
 
-    Three locks keep the author's content out of it: the folder must equal the zip customers get, the
-    renewed pack must show no difference tg_xet.py counts, and what is released may differ from that
-    zip in the page and the manifest only."""
+    The version, the dates and the card stay as they are: new installs get the new file, nobody who
+    has the pack hears of an update. Three locks keep the author's content out of it: the folder must
+    equal the zip customers get, the renewed pack must show no difference tg_xet.py counts, and what
+    is packed may differ from that zip in the page and the manifest only."""
     kho = tg_kho.Kho(GOC)
     cua_ta = {nd.MANIFEST, nd.TRANG_NGUON}
 
@@ -455,27 +459,30 @@ def chay_viet_lai_trang(cac_id: list, chi_xem: bool) -> int:
             if kho.doc_zip(muc[x.id]) != tep:
                 de_lai.append(f"{x.id}: thư mục gói khác tệp zip đang phát hành")
                 continue
-            so = kho.ban_ke(x.id, so_cu, muc[x.id].get("version"))
-            if xet.y_nghia_manifest(tep, x.id) == xet.y_nghia_manifest(moi, x.id):
-                moi[nd.MANIFEST] = nd.manifest_tu_sinh(c, nd.du_lieu_manifest(c, x), so)
-            else:
+            if so_cu != muc[x.id].get("version"):
+                de_lai.append(f"{x.id}: số bản trong thư mục gói khác index.json")
+                continue
+            if xet.y_nghia_manifest(tep, x.id) != xet.y_nghia_manifest(moi, x.id):
                 # The card of a split pack would come out cut another way. That is not wording of
-                # the page, so the manifest keeps every byte but its version.
-                moi[nd.MANIFEST] = manifest_goi.bump_version_line(tep[nd.MANIFEST].decode("utf-8"), so_cu, so).encode("utf-8")
+                # the page, so the manifest keeps every byte.
+                moi[nd.MANIFEST] = tep[nd.MANIFEST]
+                if moi == tep:
+                    continue
             la = sorted(p for p in set(tep) | set(moi) if tep.get(p) != moi.get(p) and p not in cua_ta)
             if la:
                 raise LoiGoi(f"{x.id}: sẽ đổi cả {la[0]}, không phải chỉ câu chữ")
-            thay.append(tg_kho.Thay(x.id, moi, so, {**muc[x.id], "version": so, "updated": tg_kho.hom_nay()}))
+            # Same version, next free -rN name, same dates: the entry changes in `download` only.
+            thay.append(tg_kho.Thay(x.id, moi, so_cu, dict(muc[x.id]), lan=kho.lan_ke(x.id, so_cu)))
         if thay:
             with kho.chuan_bi(thay, ghi=not chi_xem) as dot:
                 con = {i for i, p in muc.items() if p.get("thuoc_goi") == pid}
-                index = tg_kho.xep_index(idx, pid, {t.id: t.muc for t in thay}, con)
+                index = tg_kho.xep_index(idx, pid, {t.id: t.muc for t in thay}, con, giu_ngay=True)
                 if not chi_xem:
                     dot.ap_dung(index)
-        noi(f"{pid}: {'sẽ ra' if chi_xem else 'đã ra'} bản mới cho {len(thay)} gói, chỉ đổi câu chữ của NAOTA"
-            if thay else f"{pid}: câu chữ đã là bản mới, không ra bản")
+        noi(f"{pid}: {'sẽ đóng lại' if chi_xem else 'đã đóng lại'} {len(thay)} gói, giữ nguyên số bản, chỉ đổi câu chữ của NAOTA"
+            if thay else f"{pid}: câu chữ đã là bản mới, không đóng lại")
         for t in thay[:KE_TOI_DA]:
-            noi(f"    - {t.id} {t.so_ban}")
+            noi(f"    - {t.id} {t.so_ban} ({tg_kho.dong_goi.ten_zip(t.id, t.so_ban, t.lan)})")
         if len(thay) > KE_TOI_DA:
             noi(f"    - và {len(thay) - KE_TOI_DA} gói nữa")
         for dong in de_lai[:KE_TOI_DA]:
@@ -496,7 +503,8 @@ def main(argv=None) -> int:
     ap.add_argument("--offline", action="store_true", help="không dùng mạng, chỉ áp cấu hình và bản dịch")
     ap.add_argument("--index", action="store_true", help="đi cùng --offline: chép cả tên, mô tả vào index.json")
     ap.add_argument("--viet-lai-trang", dest="viet_lai", action="store_true",
-                    help="ra bản mới cho gói chỉ khác câu chữ của NAOTA (trang nguồn, ghi chú đầu manifest); không dùng mạng")
+                    help="đóng lại, giữ nguyên số bản, các gói chỉ khác câu chữ của NAOTA (trang nguồn, ghi chú đầu manifest); "
+                         "khách đang dùng không bị báo cập nhật; không dùng mạng")
     a = ap.parse_args(argv)
     if a.index and not a.offline:
         ap.error("--index chỉ dùng cùng --offline")

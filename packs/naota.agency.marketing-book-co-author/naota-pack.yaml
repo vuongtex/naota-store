@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-book-co-author
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Đồng tác giả viết sách"
   en: "Book Co-Author"

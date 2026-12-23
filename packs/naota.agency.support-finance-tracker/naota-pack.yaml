@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.support-finance-tracker
-version: 1.0.4
+version: 1.0.3
 name:
-  vi: "Người theo dõi thu chi"
+  vi: "Người theo dõi tài chính"
   en: "Finance Tracker"
 description:
   vi: "Tháng tới có đủ tiền trả lương không? Agent xếp tiền vào, tiền ra theo từng tháng, báo khoản nào chi lố, và tính thử nếu mua thêm máy thì bao lâu lấy lại vốn. Việc thuế và sổ sách vẫn nên hỏi kế toán."

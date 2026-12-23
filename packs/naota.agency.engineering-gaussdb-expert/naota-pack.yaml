@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-gaussdb-expert
-version: 1.0.2
+version: 1.0.1
 name: {vi: "Chuyên gia cơ sở dữ liệu GaussDB", en: "GaussDB Expert Engineer"}
 description: {vi: "Thiết kế, tối ưu và vận hành GaussDB, cơ sở dữ liệu doanh nghiệp của Huawei. Giúp dữ liệu chạy nhanh, ổn định và an toàn.",
               en: "Expert database specialist focusing on GaussDB OLTP - Huawei's self-developed enterprise-grade relational database (NOT GaussDB(DWS) OLAP, NOT GaussDB(for openGauss) cloud service, NOT GaussDB(for MySQL)). Covers schema design, distributed table design, query optimization, indexing, Ustore..."}

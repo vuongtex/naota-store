@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.video-use
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Video Use: Dựng video từ cảnh quay thô"
   en: "Video Use: Edit raw footage"

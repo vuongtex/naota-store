@@ -1,6 +1,6 @@
 {
   "id": "webcake-landing-web",
-  "name": "Webcake Landing (đăng nhập trên web)",
+  "name": "Webcake Landing (đăng nhập web)",
   "description": "Nhờ NAOTA dựng trang bán hàng trên Webcake: tả món hàng là có trang nháp, sửa giá, đổi ảnh, thêm khung đặt hàng, tìm lỗi trên trang cũ. Chỉ cần đăng nhập, không cài gì vào máy.",
   "category": "Marketing",
   "group": "webcake",

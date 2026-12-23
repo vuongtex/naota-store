@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-feishu-integration-developer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Lập trình viên tích hợp Feishu (Lark)"
   en: "Feishu Integration Developer"

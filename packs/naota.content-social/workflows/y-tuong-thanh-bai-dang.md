@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Một ý thành một bài đăng
+name: "Từ ý tưởng ra bài đăng"
 slug: y-tuong-thanh-bai-dang
 group: Nội dung
 description: Kể một chuyện ở shop, nhận lại một bài đã soát, chép ra là đăng được.

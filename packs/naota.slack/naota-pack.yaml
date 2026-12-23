@@ -7,8 +7,7 @@ author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 name:
-  vi: Slack
-  en: Slack
+  vi: "Slack"
 description:
   vi: >-
     Hỏi NAOTA xem nhóm đang bàn gì trên Slack: ai chốt việc nào, chủ đề nào còn treo,

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.hospitality-guest-services
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Chăm sóc khách khách sạn, nhà hàng"
   en: "Hospitality Guest Services"

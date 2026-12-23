@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-ai-citation-strategist
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chiến lược gia để AI nhắc tên thương hiệu"
   en: "AI Citation Strategist"

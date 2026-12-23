@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Chuỗi email sau khi khách nhận quà
+name: "Chuỗi email sau tài liệu miễn phí"
 slug: chuoi-email-sau-lead-magnet
 group: Email
 description: Soạn thư giúp người vừa nhận quà dùng được quà; ai dùng xong mới nhận lời mời mua.

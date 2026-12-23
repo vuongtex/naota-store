@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.agentic-identity-trust
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kiến trúc sư danh tính cho trợ lý AI"
   en: "Agentic Identity & Trust Architect"

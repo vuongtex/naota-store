@@ -666,6 +666,61 @@ class StoreFiles(GateCase):
             gate.chinh_chu.doc, gate.chinh_chu.loi_cau_truc = doc, structure
 
 
+class QuietRepack(GateCase):
+    """The same version packed again under <id>-<version>-r2.zip: the card says which file is the one."""
+
+    def repack(self, times=2):
+        folder = self.shop.pack(connector=template())
+        self.shop.release()
+        card = self.shop.card()
+        first = self.root / card["download"]["url"]
+        manifest = folder / "naota-pack.yaml"
+        manifest.write_text(manifest.read_text(encoding="utf-8") + "# the workshop moved its notes\n", encoding="utf-8", newline="\n")
+        target = self.root / "dist" / packer.ten_zip(PACK, card["version"], times)
+        packer.viet_zip(folder, target)
+        blob = target.read_bytes()
+        return card, first, {"url": "dist/" + target.name, "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)}
+
+    def test_the_card_may_point_to_a_repacked_file(self):
+        for times in (2, 3, 12):
+            with self.subTest(times=times):
+                self.fresh()
+                card, first, download = self.repack(times)
+                self.assertEqual(download["url"], f"dist/{PACK.replace('.', '-')}-0.3.0-r{times}.zip")
+                card["download"] = download
+                self.shop.save()
+                self.assertGreen()
+                self.assertTrue(first.is_file(), "the file customers already fetched stays")
+
+    def test_the_older_file_no_longer_matches_the_folder(self):
+        card, first, download = self.repack()
+        self.assertStopped()            # the card still points to the first file
+        self.fresh()
+        card, first, download = self.repack()
+        card["download"] = {**download, "url": "dist/" + first.name}
+        self.shop.save()
+        self.assertStopped()
+
+    def test_packing_names(self):
+        self.assertEqual(packer.ten_zip("naota.bike.desk", "1.2.3"), "naota-bike-desk-1.2.3.zip")
+        self.assertEqual(packer.ten_zip("naota.bike.desk", "1.2.3", 1), "naota-bike-desk-1.2.3.zip")
+        self.assertEqual(packer.ten_zip("naota.bike.desk", "1.2.3", 4), "naota-bike-desk-1.2.3-r4.zip")
+        for bad in (0, -1, True, "2", 2.0, None):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                packer.ten_zip("naota.bike", "1.0.0", bad)
+        shelf = self.root / "dist"
+        shelf.mkdir(exist_ok=True)
+        self.assertEqual(packer.lan_ke("naota.bike", "1.0.0", shelf), 1)
+        (shelf / "naota-bike-1.0.0.zip").write_bytes(b"1")
+        (shelf / "naota-bike-1.0.1-r2.zip").write_bytes(b"other version")
+        (shelf / "naota-bike-shop-1.0.0-r7.zip").write_bytes(b"other pack")
+        self.assertEqual(packer.lan_ke("naota.bike", "1.0.0", shelf), 2)
+        (shelf / "naota-bike-1.0.0-r5.zip").write_bytes(b"5")
+        (shelf / "naota-bike-1.0.0-rx.zip").write_bytes(b"not ours")
+        self.assertEqual(packer.lan_ke("naota.bike", "1.0.0", shelf), 6, "a gap is never filled: that name may have been published")
+        self.assertEqual(packer.lan_ke("naota.bike", "1.0.2", shelf), 1)
+
+
 class NameRules(unittest.TestCase):
     """luat_ten_tool on its own: the same names, without a store around them."""
 

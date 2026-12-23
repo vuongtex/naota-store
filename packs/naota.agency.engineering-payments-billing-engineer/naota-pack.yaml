@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-payments-billing-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư thanh toán và hóa đơn"
   en: "Payments & Billing Engineer"

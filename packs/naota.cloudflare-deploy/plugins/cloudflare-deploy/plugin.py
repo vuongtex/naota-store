@@ -171,7 +171,7 @@ class Territory:
 
             for row in coding_store.danh_sach_thu_muc():
                 with contextlib.suppress(Exception):
-                    place = Path(row['duong_dan'])
+                    place = Path(row['duong_dan']).expanduser()
                     if place.is_absolute():
                         self.areas.append(place.resolve())
 
@@ -183,8 +183,11 @@ class Territory:
         if not text:
             raise Stop('Chưa biết đưa thư mục nào lên. Hãy cho biết đường dẫn của thư mục đó.')
         try:
-            # An absolute `text` simply replaces the brain in this join.
-            folder = ((self.brain or Path('/')) / text).resolve()
+            place = (self.brain or Path('/')) / text  # an absolute `text` replaces the brain here
+            # "~/..." is the home folder. A brain folder that merely starts with "~" keeps its name.
+            if text.startswith('~') and (text[1:2] in ('', '/', '\\') or not place.is_dir()):
+                place = Path(text).expanduser()
+            folder = place.resolve()
             present = folder.is_dir()
         except (OSError, ValueError, RuntimeError) as exc:
             raise Stop(f'Đường dẫn "{text}" không đọc được. Hãy kiểm tra lại cách viết.') from exc
@@ -205,9 +208,15 @@ class Territory:
             real = Path(here).resolve()
             if self.brain and self.brain.is_relative_to(real):
                 raise Stop(
-                    'Chưa đăng gì: thư mục này chứa cả bộ não của bạn. Đăng lên là ai cũng đọc được '
-                    'ghi chú riêng. Hãy chép riêng các tệp của trang web vào một thư mục con, ví dụ '
-                    'web/trang-moi, rồi đăng thư mục con đó.'
+                    'Chưa đăng gì. Thư mục này chứa cả bộ não của bạn, đăng lên là ai cũng đọc được '
+                    'ghi chú riêng. Trước đây có thể vẫn đăng được, nay NAOTA chặn lại để bảo vệ bạn.\n'
+                    'Cách làm tiếp:\n'
+                    '1. Tạo một thư mục con chỉ dành cho trang web, ví dụ web/trang-moi.\n'
+                    '2. Chép các tệp của trang (index.html, ảnh...) vào đó.\n'
+                    '3. Đăng thư mục con đó và giữ tên dự án cũ để địa chỉ web không đổi. Nếu là Worker '
+                    'thì sửa mục assets trong tệp cấu hình, trỏ vào thư mục con đó.\n'
+                    'Nếu bạn từng đăng cả bộ não: vào Cloudflare xóa các lần đăng cũ, và đổi mọi mật khẩu, '
+                    'mã khóa có ghi trong ghi chú.'
                 )
             if real in seen:
                 subdirs.clear()
@@ -221,12 +230,15 @@ class Territory:
         return found
 
 
-def _refuse_secrets(secrets: list, advice: str):
+def _refuse_secrets(secrets: list, *ways_out: str):
     if secrets:
         shown = ', '.join(secrets[:5]) + (' ...' if len(secrets) > 5 else '')
         raise Stop(
-            f'Chưa đăng gì: trong thư mục có tệp giữ mật khẩu hoặc mã khóa ({shown}). Đăng lên là '
-            f'người lạ có thể tải về. {advice}'
+            f'Chưa đăng gì. Trong thư mục có tệp giữ mật khẩu hoặc mã khóa: {shown}. Tệp nào đăng lên '
+            'thì người lạ cũng có thể tải về. Trước đây có thể vẫn đăng được, nay NAOTA chặn lại để bảo '
+            'vệ bạn.\nCách làm tiếp, chọn một:\n'
+            + ''.join(f'{number}. {way}\n' for number, way in enumerate(ways_out, 1))
+            + 'Nếu thư mục này đã từng được đăng: hãy đổi mọi mật khẩu, mã khóa trong tệp đó, vì có thể đã lộ.'
         )
 
 
@@ -638,15 +650,24 @@ def _guard_assets(land: Territory, folder: Path, settings: dict, env: str):
         return
     if not land.allows(public):
         raise Stop(
-            f'Chưa đăng gì: tệp cấu hình muốn đăng thư mục "{assets}", nằm ngoài bộ não và ngoài các '
-            'thư mục làm việc. Nếu thư mục đó đúng là trang web của bạn, hãy mở trang Coding và thêm thư '
-            'mục cha chứa cả nó lẫn dự án này. Nếu không, hãy sửa mục assets trong tệp cấu hình.'
+            f'Chưa đăng gì. Tệp cấu hình của dự án muốn đăng thư mục "{assets}" ({public}). Thư mục đó '
+            'nằm ngoài bộ não và ngoài các thư mục làm việc, nên NAOTA chưa được phép đăng. Trước đây có '
+            'thể vẫn đăng được, nay NAOTA chặn lại để không đăng nhầm tệp khác trên máy.\n'
+            'Cách làm tiếp, chọn một:\n'
+            '1. Thư mục đó đúng là trang web của bạn: mở trang Coding, thêm thư mục cha chứa cả nó lẫn dự '
+            'án này, rồi đăng lại.\n'
+            '2. Chép trang web vào một thư mục con của dự án, ví dụ public, rồi sửa mục assets trong tệp '
+            'cấu hình thành "./public".'
         )
     left_out = _left_out_by_owner(public)
     _refuse_secrets(
         [path for path in land.look_through(public).secrets if not left_out(path)],
-        f'Hãy chuyển tệp đó ra khỏi thư mục "{assets}", hoặc ghi tên tệp vào .assetsignore trong thư '
-        'mục ấy, rồi đăng lại.',
+        f'Chuyển tệp đó ra khỏi thư mục "{assets}" rồi đăng lại.',
+        f'Để tệp ở nguyên chỗ, nhưng bảo Cloudflare bỏ qua: trong thư mục "{assets}", tạo tệp tên '
+        '.assetsignore, ghi hai dòng .env* và .dev.vars* rồi đăng lại. Tệp này có sẵn thì thêm hai dòng '
+        'đó vào cuối và xóa các dòng bắt đầu bằng dấu chấm than.',
+        'Dựng trang web vào một thư mục con riêng, ví dụ dist, sửa mục assets trong tệp cấu hình trỏ vào '
+        'đó, rồi đăng lại.',
     )
 
 
@@ -726,7 +747,10 @@ def ship_pages(job: Job, args: dict, land: Territory) -> dict:
     if not contents.files:
         raise Stop('Thư mục này chưa có tệp nào để đăng. Hãy bỏ các tệp của trang web vào rồi thử lại.')
     _refuse_secrets(
-        contents.secrets, 'Hãy chuyển tệp đó ra ngoài thư mục web, hoặc xóa đi nếu không dùng, rồi đăng lại.'
+        contents.secrets,
+        'Chuyển tệp đó ra ngoài thư mục trang web rồi đăng lại.',
+        'Để tệp ở nguyên chỗ, dựng hoặc chép trang web vào một thư mục con, ví dụ dist, rồi đăng thư mục '
+        'con đó. Giữ tên dự án cũ thì địa chỉ web không đổi.',
     )
 
     result = {

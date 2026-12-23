@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Bài dài thành nhiều bài ngắn
+name: "Bẻ bài dài thành chuỗi post"
 slug: bai-dai-thanh-chuoi-post
 group: Nội dung
 description: Đưa một bài dài, bản ghi video hay buổi livestream, nhận một chuỗi bài ngắn đã soát.

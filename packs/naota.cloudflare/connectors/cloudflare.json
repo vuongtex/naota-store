@@ -1,6 +1,6 @@
 {
   "id": "cloudflare",
-  "name": "Cloudflare (dán khóa API)",
+  "name": "Cloudflare",
   "description": "Nhờ AI kiểm tra và sửa tên miền, bản ghi DNS, Workers, kho file R2 trên Cloudflare bằng lời nói thường. Bạn tự tạo khóa nên tự quyết AI được đụng tới phần nào. Lưu ý: muốn AI xem được tài khoản của bạn, phải chọn mức Được làm hết.",
   "category": "Lập trình",
   "group": "cloudflare",

@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Biến nghề của mình thành món bán qua mạng
+name: "Từ kỹ năng ra sản phẩm số"
 slug: y-tuong-thanh-san-pham-so
 group: Sản phẩm số
 description: Từ một nghề hay một ý tưởng, ra đề xuất món nên bán, gói gì, giá thử và cách thử nhỏ.

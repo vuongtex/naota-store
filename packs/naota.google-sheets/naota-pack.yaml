@@ -4,7 +4,6 @@ id: naota.google-sheets
 version: 1.0.5
 name:
   vi: "Google Sheets"
-  en: "Google Sheets"
 description:
   vi: |-
     Bảng lịch giao hàng, danh sách khách đặt chỗ trong Google Sheets: bạn hỏi thì NAOTA tra, bạn giao thì NAOTA ghi thêm. Cần tạo một tệp khóa trên Google Cloud và chia sẻ thư mục chứa bảng.

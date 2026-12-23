@@ -1,5 +1,5 @@
 slug: cloudflare-deploy
-name: Đưa web lên Cloudflare
+name: "Cloudflare Deploy (Wrangler)"
 name_en: Publish to Cloudflare
 version: 1.0.0
 author: Naota

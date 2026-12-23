@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.macos-spatial-metal-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư đồ họa 3D cho macOS"
   en: "macOS Spatial/Metal Engineer"

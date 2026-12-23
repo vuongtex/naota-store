@@ -4,7 +4,6 @@ id: naota.hostinger
 version: 1.0.8
 name:
   vi: "Hostinger"
-  en: "Hostinger"
 description:
   vi: |-
     Theo dõi website, tên miền, email và máy chủ ở Hostinger bằng cách hỏi NAOTA. Lúc mới nối, NAOTA chỉ xem. Khi bạn nâng mức quyền, nó sửa được thật và có thể mua dịch vụ bằng tiền thật.

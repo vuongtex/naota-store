@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-universal-document-compiler
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia dàn trang tài liệu đa năng"
   en: "Universal Document Compiler"

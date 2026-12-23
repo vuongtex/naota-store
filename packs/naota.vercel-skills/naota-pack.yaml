@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.vercel-skills
-version: 1.0.5
+version: 1.0.4
 name:
   vi: "Vercel: React và làm web"
   en: "Vercel: React and web building"

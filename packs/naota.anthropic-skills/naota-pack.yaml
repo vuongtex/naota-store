@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-skills
-version: 1.0.5
+version: 1.0.4
 name:
   vi: "Anthropic Skills"
   en: "Anthropic Skills"

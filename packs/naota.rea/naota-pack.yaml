@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.rea
-version: 1.0.43
+version: 1.0.42
 name:
   vi: "REA: Phân tích ngược phần mềm"
   en: "REA: Reverse Engineer Anything"

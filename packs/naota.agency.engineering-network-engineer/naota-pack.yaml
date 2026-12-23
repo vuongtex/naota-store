@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-network-engineer
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Kỹ sư mạng"
   en: "Network Engineer"

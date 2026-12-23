@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-civil-engineer
-version: 1.0.2
+version: 1.0.1
 name:
-  vi: "Kỹ sư xây dựng dân dụng"
+  vi: "Kỹ sư xây dựng"
   en: "Civil Engineer"
 description:
   vi: "Tính toán kết cấu, thiết kế nền móng, lập hồ sơ thi công và kiểm tra theo quy chuẩn xây dựng của nhiều nước như Eurocode, ACI, ASCE. Hợp cho dự án quốc tế."

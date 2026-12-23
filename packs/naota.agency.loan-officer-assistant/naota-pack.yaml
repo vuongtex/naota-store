@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.loan-officer-assistant
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Trợ lý cán bộ cho vay"
   en: "Loan Officer Assistant"

@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-salesforce-architect
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kiến trúc sư Salesforce"
   en: "Salesforce Architect"

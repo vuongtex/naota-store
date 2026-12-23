@@ -1,6 +1,6 @@
 {
   "id": "webcake-landing",
-  "name": "Webcake Landing (chạy trên máy cài NAOTA)",
+  "name": "Webcake Landing",
   "description": "Nói món cần bán, NAOTA dựng trang bán hàng hoặc trang nhận đăng ký trong tài khoản Webcake của bạn. Bạn cũng có thể nhờ tìm trang cũ, đổi giá, thay ảnh, thêm một phần mới. Trang vẫn mở được trong Webcake để bạn tự chỉnh.",
   "category": "Marketing",
   "group": "webcake",

@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Hỏi thăm người lâu rồi không mở thư
+name: "Kích hoạt lại danh sách nguội"
 slug: kich-hoat-lai-danh-sach
 group: Email
 description: Viết vài thư cho người từng đồng ý nhận tin mà im lặng lâu, ai không muốn thì cho nghỉ.

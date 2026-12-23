@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-autonomous-optimization-architect
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Kiến trúc sư tự tối ưu hệ thống"
   en: "Autonomous Optimization Architect"

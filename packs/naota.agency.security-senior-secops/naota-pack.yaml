@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-senior-secops
-version: 1.0.4
+version: 1.0.3
 name:
   vi: "Kỹ sư vận hành bảo mật lâu năm"
   en: "Senior SecOps Engineer"

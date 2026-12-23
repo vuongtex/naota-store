@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-ui-finish-gate-reviewer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người duyệt giao diện trước khi ra mắt"
   en: "UI Finish-Gate Reviewer"

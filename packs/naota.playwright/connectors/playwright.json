@@ -1,6 +1,6 @@
 {
   "id": "playwright",
-  "name": "Playwright (AI tự mở trình duyệt)",
+  "name": "Playwright",
   "description": "Nhờ AI mở trang web của bạn, đọc chữ, chụp màn hình và tìm chỗ hỏng. Nếu bạn cho phép, AI còn bấm nút và điền thử đơn như một người khách. Chương trình của Microsoft, không cần mã khoá.",
   "category": "Website",
   "icon": "assets/playwright.png",

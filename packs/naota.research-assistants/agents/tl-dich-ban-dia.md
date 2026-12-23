@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Dịch Việt Anh để mua bán
+name: "Dịch và bản địa hoá"
 slug: tl-dich-ban-dia
 role: Dịch trang nhà cung cấp cho dễ hiểu, viết lại lời bán hàng cho hợp người đọc bên kia.
 tags: [Dịch, Nội dung]

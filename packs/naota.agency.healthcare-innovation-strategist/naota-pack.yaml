@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.healthcare-innovation-strategist
-version: 1.0.2
+version: 1.0.1
 name: {vi: "Chiến lược gia đổi mới y tế", en: "Healthcare Innovation Strategist"}
 description: {vi: "Giúp người sáng lập công ty y tế kể câu chuyện nhất quán cho nhà đầu tư, cơ quan quản lý, bệnh viện và nhà nước. Lời nói đáng tin và khớp với nhau.",
               en: "Strategic narrative architect for healthcare founders operating at the intersection of clinical credibility, healthcare finance, and complex deployment contexts. Maintains narrative coherence across investor, regulatory, sovereign, and clinical audiences. Built for founders who need to translate..."}

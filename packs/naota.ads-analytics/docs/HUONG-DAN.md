@@ -1,4 +1,4 @@
-# Soi tiền quảng cáo: cách dùng
+# Quảng cáo & số liệu: cách dùng
 
 Gói này giúp anh chị trả lời một câu: tiền quảng cáo đang chi có đáng không? Chỉ cần có số, không cần rành quảng cáo.
 

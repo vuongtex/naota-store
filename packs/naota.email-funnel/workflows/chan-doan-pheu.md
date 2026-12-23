@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Tìm chỗ khách bỏ đi
+name: "Chẩn đoán phễu đang rò"
 slug: chan-doan-pheu
 group: Bán hàng
 description: Đếm khách ở từng chặng từ lúc thấy quà tới lúc trả tiền, rồi chọn chỗ nên sửa đầu tiên.

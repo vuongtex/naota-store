@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người viết thư cho khách
+name: "Người viết email"
 slug: em-viet-email
 role: Soạn email cho người đã đồng ý nhận tin của shop. Mỗi thư giúp được một việc, đọc trong chốc lát.
 tags: [Email, Viết nội dung]

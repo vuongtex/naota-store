@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Soát bài trước khi đăng
+name: "Kiểm chứng độc lập (nội dung)"
 slug: nd-kiem-chung
 role: So bài đăng hoặc lịch đăng với lời chủ shop, chỉ ra chỗ sai, chỗ bịa, chỗ quá lời.
 tags: [Nội dung, Kiểm tra]

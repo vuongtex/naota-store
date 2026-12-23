@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.sales-pipeline-analyst
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Người phân tích đơn hàng đang theo"
   en: "Pipeline Analyst"

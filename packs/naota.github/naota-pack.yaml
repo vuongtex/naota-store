@@ -4,7 +4,6 @@ id: naota.github
 version: 1.0.7
 name:
   vi: "GitHub"
-  en: "GitHub"
 description:
   vi: "Theo dõi việc sửa web, phần mềm của bạn trên GitHub: ai vừa đổi gì, lỗi nào chưa xong, bản nào đang chờ duyệt. Khi bạn cho phép, NAOTA sửa mã và ghi việc giúp."
   en: "Follow the work on your website or software on GitHub: what changed, which bugs are open, what waits for review. With your permission, NAOTA can also edit code and file issues."

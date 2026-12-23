@@ -6,9 +6,9 @@
 format: naota-pack
 spec: 1
 id: naota.agency.design-inclusive-visuals-specialist
-version: 1.0.2
+version: 1.0.1
 name:
-  vi: "Chuyên gia hình ảnh cho mọi nhóm người"
+  vi: "Chuyên gia hình ảnh đa dạng"
   en: "Inclusive Visuals Specialist"
 description:
   vi: "Giúp AI tạo ảnh và video thể hiện đúng văn hóa, tôn trọng mọi nhóm người. Tránh các định kiến và hình mẫu rập khuôn mà AI hay mắc."

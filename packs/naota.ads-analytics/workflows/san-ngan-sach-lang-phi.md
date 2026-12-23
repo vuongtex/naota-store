@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Khoản quảng cáo nào nên dừng?
+name: "Săn ngân sách lãng phí"
 slug: san-ngan-sach-lang-phi
 group: Quảng cáo
 description: Đặt tiền từng quảng cáo cạnh số đơn và giá vốn, để chủ shop quyết dừng, sửa hay chờ.

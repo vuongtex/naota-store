@@ -3,8 +3,7 @@ spec: 1
 id: naota.meta-ads-graph
 version: 1.0.5
 name:
-  vi: Meta Ads (Facebook & Instagram)
-  en: Meta Ads (Facebook & Instagram)
+  vi: "Meta Ads (Facebook & Instagram)"
 description:
   vi: >-
     Hỏi một câu là biết quảng cáo Facebook, Instagram tiêu bao nhiêu, bài nào

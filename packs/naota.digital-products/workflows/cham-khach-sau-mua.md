@@ -1,6 +1,6 @@
 ---
 type: workflow
-name: Bộ tin chăm người đã mua
+name: "Chăm khách sau mua"
 slug: cham-khach-sau-mua
 group: Chăm sóc khách
 description: Soạn bộ tin sau khi bán, gồm chỉ cách dùng, đáp lúc khách kẹt hay bực, hỏi ý kiến để sửa hàng.

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-privacy-engineer
-version: 1.0.2
+version: 1.0.1
 name: {vi: "Kỹ sư bảo vệ dữ liệu cá nhân", en: "Privacy Engineer"}
 description: {vi: "Tìm chỗ phần mềm đang giữ thông tin cá nhân của khách. Chỉ giữ dữ liệu cần thiết, làm theo sự đồng ý của khách, tự xóa khi khách yêu cầu hoặc khi hết hạn lưu.",
               en: "Expert privacy engineer who implements privacy in code - PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy..."}

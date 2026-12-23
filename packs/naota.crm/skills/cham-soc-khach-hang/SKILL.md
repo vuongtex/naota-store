@@ -1,5 +1,5 @@
 ---
-name: Chăm sóc khách hàng
+name: "Chăm sóc khách hàng đa kênh"
 description: Tra hộp thư khách của shop, xem ai đang chờ, chuyện cũ với từng người, soạn câu đáp, ghi nhãn, đếm số và lưu sổ khách ra Excel.
 description_en: Look into the shop's customer inbox, see who is waiting and their history, draft replies, label people, count, and save the list for Excel.
 group: Chăm sóc khách

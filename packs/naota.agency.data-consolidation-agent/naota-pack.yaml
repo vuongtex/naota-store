@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.data-consolidation-agent
-version: 1.0.3
+version: 1.0.2
 name:
   vi: "Trợ lý gom số liệu bán hàng"
   en: "Data Consolidation Agent"

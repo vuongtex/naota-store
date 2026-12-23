@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-prompt-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia viết câu lệnh cho AI"
   en: "Prompt Engineer"

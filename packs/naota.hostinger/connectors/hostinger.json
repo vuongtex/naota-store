@@ -28,7 +28,7 @@
     }
   ],
   "requires": {
-    "node": ">=24"
+    "node": ">=20"
   },
   "default_perm": "readonly",
   "tool_meta": {
@@ -56,7 +56,7 @@
       }
     ],
     "guide_url": "https://www.hostinger.com/support/10840865-what-is-hostinger-api/",
-    "guide": "Bạn cần một mã API lấy từ tài khoản Hostinger đang giữ website.\nVào hpanel.hostinger.com, tìm API trong nhóm Dev tools, mở thẻ API tokens và bấm New token.\nĐặt tên, chọn ngày hết hạn, bấm Generate rồi chép mã ngay, vì tải lại trang là mất.\nDán mã vào ô của NAOTA và lưu. Máy chạy NAOTA cần Node.js bản 24 trở lên.\nMuốn cắt quyền của NAOTA, quay lại thẻ API tokens và xóa mã đó.",
+    "guide": "Bạn cần một mã API lấy từ tài khoản Hostinger đang giữ website.\nVào hpanel.hostinger.com, tìm API trong nhóm Dev tools, mở thẻ API tokens và bấm New token.\nĐặt tên, chọn ngày hết hạn, bấm Generate rồi chép mã ngay, vì tải lại trang là mất.\nDán mã vào ô của NAOTA và lưu. Máy chạy NAOTA cần Node.js bản 20 trở lên.\nMuốn cắt quyền của NAOTA, quay lại thẻ API tokens và xóa mã đó.",
     "steps": [
       {
         "text": "Đăng nhập Hostinger bằng tài khoản đang giữ website của bạn. Ở cột bên trái, tìm nhóm Dev tools, bấm API rồi mở thẻ API tokens.",
@@ -73,7 +73,7 @@
         "text": "Dán mã vào ô trên màn hình này rồi lưu. Để mức Chỉ xem và hỏi thử: \"Tên miền nào của tôi sắp hết hạn?\" Sau này muốn cắt quyền của NAOTA, vào lại thẻ API tokens và xóa mã đó."
       },
       {
-        "text": "Nếu báo không khởi động được, hãy xem máy chạy NAOTA đã có Node.js bản 24 trở lên chưa. Đây là phần mềm miễn phí mà kết nối này cần để chạy. Nhờ người cài NAOTA xem giúp nếu bạn không rành.",
+        "text": "Nếu báo không khởi động được, hãy xem máy chạy NAOTA đã có Node.js bản 20 trở lên chưa. Đây là phần mềm miễn phí mà kết nối này cần để chạy. Nhờ người cài NAOTA xem giúp nếu bạn không rành.",
         "link": "https://nodejs.org/en/download",
         "link_label": "Tải Node.js"
       }

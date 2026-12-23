@@ -4,7 +4,6 @@ id: naota.tiktok-ads
 version: 1.0.4
 name:
   vi: "TikTok Ads"
-  en: "TikTok Ads"
 description:
   vi: "Muốn biết tiền quảng cáo TikTok đi đâu, cứ hỏi NAOTA: đã chi bao nhiêu, chiến dịch nào nên xem lại. Chỉ xem số, không sửa quảng cáo. Cần TikTok duyệt quyền trước khi dùng."
   en: "Ask NAOTA where your TikTok ad money goes: how much was spent and which campaigns need a second look. It reads numbers and does not edit ads. TikTok must approve your access first."

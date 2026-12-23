@@ -1,4 +1,4 @@
-# Bán nghề của mình qua mạng: cách dùng
+# Sản phẩm số & bán hàng: cách dùng
 
 Sản phẩm số là món gửi cho khách qua mạng, như file mẫu, sách nhỏ, khóa học. Gói này đi cùng anh chị qua ba chặng: nghĩ ra món, viết trang bán, chăm người đã mua. Đang ở chặng nào thì vào từ chặng đó.
 

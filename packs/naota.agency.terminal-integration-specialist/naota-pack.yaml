@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.terminal-integration-specialist
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Chuyên gia tích hợp cửa sổ dòng lệnh"
   en: "Terminal Integration Specialist"

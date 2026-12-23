@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-threat-detection-engineer
-version: 1.0.2
+version: 1.0.1
 name:
   vi: "Kỹ sư phát hiện tấn công"
   en: "Threat Detection Engineer"

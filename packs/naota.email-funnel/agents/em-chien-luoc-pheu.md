@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Người vẽ đường tới đơn hàng
+name: "Chiến lược phễu"
 slug: em-chien-luoc-pheu
 role: Khách lấy quà rồi im? Hỏi trợ lý này nên gửi gì tiếp, cho ai, và vì sao họ chưa mua.
 tags: [Email, Bán hàng]

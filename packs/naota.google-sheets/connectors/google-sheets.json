@@ -1,6 +1,6 @@
 {
   "id": "google-sheets",
-  "name": "Google Sheets (Google Trang tính)",
+  "name": "Google Sheets",
   "description": "Hỏi số ngay trong bảng của bạn: mai ai làm ca sáng, tối nay còn bàn nào trống, tháng này tiền điện hết bao nhiêu. NAOTA cũng ghi thêm dòng và sửa ô khi bạn giao. Bạn chọn thư mục nào thì chia sẻ thư mục đó.",
   "category": "Văn phòng",
   "group": "google",

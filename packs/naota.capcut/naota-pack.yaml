@@ -4,7 +4,6 @@ id: naota.capcut
 version: 1.0.5
 name:
   vi: "CapCut"
-  en: "CapCut"
 description:
   vi: "Nhờ trợ lý làm ảnh, làm clip ngắn cho bài đăng bằng chính tài khoản CapCut của bạn, rồi mở CapCut để chỉnh tiếp. Làm bằng AI có thể tốn điểm của CapCut. Kết nối đang thử nghiệm."
   en: "Ask your assistant to make images and short clips for your posts with your own CapCut account, then finish them in CapCut. AI work may use CapCut credits. This connection is in beta."

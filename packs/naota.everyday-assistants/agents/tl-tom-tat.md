@@ -1,6 +1,6 @@
 ---
 type: agent
-name: Đọc giúp thứ dài
+name: "Người tóm tắt"
 slug: tl-tom-tat
 role: Đọc ghi âm đã chép ra chữ, biên bản họp, hợp đồng, bài dài, rút lại điều cần biết.
 tags: [Năng suất, Cá nhân]

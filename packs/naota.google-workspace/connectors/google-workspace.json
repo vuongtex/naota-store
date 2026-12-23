@@ -1,6 +1,6 @@
 {
   "id": "google-workspace",
-  "name": "Google Workspace (trọn bộ)",
+  "name": "Google Workspace (Gmail, Lịch, Drive, Docs)",
   "description": "Hỏi một câu, NAOTA tìm giúp trong Gmail, Lịch, Drive, Google Docs, Sheets, Slides, Forms, danh bạ và việc cần làm. Cũng soạn tài liệu, ghi bảng tính, đặt lịch hẹn được. Dùng khi NAOTA cài trên máy tính có màn hình của bạn.",
   "category": "Văn phòng",
   "group": "google",
