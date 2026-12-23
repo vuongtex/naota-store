@@ -74,24 +74,30 @@
     "guide": "Dán tệp JSON.",
     "steps": [
       {
-        "text": "Web phải có sẵn ở đây, bạn là chủ sở hữu.",
+        "text": "Web phải có ở đây, bạn là chủ sở hữu.",
         "link": "https://search.google.com/search-console",
         "link_label": "Mở Search Console"
       },
       {
-        "text": "Chọn hoặc tạo dự án, bấm Enable.",
+        "text": "Chọn hoặc tạo dự án (ngăn chứa đồ trên Google), bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/searchconsole.googleapis.com",
         "link_label": "Bật phần đọc số liệu"
       },
       {
-        "text": "Bấm Create service account, chép email. Bấm vào email: Keys, Add key, Create new key, JSON, Create.",
+        "text": "Bấm Create service account, đặt tên, Done, chép email.",
         "link": "https://console.cloud.google.com/iam-admin/serviceaccounts",
         "link_label": "Tạo tài khoản phụ"
       },
       {
-        "text": "Ở Cài đặt, Người dùng và quyền, thêm email đó, mức Bị hạn chế.",
+        "text": "Bấm email đó, mở Keys, bấm Add key, Create new key, JSON, Create."
+      },
+      {
+        "text": "Chọn web, vào Cài đặt, Người dùng và quyền, thêm email đó, mức Bị hạn chế.",
         "link": "https://search.google.com/search-console/users",
         "link_label": "Thêm người xem"
+      },
+      {
+        "text": "Mở tệp bằng Notepad, chép hết vào ô dưới."
       }
     ]
   },

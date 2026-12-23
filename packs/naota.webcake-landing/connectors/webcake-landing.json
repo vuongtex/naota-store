@@ -87,18 +87,21 @@
       }
     ],
     "guide_url": "https://docs.pancake.biz/landing/st-f7/st-p3?lang=vi",
-    "guide": "Lấy mã ở webcake.io/mcp-remote",
+    "guide": "Theo bước.",
     "steps": [
       {
-        "text": "Đăng nhập, bấm Copy.",
+        "text": "Đăng nhập Webcake của shop, bấm Copy chép link.",
         "link": "https://webcake.io/mcp-remote",
         "link_label": "Mở trang lấy link"
       },
       {
-        "text": "Chép đoạn sau jwt=, dừng trước dấu &."
+        "text": "Dán link vào ghi chú, tìm chữ jwt=."
       },
       {
-        "text": "Dán vào ô JWT bên dưới."
+        "text": "Chép phần sau jwt=, tới trước dấu &."
+      },
+      {
+        "text": "Dán vào ô JWT, bấm Nối vào."
       }
     ]
   },

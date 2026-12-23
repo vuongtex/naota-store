@@ -73,9 +73,15 @@
     "guide": "Dán API Key.",
     "steps": [
       {
-        "text": "Mở Pancake POS, vào trang cá nhân. Bấm Danh sách API Key, Tạo mới, điền Tên API. Dán mã vào ô.",
+        "text": "Mở Pancake POS, vào trang cá nhân, bấm Danh sách API Key.",
         "link": "https://docs.pancake.biz/pos/st-f14/st-p2?lang=vi",
         "link_label": "Xem hình hướng dẫn"
+      },
+      {
+        "text": "Bấm Tạo mới, gõ NAOTA vào ô Tên API."
+      },
+      {
+        "text": "Chép dãy mã hiện ra, dán vào ô bên dưới, bấm Nối vào."
       },
       {
         "text": "Đừng gửi mã cho ai."

@@ -74,24 +74,30 @@
     "guide": "Theo bước.",
     "steps": [
       {
-        "text": "Bấm Create Custom App, đặt tên, bật Bot.",
+        "text": "Bấm Create Custom App, đặt tên ứng dụng.",
         "link": "https://open.larksuite.com/app",
         "link_label": "Mở trang ứng dụng Lark"
       },
       {
-        "text": "Vào Permissions & Scopes, thêm quyền cần dùng. Bảng: bitable:app. Nhóm: im:chat. Nhắn tin: im:message:send_as_bot. Tài liệu: quyền xem Docs."
+        "text": "Trong ứng dụng vừa tạo, tìm phần thêm tính năng rồi bật Bot."
       },
       {
-        "text": "Đọc tin nhóm cần cả im:message:readonly và im:message.group_msg. Nhóm có người ngoài thì không đọc được."
+        "text": "Vào Permissions & Scopes, gõ mã vào ô tìm rồi thêm. Bảng: bitable:app. Nhóm: im:chat. Nhắn tin: im:message:send_as_bot. Tài liệu: quyền xem Docs."
       },
       {
-        "text": "Version Management & Release: phát hành, chờ duyệt. Thêm quyền thì phát hành lại mới chạy."
+        "text": "Muốn đọc tin nhóm, thêm cả im:message:readonly và im:message.group_msg. Nhóm có người ngoài công ty thì không đọc được."
       },
       {
-        "text": "Thêm bot vào nhóm. Với bảng, tài liệu: bấm dấu ba chấm, More, Add Applications."
+        "text": "Vào Version Management & Release, tạo phiên bản, gửi phát hành, chờ quản trị viên duyệt. Sau này thêm quyền thì phải phát hành lại."
       },
       {
-        "text": "Credentials & Basic Info: chép App ID, App Secret."
+        "text": "Mở nhóm chat cần hỏi, thêm bot vào nhóm."
+      },
+      {
+        "text": "Mở bảng, tài liệu cần hỏi, bấm dấu ba chấm góc trên bên phải, More, Add Applications, chọn ứng dụng."
+      },
+      {
+        "text": "Vào Credentials & Basic Info, chép App ID và App Secret, dán vào hai ô."
       }
     ]
   },

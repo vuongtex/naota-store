@@ -71,30 +71,39 @@
     "guide": "Theo bước.",
     "steps": [
       {
-        "text": "Gom bảng vào một thư mục, dán mã thư mục vào ô.",
+        "text": "Tạo thư mục trong Drive, chuyển bảng vào đó.",
         "link": "https://drive.google.com/drive/my-drive",
         "link_label": "Mở Google Drive"
       },
       {
-        "text": "Tạo project, Enable.",
+        "text": "Mở thư mục, chép mã sau /folders/ trên thanh địa chỉ, dán vào ô Mã thư mục."
+      },
+      {
+        "text": "Tạo project (ngăn chứa đồ trên Google), bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/sheets.googleapis.com",
         "link_label": "Bật Google Sheets API"
       },
       {
-        "text": "Vẫn project đó, Enable.",
+        "text": "Vẫn project đó, bấm Enable.",
         "link": "https://console.cloud.google.com/apis/library/drive.googleapis.com",
         "link_label": "Bật Google Drive API"
       },
       {
-        "text": "Bấm Create service account, đặt tên, Done. Chép email, bấm nó, mở Keys, Add key, Create new key, JSON, Create. Tệp .json chỉ tải một lần, mất thì tạo lại.",
+        "text": "Bấm Create service account, đặt tên, Done. Chép email vừa hiện.",
         "link": "https://console.cloud.google.com/iam-admin/serviceaccounts",
         "link_label": "Mở trang tài khoản máy"
       },
       {
-        "text": "Chia sẻ thư mục cho email đó: Người xem, cần ghi thì Người chỉnh sửa."
+        "text": "Chia sẻ thư mục cho email đó: Người xem để hỏi, Người chỉnh sửa để ghi."
       },
       {
-        "text": "Mở tệp .json bằng Notepad, chép hết vào ô khóa."
+        "text": "Về trang tài khoản máy, bấm email đó, Keys, Add key, Create new key, JSON, Create."
+      },
+      {
+        "text": "Tệp .json tải một lần, mất thì tạo khóa mới."
+      },
+      {
+        "text": "Mở tệp bằng Notepad, chép hết, dán vào ô tệp khóa."
       }
     ]
   },

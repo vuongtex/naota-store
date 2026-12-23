@@ -75,24 +75,30 @@
       }
     ],
     "guide_url": "https://business-api.tiktok.com/portal",
-    "guide": "Lấy ba mã ở TikTok.",
+    "guide": "Theo bước.",
     "steps": [
       {
-        "text": "Đăng nhập, bấm Become a Developer.",
+        "text": "Đăng nhập. Lần đầu thì bấm Become a Developer.",
         "link": "https://business-api.tiktok.com/portal",
         "link_label": "Mở trang của TikTok"
       },
       {
-        "text": "Vào My Apps, Create App. Advertiser Redirect URL: http://localhost:8080. Chỉ chọn quyền Read, Reporting. Chờ duyệt vài ngày."
+        "text": "Vào My Apps, bấm Create App. Ô Advertiser Redirect URL điền http://localhost:8080."
       },
       {
-        "text": "Duyệt xong, chép App ID, Secret."
+        "text": "Chỉ chọn quyền Read và Reporting, gửi đi, chờ duyệt vài ngày."
       },
       {
-        "text": "Mở Advertiser authorization URL, bấm Confirm. Trên thanh địa chỉ, chép mã sau auth_code= tới dấu &."
+        "text": "Duyệt xong, mở ứng dụng, chép App ID và Secret vào hai ô đầu."
       },
       {
-        "text": "Nhờ người bạn tin đổi ngay mã đó ra Access Token: https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/"
+        "text": "Mở Advertiser authorization URL ở trang đó, bấm Confirm. Trang báo lỗi cũng không sao. Trên thanh địa chỉ, chép mã sau auth_code= tới dấu &."
+      },
+      {
+        "text": "Gửi App ID, Secret và mã đó, nhờ người rành máy bạn tin đổi ngay ra Access Token: https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/"
+      },
+      {
+        "text": "Dán Access Token vào ô cuối, bấm Nối vào."
       }
     ]
   },
