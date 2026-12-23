@@ -219,9 +219,7 @@ Success criteria:
 5. Report concrete outcomes (files changed, tests, remaining risks).
 6. Exit interactive sessions with Ctrl+C or kill, never `/exit`.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `opencode`, của Nous Research, người viết ghi trong tệp là Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-ai-agents). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/autonomous-ai-agents/opencode
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/autonomous-ai-agents/opencode`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

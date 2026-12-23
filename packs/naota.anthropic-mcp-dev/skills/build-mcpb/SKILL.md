@@ -1,6 +1,6 @@
 ---
 name: build-mcpb
-description: "Pack a local MCP server into a .mcpb file, including a bundled Node or Python runtime, so users install it in one click."
+description: "This skill should be used when the user wants to \"package an MCP server\", \"bundle an MCP\", \"make an MCPB\", \"ship a local MCP server\", \"distribute a local MCP\", discusses \".mcpb files\", mentions bundling a Node or Python runtime with their MCP server, or needs an MCP server that interacts with the local filesystem, desktop apps, or OS and must be installable without the user having Node/Python set up."
 group: "Claude: Làm MCP"
 version: 0.1.0
 ---
@@ -199,13 +199,7 @@ Test on a machine **without** your dev toolchain before shipping. "Works on my m
 - `references/manifest-schema.md` — full `manifest.json` field reference
 - `references/local-security.md` — path traversal, sandboxing, least privilege
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `build-mcpb`, Anthropic viết, dự án claude-plugins-official, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE.txt` của gói naota.anthropic-mcp-dev). Bản gốc: https://github.com/anthropics/claude-plugins-official/tree/f713a7c59b729741282f9c2d9a04e28e2abbd20c/plugins/mcp-server-dev/skills/build-mcpb
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/mcp-server-dev/skills/build-mcpb`. Giấy phép Apache-2.0.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> This skill should be used when the user wants to "package an MCP server", "bundle an MCP", "make an MCPB", "ship a local MCP server", "distribute a local MCP", discusses ".mcpb files", mentions bundling a Node or Python runtime with their MCP server, or needs an MCP server that interacts with the local filesystem, desktop apps, or OS and must be installable without the user having Node/Python set up.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

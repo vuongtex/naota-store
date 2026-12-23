@@ -1,13 +1,13 @@
 ---
 name: founder-cfo
-description: "Work out unit economics before spending: profit per unit, margin, daily break-even, year one by month, cash needed."
+description: "Your CFO. Builds the unit economics of a business before money is spent: what one unit earns after its direct costs, the real profit margin at the planned volume, the break-even point in units a day, year 1 month by month, the cash needed before it pays for itself, how long the startup spend takes to earn back, and what happens if the price drops, sales come in low or costs rise. Every number traces to an input the user can check. Use when the user says \"find the profit margins\", \"do the numbers\", \"is this profitable\", \"break-even\", \"unit economics\", \"how much do I need to start\", or \"run the CFO\"."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[path to numbers.json]"
 ---
 
 # founder-cfo
 
-> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-cfo` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
+> **Thư mục của skill này:** `skills/founder-cfo`, tính từ gốc bộ não. Lệnh nào bên dưới còn nguyên biến CLAUDE_SKILL_DIR chưa được thay bằng đường dẫn thật thì dùng thư mục này. Các skill founder khác nằm ngay bên cạnh, cũng trong `skills/`. Công cụ Python ở đây cần Python 3.8 trở lên, không cần cài thêm thư viện. Trên Windows, đặt `PYTHONIOENCODING=utf-8` trước khi chạy để chữ có dấu không làm công cụ dừng giữa chừng.
 
 The person who asks "and what does that cost?" Margins decide whether a good idea
 is a business. This skill finds them, with every number traceable to an input.
@@ -96,13 +96,7 @@ Add a short section at the top of `founder/cfo.md`, in plain words:
 `/founder-plan` uses these numbers for the verdict; `/founder-pricing` if the
 margin is thin.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-cfo`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-cfo
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-cfo`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Your CFO. Builds the unit economics of a business before money is spent: what one unit earns after its direct costs, the real profit margin at the planned volume, the break-even point in units a day, year 1 month by month, the cash needed before it pays for itself, how long the startup spend takes to earn back, and what happens if the price drops, sales come in low or costs rise. Every number traces to an input the user can check. Use when the user says "find the profit margins", "do the numbers", "is this profitable", "break-even", "unit economics", "how much do I need to start", or "run the CFO".
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối này. Phần thân ở trên là chữ của tác giả.

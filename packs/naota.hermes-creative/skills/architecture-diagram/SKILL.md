@@ -148,9 +148,7 @@ skill_view(name="architecture-diagram", file_path="templates/template.html")
 
 The template contains working examples of every component type (frontend, backend, database, cloud, security), arrow styles (standard, dashed, curved), security groups, region boundaries, and the legend — use it as your structural reference when generating diagrams.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `architecture-diagram`, của Nous Research, người viết ghi trong tệp là Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-creative). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/creative/architecture-diagram
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/architecture-diagram`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

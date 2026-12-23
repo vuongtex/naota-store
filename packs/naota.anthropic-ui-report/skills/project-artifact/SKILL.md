@@ -1,6 +1,6 @@
 ---
 name: project-artifact
-description: "Make and publish a tabbed status page for a big project: goals, workstreams, next steps, risks, open questions, decisions."
+description: "Generate and publish a project status artifact — an opinionated, tabbed status page for a project too big for one update (overview & success criteria, the workstream sequence, next steps, plus background, plan, risks & open questions, and decisions/FAQ when they earn a tab) — published with the built-in Artifact tool to a default-private claude.ai page the user can share with teammates. Use when a piece of work spans several workstreams and you want a shareable overview kept current. Each artifact is backed by a small per-project config in the plugin data dir, so refreshing it re-gathers live state, redeploys the same URL, and reports only the delta. For software projects whose workstreams are PRs, also read swe.md (the X.Y PR-numbering convention; pulling PR state with gh/git; a per-PR detail block). Needs the built-in Artifact tool (claude.ai login). Not for single-PR changes or public docs."
 group: "Claude: Giao diện và báo cáo"
 user-invocable: true
 ---
@@ -261,13 +261,7 @@ worth capturing — but only once you've actually built two or three of that kin
   fill-in comments.
 - `swe.md` — the software-project specialization (read it when the workstreams are PRs).
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `project-artifact`, Anthropic viết, dự án claude-plugins-official, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE.txt` của gói naota.anthropic-ui-report). Bản gốc: https://github.com/anthropics/claude-plugins-official/tree/f713a7c59b729741282f9c2d9a04e28e2abbd20c/plugins/project-artifact/skills/project-artifact
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/project-artifact/skills/project-artifact`. Giấy phép Apache-2.0.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Generate and publish a project status artifact — an opinionated, tabbed status page for a project too big for one update (overview & success criteria, the workstream sequence, next steps, plus background, plan, risks & open questions, and decisions/FAQ when they earn a tab) — published with the built-in Artifact tool to a default-private claude.ai page the user can share with teammates. Use when a piece of work spans several workstreams and you want a shareable overview kept current. Each artifact is backed by a small per-project config in the plugin data dir, so refreshing it re-gathers live state, redeploys the same URL, and reports only the delta. For software projects whose workstreams are PRs, also read swe.md (the X.Y PR-numbering convention; pulling PR state with gh/git; a per-PR detail block). Needs the built-in Artifact tool (claude.ai login). Not for single-PR changes or public docs.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

@@ -1,7 +1,9 @@
 ---
 name: error-handling
-description: "Handle errors well in TypeScript, Python and Go: error types, boundaries, retries, circuit breakers, clear messages for users."
+description: "Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries, circuit breakers, and user-facing error messages. Use when designing error types, retries, circuit breakers, or user-facing failure messages in TypeScript, Python, or Go."
 group: "ECC: Chất lượng code"
+metadata:
+  origin: ECC
 ---
 
 # Error Handling Patterns
@@ -375,13 +377,7 @@ Before merging any code that touches error handling:
 - [ ] Retry logic only retries retriable errors (not 4xx client errors)
 - [ ] React components are wrapped in `ErrorBoundary` for rendering errors
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `error-handling`, Affaan Mustafa viết, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-code-quality). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/error-handling
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/error-handling`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries, circuit breakers, and user-facing error messages. Use when designing error types, retries, circuit breakers, or user-facing failure messages in TypeScript, Python, or Go.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; các ô đầu tệp của tác giả được ghi lại đủ, thứ tự có thể khác bản gốc; thêm khối này. Phần thân ở trên là chữ của tác giả.

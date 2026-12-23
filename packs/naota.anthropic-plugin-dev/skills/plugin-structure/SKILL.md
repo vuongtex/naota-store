@@ -1,6 +1,6 @@
 ---
 name: plugin-structure
-description: "Lay out a Claude Code plugin: plugin.json, folders for commands, agents, skills and hooks, auto-discovery, plugin root path."
+description: "This skill should be used when the user asks to \"create a plugin\", \"scaffold a plugin\", \"understand plugin structure\", \"organize plugin components\", \"set up plugin.json\", \"use ${CLAUDE_PLUGIN_ROOT}\", \"add commands/agents/skills/hooks\", \"configure auto-discovery\", or needs guidance on plugin directory layout, manifest configuration, component organization, file naming conventions, or Claude Code plugin architecture best practices."
 group: "Claude: Làm plugin"
 version: 0.1.0
 ---
@@ -476,13 +476,7 @@ my-plugin/
 
 For detailed examples and advanced patterns, see files in `references/` and `examples/` directories.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `plugin-structure`, Anthropic viết, dự án claude-plugins-official, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE.txt` của gói naota.anthropic-plugin-dev). Bản gốc: https://github.com/anthropics/claude-plugins-official/tree/f713a7c59b729741282f9c2d9a04e28e2abbd20c/plugins/plugin-dev/skills/plugin-structure
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/plugin-dev/skills/plugin-structure`. Giấy phép Apache-2.0.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> This skill should be used when the user asks to "create a plugin", "scaffold a plugin", "understand plugin structure", "organize plugin components", "set up plugin.json", "use ${CLAUDE_PLUGIN_ROOT}", "add commands/agents/skills/hooks", "configure auto-discovery", or needs guidance on plugin directory layout, manifest configuration, component organization, file naming conventions, or Claude Code plugin architecture best practices.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

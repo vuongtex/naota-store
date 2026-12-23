@@ -1,7 +1,11 @@
 ---
 name: prompt-caching-strategy
-description: "Get more prompt cache hits: find which parts of a prompt can be cached and reorder it to lower cost and latency."
+description: "Optimize LLM prompt caching hit rate to reduce API costs and improve latency. Analyzes prompt structure, identifies cacheable vs non-cacheable content, and recommends restructuring to maximize cache reuse. TRIGGER when: user says \"prompt cache\", \"cache hit rate\", \"reduce LLM cost\", \"optimize token usage\", \"cheaper LLM calls\", or asks about prompt caching strategies for OpenAI/Anthropic/other providers. DO NOT TRIGGER when: user just wants to optimize a single prompt's quality (use prompt-optimizer instead), or asks about general caching infrastructure."
 group: "ECC: Agent AI"
+metadata:
+  origin: community
+  author: cyberspace-cs
+  version: "1.0.0"
 ---
 
 # Prompt Caching Strategy
@@ -175,13 +179,7 @@ prefixes can also turn expected savings into higher cost.
 - **context-budget** identifies unnecessary context; caching still consumes it.
 - **cost-aware-llm-pipeline** compares caching with routing, retries and other costs.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `prompt-caching-strategy`, của Affaan Mustafa, người viết ghi trong tệp là cyberspace-cs, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-ai-agents). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/prompt-caching-strategy
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/prompt-caching-strategy`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Optimize LLM prompt caching hit rate to reduce API costs and improve latency. Analyzes prompt structure, identifies cacheable vs non-cacheable content, and recommends restructuring to maximize cache reuse. TRIGGER when: user says "prompt cache", "cache hit rate", "reduce LLM cost", "optimize token usage", "cheaper LLM calls", or asks about prompt caching strategies for OpenAI/Anthropic/other providers. DO NOT TRIGGER when: user just wants to optimize a single prompt's quality (use prompt-optimizer instead), or asks about general caching infrastructure.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; các ô đầu tệp của tác giả được ghi lại đủ, thứ tự có thể khác bản gốc; thêm khối này. Phần thân ở trên là chữ của tác giả.

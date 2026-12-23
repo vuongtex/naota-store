@@ -1,6 +1,6 @@
 ---
 name: record-browser-gif
-description: "Record a browser or web UI demo as a small GIF from captured frames, then attach it to a pull request."
+description: "Record browser or Web UI interaction demos as optimized GIFs using the available built-in browser, state-based frame capture, and deterministic encoding, then attach the GIF to a pull request with `gh --attach`, falling back to a dedicated assets branch where attach cannot apply. Use when asked to make, record, or generate a GIF that demonstrates a browser workflow, and for every pull request that changes product-user-visible GUI behavior, which MUST include a GIF recorded from the pull request's real server and model flow."
 group: "DeepSeek: Soát code"
 ---
 
@@ -133,13 +133,7 @@ Embed the GIF in the pull request body with the raw blob URL; the `?raw=true` su
 
 Never delete or rewrite an assets branch, and never force-push it: merged pull request bodies reference its URLs forever. Append new commits only.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `record-browser-gif`, DeepSeek viết, dự án deepseek-harness, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.deepseek-review). Bản gốc: https://github.com/deepseek-ai/deepseek-harness/tree/4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3/.agents/skills/record-browser-gif
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/record-browser-gif`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Record browser or Web UI interaction demos as optimized GIFs using the available built-in browser, state-based frame capture, and deterministic encoding, then attach the GIF to a pull request with `gh --attach`, falling back to a dedicated assets branch where attach cannot apply. Use when asked to make, record, or generate a GIF that demonstrates a browser workflow, and for every pull request that changes product-user-visible GUI behavior, which MUST include a GIF recorded from the pull request's real server and model flow.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

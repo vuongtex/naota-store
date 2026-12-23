@@ -1,6 +1,6 @@
 ---
 name: competitive-platform-analysis
-description: "First step of a competitor study: pick who counts as a rival, sort them into tiers, filter by score, choose sources to mine."
+description: "Use when scoping a competitive landscape — identifying, categorising, and score-filtering a competitor set before any benchmarking begins. Decides who counts as a competitor, which tier they belong to, and which sources to mine. First step in the three-skill competitive pipeline; precedes benchmark-methodology."
 group: "ECC: Kinh doanh"
 ---
 
@@ -209,13 +209,7 @@ un-hireable" cautionary case to learn from.
 - `brand-discovery` — use first to establish the positioning brief and strategic tension that scopes the competitor set.
 - `benchmark-methodology` — the next step; takes the tiered set and scores each competitor across nine dimensions.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `competitive-platform-analysis`, Affaan Mustafa viết, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-business). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/competitive-platform-analysis
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/competitive-platform-analysis`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Use when scoping a competitive landscape — identifying, categorising, and score-filtering a competitor set before any benchmarking begins. Decides who counts as a competitor, which tier they belong to, and which sources to mine. First step in the three-skill competitive pipeline; precedes benchmark-methodology.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

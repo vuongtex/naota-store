@@ -1,6 +1,6 @@
 ---
 name: imessage-configure
-description: "Check the iMessage channel setup, show who can reach you, and find out why texts are not arriving."
+description: "Check iMessage channel setup and review access policy. Use when the user asks to configure iMessage, asks \"how do I set this up\" or \"who can reach me,\" or wants to know why texts aren't reaching the assistant."
 group: "Claude: Kênh chat"
 user-invocable: true
 allowed-tools:
@@ -82,13 +82,7 @@ everything except self-chat.
 - `access.json` is re-read on every inbound message — policy changes via
   `/imessage:access` take effect immediately, no restart.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `configure`, Anthropic viết, dự án claude-plugins-official, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE.txt` của gói naota.anthropic-chat-channels). Bản gốc: https://github.com/anthropics/claude-plugins-official/tree/f713a7c59b729741282f9c2d9a04e28e2abbd20c/external_plugins/imessage/skills/configure
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `external_plugins/imessage/skills/configure`. Giấy phép Apache-2.0.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `imessage-configure` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Check iMessage channel setup and review access policy. Use when the user asks to configure iMessage, asks "how do I set this up" or "who can reach me," or wants to know why texts aren't reaching the assistant.
+NAOTA đã đổi trong tệp này: tên gốc là `configure`, trong gói là `imessage-configure`; thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

@@ -1,9 +1,9 @@
 {
   "ghi_chu": [
-    "Bộ agent agency-agents của msitarzewski. Mỗi agent là một tệp .md có phần đầu kiểu Claude Code, xếp theo thư mục nhóm.",
-    "Lấy kiểu agents: lời dặn giữ nguyên, kho chỉ thêm vài dòng đầu tệp cho Naota. Có `tach` nên mỗi agent còn thành một gói lẻ trong Store.",
-    "Không lấy integrations/ (bản chuyển cho công cụ khác), strategy/ (sổ tay, không phải agent), examples/ và scripts/.",
-    "Tên và mô tả tiếng Việt nằm ở theo-goc/dich/naota.agency-agents.json."
+    "Tác giả: msitarzewski, giấy phép MIT. Mỗi agent là một tệp .md, xếp trong thư mục theo lĩnh vực.",
+    "tach tạo cho mỗi agent một gói riêng.",
+    "Không lấy integrations/ (bản xuất cho công cụ khác), strategy/, examples/, scripts/.",
+    "Tên và mô tả tiếng Việt nằm ở theo-goc/dich/."
   ],
   "repo": "msitarzewski/agency-agents",
   "ref": "main",

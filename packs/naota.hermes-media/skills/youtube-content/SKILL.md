@@ -83,9 +83,7 @@ After fetching the transcript, format it based on what the user asks for:
 - **No matching language**: retry without `--language` to fetch any available transcript, then note the actual language to the user.
 - **Dependency missing**: run `uv pip install youtube-transcript-api` and retry.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `youtube-content`, của Nous Research, người viết ghi trong tệp là Teknium (teknium1), Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-media). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/media/youtube-content
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/media/youtube-content`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

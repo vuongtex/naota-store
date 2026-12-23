@@ -237,9 +237,7 @@ Report: topic, layout, style, aspect, language, output path, files created.
 4. **Style consistency** — the style definition from the references file must be applied consistently across the entire infographic. Don't mix styles.
 5. **image_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `baoyu-infographic`, của Nous Research, người viết ghi trong tệp là 宝玉 (JimLiu), dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-creative). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/creative/baoyu-infographic
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/creative/baoyu-infographic`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

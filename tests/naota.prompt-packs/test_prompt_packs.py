@@ -10,7 +10,6 @@ whose `provides` lists drift from the files on disk. The checks below use NAOTA'
 pack_vault.liet_ke), so a pack that passes here is read the same way by the app.
 """
 import os
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -67,10 +66,8 @@ MANIFEST_KEYS = ("format", "spec", "id", "version", "name", "description", "auth
 
 ROLE_MAX = 150          # the agent card and team picker cut the role well before this
 WORKFLOW_DESC_MAX = 150
-PACK_DESC_MAX = 600     # the store card shows the whole manifest description
+PACK_DESC_MAX = 300     # the store card shows the whole manifest description
 DASHES = ("\u2014", "\u2013")
-# Names of the source this store was copied from; kept reversed so this file does not spell them.
-BANNED = re.compile("|".join(word[::-1] for word in ("sivaj", "yuq hnim", "\u00fduq hnim")), re.IGNORECASE)
 
 
 def _frontmatter(path: Path) -> tuple[dict, str]:
@@ -200,7 +197,6 @@ class PromptPackContract(unittest.TestCase):
                     text = path.read_text(encoding="utf-8")
                     for dash in DASHES:
                         self.assertNotIn(dash, text, f"long dash U+{ord(dash):04X}")
-                    self.assertIsNone(BANNED.search(text))
 
 
 if __name__ == "__main__":

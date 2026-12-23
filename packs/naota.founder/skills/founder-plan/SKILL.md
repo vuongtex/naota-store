@@ -1,13 +1,13 @@
 ---
 name: founder-plan
-description: "Gather everything the founder skills wrote into one business plan with a computed verdict and a one-page summary."
+description: "Your business planner. Compiles everything the other founder skills wrote (the board's verdict, the competitors, the buyer panel, pricing, the offer, the CFO's numbers, marketing, brand, operations and the launch plan) into one business plan with a verdict at the top that is computed from the numbers, never written by hand: Profitable, Not yet (with the failing numbers) or Incomplete. Adds an executive summary and a one-page version for a partner, lender or investor. Use when the user says \"write my business plan\", \"put it all together\", \"is it profitable\", \"give me the plan\", or at the end of the founder pack."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[--min-buy-rate 0.25]"
 ---
 
 # founder-plan
 
-> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-plan` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
+> **Thư mục của skill này:** `skills/founder-plan`, tính từ gốc bộ não. Lệnh nào bên dưới còn nguyên biến CLAUDE_SKILL_DIR chưa được thay bằng đường dẫn thật thì dùng thư mục này. Các skill founder khác nằm ngay bên cạnh, cũng trong `skills/`. Công cụ Python ở đây cần Python 3.8 trở lên, không cần cài thêm thư viện. Trên Windows, đặt `PYTHONIOENCODING=utf-8` trước khi chạy để chữ có dấu không làm công cụ dừng giữa chừng.
 
 The last step. One document a founder can act on, or hand to a partner or a
 lender, built only from what the pack found.
@@ -82,13 +82,7 @@ the plan, word for word.
 `founder/summary.md`, `founder/business-plan.md`, `founder/one-pager.md`. Then give
 the user the verdict in one line and the one thing to do this week.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-plan`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-plan
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-plan`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Your business planner. Compiles everything the other founder skills wrote (the board's verdict, the competitors, the buyer panel, pricing, the offer, the CFO's numbers, marketing, brand, operations and the launch plan) into one business plan with a verdict at the top that is computed from the numbers, never written by hand: Profitable, Not yet (with the failing numbers) or Incomplete. Adds an executive summary and a one-page version for a partner, lender or investor. Use when the user says "write my business plan", "put it all together", "is it profitable", "give me the plan", or at the end of the founder pack.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối này. Phần thân ở trên là chữ của tác giả.

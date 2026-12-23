@@ -1,95 +1,68 @@
-"""Checker for `plan-names.json`, the table of subscription plan names.
+"""Mã gói (tên thư mục trong packs/) phải viết bằng tiếng Anh, vì khách ở nước khác cũng thấy mã này.
 
-What the file is for: Naota shows the plan a user is on (Claude, ChatGPT through Codex, Grok,
-Antigravity) on the Models page and next to the usage meter. Only Claude Code reports the
-name it sells the plan under. The other CLIs report a short code, and codes lag behind
-renames (Codex `prolite` is the 100 dollar plan). Keeping the table here instead of in the
-app means a rename is a one-line edit in this repo, seen by every machine at its next
-refresh (`server/plan_names.py` in NAOTA reads it and keeps it 6 hours).
-
-A weekly cloud job looks for plan renames and opens a Pull Request against this file. The
-store owner merges it by hand.
-
-Shape the checker enforces (it mirrors what `plan_names.lam_sach` in NAOTA keeps):
-    format          "naota-plan-names"
-    format_version  1
-    updated         YYYY-MM-DD
-    providers       {provider: {code: name}}, provider one of NHA
-    pending         {provider: {code: why}}, codes whose name is not settled yet
-
-A code is lower-case letters, digits and `_`. A name is 1 to 40 characters of letters,
-digits, spaces and `.+-`, starting with a letter or digit and ending with one or with `+`
-(the rule Claude Code uses for its own plan names). A code may not be both named and
-pending: a wrong name is worse than a raw code.
+Cách nhận ra tiếng Việt không dấu: mỗi tiếng của tiếng Việt chỉ có một khuôn rất chặt là âm đầu + vần. Đa số từ
+tiếng Anh không lọt khuôn đó (shop, plan, meter). Trong số tiếng lọt khuôn, tiếng nào mang nét mà tiếng
+Anh gần như không có (kh-, ng-, -nh, vần uo, ao, oi...) hoặc là từ rất hay gặp khi nói chuyện bán hàng thì được tính
+là "rõ ràng tiếng Việt". Mã gói bị chặn khi có từ hai tiếng như vậy trở lên. Chỉ có một thì cho qua: đó thường là
+tên riêng của một hãng (nhanh, sapo, zalo) hoặc một từ tiếng Anh tình cờ giống.
 """
-import json
 import re
 from pathlib import Path
 
-NHA = ("claude", "codex", "grok", "agy")
-MA = re.compile(r"^[a-z0-9_]{1,64}$")
-_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_NAME_EXTRA = " .+-"
+_AM_DAU = ("ngh", "ng", "nh", "kh", "gh", "gi", "ch", "ph", "th", "tr", "qu",
+           "b", "c", "d", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "v", "x", "")
+# Âm chính còn nhận thêm âm cuối, và âm chính đã khép sẵn bằng một bán nguyên âm.
+_VAN_MO = ("a", "e", "i", "o", "u", "y", "ie", "oa", "oe", "oo", "ua", "ue", "uo", "uy", "uye", "ye")
+_VAN_KHEP = ("ai", "ao", "au", "ay", "eo", "eu", "ia", "iu", "oi", "ua", "ui", "uu", "uy", "oai", "oay", "uay",
+             "uoi", "uou", "uya", "ieu", "yeu")
+_AM_CUOI = ("", "c", "ch", "m", "n", "ng", "nh", "p", "t")
+
+_DAU_RAT_VIET = {"kh", "ngh", "ng", "nh", "x"}
+_VAN_RAT_VIET = {"uo", "ao", "au", "oi", "oai", "oay", "uay", "uoi", "uou", "uya", "uye", "ieu", "yeu", "uu", "iu", "eu"}
+# Từ trông bình thường nhưng người bán hàng Việt dùng hằng ngày. Vài từ trùng tiếng Anh (ban, tin, don), nên một
+# mình chúng không đủ để chặn.
+_HAY_GAP = frozenset("ban hang don kho thue sach hoc viec gui nhac mua tro ly soc cham bai lam luu quang tin lich "
+                     "ke toan quan tra thu chi lai von phi sua them dat giao".split())
+
+_TACH = re.compile(r"[a-z]+")
 
 
-def ten_hop_le(value) -> bool:
-    """Whether `value` is an acceptable plan name."""
-    if not isinstance(value, str) or not (0 < len(value) <= 40):
-        return False
-    first, last = value[0], value[-1]
-    if not first.isalnum():
-        return False
-    if len(value) > 1 and not (last.isalnum() or last == "+"):
-        return False
-    return all(ch.isalnum() or ch in _NAME_EXTRA for ch in value)
+def _xe_tieng(tu):
+    """(âm đầu, âm chính, âm cuối) nếu `tu` là một tiếng Việt viết không dấu, không thì None."""
+    for dau in _AM_DAU:
+        if not tu.startswith(dau):
+            continue
+        van = tu[len(dau):]
+        if van in _VAN_KHEP:
+            return dau, van, ""
+        for cuoi in sorted(_AM_CUOI, key=len, reverse=True):
+            chinh = van[:len(van) - len(cuoi)] if cuoi else van
+            if van.endswith(cuoi) and chinh in _VAN_MO:
+                return dau, chinh, cuoi
+    return None
 
 
-def _check_header(doc: dict, label: str) -> list:
-    problems = []
-    if doc.get("format") != "naota-plan-names":
-        problems.append(f"{label}: `format` phải bằng naota-plan-names")
-    if int(doc.get("format_version") or 0) != 1:
-        problems.append(f"{label}: `format_version` phải bằng 1")
-    if not _DATE.match(str(doc.get("updated") or "")):
-        problems.append(f"{label}: `updated` phải viết dạng YYYY-MM-DD")
-    return problems
+def _rat_viet(tu, tieng):
+    dau, chinh, cuoi = tieng
+    return (tu in _HAY_GAP or dau in _DAU_RAT_VIET or (dau == "gi" and chinh) or cuoi == "nh"
+            or chinh in _VAN_RAT_VIET or (chinh == "ie" and cuoi))
 
 
-def _check_table(provider: str, table, label: str) -> list:
-    if provider not in NHA:
-        return [f"{label}: không biết nhà cung cấp `{provider}` (chỉ nhận {', '.join(NHA)})"]
-    if not isinstance(table, dict):
-        return [f"{label}: providers.{provider} phải là bảng mã sang tên"]
-    problems = []
-    for code, name in table.items():
-        if not MA.match(str(code)):
-            problems.append(f"{label}: providers.{provider}: mã `{code}` không đúng mẫu")
-        if not ten_hop_le(name):
-            problems.append(f"{label}: providers.{provider}.{code}: tên `{name}` không đúng mẫu")
-    return problems
+def tieng_viet_trong(ma):
+    """Các từ trong mã gói trông như tiếng Việt không dấu. Rỗng khi mã không bị coi là tiếng Việt."""
+    than = ma[len("naota."):] if ma.startswith("naota.") else ma
+    lot = [(tu, _xe_tieng(tu)) for tu in _TACH.findall(than.lower())]
+    ro = [tu for tu, tieng in lot if tieng and _rat_viet(tu, tieng)]
+    return ro if len(ro) >= 2 else []
 
 
-def kiem(tep: Path) -> list:
-    """All problems found in the file; an empty list means it is fine."""
-    label = tep.name
-    if not tep.is_file():
-        return [f"{label}: không tìm thấy tệp"]
-    try:
-        doc = json.loads(tep.read_text(encoding="utf-8"))
-    except ValueError as exc:
-        return [f"{label}: JSON không đọc được ({exc})"]
-
-    problems = _check_header(doc, label)
-    providers = doc.get("providers")
-    if not isinstance(providers, dict):
-        problems.append(f"{label}: thiếu mục providers")
-        return problems
-    for provider, table in providers.items():
-        problems += _check_table(provider, table, label)
-
-    for provider, waiting in (doc.get("pending") or {}).items():
-        named = providers.get(provider) or {}
-        for code in (waiting or {}):
-            if code in named:
-                problems.append(f"{label}: `{provider}.{code}` đã có tên mà vẫn nằm trong pending")
-    return problems
+def kiem(path):
+    """Lỗi về mã gói của thư mục gói `path` (hoặc của tệp naota-pack.yaml trong đó). Rỗng là ổn."""
+    p = Path(path)
+    ma = p.parent.name if p.suffix in (".yaml", ".yml") else p.name
+    tu = tieng_viet_trong(ma)
+    if not tu:
+        return []
+    return [f"mã gói `{ma}` có chữ tiếng Việt không dấu ({', '.join(tu)}). Khách nước ngoài cũng thấy mã này, nên "
+            "hãy đặt bằng tiếng Anh, ví dụ `naota.customer-care` thay cho `naota.cham-soc-khach`. Tên riêng của hãng "
+            "thì cứ giữ nguyên."]

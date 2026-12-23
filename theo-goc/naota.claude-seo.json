@@ -1,12 +1,13 @@
 {
   "ghi_chu": [
-    "Claude SEO của AgriciDaniel. Skill lấy nguyên văn từ skills/.",
-    "Bộ script Python dùng chung nằm ở gốc repo (scripts/, data/, schema/, requirements.txt). Chúng được `chep_them` vào skills/seo/, đúng chỗ bản cài tay install.sh của tác giả đặt. plugin.json nằm ở skills/seo/.claude-plugin/ để runtime.py nhận ra đây là bản plugin và dựng môi trường Python ở ~/.local/share/claude-seo, không dựng trong bộ não.",
-    "Bỏ seo-image-gen và seo-dataforseo: hai skill này chỉ là bản sao của phần mở rộng cần MCP riêng (nanobanana, DataForSEO), mà gói không mang bộ cài đó. Không lấy agents/: đó là subagent của Claude Code, trùng tên với skill, mỗi cái chỉ bọc lại skill cùng tên.",
-    "`viet_lai` làm đúng việc install.sh làm cho bản cài tay. Naota không có biến CLAUDE_PLUGIN_ROOT (chỉ plugin Claude Code có), nên lệnh \"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" sẽ thành /scripts/claude-seo và chạy lỗi (review PR #53). Lệnh được viết lại theo ${CLAUDE_SKILL_DIR}, là thư mục của skill đang chạy, rồi đi sang skills/seo, nơi có script.",
-    "Gọi qua bash vì Naota cài mọi tệp của gói với quyền 0644 (pack_install.py bỏ qua bit chạy trong zip), gọi thẳng sẽ lỗi 126. Script tự tìm chỗ của nó bằng BASH_SOURCE, nên chạy kiểu này vẫn đúng.",
-    "Từ bản 1.0.2: khi biến rỗng, lệnh lùi về skills/seo tính từ thư mục đang đứng. Lý do: bản Naota đang chạy chưa điền ${CLAUDE_SKILL_DIR} cho engine khác Claude Code (API, Codex, Grok, Antigravity), nên bash thay biến bằng chuỗi rỗng. Thư mục mặc định của terminal Naota và các CLI engine là gốc bộ não, nơi skill nằm trong skills/. Claude Code vẫn điền ${CLAUDE_SKILL_DIR} bằng đường dẫn đầy đủ như cũ.",
-    "Đường dẫn ${CLAUDE_PLUGIN_ROOT}/skills/ đổi thành thư mục bên cạnh của skill."
+    "Tác giả: AgriciDaniel, giấy phép MIT.",
+    "Không lấy seo-image-gen và seo-dataforseo: hai skill này cần extensions/banana và extensions/dataforseo của tác giả, gói không mang theo.",
+    "Không lấy agents/: đó là agent phụ riêng của Claude Code.",
+    "Phần dùng chung (scripts/, data/, schema/, requirements.txt, .claude-plugin/plugin.json) đặt vào skill seo, vì trình khởi chạy của tác giả tìm các tệp nằm cạnh nó. Có plugin.json thì phần chạy của tác giả đặt môi trường Python ở thư mục dữ liệu của người dùng, không đặt trong bộ não.",
+    "NAOTA không đặt biến CLAUDE_PLUGIN_ROOT và ghi tệp đã cài với quyền 0644, tức không có quyền chạy. Claude Code thay chuỗi ${CLAUDE_SKILL_DIR} bằng thư mục thật; bộ não khác có thể để nguyên chuỗi đó.",
+    "viet_lai đổi cách gọi của tác giả để lệnh chạy được trong ba tình huống: thư mục thật đã được thay vào; CLAUDE_SKILL_DIR là biến môi trường; chuỗi còn nguyên, biến không có và đang đứng ở gốc bộ não. Lệnh gọi trình khởi chạy đúng trong cả ba. Đường dẫn sang skill khác viết ${CLAUDE_SKILL_DIR}/../<skill>: ở tình huống thứ ba AI phải tự hiểu thư mục skill là skills/<tên>.",
+    "Sửa viet_lai thì dựng lại packs/naota.claude-seo ngay trong lần đó rồi chạy tests/naota.claude-seo. Chữ mới chỉ tới khách khi gói ra bản.",
+    "Bản mới của tác giả có thêm seo-bing, seo-posthog, seo-shopify (mỗi skill cần một tài khoản hoặc máy chủ bên ngoài) và seo-publish. Lần đồng bộ tới cần một người quyết định lấy hay không."
   ],
   "repo": "AgriciDaniel/claude-seo",
   "ref": "main",
@@ -39,7 +40,10 @@
           "cu": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\"",
           "moi": "bash \"$(d=\"${CLAUDE_SKILL_DIR}\"; echo \"${d:-skills/seo}\")/../seo/scripts/claude-seo\""
         },
-        {"cu": "${CLAUDE_PLUGIN_ROOT}/skills/", "moi": "${CLAUDE_SKILL_DIR}/../"}
+        {
+          "cu": "${CLAUDE_PLUGIN_ROOT}/skills/",
+          "moi": "${CLAUDE_SKILL_DIR}/../"
+        }
       ]
     }
   ]

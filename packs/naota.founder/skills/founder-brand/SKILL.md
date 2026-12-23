@@ -1,6 +1,6 @@
 ---
 name: founder-brand
-description: "Brand the business: a name with trademark, domain and handle checks, the voice, a promise, a tagline, a brief for the look."
+description: "Your brand designer. Names the business (with the trademark, domain and handle checks to run before falling in love with a name), writes the voice, a one-line promise and a tagline, and briefs the look: colours, type, logo and the first things a customer sees, so they match the positioning the marketing director chose. Use when the user says \"name my business\", \"brand this\", \"logo\", \"brand identity\", \"what should it look like\", \"tagline\", or \"brand voice\"."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[name ideas, if any]"
 ---
@@ -64,13 +64,7 @@ and nothing is registered until the user registers it.
 
 `founder/brand.md`. Next: `/founder-ops` and `/founder-launch`.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-brand`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-brand
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-brand`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Your brand designer. Names the business (with the trademark, domain and handle checks to run before falling in love with a name), writes the voice, a one-line promise and a tagline, and briefs the look: colours, type, logo and the first things a customer sees, so they match the positioning the marketing director chose. Use when the user says "name my business", "brand this", "logo", "brand identity", "what should it look like", "tagline", or "brand voice".
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

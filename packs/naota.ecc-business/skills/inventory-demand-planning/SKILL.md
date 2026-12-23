@@ -1,7 +1,15 @@
 ---
 name: inventory-demand-planning
-description: "Plan stock for a retailer with many stores: pick a forecast method, ABC/XYZ groups, safety stock, reorder points, promo effects."
+description: "Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal transition and markdown timing. Use when forecasting demand, setting safety stock, planning replenishment, managing promotions, or optimizing inventory levels."
 group: "ECC: Kinh doanh"
+homepage: "https://github.com/affaan-m/ECC"
+license: Apache-2.0
+metadata:
+  version: "1.0.0"
+  origin: ECC
+  author: evos
+  clawdbot:
+    emoji: ""
 ---
 
 # Inventory Demand Planning
@@ -232,13 +240,7 @@ Track weekly and trend monthly:
 - Pair this skill with your SKU segmentation model, service-level policy, and planner override audit log.
 - Store post-mortems for promotion misses, vendor delays, and forecast overrides next to the planning workflow so the edge cases stay actionable.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `inventory-demand-planning`, của Affaan Mustafa, người viết ghi trong tệp là evos, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE-APACHE-2.0.txt` của gói naota.ecc-business). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/inventory-demand-planning
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/inventory-demand-planning`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal transition and markdown timing. Use when forecasting demand, setting safety stock, planning replenishment, managing promotions, or optimizing inventory levels.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; các ô đầu tệp của tác giả được ghi lại đủ, thứ tự có thể khác bản gốc; thêm khối này. Phần thân ở trên là chữ của tác giả.

@@ -1,6 +1,6 @@
 ---
 name: founder-launch
-description: "A dated launch plan: test with real buyers first, then a countdown with owners and dates, a launch-day sheet, the first month."
+description: "Your launch lead. Builds a dated, step-by-step launch plan: a cheap real-world test first (a waitlist, a pre-sale or a pop-up with a real price, so real buyers confirm what the simulated panel said), then the countdown to opening day with owners and deadlines, the launch-day run sheet, and the first 30 days of what to measure and what to change. Use when the user says \"how do I launch\", \"launch plan\", \"when can I open\", \"launch checklist\", \"go live\", or \"soft open\"."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[target launch date]"
 ---
@@ -59,13 +59,7 @@ days 7, 14 and 30 with the questions to answer.
 `founder/launch.md` with the test, the countdown, the run sheet and the 30-day
 review. Next: `/founder-plan` compiles everything into the business plan.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-launch`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-launch
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-launch`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Your launch lead. Builds a dated, step-by-step launch plan: a cheap real-world test first (a waitlist, a pre-sale or a pop-up with a real price, so real buyers confirm what the simulated panel said), then the countdown to opening day with owners and deadlines, the launch-day run sheet, and the first 30 days of what to measure and what to change. Use when the user says "how do I launch", "launch plan", "when can I open", "launch checklist", "go live", or "soft open".
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

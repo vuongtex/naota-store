@@ -507,9 +507,7 @@ skill maintains. Trade-offs: it owns page generation (replaces the agent's judgm
 creation) and is tuned for small corpora. Use this skill when you want agent-in-the-loop curation;
 use llmwiki when you want batch compile of a source directory.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `llm-wiki`, của Nous Research, người viết ghi trong tệp là Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-research). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/research/llm-wiki
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `optional-skills/research/llm-wiki`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

@@ -11,7 +11,7 @@ name:
   en: "Hermes: Research and tracking"
 description:
   vi: "Nhờ AI canh giá vé, báo khi đối thủ có tin mới, hay tìm nghiên cứu trên arXiv. Có skill buộc nó dẫn nguồn cho từng ý để bạn bấm vào kiểm, và skill gom điều đã đọc thành sổ tra cứu có liên kết. Hermes Agent, 5 skill."
-  en: "5 Hermes Agent skills: search arXiv papers, follow news about competitors, watch prices of products or flights, build a Karpathy-style knowledge wiki, and back every answer with sources you can check."
+  en: "Find information and keep an eye on it: look up arXiv papers, watch competitor news and the price of a product or a flight, answer with sources a reader can check, and turn what you read into a linked set of markdown notes."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

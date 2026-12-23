@@ -13,8 +13,7 @@ description:
     Already chatting with ChatGPT or Claude? This pack lets them use the tools in your NAOTA. Paste one
     address and allow it once. You choose how far they may go and can cut them off at any time.
 author:
-  name: vuongtex
-  url: https://github.com/vuongtex
+  name: Naota
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.gate
 replaces:

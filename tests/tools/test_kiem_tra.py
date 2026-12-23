@@ -1,12 +1,13 @@
-"""Tests for the store checker `tools/kiem-tra.py` on small packs built in a temp folder.
+"""The gate (`tools/kiem-tra.py`) stops what must never reach a customer, and only that.
 
     python tests/tools/test_kiem_tra.py
 
-No NAOTA checkout and no network needed. The helpers that read real store folders
-(`chinh_chu`, `mcp_dong_goi`) are replaced by stubs for the duration of each test, so every
-fixture store is judged on its own content only.
+Every case builds a tiny store for an imaginary bicycle workshop in a temp folder, spoils one thing and asks the
+checker. A case passes when the verdict is right and the fault line starts with the pack id (or the file name)
+that is at fault. The wording of the sentences is free and is not tested.
 """
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -14,510 +15,699 @@ import shutil
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-TOOLS = ROOT / "tools"
+STORE = Path(__file__).resolve().parents[2]
+TOOLS = STORE / "tools"
 sys.path.insert(0, str(TOOLS))
 
 
-def _load(name, file_name):
-    spec = importlib.util.spec_from_file_location(name, TOOLS / file_name)
+def _load(file_name):
+    spec = importlib.util.spec_from_file_location(file_name.replace("-", "_")[:-3] + "_under_test", TOOLS / file_name)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-kt = _load("kiem_tra_under_test", "kiem-tra.py")
-packer = _load("dong_goi_under_test", "dong-goi.py")
+gate = _load("kiem-tra.py")
+packer = _load("dong-goi.py")
 
-PLAN_NAMES = {
-    "format": "naota-plan-names", "format_version": 1, "updated": "2026-12-01",
-    "providers": {"claude": {"pro": "Pro"}, "codex": {}, "grok": {}, "agy": {}},
-    "pending": {},
-}
-PNG = b"\x89PNG\r\n\x1a\n-not-really-an-image"
-
-
-def connector(**extra):
-    base = {
-        "id": "demo", "name": "Demo", "category": "Khác", "description": "Kết nối thử",
-        "transport": "http", "url": "https://api.example.com/mcp", "icon": "assets/logo.png",
-        "tool_meta": {"read": ["get_item", "list_items"], "write": ["create_item", "*"]},
-    }
-    base.update(extra)
-    return base
+LONG_DASH = "\u2014"
+PHOTO = b"\x89PNG\r\n\x1a\n" + b"wheel" * 11
+COMMIT = "5e" * 20
+MCP_URL = gate.mcp_dong_goi.URL_GOC
+WATCH_FILES = gate.chinh_chu.cac_tep
+PACK = "naota.bike-desk"
+OTHER = "naota.spare-parts"
 
 
-class FakeStore:
-    """A minimal store on disk: packs/, dist/, index.json, plan-names.json."""
+def template(**changes):
+    """A connector a careful author would hand in. A value of None removes the field."""
+    con = {"id": "workshop", "name": "Workshop", "category": "Bán hàng", "description": "Sổ sửa xe của tiệm",
+           "transport": "http", "url": "https://workshop.example/mcp", "icon": "assets/wheel.png",
+           "default_perm": "readonly", "risk": "Bot có thể báo huỷ một lịch sửa xe thật.",
+           "tool_meta": {"read": ["find_bike", "show_*"], "write": ["note_repair", "*"], "danger": ["scrap_bike"]}}
+    con.update(changes)
+    return {k: v for k, v in con.items() if v is not None}
 
-    def __init__(self, base: Path):
-        self.root = base
-        (base / "packs").mkdir()
-        (base / "dist").mkdir()
-        self.index = {"format": "naota-pack-index", "format_version": 1, "updated": "2026-12-01",
-                      "packs": []}
-        self.write_json("plan-names.json", PLAN_NAMES)
 
-    def write_json(self, rel, data):
+def levels(read=(), write=(), danger=(), catch_all=True):
+    return {"read": list(read), "write": list(write) + (["*"] if catch_all else []), "danger": list(danger)}
+
+
+def by_npx(*args, **more):
+    return template(transport="stdio", url=None, command="npx", args=list(args), **more)
+
+
+class Shop:
+    """A store on disk: packs, their zips and the catalog. Written by hand so the checker is the only judge."""
+
+    def __init__(self, root):
+        self.root = root
+        for name in ("packs", "dist", "mcp", "chinh-chu", "theo-goc"):
+            (root / name).mkdir()
+        self.catalog = {"format": "naota-pack-index", "format_version": 1, "updated": "2026-12-23", "packs": []}
+        self.write("plan-names.json", {"format": "naota-plan-names", "format_version": 1, "updated": "2026-12-01",
+                                       "providers": {"claude": {"max_5x": "Max 5x"}}, "pending": {}})
+        self.write("mcp/nguon.json", {"_doc": "thử", "mcp": []})
+
+    def write(self, rel, content):
         path = self.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if isinstance(content, bytes):
+            path.write_bytes(content)
+        else:
+            text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False, indent=2)
+            path.write_text(text, encoding="utf-8", newline="\n")
+        return path
 
-    def add_pack(self, pid, con=None, manifest_extra="", kind=None, entry_extra=None, version="1.0.0"):
-        folder = self.root / "packs" / pid
-        (folder / "skills" / "demo").mkdir(parents=True)
-        (folder / "skills" / "demo" / "SKILL.md").write_text("---\nname: demo\n---\nLàm thử.\n", encoding="utf-8")
-        provides = "provides:\n  skills: [skills/demo]\n"
-        if con is not None:
-            (folder / "connectors").mkdir()
-            (folder / "assets").mkdir()
-            (folder / "assets" / "logo.png").write_bytes(PNG)
-            (folder / "connectors" / "demo.json").write_text(json.dumps(con, ensure_ascii=False), encoding="utf-8")
-            provides = "provides:\n  connectors: [connectors/demo.json]\n"
-        (folder / "naota-pack.yaml").write_text(
-            "format: naota-pack\nspec: 1\n"
-            f"id: {pid}\nversion: {version}\n"
-            "name:\n  vi: Gói thử\n  en: Test pack\n"
-            "description: {vi: \"Mô tả thử\"}\n"
-            + manifest_extra + provides, encoding="utf-8")
-        entry = {"id": pid, "kind": kind or ("connector" if con is not None else "skill"),
-                 "name": {"vi": "Gói thử", "en": "Test pack"}, "description": {"vi": "Mô tả thử"},
-                 "version": version}
-        if con is not None:
-            entry["icon"] = f"packs/{pid}/assets/logo.png"
-        entry.update(entry_extra or {})
-        self.index["packs"].append(entry)
-        return folder
+    def pack(self, pid=PACK, connector=None, extra_yaml="", card=None, files=None, kind=None):
+        """A pack folder and its catalog entry. Without a connector it is a skill pack."""
+        if connector is None:
+            provides, card_provides = "provides: {skills: [skills/true-a-wheel]}\n", {"skills": ["true-a-wheel"]}
+            content = {"skills/true-a-wheel/SKILL.md": "---\nname: true-a-wheel\n---\nCân lại vành xe.\n"}
+        else:
+            provides, card_provides = "provides:\n  connectors:\n    - connectors/workshop.json\n", {"connectors": ["workshop"]}
+            content = {"connectors/workshop.json": connector if isinstance(connector, str) else json.dumps(connector, ensure_ascii=False),
+                       "assets/wheel.png": PHOTO}
+        content["naota-pack.yaml"] = (
+            f"format: naota-pack\nspec: 1\nid: {pid}\nversion: 0.3.0\n"
+            'name:\n  vi: "Bàn sửa xe"\n  en: "Bike desk"\n'
+            'description:\n  vi: "Ghi xe vào sửa, nhắc khách tới lấy"\n  en: "Log repairs"\n'
+            "author:\n  name: Tâm\nlicense: Apache-2.0\n" + extra_yaml + provides)
+        content.update(files or {})
+        for rel, value in content.items():
+            self.write(f"packs/{pid}/{rel}", value)
+        entry = {"id": pid, "kind": kind or ("connector" if connector is not None else "skill"), "version": "0.3.0",
+                 "name": {"vi": "Bàn sửa xe", "en": "Bike desk"},
+                 "description": {"vi": "Ghi xe vào sửa, nhắc khách tới lấy", "en": "Log repairs"},
+                 "author": {"name": "Tâm"}, "license": "Apache-2.0", "provides": card_provides}
+        if connector is not None:
+            entry["icon"] = f"packs/{pid}/assets/wheel.png"
+        entry.update(card or {})
+        self.catalog["packs"].append(entry)
+        return self.root / "packs" / pid
 
-    def build(self):
-        """Zip every pack and write index.json with matching download data."""
-        packer.GOC, packer.NGUON, packer.RA = self.root, self.root / "packs", self.root / "dist"
-        for entry in self.index["packs"]:
-            if not (self.root / "packs" / entry["id"]).is_dir():
-                continue
-            with contextlib.redirect_stdout(io.StringIO()):
-                zip_path = packer.dong(entry["id"])
-            import hashlib
-            blob = zip_path.read_bytes()
-            entry["download"] = {"url": "dist/" + zip_path.name,
-                                 "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)}
-        self.write_json("index.json", self.index)
+    def card(self, pid=PACK):
+        return next(e for e in self.catalog["packs"] if e["id"] == pid)
 
-    def check(self):
-        problems, _, _ = kt.kiem_kho(self.root)
-        return problems
+    def release(self):
+        """Zip every pack with the real packer and fill in `download`."""
+        for entry in self.catalog["packs"]:
+            folder = self.root / "packs" / entry["id"]
+            if folder.is_dir() and "download" not in entry:
+                target = self.root / "dist" / packer.ten_zip(entry["id"], entry["version"])
+                packer.viet_zip(folder, target)
+                blob = target.read_bytes()
+                entry["download"] = {"url": "dist/" + target.name, "sha256": hashlib.sha256(blob).hexdigest(), "size": len(blob)}
+        self.save()
+
+    def save(self):
+        self.write("index.json", self.catalog)
 
 
-class Base(unittest.TestCase):
+class GateCase(unittest.TestCase):
     def setUp(self):
-        self._tmp = tempfile.mkdtemp(prefix="kiem-tra-")
-        self.store = FakeStore(Path(self._tmp))
-        # Stub the helpers that would otherwise look at the real store.
-        self._saved = []
-        self._stub(kt.chinh_chu, "cac_tep", lambda: [])
-        self._stub(kt.mcp_dong_goi, "doi_chieu", lambda: [])
-        self._stub(kt.mcp_dong_goi, "doc_nguon", lambda: [{"ten": "known"}])
-        self._stub(kt.mcp_dong_goi, "ten_tep", lambda m: m["ten"] + ".tgz")
-        self._stub(kt.mcp_dong_goi, "tep_tu_args",
-                   lambda args: next((a.rsplit("/", 1)[-1] for a in (args or []) if "/mcp/" in str(a)), ""))
-
-    def _stub(self, module, name, value):
-        self._saved.append((module, name, getattr(module, name)))
-        setattr(module, name, value)
+        self.root = Path(tempfile.mkdtemp(prefix="cong-soat-")).resolve()
+        self.shop = Shop(self.root)
+        self.shop.pack(OTHER)          # a good neighbour: its faults would show a check leaking across packs
+        # The watch-file module looks beside its own file; point it at the store under test.
+        gate.chinh_chu.cac_tep = lambda: sorted((self.root / "chinh-chu").glob("*.json"))
 
     def tearDown(self):
-        for module, name, value in reversed(self._saved):
-            setattr(module, name, value)
-        shutil.rmtree(self._tmp, ignore_errors=True)
+        gate.chinh_chu.cac_tep = WATCH_FILES
+        shutil.rmtree(self.root, ignore_errors=True)
 
-    def assertFlags(self, problems, *needles):
-        text = "\n".join(problems)
-        for needle in needles:
-            self.assertIn(needle, text, f"expected a problem mentioning {needle!r}, got:\n{text}")
+    def fresh(self):
+        """Throw the store away and start a new one, for the next case of a table."""
+        self.tearDown()
+        self.setUp()
 
-    def assertClean(self, problems):
-        self.assertEqual(problems, [], "\n".join(problems))
+    def verdict(self, then=None):
+        """Release what is not released yet, run `then` (spoiling after the release), ask the checker."""
+        self.shop.release()
+        if then:
+            then()
+        faults, packs, cards = gate.kiem_kho(self.root)
+        return faults
+
+    def assertGreen(self, then=None):
+        faults = self.verdict(then)
+        self.assertEqual(faults, [])
+
+    def assertStopped(self, who=PACK, then=None):
+        faults = self.verdict(then)
+        mine = [f for f in faults if f.startswith(who + ":")]
+        self.assertTrue(mine, f"expected a fault line for {who}, got {faults}")
+        leaked = [f for f in faults if f.startswith(OTHER + ":")]
+        self.assertEqual(leaked, [], "the good pack was blamed")
+        return mine
+
+    def with_template(self, **changes):
+        self.shop.pack(connector=template(**changes))
 
 
-class CleanStore(Base):
-    def test_valid_store_passes(self):
-        self.store.add_pack("naota.demo", connector())
-        self.store.add_pack("naota.notes")
-        self.store.build()
-        self.assertClean(self.store.check())
+class Levels(GateCase):
+    """A bot must not spend money or do harm without being asked."""
 
-    def test_cli_prints_green_and_exit_code(self):
-        # The real store may be mid-edit; only the output contract is checked here.
-        self.store.add_pack("naota.demo", connector())
-        self.store.build()
-        original = kt.GOC
-        kt.GOC = self.store.root
+    def test_a_careful_template_passes(self):
+        self.with_template()
+        self.assertGreen()
+
+    def test_money_tools_belong_in_danger_and_nowhere_else(self):
+        for name in ("pay_mechanic", "refund_deposit", "buyTyres", "wallet_topup", "chuyen_khoan"):
+            for group in ("read", "write"):
+                with self.subTest(name=name, group=group):
+                    self.fresh()
+                    self.with_template(tool_meta=levels(**{group: [name]}))
+                    self.assertStopped()
+        self.fresh()
+        self.with_template(tool_meta=levels(danger=["pay_mechanic", "refund_deposit"]))
+        self.assertGreen()
+
+    def test_nobody_can_wave_a_money_tool_through(self):
+        self.with_template(tool_meta=levels(write=["pay_mechanic"]), ghi_da_can_nhac=["pay_mechanic"])
+        self.assertStopped()
+
+    def test_a_money_name_among_the_reviewed_is_a_fault_by_itself(self):
+        self.with_template(ghi_da_can_nhac=["refund_everyone"])
+        self.assertStopped()
+
+    def test_harmful_names_need_danger_or_a_reviewer(self):
+        for name in ("delete_ticket", "send_reminder", "runJob", "place_order"):
+            with self.subTest(name=name):
+                self.fresh()
+                self.with_template(tool_meta=levels(write=[name]))
+                self.assertStopped()
+        self.fresh()
+        self.with_template(tool_meta=levels(write=["remove_sticker", "remove_frame"]), ghi_da_can_nhac=["remove_sticker"])
+        mine = self.assertStopped()
+        self.assertTrue(any("remove_frame" in f for f in mine))
+        self.assertFalse(any("`remove_sticker`" in f and "remove_frame" not in f for f in mine), "the reviewed name was blamed")
+
+    def test_a_reviewed_harmful_name_passes(self):
+        self.with_template(tool_meta=levels(read=["get_post_count"], write=["remove_sticker"]),
+                           ghi_da_can_nhac=["remove_sticker", "GET_POST_COUNT"])
+        self.assertGreen()
+
+    def test_look_ups_and_look_alikes_pass(self):
+        self.with_template(tool_meta=levels(read=["get_order", "list_invoices", "runtime_info", "list_payouts"],
+                                            write=["reorder_queue", "payload_preview", "dropdown_values"]))
+        self.assertGreen()
+
+    def test_tools_the_vendor_adds_later_never_count_as_reads(self):
+        for meta in (levels(read=["find_bike"], write=["note_repair"], catch_all=False), levels(read=["*"]),
+                     levels(read=["*bike*"]), levels(read=["**"]), None, ["*"]):
+            with self.subTest(meta=meta):
+                self.fresh()
+                self.with_template(tool_meta=meta)
+                self.assertStopped()
+        self.fresh()
+        self.with_template(tool_meta={"read": ["find_*", "*_seen", "check_*_status"], "danger": ["*"]})
+        self.assertGreen()
+
+    def test_patterns_that_let_a_whole_family_through(self):
+        for group, pattern in (("write", "pay_*"), ("write", "*_refund"), ("read", "*payment*"), ("read", "delete_*"),
+                               ("read", "send_*")):
+            with self.subTest(pattern=pattern, group=group):
+                self.fresh()
+                self.with_template(tool_meta=levels(**{group: [pattern]}))
+                self.assertStopped()
+        self.fresh()
+        # A harmful family among the writes is the author's call: live templates rely on it.
+        self.with_template(tool_meta=levels(write=["remove_*"], danger=["delete_*", "pay_*"]))
+        self.assertGreen()
+
+    def test_a_danger_tool_that_a_read_entry_also_catches(self):
+        for read in (["find_*"], ["Find_And_Mail"]):
+            with self.subTest(read=read):
+                self.fresh()
+                self.with_template(tool_meta=levels(read=read, danger=["find_and_mail"]))
+                self.assertStopped()
+
+    def test_danger_needs_a_word_for_the_owner(self):
+        self.with_template(risk="   ")
+        self.assertStopped()
+
+    def test_nothing_dangerous_needs_no_risk_text(self):
+        self.with_template(risk=None, tool_meta=levels(read=["find_bike"]))
+        self.assertGreen()
+
+    def test_default_level(self):
+        for value in ("full", "Full", "", True, 2):
+            with self.subTest(value=value):
+                self.fresh()
+                self.with_template(default_perm=value)
+                self.assertStopped()
+        for value in ("safe", "readonly", None):
+            with self.subTest(value=value):
+                self.fresh()
+                self.with_template(default_perm=value)
+                self.assertGreen()
+
+
+class Templates(GateCase):
+    """Nothing leaks, every button works, no unreleased code runs."""
+
+    def test_credentials_in_the_address(self):
+        for url in ("https://w.example/mcp?token=1", "https://w.example/mcp?a=1&Api_Key=2", "https://w.example/mcp?jwt=1",
+                    "https://w.example/mcp?access_token=1", "https://w.example/mcp?PASSWORD=1", "https://w.example/mcp?secret=1",
+                    "https://tam:khoa@w.example/mcp"):
+            with self.subTest(url=url):
+                self.fresh()
+                self.with_template(url=url)
+                self.assertStopped()
+        self.fresh()
+        self.with_template(url="https://w.example/mcp?view=repairs&page=2")
+        self.assertGreen()
+
+    def test_fields_the_card_needs(self):
+        for field in ("id", "name", "category", "description", "transport"):
+            with self.subTest(field=field):
+                self.fresh()
+                self.with_template(**{field: None})
+                self.assertStopped()
+
+    def test_files_that_are_not_a_template(self):
+        for text in ("{bike", "[]", '"workshop"'):
+            with self.subTest(text=text):
+                self.fresh()
+                self.shop.pack(connector=text)
+                self.assertStopped()
+        self.fresh()
+        folder = self.shop.pack(connector=template())
+        (folder / "connectors/workshop.json").unlink()
+        self.assertStopped()
+
+    def test_icons(self):
+        for icon in ("/static/wheel.png", "assets/wheel.svg", "WHEEL.SVG", "assets/missing.png", ""):
+            with self.subTest(icon=icon):
+                self.fresh()
+                self.with_template(icon=icon)
+                self.assertStopped()
+        self.fresh()
+        self.with_template(icon="bicycle")
+        self.assertGreen()
+
+    def test_code_must_be_a_release_that_follows_latest(self):
+        for args in (["-y", "workshop-mcp"], ["-y", "workshop-mcp@2.1.0"], ["-y", "git+https://git.example/workshop"],
+                     ["-y"], ["-y", "../workshop"]):
+            with self.subTest(args=args):
+                self.fresh()
+                self.shop.pack(connector=by_npx(*args))
+                self.assertStopped()
+        self.fresh()
+        self.shop.pack(connector=by_npx("-y", "workshop-mcp@2.1.0"))
+        self.assertTrue(any("workshop-mcp@latest" in f for f in self.assertStopped()), "the fault should show what to write")
+
+    def test_latest_or_a_written_reason(self):
+        self.shop.pack(connector=by_npx("-y", "workshop-mcp@latest"))
+        self.shop.pack("naota.bike-pinned", by_npx("-y", "workshop-mcp@2.1.0", ngoai_le_ban_chinh_thuc="Bản 2.2 in sai phiếu."))
+        self.assertGreen()
+
+    def test_old_commands(self):
+        now = ["-y", "workshop-mcp@latest"]
+        for old in ({"command": "npx"}, {"command": "npx", "args": "-y workshop"}, "npx workshop", {"command": "npx", "args": now}):
+            with self.subTest(old=old):
+                self.fresh()
+                self.shop.pack(connector=by_npx(*now, lenh_cu=[old]))
+                self.assertStopped()
+        self.fresh()
+        self.shop.pack(connector=by_npx(*now, lenh_cu=[{"command": "npx", "args": ["-y", "workshop-mcp"]}]))
+        self.assertGreen()
+
+
+class OwnServers(GateCase):
+    """Connectors on a file the store hosts in mcp/."""
+
+    def setUp(self):
+        super().setUp()
+        self.files = [f"spoke-mcp-1.0.0-{COMMIT[:7]}.tgz", f"spoke-mcp-1.1.0-{COMMIT[:7]}.tgz"]
+        sums = []
+        for name in self.files:
+            self.shop.write("mcp/" + name, name.encode())
+            sums.append(hashlib.sha256(name.encode()).hexdigest())
+        self.entry = {"ten": "spoke-mcp", "phien_ban": "1.1.0", "sha256": sums[1], "repo": "https://git.example/spoke",
+                      "commit": COMMIT, "giay_phep": "MIT", "lenh": ["spoke-mcp"],
+                      "ban_cu": [{"phien_ban": "1.0.0", "sha256": sums[0]}]}
+        self.shop.write("mcp/nguon.json", {"_doc": "thử", "mcp": [self.entry]})
+
+    def on(self, name, old=()):
+        command = lambda n: {"command": "npx", "args": ["-y", "--package=" + MCP_URL + n, "spoke-mcp"]}
+        self.shop.pack(connector=by_npx(*command(name)["args"], ngoai_le_ban_chinh_thuc="Tác giả chưa đưa lên npm.",
+                                        lenh_cu=[command(n) for n in old]))
+
+    def test_current_file_with_its_whole_history(self):
+        self.on(self.files[1], old=[self.files[0]])
+        self.assertGreen()
+
+    def test_an_address_once_shipped_is_missing(self):
+        self.on(self.files[1])
+        self.assertTrue(any(self.files[0] in f for f in self.assertStopped()))
+
+    def test_files_nobody_listed(self):
+        self.on("ghost-mcp-1.0.0.tgz")
+        self.assertStopped()
+        self.fresh()
+        self.on(self.files[1], old=[self.files[0], "ghost-mcp-1.0.0.tgz"])
+        self.assertStopped()
+
+    def test_faults_of_the_mcp_folder_are_passed_on(self):
+        self.on(self.files[1], old=[self.files[0]])
+        for label, spoil in (("stray", lambda: self.shop.write("mcp/stray.tgz", b"x")),
+                             ("changed", lambda: self.shop.write("mcp/" + self.files[0], b"changed")),
+                             ("commit", lambda: self.shop.write("mcp/nguon.json", {"mcp": [{**self.entry, "commit": COMMIT[:9]}]})),
+                             ("lenh", lambda: self.shop.write("mcp/nguon.json", {"mcp": [{k: v for k, v in self.entry.items() if k != "lenh"}]}))):
+            with self.subTest(label=label):
+                faults = self.verdict(spoil)
+                self.assertTrue(any(f.startswith("mcp:") for f in faults), faults)
+                self.shop.write("mcp/nguon.json", {"_doc": "thử", "mcp": [self.entry]})
+                (self.root / "mcp/stray.tgz").unlink(missing_ok=True)
+                self.shop.write("mcp/" + self.files[0], self.files[0].encode())
+
+
+class Manifests(GateCase):
+    def spoil(self, old, new):
+        path = self.shop.pack() / "naota-pack.yaml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
+
+    def test_what_naota_needs_to_read_a_pack(self):
+        for old, new in ((f"id: {PACK}", "id: naota.bike-shed"), ("version: 0.3.0\n", ""), ("format: naota-pack", "format: zip"),
+                         ("spec: 1", "spec: 3"), ('name:\n  vi: "Bàn sửa xe"\n  en: "Bike desk"\n', "name: Bàn sửa xe\n"),
+                         ('description:\n  vi: "Ghi xe vào sửa, nhắc khách tới lấy"\n  en: "Log repairs"\n', ""),
+                         ("license: Apache-2.0", "license: [Apache")):
+            with self.subTest(new=new):
+                self.fresh()
+                self.spoil(old, new)
+                self.assertStopped()
+        self.fresh()
+        (self.shop.pack() / "naota-pack.yaml").unlink()
+        self.assertStopped()
+
+    def test_ids_are_english(self):
+        for pid in ("naota.sua-xe-dap", "naota.nhac-lich-khach", "naota.quan-ly-kho", "naota.bao-cao-doanh-thu"):
+            with self.subTest(pid=pid):
+                self.fresh()
+                self.shop.pack(pid)
+                self.assertStopped(pid)
+        self.fresh()
+        for pid in ("naota.chain-lube", "naota.to-do", "naota.chat-bot", "naota.kiotviet", "naota.nhanh", "naota.tin-can"):
+            self.shop.pack(pid)
+        self.assertGreen()
+
+    def test_every_live_id_passes(self):
+        for folder in sorted((STORE / "packs").iterdir()):
+            if folder.is_dir():
+                self.assertEqual(gate.soat_goi.ten_goi.kiem(folder), [], folder.name)
+
+    def test_files_fetched_at_install(self):
+        github = 'fetch: {kind: github, repo: "tam/bike-skills", ref: "%s", path: "%s"%s}\n'
+        plugin = 'fetch: {kind: claude-plugin, plugin: "%s", marketplace: "%s"}\n'
+        official = "anthropics/claude-plugins-official"
+        good = (github % (COMMIT, "skills/road", ", only: [brakes, gear.shift_2]"), plugin % ("bike-tools", official))
+        bad = (github % ("main", "skills", ""), github % (COMMIT[:10], "skills", ""), github % (COMMIT, "../skills", ""),
+               github % (COMMIT, "/skills", ""), github % (COMMIT, "D:/skills", ""), github % (COMMIT, "a//b", ""),
+               github % (COMMIT, "", ""), github % (COMMIT, "skills", ', only: ["Brakes"]'), github % (COMMIT, "skills", ", only: brakes"),
+               (github % (COMMIT, "skills", "")).replace("tam/bike-skills", "git.example/tam/bike-skills"),
+               plugin % ("bike-tools", "tam/market"), plugin % ("", official), "fetch: {kind: ftp}\n", "fetch: everything\n")
+        for yaml_text, stopped in [(g, False) for g in good] + [(b, True) for b in bad]:
+            with self.subTest(yaml_text=yaml_text):
+                self.fresh()
+                self.shop.pack(extra_yaml=yaml_text)
+                self.assertStopped() if stopped else self.assertGreen()
+
+    def test_licence_consent(self):
+        terms = 'license_terms: {name: "Bike 2", url: "https://workshop.example/terms", vi: "Không bán lại.", en: "No resale."}\n'
+        cases = ((terms, False), (terms.replace('url: "https://workshop.example/terms", ', ""), False),
+                 (terms.replace("https:", "http:"), True), (terms.replace(', en: "No resale."', ""), True),
+                 (terms.replace("Bike 2", ""), True), ("license_terms: Apache-2.0\n", True))
+        for yaml_text, stopped in cases:
+            with self.subTest(yaml_text=yaml_text):
+                self.fresh()
+                self.shop.pack(extra_yaml=yaml_text)
+                self.assertStopped() if stopped else self.assertGreen()
+
+
+class Cards(GateCase):
+    """The Store shows what will be installed."""
+
+    def test_card_fields_follow_the_manifest(self):
+        for change in ({"version": "0.3.1"}, {"name": {"vi": "Bàn sửa xe", "en": "Bike desks"}}, {"description": {"vi": "Ghi xe vào sửa, nhắc khách tới lấy"}},
+                       {"license": "MIT"}, {"license": None}, {"author": {"name": "Tân"}}, {"provides": {"connectors": ["garage"]}}):
+            with self.subTest(change=change):
+                self.fresh()
+                self.shop.pack(connector=template())
+                self.assertStopped(then=lambda: (self.shop.card().update(change), self.shop.save()))
+        self.fresh()
+        self.shop.pack(connector=template(), card={"provides": {}})
+        self.assertGreen()
+
+    def test_text_longer_than_the_app_shows(self):
+        for field, short, limit in (("name", "Bàn sửa xe", 120), ("description", "Ghi xe vào sửa, nhắc khách tới lấy", 300)):
+            for length, stopped in ((limit, False), (limit + 1, True)):
+                with self.subTest(field=field, length=length):
+                    self.fresh()
+                    path = self.shop.pack() / "naota-pack.yaml"
+                    path.write_text(path.read_text(encoding="utf-8").replace(f'"{short}"', '"' + "x" * length + '"'), encoding="utf-8", newline="\n")
+                    self.shop.card()[field]["vi"] = "x" * length
+                    self.assertStopped() if stopped else self.assertGreen()
+
+    def test_card_icon(self):
+        for icon in ("https://cdn.example/wheel.png", "/wheel.png", f"packs/{OTHER}/assets/wheel.png", f"packs/{PACK}/assets/none.png",
+                     f"packs/{PACK}/assets/wheel.svg", f"packs/{PACK}/naota-pack.yaml", None, ""):
+            with self.subTest(icon=icon):
+                self.fresh()
+                self.shop.pack(connector=template(), card={"icon": icon})
+                self.assertStopped()
+
+    def test_the_zip_is_the_pack(self):
+        def spoiled(change):
+            self.fresh()
+            folder = self.shop.pack(connector=template())
+            card = self.shop.card()
+            return lambda: (change(folder, card), self.shop.save())
+
+        changes = {
+            "sha256": lambda f, c: c["download"].update(sha256="0" * 64),
+            "size": lambda f, c: c["download"].update(size=c["download"]["size"] + 1),
+            "zip gone": lambda f, c: (self.root / c["download"]["url"]).unlink(),
+            "no download": lambda f, c: c.pop("download"),
+            "file changed": lambda f, c: (f / "assets/wheel.png").write_bytes(PHOTO + b"!"),
+            "file added": lambda f, c: (f / "notes.md").write_text("x", encoding="utf-8"),
+            "file renamed": lambda f, c: (f / "assets/wheel.png").rename(f / "assets/rim.png"),
+            "zip elsewhere": lambda f, c: ((self.root / c["download"]["url"]).rename(self.root / "pack.zip"),
+                                           c["download"].update(url="../" + self.root.name + "/pack.zip")),
+        }
+        for label, change in changes.items():
+            with self.subTest(label=label):
+                self.assertStopped(then=spoiled(change))
+
+    def test_a_file_that_is_no_zip(self):
+        self.shop.pack(connector=template())
+
+        def spoil():
+            card = self.shop.card()
+            (self.root / card["download"]["url"]).write_bytes(b"flat tyre")
+            card["download"].update(sha256=hashlib.sha256(b"flat tyre").hexdigest(), size=9)
+            self.shop.save()
+        self.assertStopped(then=spoil)
+
+    def test_leftovers_of_a_local_run(self):
+        folder = self.shop.pack(connector=template())
+        # On disk they are not part of the pack, so nothing differs.
+        self.assertGreen(then=lambda: (self.shop.write(f"packs/{PACK}/__pycache__/m.pyc", b"x"), self.shop.write(f"packs/{PACK}/.DS_Store", b"x")))
+        # Inside the zip they are: build one by hand that carries a leftover.
+        card = self.shop.card()
+        target = self.root / card["download"]["url"]
+        with zipfile.ZipFile(target, "a") as archive:
+            archive.writestr("__pycache__/m.pyc", b"x")
+        blob = target.read_bytes()
+        card["download"].update(sha256=hashlib.sha256(blob).hexdigest(), size=len(blob))
+        self.shop.save()
+        shutil.rmtree(folder / "__pycache__")
+        self.assertStopped()
+
+    def test_catalog_and_folders_match(self):
+        self.shop.catalog["packs"].append({"id": "naota.ghost", "kind": "skill"})
+        self.assertStopped("naota.ghost")
+        self.fresh()
+        self.shop.pack()
+        self.shop.catalog["packs"].pop()
+        self.assertStopped()
+
+    def test_a_catalog_nobody_can_read(self):
+        spoils = {"format": lambda: self.shop.catalog.update(format="bike-index"),
+                  "format_version": lambda: self.shop.catalog.update(format_version=2),
+                  "twice": lambda: self.shop.catalog["packs"].append(dict(self.shop.card(OTHER))),
+                  "not a map": lambda: self.shop.catalog["packs"].append("bike")}
+        for label, spoil in spoils.items():
+            with self.subTest(label=label):
+                self.fresh()
+                self.assertStopped("index.json", then=lambda: (spoil(), self.shop.save()))
+        for label, spoil in (("broken", lambda: self.shop.write("index.json", "{bike")), ("gone", lambda: (self.root / "index.json").unlink())):
+            with self.subTest(label=label):
+                self.fresh()
+                self.assertTrue(any(f.startswith("index.json:") for f in self.verdict(spoil)))
+
+
+class Upstream(GateCase):
+    SOURCE = {"repo": "tam/bike-agents", "ref": "main", "commit": COMMIT, "synced": "2026-12-19"}
+    CONFIG = {"repo": "tam/bike-agents", "ref": "main", "tach": "naota.bike-agent-"}
+
+    def follow(self, source=None, config=CONFIG, child=None):
+        self.shop.pack(card={"upstream": source or self.SOURCE})
+        if config:
+            self.shop.write(f"theo-goc/{PACK}.json", config)
+        if child is not None:
+            self.shop.pack(child.get("id", "naota.bike-agent-fitter"), kind=child.get("kind", "agent"),
+                           card={"thuoc_goi": child.get("parent", PACK), **child.get("more", {})})
+
+    def test_a_pack_that_follows_a_repo(self):
+        self.follow()
+        self.assertGreen()
+
+    def test_what_breaks_the_link(self):
+        for field, value in (("repo", "tan/bike-agents"), ("repo", "https://git.example/tam/bike-agents"), ("ref", "next"),
+                             ("commit", COMMIT[:8]), ("commit", None), ("synced", "19/12/2026"), ("synced", None)):
+            with self.subTest(field=field, value=value):
+                self.fresh()
+                self.follow(source={**self.SOURCE, field: value})
+                self.assertStopped()
+        self.fresh()
+        self.follow(config=None)
+        self.assertStopped()
+
+    def test_a_config_without_a_follower(self):
+        self.shop.pack()
+        self.shop.write(f"theo-goc/{PACK}.json", self.CONFIG)
+        self.assertStopped()
+
+    def test_agents_split_off_a_bundle(self):
+        self.follow(child={})
+        self.assertGreen()
+        for label, child in (("foreign id", {"id": "naota.saddle"}), ("not an agent", {"kind": "skill"}),
+                             ("own upstream", {"more": {"upstream": self.SOURCE}}), ("no such bundle", {"parent": "naota.nowhere"})):
+            with self.subTest(label=label):
+                self.fresh()
+                self.follow(child=child)
+                self.assertStopped(child.get("id", "naota.bike-agent-fitter"))
+        self.fresh()
+        self.follow(config={"repo": "tam/bike-agents", "ref": "main"}, child={})
+        self.assertStopped("naota.bike-agent-fitter")
+
+
+class StoreFiles(GateCase):
+    GOOD = {"format": "naota-plan-names", "format_version": 1, "updated": "2026-12-01",
+            "providers": {"codex": {"plus": "Plus"}}, "pending": {}}
+
+    def test_plan_names(self):
+        bad = ({**self.GOOD, "format": "names"}, {**self.GOOD, "format_version": 2}, {**self.GOOD, "updated": "tháng 12"},
+               {k: v for k, v in self.GOOD.items() if k != "providers"}, {**self.GOOD, "providers": {"bikeai": {}}},
+               {**self.GOOD, "providers": {"codex": {"Plus": "Plus"}}}, {**self.GOOD, "providers": {"codex": {"pl-us": "Plus"}}},
+               {**self.GOOD, "providers": {"codex": {"plus": "Plus?"}}}, {**self.GOOD, "providers": {"codex": {"plus": "P" * 41}}},
+               {**self.GOOD, "providers": {"codex": {"plus": " Plus"}}}, {**self.GOOD, "providers": {"codex": {"plus": ""}}},
+               {**self.GOOD, "providers": {"codex": "Plus"}}, {**self.GOOD, "pending": {"codex": {"plus": "?"}}}, [], "{")
+        for doc in bad:
+            with self.subTest(doc=doc):
+                faults = self.verdict(lambda: self.shop.write("plan-names.json", doc))
+                self.assertTrue(any(f.startswith("plan-names.json:") for f in faults), faults)
+        for name in ("Plus", "Max 20x", "X", "Go+", "Pro.5-b", "Kim Cương", "N" * 40):
+            with self.subTest(name=name):
+                doc = {**self.GOOD, "providers": {"codex": {"a_1": name}, "agy": {}}, "pending": {"codex": {"b": "?"}}}
+                self.assertEqual(self.verdict(lambda: self.shop.write("plan-names.json", doc)), [])
+        (self.root / "plan-names.json").unlink()
+        self.assertTrue(any(f.startswith("plan-names.json:") for f in self.verdict()))
+
+    def test_the_long_dash_in_what_the_store_writes(self):
+        text = f"sửa xe {LONG_DASH} lấy liền"
+        for rel in ("README.md", "CONTRIBUTING.md", "tools/helper.py", "theo-goc/dich/bike.json", "plan-names.json"):
+            with self.subTest(rel=rel):
+                self.fresh()
+                content = {**self.GOOD, "note": text} if rel == "plan-names.json" else {"note": text} if rel.endswith(".json") else "# " + text
+                faults = self.verdict(lambda: self.shop.write(rel, content))
+                self.assertTrue(any(f.startswith(rel + ":") for f in faults), faults)
+        self.shop.pack(connector=template(description=text))
+        self.assertStopped()
+        self.fresh()
+        self.shop.pack(extra_yaml=f'homepage: "{text}"\n')
+        self.assertStopped()
+
+    def test_prose_of_other_authors_is_left_alone(self):
+        self.shop.pack(files={"docs/author.md": f"brakes {LONG_DASH} gears\n", "skills/true-a-wheel/SKILL.md": f"a {LONG_DASH} b\n"})
+        self.assertGreen()
+
+    def test_the_tools_themselves_have_no_long_dash(self):
+        for path in sorted(TOOLS.glob("*.py")):
+            self.assertNotIn(LONG_DASH, path.read_text(encoding="utf-8"), path.name)
+
+    def test_watch_files_are_checked_by_their_own_module(self):
+        self.shop.write("chinh-chu/workshop.json", "{")
+        self.assertTrue(any(f.startswith("chinh-chu/workshop.json:") for f in self.verdict()))
+        gate.chinh_chu.cac_tep = lambda: [self.root / "chinh-chu/a.json"]
+        doc, structure = gate.chinh_chu.doc, gate.chinh_chu.loi_cau_truc
+        gate.chinh_chu.doc = lambda path: {"seen": True}
+        gate.chinh_chu.loi_cau_truc = lambda content, root: ["passed on"] if content == {"seen": True} and Path(root) == self.root else []
         try:
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                code = kt.main()
+            self.assertIn("chinh-chu/a.json: passed on", self.verdict())
         finally:
-            kt.GOC = original
-        self.assertEqual(code, 0)
-        self.assertIn("XANH", out.getvalue())
-
-
-class PackStructure(Base):
-    def test_id_must_match_folder(self):
-        folder = self.store.add_pack("naota.demo")
-        text = (folder / "naota-pack.yaml").read_text(encoding="utf-8").replace("id: naota.demo", "id: naota.other")
-        (folder / "naota-pack.yaml").write_text(text, encoding="utf-8")
-        self.store.build()
-        self.assertFlags(self.store.check(), "naota.demo: `id`")
-
-    def test_missing_required_fields(self):
-        folder = self.store.add_pack("naota.demo")
-        (folder / "naota-pack.yaml").write_text("format: wrong\nspec: 2\nid: naota.demo\n", encoding="utf-8")
-        self.store.build()
-        self.assertFlags(self.store.check(), "`version`", "`name`", "`format`", "`spec`")
-
-    def test_vietnamese_id_rejected_brand_allowed(self):
-        self.store.add_pack("naota.cham-soc-khach")
-        self.store.add_pack("naota.kiotviet")
-        self.store.build()
-        problems = self.store.check()
-        self.assertFlags(problems, "naota.cham-soc-khach: mã gói phải viết bằng tiếng Anh")
-        self.assertNotIn("naota.kiotviet: mã gói", "\n".join(problems))
-
-    def test_declared_connector_file_must_exist(self):
-        folder = self.store.add_pack("naota.demo", connector())
-        (folder / "connectors" / "demo.json").unlink()
-        self.store.build()
-        self.assertFlags(self.store.check(), "không có thật (connectors/demo.json)")
-
-    def test_connector_must_be_json(self):
-        folder = self.store.add_pack("naota.demo", connector())
-        (folder / "connectors" / "demo.json").write_text("{not json", encoding="utf-8")
-        self.store.build()
-        self.assertFlags(self.store.check(), "không phải JSON hợp lệ")
-
-    def test_connector_required_fields(self):
-        con = connector()
-        del con["transport"], con["category"]
-        self.store.add_pack("naota.demo", con)
-        self.store.build()
-        self.assertFlags(self.store.check(), "thiếu `transport`", "thiếu `category`")
-
-
-class ConnectorSafety(Base):
-    def _problems(self, **extra):
-        self.store.add_pack("naota.demo", connector(**extra))
-        self.store.build()
-        return self.store.check()
-
-    def test_money_tool_outside_danger(self):
-        self.assertFlags(self._problems(tool_meta={"write": ["create_payment"]}), "'create_payment' dính tới TIỀN")
-
-    def test_money_tool_cannot_be_waived(self):
-        problems = self._problems(tool_meta={"write": ["refund_order"]}, ghi_da_can_nhac=["refund_order"])
-        self.assertFlags(problems, "TIỀN", "`ghi_da_can_nhac` không được chứa tool dính tới tiền")
-
-    def test_destructive_tool_outside_danger(self):
-        self.assertFlags(self._problems(tool_meta={"read": ["delete_item"]}), "'delete_item' có tên kiểu xoá")
-
-    def test_destructive_tool_waived_when_reviewed(self):
-        self.assertClean(self._problems(tool_meta={"write": ["delete_note_line", "*"]},
-                                        ghi_da_can_nhac=["delete_note_line"]))
-
-    def test_short_words_match_only_as_whole_words(self):
-        problems = self._problems(tool_meta={"read": ["run_report", "runtime_info", "dropdown_values",
-                                                      "create_order", "reorder_list", "buy_domain"]})
-        text = "\n".join(problems)
-        for caught in ("run_report", "create_order", "buy_domain"):
-            self.assertIn(f"'{caught}'", text)
-        for spared in ("runtime_info", "dropdown_values", "reorder_list"):
-            self.assertNotIn(f"'{spared}'", text)
-
-    def test_known_read_only_names_pass(self):
-        self.assertClean(self._problems(tool_meta={"read": ["get_order", "list_invoices", "list_refunds"], "write": ["*"]}))
-
-    def test_wildcards_are_not_tool_names(self):
-        self.assertClean(self._problems(tool_meta={"read": ["delete_*"], "write": ["*"]}))
-
-    def test_danger_needs_risk_text(self):
-        self.assertFlags(self._problems(tool_meta={"danger": ["delete_item"]}), "câu `risk`")
-
-    def test_a_template_without_a_catch_all(self):
-        self.assertFlags(self._problems(tool_meta={"read": ["get_item"], "write": ["create_item"]}), "tool lạ")
-
-    def test_a_read_pattern_that_matches_mid_name(self):
-        self.assertFlags(self._problems(tool_meta={"read": ["*get_*"], "write": ["*"]}), "khớp ở giữa tên")
-
-    def test_anchored_read_patterns_pass(self):
-        self.assertClean(self._problems(tool_meta={"read": ["get_*", "*_list"], "write": ["*"]}))
-
-    def test_default_perm_full_rejected(self):
-        self.assertFlags(self._problems(default_perm="full"), "`default_perm` không được là full")
-
-    def test_default_perm_safe_allowed(self):
-        self.assertClean(self._problems(default_perm="safe"))
-
-    def test_credential_in_url(self):
-        self.assertFlags(self._problems(url="https://x.example/mcp?token=abc"), "url chứa thông tin đăng nhập")
-
-    def test_icon_rules(self):
-        self.assertFlags(self._problems(icon="/static/logos/x.png"), "icon không được là đường dẫn tuyệt đối")
-
-    def test_svg_icon_rejected(self):
-        self.assertFlags(self._problems(icon="assets/logo.svg"), "icon không được là tệp .svg")
-
-    def test_missing_icon_file(self):
-        self.assertFlags(self._problems(icon="assets/none.png"), "không thấy tệp icon trong gói")
-
-
-class OfficialRelease(Base):
-    def _problems(self, **extra):
-        self.store.add_pack("naota.demo", connector(transport="stdio", url="", **extra))
-        self.store.build()
-        return self.store.check()
-
-    def test_npx_needs_latest(self):
-        self.assertFlags(self._problems(command="npx", args=["-y", "demo-mcp"]), "demo-mcp@latest")
-
-    def test_npx_latest_passes(self):
-        self.assertClean(self._problems(command="npx", args=["-y", "demo-mcp@latest"]))
-
-    def test_github_source_rejected(self):
-        self.assertFlags(self._problems(command="uvx", args=["--from", "git+https://github.com/a/b", "b"]),
-                         "chưa phải bản đã phát hành")
-
-    def test_written_exception_allows_pin(self):
-        self.assertClean(self._problems(command="npx", args=["-y", "demo-mcp@1.2.3"],
-                                        ngoai_le_ban_chinh_thuc="Naota đọc định dạng của bản 1.2.3"))
-
-    def test_old_commands_shape(self):
-        problems = self._problems(command="npx", args=["-y", "demo-mcp@latest"],
-                                  lenh_cu=[{"command": "npx"}, {"command": "npx", "args": ["-y", "demo-mcp@latest"]}])
-        self.assertFlags(problems, "mỗi mục `lenh_cu` cần có command và args", "`lenh_cu` đang chứa đúng lệnh hiện hành")
-
-    def test_built_mcp_file_must_be_listed(self):
-        problems = self._problems(command="npx", ngoai_le_ban_chinh_thuc="tự build",
-                                  args=["-y", "--package=https://raw.example/mcp/unknown.tgz", "x"])
-        self.assertFlags(problems, "dùng mcp/unknown.tgz")
-
-
-class Catalog(Base):
-    def test_zip_out_of_date(self):
-        folder = self.store.add_pack("naota.demo")
-        self.store.build()
-        (folder / "skills" / "demo" / "SKILL.md").write_text("đã sửa\n", encoding="utf-8")
-        (folder / "skills" / "extra.md").write_text("mới\n", encoding="utf-8")
-        self.assertFlags(self.store.check(), "có tệp trong zip khác bản trong thư mục nguồn",
-                         "bộ tệp trong zip khác thư mục nguồn")
-
-    def test_sha_and_size(self):
-        self.store.add_pack("naota.demo")
-        self.store.build()
-        self.store.index["packs"][0]["download"].update({"sha256": "0" * 64, "size": 1})
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "sha256 khác tệp zip", "size khác tệp zip")
-
-    def test_missing_zip_and_folder(self):
-        self.store.add_pack("naota.demo")
-        self.store.build()
-        self.store.index["packs"][0]["download"]["url"] = "dist/none.zip"
-        self.store.index["packs"].append({"id": "naota.ghost", "kind": "skill"})
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "naota.demo không thấy tệp zip", "naota.ghost không có thư mục gói")
-
-    def test_pack_missing_from_index(self):
-        self.store.add_pack("naota.demo")
-        self.store.build()
-        self.store.index["packs"] = []
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "gói naota.demo chưa có mục trong index.json")
-
-    def test_header_and_duplicates(self):
-        self.store.add_pack("naota.demo")
-        self.store.build()
-        self.store.index.update(format="x", format_version=2)
-        self.store.index["packs"].append(dict(self.store.index["packs"][0]))
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "`format` sai", "`format_version`", "có id bị trùng")
-
-    def test_connector_entry_icon(self):
-        self.store.add_pack("naota.demo", connector())
-        self.store.build()
-        del self.store.index["packs"][0]["icon"]
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "cần `icon` cho thẻ trong Kho")
-
-    def test_catalog_icon_location_and_type(self):
-        self.store.add_pack("naota.demo", connector())
-        self.store.build()
-        self.store.index["packs"][0]["icon"] = "https://cdn.example/logo.svg"
-        self.store.write_json("index.json", self.store.index)
-        self.assertFlags(self.store.check(), "đường dẫn tương đối", "phải nằm trong packs/naota.demo/assets/",
-                         "png, webp, jpg", "không thấy tệp icon")
-
-
-class Upstream(Base):
-    def test_upstream_entry_matches_config(self):
-        self.store.write_json("theo-goc/naota.bundle.json", {"repo": "owner/repo", "ref": "main", "tach": "naota.bundle-"})
-        self.store.add_pack("naota.bundle", entry_extra={"upstream": {
-            "repo": "owner/other", "ref": "main", "commit": "abc", "synced": "hôm nay"}})
-        self.store.build()
-        self.assertFlags(self.store.check(), "repo hoặc ref khác tệp cấu hình", "`commit` phải đủ 40",
-                         "`synced` phải là ngày")
-
-    def test_upstream_without_config_and_config_without_entry(self):
-        self.store.write_json("theo-goc/naota.lonely.json", {"repo": "a/b", "ref": "main"})
-        self.store.add_pack("naota.bundle", entry_extra={"upstream": {"repo": "a/b"}})
-        self.store.build()
-        self.assertFlags(self.store.check(), "naota.bundle thiếu tệp theo-goc/naota.bundle.json",
-                         "theo-goc/naota.lonely.json chưa có mục")
-
-    def test_split_agents(self):
-        self.store.write_json("theo-goc/naota.bundle.json", {"repo": "owner/repo", "ref": "main", "tach": "naota.bundle-"})
-        self.store.add_pack("naota.bundle", entry_extra={"upstream": {
-            "repo": "owner/repo", "ref": "main", "commit": "a" * 40, "synced": "2026-12-01"}})
-        self.store.add_pack("naota.bundle-writer", kind="agent", entry_extra={"thuoc_goi": "naota.bundle"})
-        self.store.add_pack("naota.stray", kind="skill",
-                            entry_extra={"thuoc_goi": "naota.bundle", "upstream": {"repo": "x/y"}})
-        self.store.add_pack("naota.orphan", kind="agent", entry_extra={"thuoc_goi": "naota.none"})
-        self.store.build()
-        problems = "\n".join(self.store.check())
-        self.assertNotIn("naota.bundle-writer", problems)
-        self.assertIn("naota.stray phải có id bắt đầu bằng `tach`", problems)
-        self.assertIn("naota.stray không được mang `upstream`", problems)
-        self.assertIn("naota.stray phải có kind là agent", problems)
-        self.assertIn("naota.orphan trỏ tới gói gộp không có", problems)
-
-
-class PlanNamesAndText(Base):
-    def test_plan_names_checked(self):
-        bad = dict(PLAN_NAMES, providers={"claude": {"Pro Max": "Pro!"}, "other": {}},
-                   pending={"claude": {"Pro Max": "?"}})
-        self.store.write_json("plan-names.json", bad)
-        self.store.add_pack("naota.demo")
-        self.store.build()
-        self.assertFlags(self.store.check(), "mã `Pro Max` không đúng mẫu", "tên `Pro!` không đúng mẫu",
-                         "không biết nhà cung cấp `other`", "vẫn nằm trong pending")
-
-    def test_em_dash_in_manifest(self):
-        self.store.add_pack("naota.demo", manifest_extra="license: MIT \u2014 x\n")
-        self.store.build()
-        self.assertFlags(self.store.check(), "packs/naota.demo/naota-pack.yaml: có ký tự em dash")
-
-
-SHA = "0e4f6203dba700801f7623ba62771656cf44c46d"
-TERMS = ('license_terms:\n  name: "Some Licence"\n  url: "https://example.com/licence"\n'
-         '  vi: "Chỉ dùng phi thương mại, không bán lại."\n  en: "Noncommercial only, no resale."\n')
-
-
-def github_fetch(repo="owner/name", ref=SHA, path="plugin/skills", extra=""):
-    return f'fetch:\n  kind: github\n  repo: "{repo}"\n  ref: "{ref}"\n  path: "{path}"\n{extra}'
-
-
-class FetchAndLicenceTerms(Base):
-    """Optional manifest fields read by NAOTA's pack_fetch: `fetch` and `license_terms`."""
-
-    def problems_for(self, extra):
-        self.store.add_pack("naota.demo", manifest_extra=extra)
-        self.store.build()
-        return self.store.check()
-
-    def test_pinned_github_fetch_with_terms_passes(self):
-        self.assertClean(self.problems_for(github_fetch(extra="  only: [skill-a, skill-b]\n") + TERMS))
-
-    def test_claude_plugin_fetch_passes(self):
-        extra = 'fetch:\n  kind: claude-plugin\n  plugin: "claude-security"\n' \
-                '  marketplace: "anthropics/claude-plugins-official"\n'
-        self.assertClean(self.problems_for(extra + TERMS))
-
-    def test_github_fetch_needs_owner_slash_name(self):
-        self.assertFlags(self.problems_for(github_fetch(repo="just-a-name")), "`fetch.repo`")
-
-    def test_github_fetch_refuses_a_branch_or_short_sha(self):
-        self.assertFlags(self.problems_for(github_fetch(ref="main")), "`fetch.ref`")
-        shutil.rmtree(self.store.root / "packs" / "naota.demo")
-        self.store.index["packs"].clear()
-        self.assertFlags(self.problems_for(github_fetch(ref=SHA[:7])), "`fetch.ref`")
-
-    def test_github_fetch_path_must_stay_inside(self):
-        for bad in ("../outside", "/abs/skills", "a//b", ""):
-            with self.subTest(path=bad):
-                shutil.rmtree(self.store.root / "packs" / "naota.demo", ignore_errors=True)
-                self.store.index["packs"].clear()
-                self.assertFlags(self.problems_for(github_fetch(path=bad)), "`fetch.path`")
-
-    def test_github_fetch_only_must_list_names(self):
-        self.assertFlags(self.problems_for(github_fetch(extra="  only: [Bad Name]\n")), "`fetch.only`")
-
-    def test_claude_plugin_only_from_anthropic_marketplace(self):
-        extra = 'fetch:\n  kind: claude-plugin\n  plugin: "claude-security"\n  marketplace: "someone/market"\n'
-        self.assertFlags(self.problems_for(extra), "`fetch.marketplace`")
-
-    def test_claude_plugin_needs_a_plugin_name(self):
-        extra = 'fetch:\n  kind: claude-plugin\n  marketplace: "anthropics/claude-plugins-official"\n'
-        self.assertFlags(self.problems_for(extra), "`fetch.plugin`")
-
-    def test_unknown_fetch_kind(self):
-        self.assertFlags(self.problems_for('fetch:\n  kind: ftp\n  repo: "a/b"\n'), "`fetch.kind`")
-
-    def test_terms_need_name_and_both_languages(self):
-        extra = 'license_terms:\n  name: "X"\n  vi: "Chỉ dùng riêng."\n'
-        problems = self.problems_for(extra)
-        self.assertFlags(problems, "`license_terms` thiếu `en`")
-        self.assertNotIn("thiếu `vi`", "\n".join(problems))
-
-    def test_terms_url_must_be_https(self):
-        extra = TERMS.replace("https://example.com/licence", "http://example.com/licence")
-        self.assertFlags(self.problems_for(extra), "`license_terms.url`")
-
-    def test_terms_without_url_pass(self):
-        extra = "\n".join(line for line in TERMS.splitlines() if "url:" not in line) + "\n"
-        self.assertClean(self.problems_for(extra))
-
-    def test_store_packs_that_fetch_are_valid(self):
-        # The real packs that ship no third-party files must pass the same two checks.
-        wanted = ("naota.gitnexus", "naota.remotion", "naota.claude-security")
-        for pid in wanted:
-            folder = ROOT / "packs" / pid
-            if not folder.is_dir():
-                continue
-            with self.subTest(pack=pid):
-                r = kt.SoLoi()
-                man = kt.kiem_manifest(folder, r)
-                self.assertEqual(r.loi, [])
-                self.assertIn("fetch", man)
-                self.assertIn("license_terms", man)
-                self.assertFalse((folder / "skills").exists(), "a fetch pack carries no skill files")
-
-
-class Contract(unittest.TestCase):
-    """Names other scripts import from these modules (soi-ban-moi.py, theo-goc.py)."""
-
-    def test_exported_names(self):
-        import ban_chinh_thuc
-        import luat_ten_tool
-        import ten_goi
-        for name in ("PHA", "TIEN", "THA", "_khop"):
-            self.assertTrue(hasattr(luat_ten_tool, name), name)
-        for name in ("LENH", "loi_ban", "goi_tu_lenh", "ten_goc"):
-            self.assertTrue(hasattr(ban_chinh_thuc, name), name)
-        self.assertEqual(ban_chinh_thuc.LENH, ("npx", "uvx"))
-        self.assertTrue(callable(ten_goi.kiem))
-        for name in ("GOC", "NGUON", "RA", "dong"):
-            self.assertTrue(hasattr(packer, name), name)
-
-    def test_package_spec_parsing(self):
-        import ban_chinh_thuc as b
-        self.assertEqual(b.goi_tu_lenh("npx", ["-y", "--package=x@latest", "bin"]), "x@latest")
-        self.assertEqual(b.goi_tu_lenh("npx", ["-y", "-p", "y@1", "bin"]), "y@1")
-        self.assertEqual(b.goi_tu_lenh("uvx", ["--python", "3.12", "tool@latest"]), "tool@latest")
-        self.assertEqual(b.goi_tu_lenh("uvx", ["--from=pkg[mcp]==2", "cmd"]), "pkg[mcp]==2")
-        self.assertEqual(b.goi_tu_lenh("node", ["x"]), "")
-        self.assertEqual(b.ten_goc("@scope/x@1.2"), "@scope/x")
-        self.assertEqual(b.ten_goc("x[mcp]==1"), "x[mcp]")
+            gate.chinh_chu.doc, gate.chinh_chu.loi_cau_truc = doc, structure
+
+
+class WholeRun(GateCase):
+    def test_one_run_reports_everything_and_writes_nothing(self):
+        self.shop.pack("naota.bike-a", template(risk=""))
+        self.shop.pack("naota.bike-b", template(default_perm="full"))
+        self.shop.pack("naota.bike-c", "{broken")
+        self.shop.pack("naota.bike-d", template())
+        self.shop.release()
+        self.shop.card("naota.bike-d")["download"]["size"] = 3
+        self.shop.save()
+        before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in self.root.rglob("*")}
+        faults, packs, cards = gate.kiem_kho(self.root)
+        self.assertEqual((packs, cards), (5, 5))
+        for pid in ("naota.bike-a", "naota.bike-b", "naota.bike-c", "naota.bike-d"):
+            self.assertTrue(any(f.startswith(pid + ":") for f in faults), pid)
+        self.assertFalse(any(f.startswith(OTHER + ":") for f in faults))
+        self.assertEqual(before, {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in self.root.rglob("*")})
+
+    def test_exit_code_and_the_green_word(self):
+        self.shop.pack(connector=template())
+        self.shop.release()
+        old_root, gate.GOC = gate.GOC, self.root
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = gate.main()
+            self.assertEqual(code, 0)
+            self.assertIn("XANH", out.getvalue())
+            self.assertIn("2", out.getvalue())
+            (self.root / "packs" / PACK / "assets/wheel.png").write_bytes(b"bent")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = gate.main()
+            self.assertEqual(code, 1)
+            self.assertNotIn("XANH", out.getvalue())
+            self.assertTrue(any(line.startswith(PACK + ":") for line in out.getvalue().splitlines()))
+        finally:
+            gate.GOC = old_root
+
+    def test_the_live_store_is_read_without_a_crash(self):
+        faults, packs, cards = gate.kiem_kho(STORE)
+        self.assertGreater(packs, 300)
+        self.assertEqual(packs, cards)
+        self.assertFalse([f for f in faults if "dữ liệu lạ" in f], "a check gave up on real data")
+
+    def test_doors_other_benches_use(self):
+        folder = self.shop.pack(connector=template(default_perm="full"))
+        log = gate.SoLoi()
+        gate.kiem_khuon(folder, folder / "connectors/workshop.json", log)
+        self.assertEqual(len(log.loi), 1)
+        self.assertTrue(log.loi[0].startswith(PACK + ":"))
+        log = gate.SoLoi()
+        gate.kiem_manifest(folder, log)
+        self.assertEqual(log.loi, [])
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=1)
+    unittest.main()

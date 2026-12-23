@@ -1,5 +1,8 @@
 {
-  "ghi_chu": ["Chỉ lấy skill chính. Các skill rea-* khác dùng để bảo trì chính repo REA."],
+  "ghi_chu": [
+    "Tác giả: morluto, giấy phép MIT.",
+    "Chỉ lấy reverse-engineer-anything. Các skill rea-* phục vụ việc làm trên chính kho REA nên không lấy."
+  ],
   "repo": "morluto/rea",
   "ref": "main",
   "hien_thi": {

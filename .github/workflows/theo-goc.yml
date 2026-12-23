@@ -1,85 +1,161 @@
-# Daily refresh of the packs that follow their author's GitHub repo (theo-goc/*.json).
-#
-# The rules live at the top of tools/theo-goc.py. The job runs in two passes:
-#   pass 1  packs where only pictures, fonts or pages written by the tool itself changed are pushed
-#           to main, so every NAOTA install sees them the next time it reloads the store;
-#   pass 2  packs where anything else changed, skill and agent text included, are written on the
-#           branch theo-goc/tu-dong and offered as a pull request; nothing reaches users until the
-#           owner has read and merged it.
-# tools/kiem-tra.py runs before every push; if it fails, nothing is pushed.
-# Packs whose config says "tat": true are skipped by the tool itself.
 name: Theo repo gốc
 
+# Two passes of tools/theo-goc.py. The first runs alone and publishes only what the tool can prove
+# harmless. The second writes everything else on a branch, for a person to read and merge.
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "43 3 * * *"
+    - cron: "43 3 * * *"   # after the store's own daily check
+  workflow_dispatch:
 
-# One run at a time; a run that starts while another is busy waits instead of cancelling it.
+permissions:
+  contents: write
+  pull-requests: write
+
 concurrency:
   group: theo-goc
   cancel-in-progress: false
 
-permissions:
-  pull-requests: write
-  contents: write
+env:
+  NHANH: theo-goc/tu-dong
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
-  dong-bo:
+  theo-goc:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Lấy mã của kho
-        uses: actions/checkout@v4
-      - name: Cài Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0         # the merge test below needs the common ancestor
+          filter: blob:none
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Cài bộ đọc YAML
-        run: pip install --quiet pyyaml==6.0.3
-      - name: Đặt tên người commit
+        run: python -m pip install --disable-pip-version-check pyyaml==6.0.3
+      - name: Ghi tên người máy
         run: |
-          git config user.name "naota-store-bot"
+          git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: "Pass 1: build harmless changes"
-        id: text
-        run: python tools/theo-goc.py --text-only
-      - name: "Pass 1: check the store, push to main"
-        if: steps.text.outputs.co_ghi == '1'
-        env:
-          SUMMARY: ${{ steps.text.outputs.tom_tat }}
+      - name: Lượt vắng người
+        id: vang
         run: |
-          set -e
-          python tools/kiem-tra.py
-          git add -A
-          git commit -q -m "Theo repo gốc: $SUMMARY"
+          # A failed pack must not hide the good ones, so the exit code is kept for the last step.
+          ma=0
+          python tools/theo-goc.py --text-only || ma=$?
+          echo "ma=$ma" >> "$GITHUB_OUTPUT"
+
+      - name: Phát hành phần không cần đọc
+        id: phat
+        if: steps.vang.outputs.co_ghi == '1'
+        env:
+          TOM_TAT: ${{ steps.vang.outputs.tom_tat }}
+        run: |
+          if ! python tools/kiem-tra.py; then
+            # Nothing red reaches main. The offer below may be the very thing that cures it,
+            # for example a new pack that is declared but not in index.json yet.
+            git checkout -q -- packs dist index.json
+            git clean -fdq packs dist
+            echo "ma=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git add -A packs dist index.json
+          git commit -q -m "Theo repo gốc: cập nhật tự động" -m "$TOM_TAT"
           git push -q origin HEAD:main
 
-      - name: "Pass 2: build the packs held back for review"
-        id: code
-        if: steps.text.outputs.cho_doc != ''
+      - name: Soạn phần cần người đọc
+        id: doc
+        if: steps.vang.outputs.cho_doc != ''
         env:
-          HELD: ${{ steps.text.outputs.cho_doc }}
-        run: python tools/theo-goc.py $HELD
-      - name: "Pass 2: check the store, open a pull request"
-        if: steps.code.outputs.co_ghi == '1'
-        env:
-          BRANCH: theo-goc/tu-dong
-          GH_TOKEN: ${{ github.token }}
-          SUMMARY: ${{ steps.code.outputs.tom_tat }}
+          CHO_DOC: ${{ steps.vang.outputs.cho_doc }}
+          THEO_GOC_BAO_CAO: ${{ runner.temp }}/theo-goc.md
         run: |
-          set -e
+          git switch -q -C "$NHANH"
+          read -r -a goi <<< "$CHO_DOC"
+          ma=0
+          python tools/theo-goc.py "${goi[@]}" || ma=$?
+          echo "ma=$ma" >> "$GITHUB_OUTPUT"
+
+      - name: Mời người đọc
+        if: steps.doc.outputs.co_ghi == '1'
+        env:
+          TRANG: ${{ runner.temp }}/theo-goc.md
+          TOM_TAT: ${{ steps.doc.outputs.tom_tat }}
+          DAU_VAN: ${{ steps.doc.outputs.dau_van }}
+        run: |
           python tools/kiem-tra.py
-          git add -A
-          git commit -q -m "Theo repo gốc: $SUMMARY (cần đọc)"
-          git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
-          state="$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null || true)"
-          if [ "$state" != "OPEN" ]; then
-            # GitHub may forbid Actions to open pull requests (a repo setting). The branch is
-            # already pushed, so point at it instead of turning the whole job red every day.
-            gh pr create --base main --head "$BRANCH" \
-              --title "Theo repo gốc: $SUMMARY (cần đọc trước khi trộn)" \
-              --body "Repo của tác giả đã đổi lời dặn hoặc tệp mã. Hãy đọc phần thay đổi rồi mới trộn. Naota chỉ thấy bản mới sau khi PR này vào main. Danh sách tệp cần đọc có trong log của job Theo repo gốc." \
-              || echo "::warning::Chưa mở được pull request. Đọc và trộn nhánh $BRANCH ở https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+          git add -A packs dist index.json
+          git commit -q -m "Nội dung mới từ tác giả, chờ đọc" -m "$TOM_TAT" -m "Dau-van: $DAU_VAN"
+          printf '\n<!-- dau-van: %s -->\n' "$DAU_VAN" >> "$TRANG"
+
+          # Forks can use the same branch name, so only pull requests of this repo count.
+          cua_ta='.[] | select(.isCrossRepository | not)'
+          so=$(gh pr list --head "$NHANH" --base main --state open --json number,isCrossRepository \
+               --jq "[$cua_ta | .number][0] // empty")
+          if [ -z "$so" ]; then
+            tu_choi=$(gh pr list --head "$NHANH" --base main --state closed --limit 50 \
+              --json state,body,isCrossRepository \
+              --jq "[$cua_ta | select(.state == \"CLOSED\" and (.body | contains(\"dau-van: $DAU_VAN\")))] | length")
+            if [ "$tu_choi" != "0" ]; then
+              echo "Chủ kho đã đóng đúng lời mời này, không mời lại."
+              exit 0
+            fi
           fi
+
+          # Same offer that still merges cleanly: leave it alone, somebody may be reading it.
+          con_dung=""
+          if git fetch -q origin "+refs/heads/$NHANH:refs/remotes/origin/$NHANH"; then
+            cu="refs/remotes/origin/$NHANH"
+            if git log "HEAD~1..$cu" --format=%B | grep -qxF "Dau-van: $DAU_VAN" \
+               && git merge-tree --write-tree HEAD~1 "$cu" > /dev/null; then
+              con_dung=1
+            fi
+          fi
+          if [ -n "$con_dung" ] && [ -n "$so" ]; then
+            echo "Lời mời #$so vẫn đúng, giữ nguyên."
+            exit 0
+          fi
+          if [ -z "$con_dung" ]; then
+            git push -q --force origin "HEAD:refs/heads/$NHANH"
+          fi
+          tieu_de="Cần đọc: $(grep -c '^### ' "$TRANG") gói có nội dung mới từ tác giả"
+          if [ -n "$so" ]; then
+            gh pr edit "$so" --title "$tieu_de" --body-file "$TRANG"
+          elif ! loi=$(gh pr create --base main --head "$NHANH" --title "$tieu_de" --body-file "$TRANG" 2>&1); then
+            echo "$loi"
+            # A repo or organisation setting can forbid this to Actions. The branch is up already, so
+            # the owner opens the pull request with one click. Any other failure stays a failure.
+            grep -qi "not permitted" <<< "$loi" || exit 1
+            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$NHANH?expand=1"
+            echo "::warning title=Có nội dung chờ đọc::GitHub không cho Actions mở pull request. Bấm để tự mở: $link"
+            { echo "### [Mở pull request để đọc]($link)"; echo; cat "$TRANG"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Rút lời mời không còn đúng
+        # Only when the look was complete: a repo that did not answer today proves nothing.
+        if: >-
+          (steps.vang.outputs.cho_doc == '' && steps.vang.outputs.ma == '0') ||
+          (steps.doc.outputs.co_ghi == '0' && steps.doc.outputs.ma == '0')
+        run: |
+          so=$(gh pr list --head "$NHANH" --base main --state open --json number,isCrossRepository \
+               --jq '[.[] | select(.isCrossRepository | not) | .number][0] // empty')
+          if [ -n "$so" ]; then
+            # The mark leaves the text, so the same content can be offered again if it comes back.
+            gh pr edit "$so" --body "Tác giả đã đổi lại như cũ, không còn gì cần đọc."
+            gh pr close "$so"
+          fi
+          # The branch can be there without a pull request, when Actions may not open one.
+          if git ls-remote --exit-code --heads origin "refs/heads/$NHANH" > /dev/null; then
+            git push -q origin --delete "$NHANH"
+          fi
+
+      - name: Báo đỏ nếu có gói lỗi
+        if: always() && (steps.vang.outputs.ma != '0' || (steps.phat.outputs.ma || '0') != '0' || (steps.doc.outputs.ma || '0') != '0')
+        run: |
+          echo "Có gói bị lỗi, xem dòng LỖI ở các bước trên. Gói khác vẫn làm bình thường."
+          exit 1

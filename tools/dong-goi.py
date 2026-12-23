@@ -1,121 +1,150 @@
-"""Build the release zip of one pack folder and print its fingerprint.
+"""Đóng một gói trong packs/ thành tệp zip phát hành trong dist/.
 
-    python tools/dong-goi.py naota.pricing
+    python tools/dong-goi.py naota.ten-goi
 
-Writes `dist/<id with dots as dashes>-<version>.zip` and prints its size and sha256, ready to
-go into the pack's entry in `index.json`. To bump versions and update `index.json` in one
-step, use `tools/ra-ban.py` instead.
+Tệp zip là thứ index.json bảo lãnh bằng sha256, nên cùng một nội dung phải cho ra cùng một tệp, bất kể máy nào,
+ngày nào: thứ tự tệp cố định, ngày giờ cố định, quyền cố định. Riêng phần nén thì mỗi bản Python nén ra byte khác
+nhau. Vì vậy tệp zip đã có sẵn mà ruột đúng y như thư mục gói thì được giữ nguyên, không ghi đè.
 
-Why a script and not `zip -r`:
-- `zip -r` also packs `__pycache__`, `.DS_Store` and similar junk, which changes the content
-  signature from one machine to the next.
-- Entry names must use `/`, also on Windows.
-- The sha256 must be read from the very file just written, not computed by hand afterwards.
-
-Everything the script decides is fixed: which files go in, their order (sorted by path, case
-sensitive, so Windows and Linux agree), the date on
-every entry (1980-01-01, the earliest a zip can hold; without it each entry carries the
-current time) and the file mode. So rebuilding on the same machine gives the same bytes.
-
-What cannot be fixed is the compressed byte stream: zlib versions differ, so a zip built on
-Windows and one built on the Linux CI may differ in sha256 with identical content. The right
-comparison is therefore entry by entry, which is what `tools/kiem-tra.py` does. Compression
-stays on because packs with images would reach the 25 MB size cap quickly without it.
-
-Other scripts load this file and may repoint the module globals `GOC`, `NGUON` and `RA`
-before calling `dong(pack_id)`, so those names and that function are a contract.
+ra-ban.py và theo-goc.py nạp tệp này rồi trỏ lại GOC, NGUON, RA trước khi gọi `dong`, nên ba biến đó chỉ được đọc
+lúc hàm chạy.
 """
 import hashlib
+import os
 import sys
 import zipfile
 from pathlib import Path
 
-GOC = Path(__file__).resolve().parent.parent   # repo root
-NGUON = GOC / "packs"                          # pack source folders
-RA = GOC / "dist"                              # release zips
+MANIFEST = "naota-pack.yaml"
+GOC = Path(__file__).resolve().parent.parent
+NGUON = GOC / "packs"
+RA = GOC / "dist"
 
-# Path parts that never go into a zip.
-BO_QUA = (".git", "__pycache__", ".pytest_cache", ".DS_Store")
-# Fixed timestamp for every entry. Its value does not matter, only that it never changes.
-NGAY_GHIM = (1980, 1, 1, 0, 0, 0)
-_FILE_MODE = 0o644 << 16   # a plain file, never a symlink
-
-
-def phien_ban(folder: Path) -> str:
-    """The `version:` of a pack manifest ("0.0.0" when absent).
-
-    The version is part of the zip name so old releases stay downloadable: overwriting one
-    file would take the previous version away from every machine at once."""
-    text = (folder / "naota-pack.yaml").read_text(encoding="utf-8")
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("version:"):
-            return stripped[len("version:"):].strip().strip("\"'")
-    return "0.0.0"
+# Thứ máy tự sinh ra khi chạy thử, không thuộc về gói. Xét theo đường dẫn bên trong gói, ở mọi độ sâu.
+RAC = frozenset({".git", "__pycache__", ".pytest_cache", ".DS_Store"})
+_NGAY = (1980, 1, 1, 0, 0, 0)
+_QUYEN = 0o644 << 16
 
 
-def ten_zip(pack_id: str, version: str) -> str:
-    return pack_id.replace(".", "-") + "-" + version + ".zip"
-
-
-def tep_dong_goi(folder: Path) -> list:
-    """The files of a pack folder that go into its zip, in zip order.
-
-    Order is by path components compared case-sensitively, the same on every OS. Sorting
-    Path objects directly would fold case on Windows only, so a zip built there listed its
-    entries in another order than the one built by CI on Linux."""
-    picked = [
-        path for path in folder.rglob("*")
-        if path.is_file() and not any(part in BO_QUA for part in path.parts)
-    ]
-    return sorted(picked, key=lambda path: path.relative_to(folder).parts)
-
-
-def viet_zip(folder: Path, target: Path) -> int:
-    """Write the zip of `folder` to `target`; returns the number of entries."""
-    files = tep_dong_goi(folder)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in files:
-            entry = zipfile.ZipInfo(path.relative_to(folder).as_posix(), NGAY_GHIM)
-            entry.compress_type = zipfile.ZIP_DEFLATED
-            entry.external_attr = _FILE_MODE
-            archive.writestr(entry, path.read_bytes())
-    return len(files)
-
-
-def _shown(path: Path) -> str:
+def _doc_manifest(folder):
+    # Nạp muộn: ghi zip thì không cần PyYAML, chỉ đọc số bản mới cần. YAML luôn do manifest_goi đọc, không tự đọc tay.
+    thu_muc_tools = str(Path(__file__).resolve().parent)
+    if thu_muc_tools not in sys.path:
+        sys.path.insert(0, thu_muc_tools)
     try:
-        return path.relative_to(GOC).as_posix()
+        import manifest_goi
+    except ImportError as e:
+        raise SystemExit(f"Cần PyYAML để đọc {MANIFEST} ({e}). Cài bằng: python -m pip install pyyaml") from e
+    return manifest_goi.doc_manifest(Path(folder))
+
+
+def phien_ban(folder):
+    """Số bản ghi ở dòng `version` cấp ngoài cùng của manifest, đúng như chữ đã viết. Không có thì '0.0.0'."""
+    manifest = _doc_manifest(folder)
+    so = (manifest or {}).get("version")
+    return so.strip() if isinstance(so, str) and so.strip() else "0.0.0"
+
+
+def ten_zip(ma, version):
+    return f"{ma.replace('.', '-')}-{version}.zip"
+
+
+def tep_dong_goi(folder):
+    """Các tệp sẽ vào zip, theo đúng thứ tự trong zip: so từng khúc đường dẫn, phân biệt hoa thường."""
+    folder = Path(folder)
+    chon = []
+    for tep in folder.rglob("*"):
+        khuc = tep.relative_to(folder).parts
+        if tep.is_file() and RAC.isdisjoint(khuc):
+            chon.append((khuc, tep))
+    return [tep for _, tep in sorted(chon, key=lambda cap: cap[0])]
+
+
+def _muc(ten):
+    muc = zipfile.ZipInfo(ten, _NGAY)
+    muc.compress_type = zipfile.ZIP_DEFLATED
+    muc.external_attr = _QUYEN
+    muc.create_system = 0   # mọi tệp đã phát hành đều ghi 0, kể cả khi đóng trên Linux
+    return muc
+
+
+def _ruot(folder):
+    folder = Path(folder)
+    return [(tep.relative_to(folder).as_posix(), tep.read_bytes()) for tep in tep_dong_goi(folder)]
+
+
+def _ghi(ruot, target):
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as kho:
+        for ten, noi_dung in ruot:
+            kho.writestr(_muc(ten), noi_dung)
+
+
+def viet_zip(folder, target):
+    """Ghi zip của thư mục gói vào `target` (tạo thư mục cha nếu thiếu). Trả về số tệp bên trong."""
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    ruot = _ruot(folder)
+    _ghi(ruot, target)
+    return len(ruot)
+
+
+def _da_dung_ruot(target, ruot):
+    """Tệp zip có sẵn đã mang đúng các tệp này, đúng thứ tự, ngày và quyền hay chưa."""
+    try:
+        with zipfile.ZipFile(target) as kho:
+            co = [(m.filename, m.date_time, m.external_attr, m.compress_type, kho.read(m)) for m in kho.infolist()]
+    except (OSError, zipfile.BadZipFile, ValueError, RuntimeError):
+        return False
+    return co == [(ten, _NGAY, _QUYEN, zipfile.ZIP_DEFLATED, noi_dung) for ten, noi_dung in ruot]
+
+
+def _goi_dang_co():
+    if not NGUON.is_dir():
+        return []
+    return sorted(p.name for p in NGUON.iterdir() if (p / MANIFEST).is_file())
+
+
+def dong(ma):
+    """Đóng gói `ma`, in sha256 cùng kích thước, trả về đường dẫn tệp zip. Gói không có thì dừng bằng SystemExit."""
+    folder = NGUON / str(ma)
+    if not ma or not (folder / MANIFEST).is_file():
+        raise SystemExit(f"Không đóng được `{ma}`: không thấy {NGUON.name}/{ma}/{MANIFEST}. "
+                         "Kiểm lại mã gói (chạy không tham số để xem các gói đang có).")
+    target = Path(RA) / ten_zip(str(ma), phien_ban(folder))
+    ruot = _ruot(folder)
+    if target.is_file() and _da_dung_ruot(target, ruot):
+        ghi_chu = "đã có sẵn với đúng nội dung này, giữ nguyên"
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tam = target.with_name(target.name + ".dang-ghi")
+        _ghi(ruot, tam)
+        os.replace(tam, target)
+        ghi_chu = "vừa ghi"
+    du_lieu = target.read_bytes()
+    try:
+        dia_chi = target.resolve().relative_to(Path(GOC).resolve()).as_posix()
     except ValueError:
-        return str(path)
-
-
-def dong(ten: str) -> Path:
-    """Build the zip of pack `ten` from NGUON into RA and return its path."""
-    folder = NGUON / ten
-    if not (folder / "naota-pack.yaml").is_file():
-        raise SystemExit(f"Thư mục gói không có naota-pack.yaml: {folder}")
-    target = RA / ten_zip(ten, phien_ban(folder))
-    count = viet_zip(folder, target)
-    blob = target.read_bytes()
-    digest = hashlib.sha256(blob).hexdigest()
-    print(f"{_shown(target)}: {count} tệp, {len(blob):,} byte")
-    print(f"sha256 {digest}")
-    print("Mục `download` cho index.json:")
-    print(f'  {{"url": "dist/{target.name}", "sha256": "{digest}", "size": {len(blob)}}}')
+        dia_chi = "dist/" + target.name     # RA được trỏ ra ngoài kho (chạy thử): vẫn in đúng dạng sẽ ghi vào danh mục
+    ma_bam = hashlib.sha256(du_lieu).hexdigest()
+    print(f"{target.name}: {len(ruot)} tệp, {ghi_chu}")
+    print(f"  sha256: {ma_bam}")
+    print(f"  size:   {len(du_lieu)}")
+    print('  Ghi vào index.json: "download": {"url": "%s", "sha256": "%s", "size": %d}' % (dia_chi, ma_bam, len(du_lieu)))
     return target
 
 
-def _available() -> list:
-    if not NGUON.is_dir():
-        return []
-    return sorted(d.name for d in NGUON.iterdir() if (d / "naota-pack.yaml").is_file())
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    for luong in (sys.stdout, sys.stderr):
+        if hasattr(luong, "reconfigure"):
+            luong.reconfigure(encoding="utf-8", errors="replace")
+    if len(argv) != 1:
+        print("Cách dùng: python tools/dong-goi.py <mã gói>", file=sys.stderr)
+        print("Các gói đang có: " + (", ".join(_goi_dang_co()) or "(chưa có gói nào)"), file=sys.stderr)
+        return 2
+    dong(argv[0])
+    return 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        have = _available()
-        raise SystemExit("Cách dùng: python tools/dong-goi.py <mã gói>\nCác gói đang có: "
-                         + (", ".join(have) if have else "(chưa có gói nào)"))
-    dong(sys.argv[1])
+    sys.exit(main())

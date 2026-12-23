@@ -1,24 +1,53 @@
-# Gói `naota.deepseek-review` lấy từ đâu
+# Nguồn của gói naota.deepseek-review
 
-Các skill trong gói này do **DeepSeek** viết, thuộc dự án deepseek-harness, thư mục `.agents/skills`.
-Trang gốc: <https://github.com/deepseek-ai/deepseek-harness>
+Các skill trong gói này không phải do NAOTA viết. Trang này cho bạn biết chúng của ai, bạn có được dùng không, NAOTA đã đổi gì và bạn cần gì trước khi dùng.
 
-Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
+## Của ai
 
-## Từng skill và chỗ của nó ở bản gốc
+- Tác giả: DeepSeek. Dự án: deepseek-harness.
+- Giấy phép: MIT.
+- Giấy phép MIT cho bạn dùng, sửa và phát lại, kể cả để kinh doanh. Điều kiện: giữ dòng bản quyền và nội dung giấy phép đi kèm.
+- Dòng bản quyền của tác giả: Copyright (c) 2026 DeepSeek
+- Toàn văn giấy phép nằm ngay trong gói: `docs/LICENSE.txt`. Mấy dòng tóm tắt ở trên không thay cho toàn văn.
 
-- `dsh-code-review`: thư mục `.agents/skills/dsh-code-review`.
-- `dsh-prose-standard`: thư mục `.agents/skills/dsh-prose-standard`.
-- `dsh-find-simplifications`: thư mục `.agents/skills/dsh-find-simplifications`.
-- `record-browser-gif`: thư mục `.agents/skills/record-browser-gif`.
+## Lấy từ bản nào
 
-## Naota đã chỉnh gì
+- Kho mã công khai của tác giả: https://github.com/deepseek-ai/deepseek-harness
+- Gói lấy đúng một bản, mã bản (commit) là `4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3`, ngày 05/09/2026.
+- Xem bản đó: https://github.com/deepseek-ai/deepseek-harness/tree/4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3
+- Tệp đính kèm giống bản đó từng chữ. Phần thân của từng tệp lời dặn cũng vậy. Chỗ khác bản gốc được kể ở dưới.
 
-- Phần ruột của skill giữ đúng như bản gốc, không dịch: lời hướng dẫn và các tệp đi kèm.
-- Mô tả nào dài quá 150 ký tự thì được viết ngắn lại, vì Naota chỉ đọc chừng đó để chọn skill. Mô tả gốc vẫn được giữ ở cuối tệp.
-- Phần đầu `SKILL.md` có thêm ô `group`, để trang Kỹ năng xếp skill theo nhóm.
-- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
+## Từng mục và chỗ của nó trong kho của tác giả
 
-## Đọc trước khi dùng
+Đường dẫn tính từ gốc kho của tác giả, ở đúng bản nói trên.
 
-- Skill viết cho máy của tác giả gốc. Có skill cần một chương trình dòng lệnh hay một biến môi trường mà máy bạn chưa có. Đọc phần `## Prerequisites` của skill đó trước khi chạy.
+- `dsh-code-review`: ở `.agents/skills/dsh-code-review`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `dsh-prose-standard`: ở `.agents/skills/dsh-prose-standard`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `dsh-find-simplifications`: ở `.agents/skills/dsh-find-simplifications`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+  Tác giả có nhắc tới: hook, Task/Agent tool.
+- `record-browser-gif`: ở `.agents/skills/record-browser-gif`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+  Tác giả có nhắc tới: hook.
+
+"Tác giả có nhắc tới" là những thứ lời dặn gọi tên. Thiếu chúng chưa chắc mục đó không chạy được.
+
+## NAOTA đã làm gì với gói
+
+- Chọn mục nào vào gói và xếp nhóm cho chúng.
+- Ở từng tệp lời dặn: những thay đổi ghi theo từng mục ở trên. Chữ trong phần thân vẫn là của tác giả.
+- Đổi dấu xuống dòng kiểu Windows thành kiểu Unix cho mọi tệp chữ.
+
+## Cần gì trước khi dùng
+
+- Không có yêu cầu chung cho cả gói. Yêu cầu riêng của từng mục, nếu có, ghi ở danh sách trên.
+
+## Gói không tự đổi theo tác giả
+
+Gói đứng yên ở bản nói trên. Tác giả sửa gì về sau thì gói chưa có, cho tới khi NAOTA ra bản mới của gói.
+
+Lần gần nhất NAOTA xem kho của tác giả là ngày 17/12/2026, ở bản `9e7a0955611d`. Lúc đó:
+
+- Tác giả đã sửa tiếp: `dsh-code-review`, `dsh-prose-standard`, `dsh-find-simplifications`, `record-browser-gif`.

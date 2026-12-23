@@ -1,6 +1,6 @@
 ---
 name: dsh-prose-standard
-description: "Write, review or trim deepseek-harness prose: where docs and comments belong in Markdown, JSDoc, tests, prompts, CLI and UI text."
+description: "Use when writing, reviewing, restoring, trimming, or auditing prose in the deepseek-harness repo, including deciding where documentation or comments are required across Markdown, JSDoc, code and test comments, prompts, descriptions, diagnostics, and CLI or UI strings."
 group: "DeepSeek: Soát code"
 ---
 
@@ -81,13 +81,7 @@ In interactive mode, group analogous passages under the governing principle. Pre
 
 After the user decides, distill the principle and versions into [the examples](references/examples.md), without PR history or reviewer narration, and apply the learned rule to every analogous passage in scope.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `dsh-prose-standard`, DeepSeek viết, dự án deepseek-harness, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.deepseek-review). Bản gốc: https://github.com/deepseek-ai/deepseek-harness/tree/4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3/.agents/skills/dsh-prose-standard
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/dsh-prose-standard`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Use when writing, reviewing, restoring, trimming, or auditing prose in the deepseek-harness repo, including deciding where documentation or comments are required across Markdown, JSDoc, code and test comments, prompts, descriptions, diagnostics, and CLI or UI strings.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

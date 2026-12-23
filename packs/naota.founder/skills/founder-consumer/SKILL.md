@@ -1,13 +1,13 @@
 ---
 name: founder-consumer
-description: "Show a pitch to a panel of simulated buyers (100, or 20 with --quick), each different, and count who would buy and why not."
+description: "The consumer panel. Spins up a swarm of buyer sub-agents (default 100, --quick for 20) trained on the user's target customer, each with a different income, age, buying behaviour and objection, shows every one the same pitch, and runs the business through 100 buyer scenarios to see who buys, who doesn't, and why. Tallies the answers into buy rates by segment, the reasons people pass in their own words, what would flip a no, and price answers for founder-pricing. Use when the user says \"would people buy this\", \"test it on customers\", \"run the consumer panel\", \"simulate buyers\", \"who is my customer\", or \"validate demand\"."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[--n 100 | --quick] [--seed S]"
 ---
 
 # founder-consumer
 
-> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-consumer` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
+> **Thư mục của skill này:** `skills/founder-consumer`, tính từ gốc bộ não. Lệnh nào bên dưới còn nguyên biến CLAUDE_SKILL_DIR chưa được thay bằng đường dẫn thật thì dùng thư mục này. Các skill founder khác nằm ngay bên cạnh, cũng trong `skills/`. Công cụ Python ở đây cần Python 3.8 trở lên, không cần cài thêm thư viện. Trên Windows, đặt `PYTHONIOENCODING=utf-8` trước khi chạy để chữ có dấu không làm công cụ dừng giữa chừng.
 
 The craziest part of the pack. Instead of guessing whether people will buy, you
 ask a hundred of them, each one a sub-agent playing a specific buyer drawn from
@@ -120,13 +120,7 @@ expensive, too expensive). Never edit a brief for one buyer.
 answers, results). Next: `/founder-pricing` reads the price answers,
 `/founder-offer` and `/founder-marketing` read the objections.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-consumer`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-consumer
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-consumer`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> The consumer panel. Spins up a swarm of buyer sub-agents (default 100, --quick for 20) trained on the user's target customer, each with a different income, age, buying behaviour and objection, shows every one the same pitch, and runs the business through 100 buyer scenarios to see who buys, who doesn't, and why. Tallies the answers into buy rates by segment, the reasons people pass in their own words, what would flip a no, and price answers for founder-pricing. Use when the user says "would people buy this", "test it on customers", "run the consumer panel", "simulate buyers", "who is my customer", or "validate demand".
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối này. Phần thân ở trên là chữ của tác giả.

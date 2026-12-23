@@ -81,9 +81,7 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 - [ ] No task, event, or note was mutated without approval; approved writes were read back.
 - [ ] The plan names what was deferred, not just what was chosen.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `weekly-review-planning`, của Nous Research, người viết ghi trong tệp là Ben Barclay (benbarclay), Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-productivity). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/productivity/weekly-review-planning
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/weekly-review-planning`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

@@ -1,6 +1,7 @@
 {
   "ghi_chu": [
-    "Ba skill mang tiền tố sp- như bản cũ, vì naota.hermes-dev có skill trùng tên, và để máy đã cài vẫn cập nhật được."
+    "Tác giả: obra, giấy phép MIT.",
+    "Ba skill mang tiền tố sp- từ bản đầu, vì naota.hermes-dev có skill trùng tên. Đừng bỏ tiền tố: máy đã cài sẽ còn lại bản cũ mà không ai cập nhật nữa."
   ],
   "repo": "obra/superpowers",
   "ref": "main",

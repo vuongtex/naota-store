@@ -10,7 +10,7 @@ name:
   vi: "ECC: Dựng và chạy agent AI"
   en: "ECC: Build and run AI agents"
 description:
-  vi: "12 skill từ ECC cho người làm hệ thống agent AI: chạy nhiều agent, vòng lặp có chốt kiểm, agent tự tìm lỗi, thiết kế bộ tool, giữ an toàn, giảm tiền gọi mô hình, chấm điểm, duyệt chéo, tìm ngữ cảnh và chọn độ dài câu trả lời."
+  vi: "Dành cho người tự dựng trợ lý AI. Bạn có cách chọn bộ công cụ cho agent, cho agent chạy lặp mà không chạy lạc, chấm kết quả trước khi dùng, tìm lỗi khi agent hỏng, giữ an toàn và giảm tiền gọi mô hình. Tác giả viết cho Claude Code, nên vài bước cần chỉnh theo máy bạn."
   en: "You run your own AI agents and they loop forever, forget things or cost too much. This set shows how to find why a run failed, pick a cheaper model for easy jobs, block risky input, and have two judges check work before it goes out. 12 skills by ECC, for developers."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}

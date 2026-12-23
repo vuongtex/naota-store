@@ -1,9 +1,9 @@
 {
   "ghi_chu": [
-    "Skill của Lemomo làm phim ngắn bằng code.",
-    "Skill chỉ là cửa vào: lần đầu chạy, nó tự tải thư viện phong cách về ~/lemo-opuscar. Mỗi lần chạy sau, nó tự cập nhật thư viện đó.",
-    "Ghim ở commit 413a6bd6: đây là bản cuối tác giả còn cấp giấy phép MIT. Sau đó repo đổi sang CC BY-NC 4.0 (cấm dùng thương mại), nên kho không lấy bản mới nữa.",
-    "Đang tắt đồng bộ (`tat`): kho đã sửa scripts/setup.sh để nó cũng tải đúng commit đã ghim, một lần đồng bộ sẽ chép đè chỗ sửa đó."
+    "Tác giả: Lemomo. Ghim ở commit 413a6bd6d78e (2026-10-24), lúc đó kho theo MIT.",
+    "Từ commit 2ef41cca9a93 (2026-11-12) tác giả đổi giấy phép: tài liệu, prompt và một số phần khác theo CC BY-NC 4.0. Giữa hai mốc vẫn có commit theo MIT, ví dụ 9eb7739a0fca (2026-11-10).",
+    "Skill tải một thư viện mẫu về ~/lemo-opuscar. Tệp scripts/setup.sh trong gói đã được sửa để tải đúng commit ghim.",
+    "Vì vậy tat = true, không đồng bộ tự động. Muốn nâng bản thì một người phải đọc giấy phép mới trước."
   ],
   "repo": "lemomo-ai/lemo-opuscar",
   "ref": "413a6bd6d78ebd3bdd5abaec9538a26867f890df",

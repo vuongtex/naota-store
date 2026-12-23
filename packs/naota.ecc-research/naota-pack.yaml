@@ -13,7 +13,7 @@ name:
   en: "ECC: Research and data gathering"
 description:
   vi: "Cần hiểu một chủ đề mới trước khi bỏ tiền? AI đọc nhiều trang, viết báo cáo và chỉ rõ ý nào lấy ở đâu. Có skill xem một nghiên cứu có đáng tin không, và skill gom giá, tin tuyển dụng đều đặn. 6 skill của ECC. Phần tìm bằng Exa cần key API riêng."
-  en: "6 ECC research skills: deep research reports with sources, Exa search, reviews of scientific papers, judging study quality, an agent that collects public data on a schedule, and cheap, accurate data extraction from text."
+  en: "Research help for your AI: collect sources from the web, read them closely and write a report with citations, judge an academic paper, or set up a small job that gathers public data on a schedule. The web search skills need an Exa or Firecrawl connection with your own API key."
 license: MIT
 author: {name: "Affaan Mustafa", url: "https://github.com/affaan-m/ECC"}
 homepage: "https://github.com/affaan-m/ECC"

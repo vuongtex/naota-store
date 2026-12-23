@@ -2,7 +2,7 @@
   "format": "naota-plan-names",
   "format_version": 1,
   "updated": "2026-11-04",
-  "about": "Maps the plan code a vendor CLI reports to the name the vendor sells that plan under now. Naota uses a name the vendor reports itself first (Claude Code sends planDisplayName), then this table, then a cleaned-up code. A code whose name the vendor's own pages do not confirm goes under pending, never under providers.",
+  "about": "Bảng này cho NAOTA biết gọi một gói cước bằng tên gì khi hãng không gửi tên. Thứ tự ưu tiên: tên hãng gửi, rồi bảng này, cuối cùng là mã gói được viết lại cho dễ đọc. Chỉ thêm một dòng vào providers khi đã thấy chính hãng dùng tên đó cho đúng mã đó, trên trang giá của hãng hoặc trong bài ghi ở sources. Mã viết bằng chữ thường, số và gạch dưới. Tên dài nhất 40 ký tự, chỉ gồm chữ, số, dấu cách và ba dấu . + -. Mã chưa chắc tên thì để ở pending kèm lý do; một mã không bao giờ nằm ở cả hai chỗ. Chỉ đổi updated sau khi đã kiểm lại số liệu.",
   "providers": {
     "agy": {},
     "claude": {"enterprise": "Enterprise", "pro": "Pro", "team": "Team"},
@@ -19,12 +19,12 @@
   },
   "pending": {
     "claude": {
-      "max": "Since 2026-10-30 this one code is used for both Max (formerly Max 5x) and Ultra (formerly Max 20x). The planDisplayName that Claude Code sends tells them apart per account."
+      "max": "Một mã cho hai gói đang bán từ 2026-10-30: Max (trước gọi Max 5x) và Ultra (trước gọi Max 20x). Claude Code tự báo đúng tên theo từng tài khoản, nên bảng không ghi một tên chung."
     },
     "codex": {
-      "pro": "The 200 dollar plan. Reports give different names for it (Pro 20x, Pro 200); check chatgpt.com/pricing before naming it.",
-      "prolite": "The 100 dollar plan. Reports give different names for it (Pro, Pro 5x, Pro 100); check chatgpt.com/pricing before naming it.",
-      "promax": "Seen in Codex 0.166.0, probably the 500 dollar plan. No confirmed name yet."
+      "pro": "Gói 200 USD một tháng. Đã thấy hai tên: Pro 20x và Pro 200. Chờ tên chính thức ở chatgpt.com/pricing.",
+      "prolite": "Gói 100 USD một tháng. Đã thấy ba tên: Pro, Pro 5x và Pro 100. Chờ tên chính thức ở chatgpt.com/pricing.",
+      "promax": "Mã này có trong Codex 0.166.0. Có thể là gói 500 USD một tháng, chưa có nguồn nào xác nhận."
     }
   },
   "sources": [

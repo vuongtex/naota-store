@@ -1,16 +1,17 @@
 {
   "ghi_chu": [
-    "Skill chính chủ của Remotion (repo remotion-dev/skills). Remotion License không cho kho phát lại tệp của họ, và công ty hơn 3 nhân viên phải mua giấy phép.",
-    "Gói không chứa tệp nào của tác giả: máy của người dùng tải skill lúc bấm Cài, theo khối `fetch` trong naota-pack.yaml.",
-    "`chi_cap_nhat_ref`: job hằng ngày chỉ dời `fetch.ref` tới commit mới nhất của nhánh, và việc đó luôn chờ người đọc lại."
+    "Tác giả: Remotion (remotion-dev/skills), skill do chính Remotion viết. Remotion License: công ty hơn 3 nhân viên phải mua giấy phép; cá nhân, tổ chức phi lợi nhuận, công ty tới 3 người và người dùng thử thì không cần.",
+    "Gói không chứa tệp nào của tác giả. Máy khách tải skill từ GitHub của tác giả lúc bấm Cài.",
+    "chi_cap_nhat_ref chỉ dời fetch.ref. Mỗi lần dời phải có một người đọc phần thay đổi rồi mới duyệt.",
+    "hien_thi phải khớp tên và mô tả trong naota-pack.yaml của gói."
   ],
   "repo": "remotion-dev/skills",
   "ref": "main",
   "chi_cap_nhat_ref": true,
   "hien_thi": {
     "name": {
-      "vi": "Remotion: Làm video bằng code",
-      "en": "Remotion: video in code"
+      "vi": "Remotion: dựng video bằng mã React",
+      "en": "Remotion: make videos with React code"
     },
     "description": {
       "vi": "Tả một video giới thiệu, AI viết nó thành code React rồi xuất ra tệp. Sửa một chữ là làm lại được cả loạt. Hợp cho clip có phụ đề, bản đồ, số chạy. Công ty hơn 3 người phải mua giấy phép Remotion. Skill được tải từ GitHub của họ khi bạn bấm Cài.",

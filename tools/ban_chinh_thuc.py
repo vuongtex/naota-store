@@ -1,100 +1,141 @@
-"""Rule: a third-party MCP started with `npx` or `uvx` must follow its official release.
+"""Khuôn kết nối chạy bằng npx hoặc uvx phải lấy bản đã phát hành trên npm hoặc PyPI, và luôn theo bản mới nhất.
 
-Two parts to the rule:
+Vì sao: npx và uvx tải mã về mỗi lần mở. Trỏ vào git, vào một địa chỉ web hay một thư mục thì khách chạy mã chưa ai
+phát hành. Ghi cứng số bản, hoặc bỏ trống đuôi, thì máy khách dùng mãi bản đã lưu và không nhận được bản sửa lỗi.
+Muốn làm khác thì ghi lý do vào `ngoai_le_ban_chinh_thuc` của khuôn.
 
-1. The code comes from the publishing channel (npm or PyPI). A `git+...` spec, a URL or a
-   local path runs whatever sits on a branch today, which nobody has released.
-2. The spec ends in `@latest`. Without it, `npx -y name` and `uvx name` reuse whatever copy
-   the machine cached the first time, so two machines can run two different versions for
-   ever. `@latest` makes each start ask the channel again.
-
-A template may opt out with `ngoai_le_ban_chinh_thuc`: one sentence saying why (the vendor
-has never released, or Naota reads the output format of one fixed version). Naota ignores
-that field; it is there so the reason is written down for the reviewer.
-
-Offline only. Running the newest release for real is the job of `soi-ban-moi.py`.
-
-Public names: LENH, goi_tu_lenh, loi_ban, ten_goc.
+Cách đọc tham số dựa theo tài liệu của hai lệnh:
+https://docs.npmjs.com/cli/commands/npx và https://docs.astral.sh/uv/reference/cli/#uvx
 """
+import re
 
-# Launchers this rule applies to.
 LENH = ("npx", "uvx")
 
-# Options of each launcher that consume the next argument, so that argument is not taken for
-# the package name.
-_OPTS_WITH_VALUE = {
-    "npx": frozenset({"-p", "--package", "--registry", "--cache", "--userconfig"}),
-    "uvx": frozenset({
-        "--from", "--with", "--with-editable", "--with-requirements",
-        "-p", "--python",
-        "--index", "--index-url", "--extra-index-url", "--default-index",
-        "-c", "--constraints", "--overrides", "--cache-dir",
-    }),
+# Tuỳ chọn có kèm một giá trị ở tham số kế tiếp. Tuỳ chọn lạ được coi là công tắc bật tắt: nếu đoán sai thì giá trị
+# của nó bị xét như tên gói và bị chặn, tức là sai về phía an toàn.
+_CO_GIA_TRI = {
+    "npx": {"--package", "-p", "--call", "-c", "--workspace", "-w", "--registry", "--cache", "--userconfig",
+            "--globalconfig", "--prefix", "--loglevel", "--node-options", "--script-shell", "--otp", "--tag"},
+    "uvx": {"--from", "--with", "-w", "--with-editable", "--with-requirements", "--constraints", "-c", "--overrides",
+            "--build-constraints", "-b", "--env-file", "--python", "-p", "--index", "--default-index", "--index-url",
+            "-i", "--extra-index-url", "--find-links", "-f", "--index-strategy", "--keyring-provider",
+            "--resolution", "--prerelease", "--exclude-newer", "--exclude-newer-package", "--link-mode",
+            "--config-setting", "-C", "--no-binary-package", "--no-build-package", "--upgrade-package", "-P",
+            "--reinstall-package", "--refresh-package", "--python-preference", "--python-platform", "--cache-dir",
+            "--color", "--directory", "--project", "--config-file", "--allow-insecure-host", "--fork-strategy",
+            "--torch-backend"},
 }
+# Tuỳ chọn nói thẳng gói nào sẽ được tải, và tuỳ chọn kéo thêm gói đi kèm.
+_CHI_GOI = {"npx": {"--package", "-p"}, "uvx": {"--from"}}
+_GOI_KEM = {"npx": set(), "uvx": {"--with", "-w", "--with-editable"}}
 
-# The option that names the package explicitly, per launcher.
-_PACKAGE_OPTS = {"npx": ("-p", "--package"), "uvx": ("--from",)}
-
-_NOT_A_RELEASE = ("git+", "http:", "https:", "file:", ".", "/")
-_VERSION_SEPARATORS = ("==", ">=", "<=", "~=", "<", ">")
-
-
-def _launcher(command) -> str:
-    name = str(command or "").strip().lower()
-    return name if name in LENH else ""
+_DUOI_CHAY = (".cmd", ".exe", ".bat", ".ps1")
+_O_DIA = re.compile(r"^[A-Za-z]:[\\/]")
+_DAU_BAN = re.compile(r"[=<>~!; ]")
 
 
-def goi_tu_lenh(command, args) -> str:
-    """The package spec (version included) that the command would fetch, or ""."""
-    tool = _launcher(command)
-    if not tool:
+def _ten_lenh(command):
+    """`C:\\node\\npx.cmd` và `NPX` đều là npx. Lệnh khác trả ''."""
+    if not isinstance(command, str):
         return ""
-    words = [str(a) for a in (args or [])]
-    named = _PACKAGE_OPTS[tool]
-    pos = 0
-    while pos < len(words):
-        word = words[pos]
-        if word.startswith("--") and "=" in word:
-            opt, _, value = word.partition("=")
-            if opt in named and opt.startswith("--"):
-                return value
-            pos += 1
-        elif word in named:
-            return words[pos + 1] if pos + 1 < len(words) else ""
-        elif word in _OPTS_WITH_VALUE[tool]:
-            pos += 2
-        elif word.startswith("-"):
-            pos += 1
-        else:
-            return word
+    ten = re.split(r"[\\/]", command.strip())[-1].lower()
+    for duoi in _DUOI_CHAY:
+        if ten.endswith(duoi):
+            ten = ten[:-len(duoi)]
+            break
+    return ten if ten in LENH else ""
+
+
+def _doc_tham_so(lenh, args):
+    """(gói chính, các gói khác cũng được tải). Gói chính là '' khi không tìm ra."""
+    chi_goi, kem, tu_do = [], [], []
+    cho = list(args) if isinstance(args, (list, tuple)) else []
+    i = 0
+    while i < len(cho):
+        x = cho[i]
+        i += 1
+        if not isinstance(x, str):
+            continue
+        if x == "--":
+            tu_do += [y for y in cho[i:] if isinstance(y, str)]
+            break
+        if not x.startswith("-") or x == "-":
+            tu_do.append(x)
+            # Sau tên gói (hoặc tên lệnh của gói) là tham số của chính chương trình đó, không phải của npx hay uvx.
+            break
+        ten, co_bang, gia_tri = x.partition("=")
+        if not co_bang:
+            if ten not in _CO_GIA_TRI[lenh]:
+                continue
+            if i >= len(cho) or not isinstance(cho[i], str):
+                break
+            gia_tri = cho[i]
+            i += 1
+        if ten in _CHI_GOI[lenh]:
+            chi_goi.append(gia_tri)
+        elif ten in _GOI_KEM[lenh]:
+            kem.append(gia_tri)
+    if chi_goi:
+        return chi_goi[0], chi_goi[1:] + kem
+    return (tu_do[0] if tu_do else ""), kem
+
+
+def goi_tu_lenh(command, args):
+    """Gói mà lệnh sẽ tải, còn nguyên phần số bản: `hoa-mcp@latest`. Trả '' khi không có gói hoặc lệnh không tải gì."""
+    lenh = _ten_lenh(command)
+    return _doc_tham_so(lenh, args)[0] if lenh else ""
+
+
+def ten_goc(spec):
+    """Bỏ phần số bản, giữ phần mở rộng: `@tiem/hoa@1.2` -> `@tiem/hoa`, `hoa[mcp]>=2` -> `hoa[mcp]`."""
+    spec = str(spec or "")
+    a_cong = spec.find("@", 1)
+    dau = _DAU_BAN.search(spec)
+    cat = min([vi_tri for vi_tri in (a_cong, dau.start() if dau else -1) if vi_tri >= 0], default=len(spec))
+    return spec[:cat]
+
+
+def _nguon_la(spec):
+    """Vì sao `spec` không phải một bản phát hành trên npm hay PyPI. '' khi nó trông như tên gói bình thường."""
+    thap = spec.lower()
+    if thap.startswith(("git+", "git:", "git@", "github:", "gitlab:", "bitbucket:", "gist:")) or thap.endswith(".git"):
+        return "lấy mã thẳng từ git"
+    if "://" in spec:
+        return "lấy mã từ một địa chỉ web"
+    if thap.startswith((".", "/", "~", "file:")) or "\\" in spec or _O_DIA.match(spec):
+        return "trỏ vào tệp hoặc thư mục trên máy"
+    if thap.endswith((".tgz", ".tar.gz", ".whl", ".zip")):
+        return "trỏ vào một tệp nén chứ không phải tên gói"
     return ""
 
 
-def ten_goc(spec) -> str:
-    """The bare package name of a spec: `@scope/x@1.2` -> `@scope/x`, `x==1.2` -> `x`."""
-    text = str(spec or "")
-    for sep in _VERSION_SEPARATORS:
-        text = text.partition(sep)[0]
-    scope = "@" if text.startswith("@") else ""
-    return scope + text[len(scope):].partition("@")[0]
-
-
-def loi_ban(con) -> list:
-    """Problems of one connector template under this rule; an empty list means it passes."""
-    tool = _launcher((con or {}).get("command"))
-    if not tool:
+def loi_ban(connector):
+    """Các lỗi về nguồn mã của một khuôn kết nối. Danh sách rỗng là ổn."""
+    if not isinstance(connector, dict):
         return []
-    if str(con.get("ngoai_le_ban_chinh_thuc") or "").strip():
+    lenh = _ten_lenh(connector.get("command"))
+    if not lenh:
         return []
-    spec = goi_tu_lenh(tool, con.get("args"))
-    if not spec:
-        return [f"lệnh {tool} không cho biết tải gói nào"]
-    low = spec.lower()
-    if low.startswith(_NOT_A_RELEASE) or "github.com" in low:
-        return [f"'{spec}' chạy mã lấy thẳng từ GitHub hay một đường dẫn, chưa phải bản đã phát hành. "
-                f"Hãy dùng gói trên npm hoặc PyPI, viết kèm @latest. Nếu bên làm MCP chưa phát hành "
-                f"bản nào, ghi lý do vào `ngoai_le_ban_chinh_thuc`"]
-    if not low.endswith("@latest"):
-        return [f"'{spec}' chưa đi theo bản mới nhất, hãy viết '{ten_goc(spec)}@latest'. "
-                f"Muốn giữ một bản cố định thì ghi lý do vào `ngoai_le_ban_chinh_thuc`"]
-    return []
+    ly_do = connector.get("ngoai_le_ban_chinh_thuc")
+    if isinstance(ly_do, str) and ly_do.strip():
+        return []
+    cach_tha = " Nếu buộc phải thế, ghi lý do vào `ngoai_le_ban_chinh_thuc`."
+    chinh, kem = _doc_tham_so(lenh, connector.get("args"))
+    loi = []
+    if not chinh:
+        loi.append(f"`args` của lệnh {lenh} không có tên gói nào. Thêm tên gói kèm đuôi @latest, ví dụ `ten-goi@latest`.")
+    else:
+        la = _nguon_la(chinh)
+        nen_ghi = ten_goc(chinh) + "@latest"
+        if la:
+            loi.append(f"{lenh} đang {la} (`{chinh}`), tức là mã chưa ai phát hành. Dùng gói đã đưa lên "
+                       f"{'npm' if lenh == 'npx' else 'PyPI'} và ghi `<tên gói>@latest`." + cach_tha)
+        elif chinh == ten_goc(chinh):
+            loi.append(f"`{chinh}` chưa có đuôi bản, máy khách sẽ dùng mãi bản đã lưu. Ghi `{nen_ghi}`." + cach_tha)
+        elif chinh != nen_ghi:
+            loi.append(f"`{chinh}` ghi cứng một bản, khách sẽ không nhận bản sửa lỗi. Ghi `{nen_ghi}`." + cach_tha)
+    for goi in kem:
+        la = _nguon_la(goi)
+        if la:
+            loi.append(f"gói đi kèm `{goi}` {la}. Chỉ kéo thêm gói đã phát hành, ví dụ `ten-goi<2`." + cach_tha)
+    return loi

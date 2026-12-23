@@ -1,5 +1,9 @@
 {
-  "ghi_chu": ["Skill chính nằm ở gốc repo, đi kèm helpers/ là các script Python nó gọi."],
+  "ghi_chu": [
+    "Tác giả: browser-use, giấy phép MIT.",
+    "Skill chính là thư mục gốc của kho, kèm helpers/ (mã Python mà skill gọi).",
+    "manim-video nằm trong skills/."
+  ],
   "repo": "browser-use/video-use",
   "ref": "main",
   "hien_thi": {

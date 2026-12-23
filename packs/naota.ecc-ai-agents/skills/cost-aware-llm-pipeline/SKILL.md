@@ -1,7 +1,9 @@
 ---
 name: cost-aware-llm-pipeline
-description: "Spend less on LLM calls: send each task to the right model tier, track budgets, retry wisely, use prompt caching."
+description: "Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching. Use when LLM spend needs to come down, or when routing tasks across model tiers and budgets."
 group: "ECC: Agent AI"
+metadata:
+  origin: ECC
 ---
 
 # Cost-Aware LLM Pipeline
@@ -186,13 +188,7 @@ def process(text: str, config: Config, tracker: CostTracker) -> tuple[Result, Co
 - Multi-model architectures that need intelligent routing
 - Production systems that need budget guardrails
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `cost-aware-llm-pipeline`, Affaan Mustafa viết, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-ai-agents). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/cost-aware-llm-pipeline
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/cost-aware-llm-pipeline`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching. Use when LLM spend needs to come down, or when routing tasks across model tiers and budgets.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; các ô đầu tệp của tác giả được ghi lại đủ, thứ tự có thể khác bản gốc; thêm khối này. Phần thân ở trên là chữ của tác giả.

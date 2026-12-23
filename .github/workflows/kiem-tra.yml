@@ -1,85 +1,86 @@
-# Store checks, run before anything is merged.
-#
-# The store is data, yet it needs CI: packs reach users without a new Naota release, so this is
-# the only gate in front of them. The first job needs nothing but PyYAML and takes seconds.
-name: Kiểm kho
+name: Kiểm tra kho
 
+# Khách nhận gói mới mà không cần NAOTA ra bản. Vì vậy đây là cổng chặn cuối trước khi gói tới máy khách.
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily run: packs with code import NAOTA core modules, so breakage there must show up within a day.
-  # Third-party MCP releases are watched by soi-ban-moi.yml.
   schedule:
-    - cron: "17 2 * * *"
+    # Mỗi ngày một lần: NAOTA đổi thì gói có thể hỏng dù kho đứng yên. 21:17 UTC là 4 giờ 17 sáng giờ Việt Nam.
+    - cron: "17 21 * * *"
 
 permissions:
   contents: read
 
 jobs:
-  kiem-tra:
+  # Phần không cần khoá nào: ai gửi pull request cũng được chạy.
+  kho:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Cài bộ đọc YAML
-        run: pip install --quiet pyyaml==6.0.3
-      - name: Kiểm gói, quyền của tool và danh mục
+      - run: python -m pip install --quiet pyyaml==6.0.3
+      - name: Soát cả kho
         run: python tools/kiem-tra.py
-      - name: Test các công cụ của kho
+      - name: Test của công cụ kho
         run: |
-          set -e
-          for test_file in tests/tools/test_*.py; do echo "== $test_file"; python "$test_file"; done
+          hong=0
+          for tep in tests/tools/test_*.py; do
+            echo "::group::$tep"
+            python "$tep" || { hong=1; echo "::error file=$tep::Test này hỏng"; }
+            echo "::endgroup::"
+          done
+          exit "$hong"
 
-  # The NAOTA repo is private. The job below needs the NAOTA_TOKEN secret (read-only access to
-  # it); without the secret it is skipped and this job leaves a notice.
+  # Phần chạy mọi test trên bản NAOTA mới nhất. Kho NAOTA là kho kín nên cần khoá NAOTA_TOKEN (chỉ đọc).
+  # Khoá chỉ được đưa cho bước tải mã. Bước nào chạy mã thì không được thấy nó.
   co-naota:
     runs-on: ubuntu-latest
-    outputs:
-      co: ${{ steps.xem.outputs.co }}
+    timeout-minutes: 45
     steps:
-      - id: xem
+      - id: khoa
         env:
-          NAOTA_TOKEN: ${{ secrets.NAOTA_TOKEN }}
+          CO_KHOA: ${{ secrets.NAOTA_TOKEN != '' }}
         run: |
-          if [ -z "$NAOTA_TOKEN" ]; then
-            echo "::notice::Chưa có secret NAOTA_TOKEN, bỏ qua test gói có mã"
-            echo "co=0" >> "$GITHUB_OUTPUT"
-          else
-            echo "co=1" >> "$GITHUB_OUTPUT"
+          echo "co=$CO_KHOA" >> "$GITHUB_OUTPUT"
+          if [ "$CO_KHOA" != "true" ]; then
+            echo "::notice title=Chưa chạy test trên NAOTA::Lần chạy này không có khoá NAOTA_TOKEN (bản sao của người ngoài hoặc Dependabot), nên các test cần mã NAOTA được bỏ qua. Phần soát kho ở việc bên cạnh vẫn chạy đủ."
           fi
-
-  # Tests of packs that carry code (tests/<pack id>/test_*.py). Plugins run inside the Naota server
-  # and import its modules, so they are tested against NAOTA main.
-  test-goi-co-ma:
-    needs: co-naota
-    if: needs.co-naota.outputs.co == '1'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/checkout@v7
         with:
+          path: kho
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/checkout@v7
         with:
           repository: vuongtex/naota
+          ref: main
           token: ${{ secrets.NAOTA_TOKEN }}
           path: naota
-          # Code from npm and PyPI runs later in this job: leave no token in .git/config.
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Cài thư viện NAOTA cần
-        run: pip install -r naota/requirements.txt
-      - name: Chạy test của từng gói có mã
+      - if: steps.khoa.outputs.co == 'true'
+        run: python -m pip install --quiet pyyaml==6.0.3 -r naota/requirements.txt
+      - if: steps.khoa.outputs.co == 'true'
+        name: Mọi test của kho trên NAOTA main
+        working-directory: kho
         env:
           NAOTA_OS_DIR: ${{ github.workspace }}/naota
         run: |
-          set -e
-          shopt -s nullglob
-          for test_file in tests/*/test_*.py; do echo "== $test_file"; python "$test_file"; done
+          hong=0
+          for tep in tests/*/test_*.py; do
+            echo "::group::$tep"
+            timeout 20m python "$tep" || { hong=1; echo "::error file=$tep::Test này hỏng"; }
+            echo "::endgroup::"
+          done
+          exit "$hong"

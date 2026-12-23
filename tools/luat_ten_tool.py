@@ -1,93 +1,134 @@
-"""Name rules for MCP tools, shared by two checkers.
+"""Đoán việc một tool làm qua tên của nó: có đụng tới tiền không, có gây hại khó gỡ không.
 
-`kiem-tra.py` applies them to the tool names a connector template DECLARES in `tool_meta`.
-`soi-ban-moi.py` applies them to the names the newest release of an MCP ACTUALLY lists.
-Both must judge a name the same way, so the word lists live here once.
+Ai dùng: kiem-tra.py (chặn khuôn kết nối xếp tool sai hạng) và soi-ban-moi.py (soi tool thật của hãng mỗi ngày).
+Cách gọi: khop(ten, TIEN) hoặc khop(ten, PHA). Hai bộ luật này chỉ để đưa lại cho khop, đừng đọc bên trong.
 
-Public names (other tools import them, keep them stable):
-    TIEN   patterns for tools that can spend or move money
-    PHA    patterns for tools that destroy data or act on the outside world
-    THA    exact names that contain one of those words yet only read
-    _khop  khop(name, patterns) -> True when the name is caught
+Tên được cắt thành từng từ: `payBill`, `pay_bill`, `PAY-BILL` đều là hai từ pay + bill.
+Từ ngắn dễ lẫn (pay, run, drop, post, order) phải đứng riêng một từ mới tính, nên `payload` hay `runtime` không dính.
+Từ dài khó lẫn (delete, publish, deploy) tính cả khi nằm trong từ khác, nên `unpublish` hay `deployment` vẫn dính.
+Khi còn ngờ thì chặn: chặn nhầm chỉ tốn của người viết khuôn một dòng, bỏ sót thì khách mất tiền.
+
+Muốn thêm từ: sửa các bảng dưới đây. Muốn tha một tên chỉ đọc: xem THA.
 """
 import re
 
+# ---------------------------------------------------------------- cắt tên thành từ
 
-def _word(stem: str) -> str:
-    """Pattern for a short word that only counts when it stands alone in the name.
-
-    `run` must catch `run_script` and `bulk-run`, but not `runtime` or `truncate`. A plain `\\b`
-    would not do, because Python treats `_` as part of a word, so `\\brun\\b` misses `run_script`.
-    Names are lower-cased before matching, so letters and digits are the only word characters.
-    """
-    return r"(?<![a-z0-9])" + stem + r"(?![a-z0-9])"
+_THUONG_ROI_HOA = re.compile(r"([a-z0-9])([A-Z])")
+_HOA_ROI_TU_MOI = re.compile(r"([A-Z])([A-Z][a-z])")
+_TU = re.compile(r"[a-z]+|[0-9]+")
 
 
-# Money. A tool whose name matches here must sit in the `danger` group, with no way out:
-# leaving it in `write` would let the "draft" permission level spend the user's money.
-TIEN = [
-    _word("pay"), r"payment", r"purchase", _word("buy"), r"checkout",
-    r"charge", r"refund", r"billing", r"invoice",
-    r"subscribe", r"renew",
-    r"transfer",
-]
-
-# Harm that may not be undoable, or an effect outside the user's own data. How bad it is
-# depends on the service (deleting a note line is mild, deleting a DNS record takes a site
-# down), and only the pack author knows which. So the default is to block, and the author
-# lifts the block by naming the tool in the template's `ghi_da_can_nhac` list, where a
-# reviewer can see the decision.
-#
-# The list is wide on purpose. A false alarm costs the author one line; a miss costs the
-# user data or money.
-PHA = [
-    # removing things
-    r"delete", r"remove", r"erase", r"wipe", r"purge", _word("drop"), r"destroy",
-    # starting or changing running things
-    _word("run"), r"execute", r"trigger", r"deploy", r"migrate",
-    r"restart", r"reboot", r"reset", r"restore", r"rotate", r"revoke", r"cancel",
-    # speaking for the user
-    r"send", _word("post"), r"publish", r"broadcast",
-    # orders
-    _word("order"),
-]
-
-# Read-only names that would otherwise be caught. Each one is listed by hand: turning this
-# into a pattern would open the fence for every future name that happens to fit it.
-THA = {
-    # orders, invoices, payments
-    "get_order", "list_orders", "search_orders",
-    "get_invoice", "list_invoices",
-    "get_payment", "list_payments",
-    "get_transfer", "list_transfers",
-    "get_subscription", "list_subscriptions",
-    # runs and deployments
-    "get_execution", "list_executions", "search_executions",
-    "get_deployment", "list_deployments",
-    # posts
-    "get_post", "list_posts", "search_posts",
-    # KiotViet: sales invoices are the revenue source and these only issue GET requests
-    # (kiotviet-mcp, tools/invoices.ts).
-    "kiotviet_invoices_list", "kiotviet_invoices_get_by_id", "kiotviet_invoices_get_by_code",
-    # Sapo: reading the refund slips of one order, GET only (sapo-omni-mcp,
-    # tools/orders/refunds.ts).
-    "list_refunds",
-}
+def tach_tu(ten):
+    """`topUpBalance` -> ['top', 'up', 'balance']; `HTTPGet_v2` -> ['http', 'get', 'v', '2']."""
+    chu = _THUONG_ROI_HOA.sub(r"\1 \2", ten)
+    chu = _HOA_ROI_TU_MOI.sub(r"\1 \2", chu)
+    return _TU.findall(chu.lower())
 
 
-def khop(name, patterns) -> bool:
-    """True when `name` matches any of `patterns` and is not a known read-only name.
+# ---------------------------------------------------------------- từ dùng chung
 
-    Glob-like entries (`*`, `?`) are wildcard rules from `call_rules`, not tool names, so they
-    never count as a hit."""
-    low = str(name or "").lower()
-    if low in THA or any(ch in low for ch in "*?"):
-        return False
-    for pat in patterns:
-        if re.search(pat, low):
+# Tên có một trong các từ này là tên đang hỏi, đang xem.
+XEM = frozenset("get list search find read show view fetch count query lookup check retrieve describe".split())
+# Có từ nối thì tên làm hai việc, việc sau có thể không còn là xem.
+_NOI = frozenset("and or then plus".split())
+# Có từ này thì tên đang đổi một thứ gì đó.
+_DOI = frozenset("create make add new update edit set write change modify put patch save apply submit issue request "
+                 "confirm approve cancel void close open start bulk batch upsert".split())
+
+# Tên chỉ đọc được tha: đúng một động từ xem cộng đúng một thứ hay được tra trong việc bán hàng.
+# Ví dụ get_order, list_invoices, search_posts. Thêm một chữ nữa (get_post_metrics) là hết được tha.
+_XEM_GON = ("get", "list", "search", "find", "read", "show", "view", "fetch", "count")
+_THU_HAY_TRA = ("order", "invoice", "payment", "refund", "post", "deployment")
+THA = frozenset(f"{xem}_{thu}{so_nhieu}" for xem in _XEM_GON for thu in _THU_HAY_TRA for so_nhieu in ("", "s"))
+
+
+def _chi_xem(tu):
+    co = set(tu)
+    return bool(co & XEM) and not co & _NOI and not co & _DOI
+
+
+def _co_cum(tu, cac_cum):
+    return any(tuple(tu[i:i + len(cum)]) == cum for cum in cac_cum for i in range(len(tu) - len(cum) + 1))
+
+
+class _Luat:
+    """Một bộ luật. Lớp con trả lời câu hỏi `dinh(tu)` cho danh sách từ của một tên."""
+
+    def dinh(self, tu):
+        raise NotImplementedError
+
+
+# ---------------------------------------------------------------- tiền
+
+class _LuatTien(_Luat):
+    # Việc làm tiền đi khỏi túi hoặc ràng buộc phải trả: luôn chặn.
+    viec = frozenset("pay pays buy buys purchase checkout charge recharge subscribe unsubscribe resubscribe renew "
+                     "withdraw donate redeem topup tip".split())
+    # Cụm hai từ liền nhau. Phần tiếng Việt không dấu dành cho MCP do người Việt viết.
+    cum = (("top", "up"), ("cash", "out"), ("nap", "tien"), ("nap", "vi"), ("nap", "the"), ("rut", "tien"),
+           ("chuyen", "tien"), ("chuyen", "khoan"), ("thanh", "toan"), ("hoan", "tien"), ("tra", "tien"),
+           ("mua", "hang"), ("dat", "coc"), ("gia", "han"))
+    # Thứ thuộc về tiền. Xem thì không sao (list_payouts), còn lại thì chặn (create_payout).
+    thu = frozenset("payment payments payout payouts refund refunds invoice invoices bill bills billing deposit "
+                    "deposits withdrawal withdrawals transfer transfers renewal renewals donation donations "
+                    "purchases fund funds money topups".split())
+    # Lên gói hay xuống gói chỉ là chuyện tiền khi đi cùng một thứ đang trả tiền theo kỳ.
+    doi_goi = frozenset("upgrade downgrade".split())
+    goi = frozenset("plan plans subscription subscriptions tier package membership account seat seats".split())
+    # Gói thuê bao: chỉ chặn khi tên nói rõ là tạo, đổi hay huỷ. `manage_notification_subscription` không phải tiền.
+    thue_bao = frozenset("subscription subscriptions membership memberships".split())
+    doi_thue_bao = frozenset("create start new add cancel update change pause resume delete remove".split())
+
+    def dinh(self, tu):
+        co = set(tu)
+        if co & self.viec or _co_cum(tu, self.cum):
             return True
-    return False
+        if co & self.doi_goi and co & self.goi:
+            return True
+        if co & self.thue_bao and co & self.doi_thue_bao:
+            return True
+        return bool(co & self.thu) and not _chi_xem(tu)
 
 
-# Old name, still imported by kiem-tra.py and soi-ban-moi.py.
-_khop = khop
+# ---------------------------------------------------------------- gây hại
+
+class _LuatPha(_Luat):
+    # Gốc từ dài, nằm trong từ nào cũng tính: mất dữ liệu, bật tắt thứ đang chạy thật, nói thay chủ.
+    goc = ("delet", "remov", "erase", "purge", "destroy", "truncat",
+           "trigger", "deploy", "migrate", "execute", "restart", "reboot", "reset", "restore", "rotate", "revoke",
+           "cancel", "terminat", "shutdown",
+           "send", "publish", "broadcast", "fulfil")
+    # Từ ngắn: phải đứng riêng và ở dạng ra lệnh. `runs`, `drops` là danh sách để xem nên không tính.
+    rieng = frozenset("run rerun exec drop wipe trash kill post tweet order xoa".split())
+    # Số nhiều của hai thứ chạm tới khách: chỉ tính khi tên còn nói là đang đổi chúng (create_orders).
+    nhieu = frozenset("orders posts".split())
+    cum = (("go", "live"), ("huy", "don"), ("gui", "tin"), ("dang", "bai"))
+
+    def dinh(self, tu):
+        co = set(tu)
+        if co & self.rieng or _co_cum(tu, self.cum):
+            return True
+        if co & self.nhieu and co & _DOI:
+            return True
+        return any(goc in mot_tu for mot_tu in tu for goc in self.goc)
+
+
+TIEN = _LuatTien()
+PHA = _LuatPha()
+
+
+def khop(ten, luat):
+    """True khi tên tool `ten` dính bộ luật `luat` (TIEN hoặc PHA).
+
+    Chữ có `*` hoặc `?` là mẫu chứ không phải tên, nên trả False. Thứ không phải chữ cũng trả False.
+    """
+    if not isinstance(ten, str) or not isinstance(luat, _Luat) or "*" in ten or "?" in ten:
+        return False
+    tu = tach_tu(ten)
+    if not tu or "_".join(tu) in THA:
+        return False
+    return luat.dinh(tu)
+
+
+_khop = khop  # tên cũ, vài nơi còn gọi

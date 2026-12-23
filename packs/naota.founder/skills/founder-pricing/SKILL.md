@@ -1,13 +1,13 @@
 ---
 name: founder-pricing
-description: "Find the price buyers will pay: a Van Westendorp range from panel answers, checked against rival prices and your margin."
+description: "Finds the price buyers will actually pay. Reads the consumer panel's four price answers per buyer into a Van Westendorp price-sensitivity range (too cheap, a bargain, getting expensive, too expensive), sets it against what competitors really charge and against the CFO's margin, and recommends a price, a price ladder (good / better / best) and an opening offer to test. Use when the user says \"how much should I charge\", \"price this\", \"is $X too expensive\", \"pricing strategy\", \"what price\", or after the consumer panel."
 group: "Founder: Khởi nghiệp"
 argument-hint: "[current price]"
 ---
 
 # founder-pricing
 
-> **Naota path note:** when `${CLAUDE_SKILL_DIR}` is left unexpanded, read it as `skills/founder-pricing` under the brain root; the other founder skills live beside it in `skills/`. Its scripts run on plain Python 3.8 or newer from a shell, with nothing extra to install.
+> **Thư mục của skill này:** `skills/founder-pricing`, tính từ gốc bộ não. Lệnh nào bên dưới còn nguyên biến CLAUDE_SKILL_DIR chưa được thay bằng đường dẫn thật thì dùng thư mục này. Các skill founder khác nằm ngay bên cạnh, cũng trong `skills/`. Công cụ Python ở đây cần Python 3.8 trở lên, không cần cài thêm thư viện. Trên Windows, đặt `PYTHONIOENCODING=utf-8` trước khi chạy để chữ có dấu không làm công cụ dừng giữa chừng.
 
 Price is the fastest lever on the margin and the one founders guess most. This
 skill sets it from three things you can check: what buyers said, what competitors
@@ -80,13 +80,7 @@ Write `founder/pricing.md`:
 `founder/pricing-curve.md`, `founder/pricing.md`. If the price changed, update
 `founder/numbers.json` and re-run `/founder-cfo`. Next: `/founder-offer`.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `founder-pricing`, Jake Schincariol viết, dự án founder-skill, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.founder). Bản gốc: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d/skills/founder-pricing
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Jake Schincariol, lấy từ <https://github.com/Jakeschincariol/founder-skill>, thư mục `skills/founder-pricing`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; dưới tiêu đề có một dòng ghi chú chỉ đường tới thư mục skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Finds the price buyers will actually pay. Reads the consumer panel's four price answers per buyer into a Van Westendorp price-sensitivity range (too cheap, a bargain, getting expensive, too expensive), sets it against what competitors really charge and against the CFO's margin, and recommends a price, a price ladder (good / better / best) and an opening offer to test. Use when the user says "how much should I charge", "price this", "is $X too expensive", "pricing strategy", "what price", or after the consumer panel.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối này. Phần thân ở trên là chữ của tác giả.

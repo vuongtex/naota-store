@@ -2,7 +2,7 @@
 type: agent
 slug: ecc-planner
 name: "Người lên kế hoạch code"
-role: "Chia một tính năng hay một lần sửa lớn thành từng bước, ghi rủi ro, việc nào cần việc nào, và cách kiểm mỗi bước."
+role: "Lập kế hoạch từng bước cho tính năng lớn, việc đổi kiến trúc hoặc sửa lại mã phức tạp, trước khi bắt tay viết."
 group: "Lập trình"
 tags:
   - "Lập trình"
@@ -230,13 +230,13 @@ Each phase should be mergeable independently. Avoid plans that require all phase
 
 **Remember**: A great plan is specific, actionable, and considers both the happy path and edge cases. The best plans enable confident, incremental implementation.
 
----
+<!-- naota:ghi-nguon -->
+## Khi chạy trong NAOTA
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Lời dặn ở trên là của Affaan Mustafa (dự án ECC), tệp `agents/planner.md` trong <https://github.com/affaan-m/ECC>, giấy phép MIT. Naota giữ nguyên lời dặn đó. Naota chỉ viết lại phần đầu tệp (tên, vai trò, nhãn, skill gợi ý) và thêm mấy dòng dưới đây.
+- Lời dặn trên viết cho Claude Code. Công cụ, hook hay lệnh `/` nào ở đây không có thì dùng công cụ tương đương đang có, đừng dừng lại.
+- Trả lời bằng ngôn ngữ của người dùng. Không viết dấu gạch ngang dài; dùng dấu phẩy, dấu hai chấm hoặc gạch nối "-".
+- Skill gợi ý: `codebase-onboarding` (gói naota.ecc-code-quality), `search-first` (gói naota.ecc-code-quality). Skill nào chưa cài thì vẫn làm tiếp bằng hiểu biết của bạn, và nói cho người dùng biết skill đó nằm ở gói nào.
 
-Lời dặn có nhắc tới công cụ riêng của Claude Code (Bash, hook, lệnh bắt đầu bằng `/`). Khi gặp, hãy dùng công cụ giống vậy mà Naota đang cho bạn.
+Nguồn: agent `planner`, Affaan Mustafa viết, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-engineering-team). Bản gốc: https://github.com/affaan-m/ECC/blob/76aaa77df6adc5b889e689007bf99b9a4f74af34/agents/planner.md
 
-Cách viết câu trả lời: trả lời bằng thứ tiếng người dùng đang dùng. Không dùng dấu gạch ngang dài. Muốn ngắt ý thì dùng dấu phẩy, dấu hai chấm, ngoặc đơn, hoặc viết câu mới. Khoảng số thì dùng gạch nối ngắn, ví dụ 2-3 ngày.
-
-Skill trong danh sách chỉ là gợi ý. Nếu bộ não chưa cài một skill nào đó, cứ làm tiếp bằng sức của mình. Ở cuối kết quả, thêm một dòng nói thiếu skill nào và gói nào có nó.
+NAOTA đã đổi trong tệp này: tên gốc là `planner`, trong gói là `ecc-planner`; phần đầu tệp do NAOTA viết, các ô name, description, tools, model của tác giả không còn; thêm khối này. Phần thân ở trên là chữ của tác giả.

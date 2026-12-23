@@ -1,7 +1,15 @@
 ---
 name: returns-reverse-logistics
-description: "Handle returns end to end: approve, inspect, grade, decide what to do with each item, refund, catch fraud, claim warranty."
+description: "Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management. Informed by returns operations managers with 15+ years experience. Includes grading frameworks, disposition economics, fraud pattern recognition, and vendor recovery processes. Use when handling product returns, reverse logistics, refund decisions, return fraud detection, or warranty claims."
 group: "ECC: Kinh doanh"
+homepage: "https://github.com/affaan-m/ECC"
+license: Apache-2.0
+metadata:
+  version: "1.0.0"
+  origin: ECC
+  author: evos
+  clawdbot:
+    emoji: ""
 ---
 
 # Returns & Reverse Logistics
@@ -225,13 +233,7 @@ Level 1 (Returns Associate) → Level 2 (Team Lead, 2 hours) → Level 3 (Return
 - Pair this skill with your grading rubric, fraud review thresholds, and refund authority matrix before using it in production.
 - Keep restocking standards, hazmat return handling, and liquidation rules near the operating team that will execute the decisions.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `returns-reverse-logistics`, của Affaan Mustafa, người viết ghi trong tệp là evos, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE-APACHE-2.0.txt` của gói naota.ecc-business). Bản gốc: https://github.com/affaan-m/ECC/tree/76aaa77df6adc5b889e689007bf99b9a4f74af34/skills/returns-reverse-logistics
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Affaan Mustafa (dự án ECC), lấy từ <https://github.com/affaan-m/ECC>, thư mục `skills/returns-reverse-logistics`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management. Informed by returns operations managers with 15+ years experience. Includes grading frameworks, disposition economics, fraud pattern recognition, and vendor recovery processes. Use when handling product returns, reverse logistics, refund decisions, return fraud detection, or warranty claims.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; các ô đầu tệp của tác giả được ghi lại đủ, thứ tự có thể khác bản gốc; thêm khối này. Phần thân ở trên là chữ của tác giả.

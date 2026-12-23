@@ -10,8 +10,8 @@ name:
   vi: "Hermes: Cách làm phần mềm"
   en: "Hermes: Software workflow"
 description:
-  vi: "8 skill từ Hermes Agent cho người viết code: dùng GitHub qua gh, viết test trước rồi mới code, tìm gốc lỗi theo 4 bước, nhờ review trước khi commit, làm gọn code, thử nhanh một ý tưởng, đo độ lớn dự án, và duyệt việc bàn giao trên bảng Kanban."
-  en: "8 Hermes Agent skills for coders: GitHub through gh, test-first work, a 4-step hunt for the root cause, review before commit, code cleanup, quick spikes, measuring a codebase, and checking Kanban handoffs."
+  vi: "Dành cho người viết phần mềm. AI sẽ tìm gốc lỗi có bài bản thay vì sửa mò, viết kiểm thử trước khi viết mã, rà lại mã trước khi lưu và làm việc với GitHub ngay trong cuộc trò chuyện. Phần GitHub cần máy có sẵn lệnh gh."
+  en: "For people who write software. Your AI learns to find the root cause of a bug instead of guessing, to write tests before code, to review changes before they are committed, and to work with GitHub from the chat. The GitHub part needs the gh command on your machine."
 license: MIT
 author: {name: "Nous Research", url: "https://github.com/NousResearch/hermes-agent"}
 homepage: "https://github.com/NousResearch/hermes-agent/tree/main/skills"

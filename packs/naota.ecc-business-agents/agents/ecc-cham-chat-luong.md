@@ -2,7 +2,7 @@
 type: agent
 slug: ecc-cham-chat-luong
 name: "Người chấm bài của agent"
-role: "Chấm kết quả một agent làm ra theo 5 điểm: đúng, đủ, rõ, làm theo được, gọn. Mỗi điểm có dẫn chứng và cách sửa."
+role: "Chấm việc AI vừa làm theo 5 mặt: đúng, đủ, rõ, làm theo được, gọn. Trả bảng điểm kèm dẫn chứng và chỗ nên sửa."
 group: "AI"
 tags:
   - "AI"
@@ -224,13 +224,13 @@ TOP IMPROVEMENTS:
 VERDICT: Redo with specific fixes. Weakest axis: Accuracy (2/5).
 ```
 
----
+<!-- naota:ghi-nguon -->
+## Khi chạy trong NAOTA
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Lời dặn ở trên là của Affaan Mustafa (dự án ECC), tệp `agents/agent-evaluator.md` trong <https://github.com/affaan-m/ECC>, giấy phép MIT. Naota giữ nguyên lời dặn đó. Naota chỉ viết lại phần đầu tệp (tên, vai trò, nhãn, skill gợi ý) và thêm mấy dòng dưới đây.
+- Lời dặn trên viết cho Claude Code. Công cụ, hook hay lệnh `/` nào ở đây không có thì dùng công cụ tương đương đang có, đừng dừng lại.
+- Trả lời bằng ngôn ngữ của người dùng. Không viết dấu gạch ngang dài; dùng dấu phẩy, dấu hai chấm hoặc gạch nối "-".
+- Skill gợi ý: `eval-harness` (gói naota.ecc-ai-agents), `santa-method` (gói naota.ecc-ai-agents). Skill nào chưa cài thì vẫn làm tiếp bằng hiểu biết của bạn, và nói cho người dùng biết skill đó nằm ở gói nào.
 
-Lời dặn có nhắc tới công cụ riêng của Claude Code (Bash, hook, lệnh bắt đầu bằng `/`). Khi gặp, hãy dùng công cụ giống vậy mà Naota đang cho bạn.
+Nguồn: agent `agent-evaluator`, Affaan Mustafa viết, dự án ECC (Everything Claude Code), bản 2.2.3, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.ecc-business-agents). Bản gốc: https://github.com/affaan-m/ECC/blob/76aaa77df6adc5b889e689007bf99b9a4f74af34/agents/agent-evaluator.md
 
-Cách viết câu trả lời: trả lời bằng thứ tiếng người dùng đang dùng. Không dùng dấu gạch ngang dài. Muốn ngắt ý thì dùng dấu phẩy, dấu hai chấm, ngoặc đơn, hoặc viết câu mới. Khoảng số thì dùng gạch nối ngắn, ví dụ 2-3 ngày.
-
-Skill trong danh sách chỉ là gợi ý. Nếu bộ não chưa cài một skill nào đó, cứ làm tiếp bằng sức của mình. Ở cuối kết quả, thêm một dòng nói thiếu skill nào và gói nào có nó.
+NAOTA đã đổi trong tệp này: tên gốc là `agent-evaluator`, trong gói là `ecc-cham-chat-luong`; phần đầu tệp do NAOTA viết, các ô name, description, tools, model của tác giả không còn; thêm khối này. Phần thân ở trên là chữ của tác giả.

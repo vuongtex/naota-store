@@ -1,7 +1,8 @@
 {
   "ghi_chu": [
-    "Chỉ lấy các skill có giấy phép Apache-2.0.",
-    "docx, pdf, pptx, xlsx thuộc bản quyền Anthropic và không cho phát lại. doc-coauthoring không kèm giấy phép. Vì vậy không lấy các skill đó."
+    "Mỗi thư mục skill có tệp giấy phép riêng. Gốc kho không có tệp giấy phép chung.",
+    "Từ commit 2c5958ecac (2026-11-06), bốn skill docx, pdf, pptx, xlsx theo Apache-2.0. Gói chưa lấy bốn skill này: nay là do lựa chọn, không còn là vướng giấy phép. Thêm hay không do chủ kho quyết định.",
+    "doc-coauthoring vẫn chưa có tệp giấy phép."
   ],
   "repo": "anthropics/skills",
   "ref": "main",

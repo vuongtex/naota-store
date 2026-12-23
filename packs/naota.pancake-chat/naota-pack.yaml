@@ -9,8 +9,7 @@ description:
   vi: Đọc và trả lời khách trên Pancake ngay trong NAOTA. Xem ai đang chờ, số liệu trang, gắn thẻ và giao việc cho nhân viên.
   en: Read and answer your Pancake customers from NAOTA. See who is waiting, page figures, tags and staff assignments.
 author:
-  name: Hoàng Ngọc Vương
-  url: https://vuong.ai
+  name: Naota
 homepage: https://vuong.ai
 license: Proprietary
 compat:

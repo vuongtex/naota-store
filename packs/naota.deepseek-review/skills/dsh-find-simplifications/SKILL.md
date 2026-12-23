@@ -1,6 +1,6 @@
 ---
 name: dsh-find-simplifications
-description: "In deepseek-harness, find simplifications with evidence, trim redundant comments and docs, write or merge Agent Notes and TODOs."
+description: "Use when working in the deepseek-harness repo to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces."
 group: "DeepSeek: Soát code"
 ---
 
@@ -157,13 +157,7 @@ For each consolidation group, name the old and current owners, state the evidenc
 
 Use a draft PR while the survey is still expanding; mark ready only when the candidate set, review responses, and validation are settled.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `dsh-find-simplifications`, DeepSeek viết, dự án deepseek-harness, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.deepseek-review). Bản gốc: https://github.com/deepseek-ai/deepseek-harness/tree/4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3/.agents/skills/dsh-find-simplifications
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/dsh-find-simplifications`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Use when working in the deepseek-harness repo to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

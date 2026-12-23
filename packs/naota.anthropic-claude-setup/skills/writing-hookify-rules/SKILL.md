@@ -1,6 +1,6 @@
 ---
 name: writing-hookify-rules
-description: "Write hookify rules: the syntax and patterns for a rule that warns about or blocks a tool call."
+description: "This skill should be used when the user asks to \"create a hookify rule\", \"write a hook rule\", \"configure hookify\", \"add a hookify rule\", or needs guidance on hookify rule syntax and patterns."
 group: "Claude: Cài đặt"
 version: 0.1.0
 ---
@@ -374,13 +374,7 @@ Warning message
 **Operators:**
 - `regex_match`, `contains`, `equals`, `not_contains`, `starts_with`, `ends_with`
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `writing-rules`, Anthropic viết, dự án claude-plugins-official, giấy phép Apache-2.0 (toàn văn: `docs/LICENSE.txt` của gói naota.anthropic-claude-setup). Bản gốc: https://github.com/anthropics/claude-plugins-official/tree/f713a7c59b729741282f9c2d9a04e28e2abbd20c/plugins/hookify/skills/writing-rules
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Anthropic, lấy từ <https://github.com/anthropics/claude-plugins-official>, thư mục `plugins/hookify/skills/writing-rules`. Giấy phép Apache-2.0.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill; tên skill đổi thành `writing-hookify-rules` để không trùng với skill khác. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> This skill should be used when the user asks to "create a hookify rule", "write a hook rule", "configure hookify", "add a hookify rule", or needs guidance on hookify rule syntax and patterns.
+NAOTA đã đổi trong tệp này: tên gốc là `writing-rules`, trong gói là `writing-hookify-rules`; thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

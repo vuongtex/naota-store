@@ -1,9 +1,9 @@
 {
   "ghi_chu": [
-    "Skill của FlowKit là các tệp phẳng skills/fk-*.md (không phải thư mục có SKILL.md), nên dùng `tep_phang`.",
-    "Skill chỉ là cách gọi máy chủ FlowKit ở 127.0.0.1:8100 và script trong repo. Người dùng phải tự cài FlowKit (máy chủ Python và tiện ích Chrome), xem huong-dan/flowkit.md.",
-    "skills/song-templates là dữ liệu của máy chủ, không phải skill. `tep_phang` chỉ nhận tệp .md nằm ngay trong thư mục, nên thư mục đó không bị lấy.",
-    "Dòng \"All rights reserved\" trong fk-youtube-seo là chữ của tác giả: mẫu chân trang cho mô tả video trên kênh của người dùng. Nó không phải giấy phép của FlowKit (FlowKit dùng MIT), nên giữ nguyên."
+    "Tác giả: crisng95, giấy phép MIT. Skill là các tệp phẳng skills/fk-*.md.",
+    "Các skill điều khiển một máy chủ FlowKit chạy ngay trên máy người dùng (127.0.0.1:8100). Người dùng tự cài máy chủ đó, xem huong-dan/flowkit.md.",
+    "skills/song-templates/ là dữ liệu JSON, không phải skill.",
+    "Dòng \"All rights reserved\" trong fk-youtube-seo là chữ mẫu cho phần mô tả video, không phải giấy phép của FlowKit."
   ],
   "repo": "crisng95/flowkit",
   "ref": "main",

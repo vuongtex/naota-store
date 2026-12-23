@@ -79,9 +79,7 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 - [ ] Failed fetches never replaced last-known-good state.
 - [ ] Alerts carry all-in price, source currency, timestamp, and source link.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `product-price-monitor`, của Nous Research, người viết ghi trong tệp là Ben Barclay (benbarclay), Hermes Agent, dự án Hermes Agent, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.hermes-research). Bản gốc: https://github.com/NousResearch/hermes-agent/tree/463292351fec7ea74013e8ff6080eba82806cab3/skills/productivity/product-price-monitor
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của Nous Research, lấy từ <https://github.com/NousResearch/hermes-agent>, thư mục `skills/productivity/product-price-monitor`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

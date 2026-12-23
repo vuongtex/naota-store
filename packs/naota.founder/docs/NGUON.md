@@ -1,49 +1,85 @@
-# Gói `naota.founder` lấy từ đâu
+# Nguồn của gói naota.founder
 
-Các skill trong gói này do **Jake Schincariol** viết, thuộc dự án founder-skill, commit `fd9385b0cfe1` (ngày 2026-10-06).
-Trang gốc: <https://github.com/Jakeschincariol/founder-skill>
+Các skill trong gói này không phải do NAOTA viết. Trang này cho bạn biết chúng của ai, bạn có được dùng không, NAOTA đã đổi gì và bạn cần gì trước khi dùng.
 
-Bản gốc dùng giấy phép **MIT**. Toàn văn giấy phép đi kèm gói, ở tệp `docs/LICENSE.txt`.
+## Của ai
 
-## Từng skill và chỗ của nó ở bản gốc
+- Tác giả: Jake Schincariol. Dự án: founder-skill.
+- Giấy phép: MIT.
+- Giấy phép MIT cho bạn dùng, sửa và phát lại, kể cả để kinh doanh. Điều kiện: giữ dòng bản quyền và nội dung giấy phép đi kèm.
+- Dòng bản quyền của tác giả: Copyright (c) 2026 Jake Schincariol
+- Toàn văn giấy phép nằm ngay trong gói: `docs/LICENSE.txt`. Mấy dòng tóm tắt ở trên không thay cho toàn văn.
 
-- `founder-board`: thư mục `skills/founder-board`.
-- `founder-competitors`: thư mục `skills/founder-competitors`.
-- `founder-consumer`: thư mục `skills/founder-consumer`.
-- `founder-pricing`: thư mục `skills/founder-pricing`.
-- `founder-offer`: thư mục `skills/founder-offer`.
-- `founder-cfo`: thư mục `skills/founder-cfo`.
-- `founder-marketing`: thư mục `skills/founder-marketing`.
-- `founder-brand`: thư mục `skills/founder-brand`.
-- `founder-ops`: thư mục `skills/founder-ops`.
-- `founder-launch`: thư mục `skills/founder-launch`.
-- `founder-plan`: thư mục `skills/founder-plan`.
+## Lấy từ bản nào
 
-## Naota đã chỉnh gì
+- Kho mã công khai của tác giả: https://github.com/Jakeschincariol/founder-skill
+- Gói lấy đúng một bản, mã bản (commit) là `fd9385b0cfe1b96bebce3898fbd506d73eff5a9d`, ngày 06/10/2026.
+- Xem bản đó: https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d
+- Tệp đính kèm giống bản đó từng chữ. Phần thân của từng tệp lời dặn cũng vậy. Chỗ khác bản gốc được kể ở dưới.
 
-- Phần ruột giữ đúng như bản gốc, không dịch: lời hướng dẫn, `lenses.md`, các tệp mẫu `.json` và `.md`, cùng 4 công cụ Python.
-- Mô tả của từng skill được viết lại cho gọn trong 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Mô tả gốc vẫn được giữ ở cuối tệp.
-- Có thêm `group: "Founder"` để trang Kỹ năng xếp chung một nhóm.
-- 5 skill mở tệp trong thư mục của chính nó bằng `${CLAUDE_SKILL_DIR}` (board, consumer, pricing, cfo, plan). Ngoài Claude Code, không máy nào tự điền biến này. Vì vậy dưới tiêu đề của 5 skill đó có thêm đúng một dòng `Naota:` chỉ đường `skills/<slug>` tính từ gốc bộ não.
-- Cuối mỗi `SKILL.md` có một dòng ghi rõ skill lấy từ đâu.
-- Thư mục `.claude-plugin/` và `tests/` của bản gốc không đi theo gói. Phần kiểm thử 4 công cụ nằm ở `tests/naota.founder/` của kho (ngoài gói) và chạy thẳng trên tệp trong gói.
+## Từng mục và chỗ của nó trong kho của tác giả
+
+Đường dẫn tính từ gốc kho của tác giả, ở đúng bản nói trên.
+
+- `founder-board`: ở `skills/founder-board`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm một đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối ghi nguồn ở cuối tệp.
+  Tác giả có nhắc tới: Task/Agent tool.
+- `founder-competitors`: ở `skills/founder-competitors`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `founder-consumer`: ở `skills/founder-consumer`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm một đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối ghi nguồn ở cuối tệp.
+  Tác giả có nhắc tới: Task/Agent tool.
+- `founder-pricing`: ở `skills/founder-pricing`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm một đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối ghi nguồn ở cuối tệp.
+- `founder-offer`: ở `skills/founder-offer`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `founder-cfo`: ở `skills/founder-cfo`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm một đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối ghi nguồn ở cuối tệp.
+- `founder-marketing`: ở `skills/founder-marketing`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+  Tác giả có nhắc tới: hook.
+- `founder-brand`: ở `skills/founder-brand`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `founder-ops`: ở `skills/founder-ops`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `founder-launch`: ở `skills/founder-launch`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm khối ghi nguồn ở cuối tệp.
+- `founder-plan`: ở `skills/founder-plan`.
+  NAOTA đổi: thêm ô `group` ở đầu tệp; thêm một đoạn chỉ thư mục ngay dưới tiêu đề; thêm khối ghi nguồn ở cuối tệp.
+
+"Tác giả có nhắc tới" là những thứ lời dặn gọi tên. Thiếu chúng chưa chắc mục đó không chạy được.
+
+## NAOTA đã làm gì với gói
+
+- Chọn mục nào vào gói và xếp nhóm cho chúng.
+- Ở từng tệp lời dặn: những thay đổi ghi theo từng mục ở trên. Chữ trong phần thân vẫn là của tác giả.
+- Đổi dấu xuống dòng kiểu Windows thành kiểu Unix cho mọi tệp chữ.
+- Không lấy `.claude-plugin/`, `README.md`, `.gitignore` và `tests/` của tác giả.
+
+## Cần gì trước khi dùng
+
+- Tác giả khuyên đi theo thứ tự: board, competitors, consumer, pricing, offer, cfo, marketing, brand, ops, launch, plan. Chạy riêng từng skill cũng được. Các skill chuyển số liệu cho nhau qua thư mục `founder/` ở gốc bộ não.
+- `founder-board` (3 thành viên) và `founder-consumer` (mỗi người mua một lượt) gọi agent phụ. Bộ não nào không có công cụ agent phụ thì phải làm lần lượt từng lượt.
+- Mặc định có 100 người mua, tức 100 lượt agent phụ. Thêm `--quick` thì còn 20.
+- Người mua là giả lập, không phải khách thật. Đừng dùng lời của họ làm lời khen của khách.
+- Công cụ luôn in dấu $. Con số vẫn đúng với mọi loại tiền, miễn là bạn nhập cùng một loại tiền.
+- Đây không phải lời khuyên về tài chính, thuế hay pháp lý.
 
 ## Mã chạy trong gói
 
-Gói có 4 tệp `.py`. Cả 4 chỉ dùng thư viện có sẵn của Python, **không gọi ra mạng**, không chạy chương trình khác, và chỉ đọc ghi trong thư mục `founder/` (hoặc đường dẫn bạn đưa vào):
+Gói có bốn công cụ Python của tác giả, phát đúng như bản gốc:
 
-- `founder-cfo/unit_economics.py`: tính lãi trên mỗi đơn, điểm hoà vốn, từng tháng của năm đầu, và số tiền cần chuẩn bị.
-- `founder-consumer/panel.py`: chia hồ sơ người mua giả lập, viết đề cho từng người, rồi kiểm và đếm câu trả lời. Nó không bao giờ tự trả lời thay người mua.
-- `founder-pricing/van_westendorp.py`: từ 4 câu hỏi về giá, tính ra khoảng giá người mua chấp nhận.
-- `founder-plan/compile.py`: gom các tệp trong `founder/` thành bản kế hoạch kinh doanh và tính kết luận. Tệp này mở `../founder-cfo/unit_economics.py`, nên hai skill phải nằm cạnh nhau trong `skills/`.
+- `founder-cfo/unit_economics.py`: tính tiền lãi của một đơn vị hàng, điểm hoà vốn, 12 tháng đầu và số tiền mặt cần có.
+- `founder-consumer/panel.py`: chia hồ sơ người mua, viết đề cho từng người, kiểm và đếm câu trả lời; không bao giờ trả lời thay ai.
+- `founder-pricing/van_westendorp.py`: tính khoảng giá chấp nhận được từ bốn câu trả lời về giá.
+- `founder-plan/compile.py`: ghép các tệp trong `founder/` thành bản kế hoạch và tính ra kết luận; nó gọi công cụ của `founder-cfo` ở thư mục bên cạnh, nên hai skill phải nằm cạnh nhau.
 
-Đây là công cụ dòng lệnh mà mô hình chạy bằng shell khi làm theo skill. Nó không phải plugin của Naota, nên không thêm tool mới nào vào MCP Hub.
+Cả bốn chỉ dùng thư viện có sẵn của Python (bản 3.8 trở lên), không gọi mạng, không gọi chương trình khác. Chúng đọc và ghi trong `founder/` hoặc ở đường dẫn bạn đưa. Chúng là công cụ dòng lệnh, không thêm tool nào vào MCP Hub.
 
-## Đọc trước khi dùng
+Trên Windows, nếu công cụ dừng vì lỗi bảng mã khi in chữ có dấu, đặt `PYTHONIOENCODING=utf-8` rồi chạy lại.
 
-- Nên chạy theo thứ tự: board, competitors, consumer, pricing, offer, cfo, marketing, brand, ops, launch, plan. Skill sau đọc những gì skill trước ghi vào thư mục `founder/` ở gốc bộ não. Chạy lẻ từng skill cũng được.
-- `founder-board` và `founder-consumer` cần chạy nhiều agent phụ cùng lúc (tool Agent hay Task). Claude Code, Codex và Grok Build có sẵn tool này. Các bộ não gọi qua API thì không có, nên phải chạy lần lượt và chậm hơn nhiều.
-- 100 người mua giả lập nghĩa là 100 lượt gọi agent phụ. Nên thử `--quick` (20 người) trước.
-- Người mua giả lập không phải khách thật. Mô hình ngôn ngữ hay dễ gật đầu, nên tỉ lệ mua ra được chỉ là mức cao nhất có thể. Đừng dùng lời họ nói làm lời khen của khách.
-- Ví dụ trong skill dùng đô la Mỹ và công cụ luôn in dấu `$`. Con số vẫn đúng với mọi loại tiền, miễn là bạn nhập mọi giá trị cùng một loại tiền.
-- Đây không phải lời khuyên về tài chính, pháp lý hay thuế.
+## Gói không tự đổi theo tác giả
+
+Gói đứng yên ở bản nói trên. Tác giả sửa gì về sau thì gói chưa có, cho tới khi NAOTA ra bản mới của gói.
+
+Tới ngày 06/10/2026, bản này vẫn là bản mới nhất của tác giả.

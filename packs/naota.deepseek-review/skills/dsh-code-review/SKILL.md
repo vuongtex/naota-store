@@ -1,6 +1,6 @@
 ---
 name: dsh-code-review
-description: "Review a deepseek-harness pull request against its rules (AGENTS.md, defensive patterns, ADRs, quality gates) plus checks code alone hides."
+description: "Use when reviewing a pull request in the deepseek-harness repo — orients the reviewer to this codebase's standards (AGENTS.md conventions, defensive patterns, ADRs, quality gates) and the review-specific checks that code alone can't show"
 group: "DeepSeek: Soát code"
 ---
 
@@ -52,13 +52,7 @@ group: "DeepSeek: Soát code"
 
 State the defect, location, impact, and evidence. Place a localized defect inline on the tightest relevant diff range; use a PR-level comment for cross-cutting architecture, scope, or review-wide synthesis. Separate blockers from suggestions and omit issues already enforced by a green gate. Use the existing GitHub review thread for replies. When receiving review, verify each claim and fix or rebut it on technical grounds without performative agreement.
 
----
+<!-- naota:ghi-nguon -->
+Nguồn: skill `dsh-code-review`, DeepSeek viết, dự án deepseek-harness, giấy phép MIT (toàn văn: `docs/LICENSE.txt` của gói naota.deepseek-review). Bản gốc: https://github.com/deepseek-ai/deepseek-harness/tree/4dd2c7b51bc2af63cbbb8dc138cbc9e259c137e3/.agents/skills/dsh-code-review
 
-<!-- naota-goc -->
-**Ghi chú của Naota.** Skill này của DeepSeek, lấy từ <https://github.com/deepseek-ai/deepseek-harness>, thư mục `.agents/skills/dsh-code-review`. Giấy phép MIT.
-
-Naota chỉ đổi mấy chỗ sau: phần đầu tệp có thêm ô `group` để trang Kỹ năng chia nhóm; mô tả được viết gọn lại cho vừa 150 ký tự, vì Naota chỉ đọc chừng đó để chọn skill. Lời hướng dẫn ở trên là chữ của tác giả, giữ nguyên.
-
-Mô tả do tác giả viết:
-
-> Use when reviewing a pull request in the deepseek-harness repo — orients the reviewer to this codebase's standards (AGENTS.md conventions, defensive patterns, ADRs, quality gates) and the review-specific checks that code alone can't show
+NAOTA đã đổi trong tệp này: thêm ô `group` ở đầu tệp; thêm khối này. Phần thân ở trên là chữ của tác giả.

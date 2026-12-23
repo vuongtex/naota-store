@@ -10,7 +10,7 @@ name:
   vi: "Claude: Kênh chat Discord, Telegram, iMessage"
   en: "Claude: Discord, Telegram and iMessage channels"
 description:
-  vi: "6 skill trong kho plugin của Anthropic để cài và quản lý kênh chat Discord, Telegram, iMessage: duyệt yêu cầu ghép nối, sửa danh sách ai được nhắn, đặt luật cho tin riêng và tin nhóm."
+  vi: "Dành cho người đang dùng Claude Code và muốn nhắn với nó qua Discord, Telegram hoặc iMessage: lưu mã bot, chọn ai được nhắn, đặt quy định cho tin riêng và tin nhóm. Bạn phải cài sẵn plugin kênh chat tương ứng trong Claude Code, vì gói này không có phần máy chủ."
   en: "Chat with Claude Code from Telegram, Discord or iMessage, and decide who gets in. Ask it to save the bot token, approve a new person, or find out why texts never arrive. Two skills per app, six in all, taken from Anthropic's plugin directory."
 license: Apache-2.0
 author: {name: "Anthropic", url: "https://github.com/anthropics/claude-plugins-official"}
