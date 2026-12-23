@@ -2,16 +2,15 @@ format: naota-pack
 spec: 1
 id: naota.tts-dropship
 version: 1.1.6
-name: {vi: "TTS Dropship (thitruongsi.com)"}
+name: {vi: "TTS Dropship (thitruongsi.com)", en: "TTS Dropship (thitruongsi.com)"}
 description:
-  vi: "Lên đơn dropship trên sàn TTS: tìm hàng lãi cao, thêm vào giỏ, đọc địa chỉ trong tin nhắn khách, báo phí ship, tạo đơn, xem đơn và tiền về. Kết nối bằng token chép từ trình duyệt. Mặc định Chỉ xem. Ở mức Được làm hết, chatbot trả lời khách cũng tạo được đơn thật mà bạn không duyệt từng đơn."
-author: {name: Naota}
+  vi: "Nhắn một câu là tìm được hàng dropship, tính lãi, hỏi phí ship và lên đơn trên thitruongsi.com. Đơn nào cũng cho người đang chat xem trước. Chú ý: chatbot được đặt mức Được làm hết sẽ lên và huỷ đơn thật khi khách của shop đồng ý, không hỏi lại chủ."
+  en: "Find dropship goods, work out profit, quote shipping and place orders on thitruongsi.com by chat. Whoever is chatting sees each order first. Note: a chatbot at the full level places and cancels real orders when the shop's customer says yes, without asking the owner."
+author: {name: "Naota", url: "https://github.com/vuongtex/naota-store"}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
   connectors: [connectors/tts-dropship.json]
-  plugins:
-    - plugins/tts-dropship
-  skills:
-    - skills/len-don-tts-dropship
+  plugins: [plugins/tts-dropship]
+  skills: [skills/len-don-tts-dropship]

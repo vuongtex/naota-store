@@ -56,11 +56,13 @@ class Pinned(unittest.TestCase):
 
 class ConsentText(unittest.TestCase):
     def test_tts_says_a_customer_chatbot_can_place_real_orders(self):
-        risk = template("tts-dropship")["risk"]
-        for words in ("CHATBOT TRẢ LỜI KHÁCH", "ĐƠN THẬT", "KHÔNG phải bạn"):
+        # Not fixed sentences: both texts must tell the owner who approves, and that it is for real.
+        risk = template("tts-dropship")["risk"].casefold()
+        for words in ("chatbot trả lời khách", "là khách, không phải bạn", "lên đơn thật"):
             self.assertIn(words, risk)
-        card = (STORE / "packs/naota.tts-dropship/naota-pack.yaml").read_text(encoding="utf-8")
-        self.assertIn("chatbot trả lời khách cũng tạo được đơn thật", card)
+        card = (STORE / "packs/naota.tts-dropship/naota-pack.yaml").read_text(encoding="utf-8").casefold()
+        for words in ("chatbot", "đơn thật", "không hỏi lại chủ"):
+            self.assertIn(words, card)
 
 
 RANK = {"read": 0, "write": 1, "danger": 2}

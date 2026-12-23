@@ -2,32 +2,33 @@ slug: tts-dropship
 name: TTS Dropship
 version: 1.1.6
 author: Naota
-description: Lên đơn dropship trên sàn thitruongsi.com - tìm hàng lãi cao, đọc địa chỉ trong tin nhắn khách, tạo khách, báo phí ship, tạo đơn, xem đơn đi tới đâu và tiền về. Chạy bằng token của kết nối "TTS Dropship" và theo đúng mức quyền của kết nối đó (mặc định Chỉ xem, muốn lên đơn phải Sửa quyền thành Được làm hết).
-enabled: true
 min_mode: full
-hooks: []
-# Grouped the same way as tool_meta in connectors/tts-dropship.json.
+enabled: true
+description: >-
+  Tìm hàng, lưu khách, hỏi phí ship, lên đơn và xem tiền trên dropship.thitruongsi.com. Đơn hàng luôn xem trước rồi mới gửi,
+  và không gửi hai lần khi mạng chập chờn. Cần kết nối TTS Dropship.
+description_en: >-
+  Find goods, save customers, quote shipping, place orders and check money on dropship.thitruongsi.com. Orders are always
+  previewed first and never sent twice when the network fails. Needs the TTS Dropship connection.
 tools:
-  # read
-  - tts_cart
-  - tts_customers
-  - tts_finance
-  - tts_health_check
-  - tts_listings
-  - tts_orders
   - tts_products
-  - tts_shipping_rates
   - tts_suppliers
   - tts_wishlist
-  # write
-  - tts_cart_update
-  - tts_customer_write
-  - tts_graphql
-  - tts_listing_write
-  - tts_supplier_follow
   - tts_wishlist_write
-  # danger: real orders and irreversible actions
-  - tts_cancel_order
+  - tts_supplier_follow
+  - tts_customers
+  - tts_customer_write
+  - tts_cart
+  - tts_cart_update
+  - tts_shipping_rates
   - tts_create_order
-  - tts_listing_delete
+  - tts_orders
+  - tts_cancel_order
   - tts_order_action
+  - tts_listings
+  - tts_listing_write
+  - tts_listing_delete
+  - tts_finance
+  - tts_health_check
+  - tts_graphql
+hooks: []
