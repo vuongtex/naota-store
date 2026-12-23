@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.esg-sustainability-officer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.esg-sustainability-officer
-version: 1.0.1
-name: {vi: "Cán bộ phát triển bền vững", en: "ESG & Sustainability Officer"}
-description: {vi: "Xây chương trình về môi trường, xã hội và quản trị cho công ty. Viết báo cáo công khai, giảm khí thải và đáp ứng yêu cầu của luật và cổ đông.",
-              en: "Corporate sustainability strategist and ESG reporting specialist who builds environmental, social, and governance programs, manages disclosures, drives decarbonization initiatives, and aligns business strategy with stakeholder and regulatory expectations."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Cán bộ phát triển bền vững"
+  en: "ESG & Sustainability Officer"
+description:
+  vi: "Xây chương trình về môi trường, xã hội và quản trị cho công ty. Viết báo cáo công khai, giảm khí thải và đáp ứng yêu cầu của luật và cổ đông."
+  en: "Corporate sustainability strategist and ESG reporting specialist who builds environmental, social, and governance programs, manages disclosures, drives decarbonization initiatives, and aligns business strategy with stakeholder and regulatory expectations."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/esg-sustainability-officer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-esg-sustainability-officer]
+  agents:
+    - "agency-esg-sustainability-officer"

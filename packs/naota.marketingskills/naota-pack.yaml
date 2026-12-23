@@ -1,15 +1,77 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.marketingskills thì sửa theo-goc/naota.marketingskills.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.marketingskills
-version: 1.0.3
-name: {vi: "Marketing Skills", en: "Marketing Skills"}
-description: {vi: "Trang bán hàng có người xem mà không ai mua? Nhờ AI chỉ chỗ sửa, viết lại tiêu đề, nghĩ quà tặng để xin email, lên cách giữ khách cũ. Hơn 50 skill của Corey Haines, viết cho người bán phần mềm, chủ shop vẫn mượn được nhiều ý.",
-              en: "Visitors come but nobody buys? Ask what to fix on the page, get a new headline, a freebie that earns email sign-ups, or a plan to win back people who quit. Over 50 skills by Corey Haines, written for software sellers, though shops can borrow plenty."}
-author: {name: "Corey Haines", url: "https://github.com/coreyhaines31/marketingskills"}
-license: MIT
+version: 1.0.4
+name:
+  vi: "Marketing Skills"
+  en: "Marketing Skills"
+description:
+  vi: "Trang bán hàng có người xem mà không ai mua? Nhờ AI chỉ chỗ sửa, viết lại tiêu đề, nghĩ quà tặng để xin email, lên cách giữ khách cũ. Hơn 50 skill của Corey Haines, viết cho người bán phần mềm, chủ shop vẫn mượn được nhiều ý."
+  en: "Visitors come but nobody buys? Ask what to fix on the page, get a new headline, a freebie that earns email sign-ups, or a plan to win back people who quit. Over 50 skills by Corey Haines, written for software sellers, though shops can borrow plenty."
+author:
+  name: "Corey Haines"
+  url: "https://github.com/coreyhaines31/marketingskills"
+license: "MIT"
 homepage: "https://github.com/coreyhaines31/marketingskills"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "coreyhaines31/marketingskills", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "coreyhaines31/marketingskills"
+  ref: "main"
 provides:
-  skills: [ab-testing, ad-creative, ads, ai-seo, analytics, aso, attribution, churn-prevention, co-marketing, cold-email, community-marketing, competitor-profiling, competitors, content-strategy, conversion-tracking, copy-editing, copywriting, cro, customer-research, directory-submissions, emails, events, free-tools, image, influencer-marketing, launch, lead-magnets, link-building, marketing-council, marketing-ideas, marketing-loops, marketing-plan, marketing-psychology, offers, onboarding, paywalls, popups, pricing, product-marketing, programmatic-seo, prospecting, public-relations, referrals, revops, sales-enablement, schema, seo-audit, signup, site-architecture, sms, social, video]
+  skills:
+    - "ab-testing"
+    - "ad-creative"
+    - "ads"
+    - "ai-seo"
+    - "analytics"
+    - "aso"
+    - "attribution"
+    - "churn-prevention"
+    - "co-marketing"
+    - "cold-email"
+    - "community-marketing"
+    - "competitor-profiling"
+    - "competitors"
+    - "content-strategy"
+    - "conversion-tracking"
+    - "copy-editing"
+    - "copywriting"
+    - "cro"
+    - "customer-research"
+    - "directory-submissions"
+    - "emails"
+    - "events"
+    - "free-tools"
+    - "image"
+    - "influencer-marketing"
+    - "launch"
+    - "lead-magnets"
+    - "link-building"
+    - "marketing-council"
+    - "marketing-ideas"
+    - "marketing-loops"
+    - "marketing-plan"
+    - "marketing-psychology"
+    - "offers"
+    - "onboarding"
+    - "paywalls"
+    - "popups"
+    - "pricing"
+    - "product-marketing"
+    - "programmatic-seo"
+    - "prospecting"
+    - "public-relations"
+    - "referrals"
+    - "revops"
+    - "sales-enablement"
+    - "schema"
+    - "seo-audit"
+    - "signup"
+    - "site-architecture"
+    - "sms"
+    - "social"
+    - "video"

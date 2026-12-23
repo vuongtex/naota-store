@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.gis-technical-consultant thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.gis-technical-consultant
-version: 1.0.1
-name: {vi: "Tư vấn giải pháp bản đồ số", en: "Technical Consultant"}
-description: {vi: "Nghe bài toán kinh doanh của bạn rồi đề xuất cách giải bằng bản đồ số. Chỉ ra chỗ còn thiếu, vẽ lộ trình công nghệ và giúp viết hồ sơ dự thầu.",
-              en: "Strategic GIS advisor who translates business problems into geospatial solutions - gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Tư vấn giải pháp bản đồ số"
+  en: "Technical Consultant"
+description:
+  vi: "Nghe bài toán kinh doanh của bạn rồi đề xuất cách giải bằng bản đồ số. Chỉ ra chỗ còn thiếu, vẽ lộ trình công nghệ và giúp viết hồ sơ dự thầu."
+  en: "Strategic GIS advisor who translates business problems into geospatial solutions - gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-technical-consultant.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-gis-technical-consultant]
+  agents:
+    - "agency-gis-technical-consultant"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.paid-media-programmatic-buyer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-programmatic-buyer
-version: 1.0.1
-name: {vi: "Chuyên gia mua quảng cáo hiển thị", en: "Programmatic & Display Buyer"}
-description: {vi: "Mua chỗ đặt quảng cáo hình ảnh trên mạng hiển thị Google, DV360, bản tin và bài tài trợ. Nhắm đúng công ty và người bạn muốn tiếp cận.",
-              en: "Display advertising and programmatic media buying specialist covering managed placements, Google Display Network, DV360, trade desk platforms, partner media (newsletters, sponsored content), and ABM display strategies via platforms like Demandbase and 6Sense."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Chuyên gia mua quảng cáo hiển thị"
+  en: "Programmatic & Display Buyer"
+description:
+  vi: "Mua chỗ đặt quảng cáo hình ảnh trên mạng hiển thị Google, DV360, bản tin và bài tài trợ. Nhắm đúng công ty và người bạn muốn tiếp cận."
+  en: "Display advertising and programmatic media buying specialist covering managed placements, Google Display Network, DV360, trade desk platforms, partner media (newsletters, sponsored content), and ABM display strategies via platforms like Demandbase and 6Sense."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/paid-media/paid-media-programmatic-buyer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-paid-media-programmatic-buyer]
+  agents:
+    - "agency-paid-media-programmatic-buyer"

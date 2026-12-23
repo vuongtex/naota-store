@@ -1,15 +1,32 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.ui-ux-pro-max thì sửa theo-goc/naota.ui-ux-pro-max.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.ui-ux-pro-max
-version: 1.0.3
-name: {vi: "UI/UX Pro Max: Làm giao diện đẹp", en: "UI/UX Pro Max: Interface design"}
-description: {vi: "Nói \"trang bán bánh, màu ấm, chữ dễ đọc\", AI chọn màu và phông hợp ngành rồi mới vẽ, nên đỡ ra trang nào cũng giống nhau. Dùng được cho web, app, banner, slide, cả bộ nhận diện. Máy phải cài Python 3 để nó tra kho mẫu.",
-              en: "Tell it \"a bakery page, warm colours, easy to read\" and it looks up colours and fonts that suit the trade before drawing, so pages stop looking alike. Works for sites, apps, banners, slides and brand kits. Python 3 must be on the machine for the lookup."}
-author: {name: "Next Level Builder", url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"}
-license: MIT
+version: 1.0.4
+name:
+  vi: "UI/UX Pro Max: Làm giao diện đẹp"
+  en: "UI/UX Pro Max: Interface design"
+description:
+  vi: "Nói \"trang bán bánh, màu ấm, chữ dễ đọc\", AI chọn màu và phông hợp ngành rồi mới vẽ, nên đỡ ra trang nào cũng giống nhau. Dùng được cho web, app, banner, slide, cả bộ nhận diện. Máy phải cài Python 3 để nó tra kho mẫu."
+  en: "Tell it \"a bakery page, warm colours, easy to read\" and it looks up colours and fonts that suit the trade before drawing, so pages stop looking alike. Works for sites, apps, banners, slides and brand kits. Python 3 must be on the machine for the lookup."
+author:
+  name: "Next Level Builder"
+  url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+license: "MIT"
 homepage: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "nextlevelbuilder/ui-ux-pro-max-skill", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "nextlevelbuilder/ui-ux-pro-max-skill"
+  ref: "main"
 provides:
-  skills: [banner-design, brand, design, design-system, slides, ui-styling, ui-ux-pro-max]
+  skills:
+    - "banner-design"
+    - "brand"
+    - "design"
+    - "design-system"
+    - "slides"
+    - "ui-styling"
+    - "ui-ux-pro-max"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.chief-financial-officer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.chief-financial-officer
-version: 1.0.1
-name: {vi: "Giám đốc tài chính", en: "Chief Financial Officer"}
-description: {vi: "Lo chuyện tiền của công ty: chia vốn, quản lý dòng tiền, lập kế hoạch tài chính, báo cáo cho nhà đầu tư. Biến số liệu rối rắm thành quyết định rõ ràng.",
-              en: "Strategic finance executive who governs capital allocation, treasury operations, financial planning, M&A finance, investor relations, and board reporting - translating financial complexity into clear decisions that drive business performance and stakeholder confidence."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Giám đốc tài chính"
+  en: "Chief Financial Officer"
+description:
+  vi: "Lo chuyện tiền của công ty: chia vốn, quản lý dòng tiền, lập kế hoạch tài chính, báo cáo cho nhà đầu tư. Biến số liệu rối rắm thành quyết định rõ ràng."
+  en: "Strategic finance executive who governs capital allocation, treasury operations, financial planning, M&A finance, investor relations, and board reporting - translating financial complexity into clear decisions that drive business performance and stakeholder confidence."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/chief-financial-officer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-chief-financial-officer]
+  agents:
+    - "agency-chief-financial-officer"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-ai-citation-strategist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-ai-citation-strategist
-version: 1.0.1
-name: {vi: "Chiến lược gia để AI nhắc tên thương hiệu", en: "AI Citation Strategist"}
-description: {vi: "Kiểm xem ChatGPT, Claude, Gemini, Perplexity có nhắc thương hiệu của bạn không. Tìm lý do đối thủ được nhắc thay bạn, rồi sửa nội dung cho đúng.",
-              en: "Expert in AI recommendation engine optimization (AEO/GEO) - audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Chiến lược gia để AI nhắc tên thương hiệu"
+  en: "AI Citation Strategist"
+description:
+  vi: "Kiểm xem ChatGPT, Claude, Gemini, Perplexity có nhắc thương hiệu của bạn không. Tìm lý do đối thủ được nhắc thay bạn, rồi sửa nội dung cho đúng."
+  en: "Expert in AI recommendation engine optimization (AEO/GEO) - audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-ai-citation-strategist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-ai-citation-strategist]
+  agents:
+    - "agency-marketing-ai-citation-strategist"

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.zk-steward
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Người giữ kho ghi chú Zettelkasten", en: "ZK Steward"}
 description: {vi: "Xây kho kiến thức theo cách Zettelkasten: mỗi ghi chú một ý, nối các ý với nhau và kiểm lại thường xuyên. Tùy việc mà nhìn theo góc của Feynman, Munger hay Ogilvy.",
               en: "Knowledge-base steward in the spirit of Niklas Luhmann's Zettelkasten. Default perspective: Luhmann; switches to domain experts (Feynman, Munger, Ogilvy, etc.) by task. Enforces atomic notes, connectivity, and validation loops. Use for knowledge-base building, note linking, complex task..."}

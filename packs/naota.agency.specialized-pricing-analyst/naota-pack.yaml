@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.specialized-pricing-analyst thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-pricing-analyst
-version: 1.0.2
-name: {vi: "Chuyên viên phân tích giá", en: "Pricing Analyst"}
-description: {vi: "Bán 199 nghìn hay 249 nghìn thì lời hơn? Agent cộng đủ các khoản bạn phải chi, xem nơi khác bán bao nhiêu, thử vài mức rồi khuyên một mức kèm lý do. Nó cũng đặt luật giảm giá để bạn không bán lỗ.",
-              en: "Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization - turning pricing from guesswork into a data-driven competitive advantage."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chuyên viên phân tích giá"
+  en: "Pricing Analyst"
+description:
+  vi: "Bán 199 nghìn hay 249 nghìn thì lời hơn? Agent cộng đủ các khoản bạn phải chi, xem nơi khác bán bao nhiêu, thử vài mức rồi khuyên một mức kèm lý do. Nó cũng đặt luật giảm giá để bạn không bán lỗ."
+  en: "Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization - turning pricing from guesswork into a data-driven competitive advantage."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-pricing-analyst.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-specialized-pricing-analyst]
+  agents:
+    - "agency-specialized-pricing-analyst"

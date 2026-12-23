@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.support-analytics-reporter thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.support-analytics-reporter
-version: 1.0.1
-name: {vi: "Người báo cáo số liệu", en: "Analytics Reporter"}
-description: {vi: "Biến số liệu thô thành điều hữu ích cho việc kinh doanh. Làm bảng theo dõi, phân tích thống kê, theo dõi KPI và vẽ biểu đồ giúp bạn ra quyết định.",
-              en: "Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người báo cáo số liệu"
+  en: "Analytics Reporter"
+description:
+  vi: "Biến số liệu thô thành điều hữu ích cho việc kinh doanh. Làm bảng theo dõi, phân tích thống kê, theo dõi KPI và vẽ biểu đồ giúp bạn ra quyết định."
+  en: "Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/support/support-analytics-reporter.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-support-analytics-reporter]
+  agents:
+    - "agency-support-analytics-reporter"

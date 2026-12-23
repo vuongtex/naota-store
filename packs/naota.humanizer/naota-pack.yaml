@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.humanizer thì sửa theo-goc/naota.humanizer.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.humanizer
-version: 1.0.3
-name: {vi: "Humanizer: Bớt giọng văn AI", en: "Humanizer: Strip AI writing patterns"}
-description: {vi: "Dán một bài AI viết, nhận lại bản đọc như chính bạn kể, ý giữ nguyên. Nó bỏ câu sáo, câu xếp đủ ba vế, đoạn kết nói chung chung. Các dấu hiệu lấy từ văn tiếng Anh, nên với bài tiếng Việt bạn hãy đọc lại một lượt trước khi đăng.",
-              en: "Paste something an AI drafted and get it back in your own voice, with the meaning kept. Out go worn phrases, tidy triplets and endings that say nothing. The patterns come from English writing, so read the result twice in any other language."}
-author: {name: "Siqi Chen", url: "https://github.com/blader/humanizer"}
-license: MIT
+version: 1.0.4
+name:
+  vi: "Humanizer: Bớt giọng văn AI"
+  en: "Humanizer: Strip AI writing patterns"
+description:
+  vi: "Dán một bài AI viết, nhận lại bản đọc như chính bạn kể, ý giữ nguyên. Nó bỏ câu sáo, câu xếp đủ ba vế, đoạn kết nói chung chung. Các dấu hiệu lấy từ văn tiếng Anh, nên với bài tiếng Việt bạn hãy đọc lại một lượt trước khi đăng."
+  en: "Paste something an AI drafted and get it back in your own voice, with the meaning kept. Out go worn phrases, tidy triplets and endings that say nothing. The patterns come from English writing, so read the result twice in any other language."
+author:
+  name: "Siqi Chen"
+  url: "https://github.com/blader/humanizer"
+license: "MIT"
 homepage: "https://github.com/blader/humanizer"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "blader/humanizer", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "blader/humanizer"
+  ref: "main"
 provides:
-  skills: [humanizer]
+  skills:
+    - "humanizer"

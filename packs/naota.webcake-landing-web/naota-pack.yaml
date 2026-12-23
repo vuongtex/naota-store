@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.webcake-landing-web
-version: 1.0.3
+version: 1.0.4
 name:
   vi: Webcake Landing (đăng nhập trên web)
   en: Webcake Landing (web sign-in)

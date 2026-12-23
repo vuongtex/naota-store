@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.sales-data-extraction-agent thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.sales-data-extraction-agent
-version: 1.0.2
-name: {vi: "Trợ lý lấy số liệu bán hàng", en: "Sales Data Extraction Agent"}
-description: {vi: "Nhân viên gửi bảng Excel mỗi người một kiểu? Agent canh thư mục, có tệp mới là tự đọc cột nào là doanh thu, cột nào là chỉ tiêu, rồi lưu vào một chỗ. Bạn khỏi chép tay từng ô.",
-              en: "AI agent specialized in monitoring Excel files and extracting key sales metrics (MTD, YTD, Year End) for internal live reporting"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Trợ lý lấy số liệu bán hàng"
+  en: "Sales Data Extraction Agent"
+description:
+  vi: "Nhân viên gửi bảng Excel mỗi người một kiểu? Agent canh thư mục, có tệp mới là tự đọc cột nào là doanh thu, cột nào là chỉ tiêu, rồi lưu vào một chỗ. Bạn khỏi chép tay từng ô."
+  en: "AI agent specialized in monitoring Excel files and extracting key sales metrics (MTD, YTD, Year End) for internal live reporting"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/sales-data-extraction-agent.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-sales-data-extraction-agent]
+  agents:
+    - "agency-sales-data-extraction-agent"

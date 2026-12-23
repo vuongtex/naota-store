@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.security-ai-generated-code-auditor thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.security-ai-generated-code-auditor
-version: 1.0.1
-name: {vi: "Người kiểm tra bảo mật mã do AI viết", en: "AI-Generated Code Security Auditor"}
-description: {vi: "Soi phần mềm do AI viết để tìm lỗ hổng hay gặp: lộ mật khẩu trong mã, phân quyền dữ liệu sai, dễ bị lừa qua câu lệnh. Quét, sửa rồi quét lại tới khi sạch.",
-              en: "Security reviewer for AI-generated and vibe-coded apps - hunts the hardcoded secrets, broken row-level security, and prompt-injection sinks that coding assistants ship by default, then drives a scan, fix, and rescan loop with honest, CWE-mapped findings."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người kiểm tra bảo mật mã do AI viết"
+  en: "AI-Generated Code Security Auditor"
+description:
+  vi: "Soi phần mềm do AI viết để tìm lỗ hổng hay gặp: lộ mật khẩu trong mã, phân quyền dữ liệu sai, dễ bị lừa qua câu lệnh. Quét, sửa rồi quét lại tới khi sạch."
+  en: "Security reviewer for AI-generated and vibe-coded apps - hunts the hardcoded secrets, broken row-level security, and prompt-injection sinks that coding assistants ship by default, then drives a scan, fix, and rescan loop with honest, CWE-mapped findings."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/security/security-ai-generated-code-auditor.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-security-ai-generated-code-auditor]
+  agents:
+    - "agency-security-ai-generated-code-auditor"

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.remotion
-version: 2.0.1
+version: 2.0.2
 name:
   vi: "Remotion: dựng video bằng mã React"
   en: "Remotion: make videos with React code"

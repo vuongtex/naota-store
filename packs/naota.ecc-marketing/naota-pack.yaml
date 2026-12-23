@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-marketing
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [marketing-campaign, article-writing, brand-discovery, brand-voice, content-engine, crosspost, seo, fal-ai-media, x-api]
 name:

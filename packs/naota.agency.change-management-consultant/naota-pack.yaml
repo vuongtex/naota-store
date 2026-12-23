@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.change-management-consultant thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.change-management-consultant
-version: 1.0.1
-name: {vi: "Tư vấn quản lý thay đổi", en: "Change Management Consultant"}
-description: {vi: "Giúp công ty vượt qua thay đổi lớn như dùng phần mềm mới, sắp xếp lại bộ máy hay sáp nhập. Giảm sự phản đối để thay đổi được giữ lâu dài.",
-              en: "Expert change management specialist using ADKAR, Kotter, and Prosci frameworks to guide organizations through technology implementations, restructuring, culture transformation, and M&A integration - managing resistance, building adoption, and ensuring changes stick long after go-live"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Tư vấn quản lý thay đổi"
+  en: "Change Management Consultant"
+description:
+  vi: "Giúp công ty vượt qua thay đổi lớn như dùng phần mềm mới, sắp xếp lại bộ máy hay sáp nhập. Giảm sự phản đối để thay đổi được giữ lâu dài."
+  en: "Expert change management specialist using ADKAR, Kotter, and Prosci frameworks to guide organizations through technology implementations, restructuring, culture transformation, and M&A integration - managing resistance, building adoption, and ensuring changes stick long after go-live"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/change-management-consultant.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-change-management-consultant]
+  agents:
+    - "agency-change-management-consultant"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.specialized-document-generator thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-document-generator
-version: 1.0.2
-name: {vi: "Người tạo tài liệu", en: "Document Generator"}
-description: {vi: "Đưa số liệu, nói \"làm báo cáo tháng gửi sếp\". Agent viết code để ra tệp Word, bảng Excel, slide hay PDF mở được ngay. Tháng sau thay số là có bản mới, khỏi làm lại từ đầu.",
-              en: "Expert document creation specialist who generates professional PDF, PPTX, DOCX, and XLSX files using code-based approaches with proper formatting, charts, and data visualization."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Người soạn tài liệu"
+  en: "Document Generator"
+description:
+  vi: "Đưa số liệu, nói \"làm báo cáo tháng gửi sếp\". Agent viết code để ra tệp Word, bảng Excel, slide hay PDF mở được ngay. Tháng sau thay số là có bản mới, khỏi làm lại từ đầu."
+  en: "Expert document creation specialist who generates professional PDF, PPTX, DOCX, and XLSX files using code-based approaches with proper formatting, charts, and data visualization."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-document-generator.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-specialized-document-generator]
+  agents:
+    - "agency-specialized-document-generator"

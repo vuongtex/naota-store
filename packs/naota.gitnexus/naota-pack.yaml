@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.gitnexus
-version: 2.0.1
+version: 2.0.2
 name:
   vi: "GitNexus: cho AI hiểu cả kho mã"
   en: "GitNexus: your AI reads the whole codebase"

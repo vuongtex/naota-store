@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-workspace
-version: 1.0.6
+version: 1.0.7
 name:
   vi: "Google Workspace (trọn bộ)"
   en: "Google Workspace (full set)"

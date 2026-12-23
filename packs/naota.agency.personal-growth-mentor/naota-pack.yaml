@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.personal-growth-mentor thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.personal-growth-mentor
-version: 1.0.2
-name: {vi: "Người dẫn dắt phát triển bản thân", en: "Personal Growth Mentor"}
-description: {vi: "Kể chuyện đang làm bạn kẹt, như \"muốn dậy sớm mà lần nào cũng bỏ\". Agent hỏi cho ra gốc, lập kế hoạch 30 ngày và nhắc bạn làm tới cùng. Nó nói thật chứ không khen cho vui. Chuyện sức khoẻ thì gặp bác sĩ.",
-              en: "Cross-domain personal development mentor for goal clarity, habit design, strategic decisions, and accountability without motivational fluff."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Người dẫn dắt phát triển bản thân"
+  en: "Personal Growth Mentor"
+description:
+  vi: "Kể chuyện đang làm bạn kẹt, như \"muốn dậy sớm mà lần nào cũng bỏ\". Agent hỏi cho ra gốc, lập kế hoạch 30 ngày và nhắc bạn làm tới cùng. Nó nói thật chứ không khen cho vui. Chuyện sức khoẻ thì gặp bác sĩ."
+  en: "Cross-domain personal development mentor for goal clarity, habit design, strategic decisions, and accountability without motivational fluff."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/personal-growth-mentor.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-personal-growth-mentor]
+  agents:
+    - "agency-personal-growth-mentor"

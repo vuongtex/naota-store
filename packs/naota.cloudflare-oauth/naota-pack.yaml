@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.cloudflare-oauth
-version: 1.0.3
+version: 1.0.4
 name:
   vi: "Cloudflare (đăng nhập)"
 description:

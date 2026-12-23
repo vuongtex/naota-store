@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.founder
-version: 1.0.3
+version: 1.0.4
 provides:
   skills: [founder-board, founder-competitors, founder-consumer, founder-pricing, founder-offer, founder-cfo, founder-marketing, founder-brand, founder-ops, founder-launch, founder-plan]
 name:

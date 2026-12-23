@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.gis-3d-scene-developer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.gis-3d-scene-developer
-version: 1.0.1
-name: {vi: "Lập trình viên cảnh 3D bản đồ", en: "3D & Scene Developer"}
-description: {vi: "Làm cảnh 3D xem trên web: địa hình, tòa nhà, đám điểm quét laser. Dùng Cesium, ArcGIS để người xem xoay, phóng to và khám phá khu vực như thật.",
-              en: "Web 3D visualization specialist who creates immersive 3D scenes, terrain models, point cloud visualizations, and interactive web experiences using Cesium, ArcGIS Scene Viewer, and modern 3D web frameworks."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Lập trình viên cảnh 3D bản đồ"
+  en: "3D & Scene Developer"
+description:
+  vi: "Làm cảnh 3D xem trên web: địa hình, tòa nhà, đám điểm quét laser. Dùng Cesium, ArcGIS để người xem xoay, phóng to và khám phá khu vực như thật."
+  en: "Web 3D visualization specialist who creates immersive 3D scenes, terrain models, point cloud visualizations, and interactive web experiences using Cesium, ArcGIS Scene Viewer, and modern 3D web frameworks."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-3d-scene-developer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-gis-3d-scene-developer]
+  agents:
+    - "agency-gis-3d-scene-developer"

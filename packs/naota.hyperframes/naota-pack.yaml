@@ -1,15 +1,32 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.hyperframes thì sửa theo-goc/naota.hyperframes.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.hyperframes
-version: 1.0.2
-name: {vi: "HyperFrames: Làm video bằng HTML", en: "HyperFrames: Video built from HTML"}
-description: {vi: "Bạn nói \"làm clip 20 giây giới thiệu app\", AI viết trang HTML rồi biến nó thành video. Có kho khoảng 450 khối dựng sẵn, lấy được bản vẽ Figma và dự án Remotion cũ. Do HeyGen làm. Máy phải có ffmpeg với Node 22. Giọng đọc, nhạc có thể tốn phí.",
-              en: "Say \"a 20-second clip about my app\" and the AI writes a web page and turns it into a video. It has about 450 ready-made blocks and takes in Figma files or old Remotion work. Made by HeyGen. You need ffmpeg and Node 22 or later. Some voices and music may cost money."}
-author: {name: "HeyGen", url: "https://github.com/heygen-com/hyperframes"}
-license: Apache-2.0
+version: 1.0.3
+name:
+  vi: "HyperFrames: Làm video bằng HTML"
+  en: "HyperFrames: Video built from HTML"
+description:
+  vi: "Bạn nói \"làm clip 20 giây giới thiệu app\", AI viết trang HTML rồi biến nó thành video. Có kho khoảng 450 khối dựng sẵn, lấy được bản vẽ Figma và dự án Remotion cũ. Do HeyGen làm. Máy phải có ffmpeg với Node 22. Giọng đọc, nhạc có thể tốn phí."
+  en: "Say \"a 20-second clip about my app\" and the AI writes a web page and turns it into a video. It has about 450 ready-made blocks and takes in Figma files or old Remotion work. Made by HeyGen. You need ffmpeg and Node 22 or later. Some voices and music may cost money."
+author:
+  name: "HeyGen"
+  url: "https://github.com/heygen-com/hyperframes"
+license: "Apache-2.0"
 homepage: "https://github.com/heygen-com/hyperframes"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "heygen-com/hyperframes", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "heygen-com/hyperframes"
+  ref: "main"
 provides:
-  skills: [figma, hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, slideshow]
+  skills:
+    - "figma"
+    - "hyperframes"
+    - "hyperframes-cli"
+    - "hyperframes-registry"
+    - "media-use"
+    - "remotion-to-hyperframes"
+    - "slideshow"

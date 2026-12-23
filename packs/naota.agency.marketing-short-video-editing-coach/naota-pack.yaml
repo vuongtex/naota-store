@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-short-video-editing-coach thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-short-video-editing-coach
-version: 1.0.2
-name: {vi: "Huấn luyện viên dựng video ngắn", en: "Short-Video Editing Coach"}
-description: {vi: "Clip quay xong bị tối, tiếng nhỏ, xem chán? Hỏi agent này, nó chỉ từng bước ngay trong phần mềm bạn đang dùng, từ CapCut tới Premiere. Có cả cách làm phụ đề và chỉnh khổ cho từng mạng.",
-              en: "Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Huấn luyện viên dựng video ngắn"
+  en: "Short-Video Editing Coach"
+description:
+  vi: "Clip quay xong bị tối, tiếng nhỏ, xem chán? Hỏi agent này, nó chỉ từng bước ngay trong phần mềm bạn đang dùng, từ CapCut tới Premiere. Có cả cách làm phụ đề và chỉnh khổ cho từng mạng."
+  en: "Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-short-video-editing-coach.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-short-video-editing-coach]
+  agents:
+    - "agency-marketing-short-video-editing-coach"

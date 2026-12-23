@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-ui-report
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [frontend-design, playground, project-artifact, session-report, receipts]
 name:

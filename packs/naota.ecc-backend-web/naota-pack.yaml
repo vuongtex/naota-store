@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.ecc-backend-web
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [api-design, backend-patterns, frontend-patterns, python-patterns, python-testing, postgres-patterns, database-migrations, deployment-patterns, docker-patterns, e2e-testing, mcp-server-patterns]
 name:

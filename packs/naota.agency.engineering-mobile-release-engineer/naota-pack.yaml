@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-mobile-release-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-mobile-release-engineer
-version: 1.0.1
-name: {vi: "Kỹ sư phát hành ứng dụng di động", en: "Mobile Release Engineer"}
-description: {vi: "Đưa ứng dụng lên App Store và Google Play. Lo ký ứng dụng, tự động hóa việc nộp, phát hành từng đợt và theo dõi lỗi sau khi ra mắt.",
-              en: "Expert mobile release and distribution engineer for iOS and Android - code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư phát hành ứng dụng di động"
+  en: "Mobile Release Engineer"
+description:
+  vi: "Đưa ứng dụng lên App Store và Google Play. Lo ký ứng dụng, tự động hóa việc nộp, phát hành từng đợt và theo dõi lỗi sau khi ra mắt."
+  en: "Expert mobile release and distribution engineer for iOS and Android - code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-mobile-release-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-mobile-release-engineer]
+  agents:
+    - "agency-engineering-mobile-release-engineer"

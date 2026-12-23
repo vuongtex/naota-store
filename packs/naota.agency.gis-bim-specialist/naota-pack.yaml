@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.gis-bim-specialist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.gis-bim-specialist
-version: 1.0.2
-name: {vi: "Chuyên gia nối BIM và GIS", en: "BIM/GIS Specialist"}
-description: {vi: "Có bản vẽ 3D của toà nhà và muốn đặt nó đúng chỗ trên bản đồ? Agent đổi tệp giữa hai loại phần mềm mà giữ thông tin, vẽ đường đi trong nhà, giúp người quản lý tìm phòng, tìm máy cần sửa.",
-              en: "Integration specialist who bridges Building Information Modeling and Geographic Information Systems - Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chuyên gia nối BIM và GIS"
+  en: "BIM/GIS Specialist"
+description:
+  vi: "Có bản vẽ 3D của toà nhà và muốn đặt nó đúng chỗ trên bản đồ? Agent đổi tệp giữa hai loại phần mềm mà giữ thông tin, vẽ đường đi trong nhà, giúp người quản lý tìm phòng, tìm máy cần sửa."
+  en: "Integration specialist who bridges Building Information Modeling and Geographic Information Systems - Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-bim-specialist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-gis-bim-specialist]
+  agents:
+    - "agency-gis-bim-specialist"

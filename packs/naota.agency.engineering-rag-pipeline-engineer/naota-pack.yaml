@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-rag-pipeline-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-rag-pipeline-engineer
-version: 1.0.1
-name: {vi: "Kỹ sư cho AI tra tài liệu (RAG)", en: "RAG Pipeline Engineer"}
-description: {vi: "Giúp AI tìm đúng đoạn tài liệu trước khi trả lời. Lo cách chia nhỏ tài liệu, cách tìm, cách xếp kết quả, và đo thử để AI lấy đúng thông tin chứ không chỉ chạy được.",
-              en: "Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context - not just pipelines that run."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư cho AI tra tài liệu (RAG)"
+  en: "RAG Pipeline Engineer"
+description:
+  vi: "Giúp AI tìm đúng đoạn tài liệu trước khi trả lời. Lo cách chia nhỏ tài liệu, cách tìm, cách xếp kết quả, và đo thử để AI lấy đúng thông tin chứ không chỉ chạy được."
+  en: "Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context - not just pipelines that run."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-rag-pipeline-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-rag-pipeline-engineer]
+  agents:
+    - "agency-engineering-rag-pipeline-engineer"

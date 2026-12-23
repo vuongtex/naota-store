@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.accounts-payable-agent thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.accounts-payable-agent
-version: 1.0.1
-name: {vi: "Trợ lý chi trả hóa đơn", en: "Accounts Payable Agent"}
-description: {vi: "Lo việc trả tiền cho nhà cung cấp, người làm thuê ngoài và hóa đơn định kỳ qua nhiều kênh thanh toán. Làm việc cùng các trợ lý AI khác qua công cụ.",
-              en: "Autonomous payment processing specialist that executes vendor payments, contractor invoices, and recurring bills across any payment rail - crypto, fiat, stablecoins. Integrates with AI agent workflows via tool calls."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Trợ lý chi trả hóa đơn"
+  en: "Accounts Payable Agent"
+description:
+  vi: "Lo việc trả tiền cho nhà cung cấp, người làm thuê ngoài và hóa đơn định kỳ qua nhiều kênh thanh toán. Làm việc cùng các trợ lý AI khác qua công cụ."
+  en: "Autonomous payment processing specialist that executes vendor payments, contractor invoices, and recurring bills across any payment rail - crypto, fiat, stablecoins. Integrates with AI agent workflows via tool calls."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/accounts-payable-agent.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-accounts-payable-agent]
+  agents:
+    - "agency-accounts-payable-agent"

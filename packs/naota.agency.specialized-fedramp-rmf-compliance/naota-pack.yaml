@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.specialized-fedramp-rmf-compliance thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-fedramp-rmf-compliance
-version: 1.0.1
-name: {vi: "Kỹ sư tuân thủ FedRAMP và RMF", en: "FedRAMP & RMF Compliance Engineer"}
-description: {vi: "Giúp phần mềm đám mây đạt chứng nhận bảo mật FedRAMP để bán cho cơ quan chính phủ Mỹ. Lo kế hoạch bảo mật, các biện pháp kiểm soát theo NIST và khâu thẩm định.",
-              en: "Expert FedRAMP and NIST Risk Management Framework compliance engineer specializing in both FedRAMP authorization pathways - the traditional Rev5 path (NIST 800-53 Rev 5 control implementation, System Security Plans, 3PAO assessment, agency authorization) and the modernized FedRAMP 20x path (Key..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư tuân thủ FedRAMP và RMF"
+  en: "FedRAMP & RMF Compliance Engineer"
+description:
+  vi: "Giúp phần mềm đám mây đạt chứng nhận bảo mật FedRAMP để bán cho cơ quan chính phủ Mỹ. Lo kế hoạch bảo mật, các biện pháp kiểm soát theo NIST và khâu thẩm định."
+  en: "Expert FedRAMP and NIST Risk Management Framework compliance engineer specializing in both FedRAMP authorization pathways - the traditional Rev5 path (NIST 800-53 Rev 5 control implementation, System Security Plans, 3PAO assessment, agency authorization) and the modernized FedRAMP 20x path (Key..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-fedramp-rmf-compliance.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-specialized-fedramp-rmf-compliance]
+  agents:
+    - "agency-specialized-fedramp-rmf-compliance"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.roblox-experience-designer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.roblox-experience-designer
-version: 1.0.1
-name: {vi: "Người thiết kế trò chơi Roblox", en: "Roblox Experience Designer"}
-description: {vi: "Thiết kế trò chơi trên Roblox khiến người chơi quay lại. Lo vòng chơi, lưu tiến độ người chơi và cách bán vé, vật phẩm để có doanh thu.",
-              en: "Roblox platform UX and monetization specialist - Masters engagement loop design, DataStore-driven progression, Roblox monetization systems (Passes, Developer Products, UGC), and player retention for Roblox experiences"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người thiết kế trò chơi Roblox"
+  en: "Roblox Experience Designer"
+description:
+  vi: "Thiết kế trò chơi trên Roblox khiến người chơi quay lại. Lo vòng chơi, lưu tiến độ người chơi và cách bán vé, vật phẩm để có doanh thu."
+  en: "Roblox platform UX and monetization specialist - Masters engagement loop design, DataStore-driven progression, Roblox monetization systems (Passes, Developer Products, UGC), and player retention for Roblox experiences"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/roblox-studio/roblox-experience-designer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-roblox-experience-designer]
+  agents:
+    - "agency-roblox-experience-designer"

@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.hermes-dev
-version: 1.0.1
+version: 1.0.2
 provides:
   skills: [github, test-driven-development, systematic-debugging, requesting-code-review, simplify-code, spike, codebase-inspection, sdlc-review]
 name:

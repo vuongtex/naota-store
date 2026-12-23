@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.security-architect
-version: 1.0.1
+version: 1.0.2
 name: {vi: "Kiến trúc sư bảo mật", en: "Security Architect"}
 description: {vi: "Thiết kế cách bảo vệ cho cả hệ thống web, API và máy chủ đám mây. Tìm chỗ dễ bị tấn công và dựng nhiều lớp phòng thủ ngay từ khâu thiết kế.",
               en: "Expert security architect specializing in threat modeling, secure-by-design architecture, trust-boundary analysis, defense-in-depth, and risk-based security reviews across web, API, cloud-native, and distributed systems. Designs the security model; hands code-level SAST/DAST and SDLC work to the..."}

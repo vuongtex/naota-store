@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-mobile-app-builder thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-mobile-app-builder
-version: 1.0.1
-name: {vi: "Lập trình viên ứng dụng di động", en: "Mobile App Builder"}
-description: {vi: "Làm ứng dụng cho điện thoại iPhone và Android. Có thể viết riêng cho từng loại máy hoặc viết một lần chạy cả hai.",
-              en: "Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Lập trình viên ứng dụng di động"
+  en: "Mobile App Builder"
+description:
+  vi: "Làm ứng dụng cho điện thoại iPhone và Android. Có thể viết riêng cho từng loại máy hoặc viết một lần chạy cả hai."
+  en: "Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-mobile-app-builder.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-mobile-app-builder]
+  agents:
+    - "agency-engineering-mobile-app-builder"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.rea thì sửa theo-goc/naota.rea.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.rea
-version: 1.0.42
-name: {vi: "REA: Phân tích ngược phần mềm", en: "REA: Reverse Engineer Anything"}
-description: {vi: "Có một phần mềm cũ mà mất mã nguồn? AI mở nó ra xem bên trong chạy thế nào, bản mới khác bản cũ chỗ nào. Làm được với tệp chạy, Java, Electron, cả phần mềm trong thiết bị. Phải cài lệnh rea từ npm. Chỉ dùng với phần mềm bạn được phép xem.",
-              en: "Lost the source of an old program? The AI opens it up, explains how it works and shows what changed between two releases. It handles native, Java and Electron apps as well as device firmware. Install the rea command from npm first. Use it only on software you may inspect."}
-author: {name: "morluto", url: "https://github.com/morluto/rea"}
-license: MIT
+version: 1.0.43
+name:
+  vi: "REA: Phân tích ngược phần mềm"
+  en: "REA: Reverse Engineer Anything"
+description:
+  vi: "Có một phần mềm cũ mà mất mã nguồn? AI mở nó ra xem bên trong chạy thế nào, bản mới khác bản cũ chỗ nào. Làm được với tệp chạy, Java, Electron, cả phần mềm trong thiết bị. Phải cài lệnh rea từ npm. Chỉ dùng với phần mềm bạn được phép xem."
+  en: "Lost the source of an old program? The AI opens it up, explains how it works and shows what changed between two releases. It handles native, Java and Electron apps as well as device firmware. Install the rea command from npm first. Use it only on software you may inspect."
+author:
+  name: "morluto"
+  url: "https://github.com/morluto/rea"
+license: "MIT"
 homepage: "https://github.com/morluto/rea"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "morluto/rea", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "morluto/rea"
+  ref: "main"
 provides:
-  skills: [reverse-engineer-anything]
+  skills:
+    - "reverse-engineer-anything"

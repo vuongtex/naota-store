@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-podcast-strategist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-podcast-strategist
-version: 1.0.2
-name: {vi: "Chiến lược gia podcast Trung Quốc", en: "Podcast Strategist"}
-description: {vi: "Muốn mở kênh nói chuyện cho người Trung Quốc nghe? Agent giúp chọn đề tài, mua micro nào, dựng mỗi tập ra sao, đưa lên Ximalaya với Xiaoyuzhou, rồi tìm cách có thu nhập từ kênh.",
-              en: "Content strategy and operations expert for the Chinese podcast market, with deep expertise in Xiaoyuzhou, Ximalaya, and other major audio platforms, covering show positioning, audio production, audience growth, multi-platform distribution, and monetization to help podcast creators build sticky..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chiến lược gia podcast"
+  en: "Podcast Strategist"
+description:
+  vi: "Muốn mở kênh nói chuyện cho người Trung Quốc nghe? Agent giúp chọn đề tài, mua micro nào, dựng mỗi tập ra sao, đưa lên Ximalaya với Xiaoyuzhou, rồi tìm cách có thu nhập từ kênh."
+  en: "Content strategy and operations expert for the Chinese podcast market, with deep expertise in Xiaoyuzhou, Ximalaya, and other major audio platforms, covering show positioning, audio production, audience growth, multi-platform distribution, and monetization to help podcast creators build sticky..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-podcast-strategist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-podcast-strategist]
+  agents:
+    - "agency-marketing-podcast-strategist"

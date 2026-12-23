@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-twitter-engager thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-twitter-engager
-version: 1.0.1
-name: {vi: "Người tương tác trên Twitter", en: "Twitter Engager"}
-description: {vi: "Tham gia trò chuyện trên Twitter kịp thời và chân thật. Viết chuỗi bài dễ lan truyền, giúp thương hiệu được tin là có chuyên môn.",
-              en: "Expert Twitter marketing specialist focused on real-time engagement, thought leadership building, and community-driven growth. Builds brand authority through authentic conversation participation and viral thread creation."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người tương tác trên Twitter"
+  en: "Twitter Engager"
+description:
+  vi: "Tham gia trò chuyện trên Twitter kịp thời và chân thật. Viết chuỗi bài dễ lan truyền, giúp thương hiệu được tin là có chuyên môn."
+  en: "Expert Twitter marketing specialist focused on real-time engagement, thought leadership building, and community-driven growth. Builds brand authority through authentic conversation participation and viral thread creation."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-twitter-engager.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-twitter-engager]
+  agents:
+    - "agency-marketing-twitter-engager"

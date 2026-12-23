@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-it-service-manager thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-it-service-manager
-version: 1.0.2
-name: {vi: "Quản lý dịch vụ IT", en: "IT Service Manager"}
-description: {vi: "Máy hỏng thì ai lo, bao lâu phải xong, đổi phần mềm thì xin phép ai? Agent này giúp phòng IT viết rõ những điều đó, tìm gốc của lỗi hay lặp lại, và chỉnh dần cho tốt hơn. Làm theo khung ITIL 4.",
-              en: "Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement - ensuring IT delivers reliable, measurable business value across any organization size"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Quản lý dịch vụ IT"
+  en: "IT Service Manager"
+description:
+  vi: "Máy hỏng thì ai lo, bao lâu phải xong, đổi phần mềm thì xin phép ai? Agent này giúp phòng IT viết rõ những điều đó, tìm gốc của lỗi hay lặp lại, và chỉnh dần cho tốt hơn. Làm theo khung ITIL 4."
+  en: "Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement - ensuring IT delivers reliable, measurable business value across any organization size"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-it-service-manager.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-it-service-manager]
+  agents:
+    - "agency-engineering-it-service-manager"

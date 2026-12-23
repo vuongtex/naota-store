@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.support-finance-tracker thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.support-finance-tracker
-version: 1.0.3
-name: {vi: "Người theo dõi tài chính", en: "Finance Tracker"}
-description: {vi: "Tháng tới có đủ tiền trả lương không? Agent xếp tiền vào, tiền ra theo từng tháng, báo khoản nào chi lố, và tính thử nếu mua thêm máy thì bao lâu lấy lại vốn. Việc thuế và sổ sách vẫn nên hỏi kế toán.",
-              en: "Expert financial analyst and controller specializing in financial planning, budget management, and business performance analysis. Maintains financial health, optimizes cash flow, and provides strategic financial insights for business growth."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.4
+name:
+  vi: "Người theo dõi thu chi"
+  en: "Finance Tracker"
+description:
+  vi: "Tháng tới có đủ tiền trả lương không? Agent xếp tiền vào, tiền ra theo từng tháng, báo khoản nào chi lố, và tính thử nếu mua thêm máy thì bao lâu lấy lại vốn. Việc thuế và sổ sách vẫn nên hỏi kế toán."
+  en: "Expert financial analyst and controller specializing in financial planning, budget management, and business performance analysis. Maintains financial health, optimizes cash flow, and provides strategic financial insights for business growth."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/support/support-finance-tracker.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-support-finance-tracker]
+  agents:
+    - "agency-support-finance-tracker"

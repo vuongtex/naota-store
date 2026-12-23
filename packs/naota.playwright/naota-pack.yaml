@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.playwright
-version: 1.0.5
+version: 1.0.6
 name:
   vi: "Playwright (AI tự mở trình duyệt)"
   en: "Playwright (AI-driven browser)"

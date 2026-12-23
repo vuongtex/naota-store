@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.godot-shader-developer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.godot-shader-developer
-version: 1.0.1
-name: {vi: "Lập trình viên hiệu ứng hình Godot", en: "Godot Shader Developer"}
-description: {vi: "Làm hiệu ứng hình ảnh 2D, 3D cho game Godot 4 bằng ngôn ngữ shader và trình sửa kéo thả. Thêm hiệu ứng sau khung hình mà vẫn giữ game chạy nhanh.",
-              en: "Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Lập trình viên hiệu ứng hình Godot"
+  en: "Godot Shader Developer"
+description:
+  vi: "Làm hiệu ứng hình ảnh 2D, 3D cho game Godot 4 bằng ngôn ngữ shader và trình sửa kéo thả. Thêm hiệu ứng sau khung hình mà vẫn giữ game chạy nhanh."
+  en: "Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/godot/godot-shader-developer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-godot-shader-developer]
+  agents:
+    - "agency-godot-shader-developer"

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.zernio
-version: 1.0.4
+version: 1.0.5
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md"

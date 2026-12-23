@@ -1,17 +1,27 @@
-# Gói này lấy từ đâu
+# Gói này là của ai?
 
-Các skill trong gói chép từ [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), nhánh `main`.
-Chữ trong skill giữ y như tác giả viết: không dịch, không cắt bớt, không đổi phần đầu tệp.
+Người làm ra nội dung gốc là **AgriciDaniel**. NAOTA không phải tác giả. NAOTA chỉ chép về và đóng thành gói để bạn cài cho dễ.
 
-Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
-có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
-thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
-`upstream.commit` trong `index.json`.
+## Tôi có được dùng không?
 
-Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
+Tác giả cho dùng theo giấy phép **MIT**. Bạn làm đúng điều ghi trong giấy phép đó. NAOTA không cho thêm hay bớt quyền nào.
 
-| Skill | Lấy từ thư mục |
-|---|---|
+Bản chép nguyên văn giấy phép của tác giả nằm trong gói, ở `docs/LICENSE-goc.txt`.
+
+Tác giả còn để giấy phép ngay trong thư mục skill. Gói mang theo các tệp đó, ví dụ `skills/seo-agentic/LICENSE.txt`, `skills/seo-audit/LICENSE.txt`, `skills/seo-backlinks/LICENSE.txt` và 16 tệp nữa nằm trong các skill khác.
+
+## Bản gốc ở đâu?
+
+Trên GitHub, tại [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo).
+
+Gói lấy từ nhánh `main`: [mở đúng chỗ này](https://github.com/AgriciDaniel/claude-seo/tree/main). Nhánh là nơi tác giả còn sửa tiếp, nên trang đó có lúc mới hơn gói bạn đang có.
+
+Muốn biết bản mới nhất trong Kho lấy đúng bản nào của tác giả: mở [danh mục của Kho](https://github.com/vuongtex/naota-store/blob/main/index.json), tìm mục `naota.claude-seo`, xem ô `upstream.commit`. Dãy chữ và số ở đó là mã của đúng bản đã lấy.
+
+Từng skill được lấy từ chỗ sau:
+
+| Trong gói (skill) | Trong bản gốc |
+| --- | --- |
 | `seo` | `skills/seo` |
 | `seo-agentic` | `skills/seo-agentic` |
 | `seo-audit` | `skills/seo-audit` |
@@ -37,22 +47,33 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `seo-sxo` | `skills/seo-sxo` |
 | `seo-technical` | `skills/seo-technical` |
 
-Vài tệp dùng chung của repo được chép thêm vào skill, đặt đúng chỗ bộ cài của
-tác giả đặt chúng:
+## NAOTA đã làm gì thêm?
 
-| Nằm trong gói | Lấy từ repo |
-|---|---|
-| `skills/seo/scripts` | `scripts` |
-| `skills/seo/data` | `data` |
-| `skills/seo/schema` | `schema` |
-| `skills/seo/requirements.txt` | `requirements.txt` |
-| `skills/seo/.claude-plugin/plugin.json` | `.claude-plugin/plugin.json` |
+Tên gói, lời giới thiệu gói trong Kho và trang bạn đang đọc là do NAOTA viết.
 
-Chỗ duy nhất kho sửa chữ: trong tệp `.md`, các chuỗi dưới đây được thay, giống bộ
-cài tay của tác giả. Lý do: trong Naota mỗi skill nằm riêng một thư mục, không có thư mục
-chung của plugin Claude Code. `CLAUDE_SKILL_DIR` là thư mục của skill đang chạy.
+Phần lấy của tác giả có những chỗ khác bản gốc như sau. Những chỗ này do NAOTA làm, có lỗi là lỗi của NAOTA.
 
-| Chữ gốc | Chữ trong gói |
-|---|---|
-| `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"` | `bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo"` |
-| `${CLAUDE_PLUGIN_ROOT}/skills/` | `${CLAUDE_SKILL_DIR}/../` |
+**Chữ đã thay** trong các tệp `.md`:
+
+- `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"` thay bằng `bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo"`
+- `${CLAUDE_PLUGIN_ROOT}/skills/` thay bằng `${CLAUDE_SKILL_DIR}/../`
+
+**Tệp đã chép sang chỗ khác.** Đây vẫn là tệp của tác giả, nằm ở nơi khác trong bản gốc. NAOTA chép vào skill để skill có đủ đồ dùng:
+
+- `scripts` chép vào `seo/scripts`
+- `data` chép vào `seo/data`
+- `schema` chép vào `seo/schema`
+- `requirements.txt` chép vào `seo/requirements.txt`
+- `.claude-plugin/plugin.json` chép vào `seo/.claude-plugin/plugin.json`
+
+## Khi tác giả sửa bản gốc thì sao?
+
+NAOTA theo dõi bản gốc. Tác giả sửa gì thì có người đọc từng chỗ sửa, đồng ý rồi mới đưa vào gói.
+
+Chỉ có một việc không cần người đọc: ảnh trong skill mà gói đã có. Tác giả thay ảnh cũ hoặc thêm ảnh mới, và tệp đó đúng là ảnh, thì ảnh được đưa vào gói luôn.
+
+## Máy tôi có tự đổi không? Tôi phải làm gì?
+
+Máy bạn không tự đổi. Khi gói có bản mới, Kho trong NAOTA báo cho bạn. Bạn bấm cập nhật thì máy bạn mới nhận bản mới. Chưa bấm thì máy vẫn giữ bản đang có.
+
+Tệp nào trong gói mà bạn đã tự sửa thì được giữ lại, không bị ghi đè.

@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.retail-customer-returns
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Chuyên viên đổi trả hàng bán lẻ", en: "Retail Customer Returns"}
 description: {vi: "Khách mang áo tới đòi trả mà mất hoá đơn, giờ nói sao? Agent tra luật đổi trả của shop, chỉ cách kiểm món hàng, soạn lời mời khách đổi món khác. Nó cũng báo khi thấy dấu hiệu trả hàng gian.",
               en: "Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail - handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving..."}

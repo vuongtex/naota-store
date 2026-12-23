@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.kiotviet
-version: 1.0.4
+version: 1.0.5
 name:
   vi: "KiotViet"
   en: "KiotViet"

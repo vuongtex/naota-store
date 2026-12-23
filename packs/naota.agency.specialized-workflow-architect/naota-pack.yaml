@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.specialized-workflow-architect thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-workflow-architect
-version: 1.0.1
-name: {vi: "Kiến trúc sư quy trình", en: "Workflow Architect"}
-description: {vi: "Vẽ đầy đủ mọi nhánh của một quy trình: đường đi suôn sẻ, từng tình huống rẽ, chỗ có thể hỏng và cách sửa, chỗ bàn giao. Ra bản mô tả rõ để AI làm theo được ngay.",
-              en: "Workflow design specialist who maps complete workflow trees for every system, user journey, and agent interaction - covering happy paths, all branch conditions, failure modes, recovery paths, handoff contracts, and observable states to produce build-ready specs that agents can implement against..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kiến trúc sư quy trình"
+  en: "Workflow Architect"
+description:
+  vi: "Vẽ đầy đủ mọi nhánh của một quy trình: đường đi suôn sẻ, từng tình huống rẽ, chỗ có thể hỏng và cách sửa, chỗ bàn giao. Ra bản mô tả rõ để AI làm theo được ngay."
+  en: "Workflow design specialist who maps complete workflow trees for every system, user journey, and agent interaction - covering happy paths, all branch conditions, failure modes, recovery paths, handoff contracts, and observable states to produce build-ready specs that agents can implement against..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-workflow-architect.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-specialized-workflow-architect]
+  agents:
+    - "agency-specialized-workflow-architect"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-carousel-growth-engine thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-carousel-growth-engine
-version: 1.0.1
-name: {vi: "Máy làm bài nhiều ảnh trượt", en: "Carousel Growth Engine"}
-description: {vi: "Đọc trang web của bạn rồi tự làm bài 6 ảnh trượt cho TikTok và Instagram. Tạo ảnh bằng AI, đăng bài và theo dõi kết quả.",
-              en: "Autonomous TikTok and Instagram carousel generation specialist. Analyzes any website URL with Playwright, generates viral 6-slide carousels via Gemini image generation, publishes to TikTok and Instagram through their official APIs or a multi-platform publishing service with auto-added music..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Máy làm bài nhiều ảnh trượt"
+  en: "Carousel Growth Engine"
+description:
+  vi: "Đọc trang web của bạn rồi tự làm bài 6 ảnh trượt cho TikTok và Instagram. Tạo ảnh bằng AI, đăng bài và theo dõi kết quả."
+  en: "Autonomous TikTok and Instagram carousel generation specialist. Analyzes any website URL with Playwright, generates viral 6-slide carousels via Gemini image generation, publishes to TikTok and Instagram through their official APIs or a multi-platform publishing service with auto-added music..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-carousel-growth-engine.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-carousel-growth-engine]
+  agents:
+    - "agency-marketing-carousel-growth-engine"

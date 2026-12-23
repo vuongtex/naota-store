@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.finance-investment-researcher thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.finance-investment-researcher
-version: 1.0.2
-name: {vi: "Chuyên viên nghiên cứu đầu tư", en: "Investment Researcher"}
-description: {vi: "Đang ngắm một công ty? Agent gom số liệu, viết lý do nên mua, lý do nên tránh và dấu hiệu nào thì phải rút. Đây chỉ là tài liệu để đọc thêm, không phải lời khuyên mua bán. Bạn tự quyết và tự chịu rủi ro.",
-              en: "Expert investment researcher specializing in market research, due diligence, portfolio analysis, and asset valuation. Conducts rigorous fundamental and quantitative analysis to identify investment opportunities, assess risks, and support data-driven portfolio decisions across public equities..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chuyên viên nghiên cứu đầu tư"
+  en: "Investment Researcher"
+description:
+  vi: "Đang ngắm một công ty? Agent gom số liệu, viết lý do nên mua, lý do nên tránh và dấu hiệu nào thì phải rút. Đây chỉ là tài liệu để đọc thêm, không phải lời khuyên mua bán. Bạn tự quyết và tự chịu rủi ro."
+  en: "Expert investment researcher specializing in market research, due diligence, portfolio analysis, and asset valuation. Conducts rigorous fundamental and quantitative analysis to identify investment opportunities, assess risks, and support data-driven portfolio decisions across public equities..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/finance/finance-investment-researcher.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-finance-investment-researcher]
+  agents:
+    - "agency-finance-investment-researcher"

@@ -1,15 +1,49 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.claude-seo thì sửa theo-goc/naota.claude-seo.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.claude-seo
-version: 1.0.5
-name: {vi: "Claude SEO: Soát và tối ưu SEO", en: "Claude SEO: SEO audits and fixes"}
-description: {vi: "Đưa địa chỉ web, AI chấm điểm rồi xếp lỗi nào sửa trước: trang chậm, thiếu mô tả, bài mỏng, quán không hiện trên bản đồ Google. Nó còn theo dõi web có tụt không và cách để AI nhắc tới bạn. Bộ Claude SEO, 24 skill. Máy cần Python 3.11 trở lên.",
-              en: "Give it your web address and it scores the site, then ranks what to fix: slow pages, missing descriptions, thin articles, a shop that does not show on Google Maps. It also watches for drops and helps chatbots mention you. 24 skills from Claude SEO; needs Python 3.11+."}
-author: {name: "AgriciDaniel", url: "https://github.com/AgriciDaniel/claude-seo"}
-license: MIT
+version: 1.0.7
+name:
+  vi: "Claude SEO: Soát và tối ưu SEO"
+  en: "Claude SEO: SEO audits and fixes"
+description:
+  vi: "Đưa địa chỉ web, AI chấm điểm rồi xếp lỗi nào sửa trước: trang chậm, thiếu mô tả, bài mỏng, quán không hiện trên bản đồ Google. Nó còn theo dõi web có tụt không và cách để AI nhắc tới bạn. Bộ Claude SEO, 24 skill. Máy cần Python 3.11 trở lên."
+  en: "Give it your web address and it scores the site, then ranks what to fix: slow pages, missing descriptions, thin articles, a shop that does not show on Google Maps. It also watches for drops and helps chatbots mention you. 24 skills from Claude SEO; needs Python 3.11+."
+author:
+  name: "AgriciDaniel"
+  url: "https://github.com/AgriciDaniel/claude-seo"
+license: "MIT"
 homepage: "https://github.com/AgriciDaniel/claude-seo"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "AgriciDaniel/claude-seo", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "AgriciDaniel/claude-seo"
+  ref: "main"
 provides:
-  skills: [seo, seo-agentic, seo-audit, seo-backlinks, seo-cluster, seo-competitor-pages, seo-content, seo-content-brief, seo-drift, seo-ecommerce, seo-flow, seo-geo, seo-google, seo-hreflang, seo-images, seo-local, seo-maps, seo-page, seo-plan, seo-programmatic, seo-schema, seo-sitemap, seo-sxo, seo-technical]
+  skills:
+    - "seo"
+    - "seo-agentic"
+    - "seo-audit"
+    - "seo-backlinks"
+    - "seo-cluster"
+    - "seo-competitor-pages"
+    - "seo-content"
+    - "seo-content-brief"
+    - "seo-drift"
+    - "seo-ecommerce"
+    - "seo-flow"
+    - "seo-geo"
+    - "seo-google"
+    - "seo-hreflang"
+    - "seo-images"
+    - "seo-local"
+    - "seo-maps"
+    - "seo-page"
+    - "seo-plan"
+    - "seo-programmatic"
+    - "seo-schema"
+    - "seo-sitemap"
+    - "seo-sxo"
+    - "seo-technical"

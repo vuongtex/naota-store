@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-china-market-localization-strategist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-china-market-localization-strategist
-version: 1.0.2
-name: {vi: "Chiến lược gia vào thị trường Trung Quốc", en: "China Market Localization Strategist"}
-description: {vi: "Hàng của bạn có hợp khách Trung Quốc không? Agent xem người bên đó đang mê gì, chọn mạng nào vào trước, sửa cách nói cho hợp rồi chia việc theo từng giai đoạn. Nó đòi số thật, không nói lý thuyết suông.",
-              en: "Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chiến lược gia vào thị trường Trung Quốc"
+  en: "China Market Localization Strategist"
+description:
+  vi: "Hàng của bạn có hợp khách Trung Quốc không? Agent xem người bên đó đang mê gì, chọn mạng nào vào trước, sửa cách nói cho hợp rồi chia việc theo từng giai đoạn. Nó đòi số thật, không nói lý thuyết suông."
+  en: "Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-china-market-localization-strategist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-china-market-localization-strategist]
+  agents:
+    - "agency-marketing-china-market-localization-strategist"

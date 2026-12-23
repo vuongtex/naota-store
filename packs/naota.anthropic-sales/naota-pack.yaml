@@ -1,15 +1,61 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.anthropic-sales thì sửa theo-goc/naota.anthropic-sales.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.anthropic-sales
-version: 1.0.2
-name: {vi: "Claude cho Bán hàng", en: "Claude for Sales"}
-description: {vi: "Trước giờ gặp khách, AI nhắc bạn họ là ai, lần trước nói gì. Gặp xong nó viết thư cảm ơn và ghi việc cần làm. Nó cũng chỉ đơn nào đang nguội, khách nào sắp hết hạn hợp đồng. Nối CRM, email, lịch thì dùng được trọn vẹn. Do Anthropic viết.",
-              en: "Before a meeting, it reminds you who the customer is and what was said last time. Afterwards it writes the follow-up and notes what to do. It also points out deals going cold and contracts about to end. Connect your CRM, email and calendar to get full use. By Anthropic."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/knowledge-work-plugins"}
-license: Apache-2.0
+version: 1.0.3
+name:
+  vi: "Claude cho Bán hàng"
+  en: "Claude for Sales"
+description:
+  vi: "Trước giờ gặp khách, AI nhắc bạn họ là ai, lần trước nói gì. Gặp xong nó viết thư cảm ơn và ghi việc cần làm. Nó cũng chỉ đơn nào đang nguội, khách nào sắp hết hạn hợp đồng. Nối CRM, email, lịch thì dùng được trọn vẹn. Do Anthropic viết."
+  en: "Before a meeting, it reminds you who the customer is and what was said last time. Afterwards it writes the follow-up and notes what to do. It also points out deals going cold and contracts about to end. Connect your CRM, email and calendar to get full use. By Anthropic."
+author:
+  name: "Anthropic"
+  url: "https://github.com/anthropics/knowledge-work-plugins"
+license: "Apache-2.0"
 homepage: "https://github.com/anthropics/knowledge-work-plugins"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "anthropics/knowledge-work-plugins", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "anthropics/knowledge-work-plugins"
+  ref: "main"
 provides:
-  skills: [account-context, account-plan, account-research, account-tiering, call-prep, call-summary, close-plan, competitive-intelligence, create-an-asset, crm-hygiene-check, customer-health, customer-voice, daily-briefing, deal-advance-gap, deal-review, deal-signals, deal-slip-scenario, draft-outreach, end-of-day, expansion-whitespace, forecast, handle-objection, inbox-sweep, lead-triage, log-activity, pipeline-review, renewal-radar, rep-context, route-lead, schedule-meeting, setup, stakeholder-map, team-pipeline, update-opportunity, weekly-wrap, win-loss-review]
+  skills:
+    - "account-context"
+    - "account-plan"
+    - "account-research"
+    - "account-tiering"
+    - "call-prep"
+    - "call-summary"
+    - "close-plan"
+    - "competitive-intelligence"
+    - "create-an-asset"
+    - "crm-hygiene-check"
+    - "customer-health"
+    - "customer-voice"
+    - "daily-briefing"
+    - "deal-advance-gap"
+    - "deal-review"
+    - "deal-signals"
+    - "deal-slip-scenario"
+    - "draft-outreach"
+    - "end-of-day"
+    - "expansion-whitespace"
+    - "forecast"
+    - "handle-objection"
+    - "inbox-sweep"
+    - "lead-triage"
+    - "log-activity"
+    - "pipeline-review"
+    - "renewal-radar"
+    - "rep-context"
+    - "route-lead"
+    - "schedule-meeting"
+    - "setup"
+    - "stakeholder-map"
+    - "team-pipeline"
+    - "update-opportunity"
+    - "weekly-wrap"
+    - "win-loss-review"

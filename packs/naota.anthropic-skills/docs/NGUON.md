@@ -1,17 +1,25 @@
-# Gói này lấy từ đâu
+# Gói này là của ai?
 
-Các skill trong gói chép từ [anthropics/skills](https://github.com/anthropics/skills), nhánh `main`.
-Chữ trong skill giữ y như tác giả viết: không dịch, không cắt bớt, không đổi phần đầu tệp.
+Người làm ra nội dung gốc là **Anthropic**. NAOTA không phải tác giả. NAOTA chỉ chép về và đóng thành gói để bạn cài cho dễ.
 
-Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
-có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
-thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
-`upstream.commit` trong `index.json`.
+## Tôi có được dùng không?
 
-Giấy phép của tác giả: **Apache-2.0**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
+Tác giả cho dùng theo giấy phép **Apache-2.0**. Bạn làm đúng điều ghi trong giấy phép đó. NAOTA không cho thêm hay bớt quyền nào.
 
-| Skill | Lấy từ thư mục |
-|---|---|
+Tác giả để giấy phép ngay trong thư mục skill. Gói mang theo các tệp đó, ví dụ `skills/algorithmic-art/LICENSE.txt`, `skills/brand-guidelines/LICENSE.txt`, `skills/canvas-design/LICENSE.txt` và 36 tệp nữa nằm trong các skill khác.
+
+## Bản gốc ở đâu?
+
+Trên GitHub, tại [anthropics/skills](https://github.com/anthropics/skills).
+
+Gói lấy từ nhánh `main`: [mở đúng chỗ này](https://github.com/anthropics/skills/tree/main). Nhánh là nơi tác giả còn sửa tiếp, nên trang đó có lúc mới hơn gói bạn đang có.
+
+Muốn biết bản mới nhất trong Kho lấy đúng bản nào của tác giả: mở [danh mục của Kho](https://github.com/vuongtex/naota-store/blob/main/index.json), tìm mục `naota.anthropic-skills`, xem ô `upstream.commit`. Dãy chữ và số ở đó là mã của đúng bản đã lấy.
+
+Từng skill được lấy từ chỗ sau:
+
+| Trong gói (skill) | Trong bản gốc |
+| --- | --- |
 | `algorithmic-art` | `skills/algorithmic-art` |
 | `brand-guidelines` | `skills/brand-guidelines` |
 | `canvas-design` | `skills/canvas-design` |
@@ -25,8 +33,25 @@ Giấy phép của tác giả: **Apache-2.0**. Bản gốc của giấy phép, n
 | `web-artifacts-builder` | `skills/web-artifacts-builder` |
 | `webapp-testing` | `skills/webapp-testing` |
 
-Repo của tác giả thiếu vài tệp giấy phép đi kèm. Kho lấy đúng bản chính thức và
-thêm vào gói:
+## NAOTA đã làm gì thêm?
 
-- `skills/canvas-design/canvas-fonts/IBMPlexSerif-OFL.txt`
-- `skills/canvas-design/canvas-fonts/InstrumentSerif-OFL.txt`
+Tên gói, lời giới thiệu gói trong Kho và trang bạn đang đọc là do NAOTA viết.
+
+Phần lấy của tác giả có những chỗ khác bản gốc như sau. Những chỗ này do NAOTA làm, có lỗi là lỗi của NAOTA.
+
+**Tệp NAOTA bỏ thêm vào.** Bản gốc không có những tệp này:
+
+- `canvas-design/canvas-fonts/IBMPlexSerif-OFL.txt`
+- `canvas-design/canvas-fonts/InstrumentSerif-OFL.txt`
+
+## Khi tác giả sửa bản gốc thì sao?
+
+NAOTA theo dõi bản gốc. Tác giả sửa gì thì có người đọc từng chỗ sửa, đồng ý rồi mới đưa vào gói.
+
+Chỉ có một việc không cần người đọc: ảnh trong skill mà gói đã có. Tác giả thay ảnh cũ hoặc thêm ảnh mới, và tệp đó đúng là ảnh, thì ảnh được đưa vào gói luôn.
+
+## Máy tôi có tự đổi không? Tôi phải làm gì?
+
+Máy bạn không tự đổi. Khi gói có bản mới, Kho trong NAOTA báo cho bạn. Bạn bấm cập nhật thì máy bạn mới nhận bản mới. Chưa bấm thì máy vẫn giữ bản đang có.
+
+Tệp nào trong gói mà bạn đã tự sửa thì được giữ lại, không bị ghi đè.

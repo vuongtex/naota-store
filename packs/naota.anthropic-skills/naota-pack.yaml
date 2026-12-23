@@ -1,15 +1,37 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.anthropic-skills thì sửa theo-goc/naota.anthropic-skills.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.anthropic-skills
-version: 1.0.4
-name: {vi: "Anthropic Skills", en: "Anthropic Skills"}
-description: {vi: "Hộp đồ nghề của Anthropic, 12 skill. Nhờ AI vẽ poster, làm ảnh GIF cho Slack, viết thông báo gửi nhân viên, đổi màu cả bộ slide, dựng một trang web nhỏ rồi tự bấm thử. Người viết code có thêm phần về Claude API và cách nối công cụ mới.",
-              en: "Anthropic's toolbox, 12 skills in all. Ask for a poster, a GIF for Slack, a staff announcement, a new colour scheme for your slides, or a small web page that it then tests by clicking around. Coders also get help with the Claude API and with linking new tools."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/skills"}
-license: Apache-2.0
+version: 1.0.5
+name:
+  vi: "Anthropic Skills"
+  en: "Anthropic Skills"
+description:
+  vi: "Hộp đồ nghề của Anthropic, 12 skill. Nhờ AI vẽ poster, làm ảnh GIF cho Slack, viết thông báo gửi nhân viên, đổi màu cả bộ slide, dựng một trang web nhỏ rồi tự bấm thử. Người viết code có thêm phần về Claude API và cách nối công cụ mới."
+  en: "Anthropic's toolbox, 12 skills in all. Ask for a poster, a GIF for Slack, a staff announcement, a new colour scheme for your slides, or a small web page that it then tests by clicking around. Coders also get help with the Claude API and with linking new tools."
+author:
+  name: "Anthropic"
+  url: "https://github.com/anthropics/skills"
+license: "Apache-2.0"
 homepage: "https://github.com/anthropics/skills"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "anthropics/skills", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "anthropics/skills"
+  ref: "main"
 provides:
-  skills: [algorithmic-art, brand-guidelines, canvas-design, claude-api, frontend-design, internal-comms, mcp-builder, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing]
+  skills:
+    - "algorithmic-art"
+    - "brand-guidelines"
+    - "canvas-design"
+    - "claude-api"
+    - "frontend-design"
+    - "internal-comms"
+    - "mcp-builder"
+    - "skill-creator"
+    - "slack-gif-creator"
+    - "theme-factory"
+    - "web-artifacts-builder"
+    - "webapp-testing"

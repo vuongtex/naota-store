@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.security-threat-intelligence-analyst thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.security-threat-intelligence-analyst
-version: 1.0.2
-name: {vi: "Người phân tích tin tình báo an ninh mạng", en: "Threat Intelligence Analyst"}
-description: {vi: "Ai đang nhắm vào ngành của bạn, họ hay vào bằng đường nào? Agent trả lời trong một bản tin ngắn, rồi viết luật để phần mềm bảo mật nhận ra dấu vết của họ. Dành cho đội an ninh mạng, chỉ để phòng thủ.",
-              en: "Cyber threat intelligence specialist who tracks adversary groups, maps attack campaigns to MITRE ATT&CK, produces actionable intelligence reports, and builds detection rules that catch real threats."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Người phân tích tin tình báo an ninh mạng"
+  en: "Threat Intelligence Analyst"
+description:
+  vi: "Ai đang nhắm vào ngành của bạn, họ hay vào bằng đường nào? Agent trả lời trong một bản tin ngắn, rồi viết luật để phần mềm bảo mật nhận ra dấu vết của họ. Dành cho đội an ninh mạng, chỉ để phòng thủ."
+  en: "Cyber threat intelligence specialist who tracks adversary groups, maps attack campaigns to MITRE ATT&CK, produces actionable intelligence reports, and builds detection rules that catch real threats."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/security/security-threat-intelligence-analyst.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-security-threat-intelligence-analyst]
+  agents:
+    - "agency-security-threat-intelligence-analyst"

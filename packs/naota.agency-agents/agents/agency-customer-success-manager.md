@@ -1,7 +1,7 @@
 ---
 type: agent
 slug: agency-customer-success-manager
-name: "Quản lý thành công khách hàng"
+name: "Quản lý chăm sóc khách sau bán"
 role: "Đồng hành cùng khách từ lúc mới dùng, theo dõi mức hài lòng, giữ khách không bỏ đi. Tìm cơ hội để khách gia hạn và mua thêm."
 tags:
 - "Chuyên gia ngành"

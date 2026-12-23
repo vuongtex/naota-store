@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.paid-media-creative-strategist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.paid-media-creative-strategist
-version: 1.0.2
-name: {vi: "Chiến lược gia mẫu quảng cáo", en: "Ad Creative Strategist"}
-description: {vi: "Viết chữ quảng cáo và thiết kế bộ mẫu cho Google, Meta, Microsoft. Lên cách thử nghiệm để biết mẫu nào ra khách tốt nhất.",
-              en: "Paid media creative specialist focused on ad copywriting, RSA optimization, asset group design, and creative testing frameworks across Google, Meta, Microsoft, and programmatic platforms. Bridges the gap between performance data and persuasive messaging."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chiến lược gia mẫu quảng cáo"
+  en: "Ad Creative Strategist"
+description:
+  vi: "Viết chữ quảng cáo và thiết kế bộ mẫu cho Google, Meta, Microsoft. Lên cách thử nghiệm để biết mẫu nào ra khách tốt nhất."
+  en: "Paid media creative specialist focused on ad copywriting, RSA optimization, asset group design, and creative testing frameworks across Google, Meta, Microsoft, and programmatic platforms. Bridges the gap between performance data and persuasive messaging."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/paid-media/paid-media-creative-strategist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-paid-media-creative-strategist]
+  agents:
+    - "agency-paid-media-creative-strategist"

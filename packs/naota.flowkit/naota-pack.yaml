@@ -1,15 +1,66 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.flowkit thì sửa theo-goc/naota.flowkit.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.flowkit
-version: 1.0.2
-name: {vi: "FlowKit: Làm video AI với Google Flow", en: "FlowKit: AI videos with Google Flow"}
-description: {vi: "Kể một câu chuyện, AI chia cảnh, vẽ nhân vật rồi nhờ Google Flow quay từng đoạn, sau đó ghép lại và soạn sẵn phần đăng YouTube. Phải cài FlowKit gồm phần mềm Python và tiện ích Chrome. Làm video có thể trừ credit Flow của bạn, làm nhạc cần key Suno.",
-              en: "Tell a story; the AI splits it into scenes, draws the cast, has Google Flow film each part, joins everything and prepares the YouTube post. You must install FlowKit, a Python program plus a Chrome add-on. Clips can use up your Flow credits, and music needs a Suno API key."}
-author: {name: "crisng95", url: "https://github.com/crisng95/flowkit"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "FlowKit: Làm video AI với Google Flow"
+  en: "FlowKit: AI videos with Google Flow"
+description:
+  vi: "Kể một câu chuyện, AI chia cảnh, vẽ nhân vật rồi nhờ Google Flow quay từng đoạn, sau đó ghép lại và soạn sẵn phần đăng YouTube. Phải cài FlowKit gồm phần mềm Python và tiện ích Chrome. Làm video có thể trừ credit Flow của bạn, làm nhạc cần key Suno."
+  en: "Tell a story; the AI splits it into scenes, draws the cast, has Google Flow film each part, joins everything and prepares the YouTube post. You must install FlowKit, a Python program plus a Chrome add-on. Clips can use up your Flow credits, and music needs a Suno API key."
+author:
+  name: "crisng95"
+  url: "https://github.com/crisng95/flowkit"
+license: "MIT"
 homepage: "https://github.com/crisng95/flowkit"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "crisng95/flowkit", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "crisng95/flowkit"
+  ref: "main"
 provides:
-  skills: [fk-action-choreography, fk-add-material, fk-brand-logo, fk-camera-guide, fk-change-model, fk-change-provider, fk-character-bible, fk-cinematic-transitions, fk-concat-fit-narrator, fk-concat, fk-create-project, fk-creative-mix, fk-dashboard, fk-doctor, fk-fix-uuids, fk-gen-chain-videos, fk-gen-images, fk-gen-music, fk-gen-narrator, fk-gen-refs, fk-gen-text-overlays, fk-gen-tts-template, fk-gen-videos, fk-import-voice, fk-insert-scene, fk-monitor, fk-pipeline, fk-provider, fk-refresh-urls, fk-research, fk-review-board, fk-review-video, fk-scriptwriter, fk-sound-design, fk-status, fk-switch-project, fk-thumbnail-guide, fk-thumbnail, fk-upload-image, fk-youtube-seo, fk-youtube-upload]
+  skills:
+    - "fk-action-choreography"
+    - "fk-add-material"
+    - "fk-brand-logo"
+    - "fk-camera-guide"
+    - "fk-change-model"
+    - "fk-change-provider"
+    - "fk-character-bible"
+    - "fk-cinematic-transitions"
+    - "fk-concat"
+    - "fk-concat-fit-narrator"
+    - "fk-create-project"
+    - "fk-creative-mix"
+    - "fk-dashboard"
+    - "fk-doctor"
+    - "fk-fix-uuids"
+    - "fk-gen-chain-videos"
+    - "fk-gen-images"
+    - "fk-gen-music"
+    - "fk-gen-narrator"
+    - "fk-gen-refs"
+    - "fk-gen-text-overlays"
+    - "fk-gen-tts-template"
+    - "fk-gen-videos"
+    - "fk-import-voice"
+    - "fk-insert-scene"
+    - "fk-monitor"
+    - "fk-pipeline"
+    - "fk-provider"
+    - "fk-refresh-urls"
+    - "fk-research"
+    - "fk-review-board"
+    - "fk-review-video"
+    - "fk-scriptwriter"
+    - "fk-sound-design"
+    - "fk-status"
+    - "fk-switch-project"
+    - "fk-thumbnail"
+    - "fk-thumbnail-guide"
+    - "fk-upload-image"
+    - "fk-youtube-seo"
+    - "fk-youtube-upload"

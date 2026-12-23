@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.deepseek-review
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [dsh-code-review, dsh-prose-standard, dsh-find-simplifications, record-browser-gif]
 name:

@@ -1,15 +1,52 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.mattpocock thì sửa theo-goc/naota.mattpocock.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.mattpocock
-version: 1.0.9
-name: {vi: "Matt Pocock: Skill cho kỹ sư", en: "Matt Pocock: Skills for engineers"}
-description: {vi: "Trước khi AI viết code, cho nó hỏi dồn bạn tới khi ý rõ hẳn (lệnh grill-me). Sau đó nó viết đặc tả, chia thành từng phiếu việc, làm bản nháp cho bạn bấm thử, tìm gốc của lỗi khó. Hết giờ thì ghi lại để AI khác làm tiếp. 27 skill của Matt Pocock.",
-              en: "Before any code is written, let the AI question you until the idea is clear (that is grill-me). Then it writes the spec, cuts it into tickets, builds a rough version to click, and tracks down stubborn bugs. At day's end it leaves notes for the next AI. 27 skills by Matt Pocock."}
-author: {name: "Matt Pocock", url: "https://github.com/mattpocock/skills"}
-license: MIT
+version: 1.0.10
+name:
+  vi: "Matt Pocock: Skill cho kỹ sư"
+  en: "Matt Pocock: Skills for engineers"
+description:
+  vi: "Trước khi AI viết code, cho nó hỏi dồn bạn tới khi ý rõ hẳn (lệnh grill-me). Sau đó nó viết đặc tả, chia thành từng phiếu việc, làm bản nháp cho bạn bấm thử, tìm gốc của lỗi khó. Hết giờ thì ghi lại để AI khác làm tiếp. 27 skill của Matt Pocock."
+  en: "Before any code is written, let the AI question you until the idea is clear (that is grill-me). Then it writes the spec, cuts it into tickets, builds a rough version to click, and tracks down stubborn bugs. At day's end it leaves notes for the next AI. 27 skills by Matt Pocock."
+author:
+  name: "Matt Pocock"
+  url: "https://github.com/mattpocock/skills"
+license: "MIT"
 homepage: "https://github.com/mattpocock/skills"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "mattpocock/skills", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "mattpocock/skills"
+  ref: "main"
 provides:
-  skills: [ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets, triage, wayfinder, wizard, grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents]
+  skills:
+    - "ask-matt"
+    - "code-review"
+    - "codebase-design"
+    - "diagnosing-bugs"
+    - "domain-modeling"
+    - "grill-me"
+    - "grill-with-docs"
+    - "grilling"
+    - "handoff"
+    - "implement"
+    - "implement-spec"
+    - "improve-codebase-architecture"
+    - "pr"
+    - "prototype"
+    - "research"
+    - "retro"
+    - "setup-matt-pocock-skills"
+    - "tdd"
+    - "teach"
+    - "to-questionnaire"
+    - "to-spec"
+    - "to-tickets"
+    - "triage"
+    - "wait-what"
+    - "wayfinder"
+    - "wizard"
+    - "writing-for-agents"

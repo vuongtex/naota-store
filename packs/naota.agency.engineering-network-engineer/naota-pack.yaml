@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-network-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-network-engineer
-version: 1.0.2
-name: {vi: "Kỹ sư mạng", en: "Network Engineer"}
-description: {vi: "Mạng công ty chập chờn? Dán kết quả lệnh show, agent đọc rồi chỉ chỗ nghi ngờ và lệnh cần gõ tiếp. Nó cũng viết cấu hình mới cho đồ của Juniper, Cisco, Palo Alto. Nên thử ngoài giờ làm.",
-              en: "Expert network engineer for Cisco IOS/IOS-XE, Cisco ASA/FTD, Juniper Junos, and Palo Alto PAN-OS routing, switching, firewalling, and troubleshooting."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Kỹ sư mạng"
+  en: "Network Engineer"
+description:
+  vi: "Mạng công ty chập chờn? Dán kết quả lệnh show, agent đọc rồi chỉ chỗ nghi ngờ và lệnh cần gõ tiếp. Nó cũng viết cấu hình mới cho đồ của Juniper, Cisco, Palo Alto. Nên thử ngoài giờ làm."
+  en: "Expert network engineer for Cisco IOS/IOS-XE, Cisco ASA/FTD, Juniper Junos, and Palo Alto PAN-OS routing, switching, firewalling, and troubleshooting."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-network-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-network-engineer]
+  agents:
+    - "agency-engineering-network-engineer"

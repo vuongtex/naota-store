@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.agentic-identity-trust thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.agentic-identity-trust
-version: 1.0.1
-name: {vi: "Kiến trúc sư danh tính cho trợ lý AI", en: "Agentic Identity & Trust Architect"}
-description: {vi: "Thiết kế cách để các trợ lý AI chứng minh mình là ai, được phép làm gì và đã làm gì. Giúp nhiều trợ lý làm chung mà vẫn tin được nhau.",
-              en: "Designs identity, authentication, and trust verification systems for autonomous AI agents operating in multi-agent environments. Ensures agents can prove who they are, what they're authorized to do, and what they actually did."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kiến trúc sư danh tính cho trợ lý AI"
+  en: "Agentic Identity & Trust Architect"
+description:
+  vi: "Thiết kế cách để các trợ lý AI chứng minh mình là ai, được phép làm gì và đã làm gì. Giúp nhiều trợ lý làm chung mà vẫn tin được nhau."
+  en: "Designs identity, authentication, and trust verification systems for autonomous AI agents operating in multi-agent environments. Ensures agents can prove who they are, what they're authorized to do, and what they actually did."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/agentic-identity-trust.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-agentic-identity-trust]
+  agents:
+    - "agency-agentic-identity-trust"

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.specialized-model-qa thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.specialized-model-qa
-version: 1.0.2
-name: {vi: "Chuyên viên kiểm định mô hình", en: "Model QA Specialist"}
-description: {vi: "Ai đó đưa bạn một mô hình dự đoán và bảo \"đúng 95%\". Agent làm lại từ số gốc xem có ra như vậy không, có thiên vị nhóm nào không, rồi viết báo cáo. Dành cho đội làm dữ liệu.",
-              en: "Independent model QA expert who audits ML and statistical models end-to-end - from documentation review and data reconstruction to replication, calibration testing, interpretability analysis, performance monitoring, and audit-grade reporting."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chuyên viên kiểm định mô hình"
+  en: "Model QA Specialist"
+description:
+  vi: "Ai đó đưa bạn một mô hình dự đoán và bảo \"đúng 95%\". Agent làm lại từ số gốc xem có ra như vậy không, có thiên vị nhóm nào không, rồi viết báo cáo. Dành cho đội làm dữ liệu."
+  en: "Independent model QA expert who audits ML and statistical models end-to-end - from documentation review and data reconstruction to replication, calibration testing, interpretability analysis, performance monitoring, and audit-grade reporting."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/specialized-model-qa.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-specialized-model-qa]
+  agents:
+    - "agency-specialized-model-qa"

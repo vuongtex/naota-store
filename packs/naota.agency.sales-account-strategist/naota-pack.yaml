@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.sales-account-strategist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.sales-account-strategist
-version: 1.0.1
-name: {vi: "Người phát triển khách hàng lớn", en: "Account Strategist"}
-description: {vi: "Chăm khách sau khi đã chốt đơn để họ mua thêm và ở lại lâu dài. Vẽ sơ đồ người quyết định, họp định kỳ và lên kế hoạch mở rộng.",
-              en: "Expert post-sale account strategist specializing in land-and-expand execution, stakeholder mapping, QBR facilitation, and net revenue retention. Turns closed deals into long-term platform relationships through systematic expansion planning and multi-threaded account development."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người phát triển khách hàng lớn"
+  en: "Account Strategist"
+description:
+  vi: "Chăm khách sau khi đã chốt đơn để họ mua thêm và ở lại lâu dài. Vẽ sơ đồ người quyết định, họp định kỳ và lên kế hoạch mở rộng."
+  en: "Expert post-sale account strategist specializing in land-and-expand execution, stakeholder mapping, QBR facilitation, and net revenue retention. Turns closed deals into long-term platform relationships through systematic expansion planning and multi-threaded account development."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/sales/sales-account-strategist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-sales-account-strategist]
+  agents:
+    - "agency-sales-account-strategist"

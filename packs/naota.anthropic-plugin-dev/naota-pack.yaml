@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-plugin-dev
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [plugin-structure, command-development, agent-development, hook-development, mcp-integration, plugin-settings, skill-development]
 name:

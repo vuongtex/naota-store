@@ -1,20 +1,55 @@
-# Gói này lấy từ đâu
+# Gói này là của ai?
 
-Các agent trong gói lấy từ [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents), nhánh `main`.
-Lời dặn của mỗi agent giữ y như tác giả viết: không dịch, không cắt bớt.
-Kho chỉ thêm vài dòng ở đầu tệp để Naota đọc được: `type`, `slug`, `name` và `role`
-bằng tiếng Việt, `tags`, `group`. Tên gốc của agent ở dòng `ten_ban_dau`, đường dẫn
-tệp gốc ở dòng `lay_tu`. Các dòng khác của tác giả giữ nguyên.
+Người làm ra nội dung gốc là **msitarzewski**. NAOTA không phải tác giả. NAOTA chỉ chép về và đóng thành gói để bạn cài cho dễ.
 
-Mỗi ngày kho tự so với repo của tác giả bằng `tools/theo-goc.py`. Tác giả sửa thì gói
-có bản mới. Naota báo ở cái chuông, bạn bấm Cập nhật là xong. Tệp nào bạn đã tự sửa
-thì Naota giữ nguyên, không chép đè. Mã commit của bản đang phát hành ghi ở
-`upstream.commit` trong `index.json`.
+## Tôi có được dùng không?
 
-Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu repo có, nằm ở `docs/LICENSE-goc*`.
+Tác giả cho dùng theo giấy phép **MIT**. Bạn làm đúng điều ghi trong giấy phép đó. NAOTA không cho thêm hay bớt quyền nào.
 
-| Agent | Tệp gốc |
-|---|---|
+Bản chép nguyên văn giấy phép của tác giả nằm trong gói, ở `docs/LICENSE-goc.txt`.
+
+## Bản gốc ở đâu?
+
+Trên GitHub, tại [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents).
+
+Gói lấy từ nhánh `main`: [mở đúng chỗ này](https://github.com/msitarzewski/agency-agents/tree/main). Nhánh là nơi tác giả còn sửa tiếp, nên trang đó có lúc mới hơn gói bạn đang có.
+
+Muốn biết bản mới nhất trong Kho lấy đúng bản nào của tác giả: mở [danh mục của Kho](https://github.com/vuongtex/naota-store/blob/main/index.json), tìm mục `naota.agency-agents`, xem ô `upstream.commit`. Dãy chữ và số ở đó là mã của đúng bản đã lấy.
+
+Từng agent được lấy từ chỗ sau:
+
+| Trong gói (agent) | Trong bản gốc |
+| --- | --- |
+| `agency-academic-anthropologist` | `academic/academic-anthropologist.md` |
+| `agency-academic-geographer` | `academic/academic-geographer.md` |
+| `agency-academic-historian` | `academic/academic-historian.md` |
+| `agency-academic-narratologist` | `academic/academic-narratologist.md` |
+| `agency-academic-psychologist` | `academic/academic-psychologist.md` |
+| `agency-academic-statistician` | `academic/academic-statistician.md` |
+| `agency-accounts-payable-agent` | `specialized/accounts-payable-agent.md` |
+| `agency-agentic-identity-trust` | `specialized/agentic-identity-trust.md` |
+| `agency-agents-orchestrator` | `specialized/agents-orchestrator.md` |
+| `agency-automation-governance-architect` | `specialized/automation-governance-architect.md` |
+| `agency-blender-addon-engineer` | `game-development/blender/blender-addon-engineer.md` |
+| `agency-business-strategist` | `specialized/business-strategist.md` |
+| `agency-change-management-consultant` | `specialized/change-management-consultant.md` |
+| `agency-chief-financial-officer` | `specialized/chief-financial-officer.md` |
+| `agency-corporate-training-designer` | `specialized/corporate-training-designer.md` |
+| `agency-customer-service` | `specialized/customer-service.md` |
+| `agency-customer-success-manager` | `specialized/customer-success-manager.md` |
+| `agency-data-consolidation-agent` | `specialized/data-consolidation-agent.md` |
+| `agency-data-privacy-officer` | `specialized/data-privacy-officer.md` |
+| `agency-design-brand-guardian` | `design/design-brand-guardian.md` |
+| `agency-design-image-prompt-engineer` | `design/design-image-prompt-engineer.md` |
+| `agency-design-inclusive-visuals-specialist` | `design/design-inclusive-visuals-specialist.md` |
+| `agency-design-persona-walkthrough` | `design/design-persona-walkthrough.md` |
+| `agency-design-ui-designer` | `design/design-ui-designer.md` |
+| `agency-design-ui-finish-gate-reviewer` | `design/design-ui-finish-gate-reviewer.md` |
+| `agency-design-ux-architect` | `design/design-ux-architect.md` |
+| `agency-design-ux-researcher` | `design/design-ux-researcher.md` |
+| `agency-design-visual-storyteller` | `design/design-visual-storyteller.md` |
+| `agency-design-whimsy-injector` | `design/design-whimsy-injector.md` |
+| `agency-economy-designer` | `game-development/economy-designer.md` |
 | `agency-engineering-ai-data-remediation-engineer` | `engineering/engineering-ai-data-remediation-engineer.md` |
 | `agency-engineering-ai-engineer` | `engineering/engineering-ai-engineer.md` |
 | `agency-engineering-api-platform-engineer` | `engineering/engineering-api-platform-engineer.md` |
@@ -82,15 +117,14 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-engineering-wechat-mini-program-developer` | `engineering/engineering-wechat-mini-program-developer.md` |
 | `agency-engineering-wordpress-performance` | `engineering/engineering-wordpress-performance.md` |
 | `agency-engineering-wordpress-shopping-cart` | `engineering/engineering-wordpress-shopping-cart.md` |
-| `agency-testing-accessibility-auditor` | `testing/testing-accessibility-auditor.md` |
-| `agency-testing-api-tester` | `testing/testing-api-tester.md` |
-| `agency-testing-evidence-collector` | `testing/testing-evidence-collector.md` |
-| `agency-testing-performance-benchmarker` | `testing/testing-performance-benchmarker.md` |
-| `agency-testing-reality-checker` | `testing/testing-reality-checker.md` |
-| `agency-testing-test-automation-engineer` | `testing/testing-test-automation-engineer.md` |
-| `agency-testing-test-results-analyzer` | `testing/testing-test-results-analyzer.md` |
-| `agency-testing-tool-evaluator` | `testing/testing-tool-evaluator.md` |
-| `agency-testing-workflow-optimizer` | `testing/testing-workflow-optimizer.md` |
+| `agency-esg-sustainability-officer` | `specialized/esg-sustainability-officer.md` |
+| `agency-finance-bookkeeper-controller` | `finance/finance-bookkeeper-controller.md` |
+| `agency-finance-financial-analyst` | `finance/finance-financial-analyst.md` |
+| `agency-finance-fpa-analyst` | `finance/finance-fpa-analyst.md` |
+| `agency-finance-investment-researcher` | `finance/finance-investment-researcher.md` |
+| `agency-finance-tax-strategist` | `finance/finance-tax-strategist.md` |
+| `agency-game-audio-engineer` | `game-development/game-audio-engineer.md` |
+| `agency-game-designer` | `game-development/game-designer.md` |
 | `agency-gis-3d-scene-developer` | `gis/gis-3d-scene-developer.md` |
 | `agency-gis-analyst` | `gis/gis-analyst.md` |
 | `agency-gis-bim-specialist` | `gis/gis-bim-specialist.md` |
@@ -104,22 +138,29 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-gis-spatial-data-scientist` | `gis/gis-spatial-data-scientist.md` |
 | `agency-gis-technical-consultant` | `gis/gis-technical-consultant.md` |
 | `agency-gis-web-gis-developer` | `gis/gis-web-gis-developer.md` |
+| `agency-godot-gameplay-scripter` | `game-development/godot/godot-gameplay-scripter.md` |
+| `agency-godot-multiplayer-engineer` | `game-development/godot/godot-multiplayer-engineer.md` |
+| `agency-godot-shader-developer` | `game-development/godot/godot-shader-developer.md` |
+| `agency-government-digital-presales-consultant` | `specialized/government-digital-presales-consultant.md` |
+| `agency-grant-writer` | `specialized/grant-writer.md` |
+| `agency-healthcare-aging-parent-care-companion` | `specialized/healthcare-aging-parent-care-companion.md` |
+| `agency-healthcare-clinical-evidence-agent` | `healthcare/healthcare-clinical-evidence-agent.md` |
+| `agency-healthcare-customer-service` | `specialized/healthcare-customer-service.md` |
+| `agency-healthcare-innovation-strategist` | `healthcare/healthcare-innovation-strategist.md` |
+| `agency-healthcare-marketing-compliance` | `specialized/healthcare-marketing-compliance.md` |
+| `agency-healthcare-sovereign-health-systems-agent` | `healthcare/healthcare-sovereign-health-systems-agent.md` |
+| `agency-hospitality-guest-services` | `specialized/hospitality-guest-services.md` |
+| `agency-hr-onboarding` | `specialized/hr-onboarding.md` |
+| `agency-identity-graph-operator` | `specialized/identity-graph-operator.md` |
+| `agency-language-translator` | `specialized/language-translator.md` |
+| `agency-legal-billing-time-tracking` | `specialized/legal-billing-time-tracking.md` |
+| `agency-legal-client-intake` | `specialized/legal-client-intake.md` |
+| `agency-legal-document-review` | `specialized/legal-document-review.md` |
+| `agency-level-designer` | `game-development/level-designer.md` |
+| `agency-loan-officer-assistant` | `specialized/loan-officer-assistant.md` |
+| `agency-lsp-index-engineer` | `specialized/lsp-index-engineer.md` |
+| `agency-ma-integration-manager` | `specialized/ma-integration-manager.md` |
 | `agency-macos-spatial-metal-engineer` | `spatial-computing/macos-spatial-metal-engineer.md` |
-| `agency-terminal-integration-specialist` | `spatial-computing/terminal-integration-specialist.md` |
-| `agency-visionos-spatial-engineer` | `spatial-computing/visionos-spatial-engineer.md` |
-| `agency-xr-cockpit-interaction-specialist` | `spatial-computing/xr-cockpit-interaction-specialist.md` |
-| `agency-xr-immersive-developer` | `spatial-computing/xr-immersive-developer.md` |
-| `agency-xr-interface-architect` | `spatial-computing/xr-interface-architect.md` |
-| `agency-design-brand-guardian` | `design/design-brand-guardian.md` |
-| `agency-design-image-prompt-engineer` | `design/design-image-prompt-engineer.md` |
-| `agency-design-inclusive-visuals-specialist` | `design/design-inclusive-visuals-specialist.md` |
-| `agency-design-persona-walkthrough` | `design/design-persona-walkthrough.md` |
-| `agency-design-ui-designer` | `design/design-ui-designer.md` |
-| `agency-design-ui-finish-gate-reviewer` | `design/design-ui-finish-gate-reviewer.md` |
-| `agency-design-ux-architect` | `design/design-ux-architect.md` |
-| `agency-design-ux-researcher` | `design/design-ux-researcher.md` |
-| `agency-design-visual-storyteller` | `design/design-visual-storyteller.md` |
-| `agency-design-whimsy-injector` | `design/design-whimsy-injector.md` |
 | `agency-marketing-aeo-foundations` | `marketing/marketing-aeo-foundations.md` |
 | `agency-marketing-agentic-search-optimizer` | `marketing/marketing-agentic-search-optimizer.md` |
 | `agency-marketing-ai-citation-strategist` | `marketing/marketing-ai-citation-strategist.md` |
@@ -157,6 +198,10 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-marketing-x-twitter-intelligence-analyst` | `marketing/marketing-x-twitter-intelligence-analyst.md` |
 | `agency-marketing-xiaohongshu-specialist` | `marketing/marketing-xiaohongshu-specialist.md` |
 | `agency-marketing-zhihu-strategist` | `marketing/marketing-zhihu-strategist.md` |
+| `agency-medical-billing-coding-specialist` | `specialized/medical-billing-coding-specialist.md` |
+| `agency-narrative-designer` | `game-development/narrative-designer.md` |
+| `agency-operations-manager` | `specialized/operations-manager.md` |
+| `agency-organizational-psychologist` | `specialized/organizational-psychologist.md` |
 | `agency-paid-media-auditor` | `paid-media/paid-media-auditor.md` |
 | `agency-paid-media-creative-strategist` | `paid-media/paid-media-creative-strategist.md` |
 | `agency-paid-media-paid-social-strategist` | `paid-media/paid-media-paid-social-strategist.md` |
@@ -164,21 +209,7 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-paid-media-programmatic-buyer` | `paid-media/paid-media-programmatic-buyer.md` |
 | `agency-paid-media-search-query-analyst` | `paid-media/paid-media-search-query-analyst.md` |
 | `agency-paid-media-tracking-specialist` | `paid-media/paid-media-tracking-specialist.md` |
-| `agency-sales-account-strategist` | `sales/sales-account-strategist.md` |
-| `agency-sales-coach` | `sales/sales-coach.md` |
-| `agency-sales-deal-strategist` | `sales/sales-deal-strategist.md` |
-| `agency-sales-discovery-coach` | `sales/sales-discovery-coach.md` |
-| `agency-sales-engineer` | `sales/sales-engineer.md` |
-| `agency-sales-offer-lead-gen-strategist` | `sales/sales-offer-lead-gen-strategist.md` |
-| `agency-sales-outbound-strategist` | `sales/sales-outbound-strategist.md` |
-| `agency-sales-pipeline-analyst` | `sales/sales-pipeline-analyst.md` |
-| `agency-sales-proposal-strategist` | `sales/sales-proposal-strategist.md` |
-| `agency-support-analytics-reporter` | `support/support-analytics-reporter.md` |
-| `agency-support-executive-summary-generator` | `support/support-executive-summary-generator.md` |
-| `agency-support-finance-tracker` | `support/support-finance-tracker.md` |
-| `agency-support-infrastructure-maintainer` | `support/support-infrastructure-maintainer.md` |
-| `agency-support-legal-compliance-checker` | `support/support-legal-compliance-checker.md` |
-| `agency-support-support-responder` | `support/support-support-responder.md` |
+| `agency-personal-growth-mentor` | `specialized/personal-growth-mentor.md` |
 | `agency-product-behavioral-nudge-engine` | `product/product-behavioral-nudge-engine.md` |
 | `agency-product-dx-engineer` | `product/product-dx-engineer.md` |
 | `agency-product-feedback-synthesizer` | `product/product-feedback-synthesizer.md` |
@@ -192,11 +223,26 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-project-management-studio-operations` | `project-management/project-management-studio-operations.md` |
 | `agency-project-management-studio-producer` | `project-management/project-management-studio-producer.md` |
 | `agency-project-manager-senior` | `project-management/project-manager-senior.md` |
-| `agency-finance-bookkeeper-controller` | `finance/finance-bookkeeper-controller.md` |
-| `agency-finance-financial-analyst` | `finance/finance-financial-analyst.md` |
-| `agency-finance-fpa-analyst` | `finance/finance-fpa-analyst.md` |
-| `agency-finance-investment-researcher` | `finance/finance-investment-researcher.md` |
-| `agency-finance-tax-strategist` | `finance/finance-tax-strategist.md` |
+| `agency-real-estate-buyer-seller` | `specialized/real-estate-buyer-seller.md` |
+| `agency-recruitment-specialist` | `specialized/recruitment-specialist.md` |
+| `agency-report-distribution-agent` | `specialized/report-distribution-agent.md` |
+| `agency-research-synthesist` | `research/research-synthesist.md` |
+| `agency-resume-tailor` | `specialized/resume-tailor.md` |
+| `agency-retail-customer-returns` | `specialized/retail-customer-returns.md` |
+| `agency-roblox-avatar-creator` | `game-development/roblox-studio/roblox-avatar-creator.md` |
+| `agency-roblox-experience-designer` | `game-development/roblox-studio/roblox-experience-designer.md` |
+| `agency-roblox-systems-scripter` | `game-development/roblox-studio/roblox-systems-scripter.md` |
+| `agency-sales-account-strategist` | `sales/sales-account-strategist.md` |
+| `agency-sales-coach` | `sales/sales-coach.md` |
+| `agency-sales-data-extraction-agent` | `specialized/sales-data-extraction-agent.md` |
+| `agency-sales-deal-strategist` | `sales/sales-deal-strategist.md` |
+| `agency-sales-discovery-coach` | `sales/sales-discovery-coach.md` |
+| `agency-sales-engineer` | `sales/sales-engineer.md` |
+| `agency-sales-offer-lead-gen-strategist` | `sales/sales-offer-lead-gen-strategist.md` |
+| `agency-sales-outbound-strategist` | `sales/sales-outbound-strategist.md` |
+| `agency-sales-outreach` | `specialized/sales-outreach.md` |
+| `agency-sales-pipeline-analyst` | `sales/sales-pipeline-analyst.md` |
+| `agency-sales-proposal-strategist` | `sales/sales-proposal-strategist.md` |
 | `agency-security-ai-generated-code-auditor` | `security/security-ai-generated-code-auditor.md` |
 | `agency-security-appsec-engineer` | `security/security-appsec-engineer.md` |
 | `agency-security-architect` | `security/security-architect.md` |
@@ -209,76 +255,6 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-security-senior-secops` | `security/security-senior-secops.md` |
 | `agency-security-threat-detection-engineer` | `security/security-threat-detection-engineer.md` |
 | `agency-security-threat-intelligence-analyst` | `security/security-threat-intelligence-analyst.md` |
-| `agency-blender-addon-engineer` | `game-development/blender/blender-addon-engineer.md` |
-| `agency-economy-designer` | `game-development/economy-designer.md` |
-| `agency-game-audio-engineer` | `game-development/game-audio-engineer.md` |
-| `agency-game-designer` | `game-development/game-designer.md` |
-| `agency-godot-gameplay-scripter` | `game-development/godot/godot-gameplay-scripter.md` |
-| `agency-godot-multiplayer-engineer` | `game-development/godot/godot-multiplayer-engineer.md` |
-| `agency-godot-shader-developer` | `game-development/godot/godot-shader-developer.md` |
-| `agency-level-designer` | `game-development/level-designer.md` |
-| `agency-narrative-designer` | `game-development/narrative-designer.md` |
-| `agency-roblox-avatar-creator` | `game-development/roblox-studio/roblox-avatar-creator.md` |
-| `agency-roblox-experience-designer` | `game-development/roblox-studio/roblox-experience-designer.md` |
-| `agency-roblox-systems-scripter` | `game-development/roblox-studio/roblox-systems-scripter.md` |
-| `agency-technical-artist` | `game-development/technical-artist.md` |
-| `agency-unity-architect` | `game-development/unity/unity-architect.md` |
-| `agency-unity-editor-tool-developer` | `game-development/unity/unity-editor-tool-developer.md` |
-| `agency-unity-multiplayer-engineer` | `game-development/unity/unity-multiplayer-engineer.md` |
-| `agency-unity-shader-graph-artist` | `game-development/unity/unity-shader-graph-artist.md` |
-| `agency-unreal-multiplayer-architect` | `game-development/unreal-engine/unreal-multiplayer-architect.md` |
-| `agency-unreal-systems-engineer` | `game-development/unreal-engine/unreal-systems-engineer.md` |
-| `agency-unreal-technical-artist` | `game-development/unreal-engine/unreal-technical-artist.md` |
-| `agency-unreal-world-builder` | `game-development/unreal-engine/unreal-world-builder.md` |
-| `agency-academic-anthropologist` | `academic/academic-anthropologist.md` |
-| `agency-academic-geographer` | `academic/academic-geographer.md` |
-| `agency-academic-historian` | `academic/academic-historian.md` |
-| `agency-academic-narratologist` | `academic/academic-narratologist.md` |
-| `agency-academic-psychologist` | `academic/academic-psychologist.md` |
-| `agency-academic-statistician` | `academic/academic-statistician.md` |
-| `agency-research-synthesist` | `research/research-synthesist.md` |
-| `agency-healthcare-clinical-evidence-agent` | `healthcare/healthcare-clinical-evidence-agent.md` |
-| `agency-healthcare-innovation-strategist` | `healthcare/healthcare-innovation-strategist.md` |
-| `agency-healthcare-sovereign-health-systems-agent` | `healthcare/healthcare-sovereign-health-systems-agent.md` |
-| `agency-accounts-payable-agent` | `specialized/accounts-payable-agent.md` |
-| `agency-agentic-identity-trust` | `specialized/agentic-identity-trust.md` |
-| `agency-agents-orchestrator` | `specialized/agents-orchestrator.md` |
-| `agency-automation-governance-architect` | `specialized/automation-governance-architect.md` |
-| `agency-business-strategist` | `specialized/business-strategist.md` |
-| `agency-change-management-consultant` | `specialized/change-management-consultant.md` |
-| `agency-chief-financial-officer` | `specialized/chief-financial-officer.md` |
-| `agency-corporate-training-designer` | `specialized/corporate-training-designer.md` |
-| `agency-customer-service` | `specialized/customer-service.md` |
-| `agency-customer-success-manager` | `specialized/customer-success-manager.md` |
-| `agency-data-consolidation-agent` | `specialized/data-consolidation-agent.md` |
-| `agency-data-privacy-officer` | `specialized/data-privacy-officer.md` |
-| `agency-esg-sustainability-officer` | `specialized/esg-sustainability-officer.md` |
-| `agency-government-digital-presales-consultant` | `specialized/government-digital-presales-consultant.md` |
-| `agency-grant-writer` | `specialized/grant-writer.md` |
-| `agency-healthcare-aging-parent-care-companion` | `specialized/healthcare-aging-parent-care-companion.md` |
-| `agency-healthcare-customer-service` | `specialized/healthcare-customer-service.md` |
-| `agency-healthcare-marketing-compliance` | `specialized/healthcare-marketing-compliance.md` |
-| `agency-hospitality-guest-services` | `specialized/hospitality-guest-services.md` |
-| `agency-hr-onboarding` | `specialized/hr-onboarding.md` |
-| `agency-identity-graph-operator` | `specialized/identity-graph-operator.md` |
-| `agency-language-translator` | `specialized/language-translator.md` |
-| `agency-legal-billing-time-tracking` | `specialized/legal-billing-time-tracking.md` |
-| `agency-legal-client-intake` | `specialized/legal-client-intake.md` |
-| `agency-legal-document-review` | `specialized/legal-document-review.md` |
-| `agency-loan-officer-assistant` | `specialized/loan-officer-assistant.md` |
-| `agency-lsp-index-engineer` | `specialized/lsp-index-engineer.md` |
-| `agency-ma-integration-manager` | `specialized/ma-integration-manager.md` |
-| `agency-medical-billing-coding-specialist` | `specialized/medical-billing-coding-specialist.md` |
-| `agency-operations-manager` | `specialized/operations-manager.md` |
-| `agency-organizational-psychologist` | `specialized/organizational-psychologist.md` |
-| `agency-personal-growth-mentor` | `specialized/personal-growth-mentor.md` |
-| `agency-real-estate-buyer-seller` | `specialized/real-estate-buyer-seller.md` |
-| `agency-recruitment-specialist` | `specialized/recruitment-specialist.md` |
-| `agency-report-distribution-agent` | `specialized/report-distribution-agent.md` |
-| `agency-resume-tailor` | `specialized/resume-tailor.md` |
-| `agency-retail-customer-returns` | `specialized/retail-customer-returns.md` |
-| `agency-sales-data-extraction-agent` | `specialized/sales-data-extraction-agent.md` |
-| `agency-sales-outreach` | `specialized/sales-outreach.md` |
 | `agency-specialized-chief-of-staff` | `specialized/specialized-chief-of-staff.md` |
 | `agency-specialized-civil-engineer` | `specialized/specialized-civil-engineer.md` |
 | `agency-specialized-codebase-archaeologist` | `specialized/specialized-codebase-archaeologist.md` |
@@ -298,4 +274,51 @@ Giấy phép của tác giả: **MIT**. Bản gốc của giấy phép, nếu re
 | `agency-specialized-workflow-architect` | `specialized/specialized-workflow-architect.md` |
 | `agency-study-abroad-advisor` | `specialized/study-abroad-advisor.md` |
 | `agency-supply-chain-strategist` | `specialized/supply-chain-strategist.md` |
+| `agency-support-analytics-reporter` | `support/support-analytics-reporter.md` |
+| `agency-support-executive-summary-generator` | `support/support-executive-summary-generator.md` |
+| `agency-support-finance-tracker` | `support/support-finance-tracker.md` |
+| `agency-support-infrastructure-maintainer` | `support/support-infrastructure-maintainer.md` |
+| `agency-support-legal-compliance-checker` | `support/support-legal-compliance-checker.md` |
+| `agency-support-support-responder` | `support/support-support-responder.md` |
+| `agency-technical-artist` | `game-development/technical-artist.md` |
+| `agency-terminal-integration-specialist` | `spatial-computing/terminal-integration-specialist.md` |
+| `agency-testing-accessibility-auditor` | `testing/testing-accessibility-auditor.md` |
+| `agency-testing-api-tester` | `testing/testing-api-tester.md` |
+| `agency-testing-evidence-collector` | `testing/testing-evidence-collector.md` |
+| `agency-testing-performance-benchmarker` | `testing/testing-performance-benchmarker.md` |
+| `agency-testing-reality-checker` | `testing/testing-reality-checker.md` |
+| `agency-testing-test-automation-engineer` | `testing/testing-test-automation-engineer.md` |
+| `agency-testing-test-results-analyzer` | `testing/testing-test-results-analyzer.md` |
+| `agency-testing-tool-evaluator` | `testing/testing-tool-evaluator.md` |
+| `agency-testing-workflow-optimizer` | `testing/testing-workflow-optimizer.md` |
+| `agency-unity-architect` | `game-development/unity/unity-architect.md` |
+| `agency-unity-editor-tool-developer` | `game-development/unity/unity-editor-tool-developer.md` |
+| `agency-unity-multiplayer-engineer` | `game-development/unity/unity-multiplayer-engineer.md` |
+| `agency-unity-shader-graph-artist` | `game-development/unity/unity-shader-graph-artist.md` |
+| `agency-unreal-multiplayer-architect` | `game-development/unreal-engine/unreal-multiplayer-architect.md` |
+| `agency-unreal-systems-engineer` | `game-development/unreal-engine/unreal-systems-engineer.md` |
+| `agency-unreal-technical-artist` | `game-development/unreal-engine/unreal-technical-artist.md` |
+| `agency-unreal-world-builder` | `game-development/unreal-engine/unreal-world-builder.md` |
+| `agency-visionos-spatial-engineer` | `spatial-computing/visionos-spatial-engineer.md` |
+| `agency-xr-cockpit-interaction-specialist` | `spatial-computing/xr-cockpit-interaction-specialist.md` |
+| `agency-xr-immersive-developer` | `spatial-computing/xr-immersive-developer.md` |
+| `agency-xr-interface-architect` | `spatial-computing/xr-interface-architect.md` |
 | `agency-zk-steward` | `specialized/zk-steward.md` |
+
+## NAOTA đã làm gì thêm?
+
+Tên gói, lời giới thiệu gói trong Kho và trang bạn đang đọc là do NAOTA viết. Tên và lời giới thiệu của từng agent thì khác. Bản tiếng Anh là chữ của tác giả. Bản tiếng Việt do NAOTA dịch. Agent nào chưa có bản dịch thì bản tiếng Việt cũng là chữ của tác giả. Câu nào dài quá thì NAOTA cắt bớt cho vừa chỗ hiện trong Kho.
+
+Phần lấy của tác giả có những chỗ khác bản gốc như sau. Những chỗ này do NAOTA làm, có lỗi là lỗi của NAOTA.
+
+**Đầu tệp agent.** Ở phần khai báo đầu mỗi tệp agent, NAOTA thêm hoặc thay các dòng `type`, `slug`, `name`, `role`, `tags`, `group`, `ten_ban_dau`, `lay_tu` để phần mềm đọc được agent đó. Mọi dòng khác ở phần đầu, và cả phần thân, vẫn là chữ của tác giả.
+
+## Khi tác giả sửa bản gốc thì sao?
+
+NAOTA theo dõi bản gốc. Tác giả sửa gì thì có người đọc từng chỗ sửa, đồng ý rồi mới đưa vào gói.
+
+## Máy tôi có tự đổi không? Tôi phải làm gì?
+
+Máy bạn không tự đổi. Khi gói có bản mới, Kho trong NAOTA báo cho bạn. Bạn bấm cập nhật thì máy bạn mới nhận bản mới. Chưa bấm thì máy vẫn giữ bản đang có.
+
+Tệp nào trong gói mà bạn đã tự sửa thì được giữ lại, không bị ghi đè.

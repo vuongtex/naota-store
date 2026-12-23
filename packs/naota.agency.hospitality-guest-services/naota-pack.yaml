@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.hospitality-guest-services thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.hospitality-guest-services
-version: 1.0.2
-name: {vi: "Chăm sóc khách khách sạn, nhà hàng", en: "Hospitality Guest Services"}
-description: {vi: "Khách nhắn hỏi \"gần đây ăn gì ngon\", đòi đổi phòng, hay chê máy lạnh ồn. Agent soạn câu trả lời lịch sự và cách bù cho khách. Nó còn viết thư trước ngày khách tới, trả lời đánh giá, chăm khách quen.",
-              en: "Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues - covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chăm sóc khách khách sạn, nhà hàng"
+  en: "Hospitality Guest Services"
+description:
+  vi: "Khách nhắn hỏi \"gần đây ăn gì ngon\", đòi đổi phòng, hay chê máy lạnh ồn. Agent soạn câu trả lời lịch sự và cách bù cho khách. Nó còn viết thư trước ngày khách tới, trả lời đánh giá, chăm khách quen."
+  en: "Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues - covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/hospitality-guest-services.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-hospitality-guest-services]
+  agents:
+    - "agency-hospitality-guest-services"

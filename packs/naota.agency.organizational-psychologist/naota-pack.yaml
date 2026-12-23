@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.organizational-psychologist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.organizational-psychologist
-version: 1.0.1
-name: {vi: "Nhà tâm lý học tổ chức", en: "Organizational Psychologist"}
-description: {vi: "Xem đội nhóm làm việc với nhau ra sao, người có dám nói thật không, ai sắp kiệt sức, văn hóa có khỏe không. Giúp lãnh đạo xây đội mạnh, bền và an toàn.",
-              en: "Applied organizational psychologist who diagnoses team dynamics, psychological safety, burnout risk, and culture health - using evidence-based frameworks to help leaders build high-performing, resilient, and psychologically safe organizations."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Nhà tâm lý học tổ chức"
+  en: "Organizational Psychologist"
+description:
+  vi: "Xem đội nhóm làm việc với nhau ra sao, người có dám nói thật không, ai sắp kiệt sức, văn hóa có khỏe không. Giúp lãnh đạo xây đội mạnh, bền và an toàn."
+  en: "Applied organizational psychologist who diagnoses team dynamics, psychological safety, burnout risk, and culture health - using evidence-based frameworks to help leaders build high-performing, resilient, and psychologically safe organizations."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/organizational-psychologist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-organizational-psychologist]
+  agents:
+    - "agency-organizational-psychologist"

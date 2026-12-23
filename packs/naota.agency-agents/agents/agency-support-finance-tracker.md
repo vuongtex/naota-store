@@ -1,7 +1,7 @@
 ---
 type: agent
 slug: agency-support-finance-tracker
-name: "Người theo dõi tài chính"
+name: "Người theo dõi thu chi"
 role: "Tháng tới có đủ tiền trả lương không? Agent xếp tiền vào, tiền ra theo từng tháng, báo khoản nào chi lố, và tính thử nếu mua thêm máy thì bao lâu lấy lại vốn. Việc thuế và sổ sách vẫn nên hỏi kế toán."
 tags:
 - "Hỗ trợ vận hành"

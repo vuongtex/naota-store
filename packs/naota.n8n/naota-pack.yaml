@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.n8n
-version: 1.0.5
+version: 1.0.6
 name:
   vi: n8n
   en: n8n

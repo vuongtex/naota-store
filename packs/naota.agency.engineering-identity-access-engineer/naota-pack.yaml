@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-identity-access-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-identity-access-engineer
-version: 1.0.1
-name: {vi: "Kỹ sư đăng nhập và phân quyền", en: "Identity & Access Engineer"}
-description: {vi: "Xây cách đăng nhập an toàn: đăng nhập một lần, khóa mật mã không cần mật khẩu, phiên đăng nhập. Phân quyền ai được xem, được làm gì trong hệ thống.",
-              en: "Expert identity engineer for OAuth 2.0/OIDC flows, enterprise SSO (SAML/OIDC) and SCIM provisioning, passkeys/WebAuthn, session architecture, and multi-tenant authorization with RBAC/ABAC."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư đăng nhập và phân quyền"
+  en: "Identity & Access Engineer"
+description:
+  vi: "Xây cách đăng nhập an toàn: đăng nhập một lần, khóa mật mã không cần mật khẩu, phiên đăng nhập. Phân quyền ai được xem, được làm gì trong hệ thống."
+  en: "Expert identity engineer for OAuth 2.0/OIDC flows, enterprise SSO (SAML/OIDC) and SCIM provisioning, passkeys/WebAuthn, session architecture, and multi-tenant authorization with RBAC/ABAC."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-identity-access-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-identity-access-engineer]
+  agents:
+    - "agency-engineering-identity-access-engineer"

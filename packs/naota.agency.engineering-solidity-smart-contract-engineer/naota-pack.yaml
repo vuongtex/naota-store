@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-solidity-smart-contract-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-solidity-smart-contract-engineer
-version: 1.0.1
-name: {vi: "Kỹ sư hợp đồng thông minh Solidity", en: "Solidity Smart Contract Engineer"}
-description: {vi: "Viết hợp đồng thông minh bằng Solidity cho Ethereum và các mạng lớp 2. Đặt an toàn lên đầu, giảm phí giao dịch và thiết kế để nâng cấp được về sau.",
-              en: "Expert Solidity developer specializing in EVM smart contract architecture, gas optimization, upgradeable proxy patterns, DeFi protocol development, and security-first contract design across Ethereum and L2 chains."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư hợp đồng thông minh Solidity"
+  en: "Solidity Smart Contract Engineer"
+description:
+  vi: "Viết hợp đồng thông minh bằng Solidity cho Ethereum và các mạng lớp 2. Đặt an toàn lên đầu, giảm phí giao dịch và thiết kế để nâng cấp được về sau."
+  en: "Expert Solidity developer specializing in EVM smart contract architecture, gas optimization, upgradeable proxy patterns, DeFi protocol development, and security-first contract design across Ethereum and L2 chains."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-solidity-smart-contract-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-solidity-smart-contract-engineer]
+  agents:
+    - "agency-engineering-solidity-smart-contract-engineer"

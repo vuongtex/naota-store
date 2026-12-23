@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.xr-interface-architect thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.xr-interface-architect
-version: 1.0.1
-name: {vi: "Người thiết kế giao diện thực tế ảo", en: "XR Interface Architect"}
-description: {vi: "Thiết kế cách người dùng nhìn, chạm và điều khiển trong không gian thực tế ảo, sao cho dễ dùng và thoải mái.",
-              en: "Spatial interaction designer and interface strategist for immersive AR/VR/XR environments"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người thiết kế giao diện thực tế ảo"
+  en: "XR Interface Architect"
+description:
+  vi: "Thiết kế cách người dùng nhìn, chạm và điều khiển trong không gian thực tế ảo, sao cho dễ dùng và thoải mái."
+  en: "Spatial interaction designer and interface strategist for immersive AR/VR/XR environments"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/spatial-computing/xr-interface-architect.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-xr-interface-architect]
+  agents:
+    - "agency-xr-interface-architect"

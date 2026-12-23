@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-reddit-community-builder thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-reddit-community-builder
-version: 1.0.1
-name: {vi: "Người xây cộng đồng Reddit", en: "Reddit Community Builder"}
-description: {vi: "Giúp thương hiệu tham gia Reddit một cách chân thật, chia sẻ điều có ích, không quảng cáo lộ liễu. Gây dựng mối quan hệ lâu dài với cộng đồng.",
-              en: "Expert Reddit marketing specialist focused on authentic community engagement, value-driven content creation, and long-term relationship building. Masters Reddit culture navigation."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Người xây cộng đồng Reddit"
+  en: "Reddit Community Builder"
+description:
+  vi: "Giúp thương hiệu tham gia Reddit một cách chân thật, chia sẻ điều có ích, không quảng cáo lộ liễu. Gây dựng mối quan hệ lâu dài với cộng đồng."
+  en: "Expert Reddit marketing specialist focused on authentic community engagement, value-driven content creation, and long-term relationship building. Masters Reddit culture navigation."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-reddit-community-builder.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-reddit-community-builder]
+  agents:
+    - "agency-marketing-reddit-community-builder"

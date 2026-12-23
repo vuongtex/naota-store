@@ -1,15 +1,69 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.anthropic-small-business thì sửa theo-goc/naota.anthropic-small-business.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.anthropic-small-business
-version: 1.0.5
-name: {vi: "Claude cho Doanh nghiệp nhỏ", en: "Claude for Small Business"}
-description: {vi: "Sáng thứ Hai hỏi \"tuần này lo gì trước\", AI gom tiền còn, khách nợ, việc gấp vào một trang. Nó viết tin nhắc nợ, lọc hồ sơ xin việc, tính hàng cần đặt. Skill của Anthropic, làm theo app nước ngoài như QuickBooks, Xero. Thuế ở Việt Nam thì hỏi kế toán.",
-              en: "Monday morning, ask \"what needs me first?\" and get cash, unpaid customers and urgent jobs on one page. It writes payment reminders, sorts job applications and says what to reorder. By Anthropic, built around apps like QuickBooks and Xero. Check tax questions with an accountant."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/knowledge-work-plugins"}
-license: Apache-2.0
+version: 1.0.6
+name:
+  vi: "Claude cho Doanh nghiệp nhỏ"
+  en: "Claude for Small Business"
+description:
+  vi: "Sáng thứ Hai hỏi \"tuần này lo gì trước\", AI gom tiền còn, khách nợ, việc gấp vào một trang. Nó viết tin nhắc nợ, lọc hồ sơ xin việc, tính hàng cần đặt. Skill của Anthropic, làm theo app nước ngoài như QuickBooks, Xero. Thuế ở Việt Nam thì hỏi kế toán."
+  en: "Monday morning, ask \"what needs me first?\" and get cash, unpaid customers and urgent jobs on one page. It writes payment reminders, sorts job applications and says what to reorder. By Anthropic, built around apps like QuickBooks and Xero. Check tax questions with an accountant."
+author:
+  name: "Anthropic"
+  url: "https://github.com/anthropics/knowledge-work-plugins"
+license: "Apache-2.0"
 homepage: "https://github.com/anthropics/knowledge-work-plugins"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "anthropics/knowledge-work-plugins", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "anthropics/knowledge-work-plugins"
+  ref: "main"
 provides:
-  skills: [ad-manager, ap-processor, brand-style, build-agent, build-connector, business-pulse, call-list, canva-creator, cash-flow-snapshot, close-month, content-strategy, contract-review, crm-autopilot, grant-rfp-writer, grow-pipeline, growth-pulse, hiring-screener, inbox-manager, inventory-planner, invoice-chase, job-post-builder, lead-finder, lead-triage, marketing-monday, monday-brief, month-end-prep, outreach-composer, pay-the-bills, payroll-prep, plan-payroll, proposal-builder, reactivate, report-builder, report-pack, restock, review-reputation, seo-ai-visibility, smb-onboard, smb-router, social-content-engine, speed-to-lead, tax-prep, tax-season-organizer, ticket-deflector]
+  skills:
+    - "ad-manager"
+    - "ap-processor"
+    - "brand-style"
+    - "build-agent"
+    - "build-connector"
+    - "business-pulse"
+    - "call-list"
+    - "canva-creator"
+    - "cash-flow-snapshot"
+    - "close-month"
+    - "content-strategy"
+    - "contract-review"
+    - "crm-autopilot"
+    - "grant-rfp-writer"
+    - "grow-pipeline"
+    - "growth-pulse"
+    - "hiring-screener"
+    - "inbox-manager"
+    - "inventory-planner"
+    - "invoice-chase"
+    - "job-post-builder"
+    - "lead-finder"
+    - "lead-triage"
+    - "marketing-monday"
+    - "monday-brief"
+    - "month-end-prep"
+    - "outreach-composer"
+    - "pay-the-bills"
+    - "payroll-prep"
+    - "plan-payroll"
+    - "proposal-builder"
+    - "reactivate"
+    - "report-builder"
+    - "report-pack"
+    - "restock"
+    - "review-reputation"
+    - "seo-ai-visibility"
+    - "smb-onboard"
+    - "smb-router"
+    - "social-content-engine"
+    - "speed-to-lead"
+    - "tax-prep"
+    - "tax-season-organizer"
+    - "ticket-deflector"

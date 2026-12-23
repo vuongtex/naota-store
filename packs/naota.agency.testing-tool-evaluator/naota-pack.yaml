@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.testing-tool-evaluator thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.testing-tool-evaluator
-version: 1.0.2
-name: {vi: "Người đánh giá công cụ", en: "Tool Evaluator"}
-description: {vi: "Đang phân vân giữa ba phần mềm bán hàng? Agent lập bảng chấm, thử từng cái, cộng cả tiền ẩn như phí cài và phí dạy nhân viên, rồi nói nên chọn cái nào. Bạn chỉ cần kể đội mình làm gì mỗi ngày.",
-              en: "Expert technology assessment specialist focused on evaluating, testing, and recommending tools, software, and platforms for business use and productivity optimization"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Người đánh giá công cụ"
+  en: "Tool Evaluator"
+description:
+  vi: "Đang phân vân giữa ba phần mềm bán hàng? Agent lập bảng chấm, thử từng cái, cộng cả tiền ẩn như phí cài và phí dạy nhân viên, rồi nói nên chọn cái nào. Bạn chỉ cần kể đội mình làm gì mỗi ngày."
+  en: "Expert technology assessment specialist focused on evaluating, testing, and recommending tools, software, and platforms for business use and productivity optimization"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/testing/testing-tool-evaluator.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-testing-tool-evaluator]
+  agents:
+    - "agency-testing-tool-evaluator"

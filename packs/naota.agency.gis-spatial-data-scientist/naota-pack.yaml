@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.gis-spatial-data-scientist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.gis-spatial-data-scientist
-version: 1.0.1
-name: {vi: "Nhà khoa học dữ liệu bản đồ", en: "Spatial Data Scientist"}
-description: {vi: "Dùng thống kê và mô hình dự báo để tìm quy luật ẩn trong dữ liệu theo vị trí. Chỉ ra những điều nhìn bản đồ thường không thấy được.",
-              en: "Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data - finding patterns that aren't visible on a map."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Nhà khoa học dữ liệu bản đồ"
+  en: "Spatial Data Scientist"
+description:
+  vi: "Dùng thống kê và mô hình dự báo để tìm quy luật ẩn trong dữ liệu theo vị trí. Chỉ ra những điều nhìn bản đồ thường không thấy được."
+  en: "Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data - finding patterns that aren't visible on a map."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/gis/gis-spatial-data-scientist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-gis-spatial-data-scientist]
+  agents:
+    - "agency-gis-spatial-data-scientist"

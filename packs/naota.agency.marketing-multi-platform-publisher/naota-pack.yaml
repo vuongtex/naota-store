@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-multi-platform-publisher
-version: 1.0.2
+version: 1.0.3
 name: {vi: "Người đăng bài lên nhiều nền tảng", en: "Multi-Platform Publisher"}
 description: {vi: "Viết một lần, có mặt trên Zhihu, WeChat, Xiaohongshu, CSDN và nhiều nơi khác. Agent luôn để ở dạng nháp cho bạn xem trước rồi bạn tự bấm đăng. Phải cài công cụ Wechatsync và đăng nhập sẵn các trang đó.",
               en: "Expert orchestrator for one-click Chinese blog publishing. Routes a single article to 知乎 / 小红书 / CSDN / B站 / 公众号 / 掘金 via Wechatsync (main channel) with xhs-mcp and biliup as specialized fallbacks. Handles per-platform content adaptation, draft-first publishing, rate control, and risk-avoidance...."}

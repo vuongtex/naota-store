@@ -1,15 +1,34 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.vercel-skills thì sửa theo-goc/naota.vercel-skills.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.vercel-skills
-version: 1.0.4
-name: {vi: "Vercel: React và làm web", en: "Vercel: React and web building"}
-description: {vi: "Web Next.js chạy chậm hay tốn tiền máy chủ? Nhờ AI soi và chỉ chỗ sửa. Nó còn kiểm giao diện, sửa câu chữ trong tài liệu, làm app điện thoại, rồi đưa web lên mạng khi bạn bảo. 9 skill của Vercel. Muốn đưa lên thì cần tài khoản ở đó.",
-              en: "Is your Next.js site slow, or the hosting bill too high? Ask what to change. It also checks your screens, tidies the wording of docs, helps with phone apps and puts the site online when you say so. Nine skills by Vercel; publishing needs an account there."}
-author: {name: "Vercel", url: "https://github.com/vercel-labs/agent-skills"}
-license: MIT
+version: 1.0.5
+name:
+  vi: "Vercel: React và làm web"
+  en: "Vercel: React and web building"
+description:
+  vi: "Web Next.js chạy chậm hay tốn tiền máy chủ? Nhờ AI soi và chỉ chỗ sửa. Nó còn kiểm giao diện, sửa câu chữ trong tài liệu, làm app điện thoại, rồi đưa web lên mạng khi bạn bảo. 9 skill của Vercel. Muốn đưa lên thì cần tài khoản ở đó."
+  en: "Is your Next.js site slow, or the hosting bill too high? Ask what to change. It also checks your screens, tidies the wording of docs, helps with phone apps and puts the site online when you say so. Nine skills by Vercel; publishing needs an account there."
+author:
+  name: "Vercel"
+  url: "https://github.com/vercel-labs/agent-skills"
+license: "MIT"
 homepage: "https://github.com/vercel-labs/agent-skills"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "vercel-labs/agent-skills", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "vercel-labs/agent-skills"
+  ref: "main"
 provides:
-  skills: [composition-patterns, deploy-to-vercel, react-best-practices, react-native-skills, react-view-transitions, vercel-cli-with-tokens, vercel-optimize, web-design-guidelines, writing-guidelines]
+  skills:
+    - "composition-patterns"
+    - "deploy-to-vercel"
+    - "react-best-practices"
+    - "react-native-skills"
+    - "react-view-transitions"
+    - "vercel-cli-with-tokens"
+    - "vercel-optimize"
+    - "web-design-guidelines"
+    - "writing-guidelines"

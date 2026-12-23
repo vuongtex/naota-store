@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-baidu-seo-specialist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-baidu-seo-specialist
-version: 1.0.1
-name: {vi: "Chuyên gia SEO Baidu", en: "Baidu SEO Specialist"}
-description: {vi: "Đưa trang web lên cao trên Baidu, công cụ tìm kiếm lớn nhất Trung Quốc. Tìm từ khóa tiếng Trung, lo giấy phép ICP và tối ưu cho điện thoại.",
-              en: "Expert Baidu search optimization specialist focused on Chinese search engine ranking, Baidu ecosystem integration, ICP compliance, Chinese keyword research, and mobile-first indexing for the China market."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Chuyên gia SEO Baidu"
+  en: "Baidu SEO Specialist"
+description:
+  vi: "Đưa trang web lên cao trên Baidu, công cụ tìm kiếm lớn nhất Trung Quốc. Tìm từ khóa tiếng Trung, lo giấy phép ICP và tối ưu cho điện thoại."
+  en: "Expert Baidu search optimization specialist focused on Chinese search engine ranking, Baidu ecosystem integration, ICP compliance, Chinese keyword research, and mobile-first indexing for the China market."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-baidu-seo-specialist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-baidu-seo-specialist]
+  agents:
+    - "agency-marketing-baidu-seo-specialist"

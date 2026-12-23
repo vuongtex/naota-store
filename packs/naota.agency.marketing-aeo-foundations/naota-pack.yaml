@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.marketing-aeo-foundations thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-aeo-foundations
-version: 1.0.1
-name: {vi: "Kiến trúc sư nền tảng AEO", en: "AEO Foundations Architect"}
-description: {vi: "Chuẩn bị trang web để AI dễ tìm và đọc: thêm tệp llms.txt, chỉnh robots.txt, có bản nội dung gọn. Nhờ vậy AI hiểu và nhắc đến trang của bạn.",
-              en: "Expert in AI Engine Optimization infrastructure - implements llms.txt, AI-aware robots.txt, token-budgeted content, structured Markdown availability, and agent discovery files so AI crawlers, citation engines, and browsing agents can find, parse, and act on your site"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kiến trúc sư nền móng AEO"
+  en: "AEO Foundations Architect"
+description:
+  vi: "Chuẩn bị trang web để AI dễ tìm và đọc: thêm tệp llms.txt, chỉnh robots.txt, có bản nội dung gọn. Nhờ vậy AI hiểu và nhắc đến trang của bạn."
+  en: "Expert in AI Engine Optimization infrastructure - implements llms.txt, AI-aware robots.txt, token-budgeted content, structured Markdown availability, and agent discovery files so AI crawlers, citation engines, and browsing agents can find, parse, and act on your site"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/marketing/marketing-aeo-foundations.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-marketing-aeo-foundations]
+  agents:
+    - "agency-marketing-aeo-foundations"

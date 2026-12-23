@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.google-sheets
-version: 1.0.4
+version: 1.0.5
 name:
   vi: "Google Sheets"
   en: "Google Sheets"

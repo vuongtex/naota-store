@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.sales-coach thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.sales-coach
-version: 1.0.1
-name: {vi: "Huấn luyện viên bán hàng", en: "Sales Coach"}
-description: {vi: "Kèm cặp nhân viên bán hàng: nghe lại cuộc gọi, xem các đơn đang theo, góp ý cách làm. Giúp từng người và từng đơn hàng tốt hơn, dự báo doanh số sát hơn.",
-              en: "Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Huấn luyện viên bán hàng"
+  en: "Sales Coach"
+description:
+  vi: "Kèm cặp nhân viên bán hàng: nghe lại cuộc gọi, xem các đơn đang theo, góp ý cách làm. Giúp từng người và từng đơn hàng tốt hơn, dự báo doanh số sát hơn."
+  en: "Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/sales/sales-coach.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-sales-coach]
+  agents:
+    - "agency-sales-coach"

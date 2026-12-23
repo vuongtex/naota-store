@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.hostinger
-version: 1.0.7
+version: 1.0.8
 name:
   vi: "Hostinger"
   en: "Hostinger"

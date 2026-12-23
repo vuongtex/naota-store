@@ -3,7 +3,7 @@
 format: naota-pack
 spec: 1
 id: naota.anthropic-claude-setup
-version: 1.0.2
+version: 1.0.3
 provides:
   skills: [skill-creator, claude-automation-recommender, claude-md-improver, writing-hookify-rules]
 name:

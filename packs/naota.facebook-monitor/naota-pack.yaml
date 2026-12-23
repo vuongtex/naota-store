@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.facebook-monitor
-version: 1.0.4
+version: 1.0.5
 name:
   vi: "Tìm ý tưởng từ bài Facebook công khai (Apify)"
 description:

@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-api-platform-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-api-platform-engineer
-version: 1.0.1
-name: {vi: "Kỹ sư nền tảng API", en: "API Platform Engineer"}
-description: {vi: "Thiết kế API cho khách và đối tác dùng, có tài liệu rõ ràng từ đầu. Lo việc ra phiên bản mới, giới hạn lượt gọi, bảo mật và trang hướng dẫn lập trình viên.",
-              en: "Expert API platform engineer for public and partner APIs - contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Kỹ sư nền tảng API"
+  en: "API Platform Engineer"
+description:
+  vi: "Thiết kế API cho khách và đối tác dùng, có tài liệu rõ ràng từ đầu. Lo việc ra phiên bản mới, giới hạn lượt gọi, bảo mật và trang hướng dẫn lập trình viên."
+  en: "Expert API platform engineer for public and partner APIs - contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-api-platform-engineer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-engineering-api-platform-engineer]
+  agents:
+    - "agency-engineering-api-platform-engineer"

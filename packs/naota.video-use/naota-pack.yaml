@@ -1,15 +1,27 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.video-use thì sửa theo-goc/naota.video-use.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.video-use
-version: 1.0.2
-name: {vi: "Video Use: Dựng video từ cảnh quay thô", en: "Video Use: Edit raw footage"}
-description: {vi: "Quay xong cứ bỏ hết clip vào một chỗ, nói \"cắt còn 2 phút, bỏ đoạn ngập ngừng\". AI đưa cách cắt cho bạn duyệt rồi mới làm, có phụ đề và màu. Nó nghe lời nói nhờ ElevenLabs, nên cần key và có thể tốn phí. Máy phải có ffmpeg, Python. Của Browser Use.",
-              en: "Drop your clips in one place and say \"make it two minutes, lose the ums\". The AI shows a plan first and cuts only after you agree, then adds captions and colour. It listens through ElevenLabs, so you need a key there and it may cost money. Requires ffmpeg and Python. By Browser Use."}
-author: {name: "Browser Use", url: "https://github.com/browser-use/video-use"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Video Use: Dựng video từ cảnh quay thô"
+  en: "Video Use: Edit raw footage"
+description:
+  vi: "Quay xong cứ bỏ hết clip vào một chỗ, nói \"cắt còn 2 phút, bỏ đoạn ngập ngừng\". AI đưa cách cắt cho bạn duyệt rồi mới làm, có phụ đề và màu. Nó nghe lời nói nhờ ElevenLabs, nên cần key và có thể tốn phí. Máy phải có ffmpeg, Python. Của Browser Use."
+  en: "Drop your clips in one place and say \"make it two minutes, lose the ums\". The AI shows a plan first and cuts only after you agree, then adds captions and colour. It listens through ElevenLabs, so you need a key there and it may cost money. Requires ffmpeg and Python. By Browser Use."
+author:
+  name: "Browser Use"
+  url: "https://github.com/browser-use/video-use"
+license: "MIT"
 homepage: "https://github.com/browser-use/video-use"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "browser-use/video-use", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "browser-use/video-use"
+  ref: "main"
 provides:
-  skills: [video-use, manim-video]
+  skills:
+    - "manim-video"
+    - "video-use"

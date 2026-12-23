@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.unreal-technical-artist thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.unreal-technical-artist
-version: 1.0.1
-name: {vi: "Họa sĩ kỹ thuật Unreal", en: "Unreal Technical Artist"}
-description: {vi: "Làm chất liệu, hiệu ứng Niagara và tự sinh cảnh vật cho game Unreal Engine 5. Đưa tranh vẽ, mô hình của họa sĩ vào game cho đúng và nhẹ.",
-              en: "Unreal Engine visual pipeline specialist - Masters the Material Editor, Niagara VFX, Procedural Content Generation, and the art-to-engine pipeline for UE5 projects"}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.2
+name:
+  vi: "Họa sĩ kỹ thuật Unreal"
+  en: "Unreal Technical Artist"
+description:
+  vi: "Làm chất liệu, hiệu ứng Niagara và tự sinh cảnh vật cho game Unreal Engine 5. Đưa tranh vẽ, mô hình của họa sĩ vào game cho đúng và nhẹ."
+  en: "Unreal Engine visual pipeline specialist - Masters the Material Editor, Niagara VFX, Procedural Content Generation, and the art-to-engine pipeline for UE5 projects"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/game-development/unreal-engine/unreal-technical-artist.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-unreal-technical-artist]
+  agents:
+    - "agency-unreal-technical-artist"

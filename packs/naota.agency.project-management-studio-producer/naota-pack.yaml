@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.project-management-studio-producer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.project-management-studio-producer
-version: 1.0.2
-name: {vi: "Nhà sản xuất điều phối nhiều dự án", en: "Studio Producer"}
-description: {vi: "Công ty bạn chạy năm bảy dự án một lúc và ai cũng kêu thiếu người? Agent xếp dự án nào làm trước, ai vào đâu, tốn bao nhiêu, chỗ nào dễ hỏng, rồi viết thành kế hoạch để cả ban quản lý cùng xem.",
-              en: "Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Nhà sản xuất điều phối nhiều dự án"
+  en: "Studio Producer"
+description:
+  vi: "Công ty bạn chạy năm bảy dự án một lúc và ai cũng kêu thiếu người? Agent xếp dự án nào làm trước, ai vào đâu, tốn bao nhiêu, chỗ nào dễ hỏng, rồi viết thành kế hoạch để cả ban quản lý cùng xem."
+  en: "Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/project-management/project-management-studio-producer.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-project-management-studio-producer]
+  agents:
+    - "agency-project-management-studio-producer"

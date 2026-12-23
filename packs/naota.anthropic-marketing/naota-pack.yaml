@@ -1,15 +1,33 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.anthropic-marketing thì sửa theo-goc/naota.anthropic-marketing.json
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.anthropic-marketing
-version: 1.0.2
-name: {vi: "Claude cho Marketing", en: "Claude for Marketing"}
-description: {vi: "Nói \"tháng sau ra món mới\", AI viết ra kế hoạch, bài đăng, loạt thư gửi khách, rồi cuối đợt gom số xem cái gì được, cái gì không. Nó cũng xem đối thủ nói gì và nhắc khi bài lệch giọng của bạn. 8 skill của Anthropic.",
-              en: "Say \"we launch a new dish next month\" and get the plan, the posts and the customer emails, then a look back at what worked. It also checks what rivals are saying and warns you when a draft does not sound like you. Eight skills by Anthropic."}
-author: {name: "Anthropic", url: "https://github.com/anthropics/knowledge-work-plugins"}
-license: Apache-2.0
+version: 1.0.3
+name:
+  vi: "Claude cho Marketing"
+  en: "Claude for Marketing"
+description:
+  vi: "Nói \"tháng sau ra món mới\", AI viết ra kế hoạch, bài đăng, loạt thư gửi khách, rồi cuối đợt gom số xem cái gì được, cái gì không. Nó cũng xem đối thủ nói gì và nhắc khi bài lệch giọng của bạn. 8 skill của Anthropic."
+  en: "Say \"we launch a new dish next month\" and get the plan, the posts and the customer emails, then a look back at what worked. It also checks what rivals are saying and warns you when a draft does not sound like you. Eight skills by Anthropic."
+author:
+  name: "Anthropic"
+  url: "https://github.com/anthropics/knowledge-work-plugins"
+license: "Apache-2.0"
 homepage: "https://github.com/anthropics/knowledge-work-plugins"
-compat: {app: ">=1.0.0"}
-# Theo repo gốc: tools/theo-goc.py tự dựng skills/ từ repo của tác giả mỗi ngày. Đừng sửa tay, lần chạy sau sẽ ghi đè.
-upstream: {repo: "anthropics/knowledge-work-plugins", ref: "main"}
+compat:
+  app: ">=1.0.0"
+upstream:
+  repo: "anthropics/knowledge-work-plugins"
+  ref: "main"
 provides:
-  skills: [brand-review, campaign-plan, competitive-brief, content-creation, draft-content, email-sequence, performance-report, seo-audit]
+  skills:
+    - "brand-review"
+    - "campaign-plan"
+    - "competitive-brief"
+    - "content-creation"
+    - "draft-content"
+    - "email-sequence"
+    - "performance-report"
+    - "seo-audit"

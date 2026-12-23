@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.slack
-version: 1.0.2
+version: 1.0.3
 license: MIT
 author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
