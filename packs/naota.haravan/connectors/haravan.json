@@ -1,12 +1,11 @@
 {
   "id": "haravan",
-  "category": "Bán hàng",
   "name": "Haravan",
+  "description": "Hỏi về đơn hàng, doanh thu, hàng sắp hết và khách mua của shop trên Haravan. Khi bạn cho phép, NAOTA sửa được giá, sản phẩm, tồn kho, thông tin khách và xử lý đơn. Mỗi mã chỉ dùng cho một shop.",
+  "category": "Bán hàng",
   "icon": "assets/haravan.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Hỏi Naota: món nào sắp hết cần đặt thêm, đơn mất mấy ngày mới xong, nhóm khách nào hay mua lại. Nó lấy số từ shop Haravan để trả lời. Bạn lập ứng dụng riêng, tick quyền đọc rồi chép mã Access Token sang. Máy cần có Node.js 18.",
-  "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, sản phẩm, khách, tồn kho, giao dịch và các báo cáo. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA sản phẩm, biến thể, khách hàng, trang nội dung, và CHỈNH SỐ TỒN KHO thật của shop.\n\nToàn quyền: thêm việc tạo, sửa, xác nhận, đóng và HUỶ ĐƠN; ghi GIAO DỊCH THANH TOÁN; xoá sản phẩm, khách, trang.\nHai thứ cần cẩn thận nhất là webhook và script tag. Webhook đẩy dữ liệu đơn và khách ra một địa chỉ bên ngoài. Script tag cài mã JavaScript vào website bán hàng, và mã đó chạy trên máy của MỌI người vào xem.\n\nChỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=18"
   },
@@ -20,67 +19,143 @@
     "all"
   ],
   "transport": "stdio",
-  "ngoai_le_ban_chinh_thuc": "Tác giả haravan-mcp (pluginmd) chưa đưa gói nào lên npm. Gói này lại phải dịch TypeScript lúc cài, nên npx không lấy thẳng từ GitHub được. Vì vậy kho tự dựng gói một lần từ commit đã ghim trong mcp/nguon.json, rồi chạy tệp .tgz đó (cách dựng ở tools/mcp_dong_goi.py).",
   "tool_meta": {
     "danger": [
-      "*orders_*", "*script_tags_*", "*transactions_*", "*webhooks_*", "haravan_orders_assign", "*cancel*",
-      "haravan_orders_cancel", "haravan_orders_close", "haravan_orders_confirm", "haravan_orders_create", "haravan_script_tags_create", "haravan_transactions_create",
-      "*delete*", "haravan_customer_addresses_delete", "haravan_customers_delete", "haravan_pages_delete", "haravan_products_delete", "haravan_script_tags_delete",
-      "haravan_orders_open", "haravan_webhooks_subscribe", "haravan_webhooks_unsubscribe", "haravan_orders_update"
+      "*orders_*",
+      "*script_tags_*",
+      "*transactions_*",
+      "*webhooks_*",
+      "haravan_orders_assign",
+      "*cancel*",
+      "haravan_orders_cancel",
+      "haravan_orders_close",
+      "haravan_orders_confirm",
+      "haravan_orders_create",
+      "haravan_script_tags_create",
+      "haravan_transactions_create",
+      "*delete*",
+      "haravan_customer_addresses_delete",
+      "haravan_customers_delete",
+      "haravan_pages_delete",
+      "haravan_products_delete",
+      "haravan_script_tags_delete",
+      "haravan_orders_open",
+      "haravan_webhooks_subscribe",
+      "haravan_webhooks_unsubscribe",
+      "haravan_orders_update"
     ],
     "write": [
-      "haravan_customer_addresses_create", "haravan_customers_create", "haravan_pages_create", "haravan_products_create", "haravan_variants_create", "haravan_customer_addresses_set_default",
-      "haravan_inventory_adjust_or_set", "haravan_customer_addresses_update", "haravan_customers_update", "haravan_pages_update", "haravan_products_update", "haravan_variants_update",
+      "haravan_customer_addresses_create",
+      "haravan_customers_create",
+      "haravan_pages_create",
+      "haravan_products_create",
+      "haravan_variants_create",
+      "haravan_customer_addresses_set_default",
+      "haravan_inventory_adjust_or_set",
+      "haravan_customer_addresses_update",
+      "haravan_customers_update",
+      "haravan_pages_update",
+      "haravan_products_update",
+      "haravan_variants_update",
       "*"
     ],
     "read": [
-      "haravan_inventory_adjustments_count", "haravan_customers_count", "haravan_orders_count", "haravan_products_count", "haravan_variants_count", "haravan_customer_addresses_get",
-      "haravan_inventory_adjustments_get", "haravan_articles_get", "haravan_customers_get", "haravan_locations_get", "haravan_orders_get", "haravan_pages_get",
-      "haravan_products_get", "haravan_shipping_rates_get", "haravan_shop_get", "haravan_transactions_get", "haravan_users_get", "haravan_variants_get",
-      "haravan_customers_groups", "hrv_inventory_health", "hrv_inventory_imbalance", "haravan_customer_addresses_list", "haravan_inventory_adjustments_list", "haravan_articles_list",
-      "haravan_blogs_list", "haravan_customers_list", "haravan_locations_list", "haravan_orders_list", "haravan_pages_list", "haravan_products_list",
-      "haravan_script_tags_list", "haravan_transactions_list", "haravan_users_list", "haravan_variants_list", "haravan_webhooks_list", "haravan_inventory_locations",
-      "hrv_stock_reorder_plan", "hrv_top_products", "haravan_customers_search", "hrv_customer_segments", "hrv_orders_summary", "hrv_order_cycle_time"
+      "haravan_inventory_adjustments_count",
+      "haravan_customers_count",
+      "haravan_orders_count",
+      "haravan_products_count",
+      "haravan_variants_count",
+      "haravan_customer_addresses_get",
+      "haravan_inventory_adjustments_get",
+      "haravan_articles_get",
+      "haravan_customers_get",
+      "haravan_locations_get",
+      "haravan_orders_get",
+      "haravan_pages_get",
+      "haravan_products_get",
+      "haravan_shipping_rates_get",
+      "haravan_shop_get",
+      "haravan_transactions_get",
+      "haravan_users_get",
+      "haravan_variants_get",
+      "haravan_customers_groups",
+      "hrv_inventory_health",
+      "hrv_inventory_imbalance",
+      "haravan_customer_addresses_list",
+      "haravan_inventory_adjustments_list",
+      "haravan_articles_list",
+      "haravan_blogs_list",
+      "haravan_customers_list",
+      "haravan_locations_list",
+      "haravan_orders_list",
+      "haravan_pages_list",
+      "haravan_products_list",
+      "haravan_script_tags_list",
+      "haravan_transactions_list",
+      "haravan_users_list",
+      "haravan_variants_list",
+      "haravan_webhooks_list",
+      "haravan_inventory_locations",
+      "hrv_stock_reorder_plan",
+      "hrv_top_products",
+      "haravan_customers_search",
+      "hrv_customer_segments",
+      "hrv_orders_summary",
+      "hrv_order_cycle_time"
     ]
   },
   "ghi_da_can_nhac": [
     "haravan_orders_count",
     "haravan_orders_get",
     "haravan_orders_list",
-    "hrv_stock_reorder_plan",
+    "hrv_order_cycle_time",
     "hrv_orders_summary",
-    "hrv_order_cycle_time"
+    "hrv_stock_reorder_plan"
   ],
-  "ghi_chu_tool_meta": "Chạy kèm --tools all để mở cả 70 tool của haravan-mcp 0.1.0 (để mặc định thì MCP chỉ mở 17 tool đọc). Mở hết là để mức quyền của Naota quyết định chặn gì, không dựa vào bộ lọc của MCP. Các mẫu `*orders_*`, `*webhooks_*`, `*script_tags_*` trong danger chỉ bắt tool KHÔNG có tên trong nhóm read, nên tool đơn hàng mà bản sau thêm vào sẽ tự vào danger.",
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "access_token",
         "env": "HARAVAN_ACCESS_TOKEN",
-        "label": "Access Token của ứng dụng riêng",
-        "placeholder": "Dán Access Token vào đây..."
+        "label": "Mã truy cập của shop (Haravan ghi là Token)",
+        "placeholder": "Dán nguyên mã, không thêm dấu cách"
       }
     ],
+    "guide_url": "https://docs.haravan.com/docs/tutorials/authentication/private-app-authentication/",
+    "guide": "Bạn cần đăng nhập Haravan bằng tài khoản chủ cửa hàng.\n1. Mở partners.haravan.com/apps và chọn đúng shop muốn nối.\n2. Bấm Create App, đặt tên dễ nhớ. Ô Redirect Url: có tên miền thì điền tên miền, chưa có thì để localhost.\n3. Mở ứng dụng vừa tạo, vào Private Token, bấm Create Private Token. Chọn những phần NAOTA được đụng tới.\n4. Mở mã vừa tạo, chép dòng Token rồi dán vào NAOTA. Haravan có thể hỏi lại mật khẩu của bạn, chỉ nhập trên trang Haravan.\nApp Id và App Secret không phải mã này, không dán vào đây.",
     "steps": [
       {
-        "text": "Vào trang quản trị Haravan, chọn Ứng dụng > Ứng dụng riêng, bấm Tạo ứng dụng riêng."
+        "text": "Đăng nhập trang ứng dụng của Haravan bằng tài khoản chủ cửa hàng. Tài khoản nhân viên không tạo được mã. Có nhiều shop thì chọn đúng shop muốn nối, vì mã chỉ dùng cho shop đó.",
+        "link": "https://partners.haravan.com/apps",
+        "link_label": "Mở trang ứng dụng Haravan"
       },
       {
-        "text": "Đặt tên rồi chọn quyền. Chỉ cần xem số liệu thì tick quyền đọc cho đơn hàng, sản phẩm, khách hàng, tồn kho và cửa hàng."
+        "text": "Bấm Create App. Đặt tên dễ nhớ, ví dụ: NAOTA xem shop. Ô Redirect Url hỏi tên miền của ứng dụng, chưa có tên miền thì để localhost. Bấm Create."
       },
       {
-        "text": "Bấm Lưu, sao chép Access Token, dán vào ô bên dưới rồi bấm Kết nối.",
-        "link_label": "Xem MCP Haravan",
-        "link": "https://github.com/pluginmd/Haravan-MCP"
+        "text": "Mở ứng dụng vừa tạo, vào Private Token, bấm Create Private Token. Tới đây bạn tự chọn NAOTA được đụng vào đâu. Mới dùng thì chọn quyền xem cho cửa hàng, đơn hàng, sản phẩm, tồn kho và khách. Sau này cần NAOTA sửa phần nào thì tạo mã mới có thêm quyền đó, rồi dán thay mã cũ. Đừng bỏ phần cửa hàng, NAOTA cần nó để thử kết nối."
+      },
+      {
+        "text": "Bấm Create rồi mở mã vừa tạo. Haravan có thể hỏi lại mật khẩu trước khi cho xem mã, bạn chỉ nhập mật khẩu trên trang Haravan. Chép dòng Token và dán vào ô bên dưới. App Id và App Secret là thứ khác, đừng dán nhầm."
+      },
+      {
+        "text": "Không thấy các nút trên? Một số shop tạo mã ngay trong trang quản trị: vào Ứng dụng, chọn Ứng dụng riêng (Private apps), tạo ứng dụng mới, chọn quyền, lưu lại rồi chép Token.",
+        "link": "https://docs.haravan.com/docs/tutorials/authentication/private-app-authentication/",
+        "link_label": "Xem hướng dẫn của Haravan"
       }
-    ],
-    "guide_url": "https://github.com/pluginmd/Haravan-MCP",
-    "guide": "Chỉ làm một lần, trong trang quản trị Haravan:\n1. Mở Ứng dụng > Ứng dụng riêng (Private apps), bấm Tạo ứng dụng riêng.\n2. Đặt tên dễ nhớ, ví dụ 'Naota', rồi chọn quyền. Nếu chỉ muốn xem số liệu, chỉ tick quyền đọc (read) ở các mục đơn hàng, sản phẩm, khách hàng, tồn kho, cửa hàng.\n3. Bấm Lưu, sao chép Access Token và dán vào ô bên dưới.\n\nQuyền tick bên Haravan là lớp khoá thứ hai. Chỉ tick quyền đọc thì Naota để mức nào cũng không sửa được gì.\n\nAccess Token xem được mọi thứ mà quyền đã tick cho phép. Lỡ để lộ thì xoá ứng dụng riêng đó và tạo ứng dụng mới."
+    ]
   },
   "validate": {
     "args": {},
     "tool": "haravan_shop_get",
-    "label_paths": ["shop.name", "name", "data.shop.name"]
-  }
+    "label_paths": [
+      "shop.name",
+      "name",
+      "data.shop.name"
+    ]
+  },
+  "ghi_chu_tool_meta": "Đơn hàng, giao dịch tiền, webhook và script tag: mọi thao tác thay đổi đều ở mức cao nhất vì khó gỡ lại hoặc chạm tới người ngoài. Các tool đọc của những nhóm này được ghi tên đầy đủ trong read.",
+  "ngoai_le_ban_chinh_thuc": "Tác giả pluginmd (cộng đồng, không phải Haravan) chưa phát hành chương trình này trên npm. Kho NAOTA đóng gói lại từ một commit cố định của tác giả, nên địa chỉ tải trỏ về kho.",
+  "risk": "Nên bắt đầu ở mức Chỉ xem. Mức này đủ để hỏi số đơn, hàng tồn và khách mua.\n\nChỉ xem: NAOTA chỉ dùng các lệnh đọc. Nó vẫn thấy được tên khách, số điện thoại, địa chỉ và đơn hàng. Phần nó đọc sẽ được gửi tới mô hình AI bạn đang dùng để trả lời.\n\nViết nháp: tên là nháp nhưng NAOTA sửa thẳng vào shop thật, gồm sản phẩm, giá, số tồn kho, thông tin khách và trang nội dung. Ghi nhầm giá thì khách có thể đặt mua theo giá sai. Ghi nhầm tồn kho thì shop có thể bán món đã hết.\n\nĐược làm hết: với đơn và khách, NAOTA tạo, sửa, xác nhận, hủy đơn, ghi nhận giao dịch tiền và xóa được cả khách. Nó cũng cài được việc tự chuyển đơn mới sang nơi khác. Ví dụ cài nhầm chỗ: chị Lan vừa đặt hàng xong, tên và số điện thoại của chị đã nằm ở máy của người lạ, và các đơn sau cũng vậy cho tới khi bạn gỡ ra. Với web shop, NAOTA xóa được sản phẩm, xóa trang và thêm thứ mới chạy trên trang bán hàng. Ví dụ thêm nhầm: khách mở web lúc tối thì thấy một khung quảng cáo lạ che mất nút đặt hàng, còn bạn đến sáng mới biết. Chỉ chọn mức này khi bạn thật sự cần, xong việc thì hạ xuống.\n\nAi có mã này thì làm được mọi việc mã cho phép. Đừng gửi mã qua tin nhắn. Nghi bị lộ thì vào Haravan xóa mã đó và tạo mã khác."
 }

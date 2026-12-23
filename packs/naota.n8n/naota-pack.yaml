@@ -2,12 +2,22 @@ format: naota-pack
 spec: 1
 id: naota.n8n
 version: 1.0.5
-name: {vi: "n8n"}
+name:
+  vi: n8n
+  en: n8n
 description:
-  vi: "Hỏi \"đêm qua luồng nào chạy lỗi, vì sao\" hay nhờ Naota dựng một luồng mới trong n8n. Lấy token ở Settings > MCP Access. Để Naota bấm chạy thì phải mở Toàn quyền: luồng chạy có thể gửi thư, đăng bài, tốn tiền, và không quay lại được."
-author: {name: Naota}
+  vi: >-
+    Biết quy trình n8n nào đang lỗi mà không phải mở từng cái ra xem. Nhờ NAOTA
+    tìm chỗ hỏng, sửa hoặc dựng quy trình mới bằng lời nói. Lúc mới nối, NAOTA
+    chỉ được xem. Muốn cho chạy quy trình, bạn phải tự nâng quyền.
+  en: >-
+    Find out which n8n workflow failed and why, then ask NAOTA to fix it or
+    build a new one in plain words. New connections can only look. Running a
+    workflow needs a higher level that you choose yourself.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/n8n.json]
+  connectors:
+    - connectors/n8n.json

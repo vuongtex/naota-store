@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.google-search-console
 version: 1.0.6
-name: {vi: "Google Search Console"}
+name:
+  vi: "Google Search Console"
+  en: "Google Search Console"
 description:
-  vi: "Khách tìm chữ gì thì thấy web của bạn? Bài nào được bấm nhiều, bài nào hiện ra mà không ai bấm? Naota đọc Search Console rồi chỉ chỗ nên sửa. Mức có sẵn là chỉ đọc. Cần Node.js 18 và tệp khoá service account của Google."
-author: {name: Naota}
+  vi: "Biết khách tìm gì trên Google thì gặp web của bạn, trang nào tụt lượt bấm, trang nào chưa lên Google. Chỉ xem số liệu, không sửa web và không xin Google đưa trang lên được. Những ngày gần nhất có thể chưa đủ số."
+  en: "See what people type into Google before they find your site, which pages are losing clicks and which are not on Google yet. It only reads: it cannot change your site or ask Google to index a page. The latest days may be incomplete."
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/google-search-console.json]
+  connectors:
+    - connectors/google-search-console.json

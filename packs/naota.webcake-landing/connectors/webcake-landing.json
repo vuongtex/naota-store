@@ -1,23 +1,28 @@
 {
   "id": "webcake-landing",
+  "name": "Webcake Landing (chạy trên máy cài NAOTA)",
+  "description": "Nói món cần bán, NAOTA dựng trang bán hàng hoặc trang nhận đăng ký trong tài khoản Webcake của bạn. Bạn cũng có thể nhờ tìm trang cũ, đổi giá, thay ảnh, thêm một phần mới. Trang vẫn mở được trong Webcake để bạn tự chỉnh.",
   "category": "Marketing",
-  "name": "Webcake Landing",
+  "group": "webcake",
+  "group_line": "Hợp với shop có máy bật suốt ngày để NAOTA làm trang, và chủ shop muốn tự giữ chìa khóa tài khoản Webcake của mình.",
   "icon": "assets/webcake.jpg",
   "status": "ready",
   "default_perm": "safe",
-  "group": "webcake",
-  "group_line": "Chạy ngay trên máy bạn: dán JWT, token ở lại trên máy và gửi thẳng tới Webcake, không đi qua máy chủ nào khác. Máy cần có Node.js.",
-  "description": "Tả trang bạn muốn, ví dụ \"trang bán nồi chiên, có nút đặt hàng\", Naota dựng lên Webcake rồi sửa theo lời bạn. Đăng cho khách xem thì phải mở Toàn quyền. Cần Node.js và mã JWT lấy ở webcake.io. Giữ mã đó kín như mật khẩu.",
-  "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang có sẵn.\n\nToàn quyền: thêm việc ĐĂNG trang ra công khai, và dùng lệnh api_call: lệnh này gọi được gần như mọi chức năng của tài khoản Webcake. Trang đã đăng thì người ngoài vào xem được ngay.\n\nGiữ JWT kỹ như mật khẩu, vì có nó là vào thẳng tài khoản Webcake của bạn.",
   "requires": {
     "node": ">=18"
   },
   "command": "npx",
-  "args": ["-y", "webcake-landing-mcp@latest"],
+  "args": [
+    "-y",
+    "webcake-landing-mcp@latest"
+  ],
   "lenh_cu": [
     {
       "command": "npx",
-      "args": ["-y", "webcake-landing-mcp"]
+      "args": [
+        "-y",
+        "webcake-landing-mcp"
+      ]
     }
   ],
   "transport": "stdio",
@@ -26,16 +31,42 @@
   },
   "tool_meta": {
     "danger": [
-      "publish_*", "api_call", "*publish*", "*delete*", "*domain*"
+      "publish_*",
+      "api_call",
+      "*publish*",
+      "*delete*",
+      "*domain*"
     ],
     "write": [
-      "new_element", "ingest_html", "ingest_url", "upload_images", "layout", "create_page",
-      "patch_page", "update_page", "add_section", "new_page_skeleton", "clone_page", "*"
+      "new_element",
+      "ingest_html",
+      "ingest_url",
+      "upload_images",
+      "layout",
+      "create_page",
+      "patch_page",
+      "update_page",
+      "add_section",
+      "new_page_skeleton",
+      "clone_page",
+      "*"
     ],
     "read": [
-      "api_find", "api_get", "find_pages", "get_element", "get_generation_guide", "get_icon_svg",
-      "get_page", "get_page_schema", "list_elements", "list_organizations", "list_pages", "search_images",
-      "validate_page", "render_preview", "review_clone"
+      "api_find",
+      "api_get",
+      "find_pages",
+      "get_element",
+      "get_generation_guide",
+      "get_icon_svg",
+      "get_page",
+      "get_page_schema",
+      "list_elements",
+      "list_organizations",
+      "list_pages",
+      "search_images",
+      "validate_page",
+      "render_preview",
+      "review_clone"
     ]
   },
   "auth": {
@@ -44,23 +75,45 @@
       {
         "key": "api_key",
         "env": "WEBCAKE_JWT",
-        "label": "JWT (API key) của Webcake",
-        "placeholder": "Dán JWT lấy từ webcake.io..."
+        "label": "Mã đăng nhập Webcake (đoạn sau chữ jwt= trong link)",
+        "placeholder": "Dán riêng đoạn mã, không dán cả link"
       },
       {
         "key": "org_id",
         "env": "WEBCAKE_ORG_ID",
-        "label": "Org ID (không bắt buộc, dùng khi tài khoản có nhiều tổ chức)",
-        "placeholder": "Chỉ có 1 tổ chức thì để trống",
-        "optional": true
+        "optional": true,
+        "label": "Mã tổ chức (bỏ trống cũng được)",
+        "placeholder": "Chỉ điền khi tài khoản có nhiều tổ chức"
       }
     ],
     "guide_url": "https://docs.pancake.biz/landing/st-f7/st-p3?lang=vi",
-    "guide": "Mở webcake.io > Cài đặt > Mã truy cập > Tạo API keys (JWT), sao chép rồi dán vào đây.\n\nGiữ JWT kỹ như mật khẩu."
+    "guide": "Bạn cần một đoạn mã để NAOTA vào được tài khoản Webcake của mình.\n\n1. Đăng nhập Webcake, mở webcake.io/mcp-remote rồi bấm Copy.\n2. Trong link vừa chép, chỉ lấy phần sau chữ jwt=. Gặp dấu & thì dừng ngay trước nó.\n3. Dán phần đó vào ô mã đăng nhập. Ô mã tổ chức để trống nếu bạn không rõ.\n\nĐừng gửi cả link cho ai. Mã có hạn, khoảng 90 ngày theo tài liệu trên GitHub của công cụ. Hết hạn thì lấy mã mới theo cách trên.\n\nMáy cài NAOTA phải có Node.js 18 trở lên. Chưa có thì tải ở nodejs.org. Lần chạy đầu cần có mạng để máy tải công cụ về, nên có thể phải chờ một lúc.",
+    "steps": [
+      {
+        "text": "Đăng nhập Webcake bằng đúng tài khoản đang giữ các trang bán hàng của bạn, rồi mở trang lấy link kết nối. Bấm nút Copy ở đó.",
+        "link": "https://webcake.io/mcp-remote",
+        "link_label": "Mở trang lấy link"
+      },
+      {
+        "text": "Dán link vừa chép vào chỗ ghi chú riêng của bạn. Tìm chữ jwt= rồi chép phần đứng sau nó. Nếu phía sau có dấu & thì dừng ngay trước dấu đó. Ví dụ link có đoạn ?jwt=abc123&session_id=xyz789 thì bạn chỉ lấy abc123. Đừng gửi cả link cho ai, vì trong đó có mã vào tài khoản của bạn."
+      },
+      {
+        "text": "Dán phần vừa lấy vào ô mã đăng nhập bên dưới rồi xóa ghi chú kia đi. Ô mã tổ chức cứ để trống. Nếu tài khoản có nhiều tổ chức, kết nối xong bạn hỏi NAOTA danh sách tổ chức và nói muốn làm ở đâu."
+      },
+      {
+        "text": "Thử một câu dễ trước: \"Liệt kê các trang Webcake của tôi\". Thấy đúng tên trang là được. Mã có hạn, khoảng 90 ngày theo tài liệu trên GitHub của công cụ. Khi NAOTA không vào được Webcake nữa, bạn làm lại từ bước đầu để lấy mã mới."
+      }
+    ]
   },
   "validate": {
     "args": {},
     "tool": "list_organizations",
-    "label_paths": ["organizations.0.name", "data.0.name", "0.name", "name"]
-  }
+    "label_paths": [
+      "organizations.0.name",
+      "data.0.name",
+      "0.name",
+      "name"
+    ]
+  },
+  "risk": "Trước khi dán mã, bạn nên biết:\n\nMã này mở được tài khoản Webcake của bạn, giống như mật khẩu. Chỉ dán vào ô bên dưới, đừng gửi cho ai và đừng dán vào khung chat.\n\nKết nối mới chỉ xem được, chưa sửa gì. Khi bạn nâng lên Viết nháp, NAOTA tạo trang mới và lưu thay đổi vào trang đang có, kể cả trang bạn đang chạy quảng cáo. Đó là trang thật trong Webcake, không phải bản chép riêng. Trang mới còn có một link xem thử, ai có link cũng có thể mở trong khoảng mười phút.\n\nChọn mức nào:\n- Chỉ xem: tìm trang, đọc trang, kiểm tra lỗi. Mức này vẫn đọc được tên, số điện thoại khách để lại trong biểu mẫu.\n- Viết nháp: thêm việc tạo trang, sửa trang, tải ảnh lên Webcake.\n- Được làm hết: thêm việc đăng trang lên tên miền cho khách thấy, và chạy các lệnh khác của Webcake. Đăng nhầm giá hay nhầm số điện thoại thì khách thấy ngay.\n\nCông cụ này từ chối xóa trang, gỡ tên miền, xóa thông tin khách đã gửi qua biểu mẫu, xử lý tiền gói Webcake và thay đổi thành viên. Nhưng nó vẫn có thể ghi đè nội dung cũ. Trước khi nhờ sửa trang quan trọng, hãy giữ lại một bản sao.\n\nSau mỗi lần sửa, bạn nên tự mở trang, xem lại giá, số điện thoại và điền thử biểu mẫu đặt hàng."
 }

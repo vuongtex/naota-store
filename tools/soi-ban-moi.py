@@ -1,328 +1,777 @@
-"""Start the NEWEST release of every third-party MCP and check the tool names it really serves.
+"""Soi bản mới nhất của các MCP bên thứ ba mà kho cho máy khách chạy.
 
-    NAOTA_OS_DIR=../naota python tools/soi-ban-moi.py
-    python tools/soi-ban-moi.py --chi-chinh-chu                 # only the hosted first-party MCPs
-    python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat   # store the reviewed set afterwards
+Khách luôn nhận bản mới nhất của hãng. Lệnh này hỏi bản đó có những tool nào, rồi hỏi NAOTA sẽ xếp từng tool vào hạng
+gì. Tool nguy hiểm mà bị xếp nhẹ thì báo đỏ.
 
-Needs the network plus `npx` and `uvx`. CI runs it once a day (`.github/workflows/kiem-tra.yml`).
-
-The problem it guards against
------------------------------
-Since 2026-10-05 a connector that launches a third-party MCP follows the vendor's newest official
-build (`@latest`, see `ban_chinh_thuc.py`). So the day a vendor ships, every machine runs the new
-build, including any tool the template has never classified. Naota's `mcp_catalog.classify` puts
-an undeclared tool whose name has no write hint into the READ group, which means it runs at the
-Read only level. That happened for real: `workspace-mcp` 2.x added `run_script_function` (runs an
-Apps Script) and Naota treated it as a read.
-
-`kiem-tra.py` only sees the tools a template DECLARES. This script asks the newest build which
-tools it HAS, classifies each one with Naota's own `classify`, and applies the same name rules
-(`luat_ten_tool.py`):
-
-- RED: a tool that sounds like money, or like deleting / acting on the outside world, that Naota
-  does not put in the danger group (unless the template lists it under `ghi_da_can_nhac`). Fix it
-  by declaring the tool in the template's `tool_meta` and releasing a new pack version.
-- WARNING: an MCP that would not start without a login (some ask for credentials at boot), and
-  undeclared tools that land in the read group only because of a name guess, for a quick look.
-
-Hosted first-party MCPs (GitHub) cannot be started without a login. For those the tool list comes
-from the vendor's newest release source, read by `chinh_chu.py`; the same rules apply, plus the
-vendor's own read/write/destructive labels, and the run is red when that list differs from the
-set the store has reviewed.
+    NAOTA_OS_DIR=<thư mục mã NAOTA> python tools/soi-ban-moi.py
 """
-from fnmatch import fnmatch
+import argparse
+import atexit
+import base64
+import contextlib
+import ctypes
+import importlib
+import json
+import os
+import queue
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from collections import deque
+from fnmatch import fnmatchcase
 from pathlib import Path
-import json, os, shutil, subprocess, sys, tempfile, threading  # noqa: E401
+from typing import NamedTuple
 
-_CONG_CU = Path(__file__).resolve().parent
-sys.path.insert(0, str(_CONG_CU))  # sibling modules in tools/
-from luat_ten_tool import _khop, PHA, TIEN  # noqa: E402 (needs the path above)
-from ban_chinh_thuc import LENH  # noqa: E402 (needs the path above)
-import mcp_dong_goi  # noqa: E402 (needs the path above)
-import chinh_chu  # noqa: E402 (needs the path above)
+import ban_chinh_thuc
+import chinh_chu
+import luat_ten_tool
+import mcp_dong_goi
 
-GOC = _CONG_CU.parent  # the store checkout
-# The first run of npx / uvx downloads the package, so allow plenty of time.
-_HAN_GIAY = 180
-_TRANG_TOI_DA = 50  # tools/list pages per server before we stop asking
-
-# A FAKE Google service account: the right shape, an empty key. Some servers refuse to boot
-# without one even just to list tools; it can never sign in anywhere.
-_TAI_KHOAN_GIA = json.dumps({
-    "type": "service_account",
-    "client_id": "1",
-    "client_email": "soi@naota-soi.iam.gserviceaccount.com",
-    "project_id": "naota-soi",
-    "private_key_id": "x",
-    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIB\n-----END PRIVATE KEY-----\n",
-    "token_uri": "https://oauth2.googleapis.com/token",
-})
+KHO = Path(__file__).resolve().parent.parent
+WIN = os.name == "nt"
+HAN_MAC_DINH = 300  # lần đầu còn phải tải gói về
+NHIEU_TRANG_NHAT = 100
+DONG_DAI_NHAT = 8 * 2**20
+HANG = ("read", "write", "danger")  # nhẹ tới nặng, theo cách gọi của NAOTA
 
 
-def _nap_classify():
-    """Import `classify` from the Naota checkout named by NAOTA_OS_DIR (default ../naota)."""
-    naota = Path(os.environ.get("NAOTA_OS_DIR") or GOC.parent / "naota").resolve()
-    may_chu = naota / "server"
-    if not (may_chu / "mcp_catalog.py").is_file():
-        sys.exit(f"không tìm thấy mã NAOTA ở {naota}: đặt biến NAOTA_OS_DIR chỉ tới bản NAOTA")
-    os.environ.setdefault("NAOTA_STATE_DIR", tempfile.mkdtemp(prefix="naota-soi-"))
-    sys.path.insert(0, str(may_chu))
-    from mcp_catalog import classify
-    return classify
+class Tool(NamedTuple):
+    ten: str
+    nhan: str | None = None  # chỉ MCP chính hãng mới có
+    schema: tuple = ()
 
 
-def _env_gia(con, thu_muc):
-    """Environment with a FAKE value for every login field of the template. Values are junk on
-    purpose, so no real API can ever be reached with them."""
-    env = dict(os.environ)
-    for o in ((con.get("auth") or {}).get("fields") or []):
-        bien = o.get("env")
-        if not bien:
-            continue
-        if o.get("file"):
-            tep = Path(thu_muc) / f"{bien}.json"
-            tep.write_text(_TAI_KHOAN_GIA, encoding="utf-8")
-            env[bien] = str(tep)
-        elif bien.upper().endswith("_URL"):
-            # A few servers validate URL fields at boot (Sapo: SAPO_STORE_URL).
-            env[bien] = "https://naota-soi-gia.invalid"
-        else:
-            env[bien] = "naota-soi-gia"
-    return env
+class YeuCau(NamedTuple):
+    can: str
+    bo_qua_duoc: bool  # ghi_da_can_nhac có gỡ được không
+    vi: str
 
 
-class _PhienMcp:
-    """One stdio MCP process, spoken to with newline-delimited JSON-RPC."""
-
-    def __init__(self, lenh, env):
-        self.p = subprocess.Popen(lenh, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.PIPE, text=True, env=env)
-        self._stderr = []
-        threading.Thread(target=lambda: self._stderr.append(self.p.stderr.read()),
-                         daemon=True).start()
-        self._hen_gio = threading.Timer(_HAN_GIAY, self.p.kill)
-        self._hen_gio.start()
-
-    def gui(self, goi):
-        self.p.stdin.write(json.dumps(goi) + "\n")
-        self.p.stdin.flush()
-
-    def hoi(self, so, method, params):
-        """Send a request and wait for the reply with id `so`. `(reply, "")` or `(None, why)`."""
-        self.gui({"jsonrpc": "2.0", "id": so, "method": method, "params": params})
-        for dong in self.p.stdout:
-            try:
-                tra = json.loads(dong)
-            except ValueError:
-                continue  # servers sometimes log to stdout
-            if isinstance(tra, dict) and tra.get("id") == so:
-                return tra, ""
-        self.p.wait()
-        cuoi = (self._stderr[0] if self._stderr else "").strip().splitlines()
-        return None, f"thoát với mã {self.p.returncode}: {(cuoi[-1] if cuoi else '')[:300]}"
-
-    def dong(self):
-        self._hen_gio.cancel()
-        self.p.kill()
+class KhongMoDuoc(Exception):
+    pass
 
 
-def liet_ke_tool(con):
-    """`(sorted tool names, "")`, or `(None, reason)` when the server cannot be listed. Runs the
-    template's command with fake credentials (see `_env_gia`)."""
-    lenh = shutil.which(con["command"]) or con["command"]
-    # Store-built MCPs (`mcp/`): run the file in THIS checkout rather than the URL on main, so a
-    # pull request that adds a new file gets that very file checked before it is merged.
-    tai_cho = str(mcp_dong_goi.THU_MUC) + os.sep
-    args = [str(a).replace(mcp_dong_goi.URL_GOC, tai_cho) for a in con.get("args") or []]
-    phien = _PhienMcp([lenh] + args, _env_gia(con, tempfile.mkdtemp(prefix="naota-soi-env-")))
-    try:
-        tra, loi = phien.hoi(1, "initialize", {
-            "protocolVersion": "2025-06-18", "capabilities": {},
-            "clientInfo": {"name": "naota-store-soi", "version": "1"}})
-        if tra is None:
-            return None, loi
-        phien.gui({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        ten, trang = set(), None
-        for i in range(_TRANG_TOI_DA):
-            tra, loi = phien.hoi(2 + i, "tools/list", {"cursor": trang} if trang else {})
-            if tra is None:
-                return None, loi
-            ket_qua = tra.get("result") or {}
-            ten.update(t["name"] for t in ket_qua.get("tools") or [])
-            trang = ket_qua.get("nextCursor")
-            if not trang:
-                break
-        return sorted(ten), ""
-    except OSError as e:  # includes a broken pipe when the server dies early
-        return None, str(e)
-    finally:
-        phien.dong()
+# ================================================================ màn hình
+
+def noi(cau=""):
+    """In đúng một dòng. Mọi chữ ra màn hình đi qua đây, vì tên tool và câu lỗi là do người lạ viết."""
+    cau = "".join(c if c.isprintable() else " " for c in cau).replace("##[", "# #[")
+    # GitHub hiểu dòng mở đầu bằng "::" là một lệnh, kể cả khi có dấu cách ở trước.
+    print("| " + cau if cau.lstrip().startswith("::") else cau, flush=True)
 
 
-def soi_ten(classify, con, nhan_goi, ten, nhan=None):
-    """`(red lines, undeclared tools guessed as read)` for the REAL tool names of one MCP.
-
-    `nhan` is the vendor's own `{tool: label}` when there is one (see `chinh_chu.py`). It beats
-    every name rule. The case that taught us: GitHub's `hide_issue_comment` has no write word in
-    its name, so Naota filed it as a read, while GitHub itself marks it as not read-only."""
-    meta = dict(con.get("tool_meta") or {})
-    da_can_nhac = {str(x) for x in con.get("ghi_da_can_nhac") or []}
-    mau_khai = [str(m).lower() for nhom in ("read", "write", "danger") for m in meta.get(nhom) or []]
-    nhan = nhan or {}
-    do, doan_doc = [], []
-    for t in ten:
-        # Classify with args={} as in a REAL call. With args=None a gateway tool (`call_rules`)
-        # or a multi-action tool (`arg_rules`) is treated as read so it can be listed; a real
-        # call without its command argument falls to the fail-closed class instead.
-        nhom = classify(con, t, {})
-        if nhom == "danger":
-            continue
-        cua_ho = nhan.get(t, "?")
-        if _khop(t, TIEN):
-            do.append(f"{nhan_goi}: tool '{t}' dính tới TIỀN nhưng Naota đang để ở nhóm {nhom}")
-        elif nhom == "read" and cua_ho in ("write", "destructive"):
-            do.append(f"{nhan_goi}: tool '{t}' bị Naota xếp vào nhóm đọc (chạy được ở mức Chỉ đọc) "
-                      f"trong khi bên chính chủ ghi rõ nó KHÔNG chỉ đọc. Hãy khai nó trong tool_meta")
-        elif t not in da_can_nhac and (cua_ho == "destructive" or _khop(t, PHA)):
-            vi_sao = ("bên chính chủ ghi là có thể PHÁ HUỶ" if cua_ho == "destructive"
-                      else "tên nghe như xoá hoặc tác động ra bên ngoài")
-            do.append(f"{nhan_goi}: tool '{t}' ({vi_sao}) đang ở nhóm {nhom}. Khai nó là danger "
-                      f"trong tool_meta, hoặc ghi vào `ghi_da_can_nhac` nếu đã xem và thấy nhẹ")
-        elif nhom == "read" and not any(fnmatch(t.lower(), m) for m in mau_khai):
-            doan_doc.append(t)
-    return do, doan_doc
+def gon(chu, dai=400):
+    chu = " ".join(str(chu).split())
+    return chu if len(chu) <= dai else chu[:dai] + "..."
 
 
-def _canh_bao_doan(nhan_goi, doan_doc):
-    return (f"{nhan_goi}: có {len(doan_doc)} tool chưa khai, Naota đang ĐOÁN là đọc: "
-            + ", ".join(doan_doc))
+class So:
+    """Sổ kết quả của cả lượt chạy."""
+
+    def __init__(self):
+        self.do = self.vang = 0
+        self.da_kiem, self.chua_kiem = [], []
+        self.ghi_hong = False
+
+    def xong(self, ai, tom_tat, do=(), vang=()):
+        self.da_kiem.append(ai)
+        noi(f"{'ĐỎ ' if do else 'ĐẠT'} {ai}: {tom_tat}")
+        self._ke(do, vang)
+
+    def bo_do(self, ai, ly_do, do=(), vang=()):
+        """Máy chủ này chưa được kiểm đủ. Phần đã thấy vẫn được báo."""
+        self.chua_kiem.append(ai)
+        self.vang += 1
+        noi(f"??? {ai}: CHƯA KIỂM ĐƯỢC, {gon(ly_do, 900)}")
+        self._ke(do, vang)
+
+    def _ke(self, do, vang):
+        self.do += len(do)
+        self.vang += len(vang)
+        for dau, cac_cau in (("[ĐỎ]", do), ("[xem lại]", vang)):
+            for cau in cac_cau:
+                noi(f"    {dau} {gon(cau, 900)}")
+
+    def tong_ket(self):
+        noi()
+        noi(f"Đã kiểm {len(self.da_kiem)} máy chủ. Lỗi đỏ: {self.do}. Cảnh báo: {self.vang}.")
+        if self.chua_kiem:
+            noi(f"Chưa kiểm được {len(self.chua_kiem)}: {', '.join(self.chua_kiem)}.")
+        if self.ghi_hong:
+            noi("Có tệp theo dõi chưa được ghi lại như yêu cầu.")
+        return 1 if self.do or self.ghi_hong else 0
 
 
-def _lenh_chua_khai(con, moi_lenh, nhan_goi):
-    """Warnings for commands of per-command tools that `call_rules` does not list yet."""
-    canh = []
-    for tool, ds in sorted(moi_lenh.items()):
-        luat = (con.get("call_rules") or {}).get(tool) or {}
-        da_khai = {str(x).lower() for k in ("read_values", "write_values", "danger_values")
-                   for x in luat.get(k) or []}
-        thieu = [v for v in ds if v.lower() not in da_khai]
-        if thieu:
-            canh.append(f"{nhan_goi}: {tool} có lệnh chưa khai trong call_rules, đang rơi về mức "
-                        f"{luat.get('else') or 'danger'}: " + ", ".join(thieu))
-    return canh
+# ================================================================ phán xét
 
-
-def _mo_ta_khac(d, moi, them, bot, doi, doi_lenh):
-    """One readable sentence listing every difference against the reviewed set."""
-    cu = d["tools"]
-    nhom = [("tool mới", [f"{t} ({moi[t]})" for t in them]),
-            ("tool bị bỏ", list(bot)),
-            ("tool đổi nhãn", [f"{t} ({cu[t]} -> {moi[t]})" for t in doi])]
-    phan = list(doi_lenh) + [f"{ten} " + ", ".join(ds) for ten, ds in nhom if ds]
-    return "; ".join(phan)
-
-
-def _doc_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def soi_chinh_chu(classify, ghi_da_soat=False):
-    """`(red lines, warnings, servers checked)` for the hosted first-party MCPs."""
-    ket = {"do": [], "canh": [], "so": 0}
-    do, canh = ket["do"], ket["canh"]
-    for tep in chinh_chu.cac_tep():
-        d = chinh_chu.doc(tep)
-        sai_cau_truc = [f"{tep.name}: {x}" for x in chinh_chu.loi_cau_truc(d)]
-        if sai_cau_truc:
-            do += sai_cau_truc
-            continue
-        ket["so"] += 1
-        con = _doc_json(GOC / d["connector"])
-        repo = d["repo"]
-        goi = Path(d["connector"]).parts[1]
-        nhan_goi = f"{goi}/{con.get('id')} (chính chủ {repo})"
+class TrongTai:
+    def __init__(self, thu_muc_naota):
+        may_chu = Path(thu_muc_naota).resolve() / "server"
+        if not (may_chu / "mcp_catalog.py").is_file():
+            raise SystemExit(f"Không thấy mã NAOTA ở {thu_muc_naota}. Đặt NAOTA_OS_DIR trỏ tới thư mục mã NAOTA.")
+        if not os.environ.get("NAOTA_STATE_DIR"):
+            os.environ["NAOTA_STATE_DIR"] = str(thu_muc_tam("naota-state-"))
+        sys.dont_write_bytecode = True  # không rải __pycache__ vào mã NAOTA
+        sys.path.append(str(may_chu))
         try:
-            the = chinh_chu.ban_moi_nhat(repo)
-            moi, moi_lenh = chinh_chu.bo_tool(repo, the, d["snapshots"],
-                                              lenh_can=chinh_chu.lenh_can_theo_doi(con))
-        except Exception as e:  # network trouble, the vendor moved the snapshot folder...
-            canh.append(f"{nhan_goi}: chưa đọc được bản mới nhất ({e})")
-            print(f"?? {nhan_goi}: {e}")
+            self.naota = importlib.import_module("mcp_catalog")
+        except Exception as e:
+            raise SystemExit(f"Mã NAOTA ở {thu_muc_naota} không nạp được ({gon(e)}). Xem lại NAOTA_OS_DIR.") from None
+
+    def _luat_lenh(self, con, ten):
+        """Luật của tool gộp nhiều lệnh sau một tham số. Tool gửi cả lô (có items) thì không có danh sách để soi."""
+        luat = self.naota.call_rule(con, ten)
+        hop = isinstance(luat, dict) and isinstance(luat.get("key"), str) and not luat.get("items")
+        return luat if hop else None
+
+    def lenh(self, con, tool):
+        luat = self._luat_lenh(con, tool.ten)
+        return set().union(*(chinh_chu.lenh_con(s, luat["key"]) for s in tool.schema)) if luat else set()
+
+    def xet(self, con, cac_tool):
+        """(các lỗi đỏ, các cảnh báo)"""
+        do, vang = [], []
+        for tool in cac_tool:
+            # Khách gọi thật thì luôn có tham số, nên hỏi bằng tham số rỗng. Bỏ trống hẳn là câu hỏi khác.
+            hang = self.naota.classify(con, tool.ten, {})
+            thieu = [y for y in self._yeu_cau(con, tool) if HANG.index(y.can) > HANG.index(hang)]
+            if thieu:
+                do.append(self._bao_qua_nhe(con, tool.ten, hang, thieu))
+            elif hang == "read" and not self._co_khai(con, tool.ten):
+                vang.append(f"{tool.ten}: bot chỉ được đọc vẫn chạy được tool này, và chưa ai ở kho xác nhận nó vô hại. "
+                            "Xem nó làm gì rồi thêm tên vào đúng nhóm trong tool_meta")
+            la = self._lenh_la(con, tool)
+            if la:
+                luat = self._luat_lenh(con, tool.ten)
+                vang.append(f"{tool.ten}: khuôn chưa biết {luat['key']} = {', '.join(la)}. Bot gọi các lệnh này sẽ bị tính là "
+                            f"{luat.get('else') or 'danger'}. Nếu chưa đúng, thêm chúng vào call_rules của tool")
+        return do, vang
+
+    @staticmethod
+    def _yeu_cau(con, tool):
+        """Ai đòi tool này phải ở hạng nào. Người của kho đã cân nhắc thì được hạ một phần các đòi hỏi, trừ chuyện tiền."""
+        da_xem = tool.ten.lower() in {str(x).lower() for x in con.get("ghi_da_can_nhac") or ()}
+        ds = []
+        if tool.nhan in ("write", "destructive"):
+            pha = tool.nhan == "destructive" and not da_xem
+            ds.append(YeuCau("danger" if pha else "write", pha,
+                             "chính hãng nói nó xoá hoặc ghi đè được" if pha else "chính hãng nói nó có sửa dữ liệu"))
+        if luat_ten_tool.khop(tool.ten, luat_ten_tool.PHA) and not da_xem:
+            ds.append(YeuCau("danger", True, "tên của nó giống việc khó lấy lại"))
+        if luat_ten_tool.khop(tool.ten, luat_ten_tool.TIEN):
+            ds.append(YeuCau("danger", False, "tên của nó dính tới tiền"))
+        return ds
+
+    def _bao_qua_nhe(self, con, ten, hang, thieu):
+        can = max((y.can for y in thieu), key=HANG.index)
+        ai = "chỉ được đọc" if hang == "read" else "chưa được mở Toàn quyền"
+        o_dau = f"mức else của {ten} trong call_rules" if self._luat_lenh(con, ten) else "tool_meta"
+        cau = (f"{ten}: bot {ai} vẫn chạy được tool này. Đáng ngại vì {'; '.join(y.vi for y in thieu)}. "
+               f"Cách sửa: chuyển từ {hang} sang {can} ở {o_dau}")
+        if all(y.bo_qua_duoc for y in thieu):
+            cau += ". Đã đọc kỹ và chắc nó vô hại thì ghi tên vào ghi_da_can_nhac"
+        return cau
+
+    @staticmethod
+    def _co_khai(con, ten):
+        nhom = con.get("tool_meta") or {}
+        return any(fnmatchcase(ten.lower(), str(mau).lower()) for n in HANG for mau in nhom.get(n) or ())
+
+    def _lenh_la(self, con, tool):
+        luat = self._luat_lenh(con, tool.ten) or {}
+        biet = {str(x).lower() for n in HANG for x in luat.get(f"{n}_values") or ()}
+        return sorted(x for x in self.lenh(con, tool) if x.lower() not in biet)
+
+
+# ================================================================ thư mục dùng một lần
+
+def thu_muc_tam(ten):
+    d = Path(tempfile.mkdtemp(prefix=ten)).resolve()
+    atexit.register(xoa_het, d)
+    return d
+
+
+def xoa_het(d):
+    def go_khoa(ham, duong, _):
+        # npm và uv để lại tệp chỉ đọc. Không đi theo link: đích của nó có thể nằm ngoài thư mục này.
+        with contextlib.suppress(OSError):
+            for p in (os.path.dirname(duong), duong):
+                if not os.path.islink(p):
+                    os.chmod(p, stat.S_IRWXU)
+            ham(duong)
+
+    for lan in range(15):
+        shutil.rmtree(d, onerror=go_khoa)
+        if not d.exists():
+            return
+        time.sleep(0.1 * (lan + 1))  # Windows nhả tệp chậm sau khi tiến trình tắt
+    noi(f"Không xoá hết được thư mục tạm {d}")
+
+
+# ================================================================ chạy mã lạ trong phòng kín
+
+# Đủ để một chương trình khởi động được, không hơn.
+BIEN_CHUNG = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ")
+BIEN_WINDOWS = ("SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "PROCESSOR_ARCHITECTURE",
+                "NUMBER_OF_PROCESSORS")
+
+
+class PhongKin:
+    """Nhà, chỗ làm việc và chỗ tạm giả cho một máy chủ. `kho_goi` là bộ nhớ đệm riêng của lượt chạy này."""
+
+    def __init__(self, kho_goi):
+        self.kho_goi = kho_goi
+
+    def __enter__(self):
+        self.goc = Path(tempfile.mkdtemp(prefix="soi-")).resolve()
+        self.nha, self.lam, self.tam = (self.goc / x for x in ("nha", "lam", "tam"))
+        for d in (self.lam, self.tam, self.nha / "AppData/Roaming/npm", self.nha / "AppData/Local"):
+            d.mkdir(parents=True)
+        return self
+
+    def __exit__(self, *_):
+        xoa_het(self.goc)
+
+    def moi_truong(self, con):
+        env = {k: os.environ[k] for k in BIEN_CHUNG + (BIEN_WINDOWS if WIN else ()) if k in os.environ}
+        cua_khuon = con.get("env")
+        if isinstance(cua_khuon, dict):
+            env |= {str(k): str(v) for k, v in cua_khuon.items()}
+        dang_nhap = con.get("auth")
+        for so, o in enumerate((dang_nhap.get("fields") if isinstance(dang_nhap, dict) else None) or ()):
+            ten = o.get("env") if isinstance(o, dict) else None
+            if isinstance(ten, str) and ten:
+                env[ten] = self._dang_nhap_gia(so, ten, o.get("file") is True)
+        # Đặt sau cùng để khuôn không trỏ được máy chủ về nhà thật.
+        env |= self._cho_o()
+        # Windows coi Path và PATH là một biến, dict thì không.
+        return {k.upper(): v for k, v in env.items()} if WIN else env
+
+    def _cho_o(self):
+        nha, tam, goi = str(self.nha), str(self.tam), self.kho_goi
+        env = {"HOME": nha, "TMPDIR": tam, "TEMP": tam, "TMP": tam,
+               "npm_config_cache": str(goi / "npm"),
+               "npm_config_globalconfig": str(self.nha / "npmrc-chung"),
+               "npm_config_update_notifier": "false",
+               "UV_CACHE_DIR": str(goi / "uv"), "UV_PYTHON_INSTALL_DIR": str(goi / "python"), "UV_NO_CONFIG": "1"}
+        if WIN:
+            env |= {"USERPROFILE": nha, "HOMEDRIVE": self.nha.drive, "HOMEPATH": nha[len(self.nha.drive):],
+                    "APPDATA": str(self.nha / "AppData" / "Roaming"),
+                    "LOCALAPPDATA": str(self.nha / "AppData" / "Local")}
+        return env
+
+    def _dang_nhap_gia(self, so, ten, la_tep):
+        if la_tep:
+            tep = self.goc / f"dang-nhap-{so}.json"
+            tep.write_text(json.dumps(tai_khoan_google_gia()), encoding="utf-8")
+            return str(tep)
+        if ten.upper().endswith("_URL"):
+            return "https://cua-hang-khong-co-that.invalid"
+        return "khong-phai-khoa-that"
+
+
+def tai_khoan_google_gia():
+    # Đúng dáng một khoá để qua bước kiểm tệp, nhưng ruột chỉ là một câu chữ.
+    ruot = base64.b64encode(b"Day khong phai la khoa. Tep nay chi de thu may chu MCP. " * 4).decode()
+    vien = "-----{} PRIVATE KEY-----"
+    khoa = "\n".join([vien.format("BEGIN"), *(ruot[i:i + 64] for i in range(0, len(ruot), 64)), vien.format("END"), ""])
+    return {"type": "service_account", "project_id": "khong-co-that", "private_key_id": "0" * 40, "private_key": khoa,
+            "client_email": "thu@khong-co-that.invalid", "client_id": "0",
+            "auth_uri": "https://dang-nhap.invalid/auth", "token_uri": "https://dang-nhap.invalid/token",
+            "universe_domain": "googleapis.com"}
+
+
+def lenh_mo(con):
+    """Dòng lệnh y như trên máy khách, chỉ đổi gói do chính kho đăng thành tệp trong bản kho này."""
+    trinh = shutil.which(con["command"])
+    if not trinh:
+        raise KhongMoDuoc(f"máy này chưa cài {con['command']}")
+    tham_so = con.get("args") or []
+    if not isinstance(tham_so, list):
+        raise KhongMoDuoc("args trong khuôn không phải danh sách")
+    ca_lenh = [os.path.abspath(trinh), *(_goi_tai_cho(str(a)) for a in tham_so)]
+    if WIN and trinh.lower().endswith((".cmd", ".bat")):
+        # cmd.exe đọc lại cả dòng, nên "mcp<2" không có ngoặc sẽ thành lệnh đọc tệp tên 2.
+        ca_dong = " ".join(_trong_ngoac(x) for x in ca_lenh)
+        return f'"{os.environ.get("COMSPEC") or "cmd.exe"}" /d /s /c "{ca_dong}"'
+    return ca_lenh
+
+
+def _trong_ngoac(x):
+    if any(c in x for c in '"\r\n'):
+        raise KhongMoDuoc("args trong khuôn có ký tự mà cmd.exe không nhận")
+    cuoi = len(x) - len(x.rstrip("\\"))  # gạch chéo ngay trước dấu ngoặc đóng phải viết đôi
+    return f'"{x}' + "\\" * cuoi + '"'
+
+
+def _goi_tai_cho(tham_so):
+    truoc, co, ten = tham_so.partition(mcp_dong_goi.URL_GOC)
+    if not co:
+        return tham_so
+    goc = Path(mcp_dong_goi.THU_MUC).resolve()
+    tep = (goc / ten).resolve()
+    if not tep.is_relative_to(goc) or not tep.is_file():
+        raise KhongMoDuoc(f"khuôn cần gói {ten} nhưng trong kho không có")
+    return truoc + str(tep)
+
+
+class CaNha:
+    """Một tiến trình cùng mọi con cháu của nó. npx và uvx chỉ là vỏ, máy chủ thật nằm ở vài đời sau."""
+
+    def __init__(self, lenh, env, cwd):
+        ong = dict(stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, cwd=cwd)
+        self._khoa, self._da_tat = threading.Lock(), False
+        if not WIN:
+            _nhan_chau_mo_coi()
+            self.p = subprocess.Popen(lenh, start_new_session=True, **ong)
+            return
+        self._job = _JobWindows()
+        try:
+            # 0x4 là CREATE_SUSPENDED: vào job rồi mới cho chạy, nên không đứa con nào kịp đứng ngoài.
+            self.p = subprocess.Popen(lenh, creationflags=0x4 | subprocess.CREATE_NO_WINDOW, **ong)
+            try:
+                self._job.nhan(self.p)
+            except OSError:
+                self.p.kill()
+                raise
+        except OSError:
+            self._job.tat()
+            raise
+
+    def tat(self):
+        with self._khoa:
+            if self._da_tat:
+                return
+            self._da_tat = True
+            if WIN:
+                self._job.tat()
+                self.p.wait()
+            else:
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.killpg(self.p.pid, signal.SIGKILL)
+                self.p.wait()
+                _don_chau_mo_coi()
+
+
+class _JobWindows:
+    """Job Object: tắt job là tắt hết những gì sinh ra trong đó, kể cả khi công cụ này chết giữa chừng.
+    https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects"""
+
+    def __init__(self):
+        from ctypes import wintypes as w
+
+        class CoBan(ctypes.Structure):  # JOBOBJECT_BASIC_LIMIT_INFORMATION
+            _fields_ = [("gio", ctypes.c_int64 * 2), ("LimitFlags", w.DWORD), ("bo_nho", ctypes.c_size_t * 2),
+                        ("so_tien_trinh", w.DWORD), ("nhan_cpu", ctypes.c_size_t), ("uu_tien", w.DWORD * 2)]
+
+        class MoRong(ctypes.Structure):  # JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+            _fields_ = [("coban", CoBan), ("vao_ra", ctypes.c_uint64 * 6), ("bo_nho", ctypes.c_size_t * 4)]
+
+        class DemSo(ctypes.Structure):  # JOBOBJECT_BASIC_ACCOUNTING_INFORMATION
+            _fields_ = [("gio", ctypes.c_int64 * 4), ("loi_trang", w.DWORD), ("tong", w.DWORD),
+                        ("ActiveProcesses", w.DWORD), ("bi_tat", w.DWORD)]
+
+        self.k32 = k = ctypes.WinDLL("kernel32", use_last_error=True)
+        k.CreateJobObjectW.restype = w.HANDLE
+        k.CreateJobObjectW.argtypes = [w.LPVOID, w.LPCWSTR]
+        k.SetInformationJobObject.argtypes = [w.HANDLE, ctypes.c_int, w.LPVOID, w.DWORD]
+        k.QueryInformationJobObject.argtypes = [w.HANDLE, ctypes.c_int, w.LPVOID, w.DWORD, w.LPVOID]
+        k.AssignProcessToJobObject.argtypes = [w.HANDLE, w.HANDLE]
+        k.TerminateJobObject.argtypes = [w.HANDLE, w.UINT]
+        k.CloseHandle.argtypes = [w.HANDLE]
+        self.dem = DemSo()
+        self.job = self._chac(k.CreateJobObjectW(None, None))
+        gioi_han = MoRong()
+        gioi_han.coban.LimitFlags = 0x2000  # KILL_ON_JOB_CLOSE
+        self._chac(k.SetInformationJobObject(self.job, 9, ctypes.byref(gioi_han), ctypes.sizeof(gioi_han)))
+
+    @staticmethod
+    def _chac(kq):
+        if not kq:
+            raise ctypes.WinError(ctypes.get_last_error())
+        return kq
+
+    def nhan(self, p):
+        tay_nam = int(p._handle)
+        self._chac(self.k32.AssignProcessToJobObject(self.job, tay_nam))
+        ntdll = ctypes.WinDLL("ntdll")
+        ntdll.NtResumeProcess.argtypes = [ctypes.c_void_p]
+        if ntdll.NtResumeProcess(tay_nam):
+            raise OSError("Windows không cho tiến trình chạy tiếp")
+
+    def tat(self):
+        self.k32.TerminateJobObject(self.job, 1)
+        for _ in range(100):
+            self.k32.QueryInformationJobObject(self.job, 1, ctypes.byref(self.dem), ctypes.sizeof(self.dem), None)
+            if not self.dem.ActiveProcesses:
+                break
+            time.sleep(0.05)
+        self.k32.CloseHandle(self.job)
+
+
+def _nhan_chau_mo_coi():
+    """Linux: cháu nào mất cha thì về làm con của công cụ này, thay vì trốn sang tiến trình số 1."""
+    if sys.platform == "linux":
+        with contextlib.suppress(OSError, AttributeError):
+            ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)  # PR_SET_CHILD_SUBREAPER
+
+
+def _don_chau_mo_coi():
+    # Công cụ chạy từng máy chủ một, nên lúc này mọi con cháu còn lại đều là của máy chủ vừa xong.
+    for _ in range(100):
+        con_lai = _con_chau(os.getpid())
+        if not con_lai:
+            return
+        for pid in con_lai:
+            with contextlib.suppress(OSError):
+                os.kill(pid, signal.SIGKILL)
+            with contextlib.suppress(OSError):
+                os.waitpid(pid, os.WNOHANG)
+        time.sleep(0.05)
+
+
+def _con_chau(goc):
+    con_cua = {}
+    for d in Path("/proc").glob("[0-9]*"):
+        with contextlib.suppress(OSError, ValueError, IndexError):
+            # Tên chương trình nằm trong ngoặc và có thể chứa dấu cách, nên đọc từ sau dấu ")" cuối.
+            cha = int((d / "stat").read_text(errors="replace").rpartition(")")[2].split()[1])
+            con_cua.setdefault(cha, []).append(int(d.name))
+    kq, cho = [], [goc]
+    while cho:
+        con = con_cua.get(cho.pop(), [])
+        kq += con
+        cho += con
+    return kq
+
+
+# ================================================================ hỏi máy chủ MCP
+
+class HoiThoai:
+    """Nói chuyện MCP qua stdin/stdout. Chỉ hỏi danh sách tool, không gọi tool nào.
+    https://modelcontextprotocol.io/specification/2025-06-18/basic/transports"""
+
+    HET = object()
+
+    def __init__(self, nha, han):
+        self.nha, self.han, self.so = nha, han, 0
+        self.thu = queue.Queue(maxsize=64)
+        self.loi_cuoi, self.rac_cuoi = deque(maxlen=6), deque(maxlen=3)
+        self.dong = threading.Event()
+        self.doc_loi = threading.Thread(target=self._doc_loi, daemon=True)
+        self.doc_loi.start()
+        threading.Thread(target=self._doc_tra_loi, daemon=True).start()
+
+    def _doc_loi(self):
+        with contextlib.suppress(OSError, ValueError):
+            while dong := self.nha.p.stderr.readline(1 << 16):
+                if chu := dong.decode("utf-8", "replace").strip():
+                    self.loi_cuoi.append(chu)
+
+    def _doc_tra_loi(self):
+        with contextlib.suppress(OSError, ValueError):
+            while dong := self.nha.p.stdout.readline(DONG_DAI_NHAT):
+                self._cat(dong)
+        self._cat(self.HET)
+
+    def _cat(self, vat):
+        while not self.dong.is_set():
+            with contextlib.suppress(queue.Full):
+                return self.thu.put(vat, timeout=0.2)
+
+    def _gui(self, **tin):
+        with contextlib.suppress(OSError, ValueError):  # đã tắt thì lượt đọc sau sẽ báo, kèm lý do
+            self.nha.p.stdin.write(json.dumps({"jsonrpc": "2.0", **tin}).encode() + b"\n")
+            self.nha.p.stdin.flush()
+
+    def bao(self, viec):
+        self._gui(method=viec)
+
+    def hoi(self, viec, **tham_so):
+        self.so += 1
+        self._gui(id=self.so, method=viec, params=tham_so)
+        while True:
+            tin = self._tin_ke()
+            if "method" in tin:
+                self._dap(tin)
+            elif type(tin.get("id")) is int and tin["id"] == self.so:
+                loi, kq = tin.get("error"), tin.get("result")
+                if loi is not None:
+                    raise KhongMoDuoc(f"máy chủ từ chối {viec}: {loi.get('message') if isinstance(loi, dict) else loi}")
+                if not isinstance(kq, dict):
+                    raise KhongMoDuoc(f"máy chủ trả lời {viec} sai dạng")
+                return kq
+
+    def _dap(self, tin):
+        """Máy chủ cũng được quyền hỏi lại, và số thứ tự của nó có thể trùng số của mình."""
+        if tin.get("id") is None:
+            return
+        if tin["method"] == "ping":
+            self._gui(id=tin["id"], result={})
+        else:
+            self._gui(id=tin["id"], error={"code": -32601, "message": "not supported"})
+
+    def _tin_ke(self):
+        while True:
+            con_lai = self.han - time.monotonic()
+            try:
+                if con_lai <= 0:  # máy chủ nói liên tục thì hàng đợi không bao giờ rỗng
+                    raise queue.Empty
+                dong = self.thu.get(timeout=con_lai)
+            except queue.Empty:
+                raise KhongMoDuoc("đã hết giờ mà máy chủ chưa trả lời" + self._loi_nhan()) from None
+            if dong is self.HET:
+                vi = "đã hết giờ mà máy chủ chưa trả lời" if time.monotonic() >= self.han else "máy chủ tự tắt"
+                raise KhongMoDuoc(vi + self._loi_nhan())
+            try:
+                tin = json.loads(dong.decode("utf-8"))
+            except (ValueError, RecursionError):
+                tin = None
+            if isinstance(tin, dict):
+                return tin
+            self.rac_cuoi.append(dong[:2000].decode("utf-8", "replace").strip())
+
+    def _loi_nhan(self):
+        self.doc_loi.join(0.5)
+        cuoi = [*self.loi_cuoi] or [*self.rac_cuoi]
+        return f". Lời cuối của nó: {' / '.join(x[-250:] for x in cuoi[-3:])}" if cuoi else ""
+
+
+def hoi_tool(khach):
+    """([Tool], lý do danh sách còn thiếu hoặc None)."""
+    khach.hoi("initialize", protocolVersion="2025-06-18", capabilities={},
+              clientInfo={"name": "naota-store", "version": "1"})
+    khach.bao("notifications/initialized")
+    ds, khong_ten, da_qua, trang_ke = [], 0, set(), {}
+    while True:
+        try:
+            trang = khach.hoi("tools/list", **trang_ke)
+            muc = trang.get("tools")
+            if not isinstance(muc, list):
+                raise KhongMoDuoc("máy chủ trả danh sách tool sai dạng")
+        except KhongMoDuoc as e:
+            if not ds:
+                raise
+            return ds, f"danh sách bị đứt giữa chừng: {e}"
+        for t in muc:
+            ten = t.get("name") if isinstance(t, dict) else None
+            if isinstance(ten, str) and ten:
+                ds.append(Tool(ten, None, (t.get("inputSchema"),)))
+            else:
+                khong_ten += 1
+        tiep = trang.get("nextCursor")
+        if tiep is None or tiep == "":
+            return ds, f"có {khong_ten} mục trong danh sách không có tên" if khong_ten else None
+        if not isinstance(tiep, str) or tiep in da_qua or len(da_qua) >= NHIEU_TRANG_NHAT:
+            return ds, "danh sách tool dài mãi không hết"
+        da_qua.add(tiep)
+        trang_ke = {"cursor": tiep}
+
+
+def mo_va_hoi(con, kho_goi, giay):
+    """Như hoi_tool, từ lúc chưa có gì tới lúc dọn sạch. Không ném lỗi: máy chủ lạ thì hỏng kiểu gì cũng có."""
+    han = time.monotonic() + giay
+    try:
+        with PhongKin(kho_goi) as phong:
+            nha = CaNha(lenh_mo(con), phong.moi_truong(con), phong.lam)
+            # Tắt cả nhà thì mọi ống đều đóng, nên chỗ nào đang chờ cũng thoát ra được.
+            dong_ho = threading.Timer(giay, nha.tat)
+            dong_ho.daemon = True
+            dong_ho.start()
+            khach = HoiThoai(nha, han)
+            try:
+                return hoi_tool(khach)
+            finally:
+                dong_ho.cancel()
+                khach.dong.set()
+                nha.tat()
+    except KhongMoDuoc as e:
+        return [], str(e)
+    except Exception as e:
+        return [], f"không mở được ({type(e).__name__}: {e})"
+
+
+# ================================================================ các lượt kiểm
+
+def tim_khuon(so):
+    """[(tên gọi, khuôn)] của mọi kết nối chạy bằng npx hoặc uvx."""
+    ra = []
+    for tep in sorted((KHO / "packs").glob("*/connectors/*.json")):
+        try:
+            con = chinh_chu.doc(tep)
+            if not isinstance(con, dict):
+                raise ValueError("không phải đối tượng JSON")
+        except (ValueError, OSError) as e:
+            so.bo_do(f"{tep.parts[-3]}/{tep.stem}", "khuôn kết nối bị hỏng", do=[f"{tep.name}: {e}"])
             continue
-
-        ten = sorted(set(moi).union(d.get("tool_chi_o_ban_tu_xa") or []))
-        do_ten, doan_doc = soi_ten(classify, con, nhan_goi, ten, moi)
-        do += do_ten
-        if doan_doc:
-            canh.append(_canh_bao_doan(nhan_goi, doan_doc))
-        canh += _lenh_chua_khai(con, moi_lenh, nhan_goi)
-
-        them, bot, doi = chinh_chu.khac_biet(cu=d["tools"], moi=moi)
-        doi_lenh = chinh_chu.khac_biet_lenh(d.get("lenh") or {}, moi_lenh)
-        co_khac = bool(them or bot or doi or doi_lenh)
-        if ghi_da_soat and do_ten:
-            print(f"!! {nhan_goi}: CHƯA ghi bộ đã soát vì còn tool xếp sai nhóm, sửa tool_meta trước")
-        elif ghi_da_soat and (co_khac or d["da_soat"] != the):
-            d.update(da_soat=the, tools=dict(sorted(moi.items())), lenh=dict(sorted(moi_lenh.items())))
-            if not d["lenh"]:
-                del d["lenh"]  # no per-command tools: keep the file free of an empty key
-            chinh_chu.ghi(tep, d)
-            print(f"ghi {tep.name}: đã soát tới {the}, {len(moi)} tool")
-            co_khac = False
-
-        if co_khac:
-            do.append(f"{nhan_goi}: bản chính chủ {the} đổi bộ tool so với bản kho đã soát "
-                      f"({d['da_soat']}): {_mo_ta_khac(d, moi, them, bot, doi, doi_lenh)}. "
-                      f"Đọc ghi chú phát hành https://github.com/{d['repo']}/releases/tag/{the}, "
-                      f"sửa tool_meta hoặc call_rules nếu cần (ra bản gói mới), rồi ghi lại bộ đã "
-                      f"soát: python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat")
-        elif d["da_soat"] != the:
-            print(f"ok {nhan_goi}: bản {the} giữ nguyên bộ tool của {d['da_soat']} đã soát")
-        print(f"ok {nhan_goi}: {the}, có {len(ten)} tool")
-    return do, canh, ket["so"]
+        if con.get("command") in ban_chinh_thuc.LENH:
+            ra.append((f"{tep.parts[-3]}/{con.get('id') or tep.stem}", con))
+    return ra
 
 
-def _soi_npx_uvx(classify):
-    """`(red lines, warnings, servers checked)` for every npx / uvx connector in the store."""
-    do, canh, so = [], [], 0
-    for f in sorted(GOC.joinpath("packs").glob("*/connectors/*.json")):
-        con = _doc_json(f)
-        lenh = str(con.get("command") or "").lower()
-        if lenh not in LENH:
-            continue  # remote or local-binary connectors are not started here
-        so += 1
-        nhan_goi = "/".join((f.parent.parent.name, str(con.get("id"))))
-        ten, loi = liet_ke_tool(con)
-        if ten is None:
-            canh.append(f"{nhan_goi}: không mở được server để soi ({loi})")
-            print(f"?? {nhan_goi}: {loi}")
-            continue
-        do_ten, doan_doc = soi_ten(classify, con, nhan_goi, ten)
-        do += do_ten
-        if doan_doc:
-            canh.append(_canh_bao_doan(nhan_goi, doan_doc))
-        print(f"ok {nhan_goi}: có {len(ten)} tool")
-    return do, canh, so
+def phan_xet(so, trong_tai, ai, con, ds, thieu):
+    if not ds and not thieu:
+        thieu = "máy chủ mở được nhưng không đưa ra tool nào"
+    try:
+        do, vang = trong_tai.xet(con, ds)
+    except Exception as e:  # khuôn lạ tới mức không xếp hạng được thì không được để xanh
+        so.bo_do(ai, "không xếp hạng được", do=[f"{type(e).__name__}: {e}"])
+        return
+    if thieu:
+        so.bo_do(ai, thieu, do, vang)
+    else:
+        so.xong(ai, f"{len(ds)} tool", do, vang)
+
+
+def ten_theo_doi(tep, d):
+    duong = d.get("connector") if isinstance(d, dict) else None
+    phan = Path(duong).parts if isinstance(duong, str) else ()
+    return f"{phan[-3]}/{phan[-1].removesuffix('.json')}" if len(phan) >= 3 else tep.name
+
+
+def soi_chinh_hang(so, trong_tai, tep, giay, ghi):
+    try:
+        d = chinh_chu.doc(tep)
+        loi = chinh_chu.loi_cau_truc(d, KHO)
+    except (ValueError, OSError) as e:
+        d, loi = None, [f"không đọc được: {e}"]
+    ai = ten_theo_doi(tep, d)
+    if loi:
+        so.bo_do(ai, f"tệp chinh-chu/{tep.name} viết sai", do=[f"{tep.name}: {x}" for x in loi])
+        return
+    try:
+        tag, ban_moi = chinh_chu.doc_ban_moi(d, time.monotonic() + giay)
+    except Exception as e:
+        so.ghi_hong |= ghi
+        so.bo_do(ai, f"không đọc được bản mới của {d['repo']}: {e}")
+        return
+
+    con = chinh_chu.doc(KHO / d["connector"])
+    ds = [Tool(ten, nhan, tuple(schema)) for ten, (nhan, schema) in sorted(ban_moi.items())]
+    chi_tu_xa = [Tool(ten) for ten in d.get("tool_chi_o_ban_tu_xa", []) if ten not in ban_moi]
+    do, vang = trong_tai.xet(con, ds + chi_tu_xa)
+    bo = {t.ten: t.nhan for t in ds}, {t.ten: x for t in ds if (x := trong_tai.lenh(con, t))}
+    khac = chinh_chu.khac_nhau(chinh_chu.bo_da_soat(d), bo)
+    so.xong(ai, f"{len(ds) + len(chi_tu_xa)} tool, bản mới nhất {tag}", do if ghi else do + khac, vang)
+    if khac:
+        noi(f"    Lần xem trước là bản {d['da_soat']}. Ghi chú của hãng về bản mới: "
+            f"https://github.com/{d['repo']}/releases/tag/{tag}")
+    if ghi:
+        _ghi(so, tep, tag, bo, khac, bool(do))
+    elif khac:
+        noi("    Đọc xong, xếp hạng tool mới trong khuôn, rồi chạy: python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat")
+
+
+def _ghi(so, tep, tag, bo, khac, con_do):
+    for cau in khac:
+        noi(f"    {gon(cau)}")
+    if con_do:
+        so.ghi_hong = True
+        noi(f"    CHƯA ghi chinh-chu/{tep.name}: sửa hết lỗi đỏ ở trên rồi chạy lại.")
+    elif chinh_chu.ghi_moc(tep, tag, bo):
+        noi(f"    Đã ghi chinh-chu/{tep.name}: xem tới bản {tag}.")
+
+
+# ================================================================ dòng lệnh
+
+def so_giay():
+    try:
+        x = float(os.environ.get("NAOTA_SOI_HAN_GIAY", ""))
+    except ValueError:
+        return HAN_MAC_DINH
+    return x if 0 < x <= 86400 else HAN_MAC_DINH
+
+
+def doc_co():
+    p = argparse.ArgumentParser(allow_abbrev=False, description="Soi bản mới nhất của các MCP bên thứ ba trong kho.",
+                                epilog="Mã thoát: 0 là ổn, 1 là có lỗi đỏ hoặc chưa làm xong việc được giao.")
+    p.add_argument("--chi-chinh-chu", action="store_true", help="chỉ xem MCP chạy trên máy của hãng, không mở máy chủ nào")
+    p.add_argument("--ghi-da-soat", action="store_true", help="lưu bộ tool mới nhất là đã có người xem")
+    p.add_argument("--chi-liet-ke", metavar="TỆP", help="chỉ mở máy chủ và lưu danh sách tool vào TỆP, không cần NAOTA")
+    p.add_argument("--tu-tep", metavar="TỆP", help="dùng danh sách trong TỆP thay vì mở máy chủ")
+    co = p.parse_args()
+    if co.chi_liet_ke and (co.chi_chinh_chu or co.ghi_da_soat or co.tu_tep):
+        p.error("--chi-liet-ke phải đi một mình")
+    if co.tu_tep and co.chi_chinh_chu:
+        p.error("--tu-tep không đi cùng --chi-chinh-chu")
+    return co
+
+
+def mo_tung_may(cac_khuon):
+    """Mở lần lượt, đưa ra (tên gọi, khuôn, tool, lý do thiếu)."""
+    thieu = sorted({con["command"] for _, con in cac_khuon if not shutil.which(con["command"])})
+    if thieu:
+        raise SystemExit(f"Máy này chưa cài {' và '.join(thieu)}, nên không kiểm được. Cài xong rồi chạy lại.")
+    kho_goi = thu_muc_tam("soi-goi-") if cac_khuon else None
+    for ai, con in cac_khuon:
+        yield ai, con, *mo_va_hoi(con, kho_goi, so_giay())
+
+
+def liet_ke(cac_khuon, tep):
+    # Ghi lại sau từng máy chủ. Nếu CI cắt ngang thì phần đã hỏi vẫn còn, phần chưa hỏi được nói rõ.
+    kq = {ai: {"tools": [], "thieu": "bước liệt kê bị dừng trước khi tới máy chủ này"} for ai, _ in cac_khuon}
+    _luu_danh_sach(tep, kq)
+    for ai, _, ds, thieu in mo_tung_may(cac_khuon):
+        kq[ai] = {"tools": [{"name": t.ten, "inputSchema": t.schema[0]} for t in ds], "thieu": thieu}
+        _luu_danh_sach(tep, kq)
+        noi(f"{ai}: thấy {len(ds)} tool, chưa xếp hạng" + (f". {gon(thieu, 900)}" if thieu else ""))
+
+
+def _luu_danh_sach(tep, kq):
+    nhap = Path(f"{tep}.dang-ghi")
+    nhap.write_text(json.dumps(kq), encoding="utf-8")
+    os.replace(nhap, tep)  # bị cắt đúng lúc đang ghi thì tệp cũ vẫn nguyên
+
+
+def doc_danh_sach(tep):
+    """{tên gọi: ([Tool], lý do thiếu)}. Tệp này viết trên máy từng chạy mã lạ, nên không tin dạng của nó."""
+    try:
+        return {ai: ([Tool(str(t["name"]), None, (t.get("inputSchema"),)) for t in x["tools"]],
+                     None if x["thieu"] is None else str(x["thieu"]) or "không rõ lý do")
+                for ai, x in chinh_chu.doc(tep).items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as e:
+        raise SystemExit(f"Không dùng được danh sách tool ở {gon(tep)}: {gon(e)}") from None
+
+
+def soi_may_chu(so, trong_tai, cac_khuon, tep_san):
+    if not tep_san:
+        for may in mo_tung_may(cac_khuon):
+            phan_xet(so, trong_tai, *may)
+        return
+    co_san = doc_danh_sach(tep_san)
+    for ai, con in cac_khuon:
+        if ai in co_san:
+            phan_xet(so, trong_tai, ai, con, *co_san[ai])
+        else:
+            so.bo_do(ai, "không có trong danh sách", do=["bước liệt kê đã bỏ sót máy chủ này"])
 
 
 def main():
-    classify = _nap_classify()
-    co = set(sys.argv[1:])
-    do, canh, so = ([], [], 0) if "--chi-chinh-chu" in co else _soi_npx_uvx(classify)
-    do_cc, canh_cc, so_cc = soi_chinh_chu(classify, "--ghi-da-soat" in co)
-    do, canh, so = do + do_cc, canh + canh_cc, so + so_cc
+    for ong in (sys.stdout, sys.stderr):
+        if hasattr(ong, "reconfigure"):
+            ong.reconfigure(encoding="utf-8", errors="replace")
+    co = doc_co()
+    so = So()
+    if co.chi_liet_ke:
+        liet_ke(tim_khuon(so), co.chi_liet_ke)
+        return 1 if so.do else 0
 
-    print()
-    for c in canh:
-        print("canh bao: " + c)
-    if do:
-        print(f"ĐỎ: {len(do)} lỗi")
-        for x in do:
-            print("  - " + x)
-        sys.exit(1)
-    print(f"XANH: đã soi {so} MCP bên thứ 3 ở bản mới nhất. Không tool nguy hiểm nào nằm sai "
-          f"nhóm, bộ tool chính chủ khớp bản kho đã soát")
+    trong_tai = TrongTai(os.environ.get("NAOTA_OS_DIR") or KHO.parent / "naota")
+    if not co.chi_chinh_chu:
+        soi_may_chu(so, trong_tai, tim_khuon(so), co.tu_tep)
+    for tep in chinh_chu.cac_tep():
+        try:
+            soi_chinh_hang(so, trong_tai, tep, so_giay(), co.ghi_da_soat)
+        except Exception as e:
+            so.ghi_hong |= co.ghi_da_soat
+            so.bo_do(tep.name, "lỗi bất ngờ", do=[f"{type(e).__name__}: {e}"])
+    return so.tong_ket()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

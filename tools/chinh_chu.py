@@ -1,298 +1,315 @@
-"""Keep an eye on FIRST-PARTY MCP servers that run remotely (connector `transport: http`).
+"""Theo dõi MCP do chính hãng chạy trên máy của họ.
 
-Who calls this module
----------------------
-- `soi-ban-moi.py` (needs the network) asks it for the tool list of the newest release.
-- `kiem-tra.py` (offline) only asks `loi_cau_truc()` whether each watch file is well formed.
+Loại này phải đăng nhập mới cho xem tool, nên không mở thử được. Bù lại, hãng để ảnh chụp từng tool trong mã nguồn của
+mỗi bản phát hành. Module này giữ tệp theo dõi (chinh-chu/*.json) và biết đọc các ảnh chụp đó.
 
-Why it exists
--------------
-`soi-ban-moi.py` can start an `npx` / `uvx` MCP on the CI box and ask it for its tools. A hosted
-MCP such as `https://api.githubcopilot.com/mcp/x/all` cannot be asked that way: listing its tools
-needs a real login and CI has none. That gap was real: GitHub shipped 2.0.0 on 2026-10-06, four
-days after the GitHub pack joined the store, and nothing in the store noticed.
-
-Some vendors, though, publish the tool list inside the source of every release. GitHub keeps one
-file per tool under `pkg/github/__toolsnaps__/<name>.snap` holding the name, the description, the
-input schema and the `readOnlyHint` / `destructiveHint` annotations GitHub itself sets. Reading
-those files at the newest release TAG tells us what their hosted server offers, with no login.
-
-One watch file per connector: `chinh-chu/<id>.json`. It points at the connector template, at the
-vendor repo and snapshot folder, and stores the tool set a human has REVIEWED. Every day CI
-compares the newest release with that reviewed set:
-
-- a tool added, removed or relabelled turns the run RED, listing each difference and linking the
-  release notes. After reading them, fix `tool_meta` if needed (that is a new pack version), then
-  store the new reviewed set with
-  `python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat`. Storing it needs no pack release:
-  `chinh-chu/` lives outside `packs/` and never goes into a zip.
-- a patch release with the same tools stays green and prints one line.
-
-On disk the reviewed tools are grouped by label (`{"read": [...], "write": [...]}`) so a reviewer
-sees at a glance which ones GitHub calls destructive. In memory every function here works on the
-flat form `{tool name: label}`; `doc()` and `ghi()` convert between the two. A file still in the
-flat form is read as well.
-
-Labels are taken from what the vendor WROTE, nothing more. The MCP spec treats a missing
-`destructiveHint` as "may destroy", but GitHub leaves it out on many ordinary write tools, so
-following the spec default would raise a flood of false alarms. With no label at all, only the
-name rules in `luat_ten_tool.py` stand guard.
+kiem-tra.py dùng cac_tep, doc, loi_cau_truc: ba hàm này không ra mạng và không cần NAOTA.
 """
-from pathlib import Path
-from urllib.parse import quote, unquote
-from urllib.request import Request, urlopen
 import io
 import json
+import re
 import tarfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
-GOC = Path(__file__).resolve().parents[1]  # the store checkout
-THU_MUC = GOC.joinpath("chinh-chu")
+THU_MUC_THEO_DOI = Path(__file__).resolve().parent.parent / "chinh-chu"
+NHAN = ("?", "read", "write", "destructive")  # nhẹ tới nặng
 
-# Labels from lightest to heaviest. Several snapshot files can describe one tool (a typed-output
-# variant, a feature-flag variant...), and the heaviest label among them wins. "?" means the
-# vendor set no label.
-NHAN = ("?", "read", "write", "destructive")
-
-_HEADERS = {"User-Agent": "naota-store-soi"}
-_TIMEOUT = 60
-# Keys written first, in this order, when a watch file is saved; anything else follows.
-_THU_TU_KHOA = ("_doc", "repo", "snapshots", "connector", "da_soat", "tool_chi_o_ban_tu_xa",
-                "tools", "lenh")
+_REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/(?!\.{1,2}$)[A-Za-z0-9._-]+")
+_GOI_TO_NHAT = 100 * 2**20
+_BUNG_TO_NHAT = 2**30
+_CHO_MANG = 30
 
 
-# ----------------------------------------------------------------- watch files on disk
+class KhongDocDuoc(Exception):
+    """Không lấy được bản phát hành. Người đọc nhật ký sẽ thấy nguyên câu này."""
+
+
+# ---------------------------------------------------------------- tệp theo dõi
 
 def cac_tep():
-    """Every watch file, sorted by name. Empty when the folder does not exist."""
-    if not THU_MUC.is_dir():
-        return []
-    return sorted(THU_MUC.glob("*.json"))
+    return sorted(THU_MUC_THEO_DOI.glob("*.json"))
 
 
-def _lam_phang(tools):
-    """Grouped `{label: [names]}` -> flat `{name: label}`. Anything that is not a clean grouped
-    form is returned untouched, so `loi_cau_truc` can report it."""
-    if not isinstance(tools, dict) or not tools:
-        return tools
-    if not all(isinstance(v, list) for v in tools.values()):
-        return tools  # already flat (or broken in a way the checker will name)
-    phang = {}
-    for nhan, ds in tools.items():
-        if nhan not in NHAN or not all(isinstance(t, str) for t in ds):
-            return tools
-        for t in ds:
-            if t in phang:
-                return tools  # one tool under two labels: leave it for the checker
-            phang[t] = nhan
-    return phang
+def doc(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def _gom_nhom(tools):
-    """Flat `{name: label}` -> grouped `{label: [names]}`, labels in NHAN order, names sorted."""
-    nhom = {}
-    for nhan in NHAN:
-        ds = sorted(t for t, n in tools.items() if n == nhan)
-        if ds:
-            nhom[nhan] = ds
-    return nhom
+def _la_chu(x):
+    return isinstance(x, str) and bool(x.strip()) and x.isprintable()
 
 
-def doc(tep):
-    """Load a watch file. `tools` comes back flat, see the module docstring."""
-    d = json.loads(Path(tep).read_text(encoding="utf-8"))
-    if isinstance(d, dict) and "tools" in d:
-        d["tools"] = _lam_phang(d["tools"])
-    return d
+def _toan_ten(x):
+    return isinstance(x, list) and all(_la_chu(m) for m in x)
 
 
-def _json_mot_dong(v):
-    return json.dumps(v, ensure_ascii=False)
+def _dang_ghi(d, truong):
+    """Mở đầu câu báo: cho người sửa thấy đúng cái mình đã gõ."""
+    if truong not in d:
+        return f"Tệp thiếu `{truong}`."
+    chu = json.dumps(d[truong], ensure_ascii=False)
+    return f"`{truong}` đang là {chu if len(chu) <= 120 else chu[:120] + '...'}."
 
 
-def _json_khoi(v, thut):
-    """Indented JSON for a nested value, shifted right by `thut` spaces after the first line."""
-    return json.dumps(v, ensure_ascii=False, indent=2).replace("\n", "\n" + " " * thut)
+def loi_cau_truc(content, store_root):
+    if not isinstance(content, dict):
+        return ['Tệp phải mở đầu bằng { và có các trường như "repo": "tiem-hoa/mcp-server". Tệp này đang là '
+                f"{json.dumps(content, ensure_ascii=False)[:120]}"]
+    return [*_loi_nguon(content), *_loi_khuon(content, Path(store_root)), *_loi_bo_tool(content)]
 
 
-def ghi(tep, d):
-    """Save a watch file in the reviewer-friendly layout: tools grouped by label one per line,
-    command lists one line per tool, short lists inline."""
-    khoa = [k for k in _THU_TU_KHOA if k in d] + [k for k in d if k not in _THU_TU_KHOA]
-    dong = []
-    for k in khoa:
-        v = d[k]
-        if k == "tools" and isinstance(v, dict):
-            gia_tri = _json_khoi(_gom_nhom(v) if not _la_nhom(v) else v, 2)
-        elif k == "lenh" and isinstance(v, dict) and v:
-            ben_trong = ",\n".join(f"    {_json_mot_dong(t)}: {_json_mot_dong(ds)}"
-                                   for t, ds in sorted(v.items()))
-            gia_tri = "{\n" + ben_trong + "\n  }"
-        else:
-            gia_tri = _json_mot_dong(v)
-        dong.append(f"  {_json_mot_dong(k)}: {gia_tri}")
-    noi_dung = "{\n" + ",\n".join(dong) + "\n}\n"
-    json.loads(noi_dung)  # never write a file the next run cannot read
-    Path(tep).write_text(noi_dung, encoding="utf-8", newline="\n")
+def _loi_nguon(d):
+    repo, thu_muc = d.get("repo"), d.get("snapshots")
+    if not (isinstance(repo, str) and _REPO.fullmatch(repo)):
+        yield _dang_ghi(d, "repo") + ' Chỉ ghi tên chủ và tên kho, ví dụ "tiem-hoa/mcp-server".'
+    if not _la_chu(thu_muc) or "\\" in thu_muc or not thu_muc.strip("/") or ".." in thu_muc.split("/"):
+        yield _dang_ghi(d, "snapshots") + ' Ghi thư mục có các tệp .snap, ví dụ "src/tools/snapshots".'
+    if not _la_chu(d.get("da_soat")):
+        yield _dang_ghi(d, "da_soat") + ' Ghi tag của bản đã đọc, ví dụ "v3.2.0".'
 
 
-def _la_nhom(tools):
-    return bool(tools) and all(isinstance(v, list) for v in tools.values())
-
-
-# ----------------------------------------------------------------- reading a release
-
-def _mo(url, timeout):
-    return urlopen(Request(url, headers=_HEADERS), timeout=timeout)
-
-
-def _tai_ve(url, timeout):
-    """Body of `url`. Tests replace this to feed an in-memory tarball."""
-    with _mo(url, timeout) as r:
-        return r.read()
-
-
-def _dia_chi_cuoi(url, timeout):
-    """Where `url` ends up after redirects."""
-    with _mo(url, timeout) as r:
-        return r.geturl()
-
-
-def nhan_tu_chu_thich(ann):
-    """Label of one tool from the annotations the vendor wrote out (module docstring explains
-    why a missing `destructiveHint` means plain write here)."""
-    if not (isinstance(ann, dict) and "readOnlyHint" in ann):
-        return "?"
-    if ann["readOnlyHint"]:
-        return "read"
-    if ann.get("destructiveHint") is True:
-        return "destructive"
-    return "write"
-
-
-def ban_moi_nhat(repo):
-    """Tag of the newest release. Follows the redirect of `/releases/latest` instead of calling
-    the REST API, whose 60 calls an hour per IP are shared by every repo on a CI runner."""
-    cuoi = _dia_chi_cuoi(f"https://github.com/{repo}/releases/latest", _TIMEOUT)
-    moc = "/releases/tag/"
-    if moc not in cuoi:
-        raise RuntimeError(f"{repo}: chưa thấy bản phát hành nào (trang dẫn tới {cuoi})")
-    return unquote(cuoi.split(moc, 1)[1])
-
-
-def lenh_can_theo_doi(con):
-    """`{tool: selector parameter}` for tools the template classes PER COMMAND: a `call_rules`
-    entry with a `key` and no `items` (GitHub `label_write` picks its command with `method`).
-    A command the vendor adds later falls to that rule's `else` class, which is safe, but the
-    store still has to hear about it."""
-    ra = {}
-    for tool, luat in ((con or {}).get("call_rules") or {}).items():
-        if isinstance(luat, dict) and luat.get("key") and not luat.get("items"):
-            ra[tool] = str(luat["key"])
-    return ra
-
-
-def _snapshot_trong_tar(du_lieu, thu_muc):
-    """Yield the parsed JSON of every `.snap` file under `thu_muc` in a GitHub source tarball."""
-    tien_to = thu_muc.strip("/") + "/"
-    with tarfile.open(mode="r:gz", fileobj=io.BytesIO(du_lieu)) as tar:
-        for muc in tar:
-            if not muc.isfile():
-                continue
-            # GitHub wraps the tree in one top folder named `<owner>-<repo>-<sha>/`.
-            _, _, duong = muc.name.partition("/")
-            duong = duong or muc.name
-            if duong.startswith(tien_to) and duong.endswith(".snap"):
-                yield json.load(tar.extractfile(muc))
-
-
-def bo_tool(repo, the, snapshots, lenh_can=None):
-    """`({tool: label}, {tool: [commands]})` read from the snapshots in the source of release
-    `the`. Commands are only collected for tools in `lenh_can` (`{tool: parameter}`), from the
-    `enum` of that parameter, merged across every variant of the tool."""
-    lenh_can = lenh_can or {}
-    url = ("https://codeload.github.com/" + repo + "/tar.gz/refs/tags/"
-           + quote(the))
-    nhan_cua, lenh_cua = {}, {}
-    for snap in _snapshot_trong_tar(_tai_ve(url, _TIMEOUT * 3), snapshots):
-        ten = str(snap.get("name") or "").strip()
-        if not ten:
-            continue
-        moi = nhan_tu_chu_thich(snap.get("annotations"))
-        nhan_cua[ten] = max(nhan_cua.get(ten, "?"), moi, key=NHAN.index)
-        if ten in lenh_can:
-            thuoc_tinh = ((snap.get("inputSchema") or {}).get("properties") or {})
-            gia_tri = (thuoc_tinh.get(lenh_can[ten]) or {}).get("enum") or []
-            gop = set(lenh_cua.get(ten, [])) | {str(x) for x in gia_tri}
-            lenh_cua[ten] = sorted(gop)
-    if not nhan_cua:
-        raise RuntimeError(f"{repo}@{the}: không có tệp snapshot tool nào trong {snapshots}")
-    return nhan_cua, lenh_cua
-
-
-# ----------------------------------------------------------------- comparing sets
-
-def khac_biet(cu, moi):
-    """`(added, removed, relabelled)` between two `{tool: label}` sets, each sorted."""
-    chung = set(cu) & set(moi)
-    return (sorted(set(moi) - set(cu)),
-            sorted(set(cu) - set(moi)),
-            sorted(t for t in chung if cu[t] != moi[t]))
-
-
-def khac_biet_lenh(cu, moi):
-    """Readable lines for commands added or dropped in the per-command tools; empty if same."""
-    dong = []
-    for tool in sorted(set(cu) | set(moi)):
-        truoc, sau = set(cu.get(tool, [])), set(moi.get(tool, []))
-        if sau - truoc:
-            dong.append(f"{tool}: có lệnh mới " + ", ".join(sorted(sau - truoc)))
-        if truoc - sau:
-            dong.append(f"{tool}: mất lệnh " + ", ".join(sorted(truoc - sau)))
-    return dong
-
-
-# ----------------------------------------------------------------- offline structure check
-
-def _la_ds_chu(v):
-    return isinstance(v, list) and all(isinstance(x, str) for x in v)
-
-
-def _loi_connector(rel, goc):
-    tep = goc / rel
-    if not tep.is_file():
-        return [f"`connector` chỉ tới tệp không tồn tại: {rel}"]
+def _loi_khuon(d, goc):
+    dau, duong = _dang_ghi(d, "connector"), d.get("connector")
+    if not _la_chu(duong):
+        yield dau + ' Ghi đường dẫn tới khuôn, ví dụ "packs/naota.tiemhoa/connectors/tiemhoa.json".'
+        return
+    tep = (goc / duong).resolve()
+    if not tep.is_relative_to(goc.resolve()) or not tep.is_file():
+        yield dau + " Trong kho không có tệp đó. Xem lại tên gói và tên tệp, kể cả chữ hoa chữ thường."
+        return
     try:
-        con = json.loads(tep.read_bytes())
+        khuon = doc(tep)
     except ValueError as e:
-        return [f"{rel} đọc không ra JSON: {e}"]
-    if con.get("transport") != "http":
-        return [f"{rel} không chạy từ xa (cần transport: http). MCP chạy bằng npx/uvx thì "
-                f"`soi-ban-moi.py` đã mở thử thật rồi, không cần tệp theo dõi này"]
-    return []
+        yield f"{dau} Tệp đó viết sai JSON: {e}."
+        return
+    kieu = khuon.get("transport") if isinstance(khuon, dict) else None
+    if kieu != "http":
+        yield f'{dau} Khuôn đó có transport là {kieu!r}, cần "http". Có thể bạn trỏ nhầm sang khuôn khác.'
 
 
-def loi_cau_truc(d, goc=GOC):
-    """Problems in one watch file (already loaded with `doc`), without touching the network.
-    An empty list means it is fine."""
-    loi = [f"thiếu trường `{k}`" for k in ("connector", "repo", "snapshots", "da_soat")
-           if not d.get(k)]
+def _loi_bo_tool(d):
+    vi_du = '{"read": ["xem_hoa"], "write": ["sua_gia"]}'
     tools = d.get("tools")
-    if tools is None:
-        loi.append("thiếu trường `tools` (tệp mới thì ghi {} rồi chạy --ghi-da-soat)")
-    elif not (isinstance(tools, dict) and all(v in NHAN for v in tools.values())):
-        loi.append(f"`tools` phải gom theo nhãn, mỗi nhãn là một trong {list(NHAN)} "
-                   f"và một tool chỉ nằm ở một nhãn")
-    rel = f"{d.get('connector') or ''}"
-    if rel:
-        loi += _loi_connector(rel, goc)
-    repo = f"{d.get('repo') or ''}"
-    la_url = repo.startswith(("http:", "https:"))
-    if repo and (la_url or repo.count("/") != 1):
-        loi.append(f"`repo` cần dạng chủ/tên trên GitHub, đang là '{repo}'")
-    lenh = d.get("lenh")
-    if lenh is not None and not (isinstance(lenh, dict) and all(_la_ds_chu(v) for v in lenh.values())):
-        loi.append("`lenh` cần dạng {tên tool: [các lệnh]}")
-    rieng = d.get("tool_chi_o_ban_tu_xa")
-    if rieng is not None and not _la_ds_chu(rieng):
-        loi.append("`tool_chi_o_ban_tu_xa` cần là danh sách tên tool")
-    return loi
+    if not isinstance(tools, dict):
+        yield f"{_dang_ghi(d, 'tools')} Ghi như {vi_du}, hoặc {{}} nếu chưa xem bản nào."
+    else:
+        yield from _loi_nhan(tools, vi_du)
+    lenh = d.get("lenh", {})
+    if not isinstance(lenh, dict) or not all(_la_chu(t) and _toan_ten(ds) for t, ds in lenh.items()):
+        yield _dang_ghi(d, "lenh") + ' Mỗi tool đi với một danh sách, ví dụ {"don_hoa": ["tao", "huy"]}.'
+    if not _toan_ten(d.get("tool_chi_o_ban_tu_xa", [])):
+        yield _dang_ghi(d, "tool_chi_o_ban_tu_xa") + ' Ghi thành danh sách, ví dụ ["hoi_tro_ly"].'
+
+
+def _loi_nhan(tools, vi_du):
+    dang_cu = all(isinstance(v, str) for v in tools.values())  # {tên: nhãn}, gồm cả {}
+    dong = [(nhan, [ten]) for ten, nhan in tools.items()] if dang_cu else tools.items()
+    o_nhan = {}
+    for nhan, cac_ten in dong:
+        if nhan not in NHAN:
+            yield f"`tools` có nhãn {nhan!r}. Đổi thành một trong các nhãn: {' '.join(NHAN)}."
+        if not _toan_ten(cac_ten):
+            yield f"`tools` có {nhan!r} đi với {cac_ten!r}. Phải là danh sách tên tool, ví dụ {vi_du}."
+            continue
+        for ten in cac_ten:
+            if ten in o_nhan:
+                yield f"`tools` ghi {ten!r} hai lần, ở {o_nhan[ten]!r} và {nhan!r}. Xoá bớt một chỗ."
+            o_nhan[ten] = nhan
+
+
+def bo_da_soat(d):
+    """({tên: nhãn}, {tên: tập lệnh}) của tệp đã qua loi_cau_truc, đọc được cả dạng cũ."""
+    nhan_cua = {}
+    for khoa, gia_tri in d["tools"].items():
+        if isinstance(gia_tri, str):
+            nhan_cua[khoa] = gia_tri
+        else:
+            nhan_cua.update(dict.fromkeys(gia_tri, khoa))
+    return nhan_cua, {t: set(ds) for t, ds in d.get("lenh", {}).items() if ds}
+
+
+def khac_nhau(cu, moi):
+    """Mỗi chỗ khác giữa hai bộ (nhãn, lệnh) là một câu."""
+    (nhan_cu, lenh_cu), (nhan_moi, lenh_moi) = cu, moi
+    cau = []
+    for ten in sorted(nhan_cu.keys() | nhan_moi.keys()):
+        if ten not in nhan_cu:
+            cau.append(f"tool mới: {ten} (hãng ghi {nhan_moi[ten]})")
+        elif ten not in nhan_moi:
+            cau.append(f"tool đã bỏ: {ten}")
+        else:
+            if nhan_cu[ten] != nhan_moi[ten]:
+                cau.append(f"tool đổi nhãn: {ten}, từ {nhan_cu[ten]} sang {nhan_moi[ten]}")
+            truoc, sau = lenh_cu.get(ten, set()), lenh_moi.get(ten, set())
+            cau += [f"{ten} có lệnh mới: {x}" for x in sorted(sau - truoc)]
+            cau += [f"{ten} đã bỏ lệnh: {x}" for x in sorted(truoc - sau)]
+    return cau
+
+
+def ghi_moc(path, tag, bo):
+    """Lưu bộ vừa xem. Trả về False nếu tệp vốn đã đúng."""
+    path = Path(path)
+    chu = path.read_text(encoding="utf-8")
+    d = json.loads(chu)
+    if bo_da_soat(d) == bo:
+        if d["da_soat"] == tag:
+            return False
+        # Bộ không đổi thì chỉ thay đúng một giá trị, để người duyệt PR thấy đúng một dòng.
+        moi, so_lan = re.subn(r'("da_soat"\s*:\s*)"(?:[^"\\]|\\.)*"',
+                              lambda m: m[1] + json.dumps(tag, ensure_ascii=False), chu)
+        if so_lan == 1 and json.loads(moi) == {**d, "da_soat": tag}:
+            _luu(path, moi)
+            return True
+    nhan_cua, lenh = bo
+    d["da_soat"] = tag
+    d["tools"] = {n: ds for n in NHAN if (ds := sorted(t for t, x in nhan_cua.items() if x == n))}
+    if lenh:
+        d["lenh"] = {t: sorted(lenh[t]) for t in sorted(lenh)}
+    else:
+        d.pop("lenh", None)
+    _luu(path, json.dumps(d, ensure_ascii=False, indent=2))
+    return True
+
+
+def _luu(path, chu):
+    path.write_text(chu.rstrip() + "\n", encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------- ảnh chụp tool
+
+def nhan_cua_hang(tool):
+    goi_y = tool.get("annotations")
+    goi_y = goi_y if isinstance(goi_y, dict) else {}
+    chi_doc = goi_y.get("readOnlyHint")
+    if chi_doc is True:
+        return "read"
+    if chi_doc is False:
+        # Hãng phải nói rõ là True. Đoán hộ khi hãng im lặng thì hầu như tool ghi nào cũng thành phá huỷ.
+        return "destructive" if goi_y.get("destructiveHint") is True else "write"
+    return "?"
+
+
+def lenh_con(schema, khoa):
+    """Các lệnh mà một tool nhận qua tham số `khoa`, theo enum trong schema của nó."""
+    try:
+        ds = schema["properties"][khoa]["enum"]
+    except (KeyError, TypeError, IndexError):
+        return set()
+    return {x for x in ds if isinstance(x, str)} if isinstance(ds, list) else set()
+
+
+def gop_anh(cac_anh):
+    """{tên: (nhãn nặng nhất, [schema])}. Một tool có thể có nhiều ảnh."""
+    kq = {}
+    for anh in cac_anh:
+        ten = anh.get("name") if isinstance(anh, dict) else None
+        if not isinstance(ten, str) or not ten:
+            continue
+        nhan, schema = kq.get(ten, ("?", []))
+        kq[ten] = max(nhan, nhan_cua_hang(anh), key=NHAN.index), [*schema, anh.get("inputSchema")]
+    return kq
+
+
+# ---------------------------------------------------------------- bản phát hành trên GitHub
+
+class _DungOChuyenHuong(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _con_lai(han):
+    con = han - time.monotonic()
+    if con <= 0:
+        raise KhongDocDuoc("GitHub trả lời quá chậm, đã hết giờ")
+    return min(con, _CHO_MANG)
+
+
+def _mo(url, han, theo_chuyen_huong=True):
+    may = urllib.request.build_opener(*([] if theo_chuyen_huong else [_DungOChuyenHuong]))
+    yeu_cau = urllib.request.Request(url, headers={"User-Agent": "naota-store"})
+    return may.open(yeu_cau, timeout=_con_lai(han))
+
+
+def ban_moi_nhat(repo, han):
+    """(repo, tag). repo trả về có thể khác repo hỏi, vì hãng đổi tên kho thì GitHub dẫn sang tên mới."""
+    url = f"https://github.com/{repo}/releases/latest"
+    for _ in range(4):
+        try:
+            with _mo(url, han, theo_chuyen_huong=False):
+                raise KhongDocDuoc("GitHub không chỉ ra bản phát hành mới nhất")
+        except urllib.error.HTTPError as e:
+            dich = e.headers.get("Location") if e.code in (301, 302, 303, 307, 308) else None
+            e.close()
+            if not dich:
+                raise KhongDocDuoc(f"GitHub trả mã {e.code} khi hỏi bản phát hành mới nhất") from None
+        except OSError as e:
+            raise KhongDocDuoc(f"không vào được GitHub: {e}") from None
+        url = urljoin(url, dich)
+        noi = urlsplit(url)
+        khop = re.fullmatch(r"/([^/]+/[^/]+)/releases(?:/latest|/tag/(.+))?", noi.path)
+        if (noi.scheme, noi.netloc) != ("https", "github.com") or not khop or not _REPO.fullmatch(khop[1]):
+            break
+        if khop[2]:
+            tag = unquote(khop[2])
+            if not _la_chu(tag) or ".." in tag:
+                break
+            return khop[1], tag
+        if noi.path.endswith("/releases"):
+            raise KhongDocDuoc("kho của hãng chưa có bản phát hành nào")
+    raise KhongDocDuoc("GitHub chỉ sang một địa chỉ lạ")
+
+
+def _tai(url, han):
+    try:
+        with _mo(url, han) as r:
+            can = r.headers.get("Content-Length")
+            goi = bytearray()
+            while khuc := r.read1(1 << 16):
+                goi += khuc
+                if len(goi) > _GOI_TO_NHAT:
+                    raise KhongDocDuoc("gói mã nguồn lớn bất thường")
+                _con_lai(han)
+    except urllib.error.HTTPError as e:
+        e.close()
+        raise KhongDocDuoc(f"GitHub trả mã {e.code} khi tải mã nguồn") from None
+    except KhongDocDuoc:
+        raise
+    except Exception as e:  # http.client có họ lỗi riêng, không phải OSError
+        raise KhongDocDuoc(f"tải mã nguồn bị đứt: {e}") from None
+    if can and can.isdigit() and int(can) != len(goi):
+        raise KhongDocDuoc("tải mã nguồn bị đứt giữa chừng")
+    return bytes(goi)
+
+
+def anh_trong_goi(goi, thu_muc, han=float("inf")):
+    """Nội dung các tệp .snap nằm ngay trong `thu_muc` của gói tar.gz."""
+    noi_can = [p for p in thu_muc.split("/") if p and p != "."]
+    cac_anh, da_bung = [], 0
+    try:
+        with tarfile.open(fileobj=io.BytesIO(goi), mode="r:gz") as tar:
+            for muc in tar:
+                da_bung += muc.size
+                if da_bung > _BUNG_TO_NHAT:
+                    raise KhongDocDuoc("gói mã nguồn bung ra lớn bất thường")
+                _con_lai(han)
+                *cha, ten = muc.name.split("/")
+                if muc.isreg() and ten.endswith(".snap") and cha[1:] == noi_can:
+                    cac_anh.append(json.loads(tar.extractfile(muc).read()))
+    except KhongDocDuoc:
+        raise
+    except Exception as e:  # một ảnh hỏng mà bỏ qua thì trông như hãng vừa bỏ tool đó
+        raise KhongDocDuoc(f"gói mã nguồn có tệp không đọc được: {e}") from None
+    return cac_anh
+
+
+def doc_ban_moi(d, han):
+    """(tag, {tên: (nhãn, [schema])}) của bản phát hành mới nhất."""
+    repo, tag = ban_moi_nhat(d["repo"], han)
+    goi = _tai(f"https://codeload.github.com/{repo}/tar.gz/refs/tags/{quote(tag, safe='/')}", han)
+    bo = gop_anh(anh_trong_goi(goi, d["snapshots"], han))
+    if not bo:
+        raise KhongDocDuoc(f"bản {tag} không có ảnh chụp tool nào trong {d['snapshots']}")
+    return tag, bo

@@ -2,12 +2,18 @@ format: naota-pack
 spec: 1
 id: naota.hostinger
 version: 1.0.7
-name: {vi: "Hostinger"}
+name:
+  vi: "Hostinger"
+  en: "Hostinger"
 description:
-  vi: "Tên miền nào sắp hết hạn, tháng này phải trả gì cho Hostinger, VPS còn khoẻ không? Cứ hỏi trong chat. Lúc đầu Naota chỉ xem. Muốn nó đổi DNS hay cài WordPress thì mở Toàn quyền. Lấy token ở hPanel, máy cần Node.js 20."
+  vi: |-
+    Theo dõi website, tên miền, email và máy chủ ở Hostinger bằng cách hỏi NAOTA. Lúc mới nối, NAOTA chỉ xem. Khi bạn nâng mức quyền, nó sửa được thật và có thể mua dịch vụ bằng tiền thật.
+  en: |-
+    Ask NAOTA about your websites, domains, email and servers at Hostinger. It starts out read-only. If you raise its permission level, it can make real changes and buy services with real money.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/hostinger.json]
+  connectors:
+    - connectors/hostinger.json

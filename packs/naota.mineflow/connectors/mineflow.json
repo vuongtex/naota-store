@@ -1,36 +1,79 @@
 {
   "id": "mineflow",
-  "category": "Marketing",
   "name": "Mineflow",
+  "category": "Marketing",
+  "description": "Nhắn một câu là đổi được chữ trên trang bán hàng, hoặc biết quy trình nào đang tự nhắn cho khách. Dành cho shop đã có tài khoản Mineflow, phần mềm giữ hồ sơ khách.",
   "icon": "assets/mineflow.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Mineflow là nền tảng gom dữ liệu khách hàng (CDP) và tự động hoá marketing trên Zalo. Qua MCP chính thức của Mineflow, Naota xem và dựng landing page, mini app, biểu mẫu, bảng dữ liệu khách và workflow tự động trên Zalo. Đăng nhập Mineflow là xong, không phải dán key.",
-  "risk": "Mineflow chạy thật trên trang và với khách thật của bạn. Trang đã xuất bản không có bản nháp, nên sửa trang đó là thay đổi LÊN MẠNG LIỀN. Workflow đang bật có thể tự nhắn Zalo cho khách thật.\n\nVì thế mức mặc định là Chỉ đọc: Naota xem trang, mini app, bảng dữ liệu và workflow, không sửa gì. Ở mức Ghi nháp, Naota dựng và sửa nội dung trang, bảng, các bước workflow; vẫn bị chặn xoá, xuất bản hay gỡ trang, bật hay tắt workflow, thêm hay đổi trigger, đổi trang chủ, khôi phục bản chụp và đổi tên miền. Muốn Naota làm cả những việc đó thì nâng lên Toàn quyền.\n\nreport_issue chỉ gửi báo lỗi về cho Mineflow. toggle_customer_mapping bật hoặc tắt việc ghép dữ liệu khách và bật lại được. Vì vậy hai tool này nằm ở Ghi nháp.\n\nTên các tool lấy từ máy chủ MCP của Mineflow, và cách xếp quyền dựa trên các tên đó.",
+  "risk": "Chỉ xem: NAOTA không sửa gì. Viết nháp: NAOTA sửa được trang và quy trình. Trang đang mở cho khách thì khách thấy bản sửa sau khoảng một phút, không có bước chờ duyệt. Quy trình đang chạy thì sửa một bước là khách thật bị ảnh hưởng. Việc nào Mineflow mới thêm mà NAOTA chưa biết cũng chạy được ở mức này. Được làm hết: NAOTA còn xóa được, mở trang cho khách xem hay ẩn trang, bật tắt quy trình. Quy trình đã bật có thể nhắn Zalo cho khách và phát voucher, mỗi voucher trừ tiền thật trong ví của tổ chức.",
   "transport": "http",
   "url": "https://mcp.mineflow.dev/mcp",
-  "tool_meta": {
-    "danger": [
-      "delete_*", "remove_*", "add_custom_domain", "verify_domain", "set_homepage", "restore_snapshot",
-      "set_status", "add_trigger", "update_trigger", "update_workflow", "*publish*", "*delete*"
-    ],
-    "write": [
-      "duplicate_mini_app", "add_column", "copy_component", "insert_component", "update_component", "reorder_components",
-      "update_page_config", "create_media_folder", "report_issue", "create_brand_kit", "set_default_brand_kit", "update_brand_kit",
-      "apply_color_map", "set_customer_mapping", "toggle_customer_mapping", "upload_media", "batch_operations", "create_page",
-      "create_landing_page", "snapshot_page", "reorder_pages", "insert_section", "set_landing_seo", "set_page_seo",
-      "add_step", "insert_step", "update_step", "reorder_steps", "search_and_replace_styles", "create_table",
-      "set_portal_theme", "create_workflow", "*"
-    ],
-    "read": [
-      "get_*", "list_*"
-    ]
-  },
-  "ghi_da_can_nhac": ["report_issue", "toggle_customer_mapping"],
   "auth": {
     "type": "oauth",
     "fields": [],
-    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/mineflow.md",
-    "guide": "Bấm Kết nối, đăng nhập tài khoản Mineflow, rồi chọn tổ chức (organization) bạn muốn cho Naota dùng.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của Mineflow, nên bạn không phải tạo app hay dán key. Mỗi kết nối chỉ làm việc với ĐÚNG MỘT tổ chức Mineflow. Có nhiều tổ chức thì thêm kết nối cho từng tổ chức."
-  }
+    "guide": "Bấm nút bên dưới rồi đăng nhập Mineflow. Khi được hỏi tổ chức, chọn đúng shop bạn muốn giao cho NAOTA và bấm Cho phép. Xong thì quay lại tab NAOTA này và tải lại trang.",
+    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/mineflow.md"
+  },
+  "tool_meta": {
+    "danger": [
+      "delete_*",
+      "remove_*",
+      "add_custom_domain",
+      "verify_domain",
+      "set_homepage",
+      "restore_snapshot",
+      "set_status",
+      "add_trigger",
+      "update_trigger",
+      "update_workflow",
+      "*publish*",
+      "*delete*",
+      "*send*",
+      "*voucher*"
+    ],
+    "write": [
+      "duplicate_mini_app",
+      "add_column",
+      "copy_component",
+      "insert_component",
+      "update_component",
+      "reorder_components",
+      "update_page_config",
+      "create_media_folder",
+      "report_issue",
+      "create_brand_kit",
+      "set_default_brand_kit",
+      "update_brand_kit",
+      "apply_color_map",
+      "set_customer_mapping",
+      "toggle_customer_mapping",
+      "upload_media",
+      "batch_operations",
+      "create_page",
+      "create_landing_page",
+      "snapshot_page",
+      "reorder_pages",
+      "insert_section",
+      "set_landing_seo",
+      "set_page_seo",
+      "add_step",
+      "insert_step",
+      "update_step",
+      "reorder_steps",
+      "search_and_replace_styles",
+      "create_table",
+      "set_portal_theme",
+      "create_workflow",
+      "*"
+    ],
+    "read": [
+      "get_*",
+      "list_*"
+    ]
+  },
+  "ghi_da_can_nhac": [
+    "toggle_customer_mapping",
+    "report_issue"
+  ]
 }

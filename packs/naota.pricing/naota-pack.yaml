@@ -1,38 +1,29 @@
-# The SAMPLE pack of Naota: the smallest complete example of an extension pack.
-# It holds one working tool and one skill that is copied into the brain, and nothing else.
-# There is deliberately no connector, so a trial install leaves nobody's Connections page cluttered.
 format: naota-pack
 spec: 1
-
-# The `id` must equal the folder name exactly. When the two disagree Naota refuses the install
-# instead of quietly picking one of them.
 id: naota.pricing
 version: 1.1.3
 replaces:
   - naota.tinh-gia
-
 name:
-  vi: Tính giá bán
-  en: Pricing helper
+  vi: Bán giá nào có lãi
+  en: Selling price calculator
 description:
-  vi: Từ giá vốn ra giá bán theo mức lãi bạn muốn, cộng thuế VAT, rồi làm tròn lên thành số chẵn dễ nhìn.
-  en: Turns a unit cost into a selling price for the margin you want, adds VAT and rounds up to a tidy figure.
-
-license: MIT
+  vi: >-
+    Cho NAOTA biết giá vốn và mức lãi bạn muốn giữ, NAOTA đưa ra giá bán và nói rõ mỗi món lời hay lỗ bao
+    nhiêu. Dùng được khi sàn trừ phí, chỗ nhập tăng giá hoặc khách xin bớt. Gói chỉ tính số, không tự
+    đổi giá trong shop của bạn.
+  en: >-
+    Give NAOTA your cost and the profit you want to keep. It works out a selling price and tells you what each
+    item earns or loses. Handy for marketplace fees, supplier price rises and discount requests. It only
+    calculates and never edits prices in your shop.
 author:
   name: Naota
 homepage: https://github.com/vuongtex/naota
-
-# Range of Naota versions this pack runs on. Outside it the pack is switched OFF with a readable
-# reason, never deleted, so downgrading and upgrading again simply brings it back.
+license: MIT
 compat:
   app: ">=1.1.0"
-
-# Only `connectors` has to be listed, since each connector is a file that must be named correctly.
-# Naota finds plugins, skills, agents and workflows by folder; listing them here just lets a reader
-# of the manifest see the contents without opening every folder.
 provides:
-  skills:
-    - skills/dat-gia-ban
   plugins:
     - plugins/pricing
+  skills:
+    - skills/dat-gia-ban

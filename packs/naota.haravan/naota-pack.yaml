@@ -1,13 +1,17 @@
+id: naota.haravan
 format: naota-pack
 spec: 1
-id: naota.haravan
 version: 1.0.3
-name: {vi: "Haravan"}
-description:
-  vi: "Hỏi Naota: món nào sắp hết cần đặt thêm, đơn mất mấy ngày mới xong, nhóm khách nào hay mua lại. Nó lấy số từ shop Haravan để trả lời. Bạn lập ứng dụng riêng, tick quyền đọc rồi chép mã Access Token sang. Máy cần có Node.js 18."
-author: {name: Naota}
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
+name:
+  vi: "Haravan"
+  en: "Haravan"
+description:
+  vi: "Hỏi NAOTA hôm nay shop Haravan có bao nhiêu đơn, món nào sắp hết, khách nào lâu chưa mua lại. Bạn cho phép thì NAOTA sửa được sản phẩm, tồn kho, khách và đơn. Cần tài khoản chủ cửa hàng để lấy mã. Bản thử nghiệm."
+  en: "Ask NAOTA about today's Haravan orders, items running low and customers who have not bought for a while. If you allow it, NAOTA can also edit products, stock, customers and orders. You need the store owner account to get the key. Beta."
 provides:
-  connectors: [connectors/haravan.json]
+  connectors:
+    - connectors/haravan.json

@@ -2,12 +2,20 @@ format: naota-pack
 spec: 1
 id: naota.google-ads
 version: 1.0.4
-name: {vi: "Google Ads"}
+name:
+  vi: Google Ads
+  en: Google Ads
 description:
-  vi: "Hỏi tiền Google Ads tháng này đi đâu, từ khoá nào ra khách, từ khoá nào phí tiền. Naota xem rồi trả lời, không sửa quảng cáo. Phần cài lần đầu hơi khó: phải xin mã developer token và mở một dự án Google Cloud, có hướng dẫn kèm theo."
-author: {name: Naota}
+  vi: >-
+    Hỏi NAOTA quảng cáo Google hôm nay tiêu bao nhiêu, từ khóa nào tốn tiền mà ít khách,
+    chiến dịch nào cần xem lại. Ban đầu chỉ xem, không sửa tài khoản. Bạn cần có dự án Google Cloud riêng.
+  en: >-
+    Ask NAOTA what your Google ads spent, which keywords cost money but bring few customers,
+    and which campaigns need a look. Starts as view only. You need your own Google Cloud project.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/google-ads.json]
+  connectors:
+    - connectors/google-ads.json

@@ -2,11 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.tiktok-ads
 version: 1.0.3
-name: {vi: "TikTok Ads"}
-description: {vi: "Xem số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, mẫu quảng cáo, báo cáo kết quả. Dùng một máy chủ do cộng đồng làm, chạy ngay trên máy bạn và gọi Marketing API chính thức của TikTok. Bạn dán App ID, App Secret và Access Token."}
-author: {name: Naota}
+name:
+  vi: "TikTok Ads"
+  en: "TikTok Ads"
+description:
+  vi: "Muốn biết tiền quảng cáo TikTok đi đâu, cứ hỏi NAOTA: đã chi bao nhiêu, chiến dịch nào nên xem lại. Chỉ xem số, không sửa quảng cáo. Cần TikTok duyệt quyền trước khi dùng."
+  en: "Ask NAOTA where your TikTok ad money goes: how much was spent and which campaigns need a second look. It reads numbers and does not edit ads. TikTok must approve your access first."
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/tiktok-ads.json]
+  connectors:
+    - connectors/tiktok-ads.json

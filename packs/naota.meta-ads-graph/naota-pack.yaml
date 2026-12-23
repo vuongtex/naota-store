@@ -2,12 +2,22 @@ format: naota-pack
 spec: 1
 id: naota.meta-ads-graph
 version: 1.0.4
-name: {vi: "Meta Ads (Facebook & Instagram)"}
+name:
+  vi: Meta Ads (Facebook & Instagram)
+  en: Meta Ads (Facebook & Instagram)
 description:
-  vi: "Hỏi \"chiến dịch nào tốn tiền mà ít đơn\" là có câu trả lời từ tài khoản quảng cáo Facebook, Instagram của bạn. Naota không bật, tắt hay chi đồng nào. Bạn cần có một app trên Meta, lấy App ID cùng App Secret, và phải là quản trị viên tài khoản đó."
-author: {name: Naota}
+  vi: >-
+    Hỏi một câu là biết quảng cáo Facebook, Instagram tiêu bao nhiêu, bài nào
+    ra kết quả, bài nào tốn tiền. Chỉ đọc số, không đụng vào quảng cáo.
+    Bạn cần tự tạo một ứng dụng nhỏ trên trang của Meta để nối.
+  en: >-
+    Ask in plain words what your Facebook and Instagram ads cost and which ones
+    bring results. It reads figures and never changes an ad. You connect it
+    through a small app of your own, created on Meta's developer site.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/meta-ads-graph.json]
+  connectors:
+    - connectors/meta-ads-graph.json

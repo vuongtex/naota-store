@@ -1,38 +1,38 @@
 slug: zalo-extras
 version: 2.0.5
-name: "Zalo mở rộng: gửi ảnh và file, việc trong nhóm, đọc ảnh, kết bạn"
-name_en: "Zalo extras: photos and files, group work, reading photos, friends"
-description: "Gom trong một plugin mọi công cụ Zalo mà MCP chuẩn chưa có, chạy bằng chính tài khoản đã quét QR ở trang Kết nối. Gửi ảnh và file kèm lời nhắn. Trong nhóm: tag đúng người (chỉ cần nói tên, Naota tự tìm ID Zalo), xem danh sách thành viên, tạo, đọc và sửa ghi chú (ghim vẫn giữ), nhắc hẹn, bình chọn. Đọc ảnh người khác gửi: ảnh lưu vào attachments/zalo/ trong brain, engine nào không tự xem được ảnh thì nhận lời tả của ChatGPT trên gói bạn đang đăng nhập. Kết bạn: tìm người theo số điện thoại hoặc username, tìm trong danh sách bạn theo tên, xem lời mời đang chờ và đã gửi, gửi, nhận, từ chối, rút lại lời mời, đặt tên gợi nhớ. Mỗi tool có mức quyền riêng: chỉ đọc thì chạy ở mọi mức, lưu ảnh vào brain cần mức Ghi, gửi hay đổi bất cứ gì trên Zalo cần Toàn quyền."
-description_en: "One plugin with every Zalo tool the standard MCP does not have, working through the account you scanned on the Connections page. Send photos and files with a message. In groups: tag the right person (just say the name, Naota looks up the real Zalo ID), list members, create, read and edit notes (the pin stays), reminders, polls. Read photos other people post: they are saved to attachments/zalo/ in the brain, and engines that cannot look at images get a description from ChatGPT on the plan you are signed in to. Friends: find people by phone number or username, search your friends by name, see pending and sent requests, send, accept, reject and withdraw requests, set nicknames. Each tool has its own level: reading works at every level, saving photos into the brain needs Write, sending or changing anything on Zalo needs Full."
+name: Zalo mở rộng
+name_en: Zalo extras
+description: >-
+  Gửi ảnh và file, xem ảnh trong chat, gọi tên người trong nhóm, ghi chú, nhắc hẹn, bình chọn, tìm người, kết bạn và
+  tên gợi nhớ trên tài khoản Zalo đã nối. Tin gửi đi mang tên của bạn nên trợ lý sẽ hỏi lại khi chưa chắc gửi cho ai.
+description_en: >-
+  Photos and files, reading chat photos, tagging people, group notes, reminders, polls, finding people, friend requests
+  and nicknames on your connected Zalo account. Messages go out under your name, so the assistant asks when it is not
+  sure who you mean.
 author: Naota
 enabled: true
-# Shown on the Plugins page: the highest level any tool here needs. Naota enforces the level each tool states when
-# plugin.py registers it, not this line.
 min_mode: full
 hooks: []
 tools:
-  # Read only, allowed at every level
-  - zalo_friend_aliases
-  - zalo_friend_requests
-  - zalo_friend_status
-  - zalo_find_phones
-  - zalo_find_user
+  - zalo_send_mention
   - zalo_group_members
   - zalo_list_notes
-  - zalo_search_friends
-  - zalo_sent_friend_requests
-  # Write into the brain or the contact book (level safe)
-  - zalo_read_images
-  - zalo_remove_friend_alias
-  - zalo_set_friend_alias
-  # Act on Zalo for real (level full)
-  - zalo_accept_friend
-  - zalo_add_friend
   - zalo_create_note
-  - zalo_create_poll
-  - zalo_create_reminder
   - zalo_edit_note
-  - zalo_reject_friend
+  - zalo_create_reminder
+  - zalo_create_poll
   - zalo_send_image
-  - zalo_send_mention
+  - zalo_read_images
+  - zalo_find_user
+  - zalo_find_phones
+  - zalo_search_friends
+  - zalo_friend_status
+  - zalo_friend_requests
+  - zalo_sent_friend_requests
+  - zalo_add_friend
+  - zalo_accept_friend
+  - zalo_reject_friend
   - zalo_undo_friend_request
+  - zalo_set_friend_alias
+  - zalo_remove_friend_alias
+  - zalo_friend_aliases

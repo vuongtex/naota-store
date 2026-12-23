@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.sapo
 version: 1.0.3
-name: {vi: "Sapo"}
+name:
+  vi: Sapo
 description:
-  vi: "Muốn biết tuần này thu về bao nhiêu, món nào bán ra nhiều tiền, ai vừa được hoàn tiền? Cứ hỏi, Naota tra trong Sapo. Trước đó hãy lập ứng dụng riêng ở trang quản trị để lấy hai mã API. Máy cần Node.js 20. Ở mức xem, nó không đụng vào đơn hay kho."
-author: {name: Naota}
+  vi: >-
+    Hỏi NAOTA về cửa hàng Sapo của bạn: doanh thu, đơn đang chờ, tồn kho, khách cũ, hàng bán chạy.
+    Lúc đầu NAOTA chỉ được xem. Muốn NAOTA sửa hàng, sửa kho hay xử lý đơn thì bạn tự nâng quyền.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/sapo.json]
+  connectors:
+    - connectors/sapo.json

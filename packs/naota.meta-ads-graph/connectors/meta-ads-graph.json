@@ -1,81 +1,75 @@
 {
   "id": "meta-ads-graph",
   "name": "Meta Ads (Facebook & Instagram)",
-  "status": "beta",
+  "description": "Hỏi tiền quảng cáo Facebook, Instagram đã tiêu và chiến dịch nào ra kết quả, khỏi mở trang quảng cáo dò từng cột. Kết nối này chỉ đọc số. Cần tự tạo một ứng dụng nhỏ trên trang của Meta.",
   "category": "Quảng cáo",
   "icon": "assets/meta-ads.webp",
-  "description": "Hỏi \"chiến dịch nào tốn tiền mà ít đơn\" là có câu trả lời từ tài khoản quảng cáo Facebook, Instagram của bạn. Naota không bật, tắt hay chi đồng nào. Bạn cần có một app trên Meta, lấy App ID cùng App Secret, và phải là quản trị viên tài khoản đó.",
+  "status": "beta",
   "tool_meta": {
     "danger": [
       "*"
     ],
     "read": [
-      "meta_ads_accounts", "meta_ads_campaigns", "meta_ads_get", "meta_ads_insights"
+      "meta_ads_accounts",
+      "meta_ads_campaigns",
+      "meta_ads_get",
+      "meta_ads_insights"
     ]
   },
   "default_perm": "readonly",
-  "risk": "Kết nối này chỉ ĐỌC số liệu quảng cáo. Naota không tạo, không sửa chiến dịch và không tiêu đồng nào.\n\nToken chỉ dùng được với những tài khoản quảng cáo mà bạn là quản trị viên.",
   "transport": "http",
   "url": "",
   "auth": {
     "provider": "meta",
     "type": "oauth",
-    "scopes": ["ads_read", "business_management"],
+    "scopes": [
+      "ads_read",
+      "business_management"
+    ],
     "token_url": "https://graph.facebook.com/v25.0/oauth/access_token",
     "authorize_url": "https://www.facebook.com/v25.0/dialog/oauth",
-    "guide_url": "https://developers.facebook.com/docs/marketing-api/get-started/authorization",
     "fields": [
-      {"key": "client_id", "placeholder": "Một dãy số, như 1122334455667788", "label": "App ID (Facebook)"},
-      {"key": "client_secret", "placeholder": "Một dãy chữ và số, như a1b2c3d4e5f6...", "label": "App Secret (Facebook)"}
+      {
+        "key": "client_id",
+        "label": "App ID (dãy số của ứng dụng bạn vừa tạo)",
+        "placeholder": "Dán dãy số App ID"
+      },
+      {
+        "key": "client_secret",
+        "label": "App Secret (mã bí mật, nằm cùng trang với App ID)",
+        "placeholder": "Dán App Secret, không gửi mã này cho ai"
+      }
     ],
-    "setup": {
-      "links": [
-        {"url": "https://developers.facebook.com/apps/creation/", "label": "Bước 1: Tạo App mới"},
-        {"url": "https://developers.facebook.com/apps/", "label": "App của tôi"}
-      ],
-      "redirect": true
-    },
-    "guide": "Chỉ làm một lần, chừng 10 phút.\n\nĐẦU TIÊN, nhìn cột bên trái của trang app để biết mình đang ở giao diện nào. Meta đang đổi giao diện từ từ, nên mỗi người có thể thấy một kiểu:\n- Có mục 'Sản phẩm': đó là giao diện CŨ.\n- Có mục 'Trường hợp sử dụng': đó là giao diện MỚI.\n\n1. Bấm 'Bước 1: Tạo App mới' ở dưới. Chọn trường hợp sử dụng 'Khác' (Other), chọn loại 'Doanh nghiệp' (Business), đặt tên gì cũng được.\n2. Mở phần Đăng nhập bằng Facebook. Mỗi giao diện đi một đường:\n   - Giao diện CŨ: 'Sản phẩm' > 'Thêm sản phẩm' > chọn 'Đăng nhập bằng Facebook' bản THƯỜNG (không lấy bản 'cho doanh nghiệp'), rồi bấm 'Cài đặt'.\n   - Giao diện MỚI: 'Trường hợp sử dụng' > mở 'Xác thực và yêu cầu dữ liệu từ người dùng qua phương thức Đăng nhập bằng Facebook' > 'Tùy chỉnh' > 'Cài đặt'. Mục này thường đã có sẵn, bạn không cần thêm.\n3. Ô 'URI chuyển hướng OAuth hợp lệ' tùy vào chỗ bạn cài Naota:\n   - Naota chạy trên MÁY CỦA BẠN (địa chỉ localhost): KHÔNG điền gì vào ô này. Khi app còn ở Chế độ phát triển, Meta tự cho localhost đi qua, nên ô này cố ý không nhận localhost.\n     Meta có ghi 'bạn không cần phải thêm vào đây': câu đó đúng, cứ làm bước sau. Nhớ mở Naota bằng localhost, đừng dùng 127.0.0.1.\n   - Naota chạy trên VPS hoặc TÊN MIỀN RIÊNG: PHẢI dán vào ô này địa chỉ https lấy từ nút 'Sao chép' ở dưới, rồi bấm Lưu (ví dụ https://naota.tenmiencuaban.com/connect/oauth/callback).\n     Meta chỉ tự cho phép localhost, nên thiếu bước này thì đăng nhập bị từ chối.\n     Sau đó vào 'Cài đặt ứng dụng' > 'Thông tin cơ bản' > 'Miền ứng dụng', thêm TÊN MIỀN trơn (không có https, không có dấu /), rồi bấm 'Lưu thay đổi'. Quên bước này Meta sẽ báo 'Không thể tải URL'.\n4. Nếu thấy bảng 'Invalid Scopes: ads_read, business_management', cứ bấm OK và làm tiếp. Bảng này chỉ hiện cho người tạo app và KHÔNG chặn việc đăng nhập.\nChỉ khi đã kết nối mà Naota không thấy tài khoản quảng cáo nào, bạn mới cần thêm quyền:\ngiao diện MỚI: 'Thêm trường hợp sử dụng' > trường hợp về quảng cáo (Marketing API) > 'Tùy chỉnh' > thẻ 'Quyền' > thêm ads_read và business_management; giao diện CŨ: 'Sản phẩm' > 'Thêm sản phẩm' > 'Marketing API'.\n5. ĐỂ NGUYÊN app ở Chế độ phát triển. Bạn phải là Quản trị viên của app và của tài khoản quảng cáo. Như vậy bạn tự cấp được quyền ads_read mà KHÔNG phải chờ Meta duyệt app (App Review).\n6. Vào 'Cài đặt ứng dụng' > 'Thông tin cơ bản', chép App ID và Khóa bí mật vào hai ô dưới, rồi bấm Kết nối.\n\nCHÚ Ý: bảng 'Việc cần làm' của app có nhắc 'Xác minh doanh nghiệp' và 'Xét duyệt ứng dụng'. KHÔNG làm hai việc đó: cách nối này không cần, làm chỉ tốn thêm nhiều ngày chờ.\n\nToken dùng được khoảng 60 ngày và Naota tự gia hạn. Khi hết hạn thì bấm Kết nối lại.",
+    "guide_url": "https://developers.facebook.com/docs/development/create-an-app/",
+    "guide": "Bạn sẽ tạo một ứng dụng nhỏ của riêng mình trên trang Meta, rồi cho NAOTA mượn nó để đọc số quảng cáo.\n\nTrước tiên, dùng tài khoản Facebook có quyền quản trị tài khoản quảng cáo của shop. Người tạo ứng dụng và người đăng nhập nên là cùng một người.\n\nTạo ứng dụng: vào https://developers.facebook.com/apps/creation/ và chọn mục đích Measure ad performance data with Marketing API. Trang cũ hơn hỏi loại ứng dụng thì chọn Business. Bạn chỉ đọc tài khoản của chính mình nên quyền có sẵn của ứng dụng đã đủ, không phải gửi Meta duyệt.\n\nCho Facebook biết đường quay về NAOTA: mở Facebook Login for Business hoặc Facebook Login, vào Settings, tìm ô Valid OAuth Redirect URIs.\n- NAOTA chạy trên máy của bạn: dùng http://localhost:7777/connect/oauth/callback và mở NAOTA bằng địa chỉ có chữ localhost, không dùng 127.0.0.1. Nếu Meta không nhận địa chỉ này, để trống ô đó rồi thử đăng nhập.\n- NAOTA chạy trên máy chủ: dùng https://<tên miền của bạn>/connect/oauth/callback. Sau đó vào App settings, Basic, điền tên miền vào ô App Domains.\n\nLấy mã: ở trang Basic có App ID và App Secret. Chép cả hai vào NAOTA rồi bấm đăng nhập.\n\nBấm đăng nhập mà Facebook báo địa chỉ không hợp lệ? Địa chỉ trong ô Valid OAuth Redirect URIs đang khác địa chỉ bạn dùng để mở NAOTA. So lại từng chữ, kể cả http hay https, lưu rồi đăng nhập lại.\n\nĐăng nhập xong mà NAOTA nói không thấy tài khoản quảng cáo nào? Tài khoản Facebook vừa dùng chưa có quyền ở tài khoản quảng cáo của shop. Nhờ người quản trị thêm bạn vào, rồi hỏi lại.\n\nLần đăng nhập này dùng được khoảng 60 ngày. NAOTA sẽ thử gia hạn khi còn hạn. Nếu kết nối báo hết hạn, bạn đăng nhập lại, không phải tạo ứng dụng mới.",
     "steps": [
       {
-        "link_label": "Tạo App mới",
+        "text": "Xem bạn có đúng tài khoản không. Tài khoản Facebook bạn đang dùng phải có quyền quản trị tài khoản quảng cáo của shop. Nếu người khác chạy quảng cáo giúp, nhờ họ cấp quyền cho bạn trước.",
+        "link": "https://www.facebook.com/adsmanager/",
+        "link_label": "Mở trang quảng cáo"
+      },
+      {
+        "text": "Cũng bằng tài khoản đó, tạo một ứng dụng mới trên trang của Meta. Khi được hỏi mục đích (Use cases), chọn Measure ad performance data with Marketing API. Nếu trang hỏi loại ứng dụng thay vì mục đích, chọn Business. Các bước sau cứ đọc rồi bấm Next, cuối cùng bấm Go to dashboard.",
         "link": "https://developers.facebook.com/apps/creation/",
-        "text": "Tạo một app Meta. Trường hợp sử dụng chọn 'Khác' (Other), loại app chọn 'Doanh nghiệp' (Business), đặt tên gì cũng được."
+        "link_label": "Tạo ứng dụng"
       },
       {
-        "link_label": "App của tôi",
+        "text": "Trong ứng dụng, tìm Facebook Login for Business (có tài khoản hiện là Facebook Login), rồi mở Settings. Chưa thấy thì tìm trong Use cases hoặc Products để thêm. Dán địa chỉ dưới đây vào ô Valid OAuth Redirect URIs và lưu. Phải giống từng chữ. Nếu trang không nhận địa chỉ có chữ localhost, bỏ qua ô này và thử đăng nhập.",
+        "copy": "redirect"
+      },
+      {
+        "text": "Mở App settings, chọn Basic. Nếu bạn vào NAOTA bằng tên miền riêng, dán tên miền dưới đây vào ô App Domains và lưu. Nếu dưới đây hiện chữ localhost thì bỏ qua ô đó.",
+        "copy": "domain"
+      },
+      {
+        "text": "Vẫn ở trang Basic, chép App ID và App Secret vào hai ô của NAOTA. Mã App Secret bị che, bấm nút hiện mã ở cạnh nó để xem. Facebook có thể hỏi lại mật khẩu của bạn.",
         "link": "https://developers.facebook.com/apps/",
-        "text": "Nhìn CỘT TRÁI của trang app. Có mục 'Sản phẩm' là giao diện CŨ, có mục 'Trường hợp sử dụng' là giao diện MỚI. Meta đổi giao diện từ từ nên mỗi người thấy một kiểu, và bước sau hai giao diện đi hai đường khác nhau."
+        "link_label": "Mở ứng dụng của tôi"
       },
       {
-        "text": "Giao diện CŨ: 'Sản phẩm' > 'Thêm sản phẩm' > thêm 'Đăng nhập bằng Facebook' bản THƯỜNG (không lấy bản 'cho doanh nghiệp'), rồi bấm 'Cài đặt'."
-      },
-      {
-        "text": "Giao diện MỚI: ở cột trái chọn 'Trường hợp sử dụng' > mở 'Xác thực và yêu cầu dữ liệu từ người dùng qua phương thức Đăng nhập bằng Facebook' > 'Tùy chỉnh' > 'Cài đặt'. Mục này thường đã có sẵn, không cần thêm. Giao diện mới không có menu 'Sản phẩm', không tìm thấy là bình thường."
-      },
-      {
-        "copy": "redirect",
-        "text": "Ô 'URI chuyển hướng OAuth hợp lệ' làm theo chỗ bạn cài Naota. Naota trên MÁY CỦA BẠN (localhost): BỎ QUA ô này. Bạn không điền được và cũng không cần, vì app ở Chế độ phát triển thì Meta tự cho localhost đi qua. Naota trên VPS hoặc TÊN MIỀN RIÊNG: PHẢI bấm 'Sao chép' ở ô ngay dưới, dán NGUYÊN VẸN vào ô đó rồi bấm Lưu. Facebook so từng ký tự, sai một chữ là báo 'URL bị chặn'. Đừng mở 'Cài đặt ứng dụng > Nâng cao': chỗ đó không liên quan."
-      },
-      {
-        "copy": "domain",
-        "text": "Naota trên VPS hoặc TÊN MIỀN RIÊNG còn một bước nữa: vào 'Cài đặt ứng dụng' > 'Thông tin cơ bản' > ô 'Miền ứng dụng' (App Domains), dán tên miền ở ô ngay dưới (không có https://, không có dấu /), kéo xuống cuối trang và bấm 'Lưu thay đổi'. Thiếu bước này Facebook báo 'Không thể tải URL - Miền của URL này không được đưa vào miền của ứng dụng'. Naota chạy localhost thì bỏ qua bước này."
-      },
-      {
-        "text": "ĐỂ NGUYÊN app ở Chế độ phát triển (Development). Bạn cần là Quản trị viên của app và của tài khoản quảng cáo. Khi đó bạn tự cấp được quyền đọc số liệu mà KHÔNG phải chờ App Review."
-      },
-      {
-        "text": "Trong bảng 'Việc cần làm', BỎ QUA 'Xác minh doanh nghiệp' và 'Xét duyệt ứng dụng'. Hai việc đó chỉ cần khi app phục vụ doanh nghiệp KHÁC. Bạn dùng cho tài khoản của chính mình thì không cần, làm vào chỉ tốn thêm nhiều ngày chờ."
-      },
-      {
-        "text": "Nếu thấy bảng 'Invalid Scopes: ads_read, business_management', cứ bấm OK rồi LÀM TIẾP. Bảng này chỉ hiện cho người tạo app và KHÔNG chặn đăng nhập. Chỉ khi nối xong mà Naota không thấy tài khoản quảng cáo nào mới cần thêm quyền: giao diện MỚI vào 'Thêm trường hợp sử dụng' > trường hợp về quảng cáo (Marketing API) > 'Tùy chỉnh' > thẻ 'Quyền'; giao diện CŨ vào 'Sản phẩm' > 'Thêm sản phẩm' > 'Marketing API'."
-      },
-      {
-        "text": "Ở menu trái chọn 'Cài đặt ứng dụng' > 'Thông tin cơ bản'. Chép 'ID ứng dụng' và 'Khóa bí mật của ứng dụng' (bấm Hiện để thấy) vào hai ô dưới, rồi bấm 'Lưu & mở trang đăng nhập'."
-      },
-      {
-        "text": "Token dùng được khoảng 60 ngày và Naota tự gia hạn. Nếu hết hạn hẳn, bấm Kết nối lại ngay trên thẻ."
+        "text": "Bấm nút đăng nhập ở NAOTA, rồi đồng ý trên cửa sổ Facebook. Xong thì hỏi thử: \"7 ngày qua quảng cáo tiêu bao nhiêu?\" Bạn chỉ đọc tài khoản của chính mình nên quyền có sẵn của ứng dụng đã đủ, không phải gửi Meta duyệt. Cứ để ứng dụng ở chế độ Development."
       }
     ]
-  }
+  },
+  "risk": "Kết nối này chỉ có công cụ đọc: tài khoản quảng cáo, chiến dịch, ngân sách, số đã tiêu và kết quả. Đọc số không làm tốn thêm tiền quảng cáo. Muốn tắt bài, sửa ngân sách hay tạo quảng cáo, bạn vẫn làm trên trang của Facebook.\n\nHãy để mức Chỉ xem. Nâng lên Viết nháp hay Được làm hết cũng không có thêm việc nào để làm.\n\nĐiều cần giữ kín: App Secret giống như mật khẩu của ứng dụng. Đừng gửi cho ai, đừng chụp màn hình đăng lên nhóm. Nếu lỡ lộ, vào phần cài đặt cơ bản của ứng dụng trên trang Meta để đổi mã mới, rồi nối lại ở đây.\n\nSố tiền quảng cáo là chuyện riêng của shop. Đừng cho trợ lý trả lời khách dùng kết nối này.\n\nKhi đăng nhập, Facebook có thể hỏi thêm quyền quản lý doanh nghiệp. NAOTA xin quyền này cùng với quyền đọc quảng cáo, nhưng bộ công cụ đi kèm chỉ dùng để đọc.\n\nSố đơn Facebook báo có thể khác số đơn shop thật sự nhận. Trước khi tăng hay cắt tiền quảng cáo, hãy so với sổ bán hàng."
 }

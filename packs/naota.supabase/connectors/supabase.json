@@ -1,60 +1,95 @@
 {
   "id": "supabase",
-  "category": "Lập trình",
   "name": "Supabase",
+  "description": "Hỏi vì sao web hay app chạy lỗi, dữ liệu có những bảng nào, chỗ nào đang hở bảo mật. Khi bạn cho phép, NAOTA còn tra được từng dòng dữ liệu, sửa bảng và đưa mã mới lên. Dành cho web, app đang cất dữ liệu ở Supabase.",
+  "category": "Lập trình",
   "icon": "assets/supabase.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Hỏi \"bảng khách có bao nhiêu dòng\", \"vì sao app báo lỗi\", nhờ soát lỗ hổng bảo mật. Naota tra trong Supabase của bạn bằng token sbp_. Muốn nó chạy SQL hay đổi bảng thì mở Toàn quyền, và cẩn thận: xoá nhầm là mất dữ liệu, tạo nhánh có tính tiền.",
-  "risk": "Chỉ đọc: xem tổ chức, dự án, danh sách bảng, migration, Edge Function, log, cảnh báo bảo mật, tra tài liệu. Không đổi gì.\n\nGhi nháp: thêm việc sửa cấu hình storage (giới hạn cỡ tệp, bật tắt tính năng xử lý ảnh).\n\nToàn quyền mở các việc nguy hiểm: CHẠY SQL bất kỳ và áp migration lên cơ sở dữ liệu thật (một câu DELETE hay DROP là mất dữ liệu khách), đưa Edge Function lên, ghi mã bí mật của Edge Function, TẠO nhánh cơ sở dữ liệu (mỗi nhánh tính tiền theo giờ chạy), gộp và reset nhánh, tạm dừng hay khôi phục dự án, và TẠO DỰ ÁN MỚI (TỐN TIỀN theo gói Supabase của bạn).\n\nSupabase khuyên chỉ nối MCP vào dự án đang phát triển, đừng nối vào dữ liệu thật đang chạy. Dữ liệu trong bảng có thể chứa câu lệnh cài sẵn để lừa AI làm việc khác, nên đừng để Naota ở Toàn quyền với dự án có dữ liệu do người lạ nhập.",
   "transport": "http",
   "url": "https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching,storage",
   "tool_meta": {
     "danger": [
-      "create_branch", "delete_branch", "merge_branch", "rebase_branch", "reset_branch", "confirm_cost",
-      "*delete*", "*drop*", "deploy_edge_function", "apply_migration", "create_project", "pause_project",
-      "restore_project", "execute_sql", "*secret*"
+      "create_branch",
+      "delete_branch",
+      "merge_branch",
+      "rebase_branch",
+      "reset_branch",
+      "confirm_cost",
+      "*delete*",
+      "*drop*",
+      "deploy_edge_function",
+      "apply_migration",
+      "create_project",
+      "pause_project",
+      "restore_project",
+      "execute_sql",
+      "*secret*"
     ],
     "write": [
-      "update_storage_config", "*"
+      "update_storage_config",
+      "*"
     ],
     "read": [
-      "list_*", "get_advisors", "get_storage_config", "get_cost", "search_docs", "get_edge_function",
-      "get_anon_key", "get_publishable_keys", "get_logs", "query_logs", "get_notebook", "get_organization",
-      "get_project", "generate_typescript_types", "get_project_url", "get_issues"
+      "list_*",
+      "get_advisors",
+      "get_storage_config",
+      "get_cost",
+      "search_docs",
+      "get_edge_function",
+      "get_anon_key",
+      "get_publishable_keys",
+      "get_logs",
+      "query_logs",
+      "get_notebook",
+      "get_organization",
+      "get_project",
+      "generate_typescript_types",
+      "get_project_url",
+      "get_issues"
     ]
   },
-  "ghi_da_can_nhac": ["get_publishable_keys"],
+  "ghi_da_can_nhac": [
+    "get_publishable_keys"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "access_token",
         "header": "Authorization: Bearer {access_token}",
-        "label": "Personal Access Token của Supabase",
-        "placeholder": "Dán token bắt đầu bằng sbp_..."
+        "label": "Khóa truy cập Supabase (Personal Access Token)",
+        "placeholder": "Dán khóa vào đây, khóa giới hạn quyền bắt đầu bằng sbp_fc"
       }
     ],
+    "guide_url": "https://supabase.com/docs/guides/platform/personal-access-tokens",
+    "guide": "Vào https://supabase.com/dashboard/account/tokens và tạo một khóa mới. Chọn đúng dự án cần dùng, rồi đặt ngày hết hạn. Ở phần quyền, bật các quyền sau và để mức Read only: Organizations để thử kết nối, Projects (account-wide) để thấy danh sách dự án, Database để xem bảng, Logs để xem nhật ký lỗi, Advisors để xem cảnh báo bảo mật. Sao chép khóa ngay khi nó hiện ra, vì Supabase chỉ cho xem một lần. Dán khóa vào ô bên dưới. Không gửi khóa này cho ai.",
     "steps": [
       {
-        "text": "Vào trang Access Tokens của Supabase.",
-        "link_label": "Trang Access Tokens",
-        "link": "https://supabase.com/dashboard/account/tokens"
+        "text": "Mở trang khóa truy cập và đăng nhập Supabase. Nếu người khác làm web cho bạn, hãy nhờ họ cùng làm bước này. Bấm tạo khóa mới, đặt tên dễ nhớ như NAOTA.",
+        "link": "https://supabase.com/dashboard/account/tokens",
+        "link_label": "Mở trang tạo khóa"
       },
       {
-        "text": "Bấm Generate new token và đặt tên, ví dụ 'Naota'."
+        "text": "Chọn đúng một dự án bạn muốn hỏi. Đừng mở cho mọi dự án. Khóa có chữ Legacy mở hết tài khoản của bạn, nên tránh dùng."
       },
       {
-        "text": "Token sbp_... hiện ra thì sao chép ngay, dán vào ô bên dưới rồi bấm Kết nối.",
-        "link_label": "Supabase hướng dẫn",
-        "link": "https://supabase.com/docs/guides/getting-started/mcp"
+        "text": "Tới phần quyền, bật từng quyền cần dùng và để mỗi quyền ở mức Read only. Organizations: để NAOTA thử kết nối. Projects (account-wide): để thấy danh sách dự án. Database: để xem bảng và tra dữ liệu. Logs: để xem nhật ký lỗi. Advisors: để xem cảnh báo bảo mật."
+      },
+      {
+        "text": "Nếu màn hình có sẵn lựa chọn chỉ đọc cho mọi quyền, bạn chọn nó cũng được, nhưng khóa sẽ đọc được nhiều thứ hơn. Đừng chọn Read and write khi bạn chỉ muốn xem."
+      },
+      {
+        "text": "Chọn ngày hết hạn, dài nhất là một năm. Tới ngày đó kết nối sẽ ngừng, bạn tạo khóa mới rồi dán lại. Muốn đổi quyền sau này cũng phải tạo khóa mới."
+      },
+      {
+        "text": "Bấm tạo rồi sao chép khóa ngay. Supabase chỉ hiện khóa một lần. Dán vào ô bên dưới, đừng gửi qua tin nhắn. Lần đầu hãy để mức Chỉ xem."
       }
-    ],
-    "guide_url": "https://supabase.com/docs/guides/getting-started/mcp",
-    "guide": "Chỉ làm một lần:\n1. Đăng nhập supabase.com, mở Account > Access Tokens.\n2. Bấm Generate new token và đặt tên (ví dụ 'Naota').\n3. Sao chép token NGAY (bắt đầu bằng sbp_; đóng cửa sổ là không xem lại được), rồi dán vào ô bên dưới.\n\nToken này thấy MỌI tổ chức và dự án mà tài khoản Supabase của bạn thấy. Muốn giới hạn lại, hãy dùng một tài khoản chỉ là thành viên của tổ chức cần dùng.\n\nLỡ để lộ token thì vào lại trang đó bấm Revoke rồi tạo token mới."
+    ]
   },
   "validate": {
     "args": {},
     "tool": "list_organizations"
-  }
+  },
+  "risk": "Supabase thường là nơi cất khách hàng, đơn hàng và tài khoản đăng nhập của web hay app. Làm sai ở đây là web đang chạy bị ảnh hưởng ngay.\n\nChỉ xem: NAOTA xem tên bảng, nhật ký lỗi và cảnh báo bảo mật. Mức này chưa tra được từng khách, từng đơn. Nhật ký vẫn có thể chứa thông tin riêng của khách.\n\nViết nháp: không phải bản nháp để bạn duyệt. NAOTA đổi được cài đặt kho tệp thật.\n\nĐược làm hết: NAOTA chạy được mọi câu lệnh trên dữ liệu mà khóa cho phép. Một câu lệnh sai có thể xóa sạch bảng khách hàng. NAOTA cũng có thể tạm dừng dự án, thay mã đang chạy, tạo dự án hoặc nhánh thử nghiệm làm bạn tốn tiền.\n\nTra từng dòng dữ liệu cũng cần mức Được làm hết. Nếu bạn chỉ muốn tra cứu, hãy tạo khóa mà mọi quyền đều để Read only, rồi mới nâng mức. Khi đó khóa chỉ có quyền đọc.\n\nCoi chừng chữ do người lạ gửi vào, như lời nhắn hay đánh giá. Trong đó có thể có câu lừa AI làm bậy. Đừng dùng kết nối này cho bot trả lời khách.\n\nNên thử trên dự án riêng, không chứa dữ liệu thật. Trước khi cho sửa dữ liệu thật, hãy có một bản lưu và biết cách khôi phục."
 }

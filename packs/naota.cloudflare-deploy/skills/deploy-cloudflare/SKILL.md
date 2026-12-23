@@ -1,101 +1,111 @@
 ---
 name: Deploy lên Cloudflare
-description: "Đưa Worker hoặc trang web tĩnh lên Cloudflare bằng Wrangler: viết cấu hình, chạy thử, deploy thật rồi gửi lại link đang chạy."
-description_en: "Ship a Worker or static site to Cloudflare with Wrangler: write config, dry run, deploy for real, return the live link."
+description: "Đưa trang web, form hay dịch vụ web nhỏ lên mạng bằng Cloudflare, trả về địa chỉ mở được. Dùng khi khách muốn đăng web hoặc đăng bị lỗi."
+description_en: "Put a web page, form or small web service online with Cloudflare and return a working address. Use to publish a site or fix a failed deploy."
 group: Lập trình
 ---
 
-# Deploy lên Cloudflare
+# Đưa web lên mạng bằng Cloudflare
+
+Người nhờ thường là chủ shop, không rành Cloudflare. Họ cần một địa chỉ gửi được cho khách. Bạn lo phần còn lại và nói bằng lời thường.
 
 ## Khi nào dùng
 
-Dùng khi người dùng muốn đưa một thứ gì đó lên mạng qua Cloudflare. Ví dụ:
+- "Đưa trang này lên mạng giúp anh", "cho chị cái link để gửi khách"
+- "Cập nhật trang khuyến mãi đang chạy"
+- "Sao đăng hoài không được?"
 
-- "Đưa trang này lên Cloudflare giúp anh."
-- "Up cái landing page này lên mạng."
-- "Làm một Worker để nhận webhook."
-- "Cập nhật lại Worker api-don-hang."
-- "Đẩy thư mục web này lên Pages."
+Tạo tên miền, xem lượt truy cập, xóa dự án: đó là việc của kết nối Cloudflare hoặc trang quản trị Cloudflare. Ba tool dưới đây không làm.
 
-Không dùng skill này để quản lý tài khoản: DNS, tường lửa, SSL, cache, xem lưu lượng, xoá
-Worker, đặt biến bí mật. Các việc đó làm bằng công cụ `execute` của kết nối Cloudflare (MCP).
+## Nhìn thư mục, chọn tool
 
-## Công cụ có sẵn
-
-| Công cụ | Làm gì |
+| Trong thư mục có gì | Làm gì |
 | --- | --- |
-| `cf_deploy_check` | Soát Node, kết nối và token. Lần đầu deploy luôn gọi cái này trước. |
-| `cf_worker_deploy` | Deploy dự án có `wrangler.jsonc`. Thêm `dry_run=true` để đóng gói thử. |
-| `cf_pages_deploy` | Đưa một thư mục web tĩnh đã dựng xong lên Pages. |
+| Các tệp web làm xong, mở `index.html` là xem được | `cf_pages_deploy` |
+| `wrangler.jsonc`, `wrangler.json` hoặc `wrangler.toml` | `cf_worker_deploy` |
+| `package.json` nhưng chưa có trang làm xong | Chưa đăng. Tạo bản web hoàn chỉnh trước (thường ra thư mục `dist` hoặc `build`), rồi đăng thư mục đó |
+| Trang nằm lẫn với ghi chú của bộ não | Chép riêng trang và ảnh của nó sang một thư mục mới, rồi đăng thư mục mới |
 
-Cả ba lấy token từ kết nối Cloudflare. Muốn deploy thật thì kết nối đó phải ở mức
-**Toàn quyền**. Công cụ báo thiếu quyền thì nói lại đúng như thế, và chỉ người dùng vào trang
-Kết nối để nâng quyền. Đừng tìm cách khác để deploy cho bằng được.
+Tệp cấu hình có dòng `pages_build_output_dir` nghĩa là dự án Pages: đăng thư mục ghi ở dòng đó bằng `cf_pages_deploy`.
 
-## Chọn cách nào
+## Khi chưa có gì để đăng
 
-1. **Trang tĩnh làm mới** (chỉ có HTML, CSS, ảnh): nên dùng Worker kèm static assets, tức
-   `cf_worker_deploy`. Cloudflare đang dồn tính năng mới vào cách này.
-2. **Đã có sẵn dự án Pages**, hoặc người dùng nói rõ muốn dùng Pages: `cf_pages_deploy`.
-3. **Cần chạy code phía máy chủ** (API, webhook, nhận form, chuyển hướng): dùng Worker.
+Người dùng xin một trang, một form hay một dịch vụ nhỏ mà chưa có thư mục nào thì bạn tự làm. Tạo một thư mục riêng cho nó trong bộ não, ví dụ `web/gio-mo-cua`. Không để ghi chú hay tệp khác vào đó.
 
-## Các bước làm
+**Chỉ để xem** (giới thiệu, bảng giá, khuyến mãi): viết `index.html` và ảnh, đăng bằng `cf_pages_deploy`.
 
-1. Chưa có **tên** dự án thì hỏi lại. Tên chỉ gồm chữ thường, số và gạch nối, ví dụ
-   `tiem-banh-mi`. Tên này thành địa chỉ `<ten>.<tai-khoan>.workers.dev`. Đổi tên về sau là
-   ra địa chỉ khác.
-2. Để dự án trong bộ não, mặc định ở `projects/<ten>/`. Thư mục nằm ngoài bộ não, hoặc ngoài
-   các thư mục làm việc đã thêm ở trang Coding, sẽ bị công cụ từ chối.
-3. Viết tệp `wrangler.jsonc` theo một trong các mẫu bên dưới.
-4. Gọi `cf_deploy_check` kèm `path`. Đọc kỹ kết quả: thiếu Node, token sai hay token thấy
-   nhiều tài khoản đều hiện ra ở bước này.
-5. Gọi `cf_worker_deploy` với `dry_run=true`. Lỗi cú pháp hay thiếu tệp sẽ lộ ra ở đây, bản
-   đang chạy chưa bị đụng tới.
-6. Deploy thật. Bản mới **thay ngay** bản cũ. Nếu dự án đã có khách thật đang dùng, báo trước
-   cho người dùng là sẽ ghi đè rồi mới gọi.
-7. Gửi lại link nằm trong `urls` của kết quả, kèm một câu nói rõ vừa đưa cái gì lên.
+**Phải nhận hoặc trả dữ liệu** (form đặt lịch, tra giờ mở cửa): cần một Worker. Ít nhất có hai tệp nằm cạnh nhau, không cần `package.json`.
 
-## Mẫu cấu hình
+`wrangler.jsonc`, với `compatibility_date` là ngày hôm qua (buổi sáng ở Việt Nam, giờ quốc tế có thể vẫn là hôm trước, mà ngày này không được nằm ở tương lai):
 
-Trang tĩnh, có thư mục `public/` chứa `index.html`:
-
-```jsonc
+```
 {
-  // trang tĩnh, không có code chạy phía máy chủ
-  "name": "tiem-banh-mi",
-  "assets": { "directory": "./public" },
-  "compatibility_date": "2026-09-01"
+  "name": "gio-mo-cua",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-22"
 }
 ```
 
-Worker có code, tệp chính là `src/index.js`:
+`worker.js`:
 
-```jsonc
-{
-  "name": "webhook-don-hang",
-  "compatibility_date": "2026-09-01",
-  "main": "src/index.js"
-}
 ```
-
-```js
-// Trả về một câu chào cho mọi yêu cầu gửi tới.
 export default {
-  async fetch(request, env) {
-    return new Response("Chào bạn, đây là Worker trên Cloudflare");
+  async fetch(request) {
+    return Response.json({ mo_cua: "8:00", dong_cua: "21:00" });
   },
 };
 ```
 
-Cần D1, KV hay R2 thì thêm khối `d1_databases`, `kv_namespaces` hoặc `r2_buckets` vào cấu
-hình. Tạo cơ sở dữ liệu hay bucket trước bằng MCP Cloudflare, rồi chép `id` của nó vào.
+Có form thì hỏi một câu trước khi viết: "Khách điền xong thì gửi về đâu cho anh chị?". Form không có nơi nhận là mất khách, nên chưa rõ nơi nhận thì chưa đăng. Form xin tên, số điện thoại thì ghi rõ xin để làm gì và có ô để khách đồng ý.
 
-## Lỗi thường gặp và cách xử lý
+Viết xong, chạy `cf_worker_deploy` với `dry_run: true`. Lỗi thì sửa tới khi `ok: true`, rồi mới đăng thật. Đăng xong thì mở địa chỉ và thử một lần như khách, form thì xem tin có về đúng nơi không.
 
-- **"More than one account"**: token nhìn thấy nhiều tài khoản. Nhờ người dùng điền Account ID
-  vào ô tuỳ chọn của kết nối Cloudflare, hoặc thêm `"account_id"` vào `wrangler.jsonc`.
-- **Mã lỗi 10000, hoặc "Authentication error"**: token thiếu quyền. Worker cần
-  Workers Scripts : Edit, Pages cần Cloudflare Pages : Edit. Tạo lại token có quyền đó.
-- **Lần chạy đầu rất lâu**: máy đang tải Wrangler về. Trên VPS yếu có thể mất tới 10 phút.
-- **Biến bí mật** (ví dụ khoá API của dịch vụ khác): KHÔNG ghi vào `wrangler.jsonc` hay bất kỳ
-  tệp nào trong bộ não. Đặt bằng MCP Cloudflare hoặc trên bảng điều khiển của Cloudflare.
+## Trước khi đăng
+
+Lần đầu trên máy này, gọi `cf_deploy_check` kèm `path`. Kết quả `ok: true` là máy và mã khóa dùng được. Xem thêm `connection.deploy_allowed`: `false` thì chưa đăng thật được. Có nhiều tài khoản Cloudflare thì hỏi đăng vào tài khoản nào, rồi ghi tên vào `account`.
+
+Sau đó xác định đây là trang mới hay trang đang chạy. **Đăng vào tên đã có là thay trang khách hàng đang xem.** Người dùng đã bảo cập nhật đúng trang đó thì làm luôn. Còn nếu bạn không chắc, dừng lại hỏi một câu: "Tên này có thể đang có trang chạy rồi. Mình thay bằng bản mới, hay đăng bản xem trước?"
+
+Hai cách thử mà không đụng trang đang chạy:
+
+- Pages: ghi `branch` là `xem-thu`. Khách vẫn thấy trang cũ.
+- Worker: `dry_run: true`. Cách này chỉ xem dự án có đóng gói được không, không tạo địa chỉ nào.
+
+Đặt `project_name` ngắn, dễ đọc, không dấu, ví dụ `banh-trung-thu-an`. Tên này nằm luôn trong địa chỉ web nên hãy nói cho người dùng biết.
+
+## Trả kết quả
+
+Chỉ báo đã lên mạng khi tool trả `ok: true`. Lấy địa chỉ trong `urls`, không tự nghĩ ra.
+
+Với Pages, đưa địa chỉ nào là tùy bạn vừa đăng bản gì. Nhìn `branch` trong kết quả:
+
+- **`main`, tức bản chính.** Địa chỉ trong `urls` có một đoạn mã ở đầu, chỉ dành cho đúng lần đăng này. Bỏ đoạn đó đi là địa chỉ gửi cho khách. Ví dụ `https://ab12cd.banh-trung-thu-an.pages.dev` thành `https://banh-trung-thu-an.pages.dev`.
+- **Tên khác, tức bản xem trước.** Đưa nguyên địa chỉ trong `urls`, không bỏ đoạn nào. Bỏ đi là ra trang đang chạy, người dùng sẽ xem nhầm bản cũ. Nói rõ đây là bản xem trước, đừng gửi cho khách. Người dùng ưng thì đăng lại, lần này bỏ trống `branch`.
+
+Có công cụ xem web thì mở thử đúng địa chỉ sắp đưa, thấy nội dung mới rồi hãy đưa. Trang mới có thể cần đợi ít phút. Không mở thử được thì nói rõ là chưa kiểm và nhờ người dùng mở xem.
+
+Có `warning` thì nói lại cho người dùng. Lần chạy `dry_run` thì nói rõ là mới thử, chưa có gì lên mạng.
+
+Câu trả lời mẫu: "Trang bánh trung thu đã lên mạng: https://banh-trung-thu-an.pages.dev. Anh mở bằng điện thoại xem thử nhé. Cần sửa gì anh nói, em đăng lại vào đúng địa chỉ này."
+
+## Khi bị lỗi
+
+Đọc `error` trước, rồi tới phần cuối của `output`. Nói cho người dùng một câu lý do và một việc cần làm. Đừng dán cả đoạn nhật ký.
+
+- **Kết nối chưa đủ quyền.** Chỉ chủ tài khoản được đổi mức của kết nối thành "Được làm hết" ở trang Kết nối dữ liệu. Bạn không tìm đường vòng, không dùng lệnh máy để đăng thay.
+- **Cloudflare báo mã 10000, "Authentication error".** Mã khóa sai, hết hạn hoặc thiếu quyền. Người dùng vào Cloudflare, tạo mã khóa có quyền Workers Scripts: Edit (cho Worker) và Cloudflare Pages: Edit (cho Pages), rồi dán vào kết nối. Không bảo họ gửi mã khóa vào khung chat.
+- **Mã khóa vào được nhiều tài khoản.** Thêm Account ID vào kết nối Cloudflare để biết đăng vào đâu.
+- **Thiếu Node.js hoặc Node.js cũ.** Máy chạy NAOTA cần bản 22.19 trở lên.
+- **Có tệp `.env` hay `.dev.vars` trong thư mục đăng.** Chuyển tệp đó ra ngoài. Không đổi tên tệp để lách qua.
+- **`step` là `npm ci` hay `npm install`.** Chưa có gì được đăng. Sửa lỗi cài gói trước.
+- **`step` là `pages project create`.** Chưa tạo được dự án nên trang chưa lên. Lý do nằm trong `output`.
+- **Hết thời gian.** Mở địa chỉ xem đã đổi chưa. Chưa thì chạy lại với `timeout_s: 900`.
+- **Tệp quá lớn.** Pages nhận mỗi tệp tối đa 25 MiB. Video dài nên để ở YouTube rồi nhúng vào trang.
+
+Cùng một lỗi lặp lại hai lần thì dừng. Báo thật là chưa đăng được và lỗi nằm ở đâu.
+
+## Giữ an toàn
+
+- Mật khẩu, mã khóa không bao giờ nằm trong tệp của trang web hay tệp cấu hình. Worker cần mã khóa riêng thì người dùng tự thêm ở mục Secrets của Worker đó trên Cloudflare.
+- Trang đã đăng thì ai có địa chỉ cũng xem được. Thấy danh sách khách, số điện thoại khách, giá nhập trong thư mục thì hỏi lại trước khi đăng.
+- Lần đăng Worker sau có thể ghi đè biến (Variables) đã sửa tay trên Cloudflare. Hãy ghi các biến không bí mật vào tệp cấu hình.

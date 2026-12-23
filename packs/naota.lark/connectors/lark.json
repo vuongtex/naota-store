@@ -1,38 +1,105 @@
 {
   "id": "lark",
-  "name": "Lark",
+  "name": "Lark (Base, tài liệu, nhóm chat)",
+  "description": "Xem bảng Base, đọc tài liệu, tóm tắt nhóm chat Lark ngay trong NAOTA. Khi bạn cho phép, NAOTA ghi dòng mới vào bảng, viết tài liệu, nhắn vào nhóm. Chưa gửi hay tải được ảnh và tệp. Dùng cho Lark bản quốc tế.",
+  "category": "Văn phòng",
   "icon": "assets/lark.png",
   "status": "beta",
-  "category": "Văn phòng",
-  "description": "Công ty dùng Lark thì nhờ Naota tìm một đoạn trong wiki, thêm dòng vào bảng Base, hay viết tài liệu Docs. Gửi tin vào nhóm phải mở Toàn quyền. Máy cần Node.js 18. Bạn lập một app trên Lark, chọn quyền cho nó, có khi phải chờ quản trị viên duyệt.",
-  "requires": {"node": ">=18"},
+  "requires": {
+    "node": ">=20"
+  },
   "transport": "stdio",
   "command": "npx",
-  "args": ["-y", "@larksuiteoapi/lark-mcp@latest", "mcp", "-d", "https://open.larksuite.com"],
+  "args": [
+    "-y",
+    "@larksuiteoapi/lark-mcp@latest",
+    "mcp",
+    "-d",
+    "https://open.larksuite.com"
+  ],
   "lenh_cu": [
-    {"command": "npx", "args": ["-y", "@larksuiteoapi/lark-mcp", "mcp", "-d", "https://open.larksuite.com"]}
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@larksuiteoapi/lark-mcp",
+        "mcp",
+        "-d",
+        "https://open.larksuite.com"
+      ]
+    }
   ],
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "drive_v1_permissionMember_create", "im_v1_message_create", "*permission*", "*_delete", "im_v1_message_*"
+      "drive_v1_permissionMember_create",
+      "im_v1_message_create",
+      "*permission*",
+      "*_delete",
+      "im_v1_message_*"
     ],
     "write": [
-      "docx_builtin_import", "*_update", "*_create", "*"
+      "docx_builtin_import",
+      "*_update",
+      "*_create",
+      "*"
     ],
     "read": [
-      "*getNode", "*rawContent", "*batchGetId", "*_get", "*_search", "*_list",
+      "*getNode",
+      "*rawContent",
+      "*batchGetId",
+      "*_get",
+      "*_search",
+      "*_list",
       "calendar_v4_calendar_primary"
     ]
   },
-  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA bảng dữ liệu, tài liệu và nhóm chat thật trong Lark.\n\nMức Toàn quyền cho Naota GỬI TIN NHẮN vào các cuộc chat và MỞ QUYỀN xem file cho người khác.\n\nNếu chỉ cần xem và tìm, hãy để mức Chỉ đọc. Naota chỉ làm được trong đúng những quyền bạn đã cấp cho app Lark.",
   "auth": {
     "type": "apikey",
-    "guide_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction",
     "fields": [
-      {"env": "APP_ID", "key": "app_id", "placeholder": "Bắt đầu bằng cli_, như cli_xxxxxxxxxxxx", "label": "App ID (app Lark)"},
-      {"env": "APP_SECRET", "key": "app_secret", "placeholder": "Dán App Secret của app Lark", "label": "App Secret"}
+      {
+        "env": "APP_ID",
+        "key": "app_id",
+        "label": "App ID (mã của ứng dụng Lark)",
+        "placeholder": "Thường bắt đầu bằng cli_"
+      },
+      {
+        "env": "APP_SECRET",
+        "key": "app_secret",
+        "label": "App Secret (mã bí mật, đừng gửi cho ai)",
+        "placeholder": "Chép ở ngay cạnh App ID"
+      }
     ],
-    "guide": "Máy chạy Naota cần có sẵn Node.js bản 18 trở lên.\n\nChỉ làm một lần:\n1. Mở open.larksuite.com/app, bấm Create custom app.\n2. Trong 'Credentials & Basic Info', chép App ID và App Secret.\n3. Trong 'Permissions & Scopes', cấp những quyền bạn sẽ dùng (ví dụ im:message, im:chat, docx:document, bitable:app, contact:user.id).\n4. Bấm 'Create version' để phát hành app. Có khi phải chờ quản trị viên duyệt.\n5. Dán App ID và App Secret vào đây.\n\nNaota chỉ xem và làm được những việc nằm trong các quyền bạn đã cấp cho app."
-  }
+    "guide_url": "https://open.larksuite.com/app",
+    "guide": "Bạn sẽ tạo một con bot trong Lark để NAOTA dùng. Nên nhờ người quản lý tài khoản Lark của công ty làm cùng.\n\n1. Vào open.larksuite.com/app, tạo ứng dụng riêng cho công ty và bật phần Bot.\n2. Cấp cho ứng dụng quyền của đúng việc bạn cần, ví dụ xem bảng Base. Đọc tin trong nhóm thì cần cả im:message:readonly và im:message.group_msg. Nhóm có người ngoài công ty thì không đọc được tin.\n3. Phát hành ứng dụng. Có công ty phải chờ quản trị viên duyệt.\n4. Thêm bot vào nhóm chat, và thêm ứng dụng vào bảng bạn muốn NAOTA xem.\n5. Chép App ID và App Secret dán vào hai ô bên dưới.\n\nMáy chạy NAOTA cần có Node.js bản 20 trở lên.\n\nMuốn NAOTA đọc tài liệu nào thì gửi đường dẫn của nó. Cách nối này chưa tìm tài liệu theo tên được.",
+    "steps": [
+      {
+        "text": "Mở trang ứng dụng của Lark và đăng nhập tài khoản công ty. Bấm Create Custom App, đặt tên dễ nhớ, ví dụ: Trợ lý NAOTA. Trang này dành cho Lark quốc tế. Công ty bạn dùng Feishu (bản Trung Quốc) thì cách nối này không chạy.",
+        "link": "https://open.larksuite.com/app",
+        "link_label": "Mở trang ứng dụng Lark"
+      },
+      {
+        "text": "Trong ứng dụng vừa tạo, tìm phần thêm tính năng và bật Bot. Đây là nhân vật sẽ đứng trong nhóm chat và đọc, ghi thay NAOTA."
+      },
+      {
+        "text": "Vào Permissions & Scopes để cấp quyền. Gõ mã quyền vào ô tìm rồi thêm. Bảng Base: bitable:app. Thông tin nhóm: im:chat. Nhắn tin: im:message:send_as_bot. Cần đọc tài liệu thì tìm thêm quyền xem Docs. Việc nào không cần thì đừng cấp."
+      },
+      {
+        "text": "Muốn NAOTA đọc và tóm tắt tin trong nhóm thì phải thêm đủ hai mã: im:message:readonly và im:message.group_msg. Thiếu một mã là không đọc được tin. Nhóm có người ngoài công ty (external group) thì cách nối này không đọc được tin, dù đã cấp đủ quyền."
+      },
+      {
+        "text": "Vào Version Management & Release, tạo một phiên bản rồi gửi phát hành. Quyền chỉ chạy sau bước này. Quản trị viên Lark của công ty có thể phải bấm duyệt, bạn nhắn họ một tiếng. Sau này cấp thêm quyền thì phát hành lại lần nữa."
+      },
+      {
+        "text": "Cho bot vào đúng chỗ. Nhóm chat: thêm bot vào nhóm. Bảng hoặc tài liệu: mở nó trên máy tính, bấm dấu ba chấm ở góc trên bên phải, vào More, chọn Add Applications rồi tìm tên ứng dụng của bạn. Chỉ cần hỏi số thì cho quyền xem là đủ."
+      },
+      {
+        "text": "Vào Credentials & Basic Info, chép App ID và App Secret, dán vào hai ô bên dưới rồi nối. Nếu báo lỗi không chạy được, xem máy chạy NAOTA đã có Node.js bản 20 trở lên chưa."
+      },
+      {
+        "text": "Thử hỏi: Bot đang ở những nhóm Lark nào? Muốn hỏi về bảng hay tài liệu thì dán đường dẫn vào câu hỏi, vì cách nối này chưa tìm theo tên được. Bảng hay tài liệu do NAOTA tạo sẽ đứng tên bot. Bạn không mở được thì cần mức Được làm hết để NAOTA chia sẻ cho bạn."
+      }
+    ]
+  },
+  "risk": "NAOTA vào Lark bằng một con bot của công ty. Bot thấy gì là do bạn mở: quyền bạn cấp, nhóm bạn thêm bot vào, bảng bạn chia sẻ cho bot. Nhóm có chuyện lương thưởng hay chuyện riêng thì đừng thêm bot.\n\nChọn mức nào?\n\nChỉ xem: đọc bảng, tài liệu, tin nhắn trong nhóm. Nên bắt đầu ở đây.\n\nViết nháp: tên là nháp nhưng ghi thật vào Lark. NAOTA có thể thêm dòng, sửa dòng trong bảng, tạo bảng, tạo tài liệu, tạo nhóm chat mới. Dòng bị sửa sai thì cả công ty cùng thấy số sai. Bảng quan trọng thì chép ra một bản để thử trước.\n\nĐược làm hết: thêm việc nhắn tin, xóa và mở tài liệu cho người khác xem hoặc sửa. Tin nhắn nhầm nhóm thì người ta đã đọc rồi. Mở nhầm tài liệu có giá nhập hay danh sách khách thì người ngoài việc cũng xem được. Chỉ chọn mức này khi bạn thật sự cần những việc đó.\n\nGiữ App Secret như mật khẩu. Ai có App ID và App Secret thì làm được mọi việc bạn đã cấp cho bot. Lỡ để lộ thì vào trang ứng dụng Lark đổi mã mới, rồi dán lại vào NAOTA."
 }

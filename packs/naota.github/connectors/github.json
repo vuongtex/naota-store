@@ -1,100 +1,198 @@
 {
   "id": "github",
   "name": "GitHub",
+  "description": "Hỏi thợ làm web hay phần mềm đã sửa gì tuần này, lỗi nào còn treo, bản mới chạy thử có đạt không. Nếu bạn cho phép, NAOTA còn ghi việc cần sửa, sửa mã nguồn và gửi bản sửa để người khác duyệt.",
   "category": "Lập trình",
   "icon": "assets/github.png",
   "status": "beta",
-  "description": "Hỏi \"vì sao bản build tối qua hỏng\", nhờ sửa một tệp rồi mở Pull Request cho bạn duyệt. Naota làm thẳng trên GitHub bằng token bạn tạo, và bạn chọn được nó thấy repo nào. Ban đầu nó chỉ đọc. Việc gộp, xoá hay chạy Actions cần mở Toàn quyền.",
   "url": "https://api.githubcopilot.com/mcp/x/all",
   "transport": "http",
   "auth": {
     "fields": [
       {
-        "label": "Token GitHub (Personal Access Token)",
         "key": "pat",
         "header": "Authorization: Bearer {pat}",
-        "placeholder": "Token bắt đầu bằng github_pat_... hoặc ghp_..."
+        "label": "Khoá GitHub (Personal access token)",
+        "placeholder": "github_pat_..."
       }
     ],
     "type": "apikey",
-    "guide": "Chỉ làm một lần:\n1. Trên github.com bấm ảnh đại diện > Settings > Developer settings > Personal access tokens > Fine-grained tokens, rồi bấm Generate new token.\n2. Đặt một cái tên dễ nhớ (ví dụ Naota) và chọn thời hạn. Ở Repository access chọn All repositories, hoặc chỉ chọn những repo bạn cho Naota làm.\n3. Ở Repository permissions, để Naota làm trọn việc code thì chọn Read and write cho: Contents, Pull requests, Issues, Actions, Workflows, Commit statuses. Metadata để Read. Chỉ thêm Administration khi bạn muốn Naota tạo hoặc xoá repo.\n4. Bấm Generate token. Chép token ngay vì đóng trang là không xem lại được, rồi dán vào ô bên dưới.\n\nToken kiểu cũ (ghp_...) cũng dùng được: tick các quyền repo, workflow, read:org, gist.\n\nToken chính là hàng rào: Naota chỉ làm được những gì token cho phép, trên đúng những repo bạn đã chọn. Token hết hạn thì tạo token mới rồi dán lại ở đây.",
-    "guide_url": "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md",
+    "guide_url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
+    "guide": "Bạn cần một khoá riêng để NAOTA vào GitHub. Mở github.com, bấm ảnh đại diện, chọn Settings, Developer settings, Personal access tokens, Fine-grained tokens, rồi Generate new token.\nResource owner: chọn tài khoản hoặc công ty đang giữ kho.\nRepository access: chọn Only select repositories và tích kho cần dùng.\nPermissions khi chỉ xem: đặt Contents, Issues, Pull requests, Actions và Commit statuses ở mức đọc.\nPermissions khi cần sửa mã: nâng Contents, Issues và Pull requests lên mức đọc và ghi.\nChỉ thêm quyền khi có việc cần: Actions mức ghi để bấm chạy lại, Workflows để sửa các tệp tự động, Administration để tạo kho. Administration cũng cho phép xoá kho, nên thường không cần cấp.\nBấm Generate token, chép khoá và dán vào ô bên dưới. Kho công ty có thể phải chờ quản trị viên duyệt.\nGitHub tự gỡ khoá không dùng suốt một năm. Khoá hết hạn thì tạo khoá mới rồi dán lại.",
     "steps": [
       {
-        "text": "Mở trang tạo token Fine-grained trên GitHub.",
-        "link": "https://github.com/settings/personal-access-tokens/new",
-        "link_label": "Mở trang tạo token"
+        "text": "Xem kho mã nguồn đang nằm ở tài khoản nào. Kho của bạn hoặc của công ty bạn thì làm tiếp. Kho nằm ở tài khoản riêng của thợ, bạn chỉ được mời vào, thì loại khoá này không mở được. Khi đó hãy nhờ thợ chuyển kho về tài khoản của bạn trước."
       },
       {
-        "text": "Đặt tên, chọn thời hạn, rồi chọn All repositories hoặc chỉ những repo cần dùng."
+        "text": "Chỉ cần hỏi và xem báo cáo? Bấm nút dưới. GitHub mở trang tạo khoá, NAOTA đã điền sẵn các quyền đọc và hạn 90 ngày. Chưa chắc cần gì thì chọn cách này.",
+        "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=read&pull_requests=read&issues=read&actions=read&statuses=read",
+        "link_label": "Tạo khoá chỉ để xem"
       },
       {
-        "text": "Chọn Read and write cho Contents, Pull requests, Issues, Actions, Workflows, Commit statuses. Chỉ thêm Administration khi muốn Naota tạo hoặc xoá repo."
+        "text": "Muốn NAOTA sửa mã và ghi việc? Dùng nút này thay cho nút ở bước trên. Khoá này ghi được vào mã nguồn, Issues (việc cần sửa) và Pull requests (bản sửa chờ duyệt).",
+        "link": "https://github.com/settings/personal-access-tokens/new?name=NAOTA&expires_in=90&metadata=read&contents=write&pull_requests=write&issues=write&actions=read&statuses=read",
+        "link_label": "Tạo khoá để sửa mã"
       },
       {
-        "text": "Bấm Generate token, chép token ngay, dán vào ô bên dưới rồi bấm Kết nối.",
-        "link": "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md",
-        "link_label": "Xem hướng dẫn của GitHub"
+        "text": "Trên trang vừa mở, ô Resource owner chọn tài khoản đang giữ kho. Ở Repository access, chọn Only select repositories rồi chỉ tích kho cần dùng. Đừng thêm quyền khi chưa cần: việc nào khoá không cho phép thì NAOTA không làm được, dù bạn chọn mức Được làm hết."
+      },
+      {
+        "text": "Bấm Generate token, chép dãy chữ bắt đầu bằng github_pat_ rồi dán vào ô bên dưới. Chép ngay lúc đó, vì sau này GitHub có thể không cho xem lại. Đừng gửi khoá này qua Zalo hay cho người khác."
+      },
+      {
+        "text": "Kho của công ty có thể cần người quản trị duyệt khoá. Trong lúc chờ, NAOTA chỉ thấy những gì đang công khai. Báo người quản trị duyệt rồi thử lại, không cần tạo khoá mới."
+      },
+      {
+        "text": "Khoá hết hạn thì NAOTA không vào được nữa: tạo khoá mới và dán thay. Nghi khoá bị lộ thì vào trang này, bấm Delete cạnh tên khoá để huỷ ngay.",
+        "link": "https://github.com/settings/personal-access-tokens",
+        "link_label": "Xem các khoá đã tạo"
       }
     ]
   },
-  "validate": {"tool": "get_me", "args": {}, "label_paths": ["login"]},
+  "validate": {
+    "tool": "get_me",
+    "args": {},
+    "label_paths": [
+      "login"
+    ]
+  },
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "delete_*", "*delete*", "*merge*", "merge_pull_request", "*auto_merge*", "*_trigger",
-      "actions_run_trigger", "create_repository_ruleset", "custom_properties_write", "assign_copilot_to_issue*", "create_pull_request_with_copilot", "discussion_comment_write",
-      "issue_artifact_write", "label_write", "projects_write", "pull_request_artifact_write", "*automation*", "run_automation",
-      "update_code_scanning_alert", "update_dependabot_alert", "update_secret_scanning_alert"
+      "delete_*",
+      "*delete*",
+      "*merge*",
+      "merge_pull_request",
+      "*auto_merge*",
+      "*_trigger",
+      "actions_run_trigger",
+      "create_repository_ruleset",
+      "custom_properties_write",
+      "assign_copilot_to_issue*",
+      "create_pull_request_with_copilot",
+      "discussion_comment_write",
+      "issue_artifact_write",
+      "label_write",
+      "projects_write",
+      "pull_request_artifact_write",
+      "*automation*",
+      "run_automation",
+      "update_code_scanning_alert",
+      "update_dependabot_alert",
+      "update_secret_scanning_alert"
     ],
     "write": [
-      "add_*", "create_*", "update_*", "set_*", "submit_*", "manage_*",
-      "hide_*", "unhide_*", "remove_*", "reprioritize_*", "*_write", "create_branch",
-      "create_or_update_file", "push_files", "fork_repository", "star_repository", "unstar_repository", "request_copilot_review",
-      "request_pull_request_reviewers", "resolve_review_thread", "unresolve_review_thread", "dismiss_notification", "mark_all_notifications_read", "run_secret_scanning",
+      "add_*",
+      "create_*",
+      "update_*",
+      "set_*",
+      "submit_*",
+      "manage_*",
+      "hide_*",
+      "unhide_*",
+      "remove_*",
+      "reprioritize_*",
+      "*_write",
+      "create_branch",
+      "create_or_update_file",
+      "push_files",
+      "fork_repository",
+      "star_repository",
+      "unstar_repository",
+      "request_copilot_review",
+      "request_pull_request_reviewers",
+      "resolve_review_thread",
+      "unresolve_review_thread",
+      "dismiss_notification",
+      "mark_all_notifications_read",
+      "run_secret_scanning",
       "*"
     ],
     "read": [
-      "find_duplicate", "get_*", "list_*", "search_*", "ui_get", "actions_get",
-      "actions_list", "projects_get", "projects_list", "issue_read", "issue_artifact_read", "issue_dependency_read",
-      "pull_request_read", "repository_ruleset_read", "custom_properties_read", "github_support_docs_search", "pull_request_artifact_read"
+      "find_duplicate",
+      "get_*",
+      "list_*",
+      "search_*",
+      "ui_get",
+      "actions_get",
+      "actions_list",
+      "projects_get",
+      "projects_list",
+      "issue_read",
+      "issue_artifact_read",
+      "issue_dependency_read",
+      "pull_request_read",
+      "repository_ruleset_read",
+      "custom_properties_read",
+      "github_support_docs_search",
+      "pull_request_artifact_read"
     ]
   },
   "call_rules": {
     "discussion_comment_write": {
       "key": "method",
-      "write_values": ["reply", "add", "update", "mark_answer", "unmark_answer"],
-      "danger_values": ["delete"],
+      "write_values": [
+        "reply",
+        "add",
+        "update",
+        "mark_answer",
+        "unmark_answer"
+      ],
+      "danger_values": [
+        "delete"
+      ],
       "else": "danger"
     },
     "issue_artifact_write": {
       "key": "method",
-      "write_values": ["update", "create"],
-      "danger_values": ["delete"],
+      "write_values": [
+        "update",
+        "create"
+      ],
+      "danger_values": [
+        "delete"
+      ],
       "else": "danger"
     },
     "label_write": {
       "key": "method",
-      "write_values": ["update", "create"],
-      "danger_values": ["delete"],
+      "write_values": [
+        "update",
+        "create"
+      ],
+      "danger_values": [
+        "delete"
+      ],
       "else": "danger"
     },
     "projects_write": {
       "key": "method",
       "write_values": [
-        "create_project", "create_project_view", "update_project_view",
-        "create_project_status_update", "create_iteration_field",
-        "add_project_item", "update_project_item", "update_project_items"
+        "create_project",
+        "create_project_view",
+        "update_project_view",
+        "create_project_status_update",
+        "create_iteration_field",
+        "add_project_item",
+        "update_project_item",
+        "update_project_items"
       ],
-      "danger_values": ["delete_project_view", "delete_project_item"],
+      "danger_values": [
+        "delete_project_view",
+        "delete_project_item"
+      ],
       "else": "danger"
     }
   },
   "ghi_da_can_nhac": [
     "list_available_automation_triggers",
-    "manage_notification_subscription", "manage_repository_notification_subscription",
-    "remove_sub_issue", "remove_issue_reaction", "remove_issue_comment_reaction",
-    "remove_pull_request_review_comment_reaction", "run_secret_scanning"
+    "manage_notification_subscription",
+    "manage_repository_notification_subscription",
+    "remove_issue_comment_reaction",
+    "remove_issue_reaction",
+    "remove_pull_request_review_comment_reaction",
+    "remove_sub_issue",
+    "run_secret_scanning"
   ],
-  "risk": "Mức Chỉ đọc: Naota chỉ đọc code, issue, Pull Request, log CI và tìm kiếm. Không thay đổi gì.\n\nMức Ghi nháp: Naota SỬA THẬT trên GitHub. Ví dụ: đẩy commit thẳng vào nhánh, tạo nhánh, sửa tệp, mở Pull Request, viết issue và bình luận, gửi review, ẩn hay hiện bình luận, mời người review, gỡ reaction, gỡ issue con, tạo và sửa nhãn, thêm và sửa mục trong Project, trả lời thảo luận. Lịch sử git vẫn giữ nên quay lại được, nhưng bình luận và review thì người khác đã đọc rồi.\n\nMức Toàn quyền mở thêm nhóm việc nguy hiểm: TRỘN Pull Request vào nhánh chính, CHẠY lại hoặc huỷ workflow GitHub Actions (có thể đưa bản thật lên mạng và tốn phút chạy Actions), xoá tệp, XOÁ REPO, xoá nhãn, xoá mục và view trong Project, xoá bình luận thảo luận, đặt luật bảo vệ nhánh, giao việc cho Copilot (tốn lượt Copilot trả phí), tạo, sửa, xoá và chạy automation Copilot trong repo, đóng hoặc mở lại cảnh báo bảo mật (code scanning, Dependabot, secret scanning).\n\nToken chính là hàng rào: chỉ chọn những repo và quyền bạn muốn Naota đụng tới. Token không có quyền Administration thì Naota không xoá được repo, kể cả ở mức Toàn quyền."
+  "risk": "Khách mở trang web thấy lỗi. Nhiều trang web tự lấy bản mới mỗi khi mã trên GitHub đổi. Ngay ở Viết nháp, NAOTA đã sửa tệp thật và có thể sửa thẳng vào nhánh chính. Được làm hết thì gộp được bản sửa của người khác và bấm chạy Actions để đưa bản mới lên. Cách tránh: dặn NAOTA sửa trên nhánh riêng, nhờ thợ xem rồi mới gộp.\n\nMất mã hoặc mất ghi chép. Được làm hết xoá được tệp, và xoá được cả kho nếu khoá có quyền Administration. Viết nháp thì sửa đè lên tệp và nội dung việc đang ghi. Cách tránh: giữ một bản sao của kho ở chỗ khác, và chỉ mở Được làm hết trong lúc cần.\n\nNgười ngoài đọc được điều bạn chưa muốn nói. Từ Viết nháp, bình luận và việc cần sửa hiện lên GitHub ngay. Kho công khai thì ai cũng xem được. Cách tránh: bảo NAOTA đưa bạn đọc câu chữ trước khi đăng.\n\nChuyện riêng của cửa hàng tới tay hãng AI. Chỉ xem không sửa gì, nhưng phần NAOTA đọc vẫn được gửi tới mô hình AI bạn đang dùng. Cách tránh: nhờ thợ bỏ mật khẩu và danh sách khách hàng ra khỏi kho trước khi nối.\n\nHoá đơn GitHub tăng. Actions trong kho riêng tư dùng quá phần có sẵn của gói thì có thể bị tính tiền, và sửa mã ở Viết nháp cũng có thể làm Actions tự chạy. Nhờ Copilot soát mã (Viết nháp) hay giao việc cho Copilot (Được làm hết) có thể trừ vào gói Copilot. Cách tránh: đặt mức chi tối đa trong phần Billing của GitHub."
 }

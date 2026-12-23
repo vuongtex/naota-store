@@ -1,66 +1,159 @@
 {
   "id": "zernio",
-  "category": "Mạng xã hội",
   "name": "Zernio",
+  "description": "Một bài, đăng lên nhiều kênh: Facebook, Instagram, TikTok, YouTube, Threads và nhiều kênh khác. NAOTA còn xem giúp bài nào chạy tốt, khách bình luận gì. Không có Zalo trong danh sách kênh của Zernio.",
+  "category": "Mạng xã hội",
   "icon": "assets/zernio.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Một câu lệnh, đăng lên nhiều mạng xã hội. Naota viết bài, hẹn giờ và đăng cùng lúc lên Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Threads, Pinterest, Bluesky, Reddit, Telegram, Google Business Profile và các kênh khác, qua MCP chính thức của Zernio. Có số liệu, giờ đăng tốt nhất, trả lời bình luận. Chỉ cần dán API key.",
-  "risk": "Zernio đăng bài thật lên trang của bạn. Bài lên là khách thấy liền.\n\nChỉ đọc (mặc định): xem tài khoản, bài, số liệu, bình luận, và kiểm tra bài trước khi đăng. Chưa đăng gì cả.\n\nGhi nháp: thêm việc tạo hồ sơ, đặt khung giờ cho hàng chờ, tải ảnh lên. Vẫn chưa đăng bài.\n\nToàn quyền: Naota đăng, hẹn giờ, sửa, gỡ, xoá bài và trả lời bình luận bằng tài khoản của bạn. Naota cũng dùng được các tính năng khác của Zernio (nhắn tin, quảng cáo...), kể cả hỏi đáp hỗ trợ mà Zernio thu phí.",
   "transport": "http",
   "url": "https://mcp.zernio.com/mcp",
   "tool_meta": {
     "danger": [
-      "support_ask", "posts_create", "posts_delete", "profiles_delete", "posts_retry_all_failed", "mentions_reply_to_mention",
-      "posts_publish_now", "posts_cross_post", "posts_edit_post", "comments_reply_to_inbox_post", "posts_unpublish_post", "posts_bulk_upload_posts",
-      "posts_retry", "queue_delete_queue_slot", "call_tool", "posts_update", "create_post*", "delete_*",
-      "send_*", "create_comment_reply", "create_feedback", "call_*", "*publish*", "*delete*",
+      "*call*",
+      "*edit_*",
+      "*_ads_*",
+      "*_ad",
+      "*activate*",
+      "*order*",
+      "*purchase*",
+      "*boost*",
+      "*reply*",
+      "*broadcast*",
+      "*send*",
+      "support_ask",
+      "posts_create",
+      "posts_delete",
+      "profiles_delete",
+      "posts_retry_all_failed",
+      "mentions_reply_to_mention",
+      "posts_publish_now",
+      "posts_cross_post",
+      "posts_edit_post",
+      "comments_reply_to_inbox_post",
+      "posts_unpublish_post",
+      "posts_bulk_upload_posts",
+      "posts_retry",
+      "queue_delete_queue_slot",
+      "call_tool",
+      "posts_update",
+      "create_post*",
+      "delete_*",
+      "send_*",
+      "create_comment_reply",
+      "create_feedback",
+      "call_*",
+      "*publish*",
+      "*delete*",
       "*reply_to*"
     ],
     "write": [
-      "profiles_create", "media_generate_upload_link", "accounts_move_account_to_profile", "queue_create_queue_slot", "queue_update_queue_slot", "profiles_update",
-      "create_media_upload", "complete_media_upload", "create_media_upload_link", "get_media_upload_link", "*"
+      "profiles_create",
+      "media_generate_upload_link",
+      "accounts_move_account_to_profile",
+      "queue_create_queue_slot",
+      "queue_update_queue_slot",
+      "profiles_update",
+      "create_media_upload",
+      "complete_media_upload",
+      "create_media_upload_link",
+      "get_media_upload_link",
+      "*"
     ],
     "read": [
-      "analytics_get_analytics", "support_assistant_get_support_answer", "comments_list_inbox_comments", "comments_get_inbox_post_comments", "posts_list_failed", "accounts_get",
-      "posts_get", "profiles_get", "account_groups_list_account_groups", "accounts_get_account_health", "accounts_get_all_accounts_health", "validate_post_length",
-      "accounts_list", "posts_list", "profiles_list", "validate_media", "mentions_list_inbox_mentions", "analytics_get_daily_metrics",
-      "zernio_overview", "analytics_get_best_time_to_post", "validate_post", "queue_preview_queue", "docs_search", "queue_get_next_queue_slot",
-      "queue_list_queue_slots", "accounts_get_follower_stats", "tracking_tags_get_tracking_tag_stats", "media_check_upload_status", "tracking_tags_list_tracking_tags", "analytics_get_post_timeline",
-      "search_tools", "usage_get_usage", "list_posts", "get_post", "validate_post_job", "list_profiles",
-      "list_accounts", "get_account", "list_conversations", "list_conversation_messages", "list_post_comments", "list_commented_posts",
-      "get_post_metrics", "get_account_metrics", "get_metrics_catalog", "get_job", "get_job_result", "search_operations"
+      "analytics_get_analytics",
+      "support_assistant_get_support_answer",
+      "comments_list_inbox_comments",
+      "comments_get_inbox_post_comments",
+      "posts_list_failed",
+      "accounts_get",
+      "posts_get",
+      "profiles_get",
+      "account_groups_list_account_groups",
+      "accounts_get_account_health",
+      "accounts_get_all_accounts_health",
+      "validate_post_length",
+      "accounts_list",
+      "posts_list",
+      "profiles_list",
+      "validate_media",
+      "mentions_list_inbox_mentions",
+      "analytics_get_daily_metrics",
+      "zernio_overview",
+      "analytics_get_best_time_to_post",
+      "validate_post",
+      "queue_preview_queue",
+      "docs_search",
+      "queue_get_next_queue_slot",
+      "queue_list_queue_slots",
+      "accounts_get_follower_stats",
+      "tracking_tags_get_tracking_tag_stats",
+      "media_check_upload_status",
+      "tracking_tags_list_tracking_tags",
+      "analytics_get_post_timeline",
+      "search_tools",
+      "usage_get_usage",
+      "list_posts",
+      "get_post",
+      "validate_post_job",
+      "list_profiles",
+      "list_accounts",
+      "get_account",
+      "list_conversations",
+      "list_conversation_messages",
+      "list_post_comments",
+      "list_commented_posts",
+      "get_post_metrics",
+      "get_account_metrics",
+      "get_metrics_catalog",
+      "get_job",
+      "get_job_result",
+      "search_operations"
     ]
   },
-  "ghi_da_can_nhac": ["comments_get_inbox_post_comments", "posts_list_failed", "posts_get", "validate_post_length", "posts_list", "analytics_get_best_time_to_post", "validate_post", "analytics_get_post_timeline", "validate_post_job", "list_post_comments", "get_post_metrics"],
+  "ghi_da_can_nhac": [
+    "analytics_get_best_time_to_post",
+    "analytics_get_post_timeline",
+    "comments_get_inbox_post_comments",
+    "get_post_metrics",
+    "list_post_comments",
+    "posts_get",
+    "posts_list",
+    "posts_list_failed",
+    "validate_post",
+    "validate_post_job",
+    "validate_post_length"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "api_key",
         "header": "Authorization: Bearer {api_key}",
-        "label": "API key của Zernio",
-        "placeholder": "Dạng sk_..."
+        "label": "Mã khóa Zernio (API key)",
+        "placeholder": "Dán mã bắt đầu bằng sk_"
       }
     ],
+    "guide_url": "https://docs.zernio.com/for-you/connect-account",
+    "guide": "Trước hết, vào zernio.com/dashboard, mở Connections, bấm New connection để nối trang hoặc kênh của bạn. Sau đó mở zernio.com/dashboard/api-keys, bấm Create API key và chép mã ngay, vì Zernio chỉ hiện mã một lần. Dán mã vào ô bên dưới. Nối xong, hãy nhờ NAOTA kể tên các kênh đang có để biết đã nối đúng chưa.",
     "steps": [
       {
-        "text": "Chưa có tài khoản Zernio thì đăng ký miễn phí qua link bên dưới, rồi nối các trang mạng xã hội cần đăng ngay trong Zernio.",
-        "link_label": "Đăng ký Zernio, có gói miễn phí",
-        "link": "https://zernio.com"
+        "text": "Nối trang bán hàng vào Zernio trước, nếu chưa nối. Trong Zernio, mở Connections, bấm New connection, chọn mạng xã hội rồi đăng nhập và đồng ý. Khi trang hiện chữ Connected là được. Chưa nối trang nào thì NAOTA không có gì để xem.",
+        "link": "https://zernio.com/dashboard",
+        "link_label": "Mở Zernio"
       },
       {
-        "text": "Vào trang API Keys của Zernio, tạo key mới rồi sao chép key bắt đầu bằng sk_.",
-        "link_label": "Vào trang API Keys",
-        "link": "https://zernio.com/dashboard/api-keys"
+        "text": "Mở trang API keys, bấm Create API key. Nên tạo một mã riêng cho NAOTA. Sau này muốn ngắt NAOTA, bạn chỉ cần hủy mã này, các phần mềm khác vẫn chạy.",
+        "link": "https://zernio.com/dashboard/api-keys",
+        "link_label": "Mở trang tạo mã"
       },
       {
-        "text": "Dán key vào ô bên dưới và bấm Kết nối. Muốn Naota đăng bài thật thì nâng kết nối lên Toàn quyền.",
-        "link_label": "Đọc hướng dẫn chi tiết",
-        "link": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md"
+        "text": "Chép trọn mã rồi dán ngay vào ô bên dưới. Zernio chỉ cho xem mã đúng một lần. Lỡ đóng trang mất thì tạo mã mới."
+      },
+      {
+        "text": "Nối xong, để mức Chỉ xem và hỏi thử: \"Zernio đang nối những kênh nào?\". Thấy đúng tên trang của bạn rồi hãy nghĩ tới việc cho đăng bài."
       }
-    ],
-    "guide_url": "https://github.com/vuongtex/naota-store/blob/main/huong-dan/zernio.md",
-    "guide": "Chỉ làm một lần, mất chừng 2 phút:\n1. Chưa có tài khoản thì đăng ký Zernio tại https://zernio.com (có gói miễn phí). Trong Zernio, nối các trang mạng xã hội bạn muốn đăng bài (Facebook, Instagram, TikTok...).\n2. Mở zernio.com/dashboard/api-keys, tạo API key mới và sao chép key (bắt đầu bằng sk_).\n3. Dán key vào đây rồi bấm Kết nối.\n\nXong thì cứ nhắn Naota trong chat, ví dụ 'đăng bài này lên Facebook và Instagram lúc 8 giờ tối mai'. Muốn Naota đăng thật thì nâng kết nối lên Toàn quyền. Ở mức Chỉ đọc, Naota chỉ xem tài khoản, bài và số liệu."
-  }
+    ]
+  },
+  "risk": "Bạn đang cần NAOTA làm gì? Muốn biết bài nào đông người xem, chọn Chỉ xem. Muốn NAOTA xếp sẵn ảnh và khung giờ, chọn Viết nháp. Muốn NAOTA tự đăng và trả lời khách, mới cần Được làm hết.\n\nChỉ xem: đọc bài, số liệu và bình luận. Tin nhắn riêng của khách hiện phải ở mức Được làm hết mới đọc được. Từ 07/03/2027 Zernio đổi bản mới, khi đó Chỉ xem cũng đọc được tin nhắn riêng.\n\nViết nháp: tải ảnh, video lên Zernio, tạo và sửa hồ sơ (Profile), thêm và sửa khung giờ đăng. Các thay đổi này lưu thật trong Zernio. Muốn xóa một khung giờ thì cần Được làm hết.\n\nĐược làm hết, chuyện khách nhìn thấy: bài mới, bài bị sửa hay bị gỡ, câu trả lời bình luận, tin nhắn. Ví dụ bạn có hai trang, một bán sỉ, một bán lẻ. Bạn chỉ nhờ \"đăng bảng giá sỉ\" mà quên nói trang nào, giá sỉ có thể hiện trên trang bán lẻ. Vì vậy hãy nói rõ tên trang và giờ đăng.\n\nĐược làm hết, chuyện mất tiền: chạy quảng cáo nếu bạn đã nối tài khoản quảng cáo, và hỏi trợ lý hỗ trợ của Zernio.\n\nTiền ở mọi mức: nối nhiều kênh hơn phần miễn phí thì trả phí theo tháng. X tính tiền từng lần đọc hoặc đăng, nên chỉ xem số liệu X cũng tốn. Giá mới nhất ở zernio.com/pricing.\n\nAi có mã khóa của bạn thì dùng được tài khoản Zernio của bạn. Đừng gửi mã qua tin nhắn. Lỡ lộ thì vào trang API keys của Zernio hủy mã đó rồi tạo mã khác."
 }

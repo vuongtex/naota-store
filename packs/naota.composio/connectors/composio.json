@@ -1,36 +1,41 @@
 {
   "id": "composio",
   "name": "Composio",
-  "status": "beta",
+  "description": "Nối những ứng dụng chưa có thẻ riêng trong NAOTA, chỉ với một mã khóa. Ví dụ: đọc ghi chú trong Notion, thêm việc vào Trello. Lưu ý: ở đây, ngay cả việc đọc cũng cần mức Được làm hết.",
   "category": "Kho ứng dụng",
   "icon": "assets/composio.png",
-  "description": "Bảo Naota \"nối Notion giúp tôi\", nó gửi link để bạn tự đăng nhập, rồi làm việc luôn với app đó. Lấy key ck_ ở Composio, dán một lần, dùng cho hơn 500 app. Muốn đọc hay sửa thật phải mở mức Toàn quyền: Naota không tách được lệnh đọc với lệnh ghi ở đây.",
+  "status": "beta",
   "transport": "http",
   "url": "https://connect.composio.dev/mcp",
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "COMPOSIO_REMOTE_WORKBENCH", "COMPOSIO_REMOTE_BASH_TOOL", "COMPOSIO_MULTI_EXECUTE_TOOL"
+      "COMPOSIO_REMOTE_WORKBENCH",
+      "COMPOSIO_REMOTE_BASH_TOOL",
+      "COMPOSIO_MULTI_EXECUTE_TOOL"
     ],
     "write": [
-      "COMPOSIO_MANAGE_CONNECTIONS", "*"
+      "COMPOSIO_MANAGE_CONNECTIONS",
+      "*"
     ],
     "read": [
-      "COMPOSIO_WAIT_FOR_CONNECTIONS", "COMPOSIO_GET_TOOL_SCHEMAS", "COMPOSIO_SEARCH_TOOLS"
+      "COMPOSIO_WAIT_FOR_CONNECTIONS",
+      "COMPOSIO_GET_TOOL_SCHEMAS",
+      "COMPOSIO_SEARCH_TOOLS"
     ]
   },
-  "risk": "Composio là cổng nối nhiều app. Mọi việc làm trên app thật (đọc thư, gửi thư, sửa bảng tính, tạo issue...) đều đi qua MỘT lệnh chung, nên Naota KHÔNG phân biệt được đâu là đọc, đâu là ghi ở bên trong.\n\nMức Chỉ đọc: Naota chỉ tìm và xem mô tả các lệnh, chưa làm được việc gì.\n\nMức Ghi nháp: Naota nối thêm được app mới. Composio gửi link đăng nhập, bạn tự đăng nhập, Naota không thấy mật khẩu.\n\nMức Toàn quyền: Naota làm được MỌI việc trên các app bạn đã nối qua Composio, kể cả gửi tin, sửa và xoá dữ liệu thật.\nChỉ nâng lên khi thật cần. Naota làm được tới đâu là đúng bằng quyền bạn đã cho từng app bên Composio.",
   "auth": {
     "type": "apikey",
-    "guide_url": "https://docs.composio.dev/",
     "fields": [
       {
         "header": "x-consumer-api-key: {api_key}",
         "key": "api_key",
-        "placeholder": "Bắt đầu bằng ck_",
-        "label": "API key (Composio)"
+        "label": "Mã khóa Composio (consumer API key, lấy ở phần AI Clients)",
+        "placeholder": "Dán nguyên mã vừa chép, không thêm dấu cách"
       }
     ],
-    "guide": "Chỉ làm một lần:\n1. Mở platform.composio.dev, đăng ký hoặc đăng nhập (có gói không mất tiền).\n2. Vào mục MCP, tạo một MCP server, rồi chép API key dạng ck_... ở bước cài đặt client.\n3. Dán key vào đây và bấm Kết nối.\n\nNối xong, muốn dùng app nào (Gmail, Notion, Sheets...) thì cứ nói với Naota trong khung chat, ví dụ 'nối Notion qua Composio'. Composio sẽ gửi link đăng nhập app đó. Bạn tự đăng nhập là dùng được.\n\nCHÚ Ý: mọi việc trên app (cả việc đọc dữ liệu) đều chạy qua một lệnh chung của Composio. Vì vậy muốn Naota làm việc thật thì kết nối này phải ở mức Toàn quyền. Ở mức Chỉ đọc, Naota chỉ tìm và xem mô tả lệnh."
-  }
+    "guide_url": "https://dashboard.composio.dev",
+    "guide": "Bạn cần hai thứ: một mã khóa để NAOTA vào được Composio, và ít nhất một ứng dụng đã nối ở Composio.\n\nLấy mã khóa\nMở dashboard.composio.dev, đăng nhập hoặc tạo tài khoản. Tìm phần AI Clients rồi chép mã tên là consumer API key. Composio còn có loại khóa khác dành cho người viết phần mềm, dán loại đó vào đây sẽ không đúng. Dán mã vào ô bên dưới, đừng gửi mã vào khung trò chuyện.\n\nNối ứng dụng\nVẫn ở trang Composio, mở Apps, chọn ứng dụng, vào Connected Accounts rồi bấm Connect ở nhóm Yours. Trang đăng nhập của ứng dụng đó hiện ra để bạn đồng ý. Mỗi ứng dụng làm một lần như vậy.\n\nDùng thử\nỞ mức Chỉ xem, hãy hỏi NAOTA: \"Composio giúp được gì với Notion?\". Muốn NAOTA đọc ghi chú thật, bạn phải chọn Được làm hết. Đọc kỹ phần rủi ro trước khi chọn.\n\nChi phí\nComposio có gói miễn phí, giới hạn số lượt dùng mỗi tháng. NAOTA có thể tốn nhiều lượt cho một việc. Mức hiện tại xem ở composio.dev/pricing.\n\nKhi không dùng nữa\nTrong Connected Accounts, bấm dấu ba chấm cạnh tài khoản rồi chọn Disconnect."
+  },
+  "risk": "Trước khi nối một ứng dụng, hãy tự hỏi: trong đó đang có gì, và mất đi thì có sao không?\n\nVí dụ bạn nối Notion, nơi shop ghi công thức và danh sách khách quen. Bạn nhờ NAOTA tìm một công thức cũ. Muốn nó mở được trang ghi chú, bạn phải chọn Được làm hết. Nhưng khi đó nó cũng sửa và xóa được trang ấy. Nếu bạn còn nối cả ứng dụng nhắn tin, nó gửi tin được luôn. Mức này cũng cho nó chạy lệnh trên máy của Composio. Đọc và sửa đi chung một lệnh mà thẻ này không soi được bên trong, nên không thể chỉ cho phép đọc.\n\nChưa muốn đi xa vậy thì để Chỉ xem. NAOTA chỉ cho biết Notion làm được những việc gì, không mở ghi chú nào.\nCòn Viết nháp dùng khi bạn muốn nhờ NAOTA nối thêm, đổi tên hoặc gỡ ứng dụng ở Composio. Gỡ là gỡ thật. Công cụ mới mà Composio thêm sau này cũng chạy được từ mức này.\n\nNếu NAOTA hiểu sai ở mức cao nhất, tin có thể tới nhầm khách hoặc dữ liệu có thể mất. Có việc không lấy lại được.\n\nCách giữ an toàn: chỉ nối ứng dụng đang cần. Ứng dụng nào có thẻ riêng trong NAOTA, như Gmail, thì nên dùng thẻ đó vì chia mức rõ hơn. Chỉ bật Được làm hết khi có việc, xong thì hạ về Chỉ xem.\n\nDữ liệu đi qua Composio, một công ty bên ngoài. Hãy cân nhắc trước khi nối nơi chứa thông tin khách hàng."
 }

@@ -1,10 +1,9 @@
 {
-  "_doc": "Theo dõi MCP chính chủ github/github-mcp-server cho khuôn connector GitHub. Mỗi ngày CI đọc danh sách tool trong mã nguồn bản phát hành mới nhất của GitHub và báo đỏ khi nó khác bộ kho đã soát ghi dưới đây (gom theo nhãn đọc, ghi, phá huỷ). Cách dùng: tools/chinh_chu.py.",
+  "_doc": "Bộ tool GitHub đã có người xem. GitHub chạy MCP này trên máy của họ nên kho không mở thử được, phải so với ảnh chụp tool trong mã nguồn họ công bố. Đừng sửa tay `tools` và `lenh`: đọc ghi chú bản mới, xếp hạng tool trong khuôn, rồi chạy `python tools/soi-ban-moi.py --chi-chinh-chu --ghi-da-soat`.",
   "repo": "github/github-mcp-server",
   "snapshots": "pkg/github/__toolsnaps__",
   "connector": "packs/naota.github/connectors/github.json",
   "da_soat": "v2.4.2",
-  "tool_chi_o_ban_tu_xa": ["get_copilot_space", "list_copilot_spaces", "github_support_docs_search", "create_pull_request_with_copilot"],
   "tools": {
     "read": [
       "actions_get",
@@ -171,10 +170,42 @@
       "update_secret_scanning_alert"
     ]
   },
+  "tool_chi_o_ban_tu_xa": [
+    "create_pull_request_with_copilot",
+    "get_copilot_space",
+    "github_support_docs_search",
+    "list_copilot_spaces"
+  ],
   "lenh": {
-    "discussion_comment_write": ["add", "delete", "mark_answer", "reply", "unmark_answer", "update"],
-    "issue_artifact_write": ["create", "delete", "update"],
-    "label_write": ["create", "delete", "update"],
-    "projects_write": ["add_project_item", "create_iteration_field", "create_project", "create_project_status_update", "create_project_view", "delete_project_item", "delete_project_view", "update_project_item", "update_project_items", "update_project_view"]
+    "discussion_comment_write": [
+      "add",
+      "delete",
+      "mark_answer",
+      "reply",
+      "unmark_answer",
+      "update"
+    ],
+    "issue_artifact_write": [
+      "create",
+      "delete",
+      "update"
+    ],
+    "label_write": [
+      "create",
+      "delete",
+      "update"
+    ],
+    "projects_write": [
+      "add_project_item",
+      "create_iteration_field",
+      "create_project",
+      "create_project_status_update",
+      "create_project_view",
+      "delete_project_item",
+      "delete_project_view",
+      "update_project_item",
+      "update_project_items",
+      "update_project_view"
+    ]
   }
 }

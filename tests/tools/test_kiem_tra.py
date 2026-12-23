@@ -493,7 +493,7 @@ class FetchAndLicenceTerms(Base):
 
 
 class Contract(unittest.TestCase):
-    """Names other scripts import from these modules (soi-ban-moi.py, theo-goc.py, tu-catalog.py)."""
+    """Names other scripts import from these modules (soi-ban-moi.py, theo-goc.py)."""
 
     def test_exported_names(self):
         import ban_chinh_thuc

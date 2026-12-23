@@ -1,40 +1,106 @@
 {
   "id": "tiktok-ads",
   "name": "TikTok Ads",
-  "status": "beta",
-  "icon": "assets/tiktok-ads.webp",
+  "description": "Hỏi hôm qua quảng cáo TikTok tiêu bao nhiêu, chiến dịch nào tốn mà ít người bấm. NAOTA đọc số từ tài khoản quảng cáo rồi trả lời bạn. Kết nối này chỉ để xem, không tạo hay sửa quảng cáo. Bạn cần xin TikTok cấp quyền trước, nên có thể phải chờ vài ngày.",
   "category": "Quảng cáo",
-  "description": "Xem số liệu quảng cáo TikTok (chỉ đọc): tài khoản, chiến dịch, nhóm quảng cáo, mẫu quảng cáo, báo cáo kết quả. Dùng một máy chủ do cộng đồng làm, chạy ngay trên máy bạn và gọi Marketing API chính thức của TikTok. Bạn dán App ID, App Secret và Access Token.",
+  "icon": "assets/tiktok-ads.webp",
+  "status": "beta",
   "default_perm": "readonly",
-  "risk": "Máy chủ này chỉ có lệnh ĐỌC số liệu quảng cáo. Nếu sau này nó có thêm lệnh sửa quảng cáo thì Naota chặn, trừ khi bạn mở mức Được làm hết.",
   "tool_meta": {
     "danger": [
       "*"
     ],
     "read": [
-      "get_business_centers_tool", "get_authorized_ad_accounts_tool", "get_campaigns_tool", "get_ad_groups_tool", "get_ads_tool", "get_reports_tool"
+      "get_business_centers_tool",
+      "get_authorized_ad_accounts_tool",
+      "get_campaigns_tool",
+      "get_ad_groups_tool",
+      "get_ads_tool",
+      "get_reports_tool"
     ]
   },
   "transport": "stdio",
   "command": "uvx",
-  "args": ["--with", "mcp<2", "tiktok-ads-mcp@latest"],
+  "args": [
+    "--with",
+    "mcp<2",
+    "tiktok-ads-mcp@latest"
+  ],
   "lenh_cu": [
-    {"command": "uvx", "args": ["--with", "mcp<2", "tiktok-ads-mcp"]},
-    {"command": "uvx", "args": ["tiktok-ads-mcp"]}
+    {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "tiktok-ads-mcp"
+      ]
+    },
+    {
+      "command": "uvx",
+      "args": [
+        "tiktok-ads-mcp"
+      ]
+    }
   ],
   "validate": {
     "args": {},
     "tool": "get_authorized_ad_accounts_tool",
-    "label_paths": ["data.list.0.advertiser_name", "list.0.advertiser_name", "0.advertiser_name", "advertiser_name"]
+    "label_paths": [
+      "data.list.0.advertiser_name",
+      "list.0.advertiser_name",
+      "0.advertiser_name",
+      "advertiser_name"
+    ]
   },
   "auth": {
     "type": "apikey",
-    "guide_url": "https://github.com/ysntony/tiktok-ads-mcp#readme",
     "fields": [
-      {"env": "TIKTOK_APP_ID", "key": "app_id", "placeholder": "Một dãy số, như 7123456789...", "label": "App ID (TikTok for Business Developers)"},
-      {"env": "TIKTOK_SECRET", "key": "app_secret", "placeholder": "Dán App Secret của app", "label": "App Secret"},
-      {"env": "TIKTOK_ACCESS_TOKEN", "key": "access_token", "placeholder": "Dán token đã được tài khoản quảng cáo cho phép", "label": "Access Token (loại dùng lâu dài)"}
+      {
+        "env": "TIKTOK_APP_ID",
+        "key": "app_id",
+        "label": "App ID (mã ứng dụng)",
+        "placeholder": "Dãy số trong trang ứng dụng của bạn"
+      },
+      {
+        "env": "TIKTOK_SECRET",
+        "key": "app_secret",
+        "label": "Secret (mã bí mật của ứng dụng)",
+        "placeholder": "Nằm cạnh App ID, bấm Copy để chép"
+      },
+      {
+        "env": "TIKTOK_ACCESS_TOKEN",
+        "key": "access_token",
+        "label": "Access Token (mã cho phép xem tài khoản quảng cáo)",
+        "placeholder": "Dán mã nhận được ở bước đổi mã"
+      }
     ],
-    "guide": "Máy chạy Naota cần có sẵn uv (cài bằng lệnh winget install astral-sh.uv).\n\nChỉ làm một lần:\n1. Mở business-api.tiktok.com > My Apps, tạo app loại Marketing API, xin quyền đọc Ads Management và Reporting.\n2. Khi app được duyệt, chép App ID và Secret.\n3. Cho app quyền vào tài khoản quảng cáo của bạn để nhận Access Token loại dùng lâu dài. Token của Marketing API không tự hết hạn.\n\nCác bước chi tiết có trong link hướng dẫn."
-  }
+    "guide_url": "https://business-api.tiktok.com/portal",
+    "guide": "Bạn cần ba mã lấy từ TikTok: App ID, Secret và Access Token.\n\nHai mã đầu: vào https://business-api.tiktok.com/portal, đăng ký làm Developer, rồi tạo một ứng dụng trong My Apps. Chỉ chọn các quyền đọc và phần báo cáo. TikTok duyệt xong, bạn mở ứng dụng ra là thấy App ID và Secret.\n\nMã thứ ba: mở Advertiser authorization URL của ứng dụng và đồng ý bằng tài khoản chạy quảng cáo. Bạn sẽ nhận được auth_code trên thanh địa chỉ. Nhờ người biết kỹ thuật đổi nó lấy Access Token tại https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/. Nên đổi ngay vì auth_code mau hết hạn.\n\nDán đủ ba ô, lưu lại, rồi hỏi NAOTA xem thấy những tài khoản quảng cáo nào. Hiện đúng tên tài khoản của bạn thì mã mới thật sự dùng được.",
+    "steps": [
+      {
+        "text": "Mở trang TikTok dành cho người làm ứng dụng. Đăng nhập, rồi bấm Become a Developer nếu đây là lần đầu. Dùng email bạn vẫn nhận được thư, vì TikTok sẽ gửi mã xác nhận.",
+        "link": "https://business-api.tiktok.com/portal",
+        "link_label": "Mở trang của TikTok"
+      },
+      {
+        "text": "Vào My Apps, bấm Create App. Phần mô tả, ghi rõ bạn muốn xem báo cáo quảng cáo của chính cửa hàng mình. Ô Advertiser Redirect URL điền http://localhost:8080 hoặc trang web của bạn."
+      },
+      {
+        "text": "Tới phần chọn quyền, chỉ lấy quyền đọc (Read): tài khoản, chiến dịch, nhóm quảng cáo, quảng cáo. Lấy thêm phần báo cáo (Reporting). Đừng chọn quyền tạo hay sửa. Xong thì gửi đi và chờ TikTok duyệt. Việc này có thể mất vài ngày làm việc."
+      },
+      {
+        "text": "Khi được duyệt, mở lại ứng dụng đó trong My Apps. Chép App ID và Secret vào hai ô đầu ở dưới."
+      },
+      {
+        "text": "Cũng ở trang đó, chép Advertiser authorization URL và mở nó ra. Đăng nhập tài khoản chạy quảng cáo rồi bấm Confirm. Trang hiện ra có thể báo lỗi, không sao. Trên thanh địa chỉ, chép phần nằm sau chữ auth_code= và dừng trước dấu & kế tiếp."
+      },
+      {
+        "text": "Mã auth_code chưa phải Access Token, còn phải đổi một lần nữa. Bước này cần chút kỹ thuật, nên nhờ người bạn tin làm giúp. Họ gửi App ID, Secret và auth_code tới địa chỉ đổi mã của TikTok: https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/. Làm ngay, vì mã này chỉ dùng được trong thời gian ngắn."
+      },
+      {
+        "text": "Dán Access Token vào ô cuối rồi lưu. NAOTA có thể báo đã nối dù mã sai, nên hãy hỏi thử: \"Bạn thấy những tài khoản quảng cáo TikTok nào?\". Hiện đúng tên tài khoản của bạn là xong. Nếu báo lỗi, xem lại ba mã có bị thiếu chữ hay thừa dấu cách không."
+      }
+    ]
+  },
+  "risk": "Ba mã bạn dán vào giống như chìa khóa phòng quảng cáo. Ai cầm được cũng có thể xem tiền bạn đã chi và cách bạn chạy. Nếu lúc xin quyền bạn chọn cả quyền sửa, họ còn có thể động vào quảng cáo.\n\nVì vậy, khi tạo ứng dụng trên TikTok, chỉ chọn các quyền đọc. Đừng gửi mã qua Zalo hay cho người lạ xem. Lỡ lộ thì gỡ quyền của ứng dụng trên TikTok, rồi lấy mã mới.\n\nHãy để mức Chỉ xem. Mọi việc xem số đều làm được ở mức này. Sáu công cụ hiện có đều chỉ đọc, nên chọn Viết nháp hay Được làm hết cũng không thêm việc gì. Nếu sau này chương trình có thêm công cụ lạ, NAOTA chỉ cho chạy khi bạn để Được làm hết.\n\nChương trình nối do một người ngoài viết và chia sẻ miễn phí, không phải của TikTok. NAOTA tải bản mới nhất của họ về máy đang chạy NAOTA.\n\nTrước khi tăng hay cắt ngân sách, hãy so lại số với trang TikTok Ads Manager. Số của ngày hôm nay có thể còn thay đổi. Chiến dịch GMV Max của TikTok Shop có thể không có trong báo cáo."
 }

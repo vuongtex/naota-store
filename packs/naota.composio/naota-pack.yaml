@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.composio
 version: 1.0.5
-name: {vi: "Composio"}
+name:
+  vi: "Composio"
+  en: "Composio"
 description:
-  vi: "Bảo Naota \"nối Notion giúp tôi\", nó gửi link để bạn tự đăng nhập, rồi làm việc luôn với app đó. Lấy key ck_ ở Composio, dán một lần, dùng cho hơn 500 app. Muốn đọc hay sửa thật phải mở mức Toàn quyền: Naota không tách được lệnh đọc với lệnh ghi ở đây."
+  vi: "Dùng một mã khóa để NAOTA làm việc với các ứng dụng bạn đã nối ở Composio, nhất là ứng dụng chưa có gói riêng. Muốn đọc dữ liệu cũng phải bật mức Được làm hết, và mức đó cho phép cả gửi lẫn xóa."
+  en: "Use one key to let NAOTA work with the apps you linked in Composio, especially apps without their own pack. Even reading data needs the highest permission level, which also allows sending and deleting."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/composio.json]
+  connectors:
+    - connectors/composio.json

@@ -1,30 +1,58 @@
 {
   "id": "pancake-pos",
-  "category": "Bán hàng",
   "name": "Pancake POS",
+  "description": "Hỏi nhanh hôm nay bán được bao nhiêu, mã nào sắp hết, đơn của khách đang ở đâu. NAOTA đọc số thật trong Pancake POS rồi trả lời bạn. Bạn cho phép thì NAOTA còn sửa được hàng, khách và đơn.",
+  "category": "Bán hàng",
   "icon": "assets/pancake-pos.png",
   "status": "ready",
   "default_perm": "readonly",
-  "description": "Hỏi \"hôm nay bán được bao nhiêu, món nào sắp hết\" là Naota mở số trên Pancake POS trả lời. Lúc đầu nó chỉ được xem. Mở Toàn quyền thì nó lên đơn thật, ghi thu chi và chạy quảng cáo bằng tiền thật. Có mấy shop thì dán mấy key.",
-  "risk": "Chỉ xem (mặc định): Naota chỉ xem đơn, doanh thu, tồn kho, khách. Không có gì bị đổi.\n\nViết nháp: thêm việc sửa sản phẩm, khách hàng, thẻ đơn, phiếu kho và kiểm hàng. Đây là dữ liệu thật của shop.\n\nĐược làm hết: Naota được TẠO và SỬA ĐƠN, ghi THU CHI, làm phiếu nhập, đối soát, tạo voucher và khuyến mãi, GỌI ĐIỆN TỰ ĐỘNG cho khách và đổi webhook. Đây là đơn thật, tiền thật, khách thật, nhiều việc làm rồi không quay lại được.\n\nLưu ý khi cập nhật: trước đây tạo đơn và ghi thu chi chạy được ở mức Viết nháp. Nay cần mức Được làm hết. Bạn đang dùng Naota để tạo đơn thì vào trang Kết nối, tới Pancake POS, bấm Sửa quyền và chọn Được làm hết một lần.\n\nViệc lặp lại được bạn đặt ở mức cao nhất cũng tạo đơn được khi kết nối đang ở Được làm hết. Không muốn vậy thì để việc đó ở mức thấp hơn.",
   "transport": "http",
   "url": "https://mcp-pos.pancake.biz/mcp",
   "tool_meta": {
     "danger": [
-      "pos_debt", "pos_e_invoice", "pos_ads_manager", "pos_order", "pos_promotion", "pos_purchase",
-      "pos_transaction", "pos_voucher", "pos_order_write", "pos_transaction_write", "pos_purchase_write", "pos_voucher_write",
-      "pos_promotion_write", "pos_auto_voice", "pos_webhook", "pos_reconciliation_write"
+      "pos_ads_manager_*",
+      "pos_e_invoice_*",
+      "pos_debt_*",
+      "pos_debt",
+      "pos_e_invoice",
+      "pos_ads_manager",
+      "pos_order",
+      "pos_promotion",
+      "pos_purchase",
+      "pos_transaction",
+      "pos_voucher",
+      "pos_order_write",
+      "pos_transaction_write",
+      "pos_purchase_write",
+      "pos_voucher_write",
+      "pos_promotion_write",
+      "pos_auto_voice",
+      "pos_webhook",
+      "pos_reconciliation_write"
     ],
     "write": [
       "*"
     ],
     "read": [
-      "pos_statistics_inventory_analytics", "pos_describe", "pos_export", "pos_statistics"
+      "pos_statistics_inventory_analytics",
+      "pos_describe",
+      "pos_export",
+      "pos_statistics"
     ]
   },
   "arg_rules": {
     "param": "action",
-    "read_prefixes": ["count", "describe", "export", "get", "history", "list", "read", "search", "stat"],
+    "read_prefixes": [
+      "count",
+      "describe",
+      "export",
+      "get",
+      "history",
+      "list",
+      "read",
+      "search",
+      "stat"
+    ],
     "read_values": [
       "create_orders_get_promotion_advance_active",
       "create_orders_get_tracking_url",
@@ -37,18 +65,42 @@
       {
         "key": "api_key",
         "header": "Authorization: Bearer {api_key}",
-        "label": "API key của shop",
-        "placeholder": "Dán API key Pancake POS vào đây..."
+        "label": "Khóa API của Pancake POS (loại theo tài khoản hoặc theo cửa hàng)",
+        "placeholder": "Dán cả dãy mã bạn vừa sao chép"
       }
     ],
-    "guide_url": "https://docs.pancake.biz/pos/st-f13/st-p2?lang=vi",
-    "guide": "Vào Pancake POS > Cấu hình cửa hàng > Ứng dụng & API, tạo API key rồi dán vào đây.\n\nNaota sẽ tự kiểm tra key và lấy tên cửa hàng."
+    "guide_url": "https://docs.pancake.biz/pos/st-f14/st-p2?lang=vi",
+    "guide": "Bạn cần một khóa API, là dãy mã cho phép NAOTA vào Pancake POS.\n\nNên dùng khóa theo tài khoản: mở trang cá nhân, tới mục API Key, bấm Danh sách API Key rồi bấm Tạo mới và điền ô Tên API. Khóa này theo đúng quyền của bạn và dùng cho mọi cửa hàng bạn tham gia.\n\nPancake còn có khóa theo cửa hàng. Bạn vào Cấu hình, Nâng cao, Kết nối bên thứ 3. Ở mục Webhook - API, mở tab API Key rồi bấm Thêm mới. Phải có quyền quản trị cửa hàng mới tạo được. Loại này chỉ dùng cho một cửa hàng nhưng có toàn quyền ở đó, nên chỉ lấy khi thật cần.\n\nTạo xong thì sao chép ngay và dán vào ô bên dưới. Lỡ để lộ thì xóa khóa trong Pancake POS rồi tạo khóa khác.\n\nKhóa của Pancake phần tin nhắn là loại khác, đừng dán vào đây.",
+    "steps": [
+      {
+        "text": "Mở Pancake POS, vào trang cá nhân của bạn, tìm mục API Key rồi bấm Danh sách API Key. Khóa lấy ở đây dùng cho mọi cửa hàng bạn đang tham gia, và chỉ làm được những việc tài khoản của bạn được làm.",
+        "link": "https://docs.pancake.biz/pos/st-f14/st-p2?lang=vi",
+        "link_label": "Xem hình hướng dẫn"
+      },
+      {
+        "text": "Bấm Tạo mới. Ở ô Tên API, ghi NAOTA để sau này biết khóa nào mà xóa. Sao chép ngay dãy mã hiện ra."
+      },
+      {
+        "text": "Dán dãy mã vào ô ở đây rồi lưu. Có nhiều cửa hàng thì khi hỏi nhớ nói tên, ví dụ: hôm nay cửa hàng Quận 3 bán được bao nhiêu?"
+      },
+      {
+        "text": "Giữ khóa như chìa khóa két, đừng gửi cho ai. Lỡ lộ thì vào lại mục API Key xóa khóa đó và tạo khóa mới."
+      }
+    ]
   },
   "validate": {
     "args": {
       "action": "list"
     },
     "tool": "pos_shop",
-    "label_paths": ["name", "shop.name", "data.name", "shops.0.name", "data.shops.0.name", "data.0.name"]
-  }
+    "label_paths": [
+      "name",
+      "shop.name",
+      "data.name",
+      "shops.0.name",
+      "data.shops.0.name",
+      "data.0.name"
+    ]
+  },
+  "risk": "Chỉ xem: NAOTA đọc được đơn, doanh thu, tồn kho và thông tin khách. Phần được đọc sẽ gửi tới hãng AI bạn đang dùng để viết câu trả lời.\n\nViết nháp: tên là nháp nhưng thay đổi là thật, lưu thẳng vào Pancake POS. Ở mức này NAOTA sửa được hàng hóa, giá bán, tồn kho và thông tin khách. Đơn hàng, phiếu nhập, thu chi, khuyến mãi và mã giảm giá thì chỉ đọc, không tạo hay sửa được. Gọi tự động cho khách cũng bị chặn.\n\nĐược làm hết: NAOTA không còn chặn việc nào. Mức này mở thêm việc tạo và sửa đơn, phiếu nhập, thu chi, khuyến mãi, mã giảm giá, gọi tự động cho khách, cùng các việc về công nợ, hóa đơn điện tử và quảng cáo nếu Pancake cho làm. Tạo nhầm đơn, ghi sai tiền hay phát nhầm mã giảm giá là shop chịu, và có việc không lấy lại được. Việc lặp tự chạy mà bạn cho mức này cũng làm được như vậy, kể cả lúc bạn đang ngủ.\n\nNên bắt đầu ở Chỉ xem. Khi cần sửa thì mở mức cao hơn, thử với một món hàng hoặc một đơn trước, vào Pancake POS xem lại, rồi hạ xuống.\n\nMuốn chắc hơn nữa, hãy lấy khóa từ một tài khoản Pancake chỉ có quyền xem. Khóa đó không sửa được gì, dù bạn chọn mức nào ở đây.\n\nMuốn NAOTA lên đơn hay ghi thu chi: vào trang Kết nối, bấm \"Sửa quyền\" ở thẻ này rồi chọn Được làm hết."
 }

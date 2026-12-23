@@ -1,20 +1,31 @@
 {
   "id": "google-tasks",
+  "name": "Google Tasks (việc cần làm)",
+  "description": "Hỏi hôm nay còn việc gì, việc nào trễ hạn. Nhờ NAOTA ghi thêm việc, đổi ngày hoặc đánh dấu đã xong trong Google Tasks của bạn. Chỉ dùng được khi NAOTA chạy trên máy tính có màn hình. Phần mềm nối do cộng đồng làm, không phải của Google.",
   "category": "Văn phòng",
-  "name": "Google Tasks",
+  "group": "google",
+  "group_line": "Hợp với chủ tiệm hay ghi việc phải làm vào ứng dụng Google Tasks trên điện thoại và muốn nhờ NAOTA đọc và ghi giúp.",
   "icon": "assets/google-tasks.png",
   "status": "beta",
   "default_perm": "safe",
-  "group": "google",
-  "group_line": "Danh sách việc: xem, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks.",
-  "description": "Nói \"thêm việc gọi thợ sửa máy, hạn thứ Sáu\" là việc nằm trong Google Tasks, mở điện thoại cũng thấy. Naota không thấy thư hay tệp của bạn. Cần tự lập OAuth client một lần, khoảng 10 phút. Ở mức có sẵn, nó thêm, sửa và xoá được từng việc.",
-  "risk": "Ghi nháp (mặc định): Naota được TẠO và SỬA việc thật trong Google Tasks: thêm việc, đổi hạn, đánh dấu xong, và cả xoá từng việc lẻ (tool gộp manage_task có hành động delete).\n\nToàn quyền: thêm việc TẠO, ĐỔI TÊN và XOÁ cả DANH SÁCH việc. Xoá danh sách là mất hết các việc bên trong, không quay lại được.\n\nKết nối này chỉ xin quyền Google Tasks, không đọc được Gmail, Drive hay Lịch.",
   "command": "uvx",
-  "args": ["workspace-mcp@latest", "--tools", "tasks", "--tool-tier", "complete"],
+  "args": [
+    "workspace-mcp@latest",
+    "--tools",
+    "tasks",
+    "--tool-tier",
+    "complete"
+  ],
   "lenh_cu": [
     {
       "command": "uvx",
-      "args": ["workspace-mcp", "--tools", "tasks", "--tool-tier", "complete"]
+      "args": [
+        "workspace-mcp",
+        "--tools",
+        "tasks",
+        "--tool-tier",
+        "complete"
+      ]
     }
   ],
   "transport": "stdio",
@@ -27,13 +38,17 @@
   "needs_local_browser": true,
   "tool_meta": {
     "danger": [
-      "manage_task_list", "*delete*"
+      "manage_task_list",
+      "*delete*"
     ],
     "write": [
-      "manage_task", "*"
+      "manage_task",
+      "*"
     ],
     "read": [
-      "get_*", "list_*", "start_google_auth"
+      "get_*",
+      "list_*",
+      "start_google_auth"
     ]
   },
   "auth": {
@@ -42,56 +57,45 @@
       {
         "key": "client_id",
         "env": "GOOGLE_OAUTH_CLIENT_ID",
-        "label": "OAuth Client ID",
-        "placeholder": "Dạng xxxx.apps.googleusercontent.com"
+        "label": "Client ID (mã ứng dụng Google tạo cho bạn)",
+        "placeholder": "Dãy chữ có đuôi .apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
         "env": "GOOGLE_OAUTH_CLIENT_SECRET",
-        "label": "OAuth Client Secret",
-        "placeholder": "Dạng GOCSPX-..."
+        "label": "Client secret (mã bí mật đi cùng Client ID)",
+        "placeholder": "Dán mã bí mật, đừng gửi mã này cho ai"
       },
       {
         "key": "user_email",
         "env": "USER_GOOGLE_EMAIL",
-        "label": "Email Google của bạn (nên điền; để trống thì lần nào gọi tool cũng phải nói lại email)",
-        "placeholder": "Dạng ten@gmail.com",
-        "optional": true
-      }
-    ],
-    "steps": [
-      {
-        "text": "ĐỌC TRƯỚC KHI LÀM: kết nối này chạy trên chính máy cài Naota. Lần đầu gọi tool, nó mở trình duyệt CỦA MÁY ĐÓ để bạn bấm đồng ý. Nếu Naota chạy trên VPS không có màn hình thì cách này không dùng được."
-      },
-      {
-        "text": "Nếu đã kết nối Google Workspace hay một dịch vụ Google khác, hãy DÙNG LẠI key của nó (nút nằm dưới ô nhập). Khi đó chỉ cần làm thêm bước bật API."
-      },
-      {
-        "text": "Vào Google Cloud, tạo project (hoặc dùng project đang có) và bật Google Tasks API.",
-        "link_label": "Mở Tasks API",
-        "link": "https://console.cloud.google.com/apis/library/tasks.googleapis.com"
-      },
-      {
-        "text": "Ở màn hình đồng ý OAuth, chọn External và thêm email Google của bạn vào Test users. Bỏ qua bước này là Google chặn ngay khi đăng nhập.",
-        "link_label": "Vào màn hình đồng ý",
-        "link": "https://console.cloud.google.com/auth/audience"
-      },
-      {
-        "text": "Tạo OAuth client, chọn loại 'Ứng dụng dành cho máy tính' (Desktop app). Loại này KHÔNG cần khai URI chuyển hướng, thấy mục đó trống là đúng.",
-        "link_label": "Trang tạo OAuth client",
-        "link": "https://console.cloud.google.com/apis/credentials/oauthclient"
-      },
-      {
-        "text": "Tải file JSON của client rồi kéo thả vào ô bên dưới, Naota tự điền Client ID và Secret. Hoặc tự sao chép hai giá trị đó vào hai ô."
-      },
-      {
-        "text": "Điền luôn ô email Google rồi bấm Kết nối. Để trống ô email thì lần nào gọi tool, máy chủ cũng hỏi lại bạn dùng tài khoản nào."
-      },
-      {
-        "text": "Lần đầu Naota gọi tool Google Tasks, trình duyệt trên máy chạy Naota sẽ mở ra. Thấy cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao rồi Tiếp tục, vì đây là ứng dụng do chính bạn tạo. Nhớ TICK TẤT CẢ các ô quyền."
+        "optional": true,
+        "label": "Gmail có Google Tasks bạn muốn dùng (nên điền)",
+        "placeholder": "Ví dụ: tencuahang@gmail.com"
       }
     ],
     "guide_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
-    "guide": "Kết nối này chạy TRÊN MÁY ĐANG CÀI NAOTA. Lần đầu gọi tool Google Tasks, trình duyệt trên\nchính máy đó sẽ mở ra để bạn bấm đồng ý. Máy không có màn hình (như VPS) thì không dùng được cách này.\n\nChỉ làm một lần, chừng 10 phút. Nếu đã kết nối Google Workspace, hãy dùng lại Client ID và Secret cũ,\nchỉ cần làm thêm bước 2:\n1. Vào console.cloud.google.com tạo project, hoặc dùng project đang có.\n2. Bật Google Tasks API cho project này.\n3. Màn hình đồng ý OAuth: chọn External rồi thêm email Google của bạn vào Test users.\nBỏ qua bước này là Google chặn ngay khi đăng nhập.\n4. Tạo OAuth client, chọn loại 'Ứng dụng dành cho máy tính' (Desktop app).\nLoại này KHÔNG cần khai URI chuyển hướng, thấy mục đó trống là đúng.\n5. Tải file JSON của client rồi kéo thả vào ô bên dưới, hoặc tự sao chép Client ID và Secret.\n6. Điền luôn ô email Google rồi bấm Kết nối.\n\nLần đầu gọi tool, nếu thấy cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao rồi Tiếp tục,\nvì đây là ứng dụng do chính bạn tạo. Nhớ TICK TẤT CẢ các ô quyền."
-  }
+    "guide": "Lấy hai mã: vào https://console.cloud.google.com/apis/credentials/oauthclient , chọn loại Desktop app, bấm Create, chép Client ID và Client secret ngay lúc đó. Google hỏi dự án hay tên ứng dụng thì điền theo ý bạn.\n\nBật Google Tasks: vẫn ở dự án đó, vào https://console.cloud.google.com/apis/library/tasks.googleapis.com và bấm Enable. Ai đã có mã loại Desktop app từ thẻ Google Workspace thì dùng lại mã cũ và chỉ bật thêm mục này.\n\nCho Gmail của bạn được vào: thêm Gmail ở mục Test users tại https://console.cloud.google.com/auth/audience\n\nNối và thử: điền các ô, lưu, rồi hỏi NAOTA tuần này còn việc gì. Trang Google mở trên máy chạy NAOTA. Chọn đúng Gmail, đồng ý, hỏi lại là thấy việc của mình.\n\nKhông thấy trang Google? Có thể NAOTA đang nằm trên máy chủ thuê không có màn hình. Cách nối này cần máy tính có màn hình.\nCứ 7 ngày lại phải đăng nhập? Ứng dụng Google của bạn còn ở chế độ thử (Testing).",
+    "steps": [
+      {
+        "text": "Lấy hai mã trước. Trên trang này, chọn loại Desktop app (ứng dụng máy tính), đặt tên rồi bấm Create. Chép ngay Client ID và Client secret vào chỗ kín, vì mã bí mật chỉ hiện đủ một lần. Google có thể đòi tạo dự án hoặc khai báo ứng dụng trước: đặt tên dễ nhớ và điền email của bạn.",
+        "link": "https://console.cloud.google.com/apis/credentials/oauthclient",
+        "link_label": "Lấy hai mã"
+      },
+      {
+        "text": "Hai mã vừa lấy chưa đọc được việc nào. Vẫn ở dự án đó, mở trang Google Tasks API rồi bấm Enable (Bật). Đã có mã loại Desktop app từ thẻ Google Workspace thì dùng lại mã đó, chỉ cần bật thêm ở đây.",
+        "link": "https://console.cloud.google.com/apis/library/tasks.googleapis.com",
+        "link_label": "Bật Google Tasks"
+      },
+      {
+        "text": "Ghi tên mình vào danh sách được vào: ở mục Test users (người dùng thử), thêm Gmail đang chứa các việc của bạn. Thiếu tên thì Google có thể chặn lúc đăng nhập.",
+        "link": "https://console.cloud.google.com/auth/audience",
+        "link_label": "Thêm Gmail của bạn"
+      },
+      {
+        "text": "Điền các ô bên dưới, lưu, rồi hỏi NAOTA: \"Tuần này tôi còn việc gì chưa xong?\". Trang Google sẽ mở trên chính máy chạy NAOTA, nên máy đó phải có màn hình. Chọn Gmail vừa thêm, đồng ý, rồi hỏi lại. Thấy đúng việc của mình là xong. Khi ứng dụng còn ghi Testing, cứ 7 ngày Google bắt đăng nhập lại."
+      }
+    ]
+  },
+  "risk": "Vừa nối xong, NAOTA chỉ đọc được việc của bạn. Muốn nó thêm hay sửa việc thì bạn tự nâng lên Viết nháp. Từ mức đó NAOTA sửa thẳng vào Google Tasks, không chờ bạn duyệt.\n\nMỗi mức làm được gì:\nChỉ xem: đọc các danh sách và từng việc.\nViết nháp: thêm việc, sửa chữ, đổi ngày, đánh dấu xong, chuyển chỗ và xóa từng việc.\nĐược làm hết: thêm quyền tạo, đổi tên, xóa cả danh sách và dọn các việc đã xong khỏi danh sách.\n\nNhững chuyện dễ gặp:\nXóa một danh sách thì mọi việc bên trong mất theo.\nCó việc được giao cho bạn từ Google Docs hoặc Google Chat. Xóa việc đó thì bản gốc ở nơi giao cũng bị xóa, người khác có thể mất dấu việc.\nQua cách nối này, Google Tasks chỉ lưu ngày, không lưu giờ. Hẹn khách lúc 15 giờ thì nên ghi giờ vào tên việc, hoặc dùng lịch.\n\nNếu cần dọn cả danh sách, hãy bật Được làm hết rồi hạ xuống khi dọn xong.\n\nPhần mềm nối chạy ngay trên máy có NAOTA và giữ quyền vào Google Tasks ở máy đó. Đừng nối trên máy dùng chung với người lạ."
 }

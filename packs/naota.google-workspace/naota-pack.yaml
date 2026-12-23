@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.google-workspace
 version: 1.0.6
-name: {vi: "Google Workspace (Gmail, Lịch, Drive, Docs)"}
+name:
+  vi: "Google Workspace (trọn bộ)"
+  en: "Google Workspace (full set)"
 description:
-  vi: "Một chỗ lo hết đồ Google: nhờ Naota soạn thư nháp, đặt lịch hẹn, tìm tệp trong Drive, làm slide. Trước đó bạn tự tạo OAuth client, khoảng 10 phút. Máy chạy Naota phải có màn hình, vì cửa sổ xin phép của Google mở ngay trên máy đó."
+  vi: "Nối NAOTA với Gmail, Lịch, Drive, Docs, Sheets và các ứng dụng Google khác trong một lần. Hỏi lịch hẹn, tìm thư, đọc bảng tính, soạn tài liệu ngay trong khung chat. Cần NAOTA cài trên máy tính có màn hình."
+  en: "Connect Gmail, Calendar, Drive, Docs, Sheets and more Google apps in one go. Ask about appointments, find emails, read spreadsheets and draft documents from chat. Needs NAOTA on a computer with a screen."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/google-workspace.json]
+  connectors:
+    - connectors/google-workspace.json

@@ -1,89 +1,85 @@
-# Kho cài đặt Naota
+# Kho gói của NAOTA
 
-Đây là nơi chứa đồ cài thêm cho [NAOTA](https://github.com/vuongtex/naota): trợ lý, kỹ năng, quy trình,
-công cụ và kết nối đã làm sẵn.
+**Chỉ muốn cài gói?** Bạn không cần trang này. Mở [NAOTA](https://github.com/vuongtex/naota), vào **Chợ ứng dụng**, bấm **Cài vào máy** ở gói mình thích. Chợ chưa mở được thì đặt mật khẩu ở trang **Tài khoản của bạn** trước đã.
 
-Naota đọc thẳng tệp `index.json` ở đây. Thêm một gói vào tệp này là **mọi máy Naota thấy gói đó ở lần
-làm mới kế tiếp**, không phải chờ Naota ra bản mới. Kho tách thành một repo riêng chính là vì điều này.
+**Đang phân vân có nên tin một gói không?** Đọc phần ngay dưới.
 
-## Bạn dùng Naota
+**Muốn góp hoặc sửa gói?** Sang [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Bạn không cần đụng tới repo này. Trong Naota, mở một trang năng lực bất kỳ (Trợ lý, Kỹ năng, Quy trình,
-Plugin hay Kết nối), chọn tab **Kho cài đặt**, rồi bấm **Cài đặt** ở gói bạn muốn.
+## Tin một gói tới đâu
 
-Trước khi cài, Naota tải gói về và **cho bạn xem trong gói có những gì**. Nếu gói có mã Python, màn
-hình hỏi sẽ có một khung đỏ báo rõ điều đó và kể tên từng tệp mã. Gói như vậy cài xong vẫn tắt, bạn
-tự bật khi đã yên tâm.
+Hãy bấm **Cài vào máy** rồi dừng ở màn hình xem trước. Chưa có gì được cài cả. Nhìn vào đó và trả lời ba câu:
 
-Mất kết nối tới kho cũng không sao. Gói đã cài vẫn chạy, và bạn vẫn cài được từ một tệp `.zip`.
+**1. Gói có mã chạy không?** Màn hình sẽ nói gói này chạy Python thật và kể tên từng file. Nếu có, coi như bạn đưa chìa khoá nhà: mã đó đọc được cả key và tệp mà NAOTA đọc được. Không cần tới nó thì bỏ qua. Vẫn cần thì cài mà chưa bật, nhờ người biết code xem hộ các file vừa kể.
 
-## Trong repo có gì
+**2. Gói nối ra ngoài tới đâu?** Kết nối mới luôn ở mức **Chỉ xem**, nên cứ dùng thử ở mức đó. Bạn chỉ nên nâng khi biết rõ mình cần việc gì.
 
-| Chỗ | Dùng để làm gì |
+**3. Thứ sắp cài có đúng là thứ đang công bố ở đây không?** Tự đối chiếu được:
+
+1. Mở [index.json](index.json), tìm id của gói. Xem 20 ký tự đầu của `sha256` có giống dòng **Mã kiểm tra của file** trên màn hình không.
+2. Mở thư mục cùng tên trong [packs](packs) để đọc bên trong gói có gì.
+
+Không giống nhau thì đừng cài, và [báo cho chúng tôi](https://github.com/vuongtex/naota-store/issues). Mã giống nhau chỉ cho biết file không bị tráo, chứ không cho biết gói tốt hay xấu.
+
+Những lần có bản mới, chuông trong NAOTA sẽ báo, và bạn lại qua đúng màn hình này. Gói không tự đổi sau lưng bạn.
+
+Có ba gói phải chuẩn bị thêm bên ngoài, nên đọc bài trước khi cài: [Zernio](huong-dan/zernio.md) để đăng bài nhiều trang, [TTS Dropship](huong-dan/tts-dropship.md) để nhập đơn, [FlowKit](huong-dan/flowkit.md) để làm video AI.
+
+Khi báo lỗi, ghi tên gói và số bản. Đừng dán key, token hay tin nhắn của khách.
+
+## Ai làm, ai đọc
+
+Trong kho có gói do chúng tôi viết, và có gói theo kho của người khác. Loại thứ hai có luật riêng.
+
+**Gói theo kho của tác giả khác.** Công làm ra thuộc về tác giả đó. Trong app chúng nằm ở mục **Nên dùng**, có đường dẫn về kho gốc. Chúng tôi có thể dịch, thêm file hoặc thay một số chỗ. Chỗ nào bị thay được liệt kê trong `docs/NGUON.md` của gói.
+
+Mỗi ngày, máy so các gói này với kho của tác giả. Máy tìm ra thay đổi, còn người quyết định:
+
+| Tác giả đổi gì | Đường đi tới chợ |
 |---|---|
-| `index.json` | Danh mục gói. Naota đọc tệp này. |
-| `packs/<id>/` | Mã nguồn của từng gói, ai cũng đọc được trước khi cài. |
-| `packs/<id>/assets/` | Logo của gói. Thẻ trong Kho và trang Kết nối dùng chung tệp này. |
-| `dist/<id>-<bản>.zip` | Tệp Naota tải về khi cài. |
-| `huong-dan/<tên>.md` | Hướng dẫn cho người dùng, trang Kết nối có link tới đây. |
-| `mcp/` | MCP của bên thứ 3 chưa có trên npm, kho tự đóng từ một commit đã ghim (xem `mcp/nguon.json`). |
-| `mcp-nguon/<tên>/` | MCP do kho tự viết khi không có MCP nào dùng được. |
-| `chinh-chu/<id>.json` | Nối khuôn kết nối với danh sách tool mà bên làm MCP công bố. |
-| `theo-goc/<id>.json` | Gói đi theo repo gốc: repo GitHub của tác giả và thư mục kỹ năng chép về. |
-| `plan-names.json` | Bảng tên gói thuê bao (Claude, ChatGPT, Grok, Antigravity). Naota đọc như `index.json`. |
-| `tools/kiem-tra.py` | Trình kiểm cả kho. CI chạy nó ở mọi Pull Request. |
-| `tools/dong-goi.py` | Đóng một gói thành `.zip` và in dấu vân tay. |
-| `tools/ra-ban.py` | Ra bản mới cho một hay nhiều gói: tăng số bản, đóng zip, sửa `index.json`. |
-| `tools/theo-goc.py` | Chép kỹ năng từ repo gốc. CI chạy lại mỗi ngày để lấy bản mới. |
+| Chữ, giấy phép, dữ liệu hoặc mã | Thành một Pull Request. Có người đọc rồi mới nhập |
+| Chỉ hình ảnh thật (loại lưu bằng điểm ảnh) trong một kỹ năng đã có sẵn | Tự ra |
+| Không đổi gì, kho chỉ đóng lại gói | Tự ra |
 
-Mã nguồn để ngay cạnh tệp phát hành là cố ý. Gói **chạy được mã Python trong máy chủ Naota của bạn**,
-nên bạn phải đọc được mã đó mà không cần tải gì về.
+Được người đọc không có nghĩa là chắc chắn hết lỗi. Bước xem gói trước khi cài vẫn là của bạn.
 
-## Gói đi theo repo gốc
+**Giấy phép đi theo từng gói.** Kho này không có một giấy phép chung. Có gói MIT hay Apache-2.0, có gói cấm dùng để kinh doanh, có gói theo điều khoản riêng của hãng, có gói chưa ghi. Muốn chép, sửa hoặc bán lại thứ gì thì xem file giấy phép và mục `license` của đúng gói đó. Chưa ghi giấy phép thì hãy hỏi tác giả trước.
 
-Có những gói không phải bản chụp một lần, mà **đi theo repo gốc**: kỹ năng được chép đúng từng chữ từ
-repo GitHub của tác giả, không dịch, không sửa. Mỗi ngày job `Theo repo gốc` so lại với repo đó. Thấy
-repo gốc đổi thì gói lên một bản vá, và Naota báo trong chuông. Thay đổi chỉ là chữ thì vào kho luôn.
-Thay đổi có tệp mã (script) thì thành một Pull Request chờ chủ kho đọc. Trong Naota, các gói này nằm ở
-mục **Repo khuyên dùng** của Kho.
+## Làm việc trong kho
 
-Muốn thêm một repo:
+Muốn góp gói hoặc sửa gói, đọc [CONTRIBUTING.md](CONTRIBUTING.md). Trang đó có một gói mẫu làm được ngay.
 
-1. Viết `theo-goc/<id>.json`, nhìn các tệp có sẵn để làm theo.
-2. Chạy `python tools/theo-goc.py <id>`.
-3. Chạy `python tools/kiem-tra.py`.
+NAOTA đọc [index.json](index.json) trên nhánh `main` và nhớ kết quả trong 6 giờ. Vì thế gói mới lên chợ mà không cần ra bản NAOTA mới, và máy khách có thể thấy chậm vài giờ.
 
-Chỉ sửa tệp `theo-goc/<id>.json` hay tệp dịch mà không cần tải lại repo gốc thì chạy
-`python tools/theo-goc.py --offline <id>`: lệnh này không dùng mạng, chỉ áp lại cấu hình vào gói có sẵn
-trong `packs/` và giữ nguyên số phiên bản.
+| Bạn muốn | Mở chỗ này |
+|---|---|
+| Sửa một gói | `packs/<id>/`, logo ở `assets/` bên trong |
+| Sửa chữ trên thẻ ngoài chợ | `packs/<id>/naota-pack.yaml`, rồi chạy `python tools/ra-ban.py --danh-muc` để chép sang `index.json` |
+| Lấy file .zip của một bản | `dist/`, tên file là id (dấu chấm đổi thành gạch ngang) cộng số bản |
+| Sửa bài hướng dẫn | `huong-dan/` |
+| Đổi cách theo kho của một tác giả | `theo-goc/<id>.json`; bản dịch ở `theo-goc/dich/`, file thêm vào ở `theo-goc/kem/` |
+| Sửa máy chủ MCP do kho tự viết | `mcp-nguon/<tên>/` |
+| Xem file MCP đã dựng sẵn từ đâu ra | `mcp/nguon.json` |
+| Duyệt lại công cụ của MCP chính hãng | `chinh-chu/<id>.json` |
+| Sửa tên gói thuê bao Claude, ChatGPT, Grok, Antigravity | `plan-names.json`; mã chưa chắc để ở `pending` kèm lý do |
+| Viết bài kiểm | `tests/` |
 
-Hai trường hợp đặc biệt:
+Các lệnh chạy ở thư mục gốc của kho. Máy mới thì cài thư viện đọc YAML trước:
 
-- Repo để mỗi kỹ năng là một tệp `.md` nằm phẳng (không có thư mục chứa `SKILL.md`), như FlowKit: khai
-  `"tep_phang": true` trong mục `lay`. Mẫu: `theo-goc/naota.flowkit.json`.
-- Repo chứa **agent** chứ không phải kỹ năng, như agency-agents: khai `"kieu": "agents"`. Mẫu:
-  `theo-goc/naota.agency-agents.json`. Nội dung prompt giữ nguyên, chỉ thêm vài khoá ở đầu tệp để Naota
-  đọc được. Tên và mô tả tiếng Việt lấy từ `theo-goc/dich/<id>.json`. Khai thêm `"tach"` thì mỗi agent
-  còn thành một gói lẻ trong tab Agent của Kho, cài riêng từng cái, và cập nhật cùng lúc với gói gộp.
+```bash
+pip install pyyaml
 
-## Gửi gói của bạn
+# Kho có đúng luật không. Không cần mạng, nên chạy trước mỗi lần gửi
+python tools/kiem-tra.py
 
-Đọc [CONTRIBUTING.md](CONTRIBUTING.md). Nói ngắn: mở một Pull Request có mã nguồn, tệp `.zip` và một
-mục trong `index.json`. **Người phát hành kho đọc mã của mọi gói trước khi trộn vào.**
+# Xem thử việc ra bản cho gói đã sửa, chưa ghi gì
+python tools/ra-ban.py --lech --thu
 
-## Định dạng
+# Các gói theo tác giả có gì mới không, chỉ báo
+python tools/theo-goc.py --check
 
-Cách viết `index.json` và cách làm một gói nằm ở
-[docs/dev/pack-store-index.md](https://github.com/vuongtex/naota/blob/main/docs/dev/pack-store-index.md)
-trong repo NAOTA.
+# Đóng lại MCP tự viết
+python tools/mcp_dong_goi.py <tên>
+```
 
-## Bảng tên gói thuê bao
-
-CLI của mỗi nhà cung cấp chỉ gửi cho Naota một mã gói, ví dụ Codex gửi `prolite`. `plan-names.json`
-đổi mã đó ra tên mà nhà cung cấp đang bán. Naota dùng tên theo thứ tự này: tên do chính nhà cung cấp
-gửi (Claude Code có gửi), rồi tới bảng này, cuối cùng mới tự viết lại mã cho dễ đọc. Nhà cung cấp đổi
-tên gói thì chỉ cần sửa một dòng ở đây, mọi máy thấy ở lần làm mới sau, không cần Naota ra bản mới.
-
-Mỗi tuần, một lịch chạy trên cloud tìm tin đổi tên gói của bốn nhà và mở Pull Request nếu thấy khác.
-Mã nào chưa chắc tên thì để ở `pending` kèm lý do, không đoán vào `providers`. Luật đầy đủ nằm ở
-`tools/ten_goi.py`, và `tools/kiem-tra.py` kiểm theo luật đó.
+`tools/soi-ban-moi.py` thử bản mới nhất của các MCP bên ngoài và cần thêm mã nguồn NAOTA. Cách dùng nằm trong CONTRIBUTING.

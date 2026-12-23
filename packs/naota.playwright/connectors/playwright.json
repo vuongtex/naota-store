@@ -1,47 +1,135 @@
 {
   "id": "playwright",
-  "name": "Playwright",
+  "name": "Playwright (AI tự mở trình duyệt)",
+  "description": "Nhờ AI mở trang web của bạn, đọc chữ, chụp màn hình và tìm chỗ hỏng. Nếu bạn cho phép, AI còn bấm nút và điền thử đơn như một người khách. Chương trình của Microsoft, không cần mã khoá.",
   "category": "Website",
   "icon": "assets/playwright.png",
   "status": "beta",
-  "description": "Nhờ Naota vào một trang web làm thay: lấy bảng giá, thử xem mẫu đặt hàng có gửi được không, chụp lại màn hình. Lúc đầu nó chỉ xem, muốn bấm hay gõ thì mở quyền, vì bấm là đặt hàng thật. Máy cần Node 18, lần đầu tải hơi lâu. Công cụ của Microsoft.",
   "transport": "stdio",
   "command": "npx",
-  "args": ["-y", "@playwright/mcp@latest"],
-  "requires": {"node": ">=18"},
-  "risk": "Playwright điều khiển một trình duyệt THẬT trên máy chạy Naota. Mỗi thao tác đều có thật: bấm một nút có thể là gửi đơn, đặt hàng, hay xoá dữ liệu trên trang đó.\n\nỞ mức Chỉ đọc (mặc định), Naota chỉ được xem: đọc cấu trúc trang, tìm phần tử, đọc nhật ký và danh sách yêu cầu mạng. Không bấm, không gõ, không mở trang mới.\n\nMức Ghi nháp cho thêm những việc không gây hại: mở trang, đổi cỡ cửa sổ, chụp màn hình, lưu PDF, quay video.\n\nChỉ mức Toàn quyền mới được bấm, gõ, điền mẫu, chạy mã trong trang, tải tệp lên, và đọc hay ghi cookie. Cookie giữ phiên đăng nhập: ai đọc được cookie là đóng giả được bạn. Vì thế việc này nằm ở mức cao nhất, không phải mức đọc.",
+  "args": [
+    "-y",
+    "@playwright/mcp@latest"
+  ],
+  "requires": {
+    "node": ">=20"
+  },
   "auth": {
     "type": "none",
-    "guide_url": "https://github.com/microsoft/playwright-mcp#configuration",
-    "guide": "Không cần khoá API hay tài khoản. Chỉ cần bấm Kết nối.\n\nLần chạy đầu, npx tải @playwright/mcp về, và Playwright tải thêm trình duyệt nếu máy chưa có. Vì thế lần đầu sẽ hơi lâu. Máy chạy Naota cần Node 18 trở lên.\n\nBốn ô bên dưới đã điền sẵn cách an toàn. Không chắc thì cứ để nguyên:\n- Dùng hồ sơ riêng = true: Playwright mở một hồ sơ trống, không chạm vào các trang bạn đang đăng nhập. Đổi sang false thì nó dùng một hồ sơ lưu trên đĩa và nhớ các lần đăng nhập, nên trang nào đã đăng nhập ở hồ sơ đó nó đều vào được.\n- Chạy ẩn = true: chạy ngầm, không hiện cửa sổ. Đổi sang false khi bạn muốn nhìn nó làm.\n- Ô tên miền: điền vào thì Playwright chỉ được vào đúng các trang đó. Đây là rào chắn nhẹ của Playwright, không phải tường lửa, nhưng nên điền khi bạn chỉ dùng cho một trang.",
     "fields": [
-      {"key": "isolated", "env": "PLAYWRIGHT_MCP_ISOLATED", "default": "true", "optional": true, "label": "Dùng hồ sơ riêng (true = không đụng tới dữ liệu đăng nhập trong trình duyệt của bạn)"},
-      {"key": "headless", "env": "PLAYWRIGHT_MCP_HEADLESS", "default": "true", "optional": true, "label": "Chạy ẩn (true = không hiện cửa sổ, false = hiện ra cho bạn xem)"},
-      {"key": "browser", "env": "PLAYWRIGHT_MCP_BROWSER", "default": "chrome", "optional": true, "label": "Loại trình duyệt (chrome, firefox, webkit, msedge)"},
-      {"key": "allowed_origins", "env": "PLAYWRIGHT_MCP_ALLOWED_ORIGINS", "default": "", "optional": true, "label": "Chỉ được vào các tên miền này (cách nhau bằng dấu chấm phẩy; để trống là trang nào cũng vào được)"}
+      {
+        "key": "isolated",
+        "env": "PLAYWRIGHT_MCP_ISOLATED",
+        "default": "true",
+        "optional": true,
+        "label": "Mỗi lần mở lại, AI bắt đầu với trình duyệt trắng: true. Muốn trình duyệt của AI nhớ chỗ đã đăng nhập: gõ false"
+      },
+      {
+        "key": "headless",
+        "env": "PLAYWRIGHT_MCP_HEADLESS",
+        "default": "true",
+        "optional": true,
+        "label": "Bạn có cần ngồi nhìn AI thao tác không? Cần thì gõ false để cửa sổ hiện lên. Để true thì AI làm ngầm"
+      },
+      {
+        "key": "browser",
+        "env": "PLAYWRIGHT_MCP_BROWSER",
+        "default": "chrome",
+        "optional": true,
+        "label": "Trình duyệt AI sẽ lái. Máy bạn có Chrome thì giữ nguyên. NAOTA đặt trên máy chủ thì xoá trắng ô này",
+        "placeholder": "Máy chỉ có Edge, không có Chrome, thì gõ msedge"
+      },
+      {
+        "key": "allowed_origins",
+        "env": "PLAYWRIGHT_MCP_ALLOWED_ORIGINS",
+        "default": "",
+        "optional": true,
+        "label": "Khoanh vùng cho AI: các web nó được ghé, ngăn nhau bằng dấu ;",
+        "placeholder": "Trống: không khoanh vùng. Ví dụ: https://example.com;https://blog.example.com"
+      }
     ],
+    "guide_url": "https://github.com/microsoft/playwright-mcp",
+    "guide": "Bạn muốn AI chỉ xem web, hay làm thay cả việc bấm nút? Câu trả lời quyết định mức quyền. Xem web và chụp màn hình cần mức Viết nháp. Bấm nút, điền đơn cần mức Được làm hết. Mức Chỉ xem chưa mở được trang.\n\nTiếp theo, xem NAOTA đang nằm ở đâu:\n- Trên máy tính của bạn, có sẵn Chrome: giữ nguyên ô trình duyệt.\n- Trên máy chủ, hoặc dùng trình duyệt cài từ trang Plugin: xoá trắng ô trình duyệt để NAOTA tự chọn, hoặc gõ chromium. Ô hỏi về cửa sổ để true.\n\nHai ô true / false thì đừng xoá trắng. Ô khoanh vùng là tuỳ bạn: có địa chỉ thì AI quanh quẩn ở đó, trống thì nó đi được mọi nơi.\n\nMáy chạy NAOTA cần Node.js từ bản 20. Kết nối này không đòi tài khoản hay mã khoá.",
     "steps": [
-      {"text": "Xem máy chạy Naota đã có Node 18 trở lên chưa (gõ `node -v`)."},
-      {"text": "Bốn ô bên dưới đã điền sẵn cách an toàn. Không có nhu cầu riêng thì để nguyên."},
-      {"text": "Bấm Kết nối. Lần đầu phải chờ Playwright tải trình duyệt về.", "link": "https://github.com/microsoft/playwright-mcp", "link_label": "Xem Playwright MCP"}
+      {
+        "text": "Nghĩ trước: bạn định giao việc gì? Nhờ xem web, chụp màn hình, tìm lỗi thì mức Viết nháp là đủ. Nhờ bấm nút hay điền đơn thì phải lên Được làm hết. Ở mức Chỉ xem, AI chưa mở được trang nào."
+      },
+      {
+        "text": "NAOTA nằm trên máy tính của bạn, máy có Chrome: ô trình duyệt để nguyên. NAOTA nằm trên máy chủ, hoặc bạn cài trình duyệt từ trang Plugin (mục Phần mềm cài trên máy): xoá trắng ô đó, NAOTA sẽ tự chọn. Trình duyệt cài từ trang Plugin chỉ chạy ngầm, nên ô hỏi về cửa sổ phải để true."
+      },
+      {
+        "text": "Chỉ giao web của shop thì điền địa chỉ web đó vào ô khoanh vùng, có cả https://. Sau này thấy trang thiếu ảnh hay thiếu nút thì bỏ khoanh vùng, vì web hay lấy ảnh từ địa chỉ khác. Ô đầu tiên nên giữ true để AI không nhớ đăng nhập."
+      },
+      {
+        "text": "Máy chạy NAOTA phải có Node.js từ bản 20. Có rồi thì nhấn Nối vào. Lần đầu sẽ lâu hơn vì máy còn tải chương trình.",
+        "link": "https://nodejs.org/en/download",
+        "link_label": "Tải Node.js"
+      },
+      {
+        "text": "Chỉnh kết nối sang mức đã chọn lúc đầu, rồi giao một việc nhỏ. Ví dụ: \"Vào web của shop, chụp trang chủ và cho biết số điện thoại hiện ở đâu.\""
+      }
     ]
   },
   "tool_meta": {
     "danger": [
-      "browser_click", "browser_cookie_*", "browser_drag", "browser_drop", "browser_evaluate", "browser_file_upload",
-      "browser_fill_form", "browser_handle_dialog", "browser_hover", "browser_localstorage_*", "browser_mouse_*", "browser_network_request",
-      "browser_press_key", "browser_route", "browser_run_code_unsafe", "browser_select_option", "browser_sessionstorage_*", "browser_set_storage_state",
-      "browser_storage_state", "browser_type", "browser_unroute"
+      "browser_click",
+      "browser_cookie_*",
+      "browser_drag",
+      "browser_drop",
+      "browser_evaluate",
+      "browser_file_upload",
+      "browser_fill_form",
+      "browser_handle_dialog",
+      "browser_hover",
+      "browser_localstorage_*",
+      "browser_mouse_*",
+      "browser_network_request",
+      "browser_press_key",
+      "browser_route",
+      "browser_run_code_unsafe",
+      "browser_select_option",
+      "browser_sessionstorage_*",
+      "browser_set_storage_state",
+      "browser_storage_state",
+      "browser_type",
+      "browser_unroute"
     ],
     "write": [
-      "browser_annotate", "browser_close", "browser_navigate", "browser_navigate_back", "browser_network_state_set", "browser_pdf_save",
-      "browser_resize", "browser_resume", "browser_start_recording", "browser_start_tracing", "browser_start_video", "browser_stop_recording",
-      "browser_stop_tracing", "browser_stop_video", "browser_tabs", "browser_take_screenshot", "browser_video_chapter", "browser_video_hide_actions",
-      "browser_video_show_actions", "browser_emulate_media", "*"
+      "browser_annotate",
+      "browser_close",
+      "browser_navigate",
+      "browser_navigate_back",
+      "browser_network_state_set",
+      "browser_pdf_save",
+      "browser_resize",
+      "browser_resume",
+      "browser_start_recording",
+      "browser_start_tracing",
+      "browser_start_video",
+      "browser_stop_recording",
+      "browser_stop_tracing",
+      "browser_stop_video",
+      "browser_tabs",
+      "browser_take_screenshot",
+      "browser_video_chapter",
+      "browser_video_hide_actions",
+      "browser_video_show_actions",
+      "browser_emulate_media",
+      "*"
     ],
     "read": [
-      "browser_console_messages", "browser_find", "browser_generate_locator", "browser_get_config", "browser_hide_highlight", "browser_highlight",
-      "browser_network_requests", "browser_route_list", "browser_snapshot", "browser_verify_*", "browser_wait_for"
+      "browser_console_messages",
+      "browser_find",
+      "browser_generate_locator",
+      "browser_get_config",
+      "browser_hide_highlight",
+      "browser_highlight",
+      "browser_network_requests",
+      "browser_route_list",
+      "browser_snapshot",
+      "browser_verify_*",
+      "browser_wait_for"
     ]
-  }
+  },
+  "risk": "Hãy xem bạn định giao việc nào.\n\nSoi web của shop: cần mức Viết nháp. AI mở trang, đọc và chụp lại. Việc này ít rủi ro nhất, nhưng AI vẫn vào web thật. Đừng đưa nó đường link kiểu \"nhấn để xác nhận\" hay \"nhấn để huỷ\", vì chỉ mở ra là link đã có thể chạy.\n\nGom thông tin ở web của người khác: cũng mức Viết nháp. Trang lạ có thể cài sẵn lời xúi AI làm việc khác. Vì vậy đừng giao việc này khi kết nối đang ở mức Được làm hết.\n\nĐặt thử một đơn, điền thử một mẫu: cần mức Được làm hết. Đơn thử vẫn là đơn thật với hệ thống của shop. Hãy dặn AI dừng lại trước nút cuối cùng, và nhớ huỷ đơn thử.\n\nLàm việc trong trang quản trị đã đăng nhập: cũng cần Được làm hết, và đây là việc dễ mất mát nhất. AI có thể sửa giá, nhắn khách, xoá bài. Có thứ xoá rồi không lấy lại được. Ở mức này AI còn đọc được cookie, tức là chìa đăng nhập mà trang web để trong trình duyệt, và chạy được mã trên trang.\n\nKhông nên giao: ngân hàng, ví điện tử, trang trả tiền.\n\nHai điều giúp bạn yên tâm hơn. Một là ngồi xem khi AI làm ở mức Được làm hết, xong thì hạ mức. Hai là khoanh vùng web cho AI. Khoanh vùng chỉ để đỡ đi lạc: theo Microsoft, đó không phải lớp bảo vệ, và khi một web tự chuyển sang địa chỉ khác thì nó không cản."
 }

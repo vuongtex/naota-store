@@ -97,10 +97,10 @@
     },
     {
       "ten": "pancake-chat-mcp",
-      "ghi_chu": "MCP do kho tự viết, vì chưa có MCP hội thoại Pancake nào dùng được.",
+      "ghi_chu": "MCP do kho tự viết để NAOTA đọc và trả lời hội thoại của trang trên Pancake.",
       "thu_muc": "mcp-nguon/pancake-chat-mcp",
       "giay_phep": "Proprietary",
-      "phien_ban": "1.1.2",
+      "phien_ban": "1.2.0",
       "ban_cu": [
         {
           "phien_ban": "1.1.0",
@@ -109,9 +109,13 @@
         {
           "phien_ban": "1.1.1",
           "sha256": "e70b1e9ca3597fbc1f21ffcbc3be040d768c3043f86e844b3ac825ea81d912ea"
+        },
+        {
+          "phien_ban": "1.1.2",
+          "sha256": "3d9e7ea0635322f73fecfa3d2699d5ce9e94bb5257b1da1b9a0e25357c685310"
         }
       ],
-      "sha256": "3d9e7ea0635322f73fecfa3d2699d5ce9e94bb5257b1da1b9a0e25357c685310",
+      "sha256": "42b39ac5563dc3110e003e29f673efaa18011607d9b3bcd884aeda82b4c2ac7e",
       "lenh": [
         "pancake-chat-mcp"
       ]

@@ -1,12 +1,18 @@
 slug: cloudflare-deploy
-name: Cloudflare Deploy (Wrangler)
-author: Naota
+name: Đưa web lên Cloudflare
+name_en: Publish to Cloudflare
 version: 1.0.0
-description: Đưa Worker và trang web tĩnh lên Cloudflare bằng Wrangler, dùng luôn API token đã lưu trong kết nối Cloudflare. Bộ não nào cũng dùng được, kể cả bộ não API không có lệnh shell.
+author: Naota
+description: >-
+  Đưa một thư mục web hay một Worker lên Cloudflare bằng Wrangler, dùng mã khóa của kết nối
+  Cloudflare đã lưu. Chỉ đăng thật khi kết nối ở mức "Được làm hết".
+description_en: >-
+  Publishes a web folder or a Worker to Cloudflare through Wrangler, using the token of the saved
+  Cloudflare connection. Really publishes only when that connection is set to "Can do everything".
 min_mode: full
 enabled: true
-hooks: []
 tools:
   - cf_deploy_check
   - cf_worker_deploy
   - cf_pages_deploy
+hooks: []

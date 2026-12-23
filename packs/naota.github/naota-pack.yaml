@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.github
 version: 1.0.6
-name: {vi: "GitHub"}
+name:
+  vi: "GitHub"
+  en: "GitHub"
 description:
-  vi: "Hỏi \"vì sao bản build tối qua hỏng\", nhờ sửa một tệp rồi mở Pull Request cho bạn duyệt. Naota làm thẳng trên GitHub bằng token bạn tạo, và bạn chọn được nó thấy repo nào. Ban đầu nó chỉ đọc. Việc gộp, xoá hay chạy Actions cần mở Toàn quyền."
+  vi: "Theo dõi việc sửa web, phần mềm của bạn trên GitHub: ai vừa đổi gì, lỗi nào chưa xong, bản nào đang chờ duyệt. Khi bạn cho phép, NAOTA sửa mã và ghi việc giúp."
+  en: "Follow the work on your website or software on GitHub: what changed, which bugs are open, what waits for review. With your permission, NAOTA can also edit code and file issues."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=0.103.0"}
 provides:
-  connectors: [connectors/github.json]
+  connectors:
+    - connectors/github.json

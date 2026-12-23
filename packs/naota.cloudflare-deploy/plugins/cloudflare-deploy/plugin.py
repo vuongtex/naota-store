@@ -1,646 +1,853 @@
-"""Cloudflare Deploy plugin for NAOTA: ship a Worker or a static site with Wrangler, reusing the
-API token already stored on the owner's Cloudflare connection.
+"""Put a folder of the owner's online through Wrangler, Cloudflare's command-line tool.
 
-Why this is a plugin and not just a skill
------------------------------------------
-Cloudflare's official MCP server can call any Cloudflare API, but it does not bundle code, so it
-cannot turn a project folder into a deployed Worker on its own. Wrangler does that bundling. Run
-from a shell, Wrangler wants the token in an environment variable, which means only CLI brains
-could use it and the owner would have to paste the token a second time into `.env`, where every
-shell command of the brain could read it.
-
-This plugin takes the token from the "cloudflare" connection (kept encrypted by NAOTA), hands it
-to the single Wrangler process of one deploy, and works from every brain, API brains included.
-
-Guard rails, kept narrow on purpose
------------------------------------
-* Three actions only: check, deploy a Worker, deploy a static folder to Pages. There is no way to
-  run an arbitrary Wrangler command. Deleting a Worker or a D1 database, or setting a secret,
-  still goes through the Cloudflare MCP connector, which has per-tool permission classes.
-* A real deploy needs the Cloudflare connection at Full access. Connections start at Read only,
-  so installing the pack changes nothing until the owner raises the level on the Connections page.
-* The project folder must sit inside the active brain or inside a work folder registered on the
-  Coding page. Any other path on the machine is refused.
-* No shell. Values the model supplies (project name, branch, environment) must pass a strict
-  pattern before they reach argv, because on Windows `npx` is a .cmd file and cmd.exe parses the
-  command line again.
-* The child process gets an allowlisted environment, like the core `run_command`: it never sees
-  the keys in NAOTA's `.env`, only the Cloudflare token and the few system variables Node needs.
-* The token is masked out of every piece of output returned to the model.
+Everything lives in this one file on purpose: NAOTA drops only the entry module when a pack is
+updated, so a helper module would keep running its old code until the next restart.
 """
+
 from __future__ import annotations
 
+import asyncio
+import concurrent.futures
+import contextlib
+import contextvars
 import json
+import math
 import os
 import re
 import shutil
+import signal
 import subprocess
+import tempfile
+import threading
 import time
-from asyncio import to_thread
-from pathlib import Path
-from typing import NamedTuple, Optional
+from dataclasses import dataclass, field
+from pathlib import Path, PurePosixPath
 
-# --- fixed settings ---------------------------------------------------------------------------
+import winproc
 
-CF_CONNECTOR = "cloudflare"
-# Pinned major version: if Wrangler 5 renames a flag, this pack fails loudly instead of quietly.
-WRANGLER_PKG = "wrangler@4"
-# The first npx run downloads Wrangler, which can take minutes on a small VPS.
-WAIT_DEFAULT_S = 600
-WAIT_CEILING_S = 900
-WAIT_FLOOR_S = 30
-OUTPUT_LIMIT = 8000          # characters of process output handed back to the model
-OUTPUT_HEAD = 2000           # of which this many come from the start, the rest from the end
-CONFIG_FILES = ("wrangler.jsonc", "wrangler.json", "wrangler.toml")   # first match wins
-TOKEN_MASK = "[token đã được che]"
-
-# System variables a Node child process needs. Compared upper-case, since Windows keys vary.
-_PASS_THROUGH_ENV = frozenset((
-    "PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "COMSPEC",
-    "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
-    "TEMP", "TMP", "TMPDIR",
-    "LANG", "LC_ALL",
-    "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "NPM_CONFIG_CACHE",
-    "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY",
-    "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE",
-))
-
-# Quiet, non-interactive npm and Wrangler.
-_FIXED_ENV = {
-    "CI": "true",
-    "NO_COLOR": "1",
-    "FORCE_COLOR": "0",
-    "WRANGLER_SEND_METRICS": "false",
-    "npm_config_yes": "true",
-    "npm_config_update_notifier": "false",
-    "npm_config_fund": "false",
-    "npm_config_audit": "false",
-}
-
-# Patterns for values that end up in argv.
-PAGES_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,57}$")
-BRANCH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$")
-ENV_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
-# Output parsing.
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
-LIVE_URL_RE = re.compile(r"https://[A-Za-z0-9.-]+\.(?:workers|pages)\.dev[^\s\"'<>)]*")
-_CONFIG_FIELDS = ("name", "main", "compatibility_date")
-# Signs in Wrangler output that the Pages project does not exist yet.
-_MISSING_PROJECT_MARKS = ("8000007", "project not found", "could not find project",
-                          "project you specified does not exist")
-# Wrangler 4.107.0 and later: The Pages project "x" does not exist.
-_MISSING_PROJECT_LINE = re.compile(r"""(?:pages )?project ["'][^"'\n]{1,100}["'] does not exist""")
+WRANGLER = 'wrangler@4'
+NODE_NEEDED = (22, 19, 0)
+# The words the Connections page shows for each level.
+LEVELS = {'readonly': 'Chỉ xem', 'safe': 'Viết nháp', 'full': 'Được làm hết'}
+CONFIG_NAMES = ('wrangler.jsonc', 'wrangler.json', 'wrangler.toml')
+GET_NODE = 'Vào nodejs.org tải bản LTS, cài lên máy đang chạy NAOTA rồi khởi động lại NAOTA.'
 
 
-# --- messages shown to the owner (Vietnamese) -------------------------------------------------
-
-def _msg_no_node() -> str:
-    return ("Máy đang chạy Naota chưa cài Node.js nên không tìm thấy lệnh npx. Hãy cài Node.js "
-            "bản 20 trở lên (tải ở nodejs.org), rồi mở lại Naota. Nếu chạy Naota bằng Docker "
-            "thì Node đã có sẵn.")
+class Stop(Exception):
+    """The job cannot go on. The text is read by a shop owner, so it says what to do next."""
 
 
-def _msg_need_full(perm) -> str:
-    return (f"Kết nối Cloudflare đang để ở mức '{perm}', mức này chưa được deploy thật. Vào "
-            "trang Kết nối, nâng kết nối Cloudflare lên Toàn quyền rồi gọi lại. Nếu chỉ muốn "
-            "chạy thử mà không thay đổi gì, gọi lại với dry_run=true.")
+# ---- Which Cloudflare account ----
 
 
-_MSG_NO_CONNECTION = (
-    "Chưa có kết nối Cloudflare dùng API token. Mở trang Kết nối, chọn thẻ Cloudflare và dùng "
-    "cách Dán API token. Nếu bản Naota cũ chưa có thẻ này, cài gói 'Cloudflare' trong Kho cài "
-    "đặt trước. Cách đăng nhập trên web hiện chưa dùng để deploy được.")
-_MSG_NO_TOKEN = "Kết nối Cloudflare chưa lưu API token."
-_MSG_TIMED_OUT = ("Chờ quá lâu nên đã dừng tiến trình. Dự án lớn thì tăng timeout_s rồi "
-                  "thử lại.")
+@dataclass(frozen=True)
+class Account:
+    name: str
+    perm: str
+    token: str = field(repr=False)
+    number: str
+
+    @property
+    def may_publish(self) -> bool:
+        return self.perm == 'full'
+
+    def how_to_raise(self) -> str:
+        return (
+            f'Kết nối "{self.name}" đang ở mức "{LEVELS.get(self.perm, self.perm)}", chưa được phép đăng '
+            'trang thật. Chủ tài khoản hãy mở trang Kết nối dữ liệu, đổi mức của kết nối này thành '
+            f'"{LEVELS["full"]}" rồi thử lại.'
+        )
+
+    def need_token(self):
+        if not self.token:
+            raise Stop(
+                f'Kết nối "{self.name}" chưa có mã khóa API (API token). Mở trang Kết nối dữ liệu, '
+                'sửa kết nối Cloudflare này và dán mã khóa vào.'
+            )
+
+    def need_publish_right(self):
+        if not self.may_publish:
+            raise Stop(f'Chưa đăng gì. {self.how_to_raise()}')
+        self.need_token()
 
 
-# --- connection and token ---------------------------------------------------------------------
+def _shown_name(row: dict) -> str:
+    return str(row.get('label') or row.get('slug') or row.get('id') or 'Cloudflare')
 
-def _store():
-    """NAOTA's connection store, or None when this runs outside a NAOTA server."""
+
+def _names(row: dict) -> list:
+    """What the owner may type for this connection, easiest first."""
+    return [text for k in ('label', 'slug', 'id') if (text := str(row.get(k) or '').strip())]
+
+
+def _matching(rows: list, wanted: str) -> list:
+    key = wanted.casefold()
+    return [row for row in rows if key in (name.casefold() for name in _names(row))]
+
+
+def _choices(rows: list) -> str:
+    """Each connection with a word that selects it and no other."""
+    lines = []
+    for row in rows:
+        word = next((name for name in _names(row) if len(_matching(rows, name)) == 1), None)
+        how = f'ghi "{word}"' if word else 'trùng tên hoàn toàn, hãy đổi tên ở trang Kết nối dữ liệu'
+        lines.append(f'kết nối "{_shown_name(row)}": {how}')
+    return '; '.join(lines)
+
+
+def open_account(wanted) -> Account:
     try:
         import mcp_store
-    except Exception:
-        return None
-    return mcp_store
 
+        rows = [
+            row
+            for row in mcp_store.list_connections()
+            if row.get('connector_id') == 'cloudflare' and row.get('enabled', True)
+        ]
+    except Exception as exc:
+        raise Stop(
+            f'Không đọc được danh sách kết nối ({type(exc).__name__}). Khởi động lại NAOTA rồi thử lại.'
+        ) from exc
+    if not rows:
+        raise Stop(
+            'Chưa có kết nối Cloudflare nào đang bật. Mở trang Kết nối dữ liệu, thêm Cloudflare và '
+            'dán mã khóa API (API token) của bạn.'
+        )
 
-def _display_name(conn: dict) -> str:
-    return conn.get("label") or conn.get("id")
+    asked = str(wanted or '').strip()
+    if asked:
+        found = _matching(rows, asked)
+        if len(found) != 1:
+            # Guessing here could overwrite another shop's site.
+            trouble = (
+                f'Có {len(found)} kết nối Cloudflare cùng khớp với "{asked}".'
+                if found
+                else f'Không thấy kết nối Cloudflare nào có tên hay mã là "{asked}".'
+            )
+            raise Stop(f'{trouble} Ở mục account, hãy ghi đúng chữ trong ngoặc kép sau đây. {_choices(rows)}.')
+        row = found[0]
+    else:
+        row = next((r for r in rows if r.get('is_default')), rows[0])
 
-
-def pick_connection(wanted: str = ""):
-    """Return (connection, error). `wanted` picks one by label, slug or id when the owner has
-    several Cloudflare accounts; otherwise the default one, else the first."""
-    store = _store()
-    if store is None:
-        return None, "Không mở được kho kết nối của Naota."
-    usable = [c for c in store.list_connections()
-              if c.get("connector_id") == CF_CONNECTOR and c.get("enabled", True)]
-    if not usable:
-        return None, _MSG_NO_CONNECTION
-    wanted = str(wanted or "").strip().lower()
-    if not wanted:
-        preferred = next((c for c in usable if c.get("is_default")), None)
-        return (preferred or usable[0]), ""
-    for conn in usable:
-        names = {str(conn.get(field) or "").strip().lower() for field in ("label", "slug", "id")}
-        if wanted in names:
-            return conn, ""
-    known = ", ".join(str(_display_name(c)) for c in usable)
-    return None, f"Không thấy kết nối Cloudflare nào tên '{wanted}'. Các kết nối hiện có: {known}."
-
-
-def read_credentials(conn: dict):
-    """Return (api_token, account_id) from the connection's secrets, both stripped strings."""
-    secrets = {}
-    store = _store()
-    if store is not None:
-        try:
-            secrets = store.connection_secrets(conn["id"]) or {}
-        except Exception:
-            secrets = {}
-    token = str(secrets.get("api_token") or "").strip()
-    account = str(secrets.get("account_id") or "").strip()
-    return token, account
-
-
-def full_access_problem(conn: dict) -> str:
-    """Empty string when the connection may deploy for real, else the reason it may not."""
-    perm = conn.get("perm") or "full"
-    return "" if perm == "full" else _msg_need_full(conn.get("perm"))
-
-
-# --- where a project may live -----------------------------------------------------------------
-
-def allowed_roots(ctx) -> list:
-    """The active brain first, then every work folder registered on the Coding page."""
-    roots = []
-    brain = getattr(ctx, "vault_root", None)
-    if brain:
-        try:
-            roots.append(Path(brain).resolve())
-        except Exception:
-            pass
     try:
-        import coding_store
-        folders = coding_store.danh_sach_thu_muc()
-    except Exception:
-        folders = []
-    for entry in folders:
+        secrets = mcp_store.connection_secrets(row.get('id')) or {}
+    except Exception as exc:
+        raise Stop(
+            f'Không mở được mã khóa của kết nối "{_shown_name(row)}" ({type(exc).__name__}). '
+            'Vào trang Kết nối dữ liệu và dán lại mã khóa.'
+        ) from exc
+    return Account(
+        name=_shown_name(row),
+        perm=str(row.get('perm') or 'full'),
+        token=str(secrets.get('api_token') or '').strip(),
+        number=str(secrets.get('account_id') or '').strip(),
+    )
+
+
+# ---- Which folders, and what must never leave them ----
+
+
+def _is_secret_file(name: str) -> bool:
+    parts = name.lower().split('.')
+    if parts[0] or parts[-1] in ('example', 'sample', 'template', 'dist'):
+        return False
+    return parts[1:2] == ['env'] or parts[1:3] == ['dev', 'vars']
+
+
+@dataclass
+class Contents:
+    files: int = 0
+    secrets: list = field(default_factory=list)
+
+
+class Territory:
+    """The active brain plus the work folders registered on the Coding page."""
+
+    def __init__(self, brain):
+        self.brain = Path(brain).resolve() if brain else None
+        self.areas = [self.brain] if self.brain else []
+        with contextlib.suppress(Exception):
+            import coding_store
+
+            for row in coding_store.danh_sach_thu_muc():
+                with contextlib.suppress(Exception):
+                    place = Path(row['duong_dan'])
+                    if place.is_absolute():
+                        self.areas.append(place.resolve())
+
+    def allows(self, folder: Path) -> bool:
+        return any(folder.is_relative_to(area) for area in self.areas)
+
+    def folder(self, raw) -> Path:
+        text = str(raw or '').strip()
+        if not text:
+            raise Stop('Chưa biết đưa thư mục nào lên. Hãy cho biết đường dẫn của thư mục đó.')
         try:
-            roots.append(Path(entry["duong_dan"]).resolve())
-        except Exception:
-            continue
-    return roots
+            # An absolute `text` simply replaces the brain in this join.
+            folder = ((self.brain or Path('/')) / text).resolve()
+            present = folder.is_dir()
+        except (OSError, ValueError, RuntimeError) as exc:
+            raise Stop(f'Đường dẫn "{text}" không đọc được. Hãy kiểm tra lại cách viết.') from exc
+        if not self.allows(folder):
+            raise Stop(
+                f'Thư mục "{text}" nằm ngoài bộ não đang mở và ngoài các thư mục làm việc. Hãy chép '
+                'nó vào bộ não, hoặc thêm nó ở trang Coding rồi thử lại.'
+            )
+        if not present:
+            raise Stop(f'Không thấy thư mục "{text}". Hãy kiểm tra lại tên và chỉ vào một thư mục.')
+        return folder
 
-
-def _inside(path: Path, roots) -> bool:
-    return any(path == root or root in path.parents for root in roots)
-
-
-def resolve_project(ctx, raw):
-    """Return (folder, error). A relative path counts from the brain root."""
-    text = str(raw or "").strip()
-    if not text:
-        return None, "Chưa có 'path': cần thư mục của dự án sẽ deploy."
-    roots = allowed_roots(ctx)
-    if not roots:
-        return None, "Chưa biết bộ não nào đang được dùng."
-    candidate = Path(text).expanduser()
-    if not candidate.is_absolute():
-        candidate = roots[0] / candidate
-    try:
-        candidate = candidate.resolve()
-    except Exception:
-        return None, f"Không đọc được đường dẫn: {text}"
-    if not _inside(candidate, roots):
-        return None, (f"'{text}' nằm ngoài vùng được phép. Chỉ deploy thư mục trong bộ não "
-                      "đang dùng, hoặc trong thư mục làm việc đã thêm ở trang Coding.")
-    if not candidate.is_dir():
-        return None, f"Thư mục {candidate} không tồn tại."
-    return candidate, ""
-
-
-def find_config(folder: Path) -> Optional[Path]:
-    return next((folder / n for n in CONFIG_FILES if (folder / n).is_file()), None)
-
-
-def _strip_jsonc_comments(text: str) -> str:
-    # Only whole-line // comments: enough for the summary below, Wrangler parses the real file.
-    return re.sub(r"(?m)^\s*//.*$", "", text)
-
-
-def summarize_config(path: Path) -> dict:
-    """Pull a few fields out of a Wrangler config for the reply. Anything unreadable gives {}:
-    this never blocks a deploy, Wrangler is the judge of whether the config is valid."""
-    try:
-        text = path.read_text(encoding="utf-8")
-    except Exception:
-        return {}
-    if path.suffix == ".toml":
-        found = {}
-        for field in _CONFIG_FIELDS:
-            hit = re.search(rf'^\s*{field}\s*=\s*"([^"]*)"', text, re.M)
-            if hit:
-                found[field] = hit.group(1)
+    def look_through(self, top: Path) -> Contents:
+        """Count what would be uploaded and pick out secret files. Refuses to cover the brain."""
+        seen, found = set(), Contents()
+        # Wrangler may follow links, so this does too; `seen` keeps a link loop from running forever.
+        for here, subdirs, names in os.walk(top, followlinks=True):
+            real = Path(here).resolve()
+            if self.brain and self.brain.is_relative_to(real):
+                raise Stop(
+                    'Chưa đăng gì: thư mục này chứa cả bộ não của bạn. Đăng lên là ai cũng đọc được '
+                    'ghi chú riêng. Hãy chép riêng các tệp của trang web vào một thư mục con, ví dụ '
+                    'web/trang-moi, rồi đăng thư mục con đó.'
+                )
+            if real in seen:
+                subdirs.clear()
+                continue
+            seen.add(real)
+            subdirs[:] = [d for d in subdirs if d not in ('node_modules', '.git')]
+            found.files += len(names)
+            found.secrets += [
+                (Path(here) / n).relative_to(top).as_posix() for n in names if _is_secret_file(n)
+            ]
         return found
+
+
+def _refuse_secrets(secrets: list, advice: str):
+    if secrets:
+        shown = ', '.join(secrets[:5]) + (' ...' if len(secrets) > 5 else '')
+        raise Stop(
+            f'Chưa đăng gì: trong thư mục có tệp giữ mật khẩu hoặc mã khóa ({shown}). Đăng lên là '
+            f'người lạ có thể tải về. {advice}'
+        )
+
+
+# ---- What the project says about itself ----
+
+# A quoted string is matched first and kept, so "https://..." never looks like a comment.
+_QUOTED = r'"(?:[^"\\]|\\.)*"'
+_COMMENT = re.compile(_QUOTED + r'|//[^\r\n]*|/\*.*?\*/', re.DOTALL)
+_LAST_COMMA = re.compile(_QUOTED + r'|,(?=\s*[\]}])', re.DOTALL)
+
+
+def _read_jsonc(text: str):
+    def keep_strings(match):
+        return match[0] if match[0].startswith('"') else ' '
+
+    return json.loads(_LAST_COMMA.sub(keep_strings, _COMMENT.sub(keep_strings, text)))
+
+
+def _read_simple_toml(text: str) -> dict:
+    """Python 3.10 has no tomllib. Only tables and plain `key = "text"` lines are understood."""
+    root: dict = {}
+    table = root
+    value = r"""("(?:[^"\\]|\\.)*"|'[^']*')"""
+
+    def store(where, dotted, quoted):
+        *parents, last = [p.strip() for p in dotted.split('.')]
+        for name in parents:
+            where = where.setdefault(name, {})
+        where[last] = json.loads(quoted) if quoted[0] == '"' else quoted[1:-1]
+
+    for line in text.splitlines():
+        header = re.match(r'\s*\[([\w.\- ]+)\]\s*(?:#.*)?$', line)
+        if header:
+            table = root
+            for name in header[1].split('.'):
+                table = table.setdefault(name.strip(), {})
+            continue
+        if line.lstrip().startswith('['):  # an array of tables holds nothing we report
+            table = {}
+            continue
+        pair = re.match(r'\s*([\w.-]+)\s*=\s*(.*)', line)
+        if not pair:
+            continue
+        if pair[2].startswith('{'):
+            for key, quoted in re.findall(r'([\w-]+)\s*=\s*' + value, pair[2]):
+                store(table, f'{pair[1]}.{key}', quoted)
+        elif plain := re.match(value, pair[2]):
+            store(table, pair[1], plain[1])
+    return root
+
+
+def _read_toml(text: str):
     try:
-        data = json.loads(_strip_jsonc_comments(text))
-    except Exception:
-        return {}
-    if not isinstance(data, dict):
-        return {}
-    found = {field: data[field] for field in _CONFIG_FIELDS if data.get(field)}
-    assets = data.get("assets")
-    if isinstance(assets, dict) and assets.get("directory"):
-        found["assets"] = assets["directory"]
-    return found
+        import tomllib
+    except ImportError:
+        return _read_simple_toml(text)
+    return tomllib.loads(text)
 
 
-# --- running child processes ------------------------------------------------------------------
+def _assets_folder(settings) -> str | None:
+    assets = settings.get('assets') if isinstance(settings, dict) else None
+    if isinstance(assets, dict):
+        assets = assets.get('directory')
+    return assets if isinstance(assets, str) and assets else None
 
-class Outcome(NamedTuple):
-    code: Optional[int]
+
+def describe_project(folder: Path) -> tuple[dict, dict]:
+    """(what to report, the raw settings). Wrangler judges the config; a broken one is just silent."""
+    config = next((name for name in CONFIG_NAMES if (folder / name).is_file()), None)
+    settings = None
+    if config:
+        with contextlib.suppress(Exception):
+            text = (folder / config).read_text(encoding='utf-8-sig')
+            settings = _read_toml(text) if config.endswith('.toml') else _read_jsonc(text)
+    settings = settings if isinstance(settings, dict) else {}
+    report = {'dir': str(folder), 'config': config}
+    for key in ('name', 'main', 'compatibility_date'):
+        value = settings.get(key)
+        if value and not isinstance(value, (dict, list)):
+            report[key] = str(value)
+    if assets := _assets_folder(settings):
+        report['assets'] = assets
+    return report, settings
+
+
+# ---- Running programs ----
+
+# What Node, npm, a proxy and a private certificate need. NAOTA's environment also holds the
+# owner's other keys, so anything not named here stays behind.
+_PASSED_ON = frozenset(
+    """
+    PATH PATHEXT COMSPEC SYSTEMROOT SYSTEMDRIVE WINDIR OS PROCESSOR_ARCHITECTURE NUMBER_OF_PROCESSORS
+    PROGRAMFILES PROGRAMFILES(X86) PROGRAMW6432 PROGRAMDATA APPDATA LOCALAPPDATA
+    HOME USERPROFILE HOMEDRIVE HOMEPATH USER USERNAME LOGNAME SHELL TEMP TMP TMPDIR
+    XDG_CACHE_HOME XDG_CONFIG_HOME XDG_DATA_HOME LANG LC_ALL LC_CTYPE TZ
+    HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+    NODE_EXTRA_CA_CERTS NODE_USE_SYSTEM_CA NODE_USE_ENV_PROXY SSL_CERT_FILE SSL_CERT_DIR
+    NPM_CONFIG_CACHE NPM_CONFIG_PREFIX NPM_CONFIG_USERCONFIG NPM_CONFIG_REGISTRY NPM_CONFIG_CAFILE
+    NPM_CONFIG_PROXY NPM_CONFIG_HTTPS_PROXY NPM_CONFIG_NOPROXY
+    """.split()
+)
+_TERMINAL_CODES = re.compile(r'\x1b(?:\][^\x07\x1b]*(?:\x07|\x1b\\)|\[[0-?]*[ -/]*[@-~]|[@-Z\\^_])')
+_KEEP_BYTES = 1 << 20
+_SHOW_START, _SHOW_END = 3000, 6000
+
+
+def _program(name: str) -> str:
+    path = (os.name == 'nt' and shutil.which(name + '.cmd')) or shutil.which(name)
+    if not path:
+        raise Stop(f'Máy chạy NAOTA chưa có Node.js (thiếu lệnh {name}). {GET_NODE}')
+    return path
+
+
+class _Tail:
+    """Collects output from a pipe without letting a chatty program fill the memory."""
+
+    def __init__(self, pipe):
+        self.start, self.end, self.lost = bytearray(), bytearray(), False
+        self.thread = threading.Thread(target=self._drain, args=(pipe,), daemon=True)
+        self.thread.start()
+
+    def _drain(self, pipe):
+        with contextlib.suppress(OSError, ValueError), pipe:
+            while chunk := pipe.read1(65536):
+                room = _KEEP_BYTES - len(self.start)
+                self.start += chunk[:room]
+                self.end += chunk[room:]
+                if len(self.end) > 2 * _KEEP_BYTES:
+                    del self.end[:-_KEEP_BYTES]
+                    self.lost = True
+
+    def text(self) -> str:
+        gap = b'\n...\n' if self.lost else b''
+        return bytes(self.start + gap + self.end).decode('utf-8', 'replace')
+
+
+def _kill_all(proc):
+    if not winproc.kill_tree(proc.pid):
+        if os.name != 'nt':
+            # The leader may be gone while its group lives on; the group id is still its pid.
+            with contextlib.suppress(OSError):
+                os.killpg(proc.pid, signal.SIGKILL)
+        with contextlib.suppress(OSError):
+            proc.kill()
+
+
+@dataclass
+class Run:
+    code: int | None
+    seconds: float
     text: str
     timed_out: bool
-    seconds: float
+
+    @property
+    def ok(self) -> bool:
+        return self.code == 0 and not self.timed_out
+
+    def report(self) -> dict:
+        shown = self.text
+        if len(shown) > _SHOW_START + _SHOW_END:
+            shown = f'{shown[:_SHOW_START]}\n[... lược bớt đoạn giữa ...]\n{shown[-_SHOW_END:]}'
+        result = {'ok': self.ok, 'exit_code': self.code, 'seconds': self.seconds, 'output': shown}
+        if self.timed_out:
+            result['error'] = (
+                'Hết thời gian cho phép nên đã dừng lại. Lần đầu máy phải tải Wrangler nên có thể '
+                'lâu. Hãy mở địa chỉ trang xem đã đổi chưa, rồi chạy lại với timeout_s lớn hơn '
+                '(tối đa 900 giây).'
+            )
+        return result
 
 
-def child_env(token: str, account_id: str) -> dict:
-    env = {key: val for key, val in os.environ.items() if key.upper() in _PASS_THROUGH_ENV}
-    env.setdefault("PATH", os.defpath)
-    env.update(_FIXED_ENV)
-    # Only the two Cloudflare values Wrangler reads, and only when they are set.
-    for name, value in (("CLOUDFLARE_API_TOKEN", token), ("CLOUDFLARE_ACCOUNT_ID", account_id)):
-        if value:
-            env[name] = value
-    return env
+class Job:
+    """One tool call: one clock for every program it starts, and one way to stop them all."""
 
+    def __init__(self, seconds: float):
+        self.ends = time.monotonic() + seconds
+        self.cancelled = threading.Event()
+        self.token = ''
 
-def _spawn_options() -> dict:
-    if os.name != "nt":
-        # A new session lets a timeout kill the whole process tree, not only npx.
-        return {"start_new_session": True}
-    try:
-        import winproc
-        return dict(winproc.kwargs_no_window())
-    except Exception:
-        return {}
+    def use(self, account: Account) -> Account:
+        self.token = account.token
+        return account
 
+    def clean(self, value):
+        """Take the token out of anything on its way back to the caller."""
+        if isinstance(value, dict):
+            return {key: self.clean(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self.clean(item) for item in value]
+        if isinstance(value, str) and self.token:
+            return value.replace(self.token, '[đã che]')
+        return value
 
-def _kill_tree(proc) -> None:
-    try:
-        if os.name == "nt":
-            import winproc
-            winproc.kill_tree(proc.pid)
-        else:
-            import signal   # SIGKILL exists on POSIX only
-            os.killpg(proc.pid, signal.SIGKILL)
-    except Exception:
+    def run(self, program: str, args: list, cwd, extra_env=None, at_most=math.inf) -> Run:
+        exe = _program(program)
+        env = {k: v for k, v in os.environ.items() if k.upper() in _PASSED_ON}
+        env.update(FORCE_COLOR='0', NPM_CONFIG_UPDATE_NOTIFIER='false', **(extra_env or {}))
+        began = time.monotonic()
+        ends = min(self.ends, began + at_most)
+        if began >= ends or self.cancelled.is_set():
+            return Run(None, 0.0, '', True)
         try:
-            proc.kill()
-        except Exception:
-            pass
+            proc = subprocess.Popen(
+                [exe, *args],
+                cwd=str(cwd),
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                creationflags=winproc.no_window(),
+                start_new_session=os.name != 'nt',
+            )
+        except OSError as exc:
+            raise Stop(f'Không mở được lệnh {program} trên máy ({exc}). {GET_NODE}') from exc
+        output, stopped = _Tail(proc.stdout), False
+        while proc.poll() is None and not stopped:
+            stopped = self.cancelled.is_set() or time.monotonic() >= ends
+            if not stopped:
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    proc.wait(0.2)
+        if stopped:
+            _kill_all(proc)
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                proc.wait(5)
+        # A leftover grandchild can hold the pipe open; do not wait for it beyond a moment.
+        output.thread.join(3)
+        if output.thread.is_alive():
+            _kill_all(proc)
+        text = self.clean(_TERMINAL_CODES.sub('', output.text())).strip()
+        took = round(time.monotonic() - began, 1)
+        return Run(None if stopped else proc.returncode, took, text, stopped)
+
+    def wrangler(self, args: list, cwd, account: Account | None) -> Run:
+        """`account` None means the command gets no credentials at all."""
+        env = {'WRANGLER_SEND_METRICS': 'false', 'WRANGLER_SEND_ERROR_REPORTS': 'false'}
+        if account:
+            env['CLOUDFLARE_API_TOKEN'] = account.token
+            if account.number:
+                env['CLOUDFLARE_ACCOUNT_ID'] = account.number
+        return self.run('npx', ['--yes', WRANGLER, *args], cwd, env)
 
 
-def run_blocking(argv, cwd, env, timeout) -> Outcome:
-    started = time.time()
+_LIVE_HOST = re.compile(r'https://((?:[a-z0-9-]+\.)+(?:workers|pages)\.dev)(?!\.?[\w-])', re.IGNORECASE)
+_OWN_DOMAIN = re.compile(r'^\s*((?:[a-z0-9-]+\.)+[a-z]{2,})\s+\(custom domain\b', re.IGNORECASE | re.MULTILINE)
+
+
+def _published(run: Run) -> dict:
+    """The run's report, plus the addresses visitors can open now that it succeeded."""
+    result = run.report()
+    hosts = _LIVE_HOST.findall(run.text) + _OWN_DOMAIN.findall(run.text) if run.ok else []
+    if hosts:
+        result['urls'] = [f'https://{host}' for host in dict.fromkeys(h.lower() for h in hosts)]
+    return result
+
+
+# ---- Reading arguments ----
+
+
+def _yes(value, default: bool) -> bool:
+    if value is None or value == '':
+        return default
+    # Models sometimes send the word instead of the boolean.
+    return str(value).strip().lower() not in ('false', '0', 'no', 'off')
+
+
+def _seconds(value) -> float:
     try:
-        proc = subprocess.Popen(argv, cwd=str(cwd), env=env, stdin=subprocess.DEVNULL,
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                **_spawn_options())
-    except OSError as exc:
-        return Outcome(-1, f"Không khởi chạy được {argv[0]}: {exc}", False, 0)
-    timed_out = False
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return 600.0
+    return 600.0 if math.isnan(number) else min(max(number, 30.0), 900.0)
+
+
+def _safe_word(value, pattern: str, complaint: str) -> str:
+    """cmd.exe reads npx.cmd's arguments a second time, so only plain characters may pass."""
+    word = str(value or '').strip()
+    if not re.fullmatch(pattern, word):
+        raise Stop(f'{complaint} Bạn đang ghi: "{word[:120]}".')
+    return word
+
+
+# ---- The three jobs ----
+
+
+def _node_trouble(job: Job, report: dict) -> str | None:
     try:
-        raw, _ = proc.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        _kill_tree(proc)
-        try:
-            raw, _ = proc.communicate(timeout=10)
-        except Exception:
-            raw = b""
-    text = (raw or b"").decode("utf-8", "replace")
-    return Outcome(proc.returncode, text, timed_out, round(time.time() - started, 1))
-
-
-async def run(argv, cwd, env, timeout) -> Outcome:
-    # A worker thread rather than asyncio's subprocess API: on Windows uvicorn may run a
-    # SelectorEventLoop, which cannot start child processes.
-    return await to_thread(run_blocking, argv, cwd, env, timeout)
-
-
-def clean_output(text: str, token: str) -> str:
-    """Drop colour codes, mask the token, and keep the start and end of long output."""
-    text = ANSI_RE.sub("", text or "")
-    if token:
-        text = text.replace(token, TOKEN_MASK)
-    extra = len(text) - OUTPUT_LIMIT
-    if extra > 0:
-        tail = OUTPUT_LIMIT - OUTPUT_HEAD
-        text = (text[:OUTPUT_HEAD] + f"\n...[lược bỏ {extra} ký tự ở giữa]...\n"
-                + text[-tail:])
-    return text.strip()
-
-
-def wait_seconds(args) -> int:
-    try:
-        value = int(float((args or {}).get("timeout_s") or WAIT_DEFAULT_S))
-    except (TypeError, ValueError):
-        value = WAIT_DEFAULT_S
-    return min(max(value, WAIT_FLOOR_S), WAIT_CEILING_S)
-
-
-def npx_path():
-    return shutil.which("npx")
-
-
-def wrangler_argv(*rest) -> list:
-    return [npx_path(), "--yes", WRANGLER_PKG, *rest]
-
-
-def report(outcome: Outcome, token: str, **fields) -> dict:
-    """The JSON reply for one finished process: ok, exit_code, seconds, optional error, the extra
-    fields, live urls found in the output, then the cleaned output itself."""
-    reply = {"ok": outcome.code == 0 and not outcome.timed_out,
-             "exit_code": outcome.code, "seconds": outcome.seconds}
-    if outcome.timed_out:
-        reply["error"] = _MSG_TIMED_OUT
-    reply.update(fields)
-    shown = clean_output(outcome.text, token)
-    links = sorted(set(LIVE_URL_RE.findall(shown)))
-    if links:
-        reply["urls"] = links
-    reply["output"] = shown
-    return reply
-
-
-def _failed(outcome: Outcome) -> bool:
-    return outcome.code != 0 or outcome.timed_out
-
-
-async def install_dependencies(folder: Path, env, timeout, token):
-    """Run `npm ci` (with a lockfile) or `npm install` when package.json exists but node_modules
-    does not. Returns None when nothing needed doing or it worked, else the error reply."""
-    if not (folder / "package.json").is_file() or (folder / "node_modules").is_dir():
-        return None
-    npm = shutil.which("npm")
-    if not npm:
-        return {"ok": False, "error": _msg_no_node()}
-    verb = "ci" if (folder / "package-lock.json").is_file() else "install"
-    outcome = await run([npm, verb, "--no-audit", "--no-fund"], folder, env, timeout)
-    if _failed(outcome):
-        return report(outcome, token, step=f"npm {verb}",
-                      hint="Cài thư viện cho dự án không thành công, nên chưa deploy gì cả.")
+        # One slow machine should not spend the whole time limit on this small question.
+        run = job.run('node', ['--version'], tempfile.gettempdir(), at_most=20)
+        version = re.search(r'v?(\d+)\.(\d+)\.(\d+)\S*', run.text) if run.ok else None
+        if not version:
+            return f'Có Node.js nhưng hỏi phiên bản không được. {GET_NODE}'
+        report['node'] = version[0]
+        if tuple(map(int, version.groups())) < NODE_NEEDED:
+            needed = '.'.join(map(str, NODE_NEEDED))
+            return f'Node.js {version[0]} đã cũ, Wrangler cần bản {needed} trở lên. {GET_NODE}'
+        _program('npx')
+    except Stop as stop:
+        return str(stop)
     return None
 
 
-def pages_project_missing(text: str) -> bool:
-    lowered = (text or "").lower()
-    return any(mark in lowered for mark in _MISSING_PROJECT_MARKS) \
-        or bool(_MISSING_PROJECT_LINE.search(lowered))
+def inspect_machine(job: Job, args: dict, land: Territory) -> dict:
+    report: dict = {'ok': False, 'node': None, 'connection': None}
+    # Every problem is collected, so the owner fixes them in one go.
+    problems = [_node_trouble(job, report)]
+    account = None
+    try:
+        account = job.use(open_account(args.get('account')))
+        report['connection'] = {
+            'name': account.name,
+            'perm': account.perm,
+            'deploy_allowed': account.may_publish,
+            'account_id_set': bool(account.number),
+        }
+        if not account.may_publish:
+            report['note'] = account.how_to_raise()
+        account.need_token()
+    except Stop as stop:
+        problems.append(str(stop))
+
+    if str(args.get('path') or '').strip():
+        try:
+            folder = land.folder(args['path'])
+            report['project'] = {
+                **describe_project(folder)[0],
+                'has_package_json': (folder / 'package.json').is_file(),
+            }
+        except Stop as stop:
+            report['project_error'] = str(stop)
+
+    if not any(problems):
+        # An empty folder: no project file nearby may change which account answers.
+        with tempfile.TemporaryDirectory(prefix='naota-cf-', ignore_cleanup_errors=True) as empty:
+            who = job.wrangler(['whoami'], empty, account)
+        report['whoami'] = who.report()
+        if not who.ok or 'not authenticated' in who.text.lower():
+            problems.append(
+                'Hỏi Cloudflare chưa được, xem lý do trong phần whoami. Nếu là lỗi đăng nhập thì mã '
+                'khóa sai hoặc đã hết hạn: tạo mã khóa mới trên Cloudflare rồi dán lại ở trang Kết nối '
+                'dữ liệu. Nếu là lỗi mạng thì kiểm tra mạng của máy và thử lại.'
+            )
+    problems = [p for p in problems if p]
+    report['ok'] = not problems
+    if problems:
+        report['error'] = '\n'.join(problems)
+    return report
 
 
-def _fail(message: str) -> dict:
-    return {"ok": False, "error": message}
+# Lines of .assetsignore whose exact meaning is not worth working out: ranges, escapes, doubled
+# slashes, `**` glued to other text, blanks at either end, nothing but slashes, odd characters.
+_UNCLEAR_RULE = re.compile(r'[\[\]\\\ufeff]|//|[^/!]\*\*|\*\*[^/]|^\s|\s$|[^\S ]|^!?/*$')
 
 
-# --- the three tools --------------------------------------------------------------------------
+def _rule_pattern(rule: str):
+    """A plain .assetsignore rule as a regular expression over a path without its leading slash."""
+    built = '' if '/' in rule.rstrip('/') else '(?:.*/)?'
+    *outer, last = rule.strip('/').split('/')
+    for step in outer:
+        built += '(?:.*/)?' if step == '**' else _step_pattern(step) + '/'
+    return re.compile(built + ('.+' if last == '**' else _step_pattern(last)), re.IGNORECASE)
 
-async def tool_deploy_check(args, ctx):
-    args = args or {}
-    reply = {"node": None, "connection": None}
-    node = shutil.which("node")
-    if not node or not npx_path():
-        reply["error"] = _msg_no_node()
-        return reply
-    version = run_blocking([node, "--version"], Path.cwd(), child_env("", ""), 30)
-    reply["node"] = (version.text or "").strip()
 
-    conn, problem = pick_connection(args.get("account"))
-    if problem:
-        reply["error"] = problem
-        return reply
-    token, account_id = read_credentials(conn)
-    reply["connection"] = {
-        "name": _display_name(conn),
-        "perm": conn.get("perm"),
-        "deploy_allowed": not full_access_problem(conn),
-        "account_id_set": bool(account_id),
+def _step_pattern(step: str) -> str:
+    return re.escape(step).replace(r'\*', '[^/]*').replace(r'\?', '[^/]')
+
+
+def _left_out_by_owner(public: Path):
+    """A test for paths that .assetsignore surely keeps Wrangler from uploading.
+
+    Stricter than gitignore on purpose: an exception brings back everything it could touch, also
+    inside a folder it names. A wrong "no" costs the owner a moment, a wrong "yes" leaks a password.
+    """
+    text = ''
+    with contextlib.suppress(OSError, UnicodeError):
+        text = (public / '.assetsignore').read_bytes().decode('utf-8')
+    rules = []
+    for line in re.split(r'\r?\n', text):
+        if not line or line.startswith('#'):
+            continue
+        if _UNCLEAR_RULE.search(line):
+            if '!' in line:
+                return lambda path: False  # an exception nobody can judge may bring back anything
+            continue
+        hides = not line.startswith('!')
+        rule = line if hides else line[1:]
+        rules.append((_rule_pattern(rule), rule.endswith('/'), hides))
+
+    def left_out(path: str) -> bool:
+        folders = [str(parent) for parent in PurePosixPath(path).parents][:-1]
+        hidden = False
+        for pattern, folders_only, hides in rules:  # the last rule that fits decides
+            if any(map(pattern.fullmatch, folders if folders_only else [path, *folders])):
+                hidden = hides
+        return hidden
+
+    return left_out
+
+
+def _guard_assets(land: Territory, folder: Path, settings: dict, env: str):
+    """A Worker can carry a public folder too, and the config may point it anywhere."""
+    per_env = settings.get('env')
+    chosen = per_env.get(env) if isinstance(per_env, dict) else None
+    assets = _assets_folder(chosen) or _assets_folder(settings)
+    if not assets:
+        return
+    try:
+        public = (folder / assets).resolve()
+    except (OSError, ValueError, RuntimeError):
+        return
+    if not land.allows(public):
+        raise Stop(
+            f'Chưa đăng gì: tệp cấu hình muốn đăng thư mục "{assets}", nằm ngoài bộ não và ngoài các '
+            'thư mục làm việc. Nếu thư mục đó đúng là trang web của bạn, hãy mở trang Coding và thêm thư '
+            'mục cha chứa cả nó lẫn dự án này. Nếu không, hãy sửa mục assets trong tệp cấu hình.'
+        )
+    left_out = _left_out_by_owner(public)
+    _refuse_secrets(
+        [path for path in land.look_through(public).secrets if not left_out(path)],
+        f'Hãy chuyển tệp đó ra khỏi thư mục "{assets}", hoặc ghi tên tệp vào .assetsignore trong thư '
+        'mục ấy, rồi đăng lại.',
+    )
+
+
+def _install_packages(job: Job, folder: Path) -> dict | None:
+    """None when the project is ready, otherwise what to tell the caller."""
+    if not (folder / 'package.json').is_file() or (folder / 'node_modules').exists():
+        return None
+    command = 'ci' if (folder / 'package-lock.json').is_file() else 'install'
+    run = job.run('npm', [command, '--no-audit', '--no-fund'], folder)
+    if run.ok:
+        return None
+    return {
+        **run.report(),
+        'step': f'npm {command}',
+        'hint': 'Chưa có gì được đăng lên. Phải cài xong các gói mà dự án cần rồi mới đăng được. '
+        'Xem lỗi trong output, sửa rồi chạy lại.',
     }
-    if not token:
-        reply["error"] = "Kết nối Cloudflare chưa lưu API token. Dán lại token ở trang Kết nối."
-        return reply
-
-    if args.get("path"):
-        folder, problem = resolve_project(ctx, args.get("path"))
-        if problem:
-            reply["project_error"] = problem
-        else:
-            config = find_config(folder)
-            project = {"dir": str(folder),
-                       "config": config.name if config else None,
-                       "has_package_json": (folder / "package.json").is_file()}
-            if config:
-                project.update(summarize_config(config))
-            reply["project"] = project
-
-    whoami = await run(wrangler_argv("whoami"), Path.cwd(), child_env(token, account_id),
-                       wait_seconds(args))
-    reply["whoami"] = report(whoami, token)
-    reply["ok"] = reply["whoami"]["ok"]
-    return reply
 
 
-async def tool_worker_deploy(args, ctx):
-    args = args or {}
-    if not npx_path():
-        return _fail(_msg_no_node())
-    conn, problem = pick_connection(args.get("account"))
-    if problem:
-        return _fail(problem)
-    dry_run = bool(args.get("dry_run"))
-    if not dry_run:
-        problem = full_access_problem(conn)
-        if problem:
-            return _fail(problem)
-    folder, problem = resolve_project(ctx, args.get("path"))
-    if problem:
-        return _fail(problem)
-    config = find_config(folder)
-    if config is None:
-        return _fail(f"Trong thư mục {folder} chưa có tệp cấu hình wrangler.jsonc, wrangler.json "
-                     "hoặc wrangler.toml. Hãy tạo tệp này trước (mẫu có trong skill "
-                     "deploy-cloudflare).")
-    env_name = str(args.get("env") or "").strip()
-    if env_name and not ENV_NAME_RE.match(env_name):
-        return _fail(f"Tên môi trường không dùng được: {env_name!r}")
+def ship_worker(job: Job, args: dict, land: Territory) -> dict:
+    env = str(args.get('env') or '').strip()
+    if env:
+        _safe_word(
+            env,
+            r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}',
+            'Tên môi trường (env) chỉ gồm chữ không dấu, số, dấu _ và dấu gạch ngang, tối đa 64 ký tự.',
+        )
+    rehearsal = _yes(args.get('dry_run'), False)
+    folder = land.folder(args.get('path'))
+    project, settings = describe_project(folder)
+    if not project['config']:
+        raise Stop(
+            f'Thư mục này chưa phải dự án Worker: thiếu một trong các tệp {", ".join(CONFIG_NAMES)}. '
+            'Nếu chỉ là trang web tĩnh thì đăng bằng cf_pages_deploy.'
+        )
+    account = job.use(open_account(args.get('account')))
+    if not rehearsal:
+        account.need_publish_right()
+        _guard_assets(land, folder, settings, env)
+    _program('npx')
 
-    token, account_id = read_credentials(conn)
-    if not token:
-        return _fail(_MSG_NO_TOKEN)
-    env = child_env(token, account_id)
-    timeout = wait_seconds(args)
-
-    if args.get("install", True) is not False:
-        broken = await install_dependencies(folder, env, timeout, token)
-        if broken:
-            return broken
-
-    argv = wrangler_argv("deploy")
-    if env_name:
-        argv.extend(["--env", env_name])
-    if dry_run:
-        argv.append("--dry-run")
-    outcome = await run(argv, folder, env, timeout)
-    return report(outcome, token, dry_run=dry_run, dir=str(folder), config=config.name,
-                  account=_display_name(conn), **summarize_config(config))
+    result = {'dry_run': rehearsal, **project, 'account': account.name}
+    if _yes(args.get('install'), True):
+        if failure := _install_packages(job, folder):
+            return {**result, **failure}
+    command = ['deploy', *(['--env', env] if env else [])]
+    if rehearsal:
+        # A rehearsal only bundles, so it never gets the token either.
+        return {**result, **job.wrangler([*command, '--dry-run'], folder, None).report()}
+    return {**result, **_published(job.wrangler(command, folder, account))}
 
 
-async def tool_pages_deploy(args, ctx):
-    args = args or {}
-    if not npx_path():
-        return _fail(_msg_no_node())
-    conn, problem = pick_connection(args.get("account"))
-    if problem:
-        return _fail(problem)
-    problem = full_access_problem(conn)
-    if problem:
-        return _fail(problem)
-    folder, problem = resolve_project(ctx, args.get("path"))
-    if problem:
-        return _fail(problem)
-    if next(folder.iterdir(), None) is None:
-        return _fail(f"Thư mục {folder} đang trống, chưa có gì để đưa lên.")
-    project = str(args.get("project_name") or "").strip().lower()
-    if not PAGES_NAME_RE.match(project):
-        return _fail("project_name chỉ được có chữ thường không dấu, chữ số và dấu gạch nối, "
-                     "dài tối đa 58 ký tự. Ví dụ: 'trang-ban-hang'.")
-    # An empty branch becomes "main" on purpose. The folder lives in the brain, and the brain is
-    # often a git repo, so Wrangler would otherwise read the BRAIN's branch (master, say) and
-    # publish a preview while the owner believes the main site was updated.
-    branch = str(args.get("branch") or "").strip() or "main"
-    if not BRANCH_RE.match(branch):
-        return _fail(f"Tên nhánh không dùng được: {branch!r}")
-
-    token, account_id = read_credentials(conn)
-    if not token:
-        return _fail(_MSG_NO_TOKEN)
-    env = child_env(token, account_id)
-    timeout = wait_seconds(args)
-
-    deploy_argv = wrangler_argv("pages", "deploy", ".", "--project-name", project,
-                                "--commit-dirty=true", "--branch", branch)
-    outcome = await run(deploy_argv, folder, env, timeout)
-    created = False
-    if outcome.code != 0 and not outcome.timed_out and pages_project_missing(outcome.text):
-        made = await run(wrangler_argv("pages", "project", "create", project,
-                                       "--production-branch", "main"), folder, env, timeout)
-        if _failed(made):
-            return report(made, token, step="pages project create", project_name=project)
-        created = True
-        outcome = await run(deploy_argv, folder, env, timeout)
-    return report(outcome, token, project_name=project, branch=branch, project_created=created,
-                  dir=str(folder), account=_display_name(conn))
+def _project_missing(run: Run, project: str) -> bool:
+    """Wrangler 4.107 and later name the project; older ones print a code or a general sentence."""
+    said = rf'pages project "{re.escape(project)}" does not exist|\b8000007\b|project not found|could not find project'
+    return not run.ok and not run.timed_out and bool(re.search(said, run.text, re.IGNORECASE))
 
 
-# --- registration -----------------------------------------------------------------------------
+def ship_pages(job: Job, args: dict, land: Territory) -> dict:
+    project = _safe_word(
+        str(args.get('project_name') or '').lower(),
+        r'[a-z0-9][a-z0-9-]{0,57}',
+        'Tên dự án (project_name) chỉ gồm chữ không dấu, số và dấu gạch ngang, bắt đầu bằng chữ hoặc '
+        'số, tối đa 58 ký tự. Ví dụ: tiem-banh-an.',
+    )
+    # Left out, Wrangler would take the branch of whatever git repository surrounds the folder.
+    branch = _safe_word(
+        str(args.get('branch') or '').strip() or 'main',
+        r'[A-Za-z0-9][A-Za-z0-9._/-]{0,99}',
+        'Tên nhánh (branch) chỉ gồm chữ không dấu, số và các dấu . _ / -, tối đa 100 ký tự. Bỏ trống '
+        'là đăng bản chính.',
+    )
+    folder = land.folder(args.get('path'))
+    account = job.use(open_account(args.get('account')))
+    account.need_publish_right()
+    contents = land.look_through(folder)
+    if not contents.files:
+        raise Stop('Thư mục này chưa có tệp nào để đăng. Hãy bỏ các tệp của trang web vào rồi thử lại.')
+    _refuse_secrets(
+        contents.secrets, 'Hãy chuyển tệp đó ra ngoài thư mục web, hoặc xóa đi nếu không dùng, rồi đăng lại.'
+    )
 
-def _account_param() -> dict:
-    return {"type": "string",
-            "description": ("Có nhiều tài khoản Cloudflare thì ghi tên kết nối muốn dùng. Để "
-                            "trống là dùng kết nối mặc định.")}
+    result = {
+        'project_name': project,
+        'branch': branch,
+        'project_created': False,
+        'dir': str(folder),
+        'account': account.name,
+    }
+    if not any((folder / name).exists() for name in ('index.html', '_worker.js')):
+        result['warning'] = (
+            'Ngay trong thư mục này không có index.html. Người mở địa chỉ chính có thể thấy trang báo '
+            'không tìm thấy.'
+        )
+    # Running inside the folder and naming it "." keeps its real name off the command line.
+    publish = ['pages', 'deploy', '.', '--project-name', project, '--branch', branch, '--commit-dirty=true']
+    run = job.wrangler(publish, folder, account)
+    if _project_missing(run, project):
+        create = ['pages', 'project', 'create', project, '--production-branch', 'main']
+        made = job.wrangler(create, folder, account)
+        if not made.ok:
+            return {**result, **made.report(), 'step': 'pages project create'}
+        result['project_created'] = True
+        run = job.wrangler(publish, folder, account)
+    return {**result, **_published(run)}
 
 
-def _timeout_param() -> dict:
-    return {"type": "number",
-            "description": "Số giây chờ lâu nhất. Mặc định 600, cao nhất 900."}
+# ---- Handing the jobs to NAOTA ----
 
 
-TOOL_SPECS = (
-    {
-        "name": "cf_deploy_check",
-        "handler": tool_deploy_check,
-        "min_mode": "readonly",
-        "emoji": "🔍",
-        "description": (
-            "Cloudflare Deploy: soát mọi thứ trước khi deploy, không thay đổi gì. Cho biết máy "
-            "có Node.js chưa, đang dùng kết nối Cloudflare nào, kết nối đó đã được deploy chưa, "
-            "và token vào được tài khoản nào (wrangler whoami). Thêm path để đọc luôn cấu hình "
-            "wrangler của dự án đó."),
-        "schema": {
-            "type": "object",
-            "properties": {
-                "account": _account_param(),
-                "timeout_s": _timeout_param(),
-                "path": {"type": "string",
-                         "description": "Không bắt buộc. Thư mục dự án, tính từ gốc bộ não."},
-            },
-        },
-    },
-    {
-        "name": "cf_worker_deploy",
-        "handler": tool_worker_deploy,
-        "min_mode": "full",
-        "emoji": "🚀",
-        "description": (
-            "Cloudflare Deploy: đưa một dự án Worker lên bằng 'wrangler deploy', kể cả trang "
-            "tĩnh chạy bằng Workers static assets. Thư mục phải nằm trong bộ não hoặc thư mục "
-            "làm việc đã thêm, và có wrangler.jsonc, wrangler.json hoặc wrangler.toml. Thấy "
-            "package.json mà chưa có node_modules thì tự cài thư viện trước. dry_run=true chỉ "
-            "đóng gói thử, không đưa lên. Bản deploy thật THAY NGAY bản đang chạy và cần kết "
-            "nối Cloudflare ở mức Toàn quyền."),
-        "schema": {
-            "type": "object",
-            "required": ["path"],
-            "properties": {
-                "path": {"type": "string", "description": "Thư mục dự án, tính từ gốc bộ não."},
-                "dry_run": {"type": "boolean",
-                            "description": "true thì chỉ đóng gói thử, không đưa lên."},
-                "env": {"type": "string",
-                        "description": "Không bắt buộc. Tên môi trường trong cấu hình (--env)."},
-                "install": {"type": "boolean",
-                            "description": ("Mặc định true. Đặt false để bỏ bước tự chạy npm "
-                                            "install.")},
-                "account": _account_param(),
-                "timeout_s": _timeout_param(),
-            },
-        },
-    },
-    {
-        "name": "cf_pages_deploy",
-        "handler": tool_pages_deploy,
-        "min_mode": "full",
-        "emoji": "🌐",
-        "description": (
-            "Cloudflare Deploy: đưa một thư mục web tĩnh đã dựng xong (HTML, CSS, ảnh) lên "
-            "Cloudflare Pages bằng 'wrangler pages deploy'. Nếu chưa có dự án Pages trùng tên "
-            "thì tự tạo mới. Nhánh khác 'main' chỉ tạo bản xem trước, trang chính giữ nguyên. "
-            "Cần kết nối Cloudflare ở mức Toàn quyền."),
-        "schema": {
-            "type": "object",
-            "required": ["path", "project_name"],
-            "properties": {
-                "project_name": {"type": "string",
-                                 "description": ("Tên dự án Pages, chỉ gồm chữ thường, chữ "
-                                                 "số và dấu gạch nối.")},
-                "path": {"type": "string",
-                         "description": "Thư mục có index.html, tính từ gốc bộ não."},
-                "branch": {"type": "string",
-                           "description": "Tên nhánh. Để trống là main, tức trang chính."},
-                "account": _account_param(),
-                "timeout_s": _timeout_param(),
-            },
-        },
-    },
-)
+def _failure(text: str) -> dict:
+    return {'ok': False, 'error': text}
+
+
+def _tool(work):
+    def perform(job: Job, args: dict, brain) -> str:
+        try:
+            result = work(job, args, Territory(brain))
+        except Stop as stop:
+            result = _failure(str(stop))
+        except Exception as exc:
+            # The name only: the message of an unforeseen error could quote anything.
+            result = _failure(f'Lỗi ngoài dự kiến ({type(exc).__name__}). Hãy thử lại sau ít phút.')
+        return json.dumps(job.clean(result), ensure_ascii=False)
+
+    async def handler(args, ctx):
+        args = args or {}
+        job = Job(_seconds(args.get('timeout_s')))
+        answer = concurrent.futures.Future()
+        context = contextvars.copy_context()
+
+        def in_thread():
+            text = context.run(perform, job, args, ctx.vault_root)
+            with contextlib.suppress(concurrent.futures.InvalidStateError):  # nobody waits any more
+                answer.set_result(text)
+
+        # Its own daemon thread: a deploy may take minutes, and the server's shared threads are few.
+        threading.Thread(target=in_thread, name='cloudflare-deploy', daemon=True).start()
+        try:
+            return await asyncio.wrap_future(answer)
+        finally:
+            job.cancelled.set()
+
+    return handler
+
+
+def _schema(required=(), **fields) -> dict:
+    fields['account'] = (
+        'string',
+        'Kết nối Cloudflare cần dùng: ghi tên hoặc mã của nó như trong danh sách kết nối. Bỏ trống là '
+        'kết nối mặc định.',
+    )
+    fields['timeout_s'] = (
+        'number',
+        'Số giây chờ cho cả việc này. Mặc định 600, ít nhất 30, tối đa 900.',
+    )
+    return {
+        'type': 'object',
+        'properties': {k: {'type': kind, 'description': text} for k, (kind, text) in fields.items()},
+        'required': list(required),
+    }
 
 
 def register(ctx):
-    for spec in TOOL_SPECS:
-        ctx.register_tool(name=spec["name"], description=spec["description"],
-                          handler=spec["handler"], schema=spec["schema"],
-                          min_mode=spec["min_mode"], emoji=spec["emoji"])
+    place = 'tính từ gốc bộ não, hoặc đường dẫn đầy đủ của thư mục làm việc ở trang Coding.'
+    ctx.register_tool(
+        'cf_deploy_check',
+        'Kiểm tra máy và tài khoản đã sẵn sàng đưa web lên Cloudflare chưa: Node.js, kết nối, mức '
+        'quyền, mã khóa thuộc tài khoản nào. Không thay đổi gì. Dùng trước lần đăng đầu tiên hoặc khi '
+        'đăng bị lỗi.',
+        _tool(inspect_machine),
+        schema=_schema(path=('string', f'Thư mục dự án muốn xem thử, {place} Có thể bỏ trống.')),
+        min_mode='readonly',
+    )
+    ctx.register_tool(
+        'cf_worker_deploy',
+        'Đưa một dự án Worker (thư mục có tệp cấu hình wrangler) lên Cloudflare. Bản mới thay bản đang '
+        'chạy cùng tên. dry_run=true chỉ đóng gói thử, không đăng. Chỉ nói đã xong khi ok là true.',
+        _tool(ship_worker),
+        schema=_schema(
+            ['path'],
+            path=('string', f'Thư mục dự án, {place}'),
+            env=('string', 'Tên môi trường khai trong tệp cấu hình. Bỏ trống là bản chính.'),
+            dry_run=('boolean', 'true: chỉ đóng gói thử, không đăng gì lên mạng.'),
+            install=('boolean', 'Tự cài các gói dự án cần khi chưa có. Mặc định true.'),
+        ),
+        min_mode='full',
+    )
+    ctx.register_tool(
+        'cf_pages_deploy',
+        'Đưa một thư mục web tĩnh (HTML, ảnh, CSS) lên Cloudflare Pages và trả về địa chỉ mở được. Dự '
+        'án chưa có thì tự tạo. Dự án đã có thì trang đang chạy bị thay. Chỉ nói đã xong khi ok là true.',
+        _tool(ship_pages),
+        schema=_schema(
+            ['path', 'project_name'],
+            path=('string', f'Thư mục chứa trang web đã làm xong, {place}'),
+            project_name=(
+                'string',
+                'Tên dự án Pages, cũng là phần đầu của địa chỉ web. Chữ không dấu, số, gạch ngang.',
+            ),
+            branch=('string', 'Bỏ trống để đăng bản chính. Ghi tên khác, ví dụ xem-thu, để có bản xem trước.'),
+        ),
+        min_mode='full',
+    )

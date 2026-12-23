@@ -2,12 +2,17 @@ format: naota-pack
 spec: 1
 id: naota.cloudflare-oauth
 version: 1.0.3
-name: {vi: "Cloudflare (đăng nhập web)"}
+name:
+  vi: "Cloudflare (đăng nhập)"
 description:
-  vi: "Chọn thẻ này khi bạn ngại tạo token. Đăng nhập một lần, tick những việc cho phép, rồi nhờ Naota lo DNS, cache hay xem lượt truy cập. Chỉ muốn xem số thì chỉ tick quyền đọc. Đổi ý thì nối lại và tick khác. Đường nối do Cloudflare làm."
+  vi: >-
+    Tên miền của shop đang trỏ về đâu, trang web có bao nhiêu lượt xem?
+    Nối Cloudflare bằng cách đăng nhập rồi hỏi NAOTA.
+    Bạn tự chọn cho NAOTA chỉ đọc hay được sửa. Không phải tạo và dán mã.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/cloudflare-oauth.json]
+  connectors:
+    - connectors/cloudflare-oauth.json

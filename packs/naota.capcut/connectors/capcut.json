@@ -1,31 +1,51 @@
 {
   "id": "capcut",
   "name": "CapCut",
-  "status": "beta",
-  "icon": "assets/capcut.png",
+  "description": "Kể ý tưởng bằng lời, NAOTA nhờ CapCut làm ảnh hoặc clip ngắn cho bài đăng, rồi bạn mở dự án trong CapCut để chỉnh tiếp. Làm ảnh, làm clip có thể trừ điểm (credit) trong tài khoản CapCut của bạn. Đang thử nghiệm.",
   "category": "Sáng tạo",
-  "description": "Tạo ảnh và video bằng AI của CapCut từ lời mô tả, và tìm template CapCut hợp với ý tưởng, qua máy chủ MCP do chính CapCut làm. Đăng nhập CapCut một lần bấm, không cần tạo app hay dán key. Cần biết: mỗi lần tạo sẽ trừ credit CapCut của bạn, CapCut không phục vụ khi mạng đặt ở Mỹ, và chưa nhận file tải từ máy lên để dựng.",
+  "icon": "assets/capcut.png",
+  "status": "beta",
   "transport": "http",
   "url": "https://www.capcut.com/api/external_mcp",
   "default_perm": "safe",
   "tool_meta": {
     "danger": [
-      "*subscription*", "*payment*", "*purchase*", "*billing*", "*remove*", "*delete*",
-      "*cancel*", "*publish*", "*share*"
+      "*subscription*",
+      "*payment*",
+      "*purchase*",
+      "*billing*",
+      "*remove*",
+      "*delete*",
+      "*cancel*",
+      "*publish*",
+      "*share*"
     ],
     "write": [
-      "*generate*", "*create*", "*upload*", "*export*", "*"
+      "*generate*",
+      "*create*",
+      "*upload*",
+      "*export*",
+      "*"
     ],
     "read": [
-      "get_*", "list_*", "search_*", "query_*", "poll_*", "check_*_status",
-      "capcut_get_*", "capcut_list_*", "capcut_search_*", "capcut_query_*", "capcut_poll_*"
+      "get_*",
+      "list_*",
+      "search_*",
+      "query_*",
+      "poll_*",
+      "check_*_status",
+      "capcut_get_*",
+      "capcut_list_*",
+      "capcut_search_*",
+      "capcut_query_*",
+      "capcut_poll_*"
     ]
   },
-  "risk": "CapCut dùng để TẠO nội dung. Mỗi lần tạo ảnh hoặc video là TRỪ lượt miễn phí hoặc credit trong tài khoản CapCut của bạn. CapCut có tự hỏi lại số credit trước khi trừ, nhưng câu hỏi đó nằm trong lời dặn cho mô hình AI, Naota không chặn được.\n\nMặc định để mức Ghi nháp: Naota tạo được nội dung ngay, còn các việc huỷ tác vụ, xoá và thanh toán thì bị chặn. Mua credit hay nâng gói chỉ làm được trên trang web CapCut, Naota không tự mua.\n\nNếu muốn Naota chỉ tìm template và xem kết quả, không tự tạo (để đỡ tốn credit), hãy hạ về Chỉ đọc. Muốn mở hết thì nâng lên Toàn quyền.\n\nTên các lệnh được lấy từ gói plugin chính thức mà CapCut làm cho Codex, nên Naota xếp quyền theo những tên đó. Kết nối này chưa được thử với tài khoản CapCut thật.",
   "auth": {
     "type": "oauth",
     "fields": [],
-    "guide_url": "https://www.capcut.com/tools/capcut-x-codex",
-    "guide": "Bấm Kết nối, đăng nhập tài khoản CapCut rồi cho phép.\n\nNaota tự đăng ký ứng dụng theo chuẩn OAuth của CapCut, nên bạn không cần tạo app hay dán key.\n\nĐiều quan trọng: CapCut chỉ nhận địa chỉ quay về là localhost hoặc 127.0.0.1. Naota chạy trên máy bạn thì cứ mở bằng http://localhost:7777. Naota chạy trên VPS bằng tên miền thì CapCut sẽ báo redirect URI is not allowed. Lúc đó, hãy đưa cổng của Naota về máy mình bằng SSH (ví dụ ssh -L 7777:localhost:7777 người-dùng@máy-chủ), rồi mở http://localhost:7777 và bấm Kết nối.\n\nCapCut không cho cấp quyền khi mạng của bạn đặt ở Mỹ. Tài khoản cần còn credit hoặc lượt miễn phí mới tạo được ảnh và video."
-  }
+    "guide_url": "https://www.capcut.com/help/how-to-use-credits",
+    "guide": "Bạn chỉ cần tài khoản CapCut đang dùng, không phải tìm hay dán mã khóa nào.\n\nBấm nút đăng nhập ở đây. Trang CapCut mở ra, bạn vào đúng tài khoản của tiệm rồi đồng ý cho NAOTA dùng.\n\nNAOTA đặt trên máy chủ thuê? Đăng nhập xong, trang cuối có thể báo không mở được. Đừng tắt trang đó. Nếu NAOTA hiện ô \"Địa chỉ trang hiện ra sau khi đăng nhập\", hãy chép trọn địa chỉ của trang lỗi, dán vào ô, rồi bấm \"Xong bước này\". Địa chỉ này dùng để vào tài khoản, đừng gửi cho ai.\n\nNối xong, thử hỏi: \"CapCut của tôi đang có những dự án nào?\". Câu này chỉ xem, không làm ra gì mới.\n\nTrước khi giao việc đầu tiên, bạn nhớ: kết nối này còn thử nghiệm, NAOTA chưa chạy thử đủ mọi việc trên tài khoản thật. Hãy bắt đầu bằng một ảnh thôi, rồi vào CapCut xem ảnh ra sao và bị trừ bao nhiêu điểm. Muốn NAOTA làm ảnh, làm clip thì kết nối phải ở mức Viết nháp.\n\nNếu không được:\n- CapCut báo khu vực chưa hỗ trợ: phần AI của CapCut chưa mở ở mọi nước, và CapCut có thể xét theo nơi đặt mạng. NAOTA nằm trên máy chủ ở nước ngoài thì có thể bị chặn dù bạn ở Việt Nam.\n- CapCut báo thiếu điểm: vào trang CapCut xem số điểm còn lại. Mua thêm hay không là do bạn quyết.\n- Có việc không làm được: gói và khu vực của tài khoản quyết định bạn dùng được gì.\n\nTrang mở từ đường dẫn bên cạnh giải thích cách CapCut trừ điểm."
+  },
+  "risk": "Điều dễ gặp nhất là tốn điểm. CapCut gọi điểm này là credit và trừ vào tài khoản của bạn khi làm ảnh, làm clip bằng AI. Làm lại nhiều lần thì có thể bị trừ nhiều lần. Hãy xem số điểm còn lại trước khi giao việc, và nói rõ cần mấy bản.\n\nQuyền của kết nối quyết định NAOTA có tiêu được điểm hay không. Vì vậy, nối xong thì xem quyền ngay, trước khi giao việc: mở kết nối CapCut, bấm \"Sửa quyền\". Mức có sẵn là Chỉ xem. Nâng lên Viết nháp là NAOTA đã có thể làm ảnh, làm clip và tiêu điểm của bạn. Chưa muốn tốn điểm thì để nguyên, khi nào cần làm clip hãy đổi.\n\nChọn mức nào?\n- Chỉ xem: hợp khi bạn chỉ muốn tìm lại dự án hoặc xem việc đang chạy tới đâu.\n- Viết nháp: NAOTA được làm ảnh, làm clip, sửa dự án và tải tệp của bạn lên CapCut. Tên là nháp nhưng vẫn làm thật trên CapCut và vẫn có thể tốn điểm.\n- Được làm hết: thêm cả việc đăng, chia sẻ, xóa, hủy và những việc dính tới gói cước, thanh toán, nếu CapCut mở các việc đó. Đa số tiệm không cần mức này. Muốn mua điểm hay đổi gói, bạn nên tự làm trên trang CapCut.\n\nTrước khi đăng, bạn hãy xem lại cả clip: đúng món hàng, đúng giá, đúng chữ chưa. Chỉ gửi lên ảnh và clip mà bạn có quyền dùng. Có mặt khách thì hỏi khách trước."
 }

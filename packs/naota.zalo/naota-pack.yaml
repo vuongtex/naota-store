@@ -1,38 +1,25 @@
-# Gói naota.zalo ("Zalo mở rộng"): các tool đi cùng kết nối Zalo của NAOTA.
-#
-# Bản thân kết nối Zalo và bước quét QR nằm trong LÕI Naota, vì đăng nhập bằng QR không khai qua gói được. Nên gói
-# này không có connector, chỉ có MỘT plugin là `zalo-extras`, lấp những chỗ MCP chuẩn còn thiếu: gửi ảnh và file,
-# tag người, ghi chú, nhắc hẹn và bình chọn trong nhóm, ĐỌC ẢNH người khác gửi, kết bạn. Mọi tool dùng lại CLI
-# naota-zalo với phiên đã quét QR (`server/zalo_cli.py` của lõi): không đăng nhập lần nữa, không gọi đi đâu ngoài
-# Zalo, trừ ChatGPT của chính người dùng khi cần tả ảnh.
-#
-# Người dùng nối Zalo xong thì Naota mời cài gói này.
-#
-# Từ 2.0.0: bốn plugin cũ (zalo-image, zalo-group, zalo-read-images, zalo-friend) đã gộp làm một, vì tính năng Zalo
-# nào cũng sinh thêm một plugin. Tính năng Zalo mới là một module trong `plugins/zalo-extras/`, không phải thư mục
-# plugin mới. Cập nhật gói thay cả thư mục gói, nên bốn plugin cũ tự mất; tên tool và mức quyền từng tool giữ nguyên.
 format: naota-pack
 spec: 1
-
 id: naota.zalo
 version: 2.0.5
-
 name:
   vi: Zalo mở rộng
   en: Zalo extras
 description:
-  vi: "Đi cùng kết nối Zalo: gửi ảnh và file, tag người trong nhóm, ghi chú, nhắc hẹn, bình chọn, đọc ảnh trong nhóm. Kết bạn: tìm theo số hoặc tên, gửi, nhận, từ chối, rút lời mời, đặt tên gợi nhớ. Cần Naota 1.0.0 trở lên và đã quét QR Zalo."
-  en: "Works with the Zalo connection: send photos and files, tag people, notes, reminders and polls, read group photos. Friends: find by phone or name, send, accept, reject and withdraw requests, set nicknames. Needs Naota 1.0.0 or newer and Zalo already scanned."
-
+  vi: >-
+    Giúp trợ lý làm được nhiều hơn trên Zalo của bạn: gửi ảnh và file, xem ảnh khách vừa gửi, gọi đúng tên người trong
+    nhóm, viết ghi chú nhóm, đặt nhắc hẹn, mở bình chọn, tìm người theo số điện thoại, kết bạn và đặt tên gợi nhớ. Bạn
+    chỉ cần nói bằng lời thường.
+  en: >-
+    Lets the assistant do more on your Zalo: send photos and files, look at photos customers just sent, tag the right
+    person in a group, write group notes, set reminders, open polls, find people by phone, handle friend requests and
+    nicknames. Just ask in plain words.
 author:
   name: Naota
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.zalo
-
-# Reading photos relies on `image_vision` from NAOTA core.
 compat:
   app: ">=1.0.0"
-
 provides:
   plugins:
     - plugins/zalo-extras

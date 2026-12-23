@@ -2,12 +2,18 @@ format: naota-pack
 spec: 1
 id: naota.google-sheets
 version: 1.0.4
-name: {vi: "Google Sheets"}
+name:
+  vi: "Google Sheets"
+  en: "Google Sheets"
 description:
-  vi: "Nhờ Naota \"ghi doanh thu hôm nay vào file tháng 12\" là nó điền giúp. Nó chỉ chạm tới thư mục Drive bạn đã chia sẻ cho nó, và có thể viết đè số cũ. Lần đầu phải tạo tài khoản máy (service account) trên Google Cloud rồi dán tệp khoá vào."
+  vi: |-
+    Bảng lịch giao hàng, danh sách khách đặt chỗ trong Google Sheets: bạn hỏi thì NAOTA tra, bạn giao thì NAOTA ghi thêm. Cần tạo một tệp khóa trên Google Cloud và chia sẻ thư mục chứa bảng.
+  en: |-
+    Ask NAOTA to look things up in your Google Sheets, such as a delivery run or a guest list, or have it fill in rows for you. You need a key file from Google Cloud and a shared Drive folder.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/google-sheets.json]
+  connectors:
+    - connectors/google-sheets.json

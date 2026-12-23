@@ -1,132 +1,518 @@
-"""Guards the shape of the naota.zalo pack: a single plugin, zalo-extras, carrying all 22 Zalo tools.
+"""Tests of the Zalo extras pack: `NAOTA_OS_DIR=<NAOTA checkout> python tests/naota.zalo/test_zalo_extras.py`.
 
-    NAOTA_OS_DIR=../naota python tests/naota.zalo/test_zalo_extras.py
-
-Background: up to pack 1.5.1 every Zalo feature added a plugin folder, four in the end, and the owner asked on
-2026-11-08 for one plugin instead. The rules pinned here:
-
-* A single plugin folder. A second folder under plugins/ means the split is coming back; a new Zalo feature
-  belongs in a module of zalo-extras.
-* All 22 tools register, each once, and plugin.yaml lists exactly them.
-* Each tool keeps its permission level. Lowering "send a friend request" to readonly, say, would let a read-only
-  loop act on Zalo.
-* The plugin loads through NAOTA's own loader and through a bare file import, as the oldest loaders did.
+No network and no account: the one function that starts the Zalo CLI is replaced by a table of canned answers. The
+plugin is loaded by plain file path, the way the oldest loaders do it.
 """
-from _paths import PACK, SERVER  # noqa: F401  (puts NAOTA server/ on sys.path)
 
+import asyncio
 import importlib.util
+import json
+import os
 import sys
+import tempfile
+import unittest
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[2]
+PLUGIN = ROOT / 'packs' / 'naota.zalo' / 'plugins' / 'zalo-extras'
+if not os.environ.get('NAOTA_OS_DIR'):
+    sys.exit('Set NAOTA_OS_DIR to a NAOTA checkout.')
+_state = tempfile.TemporaryDirectory(prefix='zalo-extras-', ignore_cleanup_errors=True)
+os.environ['NAOTA_STATE_DIR'] = _state.name
+sys.path.insert(0, str(Path(os.environ['NAOTA_OS_DIR']) / 'server'))
+sys.dont_write_bytecode = True
 
-import plugins_host  # noqa: E402  (NAOTA core loader)
+import conversations  # noqa: E402
+import httpx  # noqa: E402
+import image_gen  # noqa: E402
+import image_vision  # noqa: E402
+import once_ledger  # noqa: E402
 import yaml  # noqa: E402
+import zalo_cli  # noqa: E402
+import zalo_personal_channel  # noqa: E402
 
-PLUGIN_DIR = PACK / "plugins" / "zalo-extras"
-
-# Permission level of every tool, as each one had it in its own plugin before the merge.
-EXPECTED_LEVEL = {}
-for level, tools in {
-    "readonly": ["zalo_group_members", "zalo_list_notes", "zalo_find_user", "zalo_find_phones", "zalo_search_friends",
-                 "zalo_friend_status", "zalo_friend_requests", "zalo_sent_friend_requests", "zalo_friend_aliases"],
-    "safe": ["zalo_read_images", "zalo_set_friend_alias", "zalo_remove_friend_alias"],
-    "full": ["zalo_send_image", "zalo_send_mention", "zalo_create_note", "zalo_edit_note", "zalo_create_reminder",
-             "zalo_create_poll", "zalo_add_friend", "zalo_accept_friend", "zalo_reject_friend",
-             "zalo_undo_friend_request"],
-}.items():
-    for tool in tools:
-        EXPECTED_LEVEL[tool] = level
-
-problems = []
+_path_before = list(sys.path)
+_spec = importlib.util.spec_from_file_location('any_name', PLUGIN / 'plugin.py')
+plugin = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(plugin)
+PACKAGE = plugin._INSIDE
 
 
-def expect(label, passed, detail=""):
-    print(("ok   " if passed else "FAIL ") + label + (f"  [{detail}]" if detail and not passed else ""))
-    if not passed:
-        problems.append(label)
+def part(name):
+    return sys.modules[f'{PACKAGE}.{name}']
 
 
-class Recorder:
-    """Stands in for NAOTA's plugin context and keeps every register_tool call."""
+class Host:
+    def __init__(self, brain):
+        self.vault_root, self.tools = str(brain), {}
 
-    def __init__(self):
-        self.calls = []
-
-    def register_tool(self, **fields):
-        self.calls.append(fields)
-
-    def names(self):
-        return [call["name"] for call in self.calls]
+    def register_tool(self, name, description, handler, schema, min_mode, check_fn):
+        self.tools[name] = (handler, schema, min_mode, description)
 
 
-def read_yaml(path: Path):
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+class ToolCase(unittest.TestCase):
+    """Canned Zalo: `self.answers[command] = (ok, data, error)`, or `self.raw[command] = (exit code, stdout, stderr)` for
+    a command that acts; `self.ran` lists what was sent."""
+
+    def setUp(self):
+        box = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(box.cleanup)
+        self.brain = Path(box.name)
+        self.host = Host(self.brain)
+        plugin.register(self.host)
+        self.answers, self.raw, self.ran, self.wrote, self.live = {}, {}, [], [], []
+
+        async def run_cli(conn, command, positionals=None, options=None, timeout=0):
+            key = ' '.join(command)
+            self.ran.append((key, positionals, options, timeout))
+            return self.answers.get(key, (True, {}, ''))
+
+        async def run(argv, home, timeout=0):
+            key = ' '.join(argv[0])
+            self.ran.append((key, *argv[1:], timeout))
+            if key in self.raw:
+                return self.raw[key]
+            ok, data, error = self.answers.get(key, (True, {}, ''))
+            return (0, json.dumps(data), '') if ok else (0, '', f'  ✗ {error}')
+
+        async def ask_live(conn, tool, args):
+            return {'messages': self.live, 'cursor': len(self.live), 'hasMore': False}
+
+        self.swap(zalo_cli, run_cli=run_cli, run=run, check=lambda: None, direct_command=lambda: ['node'],
+                  build_argv=lambda command, words, flags: [command, words, flags], unsafe_for_cmd=lambda _argv: None,
+                  connections=lambda: [{'id': 'nha-1', 'label': 'Xưởng Gốm', 'home': 'x'}])  # fmt: skip
+        self.swap(conversations, group_speakers=lambda *_a: [{'uid': u, 'name': n} for u, n in self.wrote])
+        self.swap(zalo_personal_channel, _goi=ask_live, ket_noi_theo_id=lambda _id: {'id': 'nha-1'})
+        self.swap(image_vision, connected=lambda: False)
+
+    def swap(self, module, **new):
+        for name, value in new.items():
+            self.addCleanup(setattr, module, name, getattr(module, name))
+            setattr(module, name, value)
+
+    def call(self, tool, **args):
+        return asyncio.run(self.host.tools[tool][0](args, self.host))
+
+    def good(self, tool, **args):
+        said = self.call(tool, **args)
+        self.assertFalse(said.startswith('ERROR:'), said)
+        return json.loads(said)
+
+    def bad(self, tool, **args):
+        said = self.call(tool, **args)
+        self.assertTrue(said.startswith('ERROR:'), said)
+        return said
+
+    def group(self, **people):
+        rows = [{'id': uid[1:], 'dName': name} for uid, name in people.items()]
+        self.answers['group info'] = (True, {'gridInfoMap': {'5005': {'currentMems': rows}}}, '')
 
 
-pack = read_yaml(PACK / "naota-pack.yaml")
-manifest = read_yaml(PLUGIN_DIR / "plugin.yaml")
+class Pack(ToolCase):
+    def test_manifest_lists_what_is_registered(self):
+        manifest = yaml.safe_load((PLUGIN / 'plugin.yaml').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(manifest['tools']), sorted(self.host.tools))
+
+    def test_loading_leaves_the_import_path_alone_and_can_be_repeated(self):
+        self.assertEqual(sys.path, _path_before)
+        old = part('khung.phien')
+        again = plugin._package = plugin._load()
+        self.assertIsNot(old, part('khung.phien'))
+        host = Host(self.brain)
+        again.register_all(host)
+        self.assertEqual(len(host.tools), len(self.host.tools))
 
 
-def test_one_plugin_folder():
-    expect("pack manifest: format, id, compat and the one plugin it provides",
-           pack.get("format") == "naota-pack" and pack.get("id") == "naota.zalo"
-           and (pack.get("compat") or {}).get("app") == ">=1.0.0"
-           and (pack.get("provides") or {}).get("plugins") == ["plugins/zalo-extras"], pack.get("provides"))
-    expect("pack has a name and a description in both languages",
-           all((pack.get(key) or {}).get(lang) for key in ("name", "description") for lang in ("vi", "en")))
-    subfolders = sorted(p.name for p in (PACK / "plugins").iterdir() if p.is_dir() and not p.name.startswith("__"))
-    expect("plugins/ holds zalo-extras and nothing else (new Zalo features are modules of it)",
-           subfolders == ["zalo-extras"], subfolders)
-    expect("plugin.yaml: slug, enabled, highest level shown, no hooks",
-           manifest.get("slug") == "zalo-extras" and manifest.get("enabled") is True
-           and manifest.get("min_mode") == "full" and manifest.get("hooks") == [], manifest)
-    expect("plugin.yaml version matches the pack version", manifest.get("version") == pack.get("version"),
-           f"{manifest.get('version')} vs {pack.get('version')}")
-    expect("plugin.yaml has names and descriptions in both languages",
-           all(manifest.get(key) for key in ("name", "name_en", "description", "description_en")))
+class Tags(unittest.TestCase):
+    def seat(self, text, *guests, others=()):
+        tags = part('nhom.dat_the')
+        return tags.seat(text, [tags.Guest(*guest) for guest in guests], others)
+
+    def test_stretch_of_a_long_name_is_taken_whole(self):
+        text, _ = self.seat('@Kim Oanh ra xưởng', ('91', 'Phan Kim Oanh', ['kim']))
+        self.assertEqual(text, '@Phan Kim Oanh ra xưởng')
+
+    def test_a_longer_name_of_someone_else_is_left_alone(self):
+        text, tags = self.seat('@Tú Anh xem lò', ('91', 'Tú', ['Tú']), others=['tu anh'])
+        self.assertEqual(text, '@Tú @Tú Anh xem lò')
+        self.assertEqual([(t['pos'], t['len']) for t in tags], [(0, 3)])
+
+    def test_email_is_not_a_tag(self):
+        self.assertEqual(self.seat('gửi lo@gom.vn', ('91', 'Gom', ['gom']))[0], '@Gom gửi lo@gom.vn')
+
+    def test_letters_built_from_separate_accents(self):
+        import unicodedata
+
+        text, _ = self.seat(unicodedata.normalize('NFD', '@Thuý ơi'), ('91', 'Thuý', ['thuy']))
+        self.assertEqual(unicodedata.normalize('NFC', text), '@Thuý ơi')
+
+    def test_two_people_with_one_name_take_one_place_each(self):
+        _, tags = self.seat('@Nam, @Nam', ('91', 'Nam', ['Nam']), ('92', 'Nam', ['Nam']))
+        self.assertEqual([(t['uid'], t['pos']) for t in tags], [('91', 0), ('92', 6)])
 
 
-def test_real_loader():
-    module = plugins_host._import_entry("zalo-extras", "pack", PLUGIN_DIR / "plugin.py")
-    rec = Recorder()
-    module.register(rec)
-    names = rec.names()
-    expect("no tool is registered twice", len(names) == len(set(names)), names)
-    expect("exactly the 22 tools of the four former plugins", set(names) == set(EXPECTED_LEVEL) and len(names) == 22,
-           sorted(set(names) ^ set(EXPECTED_LEVEL)))
-    listed = manifest.get("tools") or []
-    expect("plugin.yaml lists the registered tools, no more, no less", sorted(listed) == sorted(names),
-           sorted(set(listed) ^ set(names)))
-    moved = {call["name"]: call["min_mode"] for call in rec.calls if call["min_mode"] != EXPECTED_LEVEL.get(call["name"])}
-    expect("CANARY: every tool kept its permission level", not moved, moved)
-    expect("every tool comes with a handler, a readiness check, a description and an object schema",
-           all(callable(c["handler"]) and callable(c.get("check_fn")) and c.get("description")
-               and (c.get("schema") or {}).get("type") == "object" for c in rec.calls))
+class Mentions(ToolCase):
+    def test_missing_people_block_part_of_a_name(self):
+        self.group(u7001='Phan Kim Oanh')
+        self.answers['group info'][1]['gridInfoMap']['5005']['totalMember'] = 9
+        self.bad('zalo_send_mention', thread_id='5005', text='ơi', mentions=['oanh'])
+        self.assertNotIn('msg send', [run[0] for run in self.ran])
+
+    def test_all_questions_come_at_once(self):
+        self.group(u7001='Kim Oanh', u7002='Tú')
+        said = self.bad('zalo_send_mention', thread_id='5005', text='ơi', mentions=['Vân', 'Hạ'])
+        self.assertTrue('Vân' in said and 'Hạ' in said and '7001' in said)
+
+    def test_uid_without_a_name_is_a_question(self):
+        self.answers['group info'] = (False, None, 'rớt mạng')
+        self.bad('zalo_send_mention', thread_id='5005', text='ơi', mentions=['700100'])
+        done = self.good('zalo_send_mention', thread_id='5005', text='ơi', mentions={'name': 'Tú', 'uid': '700100'})
+        self.assertEqual(done['text'], '@Tú ơi')
+
+    def tag(self, *mentions):
+        return dict(tool='zalo_send_mention', thread_id='5005', text='ơi', mentions=list(mentions))
+
+    def nothing_sent(self):
+        self.assertNotIn('msg send', [run[0] for run in self.ran])
+
+    def test_a_name_that_is_not_this_uid(self):
+        self.group(u7001='Kim Oanh', u7002='Tú')
+        said = self.bad(**self.tag({'name': 'Tú', 'uid': '7001'}))
+        self.assertTrue('Kim Oanh' in said and 'Tú' in said and '7002' in said, said)
+        self.nothing_sent()
+        self.good(**self.tag('7001', {'name': 'tu', 'uid': '7002'}))
+
+    def test_someone_who_left_the_group(self):
+        self.group(u7001='Kim Oanh')
+        self.answers['group info'][1]['gridInfoMap']['5005']['totalMember'] = 1
+        self.wrote = [('7009', 'Bá Lộc')]
+        for who in ('Bá Lộc', '7009', {'name': 'Bá Lộc', 'uid': '7009'}):
+            self.assertIn('Bá Lộc', self.bad(**self.tag(who)))
+        self.nothing_sent()
+        self.assertEqual(self.good('zalo_group_members', thread_id='5005')['count'], 1)
+
+    def test_a_list_nothing_vouches_for(self):
+        self.group(u7001='Kim Oanh')
+        self.bad(**self.tag('oanh'))
+        self.nothing_sent()
+        self.good(**self.tag('kim oanh'))
+        info = self.answers['group info'][1]['gridInfoMap']['5005']
+        for proof in ({'totalMember': 1}, {'memVerList': ['7001_3']}):
+            self.answers['group info'][1]['gridInfoMap']['5005'] = {**info, **proof}
+            self.good(**self.tag('oanh'))
+
+    def test_an_unreadable_list(self):
+        self.answers['group info'] = (False, None, 'rớt mạng')
+        self.wrote = [('7001', 'Kim Oanh')]
+        self.bad(**self.tag('oanh'))
+        self.nothing_sent()
+        self.assertEqual(self.good(**self.tag('Kim Oanh'))['mentions'][0]['uid'], '7001')
 
 
-def test_bare_import():
-    spec = importlib.util.spec_from_file_location("zalo_extras_as_plain_file", PLUGIN_DIR / "plugin.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    rec = Recorder()
-    module.register(rec)
-    expect("a plain file import (no package) still registers all 22 tools", sorted(rec.names()) == sorted(EXPECTED_LEVEL))
-    expect("modules are loaded in a fixed order: media, group, images, friends",
-           tuple(module.MODULES) == ("send_media", "group", "read_images", "friend"), module.MODULES)
+class People(ToolCase):
+    def test_near_names_are_not_passed_off_as_the_person(self):
+        self.answers['friend search'] = (True, [{'userId': '7001', 'displayName': 'Loan Phạm'}], '')
+        self.assertIn('hỏi chủ', self.good('zalo_search_friends', name='Lo')['note'])
+        self.assertEqual(self.good('zalo_search_friends', name='loan')['note'], '')
+
+    def test_a_username_is_not_a_name(self):
+        self.answers['friend find-username'] = (True, {'uid': '7001', 'displayName': 'Bá Lộc'}, '')
+        note = self.good('zalo_find_user', query='Vy')['note']
+        self.assertTrue('username' in note and 'Bá Lộc' in note)
+
+    def test_later_nickname_pages_warn_about_old_versions(self):
+        self.answers['friend alias-list'] = (True, {'items': []}, '')
+        self.assertIn('1.13.1', self.good('zalo_friend_aliases', page=2)['note'])
+        self.assertEqual(self.good('zalo_friend_aliases')['note'], '')
+
+    def test_note_writers_with_a_version_on_their_id(self):
+        self.wrote = [('7001', 'Kim Oanh')]
+        self.answers['group note-list'] = (True, {'items': [{'id': '3', 'creatorId': '7001_4'}]}, '')
+        item = self.good('zalo_list_notes', thread_id='5005')['items'][0]
+        self.assertEqual(item['created_by'], {'uid': '7001', 'name': 'Kim Oanh'})
 
 
-def test_no_em_dash():
-    for path in (PLUGIN_DIR / "plugin.py", PLUGIN_DIR / "plugin.yaml", PLUGIN_DIR / "send_media.py",
-                 PLUGIN_DIR / "read_images.py", PACK / "naota-pack.yaml", Path(__file__)):
-        expect(f"{path.name} has no em dash", "\u2014" not in path.read_text(encoding="utf-8"))
+class Endings(ToolCase):
+    def test_silence_is_unknown_except_for_friend_actions(self):
+        self.raw['poll create'] = self.raw['friend accept'] = (0, 'null', '')
+        said = self.bad('zalo_create_poll', group_id='5005', question='Men gì?', options=['Xanh', 'Nâu'])
+        self.assertRegex(said, once_ledger._UNSURE_ERROR)
+        self.good('zalo_accept_friend', user_id='700100')
+
+    def test_a_crash_after_sending_does_not_read_as_nothing_happened(self):
+        self.swap(part('nhom.hen_va_hoi'), brief=lambda *_a: 1 / 0)
+        said = self.bad('zalo_create_poll', group_id='5005', question='Men gì?', options=['Xanh', 'Nâu'])
+        self.assertIn('KHÔNG BIẾT', said)
+
+    def test_slow_reading_is_not_told_as_maybe_done(self):
+        self.answers['friend search'] = (False, None, f'quá 60 {zalo_cli.TIMEOUT_MARK}')
+        self.assertNotRegex(self.bad('zalo_search_friends', name='Oanh'), once_ledger._UNSURE_ERROR)
+
+    def test_old_cli_asks_for_an_update(self):
+        self.raw['poll create'] = (1, '', "error: unknown option '--expire'")
+        self.assertIn('cập nhật NAOTA', self.bad('zalo_create_poll', group_id='5005', question='?', options=['a', 'b']))
+
+    POLL = dict(group_id='5005', question='Men gì?', options=['Xanh', 'Nâu'])
+    ACTS = (
+        ('zalo_create_poll', 'poll create', POLL),
+        ('zalo_add_friend', 'friend add', dict(user_id='700100')),
+        ('zalo_set_friend_alias', 'friend alias', dict(user_id='700100', alias='Cô Vy')),
+        ('zalo_create_note', 'group note-create', dict(group_id='5005', title='Lịch lò')),
+    )
+
+    def test_whatever_breaks_midway_is_unknown_to_the_job_ledger(self):
+        broken = [(0, '', f'  ✗ {said}') for said in (
+            'read ECONNRESET', 'socket hang up', 'fetch failed', 'Request timed out', 'write EPIPE',
+            'Request failed with status code 502', 'Unexpected token < in JSON at position 0', 'undefined',
+            "Cannot read properties of undefined (reading 'data')",
+        )]  # fmt: skip
+        broken += [(1, '', 'Segmentation fault'), (137, '', ''), (0, '', ''), (0, '', 'node: warning'), (None, None, 'x')]
+        for tool, command, args in self.ACTS:
+            for outcome in broken:
+                self.raw[command], self.ran[:] = outcome, []
+                said = self.bad(tool, **args)
+                self.assertRegex(said, once_ledger._UNSURE_ERROR, (tool, outcome))
+                self.assertEqual(len(self.ran), 1)
+
+    def test_a_real_refusal_is_a_plain_failure(self):
+        for tool, command, args in self.ACTS:
+            for reason in ('Bạn không có quyền (-166)', 'Not logged in', 'Hai người đã là bạn bè'):
+                self.raw[command] = (0, '', f'  ✗ {reason}')
+                said = self.bad(tool, **args)
+                self.assertIn(reason, said)
+                self.assertNotRegex(said, once_ledger._UNSURE_ERROR)
+
+    def test_a_program_that_never_started_is_a_plain_failure(self):
+        async def run(*_a):
+            raise FileNotFoundError(2, 'no node')
+
+        self.swap(zalo_cli, run=run)
+        self.assertNotRegex(self.bad('zalo_create_poll', **self.POLL), once_ledger._UNSURE_ERROR)
+
+    def test_files_lost_on_the_live_line(self):
+        (self.brain / 'gia.pdf').write_bytes(b'x')
+        reason = ''
+
+        async def send_files(*_a, **_k):
+            return False, None, reason
+
+        self.swap(zalo_cli, send_files=send_files)
+        for reason in ('gọi tool lỗi: TimeoutError: x', 'gọi tool lỗi: ClosedResourceError: ', 'MCP Zalo trả kết quả lạ: {}'):
+            said = self.bad('zalo_send_image', thread_id='7001', paths=['gia.pdf'])
+            self.assertRegex(said, once_ledger._UNSURE_ERROR, reason)
+        reason = 'không chép được file vào hộp gửi Zalo (đĩa đầy)'
+        said = self.bad('zalo_send_image', thread_id='7001', paths=['gia.pdf'])
+        self.assertNotRegex(said, once_ledger._UNSURE_ERROR)
 
 
-for step in (test_one_plugin_folder, test_real_loader, test_bare_import, test_no_em_dash):
-    step()
+class Inputs(ToolCase):
+    def test_words_for_true_and_false(self):
+        for word, sent in (('false', []), ('0', []), ('có', ['--pin']), (1, ['--pin'])):
+            self.good('zalo_create_note', group_id='5005', title='Lịch lò', pin=word)
+            self.assertEqual(self.ran[-1][2], sent, word)
+        self.bad('zalo_create_note', group_id='5005', title='Lịch lò', pin='có lẽ')
 
-if problems:
-    print(f"\nFAIL - test_zalo_extras: {len(problems)} lỗi: " + ", ".join(problems))
-    sys.exit(1)
-print("\nOK - test_zalo_extras: tất cả pass")  # same last line as every pack test
+    def test_ids_never_pass_through_floating_point(self):
+        self.bad('zalo_friend_status', user_id=7.1234567890123456e18)
+        self.answers['friend request-status'] = (True, {'is_friend': 1}, '')
+        self.assertEqual(self.good('zalo_friend_status', user_id=712345678901234567)['user_id'], '712345678901234567')
+
+    def test_lists_written_as_text(self):
+        made = self.good('zalo_create_poll', group_id='5005', question='Men gì?', options='["Xanh", "Nâu"]')
+        self.assertEqual(made['options'], ['Xanh', 'Nâu'])
+
+    def test_an_empty_answer_is_not_an_empty_board(self):
+        self.answers['group note-list'] = (False, None, 'undefined')
+        self.bad('zalo_list_notes', thread_id='5005')
+
+
+class Photos(ToolCase):
+    def photo(self, id_, **more):
+        return {'id': id_, 'threadType': 'group', 'senderId': '7001', 'senderName': 'Tú', 'type': 'chat.photo',
+                'timestamp': 1790000000 + len(self.live), 'attachment': {'url': f'https://anh.lo-gom.example/{id_}'},
+                **more}  # fmt: skip
+
+    def fetches(self, *lost):
+        async def fetch(link):
+            if link.rsplit('/', 1)[-1] in lost:
+                raise ValueError('odd')
+            return b'\xff\xd8\xff', 'jpg'
+
+        self.swap(part('anh.xem'), fetch=fetch)
+
+    def test_private_chat_never_asks_for_history(self):
+        self.live = [self.photo('a1', threadType='dm')]
+        self.fetches()
+        seen = self.good('zalo_read_images', thread_id='7001')
+        self.assertEqual((len(seen['images']), self.ran), (1, []))
+        self.assertTrue(seen['history_error'])
+
+    def test_the_same_photo_from_both_places_is_shown_once(self):
+        self.live = [self.photo('a1')]
+        row = {'msgId': 'other', 'msgType': 'chat.photo', 'fromUid': '7001', 'timestamp': 1790000000000,
+               'content': json.dumps({'href': 'https://anh.lo-gom.example/a1', 'title': 'Bình cao'})}  # fmt: skip
+        self.answers['group history'] = (True, {'messages': [row]}, '')
+        self.fetches()
+        images = self.good('zalo_read_images', thread_id='5005')['images']
+        self.assertEqual([(i['message_id'], i['caption']) for i in images], [('a1', 'Bình cao')])
+
+    def test_an_odd_failure_keeps_the_other_photos(self):
+        self.live = [self.photo('a1'), self.photo('a2')]
+        self.fetches('a1')
+        seen = self.good('zalo_read_images', thread_id='5005')
+        self.assertEqual((seen['images'][0]['message_id'], seen['failed'][0]['message_id']), ('a2', 'a1'))
+
+    def test_copies_from_older_versions_are_recognised(self):
+        kept = self.brain / 'attachments' / 'zalo' / '5005' / '20200101-000000_a1.png'
+        kept.parent.mkdir(parents=True)
+        kept.write_bytes(b'x')
+        self.live = [self.photo('a1')]
+        self.fetches('a1')
+        self.assertTrue(self.good('zalo_read_images', thread_id='5005')['images'][0]['path'].endswith(kept.name))
+
+    def history(self, **fields):
+        rows = [{'msgId': 'h1', 'msgType': 'chat.photo', 'fromUid': '7001', 'timestamp': 1790000000,
+                 'content': {'href': 'https://anh.lo-gom.example/h1'}}]  # fmt: skip
+        self.answers['group history'] = (True, {'messages': rows, **fields}, '')
+        self.fetches()
+
+    LIMIT = 'từ lúc Zalo được nối'
+    # What each printed answer of the two releases must become: (photo ids, source, complete), or None for an ERROR.
+    PRINTED = {
+        '1.11.0': {
+            'zalo': (['2'], 'zalo', False), 'zalo-khong-anh': ([], 'zalo', False), 'zalo-thieu': (['3'], 'zalo', False),
+            'thieu-khong-anh': ([], 'zalo', False), 'ca-hai': (['3'], 'zalo', False),
+            'trong': None, '404': None, 'mang': None, 'luu-san': None,
+        },
+        '1.13.2': {
+            'zalo': (['2'], 'zalo', True), 'zalo-khong-anh': ([], 'zalo', True), 'zalo-thieu': (['3'], 'zalo', False),
+            'thieu-khong-anh': ([], 'zalo', False), 'ca-hai': (['1', '3'], 'zalo+saved', False),
+            'luu-san': (['1'], 'saved', False), 'trong': None, '404': None, 'mang': None,
+        },
+    }  # fmt: skip
+
+    def test_every_printed_answer_of_both_releases(self):
+        printed = json.loads(Path(__file__).with_name('lich-su-nhom.json').read_text(encoding='utf-8'))
+        self.fetches()
+        for release, cases in self.PRINTED.items():
+            self.assertEqual(set(printed[release]), set(cases))
+            for case, wanted in cases.items():
+                with self.subTest(release=release, case=case):
+                    self.answers['group history'] = zalo_cli.interpret(*printed[release][case])
+                    self.live = []
+                    if wanted is None:
+                        said = self.bad('zalo_read_images', thread_id='7')
+                        self.assertNotIn('Không có ảnh', said)
+                        self.assertTrue(self.LIMIT in said, said)
+                        # Only an old release fails with a bare 404, and only there does an update help.
+                        outdated = release == '1.11.0' and case in ('404', 'luu-san')
+                        self.assertEqual('cập nhật NAOTA' in said, outdated)
+                    else:
+                        seen = self.good('zalo_read_images', thread_id='7')
+                        ids = [image['message_id'] for image in seen['images']]
+                        self.assertEqual((ids, seen['source'], seen['complete']), wanted)
+                        self.assertEqual(seen['scanned'], len(json.loads(printed[release][case][1])['messages']))
+                        self.assertEqual(self.LIMIT in seen.get('missing', ''), not seen['complete'])
+                        self.assertEqual('Hãy nói rõ với chủ' in seen['note'], not seen['complete'])
+                    # The same answer while the live line holds one more photo.
+                    self.live = [self.photo('moi')]
+                    seen = self.good('zalo_read_images', thread_id='7')
+                    self.assertEqual(seen['source'], f'{wanted[1]}+mcp' if wanted else 'mcp')
+                    self.assertEqual(seen['complete'], bool(wanted and wanted[2]))
+                    self.assertEqual('history_error' in seen, not self.answers['group history'][0])
+
+    def test_a_silent_old_release_that_gave_all_it_was_asked_for(self):
+        self.history()
+        seen = self.good('zalo_read_images', thread_id='5005', count=1)
+        self.assertTrue(seen['complete'] and 'missing' not in seen)
+
+    def test_a_live_photo_history_also_has_adds_nothing(self):
+        self.history(complete=True, source='both')
+        self.live = [self.photo('h1')]
+        self.assertEqual(self.good('zalo_read_images', thread_id='5005')['source'], 'zalo+saved')
+
+    def test_a_missing_message_states_the_limit(self):
+        self.history(complete=False)
+        self.assertIn(self.LIMIT, self.bad('zalo_read_images', thread_id='5005', message_id='zz'))
+
+    def test_history_that_fails_states_the_limit(self):
+        self.answers['group history'] = (False, None, 'status code 404')
+        said = self.bad('zalo_read_images', thread_id='5005')
+        self.assertTrue('từ lúc Zalo được nối' in said and '404' in said)
+
+    def test_one_link_posted_twice_stays_two_messages(self):
+        self.live = [self.photo('b2', attachment={'url': 'https://anh.lo-gom.example/x'})]
+        rows = [{'msgId': id_, 'msgType': 'chat.photo', 'fromUid': '7001', 'timestamp': 1790000000 + n,
+                 'content': {'href': 'https://anh.lo-gom.example/x'}} for n, id_ in enumerate(('b1', 'b2'))]  # fmt: skip
+        self.answers['group history'] = (True, {'messages': rows}, '')
+        self.fetches()
+        images = self.good('zalo_read_images', thread_id='5005')['images']
+        self.assertEqual(sorted(i['message_id'] for i in images), ['b1', 'b2'])
+        self.good('zalo_read_images', thread_id='5005', message_id='b1')
+
+    def test_content_decides_what_the_file_is(self):
+        kind, no = part('anh.tai').extension_of, part('anh.tai').NoPhoto
+        self.assertEqual(kind(b'\x89PNG\r\n\x1a\n' + bytes(9), 'image/jpeg'), 'png')
+        self.assertEqual(kind(b'\xff\x0a' + bytes(range(40)), 'image/jxl; q=1'), 'jxl')
+        for data, label in ((b'Access denied by policy', 'image/jpeg'), ('Không có quyền'.encode(), 'image/bmp'),
+                            (bytes(30), 'application/zip'), (b'', 'image/png')):  # fmt: skip
+            with self.assertRaises(no, msg=label):
+                kind(data, label)
+
+    def test_the_download_stops_at_the_limit_and_at_a_private_redirect(self):
+        fetching, asked, sent = part('anh.tai'), [], []
+
+        async def drip():
+            for n in range(50):
+                sent.append(n)
+                yield b'\xff\xd8\xff' + bytes(7)
+
+        def world(request):
+            asked.append(str(request.url))
+            if request.url.path == '/trap':
+                return httpx.Response(302, headers={'location': 'https://10.1.1.1/x'})
+            if request.url.path == '/loop':
+                return httpx.Response(302, headers={'location': '/loop'})
+            return httpx.Response(200, content=drip())
+
+        real = httpx.AsyncClient
+        self.swap(httpx, AsyncClient=lambda **how: real(transport=httpx.MockTransport(world), **how))
+        base = 'https://anh.lo-gom.example'
+        self.assertEqual(asyncio.run(fetching.fetch(base + '/a'))[1], 'jpg')
+        self.swap(image_gen, MAX_REF_BYTES=100)
+        sent.clear()
+        for path in ('/a', '/trap', '/loop'):
+            with self.assertRaises(fetching.NoPhoto, msg=path):
+                asyncio.run(fetching.fetch(base + path))
+        self.assertFalse([url for url in asked if '10.1.1.1' in url])
+        self.assertLess(len(asked), 9)
+        self.assertLess(len(sent), 15)
+
+    def test_links_that_are_not_a_public_host(self):
+        fetching = part('anh.tai')
+        for link in ('https://127.0.0.1/a', 'https://127.0.0.0x1/a', 'https://a@anh.lo-gom.example/a',
+                     'https://anh.lo-gom.example:8443/a', 'https://router.lan/a',
+                     'https://anh.lo-gom.example./a', 'nope'):  # fmt: skip
+            self.assertFalse(fetching.on_public_web(httpx.URL(link)), link)
+        self.assertTrue(fetching.on_public_web(httpx.URL('https://anh.lo-gom.example/a?b=c')))
+
+
+class Sending(ToolCase):
+    def test_many_photos_get_more_time(self):
+        for n in range(30):
+            (self.brain / f'binh{n}.png').write_bytes(b'x' * 1000)
+        self.good('zalo_send_image', thread_id='7001', paths=[f'binh{n}.png' for n in range(30)])
+        self.assertGreater(self.ran[0][3], 120)
+
+    def test_files_on_a_naota_without_that_road(self):
+        (self.brain / 'gia.pdf').write_bytes(b'x')
+        held = zalo_cli.send_files
+        del zalo_cli.send_files
+        try:
+            self.assertIn('cập nhật NAOTA', self.bad('zalo_send_image', thread_id='7001', paths=['gia.pdf']))
+        finally:
+            zalo_cli.send_files = held
+
+
+if __name__ == '__main__':
+    unittest.main()

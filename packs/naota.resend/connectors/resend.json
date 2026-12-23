@@ -1,42 +1,105 @@
 {
   "id": "resend",
+  "name": "Resend (gửi email cho khách)",
+  "description": "Xem thư đã tới tay khách chưa, thư nào bị trả lại, và soạn trước bản tin để bạn duyệt. Hợp với shop hay công ty đang dùng Resend để gửi thư xác nhận đơn, thư chăm sóc, bản tin.",
   "category": "Marketing",
-  "name": "Resend",
   "icon": "assets/resend.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Gửi và quản lý email bằng MCP chính thức của Resend: thư giao dịch, thư gửi hàng loạt (broadcast), mẫu thư, danh bạ, phân khúc, tên miền gửi, số liệu và nhật ký gửi. Máy chủ MCP do Resend chạy, bạn chỉ cần dán API key.",
-  "risk": "Resend gửi thư THẬT tới người THẬT. Thư đã gửi thì không lấy lại được. Gửi nhầm hàng loạt có thể khiến tên miền của bạn bị coi là thư rác.\n\nChỉ đọc (mặc định): Naota xem thư đã gửi và đã nhận, số liệu, nhật ký, mẫu thư, danh bạ, phân khúc, broadcast và tên miền. Không gửi, không sửa gì.\n\nGhi nháp: Naota soạn và sửa mẫu thư, tạo và sửa broadcast ở dạng nháp (chưa gửi), thêm và sửa danh bạ, phân khúc, chủ đề. Mức này vẫn chặn mọi việc gửi thư (thư lẻ, thư hàng loạt, broadcast, event kích hoạt automation), huỷ hay hẹn lại thư, xuất bản mẫu, bật hay sửa automation, xoá bất cứ thứ gì, và đổi API key, tên miền, webhook.\n\nMuốn Naota tự gửi thư thì nâng lên Toàn quyền. Nên tạo API key loại Sending access, chỉ cho đúng tên miền dùng để gửi.\n\ncreate-broadcast, update-broadcast, duplicate-broadcast và compose-broadcast chỉ làm bản nháp; phải gọi send-broadcast thì thư mới đi. remove-contact-from-segment chỉ gỡ một người khỏi phân khúc và thêm lại được, nên nằm ở Ghi nháp.\n\nHộp thư (Inboxes, đang thử nghiệm beta): gửi thư mới, trả lời, chuyển tiếp, gửi bản nháp, xoá, tạo hay đổi cấu hình hộp thư và trợ lý tự trả lời đều cần Toàn quyền (mọi tool có tên bắt đầu bằng send-, reply-, forward-, remove-). Soạn nháp và gắn nhãn thư ở mức Ghi nháp. Tìm và đọc thư ở mức Chỉ đọc.\n\nTên các tool lấy từ mã nguồn máy chủ MCP chính thức của Resend (github.com/resend/resend-mcp), và cách xếp quyền dựa trên các tên đó.",
   "transport": "http",
   "url": "https://mcp.resend.com/mcp",
   "tool_meta": {
     "danger": [
-      "forward-*", "remove-*", "reply-*", "send-*", "update-inbox-agent", "create-automation",
-      "duplicate-automation", "remove-automation", "update-automation", "cancel-broadcast", "remove-broadcast", "send-broadcast",
-      "create-domain-claim", "verify-domain-claim", "remove-contact", "create-domain", "remove-domain", "update-domain",
-      "verify-domain", "cancel-email", "send-email", "share-email", "update-email", "send-batch-emails",
-      "send-event", "replay-webhook-event", "manage-events", "revoke-oauth-grant", "create-inbox", "update-inbox",
-      "create-api-key", "remove-api-key", "update-api-key", "remove-contact-property", "rotate-webhook-signing-secret", "remove-segment",
-      "remove-suppression", "batch-add-suppressions", "batch-remove-suppressions", "publish-template", "remove-template", "remove-topic",
-      "create-webhook", "remove-webhook", "update-webhook", "retry-*", "stop-*", "cancel-*",
-      "enable-*", "disable-*"
+      "submit-feedback",
+      "forward-*",
+      "remove-*",
+      "reply-*",
+      "send-*",
+      "update-inbox-agent",
+      "create-automation",
+      "duplicate-automation",
+      "remove-automation",
+      "update-automation",
+      "cancel-broadcast",
+      "remove-broadcast",
+      "send-broadcast",
+      "create-domain-claim",
+      "verify-domain-claim",
+      "remove-contact",
+      "create-domain",
+      "remove-domain",
+      "update-domain",
+      "verify-domain",
+      "cancel-email",
+      "send-email",
+      "share-email",
+      "update-email",
+      "send-batch-emails",
+      "send-event",
+      "replay-webhook-event",
+      "manage-events",
+      "revoke-oauth-grant",
+      "create-inbox",
+      "update-inbox",
+      "create-api-key",
+      "remove-api-key",
+      "update-api-key",
+      "remove-contact-property",
+      "rotate-webhook-signing-secret",
+      "remove-segment",
+      "remove-suppression",
+      "batch-add-suppressions",
+      "batch-remove-suppressions",
+      "publish-template",
+      "remove-template",
+      "remove-topic",
+      "create-webhook",
+      "remove-webhook",
+      "update-webhook",
+      "retry-*",
+      "stop-*",
+      "cancel-*",
+      "enable-*",
+      "disable-*"
     ],
     "write": [
-      "compose-broadcast", "create-broadcast", "duplicate-broadcast", "update-broadcast", "create-contact", "update-contact",
-      "disconnect-from-editor", "connect-to-editor", "create-contact-import", "create-contact-property", "update-contact-property", "create-segment",
-      "remove-contact-from-segment", "add-contact-to-segment", "update-segment", "add-suppression", "compose-template", "create-template",
-      "duplicate-template", "update-template", "create-topic", "update-topic", "update-contact-topics", "*"
+      "compose-broadcast",
+      "create-broadcast",
+      "duplicate-broadcast",
+      "update-broadcast",
+      "create-contact",
+      "update-contact",
+      "disconnect-from-editor",
+      "connect-to-editor",
+      "create-contact-import",
+      "create-contact-property",
+      "update-contact-property",
+      "create-segment",
+      "remove-contact-from-segment",
+      "add-contact-to-segment",
+      "update-segment",
+      "add-suppression",
+      "compose-template",
+      "create-template",
+      "duplicate-template",
+      "update-template",
+      "create-topic",
+      "update-topic",
+      "update-contact-topics",
+      "*"
     ],
     "read": [
-      "get-*", "list-*", "search-*"
+      "get-*",
+      "list-*",
+      "search-*"
     ]
   },
   "ghi_da_can_nhac": [
     "compose-broadcast",
     "create-broadcast",
     "duplicate-broadcast",
-    "update-broadcast",
-    "remove-contact-from-segment"
+    "remove-contact-from-segment",
+    "update-broadcast"
   ],
   "auth": {
     "type": "apikey",
@@ -44,11 +107,33 @@
       {
         "key": "api_key",
         "header": "Authorization: Bearer {api_key}",
-        "label": "API key của Resend",
-        "placeholder": "Dạng re_..."
+        "label": "Khóa Resend (API key)",
+        "placeholder": "Dán khóa vào đây, thường bắt đầu bằng re_"
       }
     ],
-    "guide_url": "https://resend.com/docs/knowledge-base/mcp-server",
-    "guide": "Chỉ làm một lần:\n1. Đăng nhập resend.com (có gói miễn phí).\n2. Vào Domains > Add Domain, thêm tên miền dùng để gửi thư (ví dụ mail.congty.vn), rồi tạo các bản ghi DNS mà Resend đưa ra. Khi tên miền chưa xác minh, bạn chỉ gửi được tới chính email đã đăng ký Resend.\n3. Vào API Keys > Create API Key. Chỉ cho Naota gửi thư thì chọn quyền Sending access. Muốn Naota lo cả danh bạ, broadcast, tên miền thì chọn Full access.\n4. Dán key (bắt đầu bằng re_) vào đây rồi bấm Kết nối.\n\nKhi nhờ Naota gửi thư, hãy nói rõ địa chỉ gửi thuộc tên miền đã xác minh, ví dụ 'gửi từ hello@mail.congty.vn'."
-  }
+    "guide_url": "https://resend.com/docs/create-an-api-key",
+    "guide": "Bạn cần một khóa để NAOTA vào được tài khoản Resend.\n1. Vào resend.com/api-keys, bấm Create API Key, đặt tên là NAOTA.\n2. Chọn quyền đầy đủ (full access). Khóa loại Sending access chỉ gửi thư, không xem được khách và kết quả.\n3. Chép khóa rồi dán vào ô bên dưới. Khóa chỉ hiện một lần, mất thì phải tạo khóa mới.\n4. Giữ mức Chỉ xem cho tới khi bạn cần soạn thư.\nTrước khi gửi cho khách, vào resend.com/domains xem tên miền của shop đã được xác nhận chưa. Chưa xong thì chỉ gửi thử được cho chính bạn.\nNghi khóa bị lộ thì vào lại trang API keys, bấm More options rồi Remove API key, sau đó tạo khóa khác.",
+    "steps": [
+      {
+        "text": "Đăng nhập Resend rồi mở trang API keys. Bấm Create API Key và đặt tên dễ nhớ, ví dụ: NAOTA.",
+        "link": "https://resend.com/api-keys",
+        "link_label": "Mở trang API keys"
+      },
+      {
+        "text": "Ở phần quyền của khóa, chọn quyền đầy đủ (full access). Đừng chọn Sending access: loại đó chỉ để gửi thư, nên NAOTA sẽ không xem được danh sách khách hay kết quả gửi."
+      },
+      {
+        "text": "Chép khóa ngay khi nó hiện ra, rồi dán vào ô Khóa Resend ở đây. Resend chỉ cho xem một lần. Lỡ đóng mất thì tạo khóa khác. Khóa này mở được cả tài khoản Resend của bạn, nên đừng gửi nó cho ai."
+      },
+      {
+        "text": "Để mức Chỉ xem và hỏi thử: \"Mấy thư gần đây có thư nào bị trả lại không?\". Khi cần soạn bản tin thì mới nâng lên Viết nháp."
+      },
+      {
+        "text": "Muốn gửi cho khách thì tên miền của shop phải được Resend xác nhận. Mở trang Domains xem đã có chữ verified chưa. Nếu chưa, bạn chỉ gửi thử được vào email đã đăng ký Resend. Nhờ người quản lý tên miền làm giúp phần này.",
+        "link": "https://resend.com/domains",
+        "link_label": "Kiểm tra tên miền"
+      }
+    ]
+  },
+  "risk": "Chọn mức theo việc bạn cần. Muốn biết thư có tới nơi không thì Chỉ xem là đủ. Muốn có bản tin soạn sẵn để đọc trước thì chọn Viết nháp. Chỉ khi muốn NAOTA tự bấm gửi thay bạn mới cần Được làm hết.\n\nChỉ xem: NAOTA đọc danh sách khách, nội dung thư và kết quả gửi. Mức này không gửi thư, nhưng NAOTA vẫn thấy tên, email của khách.\n\nViết nháp: NAOTA soạn bản tin, mẫu thư, và sửa thật trên Resend: thêm khách, đổi thông tin khách, xếp khách vào nhóm, đưa một địa chỉ vào danh sách không gửi. Sửa sai thì bạn phải tự sửa lại.\n\nĐược làm hết: NAOTA gửi thư ngay, hẹn giờ gửi, trả lời thư, xóa khách, đổi tên miền, đổi khóa và bật tắt chuỗi thư tự động. Việc chạy theo lịch được đặt ở mức này cũng làm được như vậy mà không hỏi lại. Ví dụ: bản tin giảm giá ghi nhầm 50% thay vì 5% mà đã gửi cho mọi khách. Bạn không rút thư về được, chỉ còn cách gửi thư xin lỗi. Khách bực mình báo thư rác thì cả thư xác nhận đơn sau này cũng khó tới tay họ. Chỉ chọn khi bạn đã xem kỹ nội dung và biết thư sẽ tới những ai.\n\nMỗi thư gửi đi đều tính vào số thư của gói Resend bạn đang dùng. Hãy xem giới hạn và giá của gói tại resend.com/pricing trước khi gửi nhiều.\n\nTheo pháp luật Việt Nam, thư quảng cáo chỉ gửi cho người đã đồng ý nhận. Trong thư nên có chỗ bấm để họ thôi nhận."
 }

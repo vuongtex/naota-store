@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.supabase
 version: 1.0.3
-name: {vi: "Supabase"}
+name:
+  vi: "Supabase"
+  en: "Supabase"
 description:
-  vi: "Hỏi \"bảng khách có bao nhiêu dòng\", \"vì sao app báo lỗi\", nhờ soát lỗ hổng bảo mật. Naota tra trong Supabase của bạn bằng token sbp_. Muốn nó chạy SQL hay đổi bảng thì mở Toàn quyền, và cẩn thận: xoá nhầm là mất dữ liệu, tạo nhánh có tính tiền."
-author: {name: Naota}
+  vi: "Hỏi NAOTA vì sao web, app chạy lỗi, dữ liệu có bảng nào, chỗ nào hở bảo mật. Kết nối bắt đầu ở mức chỉ xem. Bạn cần một khóa truy cập từ tài khoản Supabase của mình."
+  en: "Ask NAOTA why your site or app is failing, which tables you have and where security is weak. Starts read-only. You need an access token from your own Supabase account."
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/supabase.json]
+  connectors:
+    - connectors/supabase.json

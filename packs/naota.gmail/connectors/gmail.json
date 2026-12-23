@@ -1,92 +1,112 @@
 {
   "id": "gmail",
   "name": "Gmail",
+  "description": "Hỏi NAOTA: khách nào đang chờ trả lời, báo giá cũ nằm ở thư nào, thư này nói gì. NAOTA tìm và tóm tắt thư, soạn sẵn thư trả lời, xếp thư theo nhãn. Muốn NAOTA tự gửi thư thì bạn phải cho phép mức cao nhất.",
   "category": "Văn phòng",
   "group": "google",
+  "group_line": "Chọn Gmail khi bạn muốn tìm thư, tóm tắt thư và soạn thư trả lời khách.",
   "icon": "assets/gmail.webp",
   "status": "beta",
-  "description": "Nối Gmail bằng máy chủ MCP của chính Google: đọc thư, tìm thư, viết thư nháp, gắn nhãn. Google nay cho cả gửi, trả lời, chuyển tiếp và bỏ thư vào thùng rác, nên những việc đó chỉ chạy khi bạn mở Được làm hết. Làm một lần: tạo OAuth client và ghi danh chương trình thử của Google.",
-  "group_line": "Đọc thư, tìm thư, viết nháp, gắn nhãn. Không tự gửi được: thư luôn chờ ở bản nháp.",
   "transport": "http",
   "url": "https://gmailmcp.googleapis.com/mcp/v1",
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "send_*", "reply*", "forward*", "trash_*", "mark_*_spam", "apply_sensitive_*",
-      "*filter*", "*delete*", "*forwarding*", "*delegate*"
+      "send_*",
+      "reply*",
+      "forward*",
+      "trash_*",
+      "mark_*_spam",
+      "apply_sensitive_*",
+      "*filter*",
+      "*delete*",
+      "*forwarding*",
+      "*delegate*"
     ],
     "write": [
-      "create_draft", "update_draft", "create_label", "update_label", "label_*", "unlabel_*",
-      "update_message_labels", "untrash_*", "unmark_*", "*"
+      "create_draft",
+      "update_draft",
+      "create_label",
+      "update_label",
+      "label_*",
+      "unlabel_*",
+      "update_message_labels",
+      "untrash_*",
+      "unmark_*",
+      "*"
     ],
     "read": [
-      "search_threads", "get_thread", "get_message", "get_draft", "list_labels", "list_drafts",
+      "search_threads",
+      "get_thread",
+      "get_message",
+      "get_draft",
+      "list_labels",
+      "list_drafts",
       "list_filters"
     ]
   },
-  "validate": {"args": {}, "tool": "list_labels"},
-  "risk": "Chỉ xem (mặc định): đọc thư, tìm thư, xem nhãn, thư nháp và bộ lọc. Không đổi gì.\n\nViết nháp: thêm việc viết và sửa thư nháp, gắn hoặc gỡ nhãn, lấy thư ra khỏi thùng rác hay mục thư rác. Không thư nào được gửi đi.\n\nĐược làm hết: Naota GỬI, TRẢ LỜI và CHUYỂN TIẾP THƯ THẬT bằng tên bạn, bỏ thư vào thùng rác, báo thư rác và tạo bộ lọc. Thư đã gửi thì không lấy lại được.\n\nTrước đây máy chủ của Google không có lệnh gửi thư, nay đã có. Nếu bạn chỉ muốn Naota soạn sẵn cho bạn bấm gửi, hãy dừng ở mức Viết nháp.",
+  "validate": {
+    "args": {},
+    "tool": "list_labels"
+  },
   "auth": {
     "type": "oauth",
     "provider": "google",
     "token_url": "https://oauth2.googleapis.com/token",
     "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
-    "authorize_params": {"include_granted_scopes": "true", "prompt": "consent", "access_type": "offline"},
-    "_scopes_doc": "Tài liệu của Google ghi máy chủ MCP Gmail đòi từng phạm vi nhỏ: gmail.readonly, gmail.compose, gmail.labels (Lịch cũng vậy). Cả ba đều đã nằm gọn trong gmail.modify, nên xin thêm chúng không mở rộng quyền nào. Chúng chỉ có mặt để khớp đúng phạm vi mà từng lệnh của Google kiểm tra.",
-    "scopes": ["openid", "email", "https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.readonly",
-               "https://www.googleapis.com/auth/gmail.compose", "https://www.googleapis.com/auth/gmail.labels"],
-    "guide_url": "https://console.cloud.google.com/apis/credentials",
-    "fields": [
-      {"key": "client_id", "placeholder": "Dạng xxxx.apps.googleusercontent.com", "label": "OAuth Client ID"},
-      {"key": "client_secret", "placeholder": "Thường bắt đầu bằng GOCSPX-", "label": "OAuth Client Secret"}
-    ],
-    "guide": "Máy chủ MCP Gmail của Google còn ở giai đoạn thử (Developer Preview). Bạn phải ghi danh chương trình này (không mất tiền) và bật riêng API MCP của Gmail. Thiếu một trong hai thì Google trả lỗi 403, dù bạn đã đăng nhập xong.\n\nChỉ làm một lần, mất chừng 10 phút:\n1. Ghi danh Google Workspace Developer Preview Program. Dùng đúng tài khoản Google mà bạn sẽ đăng nhập (có nút ở dưới).\n2. Mở console.cloud.google.com, tạo một project, rồi bật đủ hai API: Gmail API và Gmail MCP API. Gõ 'Gmail MCP' vào ô tìm trong thư viện API là thấy (cũng có nút ở dưới).\n3. Ở màn hình đồng ý OAuth, chọn External và thêm email của bạn vào danh sách Test users.\n4. Vào Thông tin xác thực, tạo OAuth client ID loại 'Ứng dụng web'.\n5. Trong ô 'URI chuyển hướng được ủy quyền', thêm địa chỉ sau, gõ đúng từng chữ:\nhttp://localhost:7777/connect/oauth/callback\nChạy Naota trên VPS thì thêm cả https://<tên-miền>/connect/oauth/callback\n6. Chép Client ID và Client Secret vào đây, rồi bấm Kết nối.\n\nTrình duyệt sẽ mở ra để bạn đăng nhập Google và bấm đồng ý. Nếu Google báo 'ứng dụng chưa được xác minh', bấm Nâng cao rồi Tiếp tục: app này do chính bạn tạo.\n\nBạn có thể dùng lại OAuth client của Google Calendar. Khi đó chỉ cần bật thêm Gmail API và Gmail MCP API, rồi thêm phạm vi Gmail ở trang Quyền dữ liệu.\nMàn hình đồng ý có một ô tick cho mỗi nhóm quyền. Hãy tick tất cả: bỏ trống ô nào thì nhóm lệnh đó không chạy.\nĐã đăng nhập mà bấm Test vẫn báo thiếu quyền? Hãy xem lại ba bước người ta hay quên: ghi danh, bật API, thêm phạm vi.",
-    "setup": {
-      "links": [
-        {"url": "https://developers.google.com/workspace/preview", "label": "Ghi danh Developer Preview"},
-        {"url": "https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com", "label": "Bật Gmail MCP API"}
-      ]
+    "authorize_params": {
+      "include_granted_scopes": "true",
+      "prompt": "consent",
+      "access_type": "offline"
     },
+    "scopes": [
+      "openid",
+      "email",
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.compose",
+      "https://www.googleapis.com/auth/gmail.labels"
+    ],
+    "fields": [
+      {
+        "key": "client_id",
+        "label": "Client ID (mã nhận diện Google cấp)",
+        "placeholder": "Dán dãy có đuôi .apps.googleusercontent.com"
+      },
+      {
+        "key": "client_secret",
+        "label": "Client Secret (mã bí mật, đừng gửi cho ai)",
+        "placeholder": "Dán mã bí mật đi cùng Client ID ở trên"
+      }
+    ],
+    "guide_url": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+    "guide": "CÁCH NHANH, cho một tài khoản Gmail của riêng bạn\n\n1. Mở trang này bằng đúng tài khoản Gmail cần nối: https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true\n2. Ở Select Project, chọn Create a new project. Đặt tên tùy ý.\n3. Ở Authorized redirect URIs, bấm + Add URI và dán địa chỉ quay về.\nNAOTA chạy trên máy bạn: http://localhost:7777/connect/oauth/callback\nNAOTA chạy ở tên miền riêng: https://ten-mien-cua-ban/connect/oauth/callback\nThay ten-mien-cua-ban bằng tên miền thật. Các phần còn lại giữ nguyên.\n4. Giữ dấu chọn ở Use this client for an AI-powered agent. Đồng ý điều khoản rồi bấm Continue.\n5. Chép Client ID và Client Secret vào NAOTA ngay, vì mã bí mật chỉ hiện trọn một lần.\n6. Đăng nhập Google từ NAOTA và tick hết các ô quyền.\n\nCÁCH THỦ CÔNG, khi nhiều người dùng chung\n\nMở trang hướng dẫn của Google: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server\nBật đủ hai mục Gmail API và Gmail MCP API. Tạo key loại Web application và chọn ô dành cho AI như trên. Nếu Audience là External, thêm địa chỉ Gmail của từng người vào Test users. Ứng dụng còn để Testing thì sau 7 ngày phải đăng nhập lại.\n\nKHI BỊ LỖI\n\ninvalid token: key thiếu ô dành cho AI. Sửa key cũ, không sửa được thì tạo key mới.\nredirect_uri_mismatch: địa chỉ quay về chưa khớp. Dán lại đúng địa chỉ. Google có thể cần từ 5 phút tới vài giờ mới nhận thay đổi.\nMới đổi mật khẩu Gmail mà mất kết nối: đăng nhập lại từ NAOTA.",
     "steps": [
       {
-        "link_label": "",
-        "link": "",
-        "text": "Bạn đã nối Google Calendar rồi? Hãy dùng lại khoá của nó (nút nằm dưới ô nhập). Gmail chỉ cần làm thêm bước 2."
+        "text": "Mở trang bên dưới bằng đúng tài khoản Gmail bạn muốn nối. Ở mục Select Project, chọn Create a new project. Project là một ngăn riêng Google dùng để cất key của bạn. Đã có ngăn tạo ở chính trang này thì chọn lại cũng được.",
+        "link": "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
+        "link_label": "Mở trang tạo key của Google"
       },
       {
-        "link_label": "Mở trang ghi danh",
-        "link": "https://developers.google.com/workspace/preview",
-        "text": "Ghi danh Google Workspace Developer Preview (không mất tiền). Dùng ĐÚNG tài khoản Google bạn sẽ đăng nhập. Bỏ qua bước này thì Google trả lỗi 403, dù đăng nhập vẫn thành công."
+        "text": "Đặt tên tùy ý, ví dụ NAOTA. Ở mục Authorized redirect URIs, bấm + Add URI rồi dán địa chỉ dưới đây. Đây là nơi Google đưa bạn quay về. Dán nguyên vẹn, lệch một chữ là không đăng nhập được.",
+        "copy": "redirect"
       },
       {
-        "link_label": "Bật Gmail MCP API",
-        "link": "https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com",
-        "text": "Mở Google Cloud, tạo project mới hoặc chọn project đang có. Bật đủ HAI API: Gmail API và Gmail MCP API."
+        "text": "Nhìn ô Use this client for an AI-powered agent: ô này phải đang được chọn. Thiếu nó, Google sẽ báo invalid token. Đọc điều khoản dữ liệu của Google, đồng ý thì tick ô I agree rồi bấm Continue."
       },
       {
-        "link_label": "Mở màn hình đồng ý",
-        "link": "https://console.cloud.google.com/auth/audience",
-        "text": "Ở màn hình đồng ý OAuth: chọn External, rồi thêm email của bạn vào Test users."
+        "text": "Chép Client ID và Client Secret vào hai ô trong NAOTA ngay lúc này. Google chỉ cho xem trọn mã bí mật một lần. Lỡ đóng trang thì phải tạo mã mới."
       },
       {
-        "link_label": "Mở trang Quyền dữ liệu",
-        "link": "https://console.cloud.google.com/auth/scopes",
-        "text": "Vào Quyền dữ liệu, bấm Thêm hoặc bớt phạm vi, dán đủ 4 phạm vi Gmail: gmail.modify, gmail.readonly, gmail.compose, gmail.labels. Ba phạm vi sau đã nằm trong gmail.modify, nên không mở thêm quyền nào. Chúng chỉ để khớp với từng lệnh của Google."
+        "text": "Đăng nhập Google từ NAOTA, chọn lại đúng tài khoản lúc nãy. Google hỏi quyền nào thì tick hết các ô, vì thiếu một ô là có việc NAOTA không làm được. Nối xong, hỏi thử: Hôm nay có thư nào của khách chưa đọc?"
       },
       {
-        "copy": "redirect",
-        "link_label": "Tạo OAuth client",
-        "link": "https://console.cloud.google.com/apis/credentials/oauthclient",
-        "text": "Tạo OAuth client loại 'Ứng dụng web'. Chép địa chỉ ở dưới vào ô 'URI chuyển hướng được ủy quyền'."
-      },
-      {
-        "text": "Tải file JSON của client về rồi kéo thả vào ô dưới đây (hoặc chép tay Client ID và Secret), sau đó bấm Kết nối. Nếu Google báo 'ứng dụng chưa được xác minh', bấm Nâng cao rồi Tiếp tục."
-      },
-      {
-        "link_label": "Gỡ quyền cũ ở Google",
-        "link": "https://myaccount.google.com/permissions",
-        "text": "Đăng nhập lại mà KHÔNG THẤY các ô tick quyền nữa? Google vốn như vậy: quyền đã cho rồi thì lần sau nó không hỏi lại. Muốn thấy lại đủ các ô, hãy mở trang quyền của tài khoản Google, gỡ Naota khỏi danh sách ứng dụng, rồi quay về bấm Kết nối. Lần này Google sẽ hỏi lại từ đầu."
+        "text": "Trường hợp khác. Đã có key từ thẻ Google Calendar thì dùng lại được, miễn là project đó đã bật Gmail API và Gmail MCP API. Key của các thẻ Google khác là loại khác, không dùng ở đây. Nhiều người cùng nối, hoặc công ty chặn tạo project, thì nhờ người quản lý Google của công ty làm theo trang này.",
+        "link": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+        "link_label": "Xem cách cài thủ công"
       }
-    ]
-  }
+    ],
+    "_scopes_doc": "gmail.settings.basic is left out on purpose: Google asks for it only for create_filter, so that tool may be refused by Google."
+  },
+  "risk": "Hãy bắt đầu với Chỉ xem. Mức này đủ để tìm thư và tóm tắt thư.\n\nChỉ xem: NAOTA đọc thư, thư nháp và nhãn. Nội dung thư được đưa cho AI bạn đang dùng để nó trả lời. Hộp thư có giấy tờ riêng hay mã đăng nhập thì cân nhắc trước khi nối.\n\nViết nháp: NAOTA soạn và sửa thư nháp để bạn đọc lại rồi tự bấm gửi. NAOTA cũng tạo nhãn và gắn, gỡ nhãn thật trong hộp thư, nên có thư có thể đổi chỗ. Nó còn lấy lại được thư từ thùng rác và thư rác. Lệnh gửi thư bị chặn ở mức này.\n\nĐược làm hết: NAOTA gửi, trả lời và chuyển tiếp thư thật bằng địa chỉ của bạn. Nó còn bỏ thư vào thùng rác và báo thư rác. Riêng việc tạo bộ lọc thư có thể không chạy, vì kết nối này không xin Google quyền đó. Cần bộ lọc thì bạn tự tạo trong Gmail. Thư gửi rồi thì không lấy lại được. Sai người nhận hay sai giá là khách thấy ngay.\n\nCoi chừng thư lạ: kẻ xấu có thể giấu trong thư một câu lệnh để lừa AI. Ở mức Được làm hết, AI bị lừa có thể gửi thư ra ngoài. Chỉ mở mức này khi bạn thật cần, và dặn rõ gửi cho ai, nội dung gì."
 }

@@ -2,12 +2,20 @@ format: naota-pack
 spec: 1
 id: naota.webcake-landing-web
 version: 1.0.3
-name: {vi: "Webcake Landing (đăng nhập web)"}
+name:
+  vi: Webcake Landing (đăng nhập trên web)
+  en: Webcake Landing (web sign-in)
 description:
-  vi: "Dành cho người không muốn cài gì thêm: đăng nhập Webcake một lần rồi nhờ Naota dựng hoặc sửa trang bán hàng. Lưu ý: đường này đi qua máy chủ của người làm ra công cụ, không phải của Pancake, và quyền vào tài khoản bạn nằm ở máy chủ đó."
-author: {name: Naota}
+  vi: >-
+    Nói một câu là có trang bán hàng nháp trên Webcake, rồi nhờ NAOTA sửa giá, đổi ảnh, tìm chỗ sai.
+    Nối bằng cách đăng nhập, không cài gì vào máy. Kết nối đi qua một máy chủ bên ngoài.
+  en: >-
+    Describe your product and get a draft sales page on Webcake, then ask NAOTA to change prices,
+    swap pictures or spot mistakes. Just sign in, nothing to install. The link runs through an outside server.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/webcake-landing-web.json]
+  connectors:
+    - connectors/webcake-landing-web.json

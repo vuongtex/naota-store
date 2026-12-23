@@ -1,228 +1,237 @@
-"""Selling price from unit cost: the sample tool pack of NAOTA.
+"""Selling price calculator: one read-only tool, standard library only.
 
-Standard library only, read-only, no network. It doubles as the smallest complete example of a
-pack plugin, so the conventions are spelled out:
-
-* `register(ctx)` is the whole interface; the handler takes `(args, ctx)` and returns a string.
-* Bad input is answered with a string that starts with `ERROR:` rather than an exception. The model
-  can read that sentence and fix its arguments on the next turn; a traceback only tells it "broken".
-* The tool name carries a prefix. This pack belongs to NAOTA itself, hence `naota_`; a third-party
-  pack should pick its own prefix so it never collides with a built-in tool.
-
-Rounding happens on the VAT-inclusive price
--------------------------------------------
-The shopper only ever sees the final sticker price, so that is the number worth making tidy.
-Rounding the pre-tax price and then adding VAT yields stickers like 341.000 that nobody prints.
-Because the rounding is applied last, the margin drifts a little from the one requested, and the
-tool reports the margin the rounded price ACTUALLY gives rather than echoing the input back.
+A misread number costs the shop real money, so a text is read only when its marks allow it, a text with
+two readings is reported back, and everything else is refused. Sums use exact fractions: with floats a
+price of 110.000 can land a hair above itself and be rounded up to 111.000.
 """
-from __future__ import annotations
 
 import json
 import math
 import re
+import unicodedata
+from dataclasses import dataclass
+from fractions import Fraction
 
-TOOL_NAME = "naota_tinh_gia_ban"
-DEFAULT_MARGIN = 30.0   # percent of the selling price
-DEFAULT_VAT = 0.0       # percent
-DEFAULT_STEP = 1000.0   # round up to a multiple of this; 0 turns rounding off
-
-
-class _BadInput(Exception):
-    """Raised internally and turned into an `ERROR:` string at the handler boundary."""
+TOOL = 'naota_tinh_gia_ban'
+CURRENCY = {'đ', '₫', 'đồng', 'vnd', 'vnđ'}
+LONGEST_TEXT = 60
 
 
-_MONEY = ("gia_von", "lam_tron")
-_UNIT = re.compile(r"\s*(đồng|vnđ|vnd|đ|₫|%)$", re.IGNORECASE)
-_ONE_MARK = re.compile(r"(\d+)([.,])(\d+)")
-_GROUPED = re.compile(r"[1-9]\d{0,2}(?:([., ])\d{3})(?:\1\d{3})*(?:([.,])(\d+))?")
+class Refusal(Exception):
+    """Carries the Vietnamese sentence shown to the user."""
 
 
-def read_number(text, money):
-    """(value, ambiguous) for a number typed as text; ValueError when it cannot be read.
-
-    The marks decide, not one fixed rule: "1500.50" and "1.500,50" can only be read one way. Three
-    digits after a single mark ("1.500", "1,500") could be either. An amount in dong has no
-    fraction, so for money both mean one thousand five hundred. For a percentage the Vietnamese
-    writing applies: a dot groups thousands, a comma starts the decimals.
-    """
-    body = _UNIT.sub("", text.strip()).replace("\u00a0", " ")
-    sign = -1 if body.startswith("-") else 1
-    body = body.lstrip("+-") if body[:1] in "+-" else body
-    if body.isascii() and body.isdigit():
-        return sign * float(body), False
-    single = _ONE_MARK.fullmatch(body)
-    if single:
-        whole, mark, rest = single.groups()
-        could_group = len(rest) == 3 and len(whole) <= 3 and whole[0] != "0"
-        if could_group and (money or mark == "."):
-            return sign * float(whole + rest), True
-        return sign * float(f"{whole}.{rest}"), could_group
-    grouped = _GROUPED.fullmatch(body)
-    if grouped and grouped.group(1) != grouped.group(2):
-        whole = body[:grouped.start(2)] if grouped.group(2) else body
-        digits = re.sub(r"[., ]", "", whole)
-        return sign * float(f"{digits}.{grouped.group(3) or 0}"), False
-    raise ValueError(text)
+@dataclass(frozen=True)
+class Field:
+    about: str
+    money: bool = False
+    default: int | None = None
+    allowed: str = ''
+    accepts: object = None
 
 
-def _number(args, key, default=None, understood=None):
-    """args[key] as a finite float; empty or missing gives `default`. An ambiguous text adds the
-    number it was read as to `understood`, so the owner can see and correct it."""
-    raw = args.get(key)
-    if raw is None or raw == "":
-        return default
-    try:
-        if isinstance(raw, str):
-            value, ambiguous = read_number(raw, key in _MONEY)
-            if ambiguous and understood is not None:
-                understood[key] = f"'{raw.strip()}' được hiểu là {_show(value)}"
-        elif isinstance(raw, bool):
-            raise ValueError(raw)
-        else:
-            value = float(raw)
-        if not math.isfinite(value):
-            raise ValueError(raw)
-    except (TypeError, ValueError, OverflowError):
-        raise _BadInput(f"ERROR: không đọc được '{key}' = {str(raw)[:40]!r}. Hãy ghi số rõ ràng, ví dụ "
-                        "1500000 hoặc 1.500.000, phần lẻ ghi 12,5.") from None
-    return value
+FIELDS = {
+    'gia_von': Field(
+        'Tiền bỏ ra cho một món, tính bằng đồng, ghi đủ số (85 nghìn là 85000). Phải lớn hơn 0.',
+        money=True,
+        allowed='phải lớn hơn 0',
+        accepts=lambda n: n > 0,
+    ),
+    'ty_le_markup': Field(
+        'Phần trăm cộng thêm trên giá vốn: 25 là vốn 100 bán 125. Có số này thì bỏ qua bien_loi_nhuan. '
+        'Từ -100 trở lên.',
+        allowed='phải từ -100 trở lên',
+        accepts=lambda n: n >= -100,
+    ),
+    'bien_loi_nhuan': Field(
+        'Phần trăm lãi giữ lại trong giá bán chưa VAT: 25 là bán 100 thì lãi 25. Nhỏ hơn 100. Bỏ trống là 30.',
+        default=30,
+        allowed='phải nhỏ hơn 100, vì lãi không thể chiếm hết giá bán. Muốn cộng theo giá vốn thì dùng ty_le_markup',
+        accepts=lambda n: n < 100,
+    ),
+    'vat': Field(
+        'Phần trăm VAT, từ 0 đến 100. Bỏ trống là 0. Không gộp phí sàn hay tiền ship vào đây.',
+        default=0,
+        allowed='phải nằm trong khoảng 0 đến 100',
+        accepts=lambda n: 0 <= n <= 100,
+    ),
+    'lam_tron': Field(
+        'Giá cuối được đẩy lên cho chẵn theo số tiền này, ví dụ 500. Ghi 0 là để nguyên. Bỏ trống là 1000.',
+        money=True,
+        default=1000,
+        allowed='không được là số âm',
+        accepts=lambda n: n >= 0,
+    ),
+}
 
 
-def _show(value):
-    """A number the Vietnamese way: 1500.5 -> 1.500,5."""
-    text = f"{value:,.2f}".rstrip("0").rstrip(".")
-    return text.translate(str.maketrans(",.", ".,"))
+def vn(number, places=2):
+    """2350000.5 -> '2.350.000,5'"""
+    text = f'{abs(round(Fraction(number) * 10**places)):0{places + 1}d}'
+    whole, tail = text[:-places], text[-places:].rstrip('0')
+    sign = '-' if number < 0 and (whole.strip('0') or tail) else ''
+    return sign + f'{int(whole):,}'.replace(',', '.') + (f',{tail}' if tail else '')
 
 
-def _round_up(value, step):
-    """The next multiple of `step`; a value that already is one stays. Binary floats turn
-    100000 * 1.1 into 110000.00000000001, so a hair above a multiple counts as that multiple."""
-    if step <= 0:
-        return value
-    steps = value / step
-    nearest = round(steps)
-    if math.isclose(steps, nearest, rel_tol=1e-9, abs_tol=1e-9):
-        return nearest * step
-    return math.ceil(steps) * step
+# ---- reading
+
+def read_text(raw, money):
+    """Returns (number, doubtful). Raises Refusal with the reason only; the caller adds the field name."""
+    text = ' '.join(unicodedata.normalize('NFC', raw).split())
+    if len(text) > LONGEST_TEXT:
+        raise Refusal('dài quá, không giống một con số')
+    shape = re.fullmatch(r'([+-]?)([0-9]+(?:[., ][0-9]+)*) ?([^0-9., ]*)', text)
+    if not shape:
+        raise Refusal('không đọc được thành số. Hãy ghi đủ số, ví dụ 85000')
+    sign, body, unit = shape.groups()
+    unit = unit.casefold()
+    if unit and unit not in CURRENCY | {'%'}:
+        raise Refusal('có chữ đi kèm nên không chắc là bao nhiêu. Hãy ghi đủ số, ví dụ 85000')
+    if unit and money == (unit == '%'):
+        raise Refusal(f'sai đơn vị, chỗ này cần {"số tiền" if money else "số phần trăm"}')
+
+    groups, marks = re.split('[., ]', body), re.findall('[., ]', body)
+    decimal, doubtful = '', False
+    if len(marks) == 1 and marks != [' ']:
+        front, behind = groups
+        doubtful = len(front) <= 3 and front[0] != '0' and len(behind) == 3
+        if doubtful and not money and marks == ['.']:
+            small = f'{front},{behind}'.rstrip('0').rstrip(',')
+            raise Refusal(f'có thể là {small} hoặc {front}{behind}. Hãy ghi lại theo một trong hai cách')
+        if not (doubtful and money):
+            decimal = groups.pop()
+    elif len(marks) > 1 and marks[-1] != ' ' and marks[-1] not in marks[:-1]:
+        decimal = groups.pop()
+        marks.pop()
+    # What is left must be thousands: one kind of mark, a short first group, then threes.
+    if len(groups) > 1 and (
+        len(set(marks)) > 1
+        or len(groups[0]) > 3
+        or groups[0][0] == '0'
+        or any(len(group) != 3 for group in groups[1:])
+    ):
+        raise Refusal('có dấu chấm, dấu phẩy không đúng chỗ. Hãy ghi số liền, ví dụ 85000')
+    return Fraction(f'{sign}{"".join(groups)}.{decimal or 0}'), doubtful
 
 
-def _read_inputs(args, understood):
-    cost = _number(args, "gia_von", None, understood)
-    if cost is None:
-        raise _BadInput("ERROR: chưa có 'gia_von' (giá vốn của một sản phẩm).")
-    if cost <= 0:
-        raise _BadInput("ERROR: 'gia_von' phải lớn hơn 0.")
+def read_field(name, raw):
+    """Returns (number or None, note about a doubtful reading or None)."""
+    field = FIELDS[name]
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        if name == 'gia_von':
+            raise Refusal('Thiếu gia_von: cần biết một món tốn bao nhiêu tiền thì mới tính được giá.')
+        return (None if field.default is None else Fraction(field.default)), None
 
-    margin = _number(args, "bien_loi_nhuan", DEFAULT_MARGIN, understood)
-    if margin >= 100:
-        # A 100% margin means cost is zero percent of the price, i.e. an infinite price. That is
-        # nearly always margin confused with markup, so the message names the mix-up.
-        raise _BadInput(
-            "ERROR: 'bien_loi_nhuan' phải dưới 100. Biên lợi nhuận tính trên GIÁ BÁN. "
-            "Nếu bạn muốn cộng thêm phần trăm lên giá vốn thì đó là markup, hãy truyền 'ty_le_markup'."
-        )
-
-    markup = _number(args, "ty_le_markup", None, understood)
-    if markup is not None and markup < -100:
-        raise _BadInput("ERROR: 'ty_le_markup' không được dưới -100, nếu không giá bán sẽ âm.")
-
-    vat = _number(args, "vat", DEFAULT_VAT, understood)
-    if vat < 0:
-        raise _BadInput("ERROR: 'vat' không được là số âm.")
-    if vat > 100:
-        raise _BadInput(f"ERROR: 'vat' là phần trăm, không thể là {_show(vat)}%.")
-
-    step = _number(args, "lam_tron", DEFAULT_STEP, understood)
-    if step < 0:
-        raise _BadInput("ERROR: 'lam_tron' không được là số âm (để 0 nếu không muốn làm tròn).")
-    return cost, margin, markup, vat, step
-
-
-def quote(cost, margin=DEFAULT_MARGIN, markup=None, vat=DEFAULT_VAT, step=DEFAULT_STEP):
-    """Pure pricing rule. Returns the result dict (without the summary sentence).
-
-    A markup, when given, takes priority over the margin: whoever typed it is thinking "add N
-    percent on top of cost" and should not be overruled by the default margin.
-    """
-    if markup is not None:
-        pre_tax_target = cost * (1 + markup / 100.0)
-        basis = "markup"
+    note = None
+    if isinstance(raw, str):
+        got = raw.strip()
+        shown = got if len(got) <= LONGEST_TEXT else got[:LONGEST_TEXT] + '...'
+        try:
+            number, doubtful = read_text(got, field.money)
+        except Refusal as reason:
+            raise Refusal(f'{name} nhận được "{shown}": {reason}.') from None
+        if doubtful:
+            note = f'"{got}" được hiểu là {vn(number, 3)}{" đồng" if field.money else "%"}'
+    elif isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise Refusal(f'{name} phải là một con số.')
     else:
-        pre_tax_target = cost / (1 - margin / 100.0)
-        basis = "bien_loi_nhuan"
+        try:
+            finite = math.isfinite(raw)
+        except OverflowError:  # an int too long for a float
+            finite = False
+        if not finite:
+            raise Refusal(f'{name} không phải một con số dùng được.')
+        # repr keeps 33.3 as 33.3 instead of its binary neighbour.
+        number = Fraction(repr(raw))
+    if not field.accepts(number):
+        raise Refusal(f'{name} {field.allowed}.')
+    return number, note
 
-    tax_factor = 1 + vat / 100.0
-    listed = _round_up(pre_tax_target * tax_factor, step)
-    pre_tax = listed / tax_factor
-    profit = pre_tax - cost
+
+# ---- pricing
+
+def price_tag(numbers):
+    """Exact amounts for one item, from the numbers read for every name in FIELDS."""
+    cost, vat, step = numbers['gia_von'], numbers['vat'], numbers['lam_tron']
+    if numbers['ty_le_markup'] is None:
+        net = cost / (1 - numbers['bien_loi_nhuan'] / 100)
+    else:
+        net = cost * (1 + numbers['ty_le_markup'] / 100)
+    with_vat = 1 + vat / 100
+    sticker = net * with_vat
+    if step:
+        sticker = math.ceil(sticker / step) * step
+    before_vat = sticker / with_vat
+    gain = before_vat - cost
     return {
-        "gia_niem_yet": round(listed, 2),
-        "gia_truoc_vat": round(pre_tax, 2),
-        "gia_von": round(cost, 2),
-        "lai_moi_don_vi": round(profit, 2),
-        "bien_loi_nhuan_thuc": round(profit / pre_tax * 100.0, 2) if pre_tax else 0.0,
-        "markup_tuong_duong": round(profit / cost * 100.0, 2),
-        "vat": round(vat, 2),
-        "lam_tron_theo": round(step, 2),
-        "dat_theo": basis,
+        'gia_von': cost,
+        'gia_niem_yet': sticker,
+        'gia_truoc_vat': before_vat,
+        'lai_moi_don_vi': gain,
+        'markup_tuong_duong': gain / cost * 100,
+        'bien_loi_nhuan_thuc': gain / before_vat * 100 if before_vat else Fraction(0),
+        'vat': vat,
+        'lam_tron_theo': step,
     }
 
 
-def _summary(result):
-    text = f"Giá vốn {_show(result['gia_von'])}, giá niêm yết {_show(result['gia_niem_yet'])}"
-    if result["vat"]:
-        text += f" (đã có VAT {_show(result['vat'])}%)"
-    text += (f". Mỗi sản phẩm lãi {_show(result['lai_moi_don_vi'])}, "
-             f"biên lợi nhuận thật {_show(result['bien_loi_nhuan_thuc'])}%.")
-    return text
+def sentence(row, notes):
+    parts = [f'Lưu ý cách đọc số: {name} {note}.' for name, note in notes.items()]
+    price = f'Giá bán {vn(row["gia_niem_yet"])} đồng'
+    if row['vat']:
+        price += f', đã gồm VAT {vn(row["vat"])}% (chưa VAT là {vn(row["gia_truoc_vat"])} đồng)'
+    parts.append(price + '.')
+    gain, cost = row['lai_moi_don_vi'], vn(row['gia_von'])
+    if gain > 0:
+        parts.append(
+            f'Vốn {cost} đồng, mỗi món lãi {vn(gain)} đồng, bằng {vn(row["bien_loi_nhuan_thuc"])}% giá bán'
+            f'{" chưa VAT" if row["vat"] else ""}.'
+        )
+    elif gain < 0:
+        parts.append(f'Vốn {cost} đồng, bán giá này mỗi món LỖ {vn(-gain)} đồng.')
+    else:
+        parts.append(f'Vốn {cost} đồng, giá này chỉ hòa vốn, không có lãi.')
+    return ' '.join(parts)
 
 
-def handle(args, ctx):
+def handle(args, _ctx=None):
+    given = args if isinstance(args, dict) else {}
     try:
-        understood = {}
-        cost, margin, markup, vat, step = _read_inputs(args or {}, understood)
-    except _BadInput as problem:
-        return str(problem)
-    result = quote(cost, margin, markup, vat, step)
-    result["tom_tat"] = _summary(result)
-    if understood:
-        # Said first: a wrong reading here is a price wrong by a thousand times.
-        result["da_hieu"] = understood
-        result["tom_tat"] = ("Hãy đọc lại cho người dùng xác nhận: " + "; ".join(understood.values()) + ". "
-                             + result["tom_tat"])
-    return json.dumps(result, ensure_ascii=False)
-
-
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "gia_von": {"type": "number", "description": "Giá vốn của một sản phẩm"},
-        "bien_loi_nhuan": {"type": "number",
-                           "description": "Biên lợi nhuận muốn có, phần trăm tính trên GIÁ BÁN (mặc định 30)"},
-        "ty_le_markup": {"type": "number",
-                         "description": "Phần trăm cộng thêm lên GIÁ VỐN. Có giá trị này thì bỏ qua bien_loi_nhuan"},
-        "vat": {"type": "number", "description": "Thuế VAT, tính bằng phần trăm (mặc định 0)"},
-        "lam_tron": {"type": "number",
-                     "description": "Làm tròn LÊN tới bội số này (mặc định 1000, để 0 là không làm tròn)"},
-    },
-    "required": ["gia_von"],
-}
-
-DESCRIPTION = (
-    "Ra giá bán từ giá vốn. Tham số: gia_von (bắt buộc); bien_loi_nhuan (%, tính trên giá bán, "
-    "mặc định 30); ty_le_markup (%, cộng lên giá vốn, có thì được ưu tiên hơn bien_loi_nhuan); "
-    "vat (%, mặc định 0); lam_tron (làm tròn lên theo bội số, mặc định 1000, 0 là giữ nguyên). "
-    "Kết quả gồm giá niêm yết, tiền lãi mỗi sản phẩm và biên lợi nhuận THẬT sau khi làm tròn."
-)
+        numbers, notes = {}, {}
+        for name in FIELDS:
+            numbers[name], note = read_field(name, given.get(name))
+            if note:
+                notes[name] = note
+        exact = price_tag(numbers)
+        try:
+            rounded = {key: float(round(value, 2)) for key, value in exact.items()}
+        except OverflowError:
+            raise Refusal('Kết quả lớn quá mức tính được. Hãy kiểm tra lại gia_von và các số đi kèm.') from None
+    except Refusal as reason:
+        return f'ERROR: {reason}'
+    answer = {'tom_tat': sentence({key: round(value, 2) for key, value in exact.items()}, notes)}
+    if notes:
+        answer['da_hieu'] = notes
+    answer['dat_theo'] = 'bien_loi_nhuan' if numbers['ty_le_markup'] is None else 'markup'
+    answer.update({key: int(n) if n.is_integer() and abs(n) < 2**53 else n for key, n in rounded.items()})
+    return json.dumps(answer, ensure_ascii=False)
 
 
 def register(ctx):
     ctx.register_tool(
-        name=TOOL_NAME,
-        description=DESCRIPTION,
+        name=TOOL,
+        description=(
+            'Tính giá bán một món từ giá vốn. Chọn mức lãi theo giá bán (bien_loi_nhuan) hoặc theo giá vốn '
+            '(ty_le_markup), thêm VAT và làm tròn lên nếu cần. Kết quả có giá niêm yết và tiền lãi hoặc lỗ thật '
+            'của giá đó. Có da_hieu nghĩa là một số có hai cách đọc: báo người dùng trước khi nói giá. '
+            'Tool chỉ tính, không đổi giá ở đâu cả.'
+        ),
         handler=handle,
-        min_mode="readonly",
-        emoji="🏷️",
-        schema=json.loads(json.dumps(SCHEMA)),
+        schema={
+            'type': 'object',
+            'properties': {name: {'type': 'number', 'description': field.about} for name, field in FIELDS.items()},
+            'required': ['gia_von'],
+        },
+        min_mode='readonly',
+        emoji='🪙',
     )

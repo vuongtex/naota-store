@@ -1,22 +1,28 @@
 {
   "id": "notebooklm",
+  "name": "NotebookLM",
+  "description": "Hỏi thẳng vào bảng giá, chính sách, tài liệu tập huấn bạn để trong NotebookLM và nhận câu trả lời có dẫn nguồn. Còn làm được bản âm thanh, video, câu hỏi ôn tập. Google nay gọi NotebookLM là Gemini Notebook.",
   "category": "Văn phòng",
-  "name": "Google NotebookLM",
   "icon": "assets/notebooklm.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Làm việc với notebook trên Google NotebookLM: xem danh sách notebook, đọc nguồn, hỏi đáp trong notebook, thêm nguồn, lưu ghi chú, tạo bản tóm tắt hay audio ở Studio. CHÚ Ý: NotebookLM chưa có API chính thức, nên kết nối này dùng PHIÊN ĐĂNG NHẬP của trình duyệt (cookie Google), không phải OAuth có giới hạn quyền như Gmail hay Lịch.",
-  "risk": "Kết nối này dùng COOKIE PHIÊN Google. Có nó là coi như đang đăng nhập tài khoản Google của bạn, không bị giới hạn quyền như OAuth của Gmail hay Lịch.\n\nChỉ đọc: xem danh sách notebook, đọc nguồn, xem trạng thái. Không đổi gì.\n\nGhi nháp: thêm việc tạo notebook, thêm nguồn, lưu ghi chú, hỏi đáp trong notebook, tạo tóm tắt hay audio ở Studio. Các việc này dùng vào hạn mức NotebookLM của bạn.\n\nToàn quyền: thêm việc XOÁ notebook, xoá nguồn và CHIA SẺ notebook cho người khác. Chia sẻ nhầm thì gỡ được, nhưng người kia có thể đã đọc rồi, nên việc này nằm ở mức cao nhất.\n\nnotebooklm-py là thư viện KHÔNG chính thức, dựa trên cách NotebookLM trao đổi dữ liệu nội bộ. Google đổi cách đó lúc nào thì kết nối này có thể hỏng lúc đó.",
-  "purge_warning": "Xoá kết nối này thì phiên Google đã dán cũng mất. Muốn dùng lại, bạn phải lấy cookie từ trình duyệt thêm một lần.",
   "requires": {
     "uv": true
   },
   "command": "uvx",
-  "args": ["--from", "notebooklm-py[mcp]@latest", "notebooklm-mcp"],
+  "args": [
+    "--from",
+    "notebooklm-py[mcp]@latest",
+    "notebooklm-mcp"
+  ],
   "lenh_cu": [
     {
       "command": "uvx",
-      "args": ["--from", "notebooklm-py[mcp]", "notebooklm-mcp"]
+      "args": [
+        "--from",
+        "notebooklm-py[mcp]",
+        "notebooklm-mcp"
+      ]
     }
   ],
   "transport": "stdio",
@@ -26,68 +32,102 @@
   },
   "tool_meta": {
     "danger": [
-      "share_set_access", "notebook_delete", "source_delete", "studio_delete", "share_remove_user", "share_set_user",
-      "*delete*", "share_set_*"
+      "share_set_access",
+      "notebook_delete",
+      "source_delete",
+      "studio_delete",
+      "share_remove_user",
+      "share_set_user",
+      "*delete*",
+      "share_set_*"
     ],
     "write": [
-      "source_add", "chat_ask", "research_cancel", "chat_configure", "notebook_create", "studio_download",
-      "source_add_drive_file", "studio_generate", "research_import", "notebook_rename", "source_rename", "studio_rename",
-      "studio_retry", "note_save", "research_start", "chat_start", "chat_cancel", "source_add_play_book",
+      "source_add",
+      "chat_ask",
+      "research_cancel",
+      "chat_configure",
+      "notebook_create",
+      "studio_download",
+      "source_add_drive_file",
+      "studio_generate",
+      "research_import",
+      "notebook_rename",
+      "source_rename",
+      "studio_rename",
+      "studio_retry",
+      "note_save",
+      "research_start",
+      "chat_start",
+      "chat_cancel",
+      "source_add_play_book",
       "*"
     ],
     "read": [
-      "notebook_describe", "server_info", "notebook_list", "source_list", "studio_list", "suggest_prompts",
-      "source_read", "research_status", "share_status", "studio_status", "await_upload", "source_wait",
-      "chat_status", "source_search", "source_list_play_books"
+      "notebook_describe",
+      "server_info",
+      "notebook_list",
+      "source_list",
+      "studio_list",
+      "suggest_prompts",
+      "source_read",
+      "research_status",
+      "share_status",
+      "studio_status",
+      "await_upload",
+      "source_wait",
+      "chat_status",
+      "source_search",
+      "source_list_play_books"
     ]
   },
-  "ghi_da_can_nhac": ["chat_cancel", "research_cancel"],
+  "ghi_da_can_nhac": [
+    "chat_cancel",
+    "research_cancel"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "auth_json",
         "env": "NOTEBOOKLM_AUTH_JSON",
-        "label": "Phiên đăng nhập: dán cả nội dung file storage_state.json",
-        "placeholder": "Dạng {\"cookies\":[{\"name\":\"SID\",\"value\":\"...\"}],\"origins\":[]}"
+        "label": "Phiên đăng nhập Google (toàn bộ chữ trong file storage_state.json)",
+        "placeholder": "Dán cả file, bắt đầu bằng dấu { và kết thúc bằng dấu }"
       }
     ],
-    "_fields_doc": "Cố ý KHÔNG có ô hồ sơ (NOTEBOOKLM_PROFILE), đừng thêm vào. Hễ có biến đó, thư viện bỏ qua NOTEBOOKLM_AUTH_JSON, đi tìm storage_state.json của hồ sơ trong HOME riêng (HOME này trống vì isolate_home) rồi dừng với lỗi FileNotFoundError; người dùng chỉ thấy báo 'process đóng stdout'. Đã thử lại cả hai chiều ngày 14/08/2026. Nhiều tài khoản đã được tách nhờ isolate_home: mỗi kết nối có HOME riêng theo slug.",
+    "guide_url": "https://github.com/teng-lin/notebooklm-py",
+    "guide": "Bạn cần một máy tính có màn hình để lấy phiên đăng nhập. Điện thoại không làm được phần này.\n\n1. Trên máy tính, cài chương trình uv theo trang docs.astral.sh/uv.\n2. Mở PowerShell (Windows) hoặc Terminal (Mac), chạy lệnh:\nuvx --from \"notebooklm-py[browser]@latest\" notebooklm login\n3. Một cửa sổ trình duyệt mở ra. Đăng nhập tài khoản Google đang giữ các sổ NotebookLM.\n4. Mở file storage_state.json. Trên Windows, file nằm ở %USERPROFILE%\\.notebooklm\\profiles\\default. Trên Mac, file nằm ở ~/.notebooklm/profiles/default.\n5. Chép toàn bộ chữ trong file, dán vào ô trên màn hình này.\n6. Kết nối chạy được rồi thì xóa file đó trên máy tính.\n\nKhi NAOTA báo hết phiên, bạn làm lại từ bước 2.",
     "steps": [
       {
-        "text": "CẢNH BÁO: đây là cookie phiên Google, có nó là coi như đang đăng nhập. Không phải OAuth có giới hạn quyền. Nghĩ kỹ trước khi kết nối."
+        "text": "Chọn tài khoản Google sẽ dùng. Nên lập một tài khoản riêng cho shop, chỉ để tài liệu cần hỏi. Lý do: phiên đăng nhập bạn sắp dán có sức mạnh như đang mở tài khoản đó. Mở NotebookLM bằng tài khoản này một lần, xem đã vào được chưa.",
+        "link": "https://notebooklm.google.com/",
+        "link_label": "Mở NotebookLM"
       },
       {
-        "text": "Cài uv trên máy chạy Naota. Naota dùng uvx để chạy máy chủ MCP của notebooklm-py.",
-        "link_label": "Hướng dẫn cài uv",
-        "link": "https://docs.astral.sh/uv/getting-started/installation/"
+        "text": "Ngồi vào máy tính có màn hình, vì điện thoại không làm được phần này. Cài uv, một chương trình nhỏ miễn phí. Trang cài đặt có sẵn lệnh cho Windows và cho Mac, bạn chép đúng lệnh của máy mình.",
+        "link": "https://docs.astral.sh/uv/getting-started/installation/",
+        "link_label": "Mở trang cài uv"
       },
       {
-        "text": "Trên MÁY CÁ NHÂN có trình duyệt, chạy: uvx --from \"notebooklm-py[browser]\" notebooklm login, đăng nhập Google và mở NotebookLM một lần.",
-        "link_label": "Vào NotebookLM",
-        "link": "https://notebooklm.google.com/"
+        "text": "Đóng cửa sổ lệnh cũ rồi mở cái mới: PowerShell trên Windows, Terminal trên Mac. Chép dòng sau, dán vào và nhấn Enter: uvx --from \"notebooklm-py[browser]@latest\" notebooklm login"
       },
       {
-        "text": "Mở file ~/.notebooklm/profiles/default/storage_state.json, sao chép hết nội dung, dán vào ô bên dưới rồi bấm Kết nối."
+        "text": "Lần đầu máy phải tải thêm một trình duyệt nên hơi lâu. Khi cửa sổ đăng nhập hiện ra, bạn đăng nhập Google trong khoảng 5 phút. Vào tới trang NotebookLM là phiên tự lưu. Quá giờ thì chạy lại lệnh."
+      },
+      {
+        "text": "Mở thư mục có phiên vừa lưu. Windows: dán %USERPROFILE%\\.notebooklm\\profiles\\default vào thanh địa chỉ của File Explorer. Mac: trong Finder nhấn Cmd + Shift + G rồi dán ~/.notebooklm/profiles/default"
+      },
+      {
+        "text": "Mở file storage_state.json bằng Notepad hoặc TextEdit. Chọn hết, chép, rồi dán vào ô bên dưới. Đừng gửi file này qua Zalo hay email, vì ai có nó cũng có thể vào tài khoản của bạn."
+      },
+      {
+        "text": "Kết nối chạy được rồi thì xóa file đó trên máy tính, xóa cả trong thùng rác. Cùng một phiên mà dùng ở hai nơi thì dễ bị Google đăng xuất. Khi NAOTA báo hết phiên, hãy làm lại từ bước chạy lệnh."
       }
-    ],
-    "guide_url": "https://github.com/teng-lin/notebooklm-py#readme",
-    "guide": "NotebookLM chưa có API chính thức, vì vậy Naota cần mượn PHIÊN ĐĂNG NHẬP trên trình duyệt của bạn.\n\nCẢNH BÁO: thứ bạn dán vào đây là cookie phiên Google. Ai có nó coi như đang đăng nhập tài khoản Google của bạn. Đây KHÔNG phải OAuth có giới hạn quyền. Chỉ làm trên máy bạn tin.\n\nChỉ làm một lần, trên MÁY CÁ NHÂN có trình duyệt (VPS không làm được):\n1. Cài uv nếu máy chưa có.\n2. Chạy lệnh: uvx --from \"notebooklm-py[browser]\" notebooklm login\n   Trình duyệt sẽ mở. Đăng nhập Google rồi vào notebooklm.google.com một lần.\n3. Mở file mới tạo: ~/.notebooklm/profiles/default/storage_state.json (trên Windows: %USERPROFILE%\\.notebooklm\\profiles\\default\\storage_state.json). Sao chép HẾT nội dung.\n4. Dán vào ô phía trên rồi bấm Kết nối.\n\nKhi phiên Google hết hạn, chạy lại bước 2 và dán chuỗi mới. Muốn dùng nhiều tài khoản thì tạo thêm kết nối và dán phiên của tài khoản kia; mỗi kết nối giữ phiên riêng.",
-    "setup": {
-      "links": [
-        {
-          "label": "Vào NotebookLM",
-          "url": "https://notebooklm.google.com/"
-        },
-        {
-          "label": "Hướng dẫn cài uv",
-          "url": "https://docs.astral.sh/uv/getting-started/installation/"
-        }
-      ]
-    }
+    ]
   },
   "validate": {
     "args": {},
     "tool": "notebook_list"
-  }
+  },
+  "purge_warning": "Sổ và tài liệu của bạn nằm bên Google nên không mất gì. Nếu chỉ muốn NAOTA bớt quyền, bạn hạ kết nối về Chỉ xem là đủ. Còn nếu xóa, phiên đăng nhập đã dán cũng mất theo, lần sau phải ngồi máy tính lấy phiên khác.",
+  "risk": "Phiên đăng nhập bạn dán vào mạnh như đang mở sẵn tài khoản Google. Ai lấy được nó có thể vào nhiều thứ hơn NotebookLM. Vì vậy nên dùng một tài khoản Google riêng cho shop. Nghi bị lộ thì mở Tài khoản Google, vào phần thiết bị, đăng xuất phiên lạ và đổi mật khẩu.\n\nChương trình này do cộng đồng làm, không phải của Google. Google đổi trang là nó có thể hỏng cho tới khi có bản sửa.\n\nChọn mức nào?\nChỉ xem: NAOTA xem danh sách sổ, đọc và tìm trong tài liệu. Chưa hỏi được NotebookLM.\nViết nháp: NAOTA hỏi NotebookLM, thêm tài liệu, viết và sửa ghi chú, đổi tên, làm bản âm thanh, video. Tuy tên là nháp, các thay đổi này nằm thật trong sổ của bạn. Hỏi nhiều, làm nhiều sẽ tốn lượt dùng của gói NotebookLM.\nĐược làm hết: thêm quyền xóa sổ, xóa tài liệu, xóa ghi chú và các bản đã làm như âm thanh, video, câu hỏi ôn tập. Mức này còn được mời hoặc gỡ người xem, mở sổ cho ai có đường dẫn cũng xem được. Sổ có giá nhập hay thông tin khách mà mở nhầm là lộ ra ngoài.\n\nĐa số shop chỉ cần Viết nháp. Câu trả lời của AI vẫn có thể sai, nên xem lại nguồn trước khi báo giá hay hứa với khách."
 }

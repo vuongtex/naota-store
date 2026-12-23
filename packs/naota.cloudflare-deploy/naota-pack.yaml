@@ -2,12 +2,22 @@ format: naota-pack
 spec: 1
 id: naota.cloudflare-deploy
 version: 1.0.3
-name: {vi: "Cloudflare Deploy (Wrangler)"}
-description: {vi: "Nói trong chat là Naota đưa Worker hoặc trang web tĩnh lên Cloudflare bằng Wrangler, với mọi bộ não. Token lấy luôn từ kết nối Cloudflare loại Dán API token, không phải dán lại. Chỉ deploy thật khi kết nối đó ở mức Toàn quyền. Máy chạy Naota cần Node.js bản 20 trở lên."}
-author: {name: Naota}
+name: Cloudflare Deploy (Wrangler)
+description:
+  vi: >-
+    Bảo NAOTA "đưa trang này lên mạng" là có địa chỉ để mở. Gói dùng Wrangler, công cụ chính thức
+    của Cloudflare, và lấy mã khóa từ kết nối Cloudflare bạn đã lưu. Máy chạy NAOTA cần có Node.js
+    22.19 trở lên.
+  en: >-
+    Tell NAOTA to put a folder online and get back an address you can open. Runs Wrangler,
+    Cloudflare's own command-line tool, with the token already saved on your Cloudflare
+    connection. The machine running NAOTA needs Node.js 22.19 or newer.
+author:
+  name: Naota
 license: MIT
-homepage: "https://github.com/vuongtex/naota-store"
-compat: {app: ">=1.0.0"}
+homepage: https://github.com/vuongtex/naota-store
+compat:
+  app: ">=1.0.0"
 provides:
   plugins:
     - plugins/cloudflare-deploy

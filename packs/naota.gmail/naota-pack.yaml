@@ -2,12 +2,15 @@ format: naota-pack
 spec: 1
 id: naota.gmail
 version: 1.0.2
-name: {vi: "Gmail"}
-description:
-  vi: "Nối Gmail bằng máy chủ MCP của chính Google: đọc thư, tìm thư, viết thư nháp, gắn nhãn. Google nay cho cả gửi, trả lời, chuyển tiếp và bỏ thư vào thùng rác, nên những việc đó chỉ chạy khi bạn mở Được làm hết. Làm một lần: tạo OAuth client và ghi danh chương trình thử của Google."
-author: {name: Naota}
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
+name:
+  vi: "Gmail"
+  en: "Gmail"
+description:
+  vi: "Tìm lại thư của khách, tóm tắt thư dài và soạn sẵn câu trả lời để bạn duyệt. Lúc mới nối, NAOTA chỉ xem thư. Muốn NAOTA gửi thư thật thì bạn tự mở mức Được làm hết."
+  en: "Find customer emails, sum up long threads and get replies drafted for your review. A new connection can only read. Real sending needs the top permission level, which you turn on yourself."
 provides:
-  connectors: [connectors/gmail.json]
+  connectors: ["connectors/gmail.json"]

@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.x-twitter
 version: 1.0.3
-name: {vi: "X (Twitter)"}
+name:
+  vi: "X (Twitter)"
+  en: "X (Twitter)"
 description:
-  vi: "Hỏi \"mọi người đang nói gì về thương hiệu của tôi trên X\" hay xem một tài khoản có bao nhiêu người theo dõi. Naota chỉ đọc, không đăng bài hay nhắn tin thay bạn. Cần tài khoản nhà phát triển X để lấy mã Bearer Token (App-only)."
+  vi: "Theo dõi trên X xem người ta khen chê gì về shop, món hàng và đối thủ của bạn, rồi nhờ NAOTA tóm tắt. Chỉ đọc bài công khai, không đăng bài. Bạn cần nạp tiền cho X vì mỗi lần đọc đều tính phí."
+  en: "See what people on X say about your shop, your products and your competitors, and let NAOTA sum it up. It reads public posts only and does not post for you. X charges for every read, from credits you buy first."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/x-twitter.json]
+  connectors:
+    - connectors/x-twitter.json

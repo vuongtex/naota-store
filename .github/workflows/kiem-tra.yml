@@ -9,8 +9,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily run: packs with code import NAOTA core modules, and third-party MCPs follow their newest
-  # release, so breakage from either side must show up within a day.
+  # Daily run: packs with code import NAOTA core modules, so breakage there must show up within a day.
+  # Third-party MCP releases are watched by soi-ban-moi.yml.
   schedule:
     - cron: "17 2 * * *"
 
@@ -36,8 +36,8 @@ jobs:
           set -e
           for test_file in tests/tools/test_*.py; do echo "== $test_file"; python "$test_file"; done
 
-  # The NAOTA repo is private. The two jobs below need the NAOTA_TOKEN secret (read-only access to
-  # it); without the secret they are skipped and this job leaves a notice.
+  # The NAOTA repo is private. The job below needs the NAOTA_TOKEN secret (read-only access to
+  # it); without the secret it is skipped and this job leaves a notice.
   co-naota:
     runs-on: ubuntu-latest
     outputs:
@@ -48,7 +48,7 @@ jobs:
           NAOTA_TOKEN: ${{ secrets.NAOTA_TOKEN }}
         run: |
           if [ -z "$NAOTA_TOKEN" ]; then
-            echo "::notice::Chưa có secret NAOTA_TOKEN, bỏ qua test gói có mã và soi bản mới MCP"
+            echo "::notice::Chưa có secret NAOTA_TOKEN, bỏ qua test gói có mã"
             echo "co=0" >> "$GITHUB_OUTPUT"
           else
             echo "co=1" >> "$GITHUB_OUTPUT"
@@ -83,33 +83,3 @@ jobs:
           set -e
           shopt -s nullglob
           for test_file in tests/*/test_*.py; do echo "== $test_file"; python "$test_file"; done
-
-  # Third-party MCPs follow @latest, so a new upstream release reaches every machine at once. This
-  # job starts the newest release of each one, classifies its real tools with Naota's own function,
-  # and fails when a destructive or paying tool is not in the danger group.
-  soi-ban-moi:
-    needs: co-naota
-    if: needs.co-naota.outputs.co == '1'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: vuongtex/naota
-          token: ${{ secrets.NAOTA_TOKEN }}
-          path: naota
-          # Code from npm and PyPI runs later in this job: leave no token in .git/config.
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - uses: astral-sh/setup-uv@v6
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Chạy thử bản mới nhất của từng MCP bên thứ 3
-        env:
-          NAOTA_OS_DIR: ${{ github.workspace }}/naota
-        run: python tools/soi-ban-moi.py

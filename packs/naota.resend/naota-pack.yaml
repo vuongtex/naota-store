@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.resend
 version: 1.0.3
-name: {vi: "Resend"}
-description:
-  vi: "Nhờ Naota soạn thư báo hàng về, gửi cho cả nhóm khách, rồi xem bao nhiêu người mở. Lúc mới nối, Naota chưa gửi được thư nào cho tới khi bạn mở Toàn quyền. Cần key API và một tên miền đã xác minh. Thư gửi rồi không rút lại được."
-author: {name: Naota}
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
+name:
+  vi: "Resend"
+  en: "Resend"
+description:
+  vi: "Hỏi NAOTA thư gửi cho khách đã tới nơi chưa, địa chỉ nào bị trả lại, rồi nhờ soạn sẵn bản tin để bạn đọc trước. Dành cho shop, công ty đang gửi email bằng Resend. Mới nối thì NAOTA chỉ xem, chưa gửi gì."
+  en: "Ask NAOTA whether your customer emails arrived and which addresses bounced, then have it draft a newsletter for you to read first. For shops and firms that send email with Resend. A new connection can only look; it sends nothing."
 provides:
-  connectors: [connectors/resend.json]
+  connectors:
+    - connectors/resend.json

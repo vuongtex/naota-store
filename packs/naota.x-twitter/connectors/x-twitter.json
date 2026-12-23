@@ -1,39 +1,77 @@
 {
   "id": "x-twitter",
   "name": "X (Twitter)",
+  "description": "Hỏi xem người ta đang nói gì trên X về tên shop, món hàng hay đối thủ của bạn, rồi nhận bản tóm tắt tiếng Việt. Cách nối này chỉ đọc bài công khai, không đăng bài thay bạn. X tính tiền theo lượng bài đã đọc.",
   "category": "Mạng xã hội",
   "icon": "assets/x.png",
   "status": "beta",
-  "description": "Hỏi \"mọi người đang nói gì về thương hiệu của tôi trên X\" hay xem một tài khoản có bao nhiêu người theo dõi. Naota chỉ đọc, không đăng bài hay nhắn tin thay bạn. Cần tài khoản nhà phát triển X để lấy mã Bearer Token (App-only).",
   "transport": "http",
   "url": "https://api.x.com/mcp",
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "*delete*", "*remove*", "*mute*", "*block*", "*message*", "*dm*",
-      "*send*", "createpost*", "*repost*", "*retweet*", "*reply*", "*publish*",
-      "create_post*", "*go_live*"
+      "*delete*",
+      "*remove*",
+      "*mute*",
+      "*block*",
+      "*message*",
+      "*dm*",
+      "*send*",
+      "createpost*",
+      "*repost*",
+      "*retweet*",
+      "*reply*",
+      "*publish*",
+      "create_post*",
+      "*go_live*"
     ],
     "write": [
       "*"
     ],
     "read": [
-      "get*", "search*", "find*", "list_*", "lookup*", "count*",
-      "read_*", "show*"
+      "get*",
+      "search*",
+      "find*",
+      "list_*",
+      "lookup*",
+      "count*",
+      "read_*",
+      "show*"
     ]
   },
-  "risk": "Token App-only chỉ ĐỌC và TÌM bài đăng, hồ sơ công khai trên X. Nó không đăng bài, không nhắn tin, nên để ở mức Chỉ đọc (mặc định) là rất an toàn.\n\nX chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo chữ đầu của tên lệnh: get, search, find... là đọc. Lệnh nào không rõ thì coi là ghi. Lệnh xoá, chặn, nhắn tin và đăng công khai cần mức cao nhất.\n\nNếu sau này nối OAuth để đăng bài, hãy cân nhắc mức quyền cẩn thận hơn.",
   "auth": {
     "type": "apikey",
-    "guide_url": "https://docs.x.com/tools/mcp",
     "fields": [
       {
         "header": "Authorization: Bearer {bearer_token}",
         "key": "bearer_token",
-        "placeholder": "Dán Bearer Token (App-only) lấy ở X Developer Portal",
-        "label": "Bearer Token (App-only)"
+        "label": "Mã chỉ đọc của X (trên trang X ghi là Bearer Token)",
+        "placeholder": "Dán cả dãy mã, không thêm chữ Bearer ở đầu"
       }
     ],
-    "guide": "Chỉ làm một lần:\n1. Mở developer.x.com, vào Developer Portal > Projects & Apps.\n2. Chọn app đang có, hoặc bấm Create Project/App nếu chưa có.\n3. Mở thẻ 'Keys and tokens', tìm mục 'Bearer Token', bấm Generate.\n4. Chép token và dán vào đây.\n\nĐây là token App-only: dùng để đọc và tìm bài đăng, hồ sơ công khai.\n\nMuốn ĐĂNG bài hay làm việc thay tài khoản người dùng thì cần OAuth của người dùng. Naota hiện chưa có phần này. Cần thì báo để làm thêm."
-  }
+    "guide_url": "https://docs.x.com/tools/mcp",
+    "guide": "Bạn cần một tài khoản X và một ít tiền nạp trước cho X. Mở console.x.com, đăng nhập, nạp tiền và đặt mức chi tối đa. Tiếp theo bấm New App để X cấp mã. Chép dãy mã ở dòng Bearer Token và cất kỹ, vì X chỉ cho xem một lần. Quay lại đây, dán mã vào ô rồi lưu.\n\nMất mã thì tạo mã mới ở trang Keys and tokens của app. Gặp lỗi client-not-enrolled thì xem app đã ở gói pay-per-use và chế độ Production chưa. Hết tiền nạp thì X ngừng trả kết quả cho đến khi bạn nạp thêm.",
+    "steps": [
+      {
+        "text": "Vào trang dành cho người nối phần mềm với X, đăng nhập bằng tài khoản X của bạn. Lần đầu, X sẽ hỏi bạn dùng để làm gì và đưa điều khoản cho bạn đọc.",
+        "link": "https://console.x.com",
+        "link_label": "Mở trang của X"
+      },
+      {
+        "text": "Nạp một ít tiền để thử và đặt mức chi tối đa cho mỗi kỳ. Làm việc này trước để khỏi tốn quá tay. Giá có thể đổi, nên xem bảng giá của X trước khi nạp.",
+        "link": "https://docs.x.com/x-api/getting-started/pricing",
+        "link_label": "Xem giá hiện nay"
+      },
+      {
+        "text": "Bấm New App, đặt tên dễ nhớ như \"NAOTA doc tin\", rồi ghi mục đích sử dụng. Đây chỉ là nơi X cấp mã cho bạn, bạn không phải làm ra phần mềm nào."
+      },
+      {
+        "text": "Tìm dòng Bearer Token rồi chép cả dãy mã. X chỉ hiện mã một lần, nên hãy cất vào chỗ riêng ngay. Lỡ mất thì mở app vừa tạo, vào trang Keys and tokens để tạo mã mới."
+      },
+      {
+        "text": "Dán mã vào ô bên dưới và lưu. Sau đó hỏi thử một câu nhỏ: \"Tìm 10 bài mới trên X nói về cà phê Việt Nam\". Nếu báo lỗi client-not-enrolled, hãy xem lại trên trang X: app phải thuộc gói trả theo lượng dùng (pay-per-use) và ở chế độ Production."
+      }
+    ]
+  },
+  "risk": "Tiền: X trừ vào số tiền bạn nạp trước, mỗi lần NAOTA đọc là một lần tốn. Tìm một chủ đề rộng, hoặc đặt việc tự chạy nhiều lần trong ngày, thì hết tiền nhanh. Hãy đặt mức chi tối đa trên trang của X và dặn rõ mỗi lần chỉ lấy bao nhiêu bài.\n\nMã: ai có mã này cũng đọc X bằng tiền của bạn. Đừng gửi mã qua Zalo hay để lộ trong ảnh chụp màn hình. Nghi bị lộ thì vào X tạo mã mới, mã cũ sẽ hết dùng được.\n\nMức quyền: chọn Chỉ xem là đủ. Loại mã được hướng dẫn ở đây không thay mặt bạn trên X được, nên nâng mức cũng không giúp đăng bài. Nếu bạn dán một loại mã khác có quyền ghi thì phải cẩn thận: ở mức Viết nháp, NAOTA có thể sửa thật trên tài khoản, như tạo danh sách hay theo dõi danh sách. Ở mức Được làm hết, NAOTA có thể đăng bài, xóa bài và gửi tin nhắn mà không hỏi lại.\n\nTin trên X do người lạ viết, có thể sai. Hãy mở bài gốc xem lại trước khi dùng để nhập hàng, đổi giá hay trả lời khách."
 }

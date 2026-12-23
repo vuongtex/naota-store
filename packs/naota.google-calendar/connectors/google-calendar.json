@@ -1,25 +1,32 @@
 {
   "id": "google-calendar",
-  "category": "Văn phòng",
   "name": "Google Calendar",
+  "description": "Hỏi hôm nay có hẹn với ai, tuần này còn giờ nào trống, rồi nhờ NAOTA ghi hẹn mới hoặc dời hẹn cũ. Hợp với tiệm nhận khách đặt giờ và người hay đi gặp đối tác. Miễn là lịch hẹn nằm trên Google.",
+  "category": "Văn phòng",
+  "group": "google",
+  "group_line": "Chọn dòng này để xem lịch hẹn, tìm giờ trống và đặt hẹn. Có thể dùng chung hai mã với thẻ Gmail.",
   "icon": "assets/google-calendar.png",
   "status": "beta",
   "default_perm": "readonly",
-  "group": "google",
-  "group_line": "Xem lịch, tìm giờ rảnh, tạo và sửa sự kiện. Đăng nhập ngay trên dashboard, VPS cũng chạy được.",
-  "description": "Hỏi \"chiều mai tôi trống lúc nào\" hay nhờ \"dời buổi gặp anh Nam sang thứ Tư\" (cần mức Ghi nháp). Lần đầu mất khoảng 10 phút: xin vào chương trình dùng thử Developer Preview của Google và lập OAuth client. Naota đặt trên máy chủ thuê vẫn nối được.",
-  "risk": "Ghi nháp: Naota được TẠO và SỬA sự kiện thật trên lịch của bạn (ví dụ khi bạn nhờ \"thứ 5 nhắc tôi gọi nhà cung cấp\").\n\nToàn quyền: thêm việc XOÁ sự kiện.\n\nNếu chỉ cần xem lịch, hãy để mức Chỉ đọc.",
   "transport": "http",
   "url": "https://calendarmcp.googleapis.com/mcp/v1",
   "tool_meta": {
     "danger": [
-      "delete_event", "*delete*"
+      "delete_event",
+      "*delete*"
     ],
     "write": [
-      "create_event", "respond_to_event", "update_event", "*"
+      "create_event",
+      "respond_to_event",
+      "update_event",
+      "*"
     ],
     "read": [
-      "list_calendars", "get_event", "list_events", "suggest_time"
+      "search_events",
+      "list_calendars",
+      "get_event",
+      "list_events",
+      "suggest_time"
     ]
   },
   "auth": {
@@ -28,78 +35,15 @@
     "fields": [
       {
         "key": "client_id",
-        "label": "OAuth Client ID",
-        "placeholder": "Dạng xxxx.apps.googleusercontent.com"
+        "label": "Client ID (mã nhận diện, Google cho sau khi bấm Continue hoặc Create)",
+        "placeholder": "Dán nguyên dòng, thường kết thúc bằng .apps.googleusercontent.com"
       },
       {
         "key": "client_secret",
-        "label": "OAuth Client Secret",
-        "placeholder": "Dạng GOCSPX-..."
+        "label": "Client Secret (mã bí mật đi cùng Client ID ở trên)",
+        "placeholder": "Dán mã bí mật, đừng gửi mã này cho ai"
       }
     ],
-    "steps": [
-      {
-        "text": "Ghi danh Google Workspace Developer Preview (miễn phí) bằng ĐÚNG tài khoản Google bạn sẽ đăng nhập. Bỏ qua bước này thì bị chặn lỗi 403 dù đăng nhập vẫn xong.",
-        "link_label": "Vào trang ghi danh",
-        "link": "https://developers.google.com/workspace/preview"
-      },
-      {
-        "text": "Vào Google Cloud, tạo project, rồi bật Google Calendar API và Google Calendar MCP API.",
-        "link_label": "Mở Calendar MCP API",
-        "link": "https://console.cloud.google.com/apis/library/calendarmcp.googleapis.com"
-      },
-      {
-        "text": "Trong cùng project, bật thêm People API. API này dùng khi tìm giờ rảnh có người cùng họp. Thiếu nó thì các việc khác vẫn chạy, chỉ suggest_time báo thiếu quyền.",
-        "link_label": "Mở People API",
-        "link": "https://console.cloud.google.com/apis/library/people.googleapis.com"
-      },
-      {
-        "text": "Ở màn hình đồng ý OAuth, chọn External và thêm email của bạn vào Test users.",
-        "link_label": "Vào màn hình đồng ý",
-        "link": "https://console.cloud.google.com/auth/audience"
-      },
-      {
-        "text": "Vào Quyền dữ liệu > Thêm hoặc bớt phạm vi, dán cả 5 phạm vi Lịch (calendar, calendar.events, calendar.calendarlist.readonly, calendar.events.readonly, calendar.events.freebusy). Không có freebusy thì tìm giờ rảnh sẽ báo thiếu quyền, dù đăng nhập vẫn xong.",
-        "link_label": "Vào trang Quyền dữ liệu",
-        "link": "https://console.cloud.google.com/auth/scopes"
-      },
-      {
-        "text": "Tạo OAuth client loại 'Ứng dụng web', rồi thêm địa chỉ bên dưới vào ô 'URI chuyển hướng được ủy quyền'.",
-        "link_label": "Trang tạo OAuth client",
-        "link": "https://console.cloud.google.com/apis/credentials/oauthclient",
-        "copy": "redirect"
-      },
-      {
-        "text": "Tải file JSON của client (hoặc sao chép Client ID và Secret), kéo thả file vào ô bên dưới rồi bấm Kết nối. Thấy cảnh báo 'ứng dụng chưa được xác minh' thì bấm Nâng cao rồi Tiếp tục."
-      },
-      {
-        "text": "ĐĂNG NHẬP LẠI MÀ GOOGLE KHÔNG HỎI LẠI CÁC Ô QUYỀN? Google vốn làm vậy: quyền đã cấp thì lần sau cho qua luôn, không hỏi nữa. Muốn thấy lại đủ các ô tick, hãy vào trang quyền của tài khoản Google, gỡ Naota khỏi danh sách ứng dụng, rồi quay lại bấm Kết nối. Lần đó Google sẽ hỏi lại từ đầu.",
-        "link_label": "Gỡ quyền cũ bên Google",
-        "link": "https://myaccount.google.com/permissions"
-      }
-    ],
-    "guide_url": "https://console.cloud.google.com/apis/credentials",
-    "guide": "Máy chủ MCP Lịch của Google đang trong giai đoạn Developer Preview. Bạn phải ghi danh chương trình này (miễn phí) và bật thêm một API MCP riêng. Thiếu một trong hai là bị chặn lỗi 403, dù đăng nhập vẫn xong.\nChỉ làm một lần, chừng 10 phút:\n1. Ghi danh Google Workspace Developer Preview Program bằng đúng tài khoản Google bạn sẽ đăng nhập (có nút bên dưới).\n2. Vào console.cloud.google.com, tạo project và bật ĐỦ BA API: Google Calendar API, Google Calendar MCP API\n(gõ 'Calendar MCP' trong thư viện API, có nút bên dưới) và People API (dùng khi tìm giờ rảnh có người cùng họp).\n3. Màn hình đồng ý OAuth: chọn External, thêm email của bạn vào Test users.\n4. Vào Quyền dữ liệu (Data Access) > Thêm hoặc bớt phạm vi, dán cả 5 phạm vi Lịch bên dưới, bấm Cập nhật rồi Lưu.\nhttps://www.googleapis.com/auth/calendar\nhttps://www.googleapis.com/auth/calendar.events\nhttps://www.googleapis.com/auth/calendar.calendarlist.readonly\nhttps://www.googleapis.com/auth/calendar.events.readonly\nhttps://www.googleapis.com/auth/calendar.events.freebusy\n5. Thông tin xác thực > Tạo OAuth client ID, chọn loại 'Ứng dụng web'.\n6. Trong ô 'URI chuyển hướng được ủy quyền', thêm đúng địa chỉ sau:\nhttp://localhost:7777/connect/oauth/callback\nNaota chạy trên VPS thì thêm cả https://<tên-miền>/connect/oauth/callback\n7. Sao chép Client ID và Client Secret, dán vào đây rồi bấm Kết nối.\n\nTrình duyệt sẽ mở ra để bạn đăng nhập Google và bấm đồng ý. Nếu thấy cảnh báo 'ứng dụng chưa được xác minh'\nthì bấm Nâng cao > Tiếp tục, vì đây là ứng dụng do chính bạn tạo.\nMàn hình đồng ý có ô tick cho từng nhóm quyền: hãy TICK TẤT CẢ. Bỏ ô nào thì tool đi kèm ô đó không chạy.\n\nVÌ SAO CẦN ĐỦ 5 PHẠM VI: máy chủ MCP của Google không chấp nhận chỉ một phạm vi gộp 'calendar'.\nViệc tìm giờ rảnh (suggest_time) cần đúng 'calendar.events.freebusy'. Thiếu nó, đăng nhập\nvẫn báo xanh, list_calendars vẫn chạy, nhưng cứ hỏi lịch rảnh bận là Google trả lỗi\nACCESS_TOKEN_SCOPE_INSUFFICIENT. Xoá đi cài lại bao nhiêu lần cũng không hết.\n\nĐăng nhập xong mà bấm Test vẫn báo thiếu quyền thì xem lại bước 1, 2 và 4. Đó là ba bước hay bị sót nhất.",
-    "setup": {
-      "links": [
-        {
-          "label": "Trang ghi danh Developer Preview",
-          "url": "https://developers.google.com/workspace/preview"
-        },
-        {
-          "label": "Mở Google Calendar MCP API",
-          "url": "https://console.cloud.google.com/apis/library/calendarmcp.googleapis.com"
-        },
-        {
-          "label": "Mở People API",
-          "url": "https://console.cloud.google.com/apis/library/people.googleapis.com"
-        },
-        {
-          "label": "Thêm phạm vi quyền (Data Access)",
-          "url": "https://console.cloud.google.com/auth/scopes"
-        }
-      ]
-    },
     "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
     "token_url": "https://oauth2.googleapis.com/token",
     "authorize_params": {
@@ -107,7 +51,6 @@
       "include_granted_scopes": "true",
       "access_type": "offline"
     },
-    "_scopes_doc": "Máy chủ MCP Lịch của Google KHÔNG chấp nhận chỉ một phạm vi gộp 'auth/calendar'. Theo tài liệu của Google (Configure the Calendar MCP server), cần các phạm vi nhỏ: calendar.calendarlist.readonly, calendar.events.readonly và calendar.events.freebusy. Không có freebusy thì suggest_time (tìm giờ rảnh) trả lỗi ACCESS_TOKEN_SCOPE_INSUFFICIENT, dù đăng nhập vẫn xong và list_calendars vẫn chạy. Vẫn giữ 'calendar' và 'calendar.events' cho các tool ghi (create_event nhận một trong hai).",
     "scopes": [
       "https://www.googleapis.com/auth/calendar.events.readonly",
       "https://www.googleapis.com/auth/calendar.events.freebusy",
@@ -116,11 +59,42 @@
       "https://www.googleapis.com/auth/calendar",
       "email",
       "openid"
+    ],
+    "guide_url": "https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server",
+    "guide": "Bạn cần hai mã của Google: Client ID và Client Secret. Đã có hai mã từ thẻ Gmail của cùng tài khoản thì có thể dùng lại, miễn là dự án đó đã bật cả Google Calendar API lẫn Calendar MCP API.\n\nChưa có thì mở trang hướng dẫn của Google theo đường dẫn kèm theo, tìm phần Quick setup for personal use và bấm Set up personal mode. Nhớ dùng tài khoản đang giữ lịch hẹn.\n\nTrên trang đó:\n- Chọn hoặc tạo một dự án, đặt tên cho khóa, giữ loại Web application.\n- Ở Authorized redirect URIs, thêm địa chỉ của NAOTA. Chạy trên máy mình thì dán: http://localhost:7777/connect/oauth/callback\n- Chạy trên máy chủ thì thay phần đầu bằng tên miền của bạn: https://<tên miền>/connect/oauth/callback\n- Kiểm tra Use this client for an AI-powered agent đã được chọn, rồi bấm Continue.\n\nChép hai mã Google đưa ra vào hai ô, bấm kết nối và cho phép các quyền về lịch.\n\nBị báo invalid token: khóa đang thiếu lựa chọn AI-powered agent.\nBị báo sai địa chỉ quay về: địa chỉ đã dán khác với địa chỉ của NAOTA.",
+    "steps": [
+      {
+        "text": "Mở trang tạo khóa cá nhân của Google. Hãy đăng nhập đúng tài khoản đang giữ lịch hẹn của tiệm, vì khóa này chỉ dùng được cho tài khoản đó. Ở ô Select Project, chọn dự án có sẵn hoặc bấm Create a new project.",
+        "link": "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
+        "link_label": "Mở trang tạo khóa"
+      },
+      {
+        "text": "Gõ một cái tên dễ nhớ vào ô Name, ví dụ: Lịch hẹn của tiệm. Mục Application type để là Web application. Tìm Authorized redirect URIs, bấm + Add URI rồi dán địa chỉ bên dưới. Dán y nguyên, thiếu một chữ là Google báo lỗi.",
+        "copy": "redirect"
+      },
+      {
+        "text": "Nhìn dòng Use this client for an AI-powered agent: phải có dấu chọn. Thiếu dấu này, Google sẽ từ chối và báo invalid token. Đọc điều khoản của Google, đồng ý thì chọn I agree rồi bấm Continue."
+      },
+      {
+        "text": "Google hiện ra Client ID và Client Secret. Chép từng mã vào đúng ô ở đây, rồi bấm kết nối. Khi Google hỏi, chọn lại đúng tài khoản lúc nãy và cho phép các quyền về lịch. Bỏ bớt quyền thì có việc sẽ không chạy, như tìm giờ trống."
+      },
+      {
+        "text": "Chỉ đọc bước này nếu nhiều người cần đăng nhập chung một khóa, hoặc trang ở bước 1 không dùng được. Hãy theo phần làm thủ công của Google. Nếu chọn External, nhớ vào Audience, bấm Add users và thêm email của mình. Khóa còn ở chế độ Testing thì cứ 7 ngày phải đăng nhập lại.",
+        "link": "https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server",
+        "link_label": "Xem cách làm thủ công"
+      }
     ]
   },
   "validate": {
     "args": {},
     "tool": "list_calendars",
-    "label_paths": ["calendars.0.id", "items.0.id", "data.0.id", "0.id", "primary.id"]
-  }
+    "label_paths": [
+      "calendars.0.id",
+      "items.0.id",
+      "data.0.id",
+      "0.id",
+      "primary.id"
+    ]
+  },
+  "risk": "Lịch này là lịch thật, khách và nhân viên của bạn cũng nhìn vào. Ghi sai một giờ là có người đến nhầm.\n\nChỉ xem: NAOTA đọc lịch và tìm giờ trống. Nên bắt đầu ở mức này.\n\nViết nháp: tên là nháp nhưng hẹn được ghi thẳng vào Google. NAOTA có thể thêm hẹn, đổi giờ hẹn cũ và trả lời lời mời thay bạn.\n\nĐược làm hết: thêm quyền xóa hẹn. Chỉ bật khi thật cần, xong việc thì hạ xuống.\n\nThư gửi cho khách: hẹn có ghi email người khác thì khi thêm, dời hay xóa, Google thường tự gửi thư báo cho họ. Thư đã đi thì không lấy lại được. Muốn thử, hãy dùng một hẹn chỉ có mình bạn. Không muốn báo cho khách thì dặn rõ trong câu lệnh.\n\nLời lạ trong lịch: người ngoài có thể gửi lời mời chứa câu dụ AI làm bậy. Hãy đọc kỹ trước khi làm theo điều ghi trong một lời mời lạ.\n\nNAOTA đọc được tên khách, số điện thoại và ghi chú nằm trong hẹn. Đừng cho người không liên quan dùng chung kết nối này."
 }

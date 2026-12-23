@@ -2,12 +2,14 @@ format: naota-pack
 spec: 1
 id: naota.webcake-landing
 version: 1.0.4
-name: {vi: "Webcake Landing"}
+name:
+  vi: "Webcake Landing"
 description:
-  vi: "Tả trang bạn muốn, ví dụ \"trang bán nồi chiên, có nút đặt hàng\", Naota dựng lên Webcake rồi sửa theo lời bạn. Đăng cho khách xem thì phải mở Toàn quyền. Cần Node.js và mã JWT lấy ở webcake.io. Giữ mã đó kín như mật khẩu."
+  vi: "Nhờ NAOTA dựng và sửa trang bán hàng trong tài khoản Webcake của bạn: viết chữ, thay ảnh, đổi giá, thêm phần mới. Công cụ chạy trên máy cài NAOTA, cần Node.js 18 trở lên. Muốn khách vào xem lâu dài, bạn cần có tên miền và cho phép đăng trang."
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/webcake-landing.json]
+  connectors:
+    - connectors/webcake-landing.json

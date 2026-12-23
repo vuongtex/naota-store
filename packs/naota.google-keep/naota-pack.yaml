@@ -2,12 +2,22 @@ format: naota-pack
 spec: 1
 id: naota.google-keep
 version: 1.0.8
-name: {vi: "Google Keep"}
+name:
+  vi: Google Keep
+  en: Google Keep
 description:
-  vi: "Nhờ Naota \"ghi lại ý này vào Keep\" hoặc tìm mẩu ghi chú tháng trước. Cân nhắc trước khi nối: Google không mở cửa chính thức cho Keep, nên phải đưa master token. Ai lấy được chuỗi này là vào được cả Gmail, Drive, ảnh của bạn. Nên dùng tài khoản phụ."
+  vi: >-
+    Nhờ NAOTA tìm, đọc và ghi thêm ghi chú trong Google Keep, như danh sách nhập
+    hàng hay việc cần làm. Kết nối không chính thức, cần mã đăng nhập có quyền
+    rất rộng, nên dùng một tài khoản Google riêng.
+  en: >-
+    Ask NAOTA to find, read and add notes in Google Keep, such as a restock list
+    or today's to-dos. This link is unofficial, and its sign-in code can open the
+    whole Google account, so a separate account is the safer choice.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/google-keep.json]
+  connectors:
+    - connectors/google-keep.json

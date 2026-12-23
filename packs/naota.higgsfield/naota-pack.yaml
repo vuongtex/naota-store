@@ -2,12 +2,18 @@ format: naota-pack
 spec: 1
 id: naota.higgsfield
 version: 1.0.4
-name: {vi: "Higgsfield"}
+name:
+  vi: "Higgsfield"
+  en: "Higgsfield"
 description:
-  vi: "Gửi ảnh sản phẩm rồi nhờ \"bỏ nền, làm thành clip ngắn\". Naota làm bằng Higgsfield và trả kết quả ngay trong khung chat. Không cần key, chỉ cần tài khoản Higgsfield còn credit: ảnh nào, video nào cũng tốn credit, kể cả khi bạn chỉ sửa lại."
-author: {name: Naota}
+  vi: "Làm ảnh sản phẩm, video ngắn và giọng đọc cho bài đăng của shop bằng cách nhắn NAOTA. Dùng tài khoản Higgsfield của bạn, mỗi lần tạo đều trừ credit trong đó."
+  en: "Ask NAOTA for product images, short videos and voiceovers for your shop's posts. It uses your own Higgsfield account, and each creation spends credits there."
 license: MIT
+author:
+  name: Naota
 homepage: "https://github.com/vuongtex/naota-store"
-compat: {app: ">=1.0.0"}
+compat:
+  app: ">=1.0.0"
 provides:
-  connectors: [connectors/higgsfield.json]
+  connectors:
+    - connectors/higgsfield.json

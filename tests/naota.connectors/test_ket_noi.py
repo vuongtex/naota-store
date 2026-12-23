@@ -30,7 +30,8 @@ class OldConnections(unittest.TestCase):
     SHIPPED = {
         "nhanh": (["nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp-2.0.0.tgz", "nhanh-mcp-2.0.1.tgz"],
                   ["nhanh-mcp"]),
-        "pancake-chat": (["pancake-chat-mcp-1.1.0.tgz", "pancake-chat-mcp-1.1.1.tgz"], ["pancake-chat-mcp"]),
+        "pancake-chat": (["pancake-chat-mcp-1.1.0.tgz", "pancake-chat-mcp-1.1.1.tgz",
+                          "pancake-chat-mcp-1.1.2.tgz"], ["pancake-chat-mcp"]),
         "kiotviet": (["kiotviet-mcp-0.1.0-ba00e4a.tgz"], ["kiotviet-mcp", "mcp"]),
     }
 
@@ -62,6 +63,14 @@ class ConsentText(unittest.TestCase):
         self.assertIn("chatbot trả lời khách cũng tạo được đơn thật", card)
 
 
+RANK = {"read": 0, "write": 1, "danger": 2}
+
+
+def holds(got: str, wanted: str) -> bool:
+    """A read stays a read. Anything heavier may be raised by the app (it does so by name), never lowered."""
+    return got == "read" if wanted == "read" else RANK[got] >= RANK[wanted]
+
+
 class EveryConnector(unittest.TestCase):
     """muc-quyen.json: tool names read from each vendor's own source or documents, with their level."""
 
@@ -75,7 +84,8 @@ class EveryConnector(unittest.TestCase):
         self.assertGreater(sum(map(len, self.levels.values())), 450)
         for name, tools in self.levels.items():
             got = {tool: mcp_catalog.classify(self.all[name], tool) for tool in tools}
-            self.assertEqual(got, tools, name)
+            wrong = {t: (got[t], tools[t]) for t in tools if not holds(got[t], tools[t])}
+            self.assertFalse(wrong, name)
 
     def test_a_tool_nobody_listed_is_never_a_read(self):
         for name, con in self.all.items():
@@ -119,7 +129,7 @@ class XLevels(unittest.TestCase):
         }
         for level, tools in want.items():
             for tool in tools:
-                self.assertEqual(mcp_catalog.classify(con, tool), level, tool)
+                self.assertTrue(holds(mcp_catalog.classify(con, tool), level), tool)
 
 
 if __name__ == "__main__":

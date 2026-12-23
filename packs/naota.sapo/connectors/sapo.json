@@ -1,83 +1,147 @@
 {
   "id": "sapo",
-  "category": "Bán hàng",
   "name": "Sapo",
+  "description": "Hỏi nhanh hôm nay bán được bao nhiêu, đơn nào chưa xong, món nào sắp hết, khách này từng mua gì. NAOTA xem số ngay trong cửa hàng Sapo của bạn. Bạn cho phép thì NAOTA sửa được cả hàng hóa, tồn kho và đơn.",
+  "category": "Bán hàng",
   "icon": "assets/sapo.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Muốn biết tuần này thu về bao nhiêu, món nào bán ra nhiều tiền, ai vừa được hoàn tiền? Cứ hỏi, Naota tra trong Sapo. Trước đó hãy lập ứng dụng riêng ở trang quản trị để lấy hai mã API. Máy cần Node.js 20. Ở mức xem, nó không đụng vào đơn hay kho.",
-  "risk": "Chỉ đọc (mặc định): Naota chỉ xem đơn, sản phẩm, khách, tồn kho, khuyến mãi và báo cáo. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA sản phẩm, khách hàng, và ĐẶT LẠI SỐ TỒN KHO thật. Số tồn sai thì shop có thể bán vượt số hàng đang có.\n\nToàn quyền: thêm việc tạo, sửa, giao, HUỶ và XOÁ ĐƠN; HOÀN TIỀN; tạo và xoá CHƯƠNG TRÌNH KHUYẾN MÃI, MÃ GIẢM GIÁ; xoá sản phẩm và khách. Đây là đơn thật và tiền thật, nhiều việc làm rồi không quay lại được.\n\nMCP này để các tool xoá, huỷ, hoàn tiền ở chế độ chạy thử (dry run) trước, nhưng đừng trông vào đó. Chỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=20"
   },
   "command": "npx",
-  "args": ["-y", "sapo-omni-mcp@latest"],
+  "args": [
+    "-y",
+    "sapo-omni-mcp@latest"
+  ],
   "transport": "stdio",
   "tool_meta": {
     "danger": [
-      "*cancel*", "create_discount_code", "delete_discount_code", "update_discount_code", "delete_customer", "*delete*",
-      "*discount*", "*order*", "archive_order", "cancel_order", "create_order", "delete_order",
-      "fulfill_order", "unarchive_order", "update_order", "delete_product", "*refund*", "create_refund",
-      "*price_rule*", "create_price_rule", "delete_price_rule", "update_price_rule"
+      "*cancel*",
+      "create_discount_code",
+      "delete_discount_code",
+      "update_discount_code",
+      "delete_customer",
+      "*delete*",
+      "*discount*",
+      "*order*",
+      "archive_order",
+      "cancel_order",
+      "create_order",
+      "delete_order",
+      "fulfill_order",
+      "unarchive_order",
+      "update_order",
+      "delete_product",
+      "*refund*",
+      "create_refund",
+      "*price_rule*",
+      "create_price_rule",
+      "delete_price_rule",
+      "update_price_rule"
     ],
     "write": [
-      "create_customer", "update_customer", "adjust_inventory", "connect_inventory_item", "update_inventory_item", "set_inventory_level",
-      "set_inventory_levels_multi", "create_product", "update_product", "*"
+      "create_customer",
+      "update_customer",
+      "adjust_inventory",
+      "connect_inventory_item",
+      "update_inventory_item",
+      "set_inventory_level",
+      "set_inventory_levels_multi",
+      "create_product",
+      "update_product",
+      "*"
     ],
     "read": [
-      "list_discount_codes", "get_customer", "count_customers", "list_customers", "get_inventory_item", "list_inventory_levels",
-      "get_location", "list_locations", "get_order", "count_orders", "list_orders", "get_product",
-      "count_products", "list_products", "list_refunds", "top_products_by_revenue", "get_price_rule", "count_price_rules",
-      "list_price_rules", "get_carrier_service", "list_carrier_services", "search_products_by_sku", "get_store", "revenue_summary",
-      "order_status_summary", "list_transactions"
+      "list_discount_codes",
+      "get_customer",
+      "count_customers",
+      "list_customers",
+      "get_inventory_item",
+      "list_inventory_levels",
+      "get_location",
+      "list_locations",
+      "get_order",
+      "count_orders",
+      "list_orders",
+      "get_product",
+      "count_products",
+      "list_products",
+      "list_refunds",
+      "top_products_by_revenue",
+      "get_price_rule",
+      "count_price_rules",
+      "list_price_rules",
+      "get_carrier_service",
+      "list_carrier_services",
+      "search_products_by_sku",
+      "get_store",
+      "revenue_summary",
+      "order_status_summary",
+      "list_transactions"
     ]
   },
-  "ghi_da_can_nhac": ["get_order", "count_orders", "list_orders", "order_status_summary"],
-  "ghi_chu_tool_meta": "Danh sách lấy theo sapo-omni-mcp 0.2.1 (51 tool). Các mẫu như `*order*`, `*discount*` nằm ở danger để tool đơn hàng, khuyến mãi mà bản sau thêm vào tự vào danger, không rơi xuống nhóm write.",
+  "ghi_da_can_nhac": [
+    "count_orders",
+    "get_order",
+    "list_orders",
+    "order_status_summary"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "store_url",
         "env": "SAPO_STORE_URL",
-        "label": "Địa chỉ shop trên Sapo",
-        "placeholder": "Dạng https://tencuahang.mysapo.net"
+        "label": "Địa chỉ cửa hàng Sapo",
+        "placeholder": "https://tiemvaibanmai.mysapo.net"
       },
       {
         "key": "api_key",
         "env": "SAPO_API_KEY",
-        "label": "API Key",
-        "placeholder": "Dán API Key của ứng dụng riêng vào đây..."
+        "label": "API Key của ứng dụng riêng",
+        "placeholder": "Dán dòng API Key ở Sapo vào đây"
       },
       {
         "key": "api_secret",
         "env": "SAPO_API_SECRET",
-        "label": "API Secret",
-        "placeholder": "Dán API Secret vào đây..."
-      }
-    ],
-    "steps": [
-      {
-        "text": "Vào trang quản trị Sapo, chọn Ứng dụng > Ứng dụng riêng, bấm Tạo ứng dụng riêng."
-      },
-      {
-        "text": "Đặt tên, nhập email, để Chỉ đọc cho các nhóm cần xem. Chỉ chọn Đọc và ghi cho nhóm bạn muốn Naota sửa."
-      },
-      {
-        "text": "Bấm Lưu, sao chép API Key và API Secret."
-      },
-      {
-        "text": "Dán địa chỉ shop (https://tencuahang.mysapo.net), API Key và API Secret vào các ô bên dưới, rồi bấm Kết nối.",
-        "link_label": "Sapo hướng dẫn",
-        "link": "https://help.sapo.vn/ung-dung-rieng-private-apps"
+        "label": "API Secret của ứng dụng riêng (giữ kín như mật khẩu)",
+        "placeholder": "Dán dòng API Secret ở Sapo vào đây"
       }
     ],
     "guide_url": "https://help.sapo.vn/ung-dung-rieng-private-apps",
-    "guide": "Chỉ làm một lần, trong trang quản trị Sapo:\n1. Mở Ứng dụng > Ứng dụng riêng, bấm Tạo ứng dụng riêng.\n2. Đặt tên dễ nhớ (ví dụ 'Naota') và nhập email liên hệ.\n3. Chọn quyền. Chỉ cần xem số liệu thì để Chỉ đọc cho Sản phẩm, Đơn hàng, Khách hàng, Khuyến mãi. Muốn Naota sửa thì chỉ chọn Đọc và ghi cho ĐÚNG nhóm cần sửa.\n4. Bấm Lưu, rồi sao chép API Key và API Secret.\n\nĐịa chỉ shop là địa chỉ bạn dùng để vào trang quản trị, dạng https://tencuahang.mysapo.net.\n\nQuyền chọn bên Sapo là lớp khoá thứ hai. Để Chỉ đọc ở đó thì Naota để mức nào cũng không sửa được gì."
+    "guide": "Bạn cần ba thứ: địa chỉ cửa hàng, API Key và API Secret. Ai có hai mã này đều vào được dữ liệu cửa hàng.\n\nVào trang quản trị Sapo, mở \"Ứng dụng\", kéo xuống dòng \"Bạn đang làm việc với nhà phát triển?\" rồi bấm \"Ứng dụng riêng\" và \"Tạo ứng dụng riêng\".\n\nĐặt tên, ghi email. Nhóm nào muốn NAOTA xem thì chọn \"Chỉ đọc\", còn lại để \"Không cho phép\". Bấm \"Lưu\" là thấy hai mã.\n\nChép cả ba thứ vào các ô ở đây. Đừng gửi hai mã cho người khác.",
+    "steps": [
+      {
+        "text": "Mở trang quản trị cửa hàng Sapo. Nhìn thanh địa chỉ của trình duyệt, chép phần đầu, thường có dạng https://tiemvaibanmai.mysapo.net. Bỏ phần từ /admin trở đi, rồi dán vào ô địa chỉ cửa hàng."
+      },
+      {
+        "text": "Ở menu bên trái bấm \"Ứng dụng\". Kéo xuống dòng \"Bạn đang làm việc với nhà phát triển?\", bấm \"Ứng dụng riêng\", rồi \"Tạo ứng dụng riêng\". Không thấy mục này thì hỏi chủ tài khoản hoặc tổng đài Sapo.",
+        "link": "https://help.sapo.vn/ung-dung-rieng-private-apps",
+        "link_label": "Xem hình chỉ dẫn của Sapo"
+      },
+      {
+        "text": "Đặt tên dễ nhớ, ví dụ \"NAOTA xem shop\", và ghi email của bạn. Tạo riêng một cái cho NAOTA, đừng dùng chung với phần mềm khác. Sau này muốn đổi quyền sẽ không ảnh hưởng chỗ khác."
+      },
+      {
+        "text": "Bạn định hỏi NAOTA điều gì? Hỏi khách nào hay quay lại thì mở \"Khách hàng\". Hỏi doanh thu thì mở \"Đơn hàng, giao dịch và vận chuyển\". Hỏi hàng sắp hết thì mở \"Sản phẩm, phiên bản và danh mục\". Mở bằng cách chọn \"Chỉ đọc\". Nhóm chưa cần hỏi thì chọn \"Không cho phép\"."
+      },
+      {
+        "text": "Chỉ chọn \"Đọc và ghi\" khi bạn muốn NAOTA sửa nhóm đó, ví dụ sửa giá món hàng. Nhóm để \"Chỉ đọc\" thì Sapo không cho NAOTA sửa, kể cả khi bạn chọn Được làm hết ở đây. Muốn NAOTA xem mã giảm giá thì mở thêm \"Khuyến mãi\"."
+      },
+      {
+        "text": "Bấm \"Lưu\". Sapo hiện API Key và API Secret. Chép từng mã vào đúng ô, đừng để dư dấu cách. Lần sau muốn đổi quyền thì mở lại ứng dụng này, sửa rồi lưu. Hai mã vẫn giữ nguyên, không phải dán lại."
+      }
+    ]
   },
   "validate": {
     "args": {},
     "tool": "get_store",
-    "label_paths": ["name", "store.name"]
-  }
+    "label_paths": [
+      "name",
+      "store.name"
+    ]
+  },
+  "ghi_chu_tool_meta": "Đơn, hoàn tiền, khuyến mãi và mọi lệnh xóa nằm ở mức cao nhất. Các mẫu có dấu * để lệnh mới cùng loại cũng bị giữ ở mức đó. Tồn kho ở mức nháp là có chủ ý. Lệnh chưa có tên trong danh sách thì ít nhất ở mức nháp, không tự thành lệnh xem.",
+  "risk": "Đây là cửa hàng thật, đơn thật, khách thật. NAOTA sửa gì thì Sapo đổi ngay cái đó.\n\nChỉ xem: NAOTA đọc đơn, hàng, tồn kho, khuyến mãi và thông tin khách. NAOTA không sửa gì. Nên bắt đầu ở mức này.\n\nViết nháp: tên là nháp nhưng Sapo vẫn đổi thật. NAOTA thêm và sửa được hàng hóa, khách hàng, số tồn kho. Nếu số tồn bị ghi cao hơn hàng trong kho, bạn có thể nhận đơn mà không có hàng để giao.\n\nĐược làm hết: thêm quyền tạo, sửa, giao, hủy đơn, hoàn tiền, đặt mã giảm giá, và xóa đơn, hàng, khách. Làm sai ở đây là mất tiền hoặc mất dữ liệu. Chỉ mở khi thật cần, xong thì hạ xuống.\n\nThông tin khách mà NAOTA đọc sẽ đi qua bộ não AI bạn đang dùng. Chỉ mở nhóm khách hàng khi cần.\n\nPhần nối với Sapo là chương trình miễn phí do một lập trình viên bên ngoài viết, không phải của hãng Sapo. Bản mới của họ được lấy về tự động."
 }

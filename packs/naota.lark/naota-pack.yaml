@@ -2,12 +2,17 @@ format: naota-pack
 spec: 1
 id: naota.lark
 version: 1.0.4
-name: {vi: "Lark"}
+name:
+  vi: Lark
 description:
-  vi: "Công ty dùng Lark thì nhờ Naota tìm một đoạn trong wiki, thêm dòng vào bảng Base, hay viết tài liệu Docs. Gửi tin vào nhóm phải mở Toàn quyền. Máy cần Node.js 18. Bạn lập một app trên Lark, chọn quyền cho nó, có khi phải chờ quản trị viên duyệt."
-author: {name: Naota}
+  vi: >-
+    Hỏi NAOTA về bảng Base, tài liệu và nhóm chat trên Lark của công ty bạn. NAOTA cũng ghi thêm dòng
+    vào bảng, viết tài liệu mới hoặc nhắn vào nhóm khi bạn cho phép. Bạn cần tự tạo một ứng dụng nhỏ
+    trong Lark, làm một lần.
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/lark.json]
+  connectors:
+    - connectors/lark.json

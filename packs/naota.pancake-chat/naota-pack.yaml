@@ -2,11 +2,19 @@ format: naota-pack
 spec: 1
 id: naota.pancake-chat
 version: 1.1.3
-name: {vi: "Pancake hội thoại"}
-description: {vi: "Hộp thư fanpage trên Pancake (pages.fm): đọc hội thoại, tin nhắn, bình luận, thông tin khách, thẻ và số liệu nhân viên; gắn thẻ, chia hội thoại cho nhân viên, ghi chú về khách, trả lời khách bằng chữ hoặc ảnh. Mỗi page là một kết nối, chỉ cần dán Page ID và Page Access Token."}
-author: {name: Naota}
-license: MIT
-homepage: "https://github.com/vuongtex/naota-store"
-compat: {app: ">=1.0.0"}
+name:
+  vi: Pancake (hộp thư)
+  en: Pancake (inbox)
+description:
+  vi: Đọc và trả lời khách trên Pancake ngay trong NAOTA. Xem ai đang chờ, số liệu trang, gắn thẻ và giao việc cho nhân viên.
+  en: Read and answer your Pancake customers from NAOTA. See who is waiting, page figures, tags and staff assignments.
+author:
+  name: Hoàng Ngọc Vương
+  url: https://vuong.ai
+homepage: https://vuong.ai
+license: Proprietary
+compat:
+  app: ">=1.0.0"
 provides:
-  connectors: [connectors/pancake-chat.json]
+  connectors:
+    - connectors/pancake-chat.json

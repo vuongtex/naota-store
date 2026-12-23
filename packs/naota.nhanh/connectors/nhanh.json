@@ -1,12 +1,11 @@
 {
   "id": "nhanh",
-  "category": "Bán hàng",
   "name": "Nhanh.vn",
+  "description": "Hỏi hôm nay bán được bao nhiêu, đơn nào mới, món nào sắp hết, món nào chạy nhất, một khách đã mua hết bao nhiêu tiền. NAOTA lấy số từ Nhanh.vn rồi trả lời bạn. Chỉ đọc số, không sửa đơn hay kho. Lần nối đầu nên nhờ người biết kỹ thuật.",
+  "category": "Bán hàng",
   "icon": "assets/nhanh.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Mỗi sáng hỏi Naota \"hôm qua shop thu bao nhiêu, kho còn gì\", nó tra Nhanh.vn rồi báo lại. Yên tâm là nó không đổi được đơn hay giá. Cần ba mã lấy ở open.nhanh.vn, máy có Node.js 18. Giữ kín Access Token: ai có nó sẽ xem được hết số bán hàng.",
-  "risk": "Hiện MCP này chỉ có tool đọc (đơn hàng, doanh thu, tồn kho, khách hàng). Vì vậy dù để mức nào, Naota cũng không sửa được gì trên Nhanh.vn.\n\nAccess Token xem được mọi dữ liệu bán hàng của doanh nghiệp trong suốt 1 năm. Lỡ để lộ thì vào open.nhanh.vn tạo lại token.",
   "requires": {
     "node": ">=18"
   },
@@ -17,66 +16,100 @@
     "nhanh-mcp"
   ],
   "lenh_cu": [
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-1.0.0-aa47d76.tgz", "nhanh-mcp"]},
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz", "nhanh-mcp"]},
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.1.tgz", "nhanh-mcp"]}
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-1.0.0-aa47d76.tgz",
+        "nhanh-mcp"
+      ]
+    },
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.0.tgz",
+        "nhanh-mcp"
+      ]
+    },
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/nhanh-mcp-2.0.1.tgz",
+        "nhanh-mcp"
+      ]
+    }
   ],
   "transport": "stdio",
-  "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/nhanh-mcp), vì chưa có MCP Nhanh.vn nào có giấy phép rõ ràng để phân phối, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
   "tool_meta": {
     "write": [
       "*"
     ],
     "read": [
-      "get_customers", "get_inventory", "get_orders", "get_top_products", "get_revenue_report", "check_token"
+      "get_customers",
+      "get_inventory",
+      "get_orders",
+      "get_top_products",
+      "get_revenue_report",
+      "check_token"
     ]
   },
-  "ghi_da_can_nhac": ["get_orders"],
+  "ghi_da_can_nhac": [
+    "get_orders"
+  ],
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "access_token",
         "env": "NHANH_ACCESS_TOKEN",
-        "label": "Access Token",
-        "placeholder": "Dán Access Token của Nhanh.vn vào đây..."
+        "label": "Mã truy cập (accessToken bản 3.0)",
+        "placeholder": "Dán nguyên cả dòng, mã này khá dài"
       },
       {
         "key": "app_id",
         "env": "NHANH_APP_ID",
-        "label": "App ID",
-        "placeholder": "App ID là một dãy số"
+        "label": "ID app (appId, xem ở open.nhanh.vn)",
+        "placeholder": "Chỉ gồm chữ số"
       },
       {
         "key": "business_id",
         "env": "NHANH_BUSINESS_ID",
-        "label": "Business ID (mã số doanh nghiệp trên Nhanh.vn)",
-        "placeholder": "Business ID là một dãy số"
+        "label": "ID doanh nghiệp (businessId, nhận cùng lúc với mã truy cập)",
+        "placeholder": "Chỉ gồm chữ số, khác với ID app"
       }
     ],
+    "guide_url": "https://developers.nhanh.group/app/access-token/",
+    "guide": "Bạn cần ba thứ: mã truy cập, ID app và ID doanh nghiệp. Việc này cần chủ tài khoản Nhanh.vn và một người biết kỹ thuật cùng làm.\n\n1. Chủ shop dùng tài khoản Giám đốc, vào phần cài đặt chung, mở Cài đặt Open API rồi bật Cho phép kết nối Open API.\n2. Người kỹ thuật tạo một app riêng cho NAOTA tại open.nhanh.vn.\n3. Chủ shop mở link cấp quyền do người kỹ thuật gửi, chọn quyền xem và chọn đủ kho, rồi bấm Đồng ý.\n4. Người kỹ thuật đổi mã tạm lấy mã truy cập bản 3.0. Mã tạm chỉ sống 10 phút.\n5. Dán ba thứ vào các ô bên dưới.\n\nMã truy cập dùng được 1 năm. Gần hết hạn thì làm lại từ bước 3.",
     "steps": [
       {
-        "text": "Vào open.nhanh.vn, tạo app mới. Ở ô Redirect URL, ghi một địa chỉ https của chính bạn, ví dụ trang web của shop. Ghi lại App ID cùng Secret Key.",
-        "link_label": "Vào open.nhanh.vn",
-        "link": "https://open.nhanh.vn"
+        "text": "Mở cửa trong Nhanh.vn trước. Đăng nhập bằng tài khoản Giám đốc, vào phần cài đặt chung, chọn Cài đặt Open API, bật Cho phép kết nối Open API. Nhanh.vn không thu thêm tiền phần này, nó đi kèm gói bạn đang mua.",
+        "link": "https://nhanh.vn",
+        "link_label": "Mở Nhanh.vn"
       },
       {
-        "text": "Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API."
+        "text": "Từ đây nên có người biết kỹ thuật ngồi cùng. Tạo tài khoản ở open.nhanh.vn, rồi tạo một app chỉ dành cho NAOTA. Đừng dùng chung app với phần mềm khác: lấy mã mới cho app đó thì sau 15 phút mã cũ sẽ hỏng. Ô Redirect URL điền một trang https của shop. Chép lại ID app.",
+        "link": "https://open.nhanh.vn",
+        "link_label": "Tạo app cho NAOTA"
       },
       {
-        "text": "Mở trang cấp quyền của chính Nhanh.vn, đăng nhập, chọn quyền xem rồi đồng ý. Nhanh.vn đưa bạn về địa chỉ đã khai ở app, kèm mã accessCode dùng trong 10 phút. Đổi mã đó cùng Secret Key lấy Access Token theo tài liệu của Nhanh.vn. Chưa quen thì nhờ người kỹ thuật của shop làm bước này.",
-        "link_label": "Tài liệu Nhanh.vn: lấy accessToken",
-        "link": "https://developers.nhanh.group/app/access-token/"
+        "text": "Người kỹ thuật ghép link cấp quyền theo trang hướng dẫn của Nhanh.vn, phần service chọn pos. Chủ shop mở link, đăng nhập, chỉ chọn quyền xem đơn hàng, sản phẩm, tồn kho và khách hàng. Nhớ chọn đủ các kho, vì kho bị bỏ sót thì NAOTA không đọc được. Xong bấm Đồng ý.",
+        "link": "https://developers.nhanh.group/app/access-token/",
+        "link_label": "Xem hướng dẫn của Nhanh.vn"
       },
       {
-        "text": "Dán Access Token, App ID và Business ID vào ba ô bên dưới, rồi bấm Kết nối."
+        "text": "Nhanh.vn đưa bạn về trang của shop, trên thanh địa chỉ có đoạn accessCode. Người kỹ thuật đổi đoạn đó lấy mã truy cập bản 3.0 trong vòng 10 phút. Kết quả trả về có accessToken và businessId. Khóa bí mật của app chỉ dùng ở bước này, không dán vào NAOTA."
+      },
+      {
+        "text": "Dán accessToken, ID app và businessId vào ba ô bên dưới. Nối xong, hỏi thử NAOTA: \"Hôm nay shop có bao nhiêu đơn?\". Mã dùng được 1 năm và không tự gia hạn, nên hãy đặt lịch nhắc trước ngày hết hạn để lấy mã mới."
       }
-    ],
-    "guide_url": "https://open.nhanh.vn",
-    "guide": "Nhanh.vn cấp Access Token sau một bước đăng nhập. Token dùng được 1 năm, hết hạn thì làm lại:\n1. Vào open.nhanh.vn, tạo app mới. Ở ô Redirect URL, ghi một địa chỉ https của chính bạn, ví dụ trang web của shop. Ghi lại App ID và Secret Key.\n2. Đăng nhập Nhanh.vn bằng tài khoản Giám đốc, mở Cài đặt chung > Cài đặt Open API, bật Cho phép kết nối Open API.\n3. Mở địa chỉ này, thay ba chỗ viết hoa: https://nhanh.vn/oauth?appId=APP_ID&service=pos&verifyCode=MA_TU_DAT&returnLink=REDIRECT_URL. MA_TU_DAT là 12 tới 64 chữ và số do bạn tự nghĩ ra. Đăng nhập, chỉ chọn các quyền XEM, rồi đồng ý.\n4. Trình duyệt mở lại trang của bạn, trên thanh địa chỉ có accessCode. Mã này chỉ dùng trong 10 phút. Đổi nó cùng Secret Key lấy Access Token đúng như tài liệu của Nhanh.vn (https://developers.nhanh.group/app/access-token/). Kết quả có cả accessToken và businessId. Chưa quen thì nhờ người kỹ thuật của shop làm bước này.\n5. Dán Access Token, App ID và Business ID vào ba ô bên dưới.\n\nGiữ Secret Key và Access Token như mật khẩu. Đừng dán chúng vào trang web đổi token của người khác, cũng đừng gửi trong chat: ai có token là xem được đơn và khách của shop. Trước đây bạn từng lấy token qua một trang như vậy thì nên tạo token mới; token cũ sẽ hết dùng sau 15 phút.\n\nMCP này chỉ đọc: không tạo, không sửa, không xoá gì trên Nhanh.vn."
+    ]
   },
   "validate": {
     "args": {},
     "tool": "check_token"
-  }
+  },
+  "ngoai_le_ban_chinh_thuc": "Không tìm thấy bản công khai nào cho Nhanh.vn có giấy phép dùng rõ ràng, nên kho tự viết chương trình này. Nó chỉ có công cụ đọc và được tải từ chính kho naota-store.",
+  "risk": "Kết nối này chỉ có việc đọc. Bạn cứ để mức Chỉ xem, chọn mức cao hơn cũng không thêm được việc gì.\n\nĐiều cần giữ kỹ là mã truy cập. Ai có mã này cùng hai số đi kèm thì xem được đơn hàng và thông tin khách của shop. Đừng gửi mã vào nhóm chat, đừng dán vào trang web lạ hứa lấy mã giúp bạn.\n\nKhi bạn hỏi về đơn hay về khách, tên và số điện thoại của khách có thể được gửi tới hãng AI mà bạn đang dùng trong NAOTA. Chỉ hỏi phần bạn cần.\n\nNghi mã bị lộ thì vào open.nhanh.vn, mở app của bạn và đổi trạng thái sang Ngừng hoạt động. Mã đó sẽ hết dùng được, NAOTA cũng ngừng đọc số cho tới khi bạn nối lại.\n\nBạn từng đưa mã truy cập hay khóa bí mật của app cho một trang web lấy mã hộ? Hãy lấy mã mới trên chính app đó rồi dán vào NAOTA, sau 15 phút mã cũ hết dùng. Nếu lo khóa bí mật đã lộ thì đổi mã là chưa đủ: tạo app khác, nối NAOTA vào app mới, rồi cho app cũ Ngừng hoạt động.\n\nTuần đầu, hãy so vài con số NAOTA báo với báo cáo trong Nhanh.vn. Thấy lệch thì tin số trong Nhanh.vn trước."
 }

@@ -2,12 +2,16 @@ format: naota-pack
 spec: 1
 id: naota.kiotviet
 version: 1.0.4
-name: {vi: "KiotViet"}
+name:
+  vi: "KiotViet"
+  en: "KiotViet"
 description:
-  vi: "Nhờ Naota tìm một hoá đơn, xem khách nào hay trả hàng, hay tra giá một món trong KiotViet. Bán lẻ hay quán ăn đều dùng được. Bạn điền tên gian hàng cùng cặp mã Client. Máy cần Node.js 18. Cho quyền cao hơn thì nó sửa giá, huỷ hoá đơn thật."
-author: {name: Naota}
+  vi: "Hỏi NAOTA về doanh thu, hàng tồn, khách mua và hàng trả trong gian hàng KiotViet. Lúc đầu chỉ xem. Khi bạn cho phép, NAOTA có thể sửa hàng hóa, giá bán và hóa đơn thật."
+  en: "Ask NAOTA about sales, stock, customers and returns in your KiotViet store. It starts read-only. If you allow it, NAOTA can also change real products, prices and invoices."
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/kiotviet.json]
+  connectors:
+    - connectors/kiotviet.json

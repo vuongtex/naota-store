@@ -1,12 +1,11 @@
 {
   "id": "kiotviet",
-  "category": "Bán hàng",
   "name": "KiotViet",
+  "description": "Hỏi bằng lời thường là biết hôm nay bán được bao nhiêu, món nào sắp hết, khách nào vừa mua hay trả hàng. Số lấy thẳng từ gian hàng KiotViet của bạn. Cho phép thêm thì NAOTA sửa giúp hàng hóa, giá bán và hóa đơn.",
+  "category": "Bán hàng",
   "icon": "assets/kiotviet.png",
   "status": "beta",
   "default_perm": "readonly",
-  "description": "Nhờ Naota tìm một hoá đơn, xem khách nào hay trả hàng, hay tra giá một món trong KiotViet. Bán lẻ hay quán ăn đều dùng được. Bạn điền tên gian hàng cùng cặp mã Client. Máy cần Node.js 18. Cho quyền cao hơn thì nó sửa giá, huỷ hoá đơn thật.",
-  "risk": "Chỉ đọc (mặc định): Naota chỉ xem hàng hoá, khách, hoá đơn, đơn trả hàng, chi nhánh. Không có gì bị đổi.\n\nGhi nháp: Naota được TẠO và SỬA hàng hoá (tên, giá, mô tả) trên gian hàng thật.\n\nToàn quyền: thêm việc XOÁ hàng hoá, TẠO, SỬA và HUỶ HOÁ ĐƠN. Hoá đơn gắn với doanh thu và tồn kho thật của cửa hàng, huỷ hay xoá rồi thì không quay lại được.\n\nChỉ nâng mức khi bạn thật sự muốn Naota làm thay mình.",
   "requires": {
     "node": ">=18"
   },
@@ -18,23 +17,57 @@
     "mcp"
   ],
   "lenh_cu": [
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a.tgz", "kiotviet-mcp", "mcp"]}
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/kiotviet-mcp-0.1.0-ba00e4a.tgz",
+        "kiotviet-mcp",
+        "mcp"
+      ]
+    }
   ],
   "transport": "stdio",
-  "ngoai_le_ban_chinh_thuc": "Tác giả kiotviet-mcp (haudnn) chưa đưa gói nào lên npm. Gói này lại phải dịch TypeScript lúc cài, nên npx không lấy thẳng từ GitHub được. Vì vậy kho tự dựng gói một lần từ commit đã ghim trong mcp/nguon.json, rồi chạy tệp .tgz đó (cách dựng ở tools/mcp_dong_goi.py).",
   "tool_meta": {
     "danger": [
-      "kiotviet_*cancel*", "kiotviet_*delete*", "kiotviet_invoices_cancel", "kiotviet_invoices_create", "kiotviet_products_delete", "kiotviet_invoices_update",
-      "kiotviet_orders_*", "kiotviet_webhooks_*", "kiotviet_purchase_orders_create"
+      "kiotviet_*cancel*",
+      "kiotviet_*delete*",
+      "kiotviet_invoices_cancel",
+      "kiotviet_invoices_create",
+      "kiotviet_products_delete",
+      "kiotviet_invoices_update",
+      "kiotviet_orders_*",
+      "kiotviet_webhooks_*",
+      "kiotviet_purchase_orders_create"
     ],
     "write": [
-      "kiotviet_products_create", "kiotviet_products_update", "*"
+      "kiotviet_products_create",
+      "kiotviet_products_update",
+      "*"
     ],
     "read": [
-      "kiotviet_customers_get_by_code", "kiotviet_invoices_get_by_code", "kiotviet_products_get_by_code", "kiotviet_returns_get_by_code", "kiotviet_customers_get_by_id", "kiotviet_invoices_get_by_id",
-      "kiotviet_products_get_by_id", "kiotviet_returns_get_by_id", "kiotviet_branches_list", "kiotviet_categories_list", "kiotviet_customers_list", "kiotviet_invoices_list",
-      "kiotviet_products_list", "kiotviet_returns_list", "kiotviet_bank_accounts_list", "kiotviet_cashbook_list", "kiotviet_customer_groups_list", "kiotviet_orders_get",
-      "kiotviet_orders_list", "kiotviet_suppliers_list", "kiotviet_users_list", "kiotviet_webhooks_list"
+      "kiotviet_customers_get_by_code",
+      "kiotviet_invoices_get_by_code",
+      "kiotviet_products_get_by_code",
+      "kiotviet_returns_get_by_code",
+      "kiotviet_customers_get_by_id",
+      "kiotviet_invoices_get_by_id",
+      "kiotviet_products_get_by_id",
+      "kiotviet_returns_get_by_id",
+      "kiotviet_branches_list",
+      "kiotviet_categories_list",
+      "kiotviet_customers_list",
+      "kiotviet_invoices_list",
+      "kiotviet_products_list",
+      "kiotviet_returns_list",
+      "kiotviet_bank_accounts_list",
+      "kiotviet_cashbook_list",
+      "kiotviet_customer_groups_list",
+      "kiotviet_orders_get",
+      "kiotviet_orders_list",
+      "kiotviet_suppliers_list",
+      "kiotviet_users_list",
+      "kiotviet_webhooks_list"
     ]
   },
   "auth": {
@@ -43,51 +76,59 @@
       {
         "key": "retailer",
         "env": "KIOTVIET_RETAILER",
-        "label": "Tên gian hàng KiotViet",
-        "placeholder": "Phần đứng trước .kiotviet.vn, ví dụ cuahangabc"
+        "label": "Tên gian hàng",
+        "placeholder": "Ví dụ: shophoa (nếu bạn vào shophoa.kiotviet.vn)"
       },
       {
         "key": "client_id",
         "env": "KIOTVIET_CLIENT_ID",
         "label": "Client ID",
-        "placeholder": "Dán Client ID vào đây..."
+        "placeholder": "Chép từ trang Thiết lập kết nối API"
       },
       {
         "key": "client_secret",
         "env": "KIOTVIET_CLIENT_SECRET",
-        "label": "Client Secret (mã bảo mật)",
-        "placeholder": "Dán mã bảo mật vào đây..."
+        "label": "Mã bảo mật (Client Secret)",
+        "placeholder": "Dán mã vừa tạo, không thêm dấu cách"
       },
       {
         "key": "base_url",
         "env": "KIOTVIET_BASE_URL",
-        "label": "Địa chỉ API (chỉ dành cho KiotViet F&B)",
-        "placeholder": "Bán lẻ thì để trống. Nhà hàng, quán cafe: https://publicfnb.kiotapi.com",
-        "optional": true
-      }
-    ],
-    "steps": [
-      {
-        "text": "Vào KiotViet bằng tài khoản của chủ gian hàng."
-      },
-      {
-        "text": "Mở Thiết lập cửa hàng > Thiết lập kết nối API, nếu kết nối đang tắt thì bật lên."
-      },
-      {
-        "text": "Sao chép Client ID và Mã bảo mật (Client Secret)."
-      },
-      {
-        "text": "Tên gian hàng là chữ đứng trước .kiotviet.vn trong địa chỉ đăng nhập. Dán cả ba thứ vào các ô bên dưới rồi bấm Kết nối.",
-        "link_label": "Xem MCP KiotViet",
-        "link": "https://github.com/haudnn/kiotviet-mcp"
+        "optional": true,
+        "label": "Địa chỉ dữ liệu (chỉ quán ăn, quán cà phê cần điền)",
+        "placeholder": "Shop bán lẻ để trống. Quán: https://publicfnb.kiotapi.com"
       }
     ],
     "guide_url": "https://github.com/haudnn/kiotviet-mcp",
-    "guide": "Chỉ làm một lần, bằng tài khoản chủ gian hàng:\n1. Đăng nhập KiotViet, mở Thiết lập cửa hàng > Thiết lập kết nối API. Nếu kết nối đang tắt thì bật lên.\n2. Sao chép Client ID và Mã bảo mật (Client Secret).\n3. Tên gian hàng là chữ đứng trước .kiotviet.vn trong địa chỉ bạn dùng để đăng nhập.\n\nDùng KiotViet F&B (nhà hàng, quán cafe) thì điền thêm ô địa chỉ API. Bán lẻ thì để trống ô đó.\n\nMã bảo mật xem được MỌI dữ liệu của gian hàng. Lỡ để lộ thì vào lại trang đó tạo mã mới."
+    "guide": "Mở sẵn hai trang cạnh nhau: trang này và gian hàng KiotViet của bạn. Nên làm trên máy tính cho dễ chép.\n\nLúc vừa vào gian hàng, hãy ngó lên thanh địa chỉ. Giả sử ở đó ghi shophoa.kiotviet.vn thì bạn chỉ gõ shophoa vào ô Tên gian hàng, bỏ hết phần còn lại.\n\nTiếp theo, vào Thiết lập, Thiết lập cửa hàng, Thiết lập kết nối API. Nhớ vào bằng tài khoản quản trị, tài khoản nhân viên có thể không thấy trang này. Bạn tạo mã bảo mật tại đây rồi lưu. Còn đang ở trang đó thì chép luôn Client ID và mã vừa tạo sang hai ô bên này. Tìm mãi không ra trang này thì gọi KiotViet, hỏi xem gói đang dùng có cho kết nối API không.\n\nQuay lại đây, còn một ô địa chỉ. Bạn bán lẻ thì bỏ qua. Bạn mở quán ăn hay quán cà phê và dùng KiotViet bản nhà hàng thì dán dòng này vào: https://publicfnb.kiotapi.com\n\nNối xong cứ để mức Chỉ xem, hỏi thử số hóa đơn hôm nay rồi so với KiotViet.",
+    "steps": [
+      {
+        "text": "Mở gian hàng KiotViet trên trình duyệt, nên dùng máy tính. Nhìn thanh địa chỉ: phần đứng trước .kiotviet.vn là tên gian hàng. Chép riêng phần đó vào ô đầu tiên."
+      },
+      {
+        "text": "Đăng nhập bằng tài khoản quản trị của shop. Mở Thiết lập, vào Thiết lập cửa hàng, rồi Thiết lập kết nối API. Không thấy mục này thì hỏi KiotViet xem tài khoản và gói của bạn có được dùng không."
+      },
+      {
+        "text": "Ở trang đó, tạo mã bảo mật. Nếu trang hỏi tên kết nối thì điền tên gian hàng. Nếu có ô Hoạt động thì tick vào, rồi bấm Lưu. Tên nút trên máy bạn có thể khác một chút."
+      },
+      {
+        "text": "Chép Client ID và mã bảo mật, dán vào hai ô cùng tên ở đây. Phần mềm khác đang nối với KiotViet thì đừng tạo lại mã khi chưa hỏi bên đó, vì mã cũ có thể hết dùng được."
+      },
+      {
+        "text": "Shop bán lẻ bỏ trống ô địa chỉ. Quán ăn, quán cà phê dùng KiotViet bản nhà hàng thì điền https://publicfnb.kiotapi.com"
+      },
+      {
+        "text": "Nối xong, giữ mức Chỉ xem và hỏi thử: \"Hôm nay shop có bao nhiêu hóa đơn?\". So với KiotViet, thấy khớp rồi hãy dùng tiếp. Có nhiều gian hàng khác tên thì nối riêng từng cái. Sổ quỹ, phiếu nhập và đơn đặt hàng hiện chưa hỏi được qua kết nối này."
+      }
+    ]
   },
   "validate": {
     "args": {},
     "tool": "kiotviet_branches_list",
-    "label_paths": ["data.0.branchName"]
-  }
+    "label_paths": [
+      "data.0.branchName"
+    ]
+  },
+  "ngoai_le_ban_chinh_thuc": "Máy chủ do cộng đồng viết (haudnn/kiotviet-mcp, giấy phép MIT), không phải của KiotViet. Tác giả chưa phát hành lên npm, nên Kho đóng gói từ một commit cố định và trỏ tới tệp đó để mã không tự đổi.",
+  "risk": "Kết nối này dùng dữ liệu thật của gian hàng, không phải bản thử.\n\nChỉ xem: NAOTA đọc hàng hóa, khách hàng, hóa đơn, phiếu trả hàng và chi nhánh. Mức này đủ để hỏi doanh thu và hàng tồn. Nên bắt đầu ở đây.\n\nViết nháp: tên mức là nháp, nhưng NAOTA thêm và sửa hàng hóa ngay trên KiotViet. Sửa nhầm giá thì quầy có thể bán theo giá sai.\n\nĐược làm hết: NAOTA còn xóa được hàng hóa, lập hóa đơn, sửa và hủy hóa đơn. Làm sai thì doanh thu và số hàng trong kho lệch theo, có khi phải dò lại bằng tay. Chỉ chọn khi thật cần, và nói rõ mã hàng hay mã hóa đơn cần làm.\n\nMã bảo mật giống chìa khóa cửa hàng. Ai có đủ tên gian hàng, Client ID và mã này thì có thể vào dữ liệu của shop. Đừng gửi mã qua Zalo hay chụp màn hình đưa người khác.\n\nDanh sách khách có thể có tên và số điện thoại. Phần NAOTA đọc ra sẽ được gửi tới bộ não AI bạn đang chọn để trả lời. Chỉ hỏi phần bạn cần."
 }

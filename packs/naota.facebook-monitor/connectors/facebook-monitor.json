@@ -1,10 +1,10 @@
 {
   "id": "facebook-monitor",
-  "name": "Theo dõi Facebook (Apify)",
+  "name": "Tìm ý tưởng từ bài Facebook công khai (Apify)",
+  "description": "Biết bài nào của đối thủ hay của nhóm trong ngành đang được chia sẻ nhiều, để có ý tưởng viết bài. Chỉ xem Trang và Nhóm công khai. Nick Facebook của bạn không dính vào. Dịch vụ Apify đi lấy bài và tính tiền theo lượng dùng.",
   "category": "Mạng xã hội",
-  "status": "beta",
   "icon": "assets/meta-ads.webp",
-  "description": "Theo dõi các Trang và Nhóm CÔNG KHAI trên Facebook để tìm bài đang lan mạnh (được chia sẻ nhiều), nhờ dịch vụ quét dữ liệu Apify. Cách này KHÔNG dùng tài khoản Facebook của bạn, nên không sợ bị khoá, và chạy ổn trên VPS cả ngày lẫn đêm. Mỗi bài có kèm số chia sẻ, cảm xúc, bình luận để lọc bài hot. Cần token Apify (đăng ký không mất tiền, trả theo lượt quét, khoảng 2.6 USD cho 1000 bài). Nhóm KÍN sẽ làm sau (cần thêm cookie).",
+  "status": "beta",
   "default_perm": "readonly",
   "tool_meta": {
     "write": [
@@ -14,15 +14,43 @@
       "fb_monitor"
     ]
   },
-  "risk": "Kết nối này chỉ ĐỌC. Nó quét dữ liệu CÔNG KHAI qua dịch vụ Apify và KHÔNG chạm vào tài khoản Facebook của bạn.\n\nNó không đăng bài, không bình luận, nên không có nguy cơ bị khoá tài khoản.\n\nCần biết: mỗi lần quét tốn một ít phí Apify, tính theo số bài.",
   "transport": "http",
   "url": "",
   "auth": {
     "type": "apikey",
-    "guide_url": "https://console.apify.com/settings/integrations",
     "fields": [
-      {"env": "APIFY_TOKEN", "key": "apify_token", "placeholder": "Bắt đầu bằng apify_api_", "label": "Token API của Apify"}
+      {
+        "env": "APIFY_TOKEN",
+        "key": "apify_token",
+        "label": "Mã kết nối Apify (Apify gọi là Personal API token)",
+        "placeholder": "Dán mã vừa chép ở Apify vào đây"
+      }
     ],
-    "guide": "Chỉ làm một lần:\n1. Mở apify.com và đăng ký tài khoản (có gói không mất tiền, dùng nhiều thì trả theo lượng dùng).\n2. Vào Console > Settings > API & Integrations, chép 'Personal API token'.\n3. Dán vào ô bên dưới rồi bấm Kết nối.\n\nTiền quét tính theo lượt, khoảng 2.6 USD cho 1000 bài với actor mặc định. Naota chỉ quét khi bạn bảo, hoặc khi một vòng lặp tự động cần.\n\nBản đầu này làm được với Trang và Nhóm CÔNG KHAI, không cần cookie. Nhóm KÍN sẽ có sau, khi đó cần thêm cookie của một tài khoản là thành viên nhóm."
-  }
+    "guide_url": "https://docs.apify.com/account/api-tokens",
+    "guide": "Bạn cần một tài khoản Apify và một mã để NAOTA dùng tài khoản đó.\n\nMở console.apify.com, đăng ký hoặc đăng nhập. Vào Settings, chọn API & Integrations. Ở phần Personal API tokens, bấm Create a new token. Đặt tên là NAOTA, xem ngày hết hạn ở mục Expiration, rồi bấm Create.\n\nChép mã ngay lúc đó vì Apify chỉ cho xem một lần. Quay lại đây dán vào ô bên dưới.\n\nGiá quét xem tại apify.com/pricing.",
+    "steps": [
+      {
+        "text": "Tạo tài khoản Apify, hoặc đăng nhập nếu đã có. Gói miễn phí cho dùng 5 đô la mỗi tháng, không cần thẻ (xem ngày 23/12/2026). Dùng hết thì việc quét dừng tới tháng sau, hoặc tới khi bạn nâng gói.",
+        "link": "https://console.apify.com",
+        "link_label": "Mở Apify"
+      },
+      {
+        "text": "Mở trang lấy mã (Settings, rồi API & Integrations). Tìm phần Personal API tokens và bấm Create a new token. Đặt tên là NAOTA cho dễ nhớ.",
+        "link": "https://console.apify.com/settings/integrations",
+        "link_label": "Mở trang lấy mã"
+      },
+      {
+        "text": "Nhìn mục Expiration, tức là ngày mã hết hạn. Để nguyên thì mã sống 90 ngày, sau đó NAOTA không quét được nữa. Hãy ghi lịch để tạo mã mới, hoặc chọn hạn dài hơn."
+      },
+      {
+        "text": "Bấm Create rồi chép mã ngay, vì Apify chỉ hiện mã một lần. Dán mã vào ô bên dưới. Nếu lỡ đóng mất, bạn chỉ cần tạo mã khác."
+      },
+      {
+        "text": "Xem giá trước khi quét nhiều hay cho chạy lặp lại. Nối xong, thử nhắn NAOTA: \"Xem giúp tôi 20 bài mới của Trang này, bài nào được chia sẻ nhiều nhất?\" và dán link Trang. Trang nào bắt đăng nhập mới xem được thì có thể không lấy được bài.",
+        "link": "https://apify.com/pricing",
+        "link_label": "Xem giá Apify"
+      }
+    ]
+  },
+  "risk": "Tốn tiền: mỗi lần quét đều trừ vào tài khoản Apify của bạn, kể cả khi để mức Chỉ xem. Việc lặp lại nhiều lần sẽ cộng dồn. Ví dụ: 5 Trang, mỗi Trang 20 bài, mỗi giờ quét một lần thì một ngày lên tới 2.400 lượt bài. Với đa số shop, hãy thử quét một ngày một lần trước.\n\nĐiều khoản của Facebook: Meta cấm lấy dữ liệu bằng máy khi họ chưa cho phép. Nick của bạn không được dùng để quét, nhưng bạn vẫn nên biết điều này trước khi quyết định.\n\nThông tin người khác: bài lấy về có thể kèm tên người đăng, số điện thoại họ viết trong bài. Bạn chịu trách nhiệm về cách dùng. Hãy dùng để tìm ý tưởng, đừng gom lại thành danh sách để nhắn tin chào hàng. Đừng chép nguyên bài hay lấy ảnh của người ta đem đăng.\n\nMã Apify: ai có mã này có thể tiêu tiền trong tài khoản Apify của bạn. Đừng gửi mã cho người khác. Lỡ lộ thì vào Apify đổi mã ngay.\n\nNên chọn mức Chỉ xem. Kết nối này chỉ có việc đọc bài, chọn mức cao hơn cũng không được thêm gì."
 }

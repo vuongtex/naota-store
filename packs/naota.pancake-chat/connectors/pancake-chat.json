@@ -1,79 +1,122 @@
 {
   "id": "pancake-chat",
-  "category": "Nhắn tin",
-  "name": "Pancake hội thoại",
+  "name": "Pancake (hộp thư)",
   "icon": "assets/pancake-chat.png",
+  "category": "Nhắn tin",
   "status": "beta",
-  "default_perm": "readonly",
-  "description": "Hộp thư fanpage trên Pancake (pages.fm): đọc hội thoại, tin nhắn, bình luận, thông tin khách, thẻ và số liệu nhân viên; gắn thẻ, chia hội thoại cho nhân viên, ghi chú về khách, trả lời khách bằng chữ hoặc ảnh. Mỗi page là một kết nối, chỉ cần dán Page ID và Page Access Token.",
-  "risk": "Chỉ đọc (mặc định): Naota chỉ xem hội thoại, tin nhắn, khách và số liệu. Không có gì bị đổi.\n\nGhi nháp: Naota được gắn hoặc gỡ thẻ, đánh dấu đã đọc, chia hội thoại cho nhân viên và thêm ghi chú về khách. Nhân viên của page thấy ngay những thay đổi này.\n\nToàn quyền: thêm việc GỬI TIN và GỬI ẢNH cho khách thật dưới tên page, kể cả trả lời bình luận công khai. Ảnh chỉ lấy từ file trong máy (jpg, png, gif, webp). Tin đã gửi thì không thu hồi được.\n\nChỉ nâng mức khi bạn thật sự muốn Naota trả lời khách thay mình.",
-  "requires": {
-    "node": ">=18"
-  },
+  "description": "Để NAOTA đọc hộp thư Pancake của bạn: ai đang chờ trả lời, khách hỏi gì, trang và nhân viên đang chạy ra sao. Cho phép thêm thì NAOTA gắn thẻ, giao việc và gửi tin cho khách. Mỗi kết nối dùng cho một trang.",
+  "transport": "stdio",
   "command": "npx",
   "args": [
     "-y",
-    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.2.tgz",
+    "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.2.0.tgz",
     "pancake-chat-mcp"
   ],
   "lenh_cu": [
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.0.tgz", "pancake-chat-mcp"]},
-    {"command": "npx", "args": ["-y", "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.1.tgz", "pancake-chat-mcp"]}
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.0.tgz",
+        "pancake-chat-mcp"
+      ]
+    },
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.1.tgz",
+        "pancake-chat-mcp"
+      ]
+    },
+    {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://raw.githubusercontent.com/vuongtex/naota-store/main/mcp/pancake-chat-mcp-1.1.2.tgz",
+        "pancake-chat-mcp"
+      ]
+    }
   ],
-  "transport": "stdio",
-  "ngoai_le_ban_chinh_thuc": "Kho tự viết MCP này (mcp-nguon/pancake-chat-mcp) vì chưa có MCP hội thoại Pancake nào dùng được, nên cũng không có bản npm nào để theo. Xem tools/mcp_dong_goi.py.",
-  "tool_meta": {
-    "danger": [
-      "*delete*", "pancake_send_image", "pancake_send_message", "*reply*", "*send*"
-    ],
-    "write": [
-      "pancake_conversation_assign", "pancake_customer_add_note", "pancake_conversation_mark_read", "pancake_conversation_tag", "*"
-    ],
-    "read": [
-      "pancake_stats_engagement", "pancake_messages_get", "pancake_conversations_list", "pancake_customers_list", "pancake_posts_list", "pancake_staff_list",
-      "pancake_tags_list", "pancake_stats_page", "pancake_stats_staff", "pancake_stats_tags"
-    ]
+  "requires": {
+    "node": ">=18"
   },
-  "ghi_da_can_nhac": ["pancake_posts_list"],
+  "default_perm": "readonly",
   "auth": {
     "type": "apikey",
     "fields": [
       {
         "key": "page_id",
-        "env": "PANCAKE_PAGE_ID",
-        "label": "Page ID",
-        "placeholder": "Dãy số định danh của page trên Pancake"
+        "label": "Page ID của trang",
+        "placeholder": "Đoạn nằm sau pages.fm/ trên thanh địa chỉ",
+        "env": "PANCAKE_PAGE_ID"
       },
       {
         "key": "page_access_token",
-        "env": "PANCAKE_PAGE_ACCESS_TOKEN",
-        "label": "Page Access Token",
-        "placeholder": "Dán Page Access Token vào đây..."
+        "label": "Page Access Token của trang",
+        "placeholder": "Dán token chép từ Pancake",
+        "env": "PANCAKE_PAGE_ACCESS_TOKEN"
       }
     ],
+    "guide": "Bạn cần hai thứ của cùng một trang: Page ID và Page Access Token. Page ID nằm trên thanh địa chỉ khi mở trang trong Pancake, ngay sau pages.fm/. Token nằm trong Settings (Cài đặt) của trang, mục Tools (Công cụ). Đã có token thì chép lại, đừng tạo mới: tạo mới làm token cũ hỏng ngay và ngắt mọi phần mềm đang dùng nó.",
+    "guide_url": "https://developer.pancake.biz",
     "steps": [
       {
-        "text": "Mở page trên pages.fm bằng tài khoản có quyền quản trị page.",
-        "link_label": "Vào Pancake",
-        "link": "https://pages.fm"
+        "text": "Mở Pancake và đăng nhập bằng tài khoản quản trị trang. Tài khoản nhân viên thường không tạo được token.",
+        "link": "https://pages.fm",
+        "link_label": "Vào pages.fm"
       },
       {
-        "text": "Vào Cài đặt > Công cụ, sao chép Page Access Token. Chưa có thì bấm tạo; đã có thì đừng tạo lại."
+        "text": "Bấm vào trang bạn muốn nối. Nhìn lên thanh địa chỉ của trình duyệt: phần nằm sau pages.fm/ là Page ID. Nếu phía sau còn dấu / nữa thì chỉ lấy đến trước dấu đó. Dán vào ô Page ID bên dưới."
       },
       {
-        "text": "Lấy Page ID: dãy số trên thanh địa chỉ khi bạn mở page (pages.fm/<Page ID>)."
+        "text": "Vẫn ở trang đó, mở Settings (Cài đặt), chọn Tools (Công cụ), tìm dòng Public API access token."
       },
       {
-        "text": "Dán Page ID và token vào các ô bên dưới, rồi bấm Kết nối.",
-        "link_label": "Tài liệu API Pancake",
-        "link": "https://developer.pancake.biz"
+        "text": "Nếu ở đó ĐÃ CÓ token: chỉ chép lại, đừng tạo mới. Tạo mới thì token cũ hỏng ngay, mọi phần mềm đang dùng nó sẽ bị ngắt. Chỉ tạo khi trang chưa có token nào."
+      },
+      {
+        "text": "Dán token vào ô Page Access Token bên dưới rồi bấm kết nối. Token này không tự hết hạn và đọc được cả hộp thư, nên hãy giữ như mật khẩu, đừng gửi cho ai."
+      },
+      {
+        "text": "Có nhiều trang thì làm lại các bước trên, mỗi trang một kết nối riêng."
       }
-    ],
-    "guide_url": "https://developer.pancake.biz",
-    "guide": "Mỗi page làm một lần, cần quyền quản trị page trên Pancake:\n1. Mở page trên pages.fm, vào Cài đặt > Công cụ.\n2. Tìm mục Page Access Token. Page đã có token thì sao chép token đó. Chưa có thì bấm tạo.\n3. Page ID là dãy số của page. Bạn thấy nó trên thanh địa chỉ khi mở page (pages.fm/<Page ID>) hoặc trong Cài đặt.\n4. Dán hai giá trị đó vào các ô bên dưới.\n\nPage đã có token thì ĐỪNG tạo lại. Token mới có thể làm hỏng các ứng dụng khác đang dùng token cũ của page.\n\nToken không có hạn dùng và đọc được mọi hội thoại của page. Lỡ để lộ thì vào lại Cài đặt > Công cụ tạo token mới rồi cập nhật ở đây.\n\nCó nhiều page thì thêm một kết nối cho mỗi page."
+    ]
   },
   "validate": {
-    "args": {},
     "tool": "pancake_tags_list"
-  }
+  },
+  "tool_meta": {
+    "read": [
+      "pancake_conversations_list",
+      "pancake_messages_get",
+      "pancake_customers_list",
+      "pancake_posts_list",
+      "pancake_tags_list",
+      "pancake_staff_list",
+      "pancake_stats_page",
+      "pancake_stats_engagement",
+      "pancake_stats_staff",
+      "pancake_stats_tags"
+    ],
+    "write": [
+      "pancake_conversation_tag",
+      "pancake_conversation_assign",
+      "pancake_conversation_mark_read",
+      "pancake_customer_add_note",
+      "*"
+    ],
+    "danger": [
+      "pancake_send_message",
+      "pancake_send_image",
+      "*send*",
+      "*reply*",
+      "*delete*"
+    ]
+  },
+  "ghi_da_can_nhac": [
+    "pancake_posts_list"
+  ],
+  "ngoai_le_ban_chinh_thuc": "Phần mềm nối này do vuong.ai tự viết cho NAOTA dựa trên tài liệu API công khai của Pancake, không lấy từ npm. Vì vậy nó được tải từ kho của NAOTA theo đúng số phiên bản, và chỉ đổi khi vuong.ai ra bản mới.",
+  "risk": "Chỉ đọc: NAOTA xem được toàn bộ tin nhắn, tên, số điện thoại của khách và số liệu trang. Không thay đổi gì.\n\nGhi nháp: thêm việc gắn thẻ, giao cuộc trò chuyện cho nhân viên, đánh dấu đã đọc và ghi chú về khách. Các thay đổi này hiện ngay cho cả shop, nhưng không gửi gì cho khách.\n\nToàn quyền: thêm việc gửi tin, gửi ảnh và trả lời bình luận. Tin tới KHÁCH THẬT và không thu hồi được. Trả lời bình luận thì ai xem bài cũng thấy. NAOTA cũng gửi được ảnh JPEG, PNG, GIF, WebP nằm trên máy đang chạy NAOTA, kể cả ảnh riêng tư nếu được chỉ tới. Loại tệp khác không gửi được.\n\nKết nối mới luôn nằm ở mức Chỉ đọc. Mức này đã đủ để hỏi xem ai đang chờ, hoặc xem số liệu trang. Khi muốn NAOTA sắp xếp hộp thư hay trả lời thay, bạn tự đổi mức của kết nối này."
 }

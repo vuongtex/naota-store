@@ -1,11 +1,16 @@
-# Pricing plugin manifest: standard library only, read-only, no network.
 slug: pricing
-name: Tính giá bán
-description: Ra giá bán từ giá vốn theo mức lãi muốn có, cộng VAT rồi làm tròn lên số chẵn. Chỉ dùng thư viện có sẵn của Python, chỉ đọc, không ra mạng.
-author: Naota (gói mẫu)
+name: Máy tính giá bán
+name_en: Selling price calculator
 version: 1.0.0
+author: Naota
 enabled: true
 min_mode: readonly
-hooks: []
 tools:
   - naota_tinh_gia_ban
+hooks: []
+description: >-
+  Từ giá vốn ra giá bán theo mức lãi bạn chọn, có tính VAT và làm tròn. Trả về cả số tiền lời hoặc lỗ của
+  mỗi món. Chỉ tính toán, không gửi dữ liệu đi đâu.
+description_en: >-
+  Turns a cost into a selling price for the profit you choose, with VAT and rounding, and shows the gain or
+  loss per item. It only calculates and sends no data anywhere.

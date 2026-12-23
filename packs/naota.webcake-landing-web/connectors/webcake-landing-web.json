@@ -1,39 +1,70 @@
 {
   "id": "webcake-landing-web",
-  "name": "Webcake Landing (đăng nhập web)",
-  "group": "webcake",
+  "name": "Webcake Landing (đăng nhập trên web)",
+  "description": "Nhờ NAOTA dựng trang bán hàng trên Webcake: tả món hàng là có trang nháp, sửa giá, đổi ảnh, thêm khung đặt hàng, tìm lỗi trên trang cũ. Chỉ cần đăng nhập, không cài gì vào máy.",
   "category": "Marketing",
+  "group": "webcake",
+  "group_line": "Nối nhanh, dùng được cả trên điện thoại. Đổi lại, quyền vào Webcake nằm ở một máy chủ bên ngoài.",
   "icon": "assets/webcake.jpg",
   "status": "beta",
-  "description": "Dành cho người không muốn cài gì thêm: đăng nhập Webcake một lần rồi nhờ Naota dựng hoặc sửa trang bán hàng. Lưu ý: đường này đi qua máy chủ của người làm ra công cụ, không phải của Pancake, và quyền vào tài khoản bạn nằm ở máy chủ đó.",
-  "group_line": "Đăng nhập trên web chỉ một lần bấm: không dán token, không cần Node.js. Đường nối đi qua máy chủ trung gian của người làm ra công cụ.",
   "transport": "http",
   "url": "https://mcp.toolvn.io.vn/mcp",
   "default_perm": "safe",
   "validate": {
-    "label_paths": ["organizations.0.name", "data.0.name", "0.name", "name"],
+    "label_paths": [
+      "organizations.0.name",
+      "data.0.name",
+      "0.name",
+      "name"
+    ],
     "tool": "list_organizations",
     "args": {}
   },
   "tool_meta": {
     "danger": [
-      "publish_*", "api_call", "*publish*", "*delete*", "*domain*"
+      "publish_*",
+      "api_call",
+      "*publish*",
+      "*delete*",
+      "*domain*"
     ],
     "write": [
-      "new_element", "ingest_html", "ingest_url", "upload_images", "layout", "create_page",
-      "patch_page", "update_page", "add_section", "new_page_skeleton", "clone_page", "*"
+      "new_element",
+      "ingest_html",
+      "ingest_url",
+      "upload_images",
+      "layout",
+      "create_page",
+      "patch_page",
+      "update_page",
+      "add_section",
+      "new_page_skeleton",
+      "clone_page",
+      "*"
     ],
     "read": [
-      "api_find", "api_get", "find_pages", "get_element", "get_generation_guide", "get_icon_svg",
-      "get_page", "get_page_schema", "list_elements", "list_organizations", "list_pages", "search_images",
-      "validate_page", "render_preview", "review_clone"
+      "api_find",
+      "api_get",
+      "find_pages",
+      "get_element",
+      "get_generation_guide",
+      "get_icon_svg",
+      "get_page",
+      "get_page_schema",
+      "list_elements",
+      "list_organizations",
+      "list_pages",
+      "search_images",
+      "validate_page",
+      "render_preview",
+      "review_clone"
     ]
   },
-  "risk": "Mức Ghi nháp là mặc định. Ở mức này Naota được TẠO MỚI và SỬA trang landing thật trong tài khoản của bạn, cả những trang đang chạy.\n\nMức Toàn quyền cho Naota ĐĂNG trang ra công khai, và dùng lệnh api_call: lệnh này gọi được gần như mọi chức năng của tài khoản Webcake. Trang đã đăng thì người ngoài xem được ngay.\n\nRiêng đường nối này đi qua máy chủ trung gian mcp.toolvn.io.vn của người làm ra công cụ. Quyền vào tài khoản Webcake của bạn được giữ ở máy chủ đó, không nằm trên máy bạn.\n\nMuốn chắc chắn token không rời khỏi máy mình, hãy dùng cách Chạy trên máy.",
   "auth": {
     "type": "oauth",
     "fields": [],
     "guide_url": "https://docs.pancake.biz/landing/st-f7/st-p3?lang=vi",
-    "guide": "Bấm Kết nối, đăng nhập Webcake rồi cho phép. Naota tự đăng ký ứng dụng theo chuẩn OAuth, nên bạn không phải tạo app hay dán JWT, máy cũng không cần cài Node.js.\n\nĐường nối này đi qua máy chủ trung gian mcp.toolvn.io.vn. Máy chủ đó do người làm ra công cụ Webcake Landing MCP quản lý, và tài liệu của Pancake có dẫn link tới.\n\nNó không phải máy chủ của chính Pancake. Nghĩa là bạn đang giao quyền vào tài khoản Webcake cho máy chủ đó.\n\nMuốn token chỉ nằm trên máy của mình, hãy chọn cách Chạy trên máy và dán JWT."
-  }
+    "guide": "Bạn cần có sẵn tài khoản Webcake. Không phải tìm hay dán mã nào.\n\nBấm nút đăng nhập ở đây, trình duyệt sẽ mở trang của Webcake. Hãy vào bằng đúng tài khoản đang giữ các trang bán hàng của shop, rồi đồng ý cho kết nối. Xong thì quay về NAOTA và tải lại trang.\n\nThử ngay một câu: \"Liệt kê các trang Webcake của tôi\". Thấy đúng tên trang của shop là được. Nếu danh sách trống hoặc lạ, có thể bạn đã vào nhầm tài khoản: xóa kết nối này rồi đăng nhập lại.\n\nShop có nhiều tổ chức trên Webcake thì nói rõ tên tổ chức khi giao việc, để trang không nằm nhầm chỗ.\n\nVài việc giao được mỗi ngày:\n- \"Xem trang bán chiếu trúc, chỗ nào thiếu giá hay thiếu số điện thoại?\"\n- \"Làm trang nháp cho combo 2 hộp trà, có khung để khách ghi tên và số điện thoại.\"\n- \"Đổi giá trên trang áo mưa thành 159.000đ, làm xong cho tôi xem lại.\"\n\nLàm trang nháp hay đổi giá cần mức Viết nháp. Đưa trang lên mạng cần mức Được làm hết, hoặc bạn tự mở Webcake và bấm Xuất bản. Muốn khách xem lâu dài thì trang phải gắn tên miền riêng, vì link xem thử của Webcake khóa lại sau khoảng 10 phút.\n\nLỗi hay gặp: đang dùng bình thường mà NAOTA báo phải đăng nhập lại thì bạn đăng nhập thêm một lần. Nếu máy chủ bên ngoài đó tạm nghỉ, thẻ này cũng nghỉ theo, còn trang của bạn vẫn quản lý được trong Webcake."
+  },
+  "risk": "Ai vào được tài khoản Webcake của tôi? Ngoài bạn còn có NAOTA, theo mức bạn chọn bên dưới, và máy chủ mcp.toolvn.io.vn đứng giữa. Người viết công cụ này mở máy chủ đó và nó giữ sẵn quyền vào Webcake của bạn để làm việc thay bạn. Vì vậy chỉ nối khi bạn thấy yên tâm với người giữ hộ này.\n\nKhi thôi dùng: xóa kết nối trong NAOTA thì NAOTA không vào nữa. Quyền đang nằm ở máy chủ kia có thể còn hiệu lực thêm một thời gian, nên hãy nhắn Webcake nhờ cắt luôn, nhất là khi thấy trang bị đổi mà không ai trong shop làm.\n\nChọn mức: vừa nối xong, NAOTA mới chỉ xem được. Cần nó sửa trang thì bạn tự nâng mức, làm xong thì hạ lại.\n\nChỉ xem: NAOTA đọc danh sách trang, xem nội dung và tìm lỗi. Trang của bạn không đổi. Nhưng mức này vẫn có thể đọc được tên, số điện thoại khách để lại trong biểu mẫu.\n\nViết nháp: NAOTA tạo trang mới và sửa trang thật trong tài khoản Webcake, không phải sửa trên bản chép riêng. Sửa nhầm giá là giá trong trang đó sai. Trang mới tạo còn có thể được mở sẵn một link xem thử, ai có link cũng xem được trong khoảng 10 phút.\n\nĐược làm hết: NAOTA có thể đưa trang lên mạng, gắn trang vào tên miền, gỡ trang xuống và gọi các lệnh khác của Webcake. Đang chạy quảng cáo mà trang bị thay hay bị gỡ thì tiền vẫn mất, còn khách không đặt được hàng.\n\nSau mỗi lần NAOTA tạo hay sửa trang, hãy tự mở Webcake xem lại giá, số điện thoại và khung đặt hàng trước khi cho khách thấy."
 }

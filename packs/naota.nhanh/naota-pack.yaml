@@ -2,12 +2,14 @@ format: naota-pack
 spec: 1
 id: naota.nhanh
 version: 1.0.4
-name: {vi: "Nhanh.vn"}
+name:
+  vi: "Nhanh.vn"
 description:
-  vi: "Mỗi sáng hỏi Naota \"hôm qua shop thu bao nhiêu, kho còn gì\", nó tra Nhanh.vn rồi báo lại. Yên tâm là nó không đổi được đơn hay giá. Cần ba mã lấy ở open.nhanh.vn, máy có Node.js 18. Giữ kín Access Token: ai có nó sẽ xem được hết số bán hàng."
-author: {name: Naota}
+  vi: "Nhắn một câu là biết shop bán ra sao: doanh thu, đơn hàng, hàng còn trong kho, món bán chạy, khách mua. Số lấy từ tài khoản Nhanh.vn của bạn. NAOTA chỉ đọc, không sửa gì. Lần nối đầu nên có người biết kỹ thuật giúp."
 license: MIT
+author: {name: Naota}
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/nhanh.json]
+  connectors:
+    - connectors/nhanh.json

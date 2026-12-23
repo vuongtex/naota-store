@@ -1,37 +1,55 @@
 {
   "id": "systeme-io",
   "name": "Systeme.io",
-  "status": "beta",
+  "description": "Hỏi có thêm bao nhiêu khách để lại email, thư vừa gửi được mấy người mở. Nhờ soạn thư, gắn thẻ khách, dựng trang nhận khách, khóa học, mã giảm giá trong Systeme.io. Khóa chỉ sống tối đa 90 ngày, hết hạn thì tạo khóa mới.",
   "category": "Marketing",
   "icon": "assets/systeme-io.png",
-  "description": "Dùng Systeme.io để gom khách? Nhờ Naota gắn tag cho người vừa đăng ký, soạn bản tin, xem lại từng bước của phễu. Tạo key ở mục MCP & API keys trong hồ sơ. Sau tối đa 90 ngày key hết hạn, bạn phải làm key mới. Một tài khoản chỉ giữ được 2 key.",
+  "status": "beta",
   "transport": "http",
   "url": "https://mcp.systeme.io/mcp",
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "*delete*", "*send*", "*schedule*", "*publish*", "*enroll*"
+      "*grant*",
+      "*revoke*",
+      "*activate*",
+      "*delete*",
+      "*send*",
+      "*schedule*",
+      "*publish*",
+      "*enroll*"
     ],
     "write": [
-      "create_*", "update_*", "assign_*", "set_*", "add_*", "remove_*",
-      "*_assign", "*_remove", "*"
+      "create_*",
+      "update_*",
+      "assign_*",
+      "set_*",
+      "add_*",
+      "remove_*",
+      "*_assign",
+      "*_remove",
+      "*"
     ],
     "read": [
-      "list_*", "get_*", "search_*", "find_*", "count_*"
+      "list_*",
+      "get_*",
+      "search_*",
+      "find_*",
+      "count_*"
     ]
   },
-  "risk": "Ở mức Ghi nháp, Naota được TẠO MỚI và SỬA liên hệ, tag, bản tin email, phễu thật trên Systeme.io.\n\nMức Toàn quyền cho Naota GỬI và HẸN GIỜ bản tin tới khách, và XOÁ.\n\nNếu chỉ cần xem dữ liệu, hãy để mức Chỉ đọc.\n\nCần biết: tên chính xác của các lệnh chưa được công bố, nên Naota xếp quyền theo cách đoán tên. Lệnh có tên là một hành động thì bị xem là GHI, lệnh xoá thì là NGUY HIỂM. Nếu một lệnh chỉ đọc mà bị chặn nhầm, hãy báo lại để sửa.",
   "auth": {
     "type": "apikey",
-    "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
     "fields": [
       {
         "header": "X-MCP-Key: {mcp_key}",
         "key": "mcp_key",
-        "placeholder": "Dán MCP key tạo ở Systeme.io",
-        "label": "MCP key"
+        "label": "Khóa MCP của Systeme.io",
+        "placeholder": "Dán khóa lấy ở phần MCP keys"
       }
     ],
-    "guide": "Chỉ làm một lần:\n1. Mở systeme.io, vào Cài đặt hồ sơ, chọn 'MCP & API keys' ở menu bên trái.\n2. Kéo xuống phần MCP keys, bấm Create, đặt tên và chọn ngày hết hạn (lâu nhất 90 ngày).\n3. Lưu lại, chép key và dán vào đây.\n\nMỗi tài khoản có tối đa 2 MCP key. Key hết hạn thì tạo key mới rồi dán lại vào đây."
-  }
+    "guide_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
+    "guide": "Bạn cần một khóa MCP. Đó là một dãy chữ và số để NAOTA vào tài khoản Systeme.io thay cho mật khẩu.\n\n1. Đăng nhập Systeme.io, mở Settings, rồi bấm MCP & API keys ở cột bên trái.\n2. Kéo xuống phần MCP keys và bấm Create. Nhớ đúng phần này, vì khóa ở phần API dùng cho việc khác.\n3. Đặt tên dễ nhớ, ví dụ NAOTA. Chọn ngày hết hạn, xa nhất là 90 ngày. Bấm Create lần nữa.\n4. Chép khóa vừa hiện ra và dán vào ô ở đây.\n\nMỗi tài khoản giữ được hai khóa MCP cùng lúc. Nếu không tạo thêm được, hãy xóa một khóa không còn dùng.\n\nNên ghi ngày hết hạn vào lịch. Qua ngày đó NAOTA không đọc được Systeme.io nữa, bạn tạo khóa mới rồi dán lại là xong."
+  },
+  "risk": "Ai cầm khóa này đều vào được danh sách khách và nội dung trong tài khoản Systeme.io của bạn. Đừng gửi khóa qua tin nhắn, đừng để lộ trong ảnh chụp màn hình.\n\nChỉ xem: đọc khách, thẻ, thư, trang và số liệu. Hỏi đáp hằng ngày thì mức này là đủ. Mới dùng thì hãy ở mức này, vì đây là bản đầu của hãng, đôi lúc có thể trục trặc.\n\nTrước khi chọn hai mức dưới: tạo một khách giả bằng email của chính bạn. Lần đầu giao việc gì, bảo NAOTA làm thử với khách giả đó. Rồi mở Systeme.io xem kết quả có đúng ý không, đúng mới làm với khách thật.\n\nViết nháp: tạo và sửa. Đây không phải bản thử. Khách, thẻ, thư, trang và khóa học thật sẽ đổi ngay trên Systeme.io. Quy tắc tự động vừa tạo có thể chạy luôn, nên hãy vào xem lại sau mỗi lần nhờ làm.\n\nĐược làm hết: thêm quyền gửi thư, hẹn giờ gửi và xóa. NAOTA còn bật, tắt được luồng tự chạy và khóa học, ghi danh khách vào khóa học, thu lại quyền học.\n- Thư đã tới hộp thư của khách thì không lấy lại được. Thư đi bằng tên và email người gửi mặc định của tài khoản. Trước khi cho gửi, hãy đọc lại nội dung và xem đúng nhóm khách chưa.\n- Luồng đã bật có thể tự nhắn SMS hay mở khóa học cho khách, không chờ bạn duyệt từng người.\n- Thu quyền nhầm thì người đã trả tiền có thể mất chỗ học. NAOTA làm luôn, không dừng lại hỏi. Vì vậy khi giao việc, hãy ghi rõ tên và email của người bị thu quyền."
 }

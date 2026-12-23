@@ -2,12 +2,20 @@ format: naota-pack
 spec: 1
 id: naota.shopify
 version: 1.0.5
-name: {vi: "Shopify"}
+name:
+  vi: "Shopify: tìm hàng và soạn giỏ"
+  en: "Shopify: product search and carts"
 description:
-  vi: "Đưa link một shop Shopify bất kỳ, kể cả shop của người khác. Naota tìm món bạn cần, báo giá và còn hàng không. Cho mức Ghi nháp thì nó bỏ sẵn vào giỏ. Naota không trả tiền: bạn mở link giỏ và tự thanh toán. Shop nào tắt kênh bán cho AI thì không nối được."
+  vi: >-
+    Khách hỏi món này còn không, giá bao nhiêu, NAOTA tra trên cửa hàng Shopify của bạn rồi soạn giỏ có link để gửi khách.
+    Muốn biết hôm nay bán được bao nhiêu, bạn mở trang quản lý Shopify.
+  en: >-
+    When a customer asks if an item is in stock and what it costs, NAOTA looks it up in your Shopify store and prepares
+    a cart link to send back. To see how much you sold today, open your Shopify admin.
 author: {name: Naota}
 license: MIT
 homepage: "https://github.com/vuongtex/naota-store"
 compat: {app: ">=1.0.0"}
 provides:
-  connectors: [connectors/shopify.json]
+  connectors:
+    - connectors/shopify.json

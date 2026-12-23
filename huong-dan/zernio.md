@@ -1,87 +1,77 @@
-# Đăng bài lên nhiều mạng xã hội cùng lúc với Zernio và Naota
+# Đăng bài lên nhiều trang bằng Zernio
 
-Bạn có 5 kênh thì phải mở 5 app, dán cùng một bài 5 lần. Dễ sót kênh, dễ trễ giờ, ảnh dễ bị cắt.
-Nối [Zernio](https://zernio.com) vào Naota, bạn chỉ cần **nhắn một câu trong chat**. Naota viết bài,
-sửa cho hợp từng kênh, hẹn đúng giờ khách hay online, rồi đăng lên mọi trang của bạn một lượt.
+Bạn có vài trang bán hàng ở vài mạng khác nhau. [Zernio](https://zernio.com) gom chúng về một chỗ. Nối Zernio với NAOTA rồi, bạn chỉ cần nhắn cho Naota: đăng gì, lên trang nào, lúc mấy giờ.
 
-> **[Đăng ký Zernio tại đây](https://zernio.com)**. Zernio có gói miễn phí để dùng thử.
+**Zernio không có Zalo.** Khách của bạn ở Zalo thì gói này không thay được Zalo.
 
----
+Các mạng Zernio ghi trong tài liệu: Facebook, Instagram, Threads, TikTok, YouTube, X, LinkedIn, Pinterest, Reddit, Bluesky, Google Business Profile (trang cửa hàng trên Google) và Telegram. Với Telegram, phải cho bot của Zernio làm quản trị viên của kênh hoặc nhóm. Mỗi mạng cho làm những việc khác nhau, chi tiết ở [docs.zernio.com](https://docs.zernio.com).
 
-## Nối xong, Naota làm được những gì
+## Tiền trả cho Zernio
 
-**Đăng một lần, có mặt ở mọi kênh.** Zernio đăng được lên Facebook, Instagram, TikTok, YouTube,
-LinkedIn, X (Twitter), Threads, Pinterest, Bluesky, Reddit, Snapchat, Telegram, Google Business
-Profile và nhiều kênh nữa. Muốn mỗi kênh một lời viết khác cũng được, vẫn trong cùng một lần đăng.
+Zernio tính tiền theo số trang bạn nối, và bạn trả thẳng cho họ. Giá xem ngày 22/12/2026:
 
-**Hẹn giờ đúng lúc khách đông.** Naota xem khách của bạn hay tương tác vào giờ nào, rồi hẹn bài vào
-đúng giờ đó.
-
-**Có hàng chờ bài.** Bạn đặt sẵn các khung giờ trong tuần. Bài mới tự vào khung trống gần nhất.
-
-**Soát bài trước khi lên.** Zernio báo trước nếu bài dài quá số chữ cho phép, thiếu ảnh khi đăng
-Instagram hay TikTok, hoặc video sai định dạng.
-
-**Xem số liệu.** Lượt xem, lượt tương tác, số người theo dõi, và tài khoản nào đang bị lỗi kết nối.
-
-**Trả lời khách ngay trong chat.** Bình luận và lượt nhắc tên đều trả lời được từ Naota, không phải
-mở từng app.
-
-**Nhiều thương hiệu.** Mỗi thương hiệu có một hồ sơ riêng. Hợp với agency hoặc người bán nhiều shop.
-
-## Cách nối, 3 bước
-
-### 1. Tạo tài khoản Zernio và nối các trang
-
-- [Đăng ký Zernio](https://zernio.com), hoặc đăng nhập nếu bạn đã có tài khoản.
-- Ngay trong Zernio, nối các trang mạng xã hội bạn muốn đăng (Facebook, Instagram, TikTok...).
-
-Việc nối trang chỉ làm bên Zernio. Naota không đăng nhập mạng xã hội thay bạn.
-
-### 2. Lấy API key
-
-- Mở [trang API Keys của Zernio](https://zernio.com/dashboard/api-keys).
-- Tạo key mới, đặt tên cho dễ nhận ra (ví dụ "Naota"), rồi **sao chép key bắt đầu bằng `sk_`**.
-
-Hãy giữ key này như giữ mật khẩu. Nếu lỡ để lộ, quay lại trang đó, xoá key cũ và tạo key mới.
-
-### 3. Dán key vào Naota
-
-- Trong Naota, mở **Naota Store**, chọn tab **Kết nối**, tìm **Zernio** và bấm **Cài đặt**.
-- Sang trang **Kết nối**, chọn **Zernio**, dán API key rồi bấm **Kết nối**.
-- Muốn Naota đăng bài thật thì nâng kết nối lên **Toàn quyền** (xem bảng ở dưới).
-
-## Ba mức quyền
-
-| Mức | Naota được làm gì |
+| Trang thứ | Giá mỗi trang, mỗi tháng |
 |---|---|
-| **Chỉ đọc** (mặc định) | Xem tài khoản, bài đã hẹn giờ, số liệu, giờ đăng tốt nhất và bình luận. Soát bài trước. Chưa đăng gì. |
-| **Ghi nháp** | Làm thêm được: tạo, sửa hồ sơ thương hiệu, đặt khung giờ cho hàng chờ, tải ảnh lên. Vẫn chưa đăng bài. |
-| **Toàn quyền** | Làm thêm được: tạo bài, hẹn giờ, đăng ngay, sửa, gỡ, xoá bài; trả lời bình luận và lượt nhắc tên; dùng các tính năng khác của Zernio (nhắn tin, quảng cáo, danh bạ...). |
+| 1 và 2 | Miễn phí, chưa cần thẻ |
+| 3 đến 10 | 6 USD |
+| 11 đến 100 | 3 USD |
 
-**Cần nhớ:** ở mức Toàn quyền, bài được **đăng thật** bằng tài khoản của bạn, khách thấy liền.
-Vì vậy Naota để sẵn mức Chỉ đọc. Khi nào bạn sẵn sàng thì hãy nâng lên.
+Ví dụ nối 5 trang: hai trang đầu không mất tiền, ba trang sau là 3 x 6 = 18 USD một tháng. Trang X còn bị tính thêm phí của X. Giá có thể đổi, nên xem [bảng giá của Zernio](https://zernio.com/pricing) trước khi nối trang thứ ba.
 
-## Câu mẫu để nhắn Naota
+## Nối một lần
 
-- "Zernio của mình đang nối những kênh nào?"
-- "Viết bài giới thiệu sản phẩm X rồi hẹn đăng lên Facebook và Instagram lúc 8 giờ tối mai."
-- "Đăng video này lên TikTok, YouTube Shorts và Reels, mỗi kênh viết một chú thích riêng cho hợp."
-- "Tuần này nên đăng vào giờ nào để có nhiều tương tác nhất?"
-- "Tuần trước bài nào nhiều lượt xem nhất? So với tuần trước đó thì sao?"
-- "Còn bình luận nào chưa trả lời không? Gợi ý giúp mình câu trả lời."
+**Bên Zernio.** Tạo tài khoản, rồi nối các trang của bạn ở đó. Có nhiều thương hiệu thì chia mỗi thương hiệu một hồ sơ (profile) cho khỏi lẫn. Tiếp theo mở [trang API key](https://zernio.com/dashboard/api-keys) và tạo một key. Key là dãy chữ bắt đầu bằng `sk_`. Ai cầm key cũng ra lệnh được cho các trang của bạn, nên đừng gửi cho ai và đừng dán vào ô chat.
 
-## Hỏi nhanh, đáp nhanh
+**Bên NAOTA.**
 
-**Một mạng mà có nhiều trang (ví dụ 3 fanpage) thì Naota đăng lên trang nào?**
-Naota sẽ hỏi lại bạn chọn trang nào. Naota không tự đoán.
+1. Mở **Chợ ứng dụng**, tìm Zernio, bấm **Cài vào máy**. Xem gói có gì rồi bấm **Cài ngay**.
+2. Sang trang **Kết nối dữ liệu**, chọn Zernio.
+3. Dán key vào ô **API key của Zernio**, bấm **Nối vào**.
 
-**Đăng ảnh, video có sẵn trong máy được không?**
-Được. Naota xin Zernio một đường dẫn để tải tệp lên, đưa tệp lên, rồi gắn vào bài.
+Xong thì qua trang **Trò chuyện**, hỏi: "Zernio đang nối những trang nào của tôi?" Naota kể đúng tên các trang là đã thông.
 
-**Bài đăng bị lỗi thì làm sao?**
-Nhắn Naota "xem các bài đăng bị lỗi". Naota kể ra lý do từng bài, và đăng lại khi bạn đồng ý.
+## Tập với ba mức quyền
 
-## Đọc thêm
+Kết nối mới luôn ở mức nhẹ nhất. Bạn nâng dần khi đã quen: trang **Kết nối dữ liệu**, mở menu của kết nối Zernio, bấm **Sửa quyền**.
 
-Mọi tính năng của Zernio có trong tài liệu chính thức: [docs.zernio.com](https://docs.zernio.com).
+### Buổi đầu: Chỉ xem
+
+Dùng Naota như người ngồi đọc báo cáo giúp bạn. Hỏi thử:
+
+> Tuần này bài nào trên Facebook được xem nhiều nhất? Bình luận nào đang hỏi giá?
+
+Nhờ viết bài cũng được, nhưng bài chỉ nằm trong ô chat. Trang của bạn không đổi gì, nên hỏi sai cũng không sao. Nhiều shop chỉ cần tới đây: Naota viết, mình tự đăng.
+
+> Viết giúp tôi bài báo hàng áo khoác đã về, rồi soát xem đăng Instagram có bị lỗi gì không. Chưa đăng.
+
+### Khi cần chuẩn bị sẵn: Viết nháp
+
+Lên mức này khi bạn muốn Naota dọn sẵn chỗ bên Zernio. Ví dụ, bạn chốt mỗi tuần đăng ba buổi tối:
+
+> Đặt cho tôi khung giờ đăng 8 giờ tối thứ Ba, thứ Năm và Chủ nhật.
+
+Khung giờ được ghi lại bên Zernio, nhưng Naota chưa đăng được bài. Khách chưa thấy gì mới.
+
+### Khi muốn Naota đăng thay: Được làm hết
+
+**Từ mức này, khách thấy ngay việc Naota làm.** Một câu nhờ nói thiếu có thể thành bài sai giá trên trang thật. Quyền này cũng không dừng ở bài đăng: trả lời bình luận, nhắn tin và chạy quảng cáo qua Zernio đều nằm trong đó, mà quảng cáo thì tốn tiền. Vì vậy NAOTA bắt bạn đánh dấu vào ô đã hiểu rủi ro rồi mới cho chọn.
+
+Lần đầu, hãy hẹn giờ thật xa để còn kịp xem lại:
+
+> Hẹn đăng bài này lên trang Facebook "Tiệm Áo Mẫu", 9 giờ sáng thứ Bảy tuần này, giờ Việt Nam. Hẹn xong đọc lại cho tôi tên trang, ngày giờ và toàn bộ nội dung.
+
+Ba thứ nên có trong mọi câu nhờ đăng:
+
+- **Tên trang.** Đừng nói "đăng lên trang của tôi" khi bạn có nhiều trang.
+- **Ngày và giờ.** Thiếu giờ thì dễ hiểu nhầm là đăng ngay.
+- **Nội dung đã chốt**, kèm ảnh hay video nếu có.
+
+Rồi vào trang của Zernio nhìn bài đang chờ thêm một lần. Đổi ý thì nhắn: "Huỷ bài hẹn sáng thứ Bảy." Bài đã lên mạng thì tuỳ từng mạng mới sửa hay gỡ được, và có thể đã có người xem.
+
+Đăng xong đợt này, bạn có thể hạ về **Chỉ xem**.
+
+## Đổi key hoặc cắt hẳn
+
+- **Naota báo không vào được Zernio:** bấm **Thử kết nối** trong menu của kết nối. Vẫn lỗi thì tạo key mới bên Zernio, chọn **Đăng nhập lại hoặc đổi key**, dán vào, bấm **Lưu và thử ngay**.
+- **Lỡ để lộ key:** thu hồi key đó ngay ở trang API key của Zernio. Làm bên Zernio trước, vì chỉ gỡ trong NAOTA thì key cũ vẫn dùng được ở nơi khác.
+- **Không dùng nữa:** thu hồi key, rồi chọn **Gỡ kết nối** trong NAOTA. Nếu đang trả tiền, nhớ ngắt các trang hoặc dừng gói ngay bên Zernio.

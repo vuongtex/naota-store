@@ -1,41 +1,95 @@
 {
   "id": "slack",
   "name": "Slack",
-  "status": "beta",
-  "icon": "assets/slack.webp",
+  "description": "Tìm lại lời đã chốt, tóm tắt kênh nhóm, xem ai đang chờ trả lời mà không phải kéo đọc từng tin. Nếu bạn cho phép, NAOTA nhắn vào Slack bằng tên của bạn. Cần tạo một ứng dụng Slack nhỏ, làm một lần.",
   "category": "Nhắn tin",
-  "description": "Dùng Slack qua máy chủ MCP do chính Slack làm: tìm và đọc tin nhắn, gửi tin, xem kênh và thành viên, làm việc với canvas. Slack bắt buộc bạn tạo một app Slack trong workspace, và app đó cần quản trị viên duyệt.",
+  "icon": "assets/slack.webp",
+  "status": "beta",
   "transport": "http",
   "url": "https://mcp.slack.com/mcp",
   "default_perm": "readonly",
   "tool_meta": {
     "danger": [
-      "*invite*", "*upload*", "*archive*", "*update*", "*create*", "*add_message*",
-      "*post*", "*send*", "*schedule*", "*delete*", "*remove*", "*join*",
-      "*leave*", "*kick*"
+      "*invite*",
+      "*upload*",
+      "*archive*",
+      "*update*",
+      "*create*",
+      "*add_message*",
+      "*post*",
+      "*send*",
+      "*schedule*",
+      "*delete*",
+      "*remove*",
+      "*join*",
+      "*leave*",
+      "*kick*"
     ],
     "write": [
       "*"
     ],
     "read": [
-      "slack_read_*", "slack_search_*", "slack_list_*"
+      "slack_read_*",
+      "slack_search_*",
+      "slack_list_*"
     ]
   },
-  "risk": "Ở mức Toàn quyền, Naota GỬI TIN NHẮN THẬT và tạo, sửa canvas bằng tài khoản Slack của bạn.\n\nNếu chỉ cần đọc và tìm tin, hãy để mức Chỉ đọc.\n\nCần biết: Slack chưa công bố tên chính xác của các lệnh trong máy chủ MCP, nên Naota xếp quyền theo cách đoán tên. Chỉ lệnh bắt đầu bằng read, search, list mới được coi là đọc, mọi lệnh khác tính là GHI. Gửi tin và hẹn giờ gửi tin cần Toàn quyền.\n\nNếu một lệnh chỉ đọc mà bị chặn nhầm ở mức Chỉ đọc, hãy nâng quyền hoặc báo lại để sửa.",
   "auth": {
     "provider": "slack",
     "type": "oauth",
     "scope_sep": ",",
     "scope_param": "user_scope",
-    "scopes": ["openid", "email", "profile", "search:read.public", "channels:read", "channels:history",
-               "groups:read", "users:read", "chat:write", "canvases:read"],
+    "scopes": [
+      "openid",
+      "email",
+      "profile",
+      "search:read.public",
+      "channels:read",
+      "channels:history",
+      "groups:read",
+      "users:read",
+      "chat:write",
+      "canvases:read"
+    ],
     "token_url": "https://slack.com/api/oauth.v2.user.access",
     "authorize_url": "https://slack.com/oauth/v2_user/authorize",
-    "guide_url": "https://docs.slack.dev/ai/slack-mcp-server/",
     "fields": [
-      {"key": "client_id", "placeholder": "Hai dãy số nối bằng dấu chấm, như 1234567890.1234567890", "label": "Client ID (của app Slack)"},
-      {"key": "client_secret", "placeholder": "Dán Client Secret của app", "label": "Client Secret"}
+      {
+        "key": "client_id",
+        "label": "Client ID (mã của ứng dụng Slack)",
+        "placeholder": "Dãy số có dấu chấm ở giữa, chép từ Basic Information"
+      },
+      {
+        "key": "client_secret",
+        "label": "Client Secret (mã bí mật, giữ kín như mật khẩu)",
+        "placeholder": "Nằm cùng trang với Client ID, bấm Show để hiện"
+      }
     ],
-    "guide": "Slack chỉ cho nối MCP qua một app do chính bạn tạo, không có đường tự đăng ký.\n\nChỉ làm một lần:\n1. Mở api.slack.com/apps, bấm Create New App (from scratch), chọn workspace của bạn.\n2. Trong OAuth & Permissions, thêm 'Redirect URL' là địa chỉ sau, gõ đúng từng chữ:\nhttp://localhost:7777/connect/oauth/callback\nNaota chạy trên VPS thì thêm https://<tên-miền>/connect/oauth/callback\n3. Thêm các 'User Token Scopes' đúng với việc bạn cần (search:read.public, channels:read, channels:history, users:read, chat:write, canvases:read...).\n4. Trong Basic Information, chép Client ID và Client Secret vào đây.\n5. Bấm Kết nối, đăng nhập Slack và cho phép.\n\nNếu workspace của bạn đòi duyệt app, hãy nhờ quản trị viên đồng ý."
-  }
+    "guide_url": "https://docs.slack.dev/ai/slack-mcp-server/",
+    "guide": "Bạn cần một ứng dụng Slack của riêng công ty để lấy hai mã dán vào đây.\n\nTạo ứng dụng: vào api.slack.com/apps, bấm Create New App, chọn nhóm của bạn. Ở mục Agents, bật Slack Model Context Protocol (MCP) Server.\n\nKhai địa chỉ quay về: vào OAuth & Permissions, thêm vào Redirect URLs rồi lưu.\nNAOTA có tên miền: https://<tên miền của bạn>/connect/oauth/callback\nNAOTA trên máy của bạn: http://localhost:7777/connect/oauth/callback\nSlack ghi rằng địa chỉ này phải là https, nên bản chạy trên máy có thể bị từ chối. Khi đó hãy dùng NAOTA qua tên miền.\n\nCho quyền: trong Scopes, ở phần User Token Scopes, thêm search:read.public, channels:read, channels:history, groups:read, users:read, chat:write, canvases:read.\n\nLấy mã: mở Basic Information, chép Client ID và Client Secret vào hai ô bên dưới, rồi bấm kết nối và đồng ý trên trang Slack.\n\nBị kẹt? Slack báo sai địa chỉ thì so lại từng chữ trong Redirect URLs. Slack bắt chờ duyệt thì nhờ người quản trị nhóm. Không thấy kênh kín hay tin nhắn riêng là chuyện có thể gặp, vì gói này không xin quyền đọc lịch sử của chúng.",
+    "steps": [
+      {
+        "text": "Mở trang ứng dụng của Slack và đăng nhập bằng tài khoản bạn dùng với nhóm. Bấm Create New App, đặt tên dễ nhớ như \"NAOTA\", rồi chọn đúng nhóm của công ty. Nên làm trên máy tính cho dễ nhìn.",
+        "link": "https://api.slack.com/apps",
+        "link_label": "Mở trang ứng dụng Slack"
+      },
+      {
+        "text": "Trong ứng dụng vừa tạo, tìm mục Agents ở cột bên trái. Bật dòng Slack Model Context Protocol (MCP) Server sang On. Đây là công tắc cho phép NAOTA nói chuyện với Slack, quên bật thì có thể không dùng được."
+      },
+      {
+        "text": "Vào OAuth & Permissions, tới phần Redirect URLs. Thêm nguyên địa chỉ trong ô dưới đây rồi lưu lại. Slack yêu cầu địa chỉ bắt đầu bằng https. Nếu ô hiện http://localhost và Slack không nhận, hãy mở NAOTA qua tên miền có https rồi làm lại bước này.",
+        "copy": "redirect"
+      },
+      {
+        "text": "Vẫn ở trang đó, kéo tới Scopes, chọn phần dành cho người dùng (User Token Scopes), không phải phần Bot. Thêm: search:read.public, channels:read, channels:history, groups:read, users:read, chat:write, canvases:read. Thêm cả openid, email, profile nếu Slack có đưa ra."
+      },
+      {
+        "text": "Mở Basic Information. Chép Client ID và Client Secret, dán vào hai ô bên dưới. Client Secret giống như mật khẩu của ứng dụng: đừng gửi cho ai, đừng chụp màn hình."
+      },
+      {
+        "text": "Bấm kết nối trong NAOTA. Slack mở ra, bạn xem đúng tên nhóm chưa rồi đồng ý. Nếu Slack báo phải chờ duyệt, hãy nhờ người quản trị nhóm duyệt ứng dụng này, xong quay lại kết nối lần nữa."
+      }
+    ]
+  },
+  "risk": "Tin gửi đi mang tên bạn. Người trong nhóm sẽ hiểu là chính bạn nói, kể cả khi NAOTA nhắn nhầm kênh hay nhầm giá.\n\nBạn chọn mức nào?\n- Chỉ xem: tìm tin, đọc kênh, đọc trang ghi chú (canvas) và xem thông tin thành viên. Nên bắt đầu ở đây.\n- Viết nháp: mức này chặn gửi tin, tạo kênh và sửa trang ghi chú. Nhưng NAOTA vẫn thả được biểu tượng cảm xúc, ghim hay bỏ ghim tin nếu ứng dụng Slack của bạn có quyền đó, và cả nhóm sẽ thấy. Các quyền trong hướng dẫn ở đây chưa gồm việc này. Nếu chỉ cần hỏi và tóm tắt thì Chỉ xem là đủ.\n- Được làm hết: NAOTA có thể gửi tin, hẹn giờ gửi tin mà không hỏi lại. Slack cũng có công cụ tạo, sửa trang ghi chú và đưa tệp lên; chúng chỉ chạy khi có thêm quyền từ Slack. Chỉ chọn khi bạn đã dặn rõ kênh nào, nói gì.\n\nChuyện nội bộ: đoạn chat NAOTA đọc sẽ được chuyển tới AI bạn đang dùng để trả lời. Kênh có lương, mật khẩu hay thông tin khách thì đừng nhờ đọc.\n\nTin đã hẹn giờ nằm bên Slack. Đổi ý thì vào Slack kiểm tra và hủy ở đó, đừng chỉ tắt kết nối trong NAOTA."
 }

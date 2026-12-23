@@ -1,12 +1,28 @@
 {
   "name": "pancake-chat-mcp",
-  "version": "1.1.2",
-  "description": "Stdio MCP server that reads and answers the inbox of a single Pancake (pages.fm) page. Made for NAOTA.",
-  "author": "Hoang Ngoc Vuong (https://vuong.ai)",
+  "version": "1.2.0",
+  "description": "MCP server kết nối hộp thư Pancake (pages.fm) của một trang bán hàng với NAOTA",
   "license": "SEE LICENSE IN LICENSE",
+  "author": "Hoang Ngoc Vuong (https://vuong.ai)",
+  "homepage": "https://vuong.ai",
   "type": "commonjs",
-  "main": "index.js",
-  "bin": { "pancake-chat-mcp": "index.js" },
-  "files": ["index.js", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=18" },
+  "bin": { "pancake-chat-mcp": "bin/pancake-chat-mcp.js" },
+  "files": [
+    "bin/pancake-chat-mcp.js",
+    "lib/arguments.js",
+    "lib/pace.js",
+    "lib/pancake.js",
+    "lib/period.js",
+    "lib/photos.js",
+    "lib/secret.js",
+    "lib/toolbox.js",
+    "lib/tools/look.js",
+    "lib/tools/reply.js",
+    "lib/tools/sort.js",
+    "lib/trouble.js",
+    "lib/wire.js",
+    "README.md",
+    "LICENSE"
+  ]
 }

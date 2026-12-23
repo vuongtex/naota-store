@@ -1,0 +1,85 @@
+name: Soi bản mới của MCP
+
+on:
+  schedule:
+    - cron: "40 22 * * *"  # 5 giờ 40 sáng giờ Việt Nam
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Việc này chạy mã do bên thứ ba vừa phát hành. Đừng thêm bí mật hay mã NAOTA vào đây.
+  liet-ke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet uv
+      # 17 máy chủ mà đều im lặng thì hết khoảng 43 phút. Thêm máy chủ thì tính lại ba con số giờ này.
+      - timeout-minutes: 50
+        env:
+          NAOTA_SOI_HAN_GIAY: "150"
+        run: python tools/soi-ban-moi.py --chi-liet-ke "$RUNNER_TEMP/danh-sach.json"
+      # Bước trên đỏ hay bị cắt giờ thì phần đã hỏi được vẫn sang việc sau.
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: danh-sach-tool
+          path: ${{ runner.temp }}/danh-sach.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Việc này có mã NAOTA, nên không mở máy chủ nào: chỉ đọc danh sách ở trên và mã nguồn hãng công bố.
+  soi-ban-moi:
+    needs: liet-ke
+    # Vẫn chạy khi việc trên hỏng, rồi đỏ vì thiếu danh sách. Nếu bị bỏ qua thì GitHub lại tính là đạt.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - id: khoa
+        env:
+          CO_KHOA: ${{ secrets.NAOTA_TOKEN != '' }}
+        run: |
+          echo "co=$CO_KHOA" >> "$GITHUB_OUTPUT"
+          if [ "$CO_KHOA" != "true" ]; then
+            echo "::notice title=Chưa soi bản mới::Kho này không có khoá NAOTA_TOKEN nên bỏ qua bước xếp hạng tool."
+          fi
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/checkout@v7
+        with:
+          path: kho
+          persist-credentials: false
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: vuongtex/naota
+          token: ${{ secrets.NAOTA_TOKEN }}
+          path: naota
+          persist-credentials: false
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: steps.khoa.outputs.co == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: danh-sach-tool
+          path: danh-sach
+      - if: steps.khoa.outputs.co == 'true'
+        env:
+          NAOTA_OS_DIR: ${{ github.workspace }}/naota
+        run: python kho/tools/soi-ban-moi.py --tu-tep danh-sach/danh-sach.json
