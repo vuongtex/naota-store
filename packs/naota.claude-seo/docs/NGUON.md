@@ -54,5 +54,5 @@ chung của plugin Claude Code. `CLAUDE_SKILL_DIR` là thư mục của skill đ
 
 | Chữ gốc | Chữ trong gói |
 |---|---|
-| `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"` | `bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo"` |
+| `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"` | `bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo"` |
 | `${CLAUDE_PLUGIN_ROOT}/skills/` | `${CLAUDE_SKILL_DIR}/../` |

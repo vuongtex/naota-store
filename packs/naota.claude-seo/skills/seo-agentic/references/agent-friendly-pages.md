@@ -96,13 +96,13 @@ success. Present these as reasoned practice, not measured uplift.
 
 ```bash
 # Local 0-100 Agent-UX heuristic (HTML semantics + Chromium accessibility tree)
-bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo" run agent_ux_check.py <URL> --json
+bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo" run agent_ux_check.py <URL> --json
 
 # Raw accessibility tree without scoring
-bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo" run render_page.py <URL> --mode auto --a11y-tree --json
+bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo" run render_page.py <URL> --mode auto --a11y-tree --json
 
 # Google's own pass/fail view (the X/N fraction)
-bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo" run lighthouse_agentic.py <URL> --json
+bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo" run lighthouse_agentic.py <URL> --json
 ```
 
 The Agent-UX score is a local heuristic. Never present it as the Lighthouse

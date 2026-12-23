@@ -176,7 +176,8 @@ class Levels(GateCase):
         self.assertGreen()
 
     def test_money_tools_belong_in_danger_and_nowhere_else(self):
-        for name in ("pay_mechanic", "refund_deposit", "buyTyres", "wallet_topup", "chuyen_khoan"):
+        for name in ("pay_mechanic", "refund_deposit", "buyTyres", "wallet_topup", "chuyen_khoan", "charges_create",
+                     "capture_charges", "createinvoice", "createpayment", "makepayment", "checkOutCart", "renews_plan"):
             for group in ("read", "write"):
                 with self.subTest(name=name, group=group):
                     self.fresh()
@@ -212,7 +213,8 @@ class Levels(GateCase):
         self.assertGreen()
 
     def test_look_ups_and_look_alikes_pass(self):
-        self.with_template(tool_meta=levels(read=["get_order", "list_invoices", "runtime_info", "list_payouts"],
+        self.with_template(tool_meta=levels(read=["get_order", "list_invoices", "runtime_info", "list_payouts", "list_charges",
+                                                  "read_deposit_history", "check_output"],
                                             write=["reorder_queue", "payload_preview", "dropdown_values"]))
         self.assertGreen()
 
@@ -273,14 +275,19 @@ class Templates(GateCase):
     def test_credentials_in_the_address(self):
         for url in ("https://w.example/mcp?token=1", "https://w.example/mcp?a=1&Api_Key=2", "https://w.example/mcp?jwt=1",
                     "https://w.example/mcp?access_token=1", "https://w.example/mcp?PASSWORD=1", "https://w.example/mcp?secret=1",
-                    "https://tam:khoa@w.example/mcp"):
+                    "https://tam:khoa@w.example/mcp", "https://w.example/mcp#token=1", "https://w.example/mcp;api_key=1",
+                    "https://w.example/mcp;v=2;Secret=1/tools", "https://w.example/token=1/mcp", "https://w.example/a/access_token=1",
+                    "https://w.example/mcp?x=1#y=2&password=3", "https://w.example/mcp%3Ftoken=1"):
             with self.subTest(url=url):
                 self.fresh()
                 self.with_template(url=url)
                 self.assertStopped()
-        self.fresh()
-        self.with_template(url="https://w.example/mcp?view=repairs&page=2")
-        self.assertGreen()
+        for url in ("https://w.example/mcp?view=repairs&page=2", "https://w.example/mcp;v=2#section=tools",
+                    "https://token.example/secret/mcp"):
+            with self.subTest(url=url):
+                self.fresh()
+                self.with_template(url=url)
+                self.assertGreen()
 
     def test_fields_the_card_needs(self):
         for field in ("id", "name", "category", "description", "transport"):
@@ -408,13 +415,15 @@ class Manifests(GateCase):
         self.assertStopped()
 
     def test_ids_are_english(self):
-        for pid in ("naota.sua-xe-dap", "naota.nhac-lich-khach", "naota.quan-ly-kho", "naota.bao-cao-doanh-thu"):
+        for pid in ("naota.sua-xe-dap", "naota.nhac-lich-khach", "naota.quan-ly-kho", "naota.bao-cao-doanh-thu", "naota.noi-dung",
+                    "naota.chien-dich", "naota.ho-tro", "naota.ke-hoach", "naota.van-don", "naota.pheu", "naota.khach", "naota.dich"):
             with self.subTest(pid=pid):
                 self.fresh()
                 self.shop.pack(pid)
                 self.assertStopped(pid)
         self.fresh()
-        for pid in ("naota.chain-lube", "naota.to-do", "naota.chat-bot", "naota.kiotviet", "naota.nhanh", "naota.tin-can"):
+        for pid in ("naota.chain-lube", "naota.to-do", "naota.chat-bot", "naota.kiotviet", "naota.nhanh", "naota.tin-can",
+                    "naota.sapo", "naota.van-tracker", "naota.content-plan"):
             self.shop.pack(pid)
         self.assertGreen()
 
@@ -654,6 +663,25 @@ class StoreFiles(GateCase):
             self.assertIn("chinh-chu/a.json: passed on", self.verdict())
         finally:
             gate.chinh_chu.doc, gate.chinh_chu.loi_cau_truc = doc, structure
+
+
+class NameRules(unittest.TestCase):
+    """luat_ten_tool on its own: the same names, without a store around them."""
+
+    def setUp(self):
+        self.rules = gate.soat_khuon.luat_ten_tool
+
+    def test_money_in_every_spelling(self):
+        for name in ("charges_create", "capture_charges", "createinvoice", "createpayment", "makepayment", "checkOutCart",
+                     "check_out", "renews_plan", "subscribes_user", "customer_subscribing", "invoicing_start", "autopay",
+                     "refunded_mark", "purchasing_flow", "CHARGES-CAPTURE"):
+            self.assertTrue(self.rules.khop(name, self.rules.TIEN), name)
+
+    def test_looking_is_still_not_spending(self):
+        for name in ("list_charges", "get_invoice", "list_invoices", "list_payments", "list_refunds", "read_deposit_history",
+                     "get_wallet_balance", "payload_preview", "check_output", "stop_uploading", "list_subscribers",
+                     "manage_notification_subscription", "show_plans"):
+            self.assertFalse(self.rules.khop(name, self.rules.TIEN), name)
 
 
 class WholeRun(GateCase):

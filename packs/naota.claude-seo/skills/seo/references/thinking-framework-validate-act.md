@@ -53,7 +53,7 @@ Stop strategizing. Produce the artifact:
   measurable outcomes.
 - Generated schema JSON-LD ready to paste into the site.
 - A content brief with target keywords, outline, and internal links.
-- A PDF via `bash "$(d="${CLAUDE_SKILL_DIR}"; echo "${d:-skills/seo}")/../seo/scripts/claude-seo" run google_report.py` when the user asks for one.
+- A PDF via `bash "$(for s in "${CLAUDE_SKILL_DIR}" skills/seo; do [ -d "$s" ] && echo "$s" && break; done)/../seo/scripts/claude-seo" run google_report.py` when the user asks for one.
 - The smallest implementation of the highest-leverage recommendation,
   not the full plan.
 

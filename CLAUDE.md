@@ -6,6 +6,7 @@ Kho này chứa các gói mà khách NAOTA bấm Cài. Gói mới tới máy kh�
 
 - **Gói có thể chạy Python ngay trong máy chủ của khách.** README công khai hứa rằng người phát hành đọc hết mã trước khi gộp. Vì vậy mọi thay đổi đi qua pull request, và chỉ chủ kho mới cho gộp.
 - **Việc của bạn dừng ở nhánh.** Commit mọi thứ lên một nhánh riêng rồi mở pull request. Một người đọc và duyệt thì mới vào `main`. Không tự gộp, không đẩy thẳng lên `main`.
+- **Ngoại lệ duy nhất là phần máy tự làm.** Mỗi ngày `.github/workflows/theo-goc.yml` chạy `tools/theo-goc.py --text-only` và đẩy thẳng lên `main` những thay đổi mà công cụ chứng minh được là vô hại, sau khi `tools/kiem-tra.py` xanh. Mọi thay đổi khác của tác giả được đưa lên nhánh `theo-goc/tu-dong` kèm một pull request chờ người đọc. Ngoại lệ này chỉ dành cho workflow đó, không dành cho bạn.
 - **Luật đầy đủ nằm ở `CONTRIBUTING.md`.** Đọc nó trước khi thêm hay sửa gói.
 - **Không dùng dấu gạch ngang dài (em dash, U+2014)** ở bất cứ chỗ nào chúng ta viết: mã, chú thích, tài liệu, chữ trên thẻ gói. Dùng dấu phẩy, dấu hai chấm hoặc gạch nối "-".
 
@@ -27,7 +28,7 @@ Ra bản một hay nhiều gói:
 
     python tools/ra-ban.py <id> [<id>...]
 
-- Chạy lệnh này bằng **Python 3.14**. Tệp nén làm bằng bản Python khác có thể khác từng byte, và mã băm ghi trong kho sẽ lệch.
+- Chạy lệnh này bằng **Python 3.12**, đúng bản mà `.github/workflows/theo-goc.yml` dùng khi máy tự ra bản. Cùng một gói mà nén bằng bản Python khác, hay trên máy khác, thì tệp zip có thể khác từng byte. Lệnh luôn ghi mã băm của đúng tệp nó vừa làm, nên mã băm không sai. Dùng chung một bản là để ai dựng lại cũng ra đúng tệp đó.
 - Lệnh tự tăng số bản ở mọi chỗ, dựng tệp zip, giữ lại các zip cũ và cập nhật danh mục.
 - `--thu`: chỉ cho xem sẽ làm gì, không ghi gì.
 - `--lech`: tự chọn những gói có zip đang cũ hơn thư mục gói.

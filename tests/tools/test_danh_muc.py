@@ -85,5 +85,14 @@ class Catalog(unittest.TestCase):
             self.assertEqual(tool.mirror_text(Path(tmp), index), [])
 
 
+class ShelfOrder(unittest.TestCase):
+    def test_shops_first_and_split_experts_after_whole_packs(self):
+        rows = [("naota.zoo", "game"), ("naota.agency.seller", "ban-hang"), ("naota.pricing", "ban-hang"),
+                ("naota.crm", "ban-hang"), ("naota.new-shelf", "chua-co")]
+        done = manifest_goi.shelf_order([{"id": i, "category": c} for i, c in rows])
+        self.assertEqual([p["id"] for p in done],
+                         ["naota.crm", "naota.pricing", "naota.zoo", "naota.new-shelf", "naota.agency.seller"])
+
+
 if __name__ == "__main__":
     unittest.main()

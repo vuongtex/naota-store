@@ -48,6 +48,18 @@ def _chi_xem(tu):
     return bool(co & XEM) and not co & _NOI and not co & _DOI
 
 
+def _bo_duoi(tu):
+    """Các dạng gốc có thể có của một từ đã chia: charges -> charge, renewed -> renew, subscribing -> subscribe."""
+    ra = set()
+    for duoi in ("s", "es", "d", "ed", "ing"):
+        if tu.endswith(duoi) and len(tu) > len(duoi) + 1:
+            than = tu[:-len(duoi)]
+            ra.update((than, than + "e"))
+            if len(than) > 2 and than[-1] == than[-2]:     # topped -> top
+                ra.add(than[:-1])
+    return ra
+
+
 def _co_cum(tu, cac_cum):
     return any(tuple(tu[i:i + len(cum)]) == cum for cum in cac_cum for i in range(len(tu) - len(cum) + 1))
 
@@ -66,13 +78,17 @@ class _LuatTien(_Luat):
     viec = frozenset("pay pays buy buys purchase checkout charge recharge subscribe unsubscribe resubscribe renew "
                      "withdraw donate redeem topup tip".split())
     # Cụm hai từ liền nhau. Phần tiếng Việt không dấu dành cho MCP do người Việt viết.
-    cum = (("top", "up"), ("cash", "out"), ("nap", "tien"), ("nap", "vi"), ("nap", "the"), ("rut", "tien"),
+    cum = (("top", "up"), ("check", "out"), ("cash", "out"), ("nap", "tien"), ("nap", "vi"), ("nap", "the"), ("rut", "tien"),
            ("chuyen", "tien"), ("chuyen", "khoan"), ("thanh", "toan"), ("hoan", "tien"), ("tra", "tien"),
            ("mua", "hang"), ("dat", "coc"), ("gia", "han"))
     # Thứ thuộc về tiền. Xem thì không sao (list_payouts), còn lại thì chặn (create_payout).
-    thu = frozenset("payment payments payout payouts refund refunds invoice invoices bill bills billing deposit "
-                    "deposits withdrawal withdrawals transfer transfers renewal renewals donation donations "
-                    "purchases fund funds money topups".split())
+    thu = frozenset("payment payout refund invoice bill billing deposit withdrawal transfer renewal donation "
+                    "fund funds money".split())
+    # Gốc từ dài: nằm trong từ nào cũng là chuyện tiền, kể cả tên viết liền (createinvoice, makepayment).
+    goc = ("payment", "invoice", "refund", "purchas", "payout", "withdraw", "deposit", "billing", "donat", "redeem",
+           "checkout", "topup")
+    # Từ viết liền có "pay" ở cuối: autopay, prepay, repay.
+    duoi = ("pay",)
     # Lên gói hay xuống gói chỉ là chuyện tiền khi đi cùng một thứ đang trả tiền theo kỳ.
     doi_goi = frozenset("upgrade downgrade".split())
     goi = frozenset("plan plans subscription subscriptions tier package membership account seat seats".split())
@@ -88,7 +104,17 @@ class _LuatTien(_Luat):
             return True
         if co & self.thue_bao and co & self.doi_thue_bao:
             return True
-        return bool(co & self.thu) and not _chi_xem(tu)
+        return self._nhac_toi_tien(tu) and not _chi_xem(tu)
+
+    def _nhac_toi_tien(self, tu):
+        """Tên có nói tới tiền mà chưa chắc là tiêu tiền: thứ thuộc về tiền, động từ tiền đã chia đuôi
+        (charges, renewed, subscribing), hoặc gốc từ tiền nằm lẫn trong một từ viết liền."""
+        for mot_tu in tu:
+            if mot_tu in self.thu or _bo_duoi(mot_tu) & (self.viec | self.thu):
+                return True
+            if any(goc in mot_tu for goc in self.goc) or (len(mot_tu) > 3 and mot_tu.endswith(self.duoi)):
+                return True
+        return False
 
 
 # ---------------------------------------------------------------- gây hại

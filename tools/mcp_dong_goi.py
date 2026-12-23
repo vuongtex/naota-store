@@ -260,7 +260,7 @@ def _nen(du_lieu):
     return _DAU_GZIP + than + struct.pack("<II", zlib.crc32(du_lieu), len(du_lieu) & 0xFFFFFFFF)
 
 
-def _lech_voi_nguon(entry, tgz):
+def tep_lech_nguon(entry, tgz):
     """Tên các tệp mà gói .tgz của mã kho không còn giống thư mục nguồn. Rỗng là khớp."""
     try:
         muon = {ten: (quyen, nd) for ten, quyen, nd in _ruot_tu_viet(entry)}
@@ -270,6 +270,8 @@ def _lech_voi_nguon(entry, tgz):
     except (OSError, tarfile.TarError, EOFError, zlib.error, gzip.BadGzipFile) as e:
         return [f"không đọc được {Path(tgz).name} ({e})"]
     return sorted(ten.removeprefix("package/") for ten in muon.keys() | co.keys() if muon.get(ten) != co.get(ten))
+
+
 
 
 # ---------------------------------------------------------------- soát mcp/ (không cần mạng)
@@ -308,7 +310,7 @@ def doi_chieu():
             if not (_kho() / muc["thu_muc"] / "package.json").is_file():
                 loi.append(f"{ai}: thư mục nguồn {muc['thu_muc']} không có package.json.")
             elif tep.is_file():
-                lech = _lech_voi_nguon(muc, tep)
+                lech = tep_lech_nguon(muc, tep)
                 if lech:
                     loi.append(f"{ten_tep(muc)}: mã trong {muc['thu_muc']} đã khác tệp đã phát ở: {', '.join(lech)}. "
                                "Tăng `phien_ban` trong package.json và nguon.json rồi dựng tệp mới, chuyển bản này vào `ban_cu`.")
@@ -326,7 +328,7 @@ def doi_chieu():
 
 # ---------------------------------------------------------------- dựng
 
-def _chay(lenh, o):
+def _goi_lenh(lenh, o):
     kq = subprocess.run(lenh, cwd=o, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if kq.returncode:
         duoi = (kq.stderr or kq.stdout or "").strip()[-1200:]
@@ -345,14 +347,14 @@ def _lay_ma(muc, ma):
     """Đưa đúng commit đã ghim vào thư mục `ma`."""
     git = [_can("git"), "-c", "core.autocrlf=false", "-c", "advice.detachedHead=false"]
     ma.mkdir()
-    _chay([*git, "init", "--quiet"], ma)
+    _goi_lenh([*git, "init", "--quiet"], ma)
     try:
-        _chay([*git, "fetch", "--quiet", "--depth", "1", muc["repo"], muc["commit"]], ma)
+        _goi_lenh([*git, "fetch", "--quiet", "--depth", "1", muc["repo"], muc["commit"]], ma)
     except LoiDong:
         # Nhiều máy chủ git không cho xin riêng một commit: lấy hết các nhánh và thẻ rồi tìm commit trong đó.
-        _chay([*git, "fetch", "--quiet", "--tags", muc["repo"], "+refs/heads/*:refs/remotes/goc/*"], ma)
-    _chay([*git, "checkout", "--quiet", "--detach", muc["commit"]], ma)
-    if _chay([*git, "rev-parse", "HEAD"], ma) != muc["commit"]:
+        _goi_lenh([*git, "fetch", "--quiet", "--tags", muc["repo"], "+refs/heads/*:refs/remotes/goc/*"], ma)
+    _goi_lenh([*git, "checkout", "--quiet", "--detach", muc["commit"]], ma)
+    if _goi_lenh([*git, "rev-parse", "HEAD"], ma) != muc["commit"]:
         raise LoiDong("mã lấy về không đúng commit đã ghim")
 
 
@@ -414,10 +416,10 @@ def _dong_cua_nguoi_khac(muc):
         if any(pkg.get(k) for k in ("dependencies", "devDependencies", "optionalDependencies")):
             # Thư viện cần cho bước dựng. --ignore-scripts: không script cài đặt nào của ai được chạy trên máy kho.
             co_khoa = (ma / "package-lock.json").is_file() or (ma / "npm-shrinkwrap.json").is_file()
-            _chay([npm, "ci" if co_khoa else "install", "--ignore-scripts", "--no-audit", "--no-fund"], ma)
+            _goi_lenh([npm, "ci" if co_khoa else "install", "--ignore-scripts", "--no-audit", "--no-fund"], ma)
         ra.mkdir()
         # `npm pack` chạy bước dựng của chính gói (prepare, prepack) và chỉ thế.
-        _chay([npm, "pack", "--pack-destination", str(ra)], ma)
+        _goi_lenh([npm, "pack", "--pack-destination", str(ra)], ma)
         ket_qua = list(ra.glob("*.tgz"))
         if len(ket_qua) != 1:
             raise LoiDong("npm pack không cho ra đúng một tệp .tgz")

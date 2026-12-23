@@ -5,7 +5,7 @@
     "Không lấy agents/: đó là agent phụ riêng của Claude Code.",
     "Phần dùng chung (scripts/, data/, schema/, requirements.txt, .claude-plugin/plugin.json) đặt vào skill seo, vì trình khởi chạy của tác giả tìm các tệp nằm cạnh nó. Có plugin.json thì phần chạy của tác giả đặt môi trường Python ở thư mục dữ liệu của người dùng, không đặt trong bộ não.",
     "NAOTA không đặt biến CLAUDE_PLUGIN_ROOT và ghi tệp đã cài với quyền 0644, tức không có quyền chạy. Claude Code thay chuỗi ${CLAUDE_SKILL_DIR} bằng thư mục thật; bộ não khác có thể để nguyên chuỗi đó.",
-    "viet_lai đổi cách gọi của tác giả để lệnh chạy được trong ba tình huống: thư mục thật đã được thay vào; CLAUDE_SKILL_DIR là biến môi trường; chuỗi còn nguyên, biến không có và đang đứng ở gốc bộ não. Lệnh gọi trình khởi chạy đúng trong cả ba. Đường dẫn sang skill khác viết ${CLAUDE_SKILL_DIR}/../<skill>: ở tình huống thứ ba AI phải tự hiểu thư mục skill là skills/<tên>.",
+    "viet_lai đổi cách gọi của tác giả để lệnh chạy được trong ba tình huống: thư mục thật đã được thay vào; CLAUDE_SKILL_DIR là biến môi trường; chuỗi còn nguyên, biến không có và đang đứng ở gốc bộ não. Lệnh thử lần lượt thư mục được đưa vào rồi tới skills/seo, lấy thư mục đầu tiên có thật, nên gọi đúng trình khởi chạy trong cả ba. Đường dẫn sang skill khác viết ${CLAUDE_SKILL_DIR}/../<skill>: ở tình huống thứ ba AI phải tự hiểu thư mục skill là skills/<tên>.",
     "Sửa viet_lai thì dựng lại packs/naota.claude-seo ngay trong lần đó rồi chạy tests/naota.claude-seo. Chữ mới chỉ tới khách khi gói ra bản.",
     "Bản mới của tác giả có thêm seo-bing, seo-posthog, seo-shopify (mỗi skill cần một tài khoản hoặc máy chủ bên ngoài) và seo-publish. Lần đồng bộ tới cần một người quyết định lấy hay không."
   ],
@@ -38,7 +38,7 @@
       "viet_lai": [
         {
           "cu": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\"",
-          "moi": "bash \"$(d=\"${CLAUDE_SKILL_DIR}\"; echo \"${d:-skills/seo}\")/../seo/scripts/claude-seo\""
+          "moi": "bash \"$(for s in \"${CLAUDE_SKILL_DIR}\" skills/seo; do [ -d \"$s\" ] && echo \"$s\" && break; done)/../seo/scripts/claude-seo\""
         },
         {
           "cu": "${CLAUDE_PLUGIN_ROOT}/skills/",

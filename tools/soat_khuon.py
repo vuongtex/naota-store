@@ -10,7 +10,7 @@ import fnmatch
 import json
 import re
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import unquote, urlsplit
 
 import ban_chinh_thuc
 import luat_ten_tool
@@ -22,6 +22,7 @@ _NHOM = ("read", "write", "danger")
 # Tên tham số hay dùng để gửi mật khẩu, khoá. So sau khi bỏ hoa thường và dấu gạch.
 _THAM_SO_MAT = ("accesstoken", "apikey", "jwt", "password", "secret", "token")
 _DAU_MAU = re.compile(r"[*?\[\]]")
+_TEN_GAN = re.compile(r"([A-Za-z0-9_.\-]+)\s*=")
 
 
 def _chu(x):
@@ -77,15 +78,17 @@ def _ve_dia_chi(khuon):
         return []
     try:
         phan = urlsplit(url)
-        tham_so = [k for k, _ in parse_qsl(phan.query, keep_blank_values=True)]
         co_dang_nhap = phan.username is not None or phan.password is not None
     except ValueError:
         return [f"`url` không đọc được: `{url}`."]
+    # Cả địa chỉ đều hiện ra, nên khoá nằm sau dấu ?, dấu #, dấu ; hay ngay trong đường dẫn cũng lộ như nhau.
+    # Vì vậy không tách theo từng phần của url mà tìm mọi cặp `tên=` ở bất cứ đâu sau tên máy chủ.
+    sau_may_chu = url.split(phan.netloc, 1)[1] if phan.netloc and phan.netloc in url else url
     loi = []
-    for ten in tham_so:
+    for ten in dict.fromkeys(_TEN_GAN.findall(unquote(sau_may_chu))):
         gon = re.sub(r"[^a-z0-9]", "", ten.lower())
         if any(gon.endswith(mat) for mat in _THAM_SO_MAT):
-            loi.append(f"`url` có tham số `{ten}`. Địa chỉ hiện lên màn hình và nằm trong nhật ký, nên khoá sẽ lộ. "
+            loi.append(f"`url` có `{ten}=`. Địa chỉ hiện lên màn hình và nằm trong nhật ký, nên khoá sẽ lộ. "
                        "Bỏ nó khỏi địa chỉ, để khách nhập khoá ở ô riêng (headers hoặc env).")
     if co_dang_nhap:
         loi.append("`url` có tên đăng nhập hoặc mật khẩu đứng trước dấu @. Địa chỉ hiện lên màn hình và nằm trong "

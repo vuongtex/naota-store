@@ -3,8 +3,11 @@
 Cách nhận ra tiếng Việt không dấu: mỗi tiếng của tiếng Việt chỉ có một khuôn rất chặt là âm đầu + vần. Đa số từ
 tiếng Anh không lọt khuôn đó (shop, plan, meter). Trong số tiếng lọt khuôn, tiếng nào mang nét mà tiếng
 Anh gần như không có (kh-, ng-, -nh, vần uo, ao, oi...) hoặc là từ rất hay gặp khi nói chuyện bán hàng thì được tính
-là "rõ ràng tiếng Việt". Mã gói bị chặn khi có từ hai tiếng như vậy trở lên. Chỉ có một thì cho qua: đó thường là
-tên riêng của một hãng (nhanh, sapo, zalo) hoặc một từ tiếng Anh tình cờ giống.
+là "rõ ràng tiếng Việt". Mã gói bị chặn trong hai trường hợp:
+- có từ hai tiếng "rõ ràng tiếng Việt" trở lên (noi-dung, van-don);
+- có một tiếng thuộc bảng _DU_MOT: từ bán hàng rất quen mà tiếng Anh không có và không hãng nào lấy làm tên (khach, pheu).
+Một tiếng lẻ ngoài bảng đó thì cho qua: thường là tên riêng của một hãng (nhanh, sapo, zalo) hoặc từ tiếng Anh tình cờ
+giống.
 """
 import re
 from pathlib import Path
@@ -22,7 +25,9 @@ _VAN_RAT_VIET = {"uo", "ao", "au", "oi", "oai", "oay", "uay", "uoi", "uou", "uya
 # Từ trông bình thường nhưng người bán hàng Việt dùng hằng ngày. Vài từ trùng tiếng Anh (ban, tin, don), nên một
 # mình chúng không đủ để chặn.
 _HAY_GAP = frozenset("ban hang don kho thue sach hoc viec gui nhac mua tro ly soc cham bai lam luu quang tin lich "
-                     "ke toan quan tra thu chi lai von phi sua them dat giao".split())
+                     "ke toan quan tra thu chi lai von phi sua them dat giao dung dich ho hoach van".split())
+# Một mình đã đủ để chặn. Chỉ gồm từ không phải tiếng Anh và không phải tên hãng.
+_DU_MOT = frozenset("khach pheu dich doanh nghiep luong thue viec hoach chien".split())
 
 _TACH = re.compile(r"[a-z]+")
 
@@ -53,7 +58,7 @@ def tieng_viet_trong(ma):
     than = ma[len("naota."):] if ma.startswith("naota.") else ma
     lot = [(tu, _xe_tieng(tu)) for tu in _TACH.findall(than.lower())]
     ro = [tu for tu, tieng in lot if tieng and _rat_viet(tu, tieng)]
-    return ro if len(ro) >= 2 else []
+    return ro if len(ro) >= 2 or _DU_MOT.intersection(ro) else []
 
 
 def kiem(path):

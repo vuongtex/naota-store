@@ -13,7 +13,7 @@ LENH = ("npx", "uvx")
 
 # Tuỳ chọn có kèm một giá trị ở tham số kế tiếp. Tuỳ chọn lạ được coi là công tắc bật tắt: nếu đoán sai thì giá trị
 # của nó bị xét như tên gói và bị chặn, tức là sai về phía an toàn.
-_CO_GIA_TRI = {
+_KEM_THAM_SO = {
     "npx": {"--package", "-p", "--call", "-c", "--workspace", "-w", "--registry", "--cache", "--userconfig",
             "--globalconfig", "--prefix", "--loglevel", "--node-options", "--script-shell", "--otp", "--tag"},
     "uvx": {"--from", "--with", "-w", "--with-editable", "--with-requirements", "--constraints", "-c", "--overrides",
@@ -65,7 +65,7 @@ def _doc_tham_so(lenh, args):
             break
         ten, co_bang, gia_tri = x.partition("=")
         if not co_bang:
-            if ten not in _CO_GIA_TRI[lenh]:
+            if ten not in _KEM_THAM_SO[lenh]:
                 continue
             if i >= len(cho) or not isinstance(cho[i], str):
                 break
