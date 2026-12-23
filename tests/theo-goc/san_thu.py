@@ -60,6 +60,8 @@ class San:
             (self.kho / d).mkdir(parents=True)
         gop_cong_cu(self.kho / "tools")
         shutil.copyfile(KHO_THAT / "plan-names.json", self.kho / "plan-names.json")
+        (self.kho / "mcp").mkdir()          # kiem-tra.py wants the list, even an empty one
+        (self.kho / "mcp" / "nguon.json").write_text('{"mcp": []}\n', encoding="utf-8")
         (self.kho / "index.json").write_text(json.dumps(
             {"format": "naota-pack-index", "format_version": 1, "updated": "2026-02-02", "packs": []}), encoding="utf-8")
         self.env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_", "THEO_GOC"))}

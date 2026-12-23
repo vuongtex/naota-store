@@ -17,7 +17,7 @@ import tg_kho  # noqa: E402
 import tg_noi_dung as nd  # noqa: E402
 import tg_xet as xet  # noqa: E402
 
-MA = "naota.tiem-banh"
+MA = "naota.bakery"
 
 
 class ChuTrenThe(unittest.TestCase):
@@ -300,7 +300,7 @@ class VietLaiTrang(unittest.TestCase):
         self.assertEqual(sau[f"packs/{MA}/skills/mi/SKILL.md"], truoc[f"packs/{MA}/skills/mi/SKILL.md"])
         self.assertNotIn("đời trước", sau[f"packs/{MA}/docs/NGUON.md"].decode("utf-8"))
         self.assertNotIn(b"# l\xe1\xbb\x9di c\xc5\xa9", sau[f"packs/{MA}/naota-pack.yaml"])
-        self.assertIn("dist/naota-tiem-banh-1.0.0.zip", sau)
+        self.assertIn("dist/naota-bakery-1.0.0.zip", sau)
         self.assertEqual(tg_kho.Kho(s.kho).doc_zip(moi), tg_kho.Kho(s.kho).doc_thu_muc(MA))
         r = subprocess.run([sys.executable, str(s.kho / "tools/kiem-tra.py")], cwd=s.kho, env={**s.env, "PYTHONUTF8": "1"},
                            capture_output=True)
