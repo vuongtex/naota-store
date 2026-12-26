@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.hyperframes
-version: 1.0.2
+version: 1.0.3
 name:
   vi: "HyperFrames: Làm video bằng HTML"
   en: "HyperFrames: Video built from HTML"
@@ -29,4 +29,6 @@ provides:
     - "hyperframes-registry"
     - "media-use"
     - "remotion-to-hyperframes"
+    - "reverse-any-video"
     - "slideshow"
+    - "style-sampling"

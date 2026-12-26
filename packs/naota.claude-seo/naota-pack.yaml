@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.claude-seo
-version: 1.0.6
+version: 1.0.7
 name:
   vi: "Claude SEO: Soát và tối ưu SEO"
   en: "Claude SEO: SEO audits and fixes"
@@ -27,6 +27,7 @@ provides:
     - "seo-agentic"
     - "seo-audit"
     - "seo-backlinks"
+    - "seo-bing"
     - "seo-cluster"
     - "seo-competitor-pages"
     - "seo-content"
@@ -42,8 +43,11 @@ provides:
     - "seo-maps"
     - "seo-page"
     - "seo-plan"
+    - "seo-posthog"
     - "seo-programmatic"
+    - "seo-publish"
     - "seo-schema"
+    - "seo-shopify"
     - "seo-sitemap"
     - "seo-sxo"
     - "seo-technical"

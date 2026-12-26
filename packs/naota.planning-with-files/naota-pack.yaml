@@ -4,7 +4,7 @@
 format: naota-pack
 spec: 1
 id: naota.planning-with-files
-version: 1.0.2
+version: 1.0.3
 name:
   vi: "Lên kế hoạch bằng tệp"
   en: "Plan with files"

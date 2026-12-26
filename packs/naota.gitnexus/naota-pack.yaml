@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.gitnexus
-version: 2.0.1
+version: 2.0.2
 name:
   vi: "GitNexus: Bản đồ mã nguồn"
   en: "GitNexus: Code knowledge graph"
@@ -19,7 +19,7 @@ upstream: {repo: "abhigyanpatwari/GitNexus", ref: "main"}
 fetch:
   kind: github
   repo: "abhigyanpatwari/GitNexus"
-  ref: "0e4f6203dba700801f7623ba62771656cf44c46d"
+  ref: "17ae48338f4aab504a65d2e1bc2ef99fb04bc349"
   path: "gitnexus-claude-plugin/skills"
 license_terms:
   name: "PolyForm Noncommercial 1.0.0"
