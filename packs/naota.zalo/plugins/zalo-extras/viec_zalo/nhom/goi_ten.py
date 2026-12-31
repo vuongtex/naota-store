@@ -44,6 +44,19 @@ class PeopleBox(Many):
         return name, uid
 
 
+PEOPLE = PeopleBox(
+    'Những người cần gọi, tối đa 20. Mỗi người là tên, uid, hoặc {name, uid} khi đã biết chắc.',
+    item={
+        'anyOf': [
+            {'type': 'string'},
+            {'type': 'object', 'properties': {'name': {'type': 'string'}, 'uid': {'type': 'string'}}},
+        ]
+    },
+    default=(),
+)
+EVERYBODY = Flag('Gọi TẤT CẢ mọi người trong nhóm. Chỉ bật khi chính chủ nói rõ là gọi cả nhóm.', default=False)
+
+
 def _check_uid(book, name, uid):
     known = book.name(uid)
     if book.gone(uid):
@@ -96,6 +109,21 @@ def _invite(book, pairs):
     return list(guests.values())
 
 
+async def call_out(zalo, thread_id, text, people, everyone):
+    """The text with its name tags in place, the tags, and the CLI flag that carries them. Raises a Refusal when it is
+    not sure who is meant."""
+    guests, bystanders = [], []
+    if people:
+        book = await open_book(zalo, thread_id, lookups=8)
+        guests = _invite(book, people)
+        chosen = {guest.uid for guest in guests}
+        bystanders = [flat(n) for uid, names in book.names.items() if uid not in chosen for n in names]
+    if everyone:
+        guests.insert(0, _EVERYONE)
+    text, tags = seat(text, guests, bystanders)
+    return text, tags, ['--mention', *(f"{tag['pos']}:{tag['uid']}:{tag['len']}" for tag in tags)]
+
+
 @tool(
     'zalo_send_mention',
     'full',
@@ -105,36 +133,18 @@ def _invite(book, pairs):
     'mà trả về danh sách để hỏi lại chủ.',
     thread_id=chat_key('Id của nhóm Zalo.'),
     text=Text('Nội dung tin, tối đa 2000 ký tự. Ví dụ: "Nhờ @Minh Thư kiểm kho giúp".', most=2000, required=True),
-    mentions=PeopleBox(
-        'Những người cần gọi, tối đa 20. Mỗi người là tên, uid, hoặc {name, uid} khi đã biết chắc.',
-        item={
-            'anyOf': [
-                {'type': 'string'},
-                {'type': 'object', 'properties': {'name': {'type': 'string'}, 'uid': {'type': 'string'}}},
-            ]
-        },
-        default=(),
-    ),
-    mention_all=Flag('Gọi TẤT CẢ mọi người trong nhóm. Chỉ bật khi chính chủ nói rõ là gọi cả nhóm.', default=False),
+    mentions=PEOPLE,
+    mention_all=EVERYBODY,
 )
 async def send_mention(zalo, ask):
     if not ask.mentions and not ask.mention_all:
         raise Refusal('Chưa biết gọi ai. Hãy ghi tên vào mentions. Tin không gọi tên ai thì dùng zalo_send_message.')
-    guests, bystanders = [], []
-    if ask.mentions:
-        book = await open_book(zalo, ask.thread_id, lookups=8)
-        guests = _invite(book, ask.mentions)
-        chosen = {guest.uid for guest in guests}
-        bystanders = [flat(n) for uid, names in book.names.items() if uid not in chosen for n in names]
-    if ask.mention_all:
-        guests.insert(0, _EVERYONE)
-    text, tags = seat(ask.text, guests, bystanders)
-    marks = [f"{tag['pos']}:{tag['uid']}:{tag['len']}" for tag in tags]
+    text, tags, marks = await call_out(zalo, ask.thread_id, ask.text, ask.mentions, ask.mention_all)
     receipt = await zalo.lam(
         'gửi tin gọi tên',
         'msg send',
         [ask.thread_id, text],
-        ['-t', '1', '--mention', *marks],
+        ['-t', '1', *marks],
         look_at='mở nhóm trên Zalo xem tin đã có chưa',
     )
     return {'thread_id': ask.thread_id, 'text': text, 'mentions': tags, 'message_id': find_id(receipt, 'msgId')}

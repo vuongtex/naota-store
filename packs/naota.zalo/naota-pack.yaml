@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.zalo
-version: 2.0.6
+version: 2.1.0
 name:
   vi: Zalo mở rộng
   en: Zalo extras
@@ -19,7 +19,7 @@ author:
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.zalo
 compat:
-  app: ">=1.0.0"
+  app: ">=1.189.0"
 provides:
   plugins:
     - plugins/zalo-extras

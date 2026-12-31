@@ -643,6 +643,54 @@ class Sending(ToolCase):
         self.good('zalo_send_image', thread_id='7001', paths=[f'binh{n}.png' for n in range(30)])
         self.assertGreater(self.ran[0][3], 120)
 
+    def photos(self, *names, **more):
+        for name in names:
+            (self.brain / name).write_bytes(b'x')
+        return dict(thread_id='5005', paths=list(names), **more)
+
+    def test_photos_that_call_someone(self):
+        self.group(u7001='Kim Oanh')
+        for names in (['a.png'], ['a.png', 'b.JPG']):
+            ask = self.photos(*names, caption='Nhờ @kim oanh xem', thread_type=1, mentions=['Kim Oanh'])
+            done = self.good('zalo_send_image', **ask)
+            self.assertEqual(self.ran[-1][0], 'msg send-image')
+            self.assertEqual(self.ran[-1][2], ['-t', '1', '-m', 'Nhờ @Kim Oanh xem', '--mention', '4:7001:9'])
+            self.assertEqual(done['caption'], 'Nhờ @Kim Oanh xem')
+            self.assertEqual([tag['uid'] for tag in done['mentions']], ['7001'])
+            self.assertNotIn('note', done)
+
+    def test_photos_without_words_carry_the_name_itself(self):
+        self.good('zalo_send_image', **self.photos('a.png', thread_type=1, mention_all=True))
+        self.assertEqual(self.ran[-1][2], ['-t', '1', '-m', '@All ', '--mention', '0:-1:4'])
+
+    def test_nobody_is_guessed_and_no_photo_goes(self):
+        self.group(u7001='Kim Oanh', u7002='Ngọc Oanh')
+        said = self.bad('zalo_send_image', **self.photos('a.png', thread_type=1, mentions=['Oanh']))
+        self.assertTrue('7001' in said and '7002' in said)
+        self.assertNotIn('msg send-image', [run[0] for run in self.ran])
+
+    def test_photos_calling_nobody_go_as_before(self):
+        done = self.good('zalo_send_image', **self.photos('a.png', caption='Mẫu mới', thread_type=1))
+        self.assertEqual(self.ran[-1][2], ['-t', '1', '-m', 'Mẫu mới'])
+        self.assertFalse({'mentions', 'note'} & set(done))
+
+    def test_sent_but_nobody_can_be_called(self):
+        async def send_files(*_a, **_k):
+            return True, {'success': True}, ''
+
+        self.swap(zalo_cli, send_files=send_files)
+        done = self.good('zalo_send_image', **self.photos('a.png', caption='@Oanh', mentions=['Oanh']))
+        self.assertEqual(self.ran[-1][2], ['-t', '0', '-m', '@Oanh'])
+        self.assertIn('trong nhóm', done['note'])
+        done = self.good('zalo_send_image', **self.photos('a.pdf', thread_type=1, mentions=['Oanh']))
+        self.assertIn('khi gửi ảnh', done['note'])
+
+    def test_a_zalo_kit_too_old_to_call_names(self):
+        self.raw['msg send-image'] = (1, '', "error: unknown option '--mention'")
+        said = self.bad('zalo_send_image', **self.photos('a.png', thread_type=1, mention_all=True))
+        self.assertIn('1.14.0', said)
+        self.assertNotRegex(said, UNSURE)
+
     def test_files_on_a_naota_without_that_road(self):
         (self.brain / 'gia.pdf').write_bytes(b'x')
         held = zalo_cli.send_files
