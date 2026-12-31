@@ -689,7 +689,32 @@ class Sending(ToolCase):
         self.raw['msg send-image'] = (1, '', "error: unknown option '--mention'")
         said = self.bad('zalo_send_image', **self.photos('a.png', thread_type=1, mention_all=True))
         self.assertIn('1.14.0', said)
+        self.assertIn('Chưa có gì thay đổi trên Zalo', said)
         self.assertNotRegex(said, UNSURE)
+        self.assertEqual([run[0] for run in self.ran].count('msg send-image'), 1)
+
+    def test_a_send_that_broke_off_tells_which_part_arrived(self):
+        def halted(words, files):
+            return f'Send aborted halfway. {words and f"Caption: {words}. "}Files: {files}. Check. Cause: boom'
+
+        async def send_files(*_a, **_k):
+            return False, None, reason
+
+        self.swap(zalo_cli, send_files=send_files)
+        for name in ('a.png', 'gia.pdf'):
+            for words, files, expected in (
+                ('delivered', 'not delivered', 'Đừng gửi lại lời'),
+                ('delivered', 'unknown', 'lời gửi kèm đã tới, ảnh hoặc file không rõ'),
+                ('unknown', 'not delivered', 'lời gửi kèm không rõ đã tới chưa, ảnh hoặc file chưa tới'),
+                ('', 'unknown', 'chừng khi gửi '),
+            ):
+                reason = halted(words, files)
+                self.raw['msg send-image'] = (0, '', f'  ✗ {reason}')
+                said = self.bad('zalo_send_image', **self.photos(name, caption='Mẫu mới'))
+                self.assertIn(expected, said)
+                self.assertRegex(said, UNSURE)
+                self.assertNotIn('Chưa gửi', said)
+                self.assertEqual('lời gửi kèm' in said, bool(words))
 
     def test_files_on_a_naota_without_that_road(self):
         (self.brain / 'gia.pdf').write_bytes(b'x')

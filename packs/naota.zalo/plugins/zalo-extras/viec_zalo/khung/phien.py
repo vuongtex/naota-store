@@ -27,6 +27,11 @@ _BROKE_OFF = re.compile(
     r'|gọi tool lỗi|kết quả lạ|^tool error$|^\{',
     re.I,
 )
+# naota-zalo 1.14.0 names each part of a send of photos or files that broke off. The words travel first.
+_HALFWAY = re.compile(
+    r'Send aborted halfway\.(?: Caption: (delivered|not delivered|unknown)\.)? Files: (not delivered|unknown)\.'
+)
+_STATE = {'delivered': 'đã tới', 'not delivered': 'chưa tới', 'unknown': 'không rõ đã tới chưa'}
 # Failures of the machine to start a program at all.
 _NEVER_STARTED = {errno.ENOENT, errno.EACCES, errno.EPERM, errno.E2BIG, errno.ENOEXEC}
 
@@ -68,6 +73,23 @@ def outcome_unknown(work, look_at):
         f'Đã hết giờ hoặc đứt giữa chừng, nên KHÔNG BIẾT {work} đã xong hay chưa. Có thể việc này đã lên Zalo rồi. '
         f'Hãy {look_at} trước. Chưa xem thì đừng làm lại, kẻo bị trùng.'
     )
+
+
+def _part_done(work, look_at, reason):
+    """What to say when a send broke off and Zalo's tool knows which part arrived, or ''. Keeps "hết giờ" for the job
+    ledger, see `outcome_unknown`."""
+    found = _HALFWAY.search(reason)
+    if not found:
+        return ''
+    words, files = found.groups()
+    start = f'Đã hết giờ hoặc đứt giữa chừng khi {work}: '
+    if words == 'delivered' and files == 'not delivered':
+        return (
+            f'{start}lời gửi kèm ĐÃ tới, ảnh hoặc file CHƯA tới. Đừng gửi lại lời. Muốn gửi tiếp thì chỉ gửi ảnh hoặc '
+            'file, không kèm caption hay mentions.'
+        )
+    about = f'lời gửi kèm {_STATE[words]}, ' if words else ''
+    return f'{start}{about}ảnh hoặc file {_STATE[files]}. Hãy {look_at} trước. Chưa xem thì đừng làm lại, kẻo bị trùng.'
 
 
 def live_line_ending(ok, data, reason):
@@ -153,7 +175,7 @@ class Phien:
             return ending.data
         if ending.fate != NOT_DONE:
             detail = f' (Máy báo: {in_short(ending.reason)}.)' if ending.reason else ''
-            raise Refusal(self.maybe_done + detail)
+            raise Refusal((_part_done(work, look_at, ending.reason) or self.maybe_done) + detail)
         self.maybe_done = ''
         if _TOO_OLD.search(ending.reason):
             raise Refusal(self._too_old(work, needs))

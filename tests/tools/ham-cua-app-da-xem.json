@@ -24,5 +24,17 @@
       "vi_sao": "Các khoá mà so_nguoi_cho và hoi_thoai đưa qua So.cuoc."
     }
   ],
-  "co_do": []
+  "co_do": [
+    {
+      "goi": "naota.zalo",
+      "ten": [
+        "zalo_cli.npx_cache",
+        "zalo_cli.npx_cache.stale_metadata",
+        "zalo_cli.npx_cache.stale_metadata(#1)",
+        "zalo_cli.npx_cache.online_args",
+        "zalo_cli.npx_cache.online_args(#1)"
+      ],
+      "vi_sao": "phien.py lấy bằng getattr(..., None) và chỉ dùng khi có. Thiếu thì bỏ qua lần thử lại, lệnh Zalo vẫn chạy như thường."
+    }
+  ]
 }

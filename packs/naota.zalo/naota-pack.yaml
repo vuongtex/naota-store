@@ -19,7 +19,7 @@ author:
 license: MIT
 homepage: https://github.com/vuongtex/naota-store/tree/main/packs/naota.zalo
 compat:
-  app: ">=1.189.0"
+  app: ">=1.0.0"
 provides:
   plugins:
     - plugins/zalo-extras
