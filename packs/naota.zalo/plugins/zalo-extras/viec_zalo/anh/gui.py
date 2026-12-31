@@ -7,6 +7,7 @@ import zalo_cli
 from ..khung.o_nhap import Many, OneOf, Refusal, Text
 from ..khung.phien import live_line_ending
 from ..khung.so_tool import chat_key, tool
+from ..nhom.goi_ten import EVERYBODY, PEOPLE, call_out
 
 # What Zalo shows as a photo. Everything else, .bmp too, travels as a file.
 _PHOTOS = {'.jpg', '.jpeg', '.png', '.gif', '.webp'}
@@ -48,6 +49,15 @@ def _upload_seconds(files):
     return min(1800, 120 + 10 * len(files) + size // 200_000)
 
 
+def _no_tags(kind, thread_type):
+    """Why nobody can be called by name here, or ''."""
+    if thread_type != 1:
+        return 'Đã gửi nhưng không gọi tên ai, vì chỉ gọi tên được trong nhóm.'
+    if kind == 'file':
+        return 'Đã gửi file nhưng không gọi tên ai, vì chỉ gọi tên được khi gửi ảnh. Cần gọi thì dùng zalo_send_mention.'
+    return ''
+
+
 async def _files_by_live_line(zalo, ask, files):
     return live_line_ending(
         *await zalo_cli.send_files(
@@ -61,22 +71,34 @@ async def _files_by_live_line(zalo, ask, files):
     'full',
     'Gửi ẢNH hoặc FILE (PDF, Excel, Word, video, file nén...) từ bộ não vào một cuộc chat Zalo. Dùng khi chủ bảo gửi hình, '
     'báo giá, báo cáo cho khách hay cho nhóm. Tin chỉ có chữ thì dùng zalo_send_message. Mỗi lần gửi toàn ảnh hoặc toàn '
-    'file. Tin đi dưới tên chủ và khó rút lại, nên phải chắc đúng thread_id. Tool báo không rõ kết quả thì hỏi chủ, đừng '
-    'gọi thêm lần nữa.',
+    'file. Gửi ảnh vào nhóm thì gọi tên được người cần xem bằng mentions. Tin đi dưới tên chủ '
+    'và khó rút lại, nên phải chắc đúng thread_id. Tool báo không rõ kết quả thì hỏi chủ, đừng gọi thêm lần nữa.',
     thread_id=chat_key('Id người nhận hoặc id nhóm.'),
     paths=Many(
         'Đường dẫn trong bộ não, ví dụ "exports/bao-gia.pdf". Tối đa 50 ảnh hoặc 10 file.', required=True
     ),
     caption=Text('Lời gửi kèm. Có thể bỏ trống.', most=2000, default=''),
     thread_type=OneOf('0 là một người (mặc định), 1 là nhóm.', [0, 1], default=0),
+    mentions=PEOPLE,
+    mention_all=EVERYBODY,
 )
 async def send_image(zalo, ask):
     kind, files = _sort_out(ask.paths, ask.brain)
     look_at = 'mở cuộc chat trên Zalo xem đã có chưa'
+    caption, called = ask.caption, {}
+    wanted = ask.mentions or ask.mention_all
+    if wanted:
+        called = {'mentions': [], 'note': _no_tags(kind, ask.thread_type)}
     if kind == 'image':
-        flags = ['-t', str(ask.thread_type)] + (['-m', ask.caption] if ask.caption else [])
+        marks = []
+        if wanted and not called['note']:
+            caption, tags, marks = await call_out(zalo, ask.thread_id, caption, ask.mentions, ask.mention_all)
+            called = {'mentions': tags}
+        flags = ['-t', str(ask.thread_type)] + (['-m', caption] if caption else []) + marks
         words = [ask.thread_id, *map(str, files)]
-        await zalo.lam('gửi ảnh', 'msg send-image', words, flags, seconds=_upload_seconds(files), look_at=look_at)
+        await zalo.lam(
+            'gửi ảnh', 'msg send-image', words, flags, seconds=_upload_seconds(files), look_at=look_at, needs='1.14.0'
+        )
     else:
         if not hasattr(zalo_cli, 'send_files'):
             raise Refusal('NAOTA trên máy này quá cũ nên chưa gửi được file. Hãy cập nhật NAOTA rồi gửi.')
@@ -87,5 +109,6 @@ async def send_image(zalo, ask):
         'thread_id': ask.thread_id,
         'thread_type': ask.thread_type,
         'files': [file.name for file in files],
-        'caption': ask.caption,
+        'caption': caption,
+        **called,
     }
