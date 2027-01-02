@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.engineering-servicenow-developer-mentor
-version: 1.0.1
+version: 1.0.2
 name:
   vi: "Lập trình viên và người hướng dẫn ServiceNow"
   en: "ServiceNow Developer & Mentor"

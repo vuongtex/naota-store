@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.retail-customer-returns thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.retail-customer-returns
-version: 1.0.2
-name: {vi: "Chuyên viên đổi trả hàng bán lẻ", en: "Retail Customer Returns"}
-description: {vi: "Khách mang áo tới đòi trả mà mất hoá đơn, giờ nói sao? Agent tra luật đổi trả của shop, chỉ cách kiểm món hàng, soạn lời mời khách đổi món khác. Nó cũng báo khi thấy dấu hiệu trả hàng gian.",
-              en: "Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail - handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Chuyên viên đổi trả hàng bán lẻ"
+  en: "Retail Customer Returns"
+description:
+  vi: "Khách mang áo tới đòi trả mà mất hoá đơn, giờ nói sao? Agent tra luật đổi trả của shop, chỉ cách kiểm món hàng, soạn lời mời khách đổi món khác. Nó cũng báo khi thấy dấu hiệu trả hàng gian."
+  en: "Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail - handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving customer..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/retail-customer-returns.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-retail-customer-returns]
+  agents:
+    - "agency-retail-customer-returns"

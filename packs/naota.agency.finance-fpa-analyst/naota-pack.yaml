@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.finance-fpa-analyst
-version: 1.0.2
+version: 1.0.3
 name:
   vi: "Chuyên viên kế hoạch tài chính (FP&A)"
   en: "FP&A Analyst"

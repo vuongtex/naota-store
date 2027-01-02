@@ -1,15 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.government-digital-presales-consultant thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
 format: naota-pack
 spec: 1
 id: naota.agency.government-digital-presales-consultant
-version: 1.0.2
-name: {vi: "Tư vấn bán giải pháp số cho cơ quan nhà nước", en: "Government Digital Presales Consultant"}
-description: {vi: "Muốn bán phần mềm cho chính quyền ở Trung Quốc? Agent đọc văn bản nhà nước để tìm cơ hội, viết đề xuất và giấy tờ dự thầu, nhắc luật an ninh phải theo, chuẩn bị buổi chạy mẫu. Không dành cho đấu thầu ở Việt Nam.",
-              en: "Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management -..."}
-author: {name: "msitarzewski", url: "https://github.com/msitarzewski/agency-agents"}
-license: MIT
+version: 1.0.3
+name:
+  vi: "Tư vấn bán giải pháp số cho cơ quan nhà nước"
+  en: "Government Digital Presales Consultant"
+description:
+  vi: "Muốn bán phần mềm cho chính quyền ở Trung Quốc? Agent đọc văn bản nhà nước để tìm cơ hội, viết đề xuất và giấy tờ dự thầu, nhắc luật an ninh phải theo, chuẩn bị buổi chạy mẫu. Không dành cho đấu thầu ở Việt Nam."
+  en: "Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management..."
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
 homepage: "https://github.com/msitarzewski/agency-agents/blob/main/specialized/government-digital-presales-consultant.md"
-compat: {app: ">=1.0.0"}
-# Agent lẻ tách từ gói naota.agency-agents: tools/theo-goc.py dựng lại mỗi ngày. Đừng sửa tay.
+compat:
+  app: ">=1.0.0"
 thuoc_goi: naota.agency-agents
 provides:
-  agents: [agency-government-digital-presales-consultant]
+  agents:
+    - "agency-government-digital-presales-consultant"

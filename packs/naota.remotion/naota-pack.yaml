@@ -1,7 +1,7 @@
 format: naota-pack
 spec: 1
 id: naota.remotion
-version: 2.0.1
+version: 2.0.2
 name:
   vi: "Remotion: Làm video bằng code"
   en: "Remotion: Videos in code"
@@ -19,7 +19,7 @@ upstream: {repo: "remotion-dev/skills", ref: "main"}
 fetch:
   kind: github
   repo: "remotion-dev/skills"
-  ref: "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+  ref: "82b4a2d87e24bab5384976b91a8aa2ed3da4162a"
   path: "skills"
 license_terms:
   name: "Remotion License"

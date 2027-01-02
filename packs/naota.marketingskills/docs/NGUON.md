@@ -63,6 +63,7 @@ Từng skill được lấy từ chỗ sau:
 | `prospecting` | `skills/prospecting` |
 | `public-relations` | `skills/public-relations` |
 | `referrals` | `skills/referrals` |
+| `reverse-engineer-marketing` | `skills/reverse-engineer-marketing` |
 | `revops` | `skills/revops` |
 | `sales-enablement` | `skills/sales-enablement` |
 | `schema` | `skills/schema` |

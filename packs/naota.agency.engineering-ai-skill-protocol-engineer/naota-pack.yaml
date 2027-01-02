@@ -1,0 +1,26 @@
+# Tệp này do máy ghi ra. Đừng sửa ở đây: lần chạy sau sẽ ghi đè lên.
+# Muốn đổi tên, lời giới thiệu hay nội dung gói naota.agency.engineering-ai-skill-protocol-engineer thì sửa theo-goc/naota.agency-agents.json
+# Muốn đổi tên hay lời giới thiệu của agent thì sửa theo-goc/dich/naota.agency-agents.json
+# Gói này tách ra từ gói lớn naota.agency-agents
+# Sửa xong thì chạy lại công cụ để ghi tệp mới.
+format: naota-pack
+spec: 1
+id: naota.agency.engineering-ai-skill-protocol-engineer
+version: 1.0.0
+name:
+  vi: "AI Skill Protocol Engineer"
+  en: "AI Skill Protocol Engineer"
+description:
+  vi: "Engineers loose prompts, SOPs, and multi-agent workflows into structured, portable, validated AI skill packages - a SKILL.md with activation rules, input/output contracts, resource dependencies, eval harnesses, and cross-host packaging"
+  en: "Engineers loose prompts, SOPs, and multi-agent workflows into structured, portable, validated AI skill packages - a SKILL.md with activation rules, input/output contracts, resource dependencies, eval harnesses, and cross-host packaging"
+author:
+  name: "msitarzewski"
+  url: "https://github.com/msitarzewski/agency-agents"
+license: "MIT"
+homepage: "https://github.com/msitarzewski/agency-agents/blob/main/engineering/engineering-ai-skill-protocol-engineer.md"
+compat:
+  app: ">=1.0.0"
+thuoc_goi: naota.agency-agents
+provides:
+  agents:
+    - "agency-engineering-ai-skill-protocol-engineer"

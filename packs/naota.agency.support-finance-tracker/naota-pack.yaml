@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.support-finance-tracker
-version: 1.0.3
+version: 1.0.4
 name:
   vi: "Người theo dõi tài chính"
   en: "Finance Tracker"

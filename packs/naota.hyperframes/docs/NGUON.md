@@ -28,7 +28,9 @@ Từng skill được lấy từ chỗ sau:
 | `hyperframes-registry` | `skills/hyperframes-registry` |
 | `media-use` | `skills/media-use` |
 | `remotion-to-hyperframes` | `skills/remotion-to-hyperframes` |
+| `reverse-any-video` | `skills/reverse-any-video` |
 | `slideshow` | `skills/slideshow` |
+| `style-sampling` | `skills/style-sampling` |
 
 ## NAOTA đã làm gì thêm?
 

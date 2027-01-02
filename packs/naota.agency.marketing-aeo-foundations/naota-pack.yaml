@@ -6,7 +6,7 @@
 format: naota-pack
 spec: 1
 id: naota.agency.marketing-aeo-foundations
-version: 1.0.1
+version: 1.0.2
 name:
   vi: "Kiến trúc sư nền tảng AEO"
   en: "AEO Foundations Architect"
